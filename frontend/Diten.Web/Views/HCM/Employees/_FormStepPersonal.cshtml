@@ -1,0 +1,43 @@
+@using Diten.Web.Models.HCM.Employees
+@using Diten.Web.Views.HCM.Employees
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<EmployeeDraftCreate> Localizer
+
+<div class="d-flex flex-column gap-4">
+    <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model='new ClosedFieldGroup(Localizer["GroupPersonal"].Value, Localizer["GroupPersonalText"].Value, "bx-user", new ClosedField[]
+    {
+        new("salutation", Localizer["Salutation"].Value, ClosedFieldKind.Choice, "bx-user", 4),
+        new("preferredName", Localizer["PreferredName"].Value, ClosedFieldKind.Text, "bx-user", 4),
+        new("nationality", Localizer["Nationality"].Value, ClosedFieldKind.Choice, "bx-globe", 4),
+        new("gender", Localizer["Gender"].Value, ClosedFieldKind.Choice, "bx-user"),
+        new("maritalStatus", Localizer["MaritalStatus"].Value, ClosedFieldKind.Choice, "bx-user")
+    })' />
+    <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model='new ClosedFieldGroup(Localizer["GroupIdentity"].Value, Localizer["GroupIdentityText"].Value, "bx-id-card", new ClosedField[]
+    {
+        new("identityNumber", Localizer["IdentityNumber"].Value, ClosedFieldKind.Text, "bx-id-card", 12),
+        new("passportNumber", Localizer["PassportNumber"].Value, ClosedFieldKind.Text, "bx-id-card"),
+        new("passportExpiry", Localizer["PassportExpiry"].Value, ClosedFieldKind.Date, "bx-calendar"),
+        new("workPermitNumber", Localizer["WorkPermitNumber"].Value, ClosedFieldKind.Text, "bx-id-card"),
+        new("workPermitExpiry", Localizer["WorkPermitExpiry"].Value, ClosedFieldKind.Date, "bx-calendar")
+    })' />
+    <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model='new ClosedFieldGroup(Localizer["GroupHealth"].Value, Localizer["GroupHealthText"].Value, "bx-plus-medical", new ClosedField[]
+    {
+        new("bloodGroup", Localizer["BloodGroup"].Value, ClosedFieldKind.Choice, "bx-plus-medical"),
+        new("healthInsurance", Localizer["HealthInsurance"].Value, ClosedFieldKind.Text, "bx-shield")
+    })' />
+    <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model='new ClosedFieldGroup(Localizer["GroupPay"].Value, Localizer["GroupPayText"].Value, "bx-wallet", new ClosedField[]
+    {
+        new("salary", Localizer["Salary"].Value, ClosedFieldKind.Text, "bx-wallet", 4),
+        new("currency", Localizer["Currency"].Value, ClosedFieldKind.Choice, "bx-money", 4),
+        new("paymentMethod", Localizer["PaymentMethod"].Value, ClosedFieldKind.Choice, "bx-credit-card", 4),
+        new("bankName", Localizer["BankName"].Value, ClosedFieldKind.Text, "bx-building-house", 4),
+        new("iban", Localizer["Iban"].Value, ClosedFieldKind.Text, "bx-credit-card", 4),
+        new("costCentre", Localizer["CostCentre"].Value, ClosedFieldKind.Text, "bx-hash", 4)
+    })' />
+    <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model='new ClosedFieldGroup(Localizer["GroupDependants"].Value, Localizer["GroupDependantsText"].Value, "bx-group", new ClosedField[]
+    {
+        new("dependantName", Localizer["FullName"].Value, ClosedFieldKind.Text, "bx-user", 4),
+        new("dependantRelation", Localizer["Relation"].Value, ClosedFieldKind.Choice, "bx-group", 4),
+        new("dependantBirthDate", Localizer["DateOfBirth"].Value, ClosedFieldKind.Date, "bx-cake", 4)
+    }, Localizer["AddPerson"].Value)' />
+</div>

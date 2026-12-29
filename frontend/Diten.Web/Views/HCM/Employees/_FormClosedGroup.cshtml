@@ -1,0 +1,19 @@
+@using Diten.Web.Models.HCM.Employees
+@model ClosedFieldGroup
+
+<div class="card">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx @Model.Icon" aria-hidden="true"></i>@Model.Title</h6>
+        <p class="card-section-desc mb-4">@Model.Description</p>
+        <div class="row g-3">
+            @foreach (var field in Model.Fields)
+            {
+                <partial name="~/Views/HCM/Employees/_FormClosedField.cshtml" model="field" />
+            }
+        </div>
+        @if (Model.AddText is not null)
+        {
+            <button type="button" class="btn btn-sm btn-label-primary mt-3" disabled><i class="bx bx-plus me-1" aria-hidden="true"></i>@Model.AddText</button>
+        }
+    </div>
+</div>

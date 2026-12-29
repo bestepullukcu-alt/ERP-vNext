@@ -5,83 +5,112 @@
 @inject IHtmlLocalizer<EmployeeDraftCreate> Localizer
 @inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
 
-<div class="row g-3">
-    <div class="col-12 col-md-6" data-field="organizationUnitId">
-        <label for="hcm-organizationUnitId" class="form-label fw-medium">@Localizer["OrganizationUnit"] <span class="text-danger">*</span></label>
-        <div class="diten-field" data-control>
-            <i class="bx bx-sitemap diten-field-icon" aria-hidden="true"></i>
-            <select id="hcm-organizationUnitId" class="select2 form-select" required>
-                <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
-            </select>
+<div class="d-flex flex-column gap-4">
+    <div class="card">
+        <div class="card-body p-4">
+            <h6 class="card-section-title mb-1"><i class="bx bx-briefcase" aria-hidden="true"></i>@Localizer["GroupRole"]</h6>
+            <p class="card-section-desc mb-4">@Localizer["GroupRoleText"]</p>
+            <div class="row g-3">
+                <div class="col-12 col-md-6" data-field="organizationUnitId">
+                    <label for="hcm-organizationUnitId" class="form-label fw-medium">@Localizer["OrganizationUnit"] <span class="text-danger">*</span></label>
+                    <div class="diten-field" data-control>
+                        <i class="bx bx-sitemap diten-field-icon" aria-hidden="true"></i>
+                        <select id="hcm-organizationUnitId" class="select2 form-select" required>
+                            <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
+                        </select>
+                    </div>
+                    <div class="invalid-feedback" id="hcm-organizationUnitId-error" data-feedback></div>
+                    <div class="form-text" data-note aria-live="polite"></div>
+                </div>
+                <div class="col-12 col-md-6" data-field="positionId">
+                    <label for="hcm-positionId" class="form-label fw-medium">@Localizer["Position"] <span class="text-danger">*</span></label>
+                    <div class="diten-field" data-control>
+                        <i class="bx bx-briefcase diten-field-icon" aria-hidden="true"></i>
+                        <select id="hcm-positionId" class="select2 form-select" required>
+                            <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
+                        </select>
+                    </div>
+                    <div class="invalid-feedback" id="hcm-positionId-error" data-feedback></div>
+                    <div class="form-text" data-note aria-live="polite"></div>
+                </div>
+                <div class="col-12">
+                    <div class="alert alert-secondary dt-inline-alert align-items-center mb-0" role="status" data-manager-box>
+                        <i class="bx bx-info-circle mt-0" aria-hidden="true"></i>
+                        <span class="text-heading" id="hcm-manager">@Localizer["ManagerAfterPosition"]</span>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="invalid-feedback" id="hcm-organizationUnitId-error" data-feedback></div>
-        <div class="form-text" data-note aria-live="polite"></div>
     </div>
-    <div class="col-12 col-md-6" data-field="positionId">
-        <label for="hcm-positionId" class="form-label fw-medium">@Localizer["Position"] <span class="text-danger">*</span></label>
-        <div class="diten-field" data-control>
-            <i class="bx bx-briefcase diten-field-icon" aria-hidden="true"></i>
-            <select id="hcm-positionId" class="select2 form-select" required>
-                <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
-            </select>
+    <div class="card">
+        <div class="card-body p-4">
+            <h6 class="card-section-title mb-1"><i class="bx bx-file" aria-hidden="true"></i>@Localizer["GroupContract"]</h6>
+            <p class="card-section-desc mb-4">@Localizer["GroupContractText"]</p>
+            <div class="row g-3">
+                <div class="col-12 col-md-6" data-field="contractType">
+                    <label for="hcm-contractType" class="form-label fw-medium">@Localizer["ContractType"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-file diten-field-icon" aria-hidden="true"></i>
+                        <select id="hcm-contractType" class="select2 form-select" required>
+                            <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
+                            <option value="indefinite">@Localizer["ContractIndefinite"]</option>
+                            <option value="fixed-term">@Localizer["ContractFixedTerm"]</option>
+                        </select>
+                    </div>
+                    <div class="invalid-feedback" id="hcm-contractType-error" data-feedback></div>
+                </div>
+                <div class="col-12 col-md-6" data-field="workMode">
+                    <label for="hcm-workMode" class="form-label fw-medium">@Localizer["WorkMode"]</label>
+                    <div class="diten-field">
+                        <i class="bx bx-time diten-field-icon" aria-hidden="true"></i>
+                        <select id="hcm-workMode" class="select2 form-select">
+                            <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
+                            <option value="full-time">@Localizer["WorkFullTime"]</option>
+                            <option value="part-time">@Localizer["WorkPartTime"]</option>
+                        </select>
+                    </div>
+                    <div class="invalid-feedback" id="hcm-workMode-error" data-feedback></div>
+                </div>
+                <div class="col-12 col-md-4 d-none" data-field="contractEndDate">
+                    <label for="hcm-contractEndDate" class="form-label fw-medium">@Localizer["ContractEndDate"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="hcm-contractEndDate" class="form-control flatpickr-date" autocomplete="off" required />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-contractEndDate-error" data-feedback></div>
+                    <div class="form-text text-heading d-none" id="hcm-contractEndDate-warning" data-warning role="status"></div>
+                </div>
+                <div class="col-12 col-md-6" data-field="probationEndDate" data-shares-row>
+                    <label for="hcm-probationEndDate" class="form-label fw-medium">@Localizer["ProbationEndDate"]</label>
+                    <div class="diten-field">
+                        <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="hcm-probationEndDate" class="form-control flatpickr-date" autocomplete="off" />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-probationEndDate-error" data-feedback></div>
+                    <div class="form-text text-heading d-none" id="hcm-probationEndDate-warning" data-warning role="status"></div>
+                </div>
+                <div class="col-12 col-md-6" data-field="firstHireDate" data-shares-row>
+                    <label for="hcm-firstHireDate" class="form-label fw-medium">@Localizer["FirstHireDate"]</label>
+                    <div class="diten-field">
+                        <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="hcm-firstHireDate" class="form-control flatpickr-date" autocomplete="off" />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-firstHireDate-error" data-feedback></div>
+                    <div class="form-text text-heading d-none" id="hcm-firstHireDate-warning" data-warning role="status"></div>
+                </div>
+            </div>
         </div>
-        <div class="invalid-feedback" id="hcm-positionId-error" data-feedback></div>
-        <div class="form-text" data-note aria-live="polite"></div>
     </div>
-    <div class="col-12">
-        <span class="form-label fw-medium d-block">@Localizer["Manager"]</span>
-        <span class="text-body" id="hcm-manager">—</span>
-    </div>
-    <div class="col-12 col-md-6" data-field="contractType">
-        <label for="hcm-contractType" class="form-label fw-medium">@Localizer["ContractType"] <span class="text-danger">*</span></label>
-        <div class="diten-field">
-            <i class="bx bx-file diten-field-icon" aria-hidden="true"></i>
-            <select id="hcm-contractType" class="form-select" required>
-                <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
-                <option value="indefinite">@Localizer["ContractIndefinite"]</option>
-                <option value="fixed-term">@Localizer["ContractFixedTerm"]</option>
-            </select>
-        </div>
-        <div class="invalid-feedback" id="hcm-contractType-error" data-feedback></div>
-    </div>
-    <div class="col-12 col-md-6 d-none" data-field="contractEndDate">
-        <label for="hcm-contractEndDate" class="form-label fw-medium">@Localizer["ContractEndDate"] <span class="text-danger">*</span></label>
-        <div class="diten-field">
-            <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
-            <input type="text" id="hcm-contractEndDate" class="form-control flatpickr-date" autocomplete="off" required />
-        </div>
-        <div class="invalid-feedback" id="hcm-contractEndDate-error" data-feedback></div>
-    </div>
-    <div class="col-12 col-md-4" data-field="workMode">
-        <label for="hcm-workMode" class="form-label fw-medium">@Localizer["WorkMode"]</label>
-        <div class="diten-field">
-            <i class="bx bx-time diten-field-icon" aria-hidden="true"></i>
-            <select id="hcm-workMode" class="form-select">
-                <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
-                <option value="full-time">@Localizer["WorkFullTime"]</option>
-                <option value="part-time">@Localizer["WorkPartTime"]</option>
-            </select>
-        </div>
-        <div class="invalid-feedback" id="hcm-workMode-error" data-feedback></div>
-    </div>
-    <div class="col-12 col-md-4" data-field="probationEndDate">
-        <label for="hcm-probationEndDate" class="form-label fw-medium">@Localizer["ProbationEndDate"]</label>
-        <div class="diten-field">
-            <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
-            <input type="text" id="hcm-probationEndDate" class="form-control flatpickr-date" autocomplete="off" />
-        </div>
-        <div class="invalid-feedback" id="hcm-probationEndDate-error" data-feedback></div>
-    </div>
-    <div class="col-12 col-md-4" data-field="firstHireDate">
-        <label for="hcm-firstHireDate" class="form-label fw-medium">@Localizer["FirstHireDate"]</label>
-        <div class="diten-field">
-            <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
-            <input type="text" id="hcm-firstHireDate" class="form-control flatpickr-date" autocomplete="off" />
-        </div>
-        <div class="invalid-feedback" id="hcm-firstHireDate-error" data-feedback></div>
-    </div>
-</div>
-<div class="d-flex justify-content-between mt-4">
-    <button type="button" class="btn btn-label-secondary" data-step-to="1"><i class="bx bx-chevron-left scaleX-n1-rtl" aria-hidden="true"></i> @Localizer["Previous"]</button>
-    <button type="button" class="btn btn-primary" data-step-to="3">@Localizer["Next"] <i class="bx bx-chevron-right scaleX-n1-rtl" aria-hidden="true"></i></button>
+    @if (Model.ShowPendingFields)
+    {
+        <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model='new ClosedFieldGroup(Localizer["GroupJobExtra"].Value, Localizer["GroupJobExtraText"].Value, "bx-list-ul", new ClosedField[]
+        {
+            new("offerDate", Localizer["OfferDate"].Value, ClosedFieldKind.Date, "bx-calendar", 4),
+            new("noticeDays", Localizer["NoticeDays"].Value, ClosedFieldKind.Text, "bx-time", 4),
+            new("grade", Localizer["Grade"].Value, ClosedFieldKind.Choice, "bx-bar-chart", 4),
+            new("workplace", Localizer["Workplace"].Value, ClosedFieldKind.Choice, "bx-map", 4),
+            new("shift", Localizer["Shift"].Value, ClosedFieldKind.Choice, "bx-time", 4),
+            new("cardNumber", Localizer["CardNumber"].Value, ClosedFieldKind.Text, "bx-id-card", 4)
+        })' />
+    }
 </div>

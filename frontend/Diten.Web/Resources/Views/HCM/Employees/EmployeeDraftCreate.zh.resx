@@ -19,9 +19,9 @@
   <data name="UnsavedChangesText" xml:space="preserve"><value>上次保存之后输入的内容将丢失。</value></data>
   <data name="UnsavedChangesConfirm" xml:space="preserve"><value>放弃更改</value></data>
   <data name="UnsavedChangesStay" xml:space="preserve"><value>留在表单</value></data>
-  <data name="StepIdentity" xml:space="preserve"><value>身份与雇佣</value></data>
-  <data name="StepPlacement" xml:space="preserve"><value>岗位与合同</value></data>
-  <data name="StepContact" xml:space="preserve"><value>个人联系方式</value></data>
+  <data name="StepIdentity" xml:space="preserve"><value>公司与人员</value></data>
+  <data name="StepPlacement" xml:space="preserve"><value>工作与合同</value></data>
+  <data name="StepContact" xml:space="preserve"><value>联系方式</value></data>
   <data name="StepReview" xml:space="preserve"><value>检查</value></data>
   <data name="Next" xml:space="preserve"><value>下一步</value></data>
   <data name="Previous" xml:space="preserve"><value>上一步</value></data>
@@ -51,19 +51,16 @@
   <data name="WorkFullTime" xml:space="preserve"><value>全职</value></data>
   <data name="WorkPartTime" xml:space="preserve"><value>兼职</value></data>
   <data name="DateOfBirthOnRecord" xml:space="preserve"><value>记录中已有</value></data>
-  <data name="NameLockedNote" xml:space="preserve"><value>姓名来自所匹配的人员，无法在此更改。</value></data>
-  <data name="PermissionRequired" xml:space="preserve"><value>需要权限 {0}。</value></data>
+  <data name="NameLockedNote" xml:space="preserve"><value>姓名来自所匹配的人员，无法在此更改。如有错误，请在检查步骤中更改相似人员的决定。</value></data>
   <data name="NeedsCompany" xml:space="preserve"><value>请先选择公司</value></data>
   <data name="NeedsUnit" xml:space="preserve"><value>请先选择部门</value></data>
   <data name="NeedsStart" xml:space="preserve"><value>请先填写入职日期</value></data>
   <data name="SelectionRemoved" xml:space="preserve"><value>所选值已不适用，已移除：{0}。</value></data>
   <data name="AssignedToSameEmail" xml:space="preserve"><value>已分配给该工作邮箱</value></data>
-  <data name="NoManager" xml:space="preserve"><value>无上级经理</value></data>
   <data name="NameUnavailable" xml:space="preserve"><value>无法读取</value></data>
   <data name="LegalEntitySearching" xml:space="preserve"><value>正在搜索…</value></data>
   <data name="LegalEntityNoMatches" xml:space="preserve"><value>没有匹配的公司</value></data>
   <data name="NotEntered" xml:space="preserve"><value>未填写</value></data>
-  <data name="SummaryTitle" xml:space="preserve"><value>已填写内容</value></data>
   <data name="MissingTitle" xml:space="preserve"><value>缺少的必填字段</value></data>
   <data name="ErrorsTitle" xml:space="preserve"><value>需要更正的值</value></data>
   <data name="ReviewReady" xml:space="preserve"><value>已就绪</value></data>
@@ -92,9 +89,8 @@
   <data name="SaveDecision" xml:space="preserve"><value>保存决定</value></data>
   <data name="ChooseCandidate" xml:space="preserve"><value>请先选择一个选项。</value></data>
   <data name="CandidateEmployee" xml:space="preserve"><value>员工记录</value></data>
-  <data name="CandidateRequest" xml:space="preserve"><value>进行中的招聘申请</value></data>
+  <data name="CandidateRequest" xml:space="preserve"><value>进行中的入职申请</value></data>
   <data name="CandidateDirectory" xml:space="preserve"><value>目录中的人员</value></data>
-  <data name="CandidateNotSelectable" xml:space="preserve"><value>有未结事项，无法选择。</value></data>
   <data name="MatchSameEmail" xml:space="preserve"><value>邮箱相同</value></data>
   <data name="MatchSameNameAndBirthDate" xml:space="preserve"><value>姓名和出生日期相同</value></data>
   <data name="MatchSameNameInDirectory" xml:space="preserve"><value>姓名相同</value></data>
@@ -132,4 +128,147 @@
   <data name="DateLetterDay" xml:space="preserve"><value>日</value></data>
   <data name="DateLetterMonth" xml:space="preserve"><value>月</value></data>
   <data name="DateLetterYear" xml:space="preserve"><value>年</value></data>
+  <data name="StepListLabel" xml:space="preserve"><value>表单步骤</value></data>
+  <data name="StepCompleted" xml:space="preserve"><value>已完成</value></data>
+  <data name="StepHasError" xml:space="preserve"><value>有需要更正的字段</value></data>
+  <data name="StepIdentityText" xml:space="preserve"><value>公司、姓名、工作邮箱</value></data>
+  <data name="StepPlacementText" xml:space="preserve"><value>部门、职位、合同</value></data>
+  <data name="StepContactText" xml:space="preserve"><value>个人邮箱、电话</value></data>
+  <data name="StepContactAddress" xml:space="preserve"><value>联系方式与地址</value></data>
+  <data name="StepContactAddressText" xml:space="preserve"><value>电话、地址、紧急情况</value></data>
+  <data name="StepPersonal" xml:space="preserve"><value>个人与敏感信息</value></data>
+  <data name="StepPersonalText" xml:space="preserve"><value>身份、健康、薪酬</value></data>
+  <data name="StepBackground" xml:space="preserve"><value>教育与经历</value></data>
+  <data name="StepBackgroundText" xml:space="preserve"><value>学校、工作、技能</value></data>
+  <data name="StepDocuments" xml:space="preserve"><value>文件</value></data>
+  <data name="StepDocumentsText" xml:space="preserve"><value>合同与证件</value></data>
+  <data name="StepReviewText" xml:space="preserve"><value>检查并发送</value></data>
+  <data name="UnreadableTitle" xml:space="preserve"><value>无法打开此草稿</value></data>
+  <data name="UnreadableWhat" xml:space="preserve"><value>无法读取已记录的出生日期、个人邮箱或手机号码。为避免显示错误信息，草稿已关闭。</value></data>
+  <data name="UnreadableDo" xml:space="preserve"><value>请取消此草稿，然后重新添加该员工。如果问题再次出现，请告知系统管理员。</value></data>
+  <data name="GroupCompany" xml:space="preserve"><value>公司与入职日期</value></data>
+  <data name="GroupCompanyText" xml:space="preserve"><value>将任职的公司和开始工作的日期。</value></data>
+  <data name="GroupPerson" xml:space="preserve"><value>人员</value></data>
+  <data name="GroupPersonText" xml:space="preserve"><value>身份证件上的姓名和工作邮箱。</value></data>
+  <data name="GroupRole" xml:space="preserve"><value>岗位</value></data>
+  <data name="GroupRoleText" xml:space="preserve"><value>部门和职位。直属经理由职位决定。</value></data>
+  <data name="GroupContract" xml:space="preserve"><value>合同</value></data>
+  <data name="GroupContractText" xml:space="preserve"><value>合同类型及日期。</value></data>
+  <data name="GroupJobExtra" xml:space="preserve"><value>其他工作信息</value></data>
+  <data name="GroupJobExtraText" xml:space="preserve"><value>职级、工作地点和班次。</value></data>
+  <data name="GroupContact" xml:space="preserve"><value>个人联系方式</value></data>
+  <data name="GroupContactText" xml:space="preserve"><value>工作之外的邮箱和电话。</value></data>
+  <data name="GroupAddress" xml:space="preserve"><value>地址</value></data>
+  <data name="GroupAddressText" xml:space="preserve"><value>居住地。</value></data>
+  <data name="GroupEmergency" xml:space="preserve"><value>紧急联系人</value></data>
+  <data name="GroupEmergencyText" xml:space="preserve"><value>紧急情况下要联系的人。</value></data>
+  <data name="GroupPersonal" xml:space="preserve"><value>个人</value></data>
+  <data name="GroupPersonalText" xml:space="preserve"><value>称谓、国籍和婚姻状况。</value></data>
+  <data name="GroupIdentity" xml:space="preserve"><value>身份证件、护照和工作许可</value></data>
+  <data name="GroupIdentityText" xml:space="preserve"><value>官方证件号码和到期日。</value></data>
+  <data name="GroupHealth" xml:space="preserve"><value>健康</value></data>
+  <data name="GroupHealthText" xml:space="preserve"><value>血型和保险。</value></data>
+  <data name="GroupPay" xml:space="preserve"><value>薪酬与银行</value></data>
+  <data name="GroupPayText" xml:space="preserve"><value>薪酬及收款账户。</value></data>
+  <data name="GroupDependants" xml:space="preserve"><value>受抚养人</value></data>
+  <data name="GroupDependantsText" xml:space="preserve"><value>配偶、子女及其他受抚养人。</value></data>
+  <data name="GroupAbout" xml:space="preserve"><value>简介</value></data>
+  <data name="GroupAboutText" xml:space="preserve"><value>用几句话介绍本人。</value></data>
+  <data name="GroupEducation" xml:space="preserve"><value>教育</value></data>
+  <data name="GroupEducationText" xml:space="preserve"><value>毕业院校。</value></data>
+  <data name="GroupPreviousJobs" xml:space="preserve"><value>以往工作</value></data>
+  <data name="GroupPreviousJobsText" xml:space="preserve"><value>以前工作过的单位。</value></data>
+  <data name="GroupSkills" xml:space="preserve"><value>技能</value></data>
+  <data name="GroupSkillsText" xml:space="preserve"><value>工作中使用的技能及水平。</value></data>
+  <data name="GroupLanguages" xml:space="preserve"><value>外语</value></data>
+  <data name="GroupLanguagesText" xml:space="preserve"><value>掌握的语言及水平。</value></data>
+  <data name="GroupCertificates" xml:space="preserve"><value>证书</value></data>
+  <data name="GroupCertificatesText" xml:space="preserve"><value>可能过期的培训与资格证明。</value></data>
+  <data name="GroupDocuments" xml:space="preserve"><value>证件与文件</value></data>
+  <data name="GroupDocumentsText" xml:space="preserve"><value>劳动合同、身份证件、毕业证书等文件。</value></data>
+  <data name="SystemUser" xml:space="preserve"><value>系统用户</value></data>
+  <data name="SeeRecords" xml:space="preserve"><value>查看记录</value></data>
+  <data name="FirstNameHint" xml:space="preserve"><value>身份证件上的名字</value></data>
+  <data name="MiddleNameHint" xml:space="preserve"><value>如有</value></data>
+  <data name="LastNameHint" xml:space="preserve"><value>身份证件上的姓</value></data>
+  <data name="WorkEmailHint" xml:space="preserve"><value>name.surname@company.com</value></data>
+  <data name="PersonalEmailHint" xml:space="preserve"><value>name@example.com</value></data>
+  <data name="MobilePhoneHint" xml:space="preserve"><value>+90 5XX XXX XX XX</value></data>
+  <data name="BirthDateRulesHidden" xml:space="preserve"><value>不显示与出生日期相关的规则。</value></data>
+  <data name="ManagerAfterPosition" xml:space="preserve"><value>选择职位后自动带出</value></data>
+  <data name="ManagerFound" xml:space="preserve"><value>直属经理：{0}。由所选职位带出。</value></data>
+  <data name="ManagerNone" xml:space="preserve"><value>该职位没有直属经理</value></data>
+  <data name="OfferDate" xml:space="preserve"><value>录用通知日期</value></data>
+  <data name="NoticeDays" xml:space="preserve"><value>通知期（天）</value></data>
+  <data name="Grade" xml:space="preserve"><value>职级</value></data>
+  <data name="Workplace" xml:space="preserve"><value>分支机构或工作地点</value></data>
+  <data name="Shift" xml:space="preserve"><value>班次</value></data>
+  <data name="CardNumber" xml:space="preserve"><value>考勤卡号</value></data>
+  <data name="Country" xml:space="preserve"><value>国家</value></data>
+  <data name="City" xml:space="preserve"><value>省市</value></data>
+  <data name="District" xml:space="preserve"><value>区县</value></data>
+  <data name="PostalCode" xml:space="preserve"><value>邮政编码</value></data>
+  <data name="AddressLine" xml:space="preserve"><value>详细地址</value></data>
+  <data name="FullName" xml:space="preserve"><value>姓名</value></data>
+  <data name="Relation" xml:space="preserve"><value>关系</value></data>
+  <data name="Telephone" xml:space="preserve"><value>电话</value></data>
+  <data name="Salutation" xml:space="preserve"><value>称谓</value></data>
+  <data name="PreferredName" xml:space="preserve"><value>常用名</value></data>
+  <data name="Nationality" xml:space="preserve"><value>国籍</value></data>
+  <data name="Gender" xml:space="preserve"><value>性别</value></data>
+  <data name="MaritalStatus" xml:space="preserve"><value>婚姻状况</value></data>
+  <data name="IdentityNumber" xml:space="preserve"><value>身份证号码</value></data>
+  <data name="PassportNumber" xml:space="preserve"><value>护照号码</value></data>
+  <data name="PassportExpiry" xml:space="preserve"><value>护照到期日</value></data>
+  <data name="WorkPermitNumber" xml:space="preserve"><value>工作许可编号</value></data>
+  <data name="WorkPermitExpiry" xml:space="preserve"><value>工作许可到期日</value></data>
+  <data name="BloodGroup" xml:space="preserve"><value>血型</value></data>
+  <data name="HealthInsurance" xml:space="preserve"><value>健康保险</value></data>
+  <data name="Salary" xml:space="preserve"><value>薪资</value></data>
+  <data name="Currency" xml:space="preserve"><value>币种</value></data>
+  <data name="PaymentMethod" xml:space="preserve"><value>支付方式</value></data>
+  <data name="BankName" xml:space="preserve"><value>开户银行</value></data>
+  <data name="Iban" xml:space="preserve"><value>IBAN</value></data>
+  <data name="CostCentre" xml:space="preserve"><value>成本中心</value></data>
+  <data name="AddPerson" xml:space="preserve"><value>添加人员</value></data>
+  <data name="Biography" xml:space="preserve"><value>个人简历</value></data>
+  <data name="School" xml:space="preserve"><value>学校</value></data>
+  <data name="FieldOfStudy" xml:space="preserve"><value>专业</value></data>
+  <data name="GraduationYear" xml:space="preserve"><value>毕业年份</value></data>
+  <data name="AddSchool" xml:space="preserve"><value>添加学校</value></data>
+  <data name="StartedOn" xml:space="preserve"><value>开始</value></data>
+  <data name="EndedOn" xml:space="preserve"><value>结束</value></data>
+  <data name="AddJob" xml:space="preserve"><value>添加工作经历</value></data>
+  <data name="Skill" xml:space="preserve"><value>技能</value></data>
+  <data name="Level" xml:space="preserve"><value>水平</value></data>
+  <data name="AddSkill" xml:space="preserve"><value>添加技能</value></data>
+  <data name="Language" xml:space="preserve"><value>语言</value></data>
+  <data name="AddLanguage" xml:space="preserve"><value>添加语言</value></data>
+  <data name="CertificateName" xml:space="preserve"><value>证书名称</value></data>
+  <data name="CertificateIssuer" xml:space="preserve"><value>颁发机构</value></data>
+  <data name="ValidUntil" xml:space="preserve"><value>有效期至</value></data>
+  <data name="AddCertificate" xml:space="preserve"><value>添加证书</value></data>
+  <data name="DocumentType" xml:space="preserve"><value>文件类型</value></data>
+  <data name="AddFile" xml:space="preserve"><value>添加文件</value></data>
+  <data name="CandidatesText" xml:space="preserve"><value>为避免同一人建立两条记录，请确认。选择一项并保存决定。</value></data>
+  <data name="DecisionAwaited" xml:space="preserve"><value>等待相似人员的决定。</value></data>
+  <data name="DecisionNeeded" xml:space="preserve"><value>需要决定</value></data>
+  <data name="BadgeEmployed" xml:space="preserve"><value>已在职</value></data>
+  <data name="BadgeOpenRequest" xml:space="preserve"><value>有进行中的申请</value></data>
+  <data name="BadgeSamePerson" xml:space="preserve"><value>同一人</value></data>
+  <data name="BadgeDifferentPerson" xml:space="preserve"><value>不同的人</value></data>
+  <data name="DecisionAlreadyEmployed" xml:space="preserve"><value>此人已在职，不会为同一人建立第二条记录。如不需要此草稿请取消；如选择有误请更改决定。</value></data>
+  <data name="DecisionOpenRequest" xml:space="preserve"><value>此人已有进行中的入职申请，不会为同一人建立第二条记录。如不需要此草稿请取消；如选择有误请更改决定。</value></data>
+  <data name="SimilarFound" xml:space="preserve"><value>有 {0} 条记录与这些信息相似。提交审批前请确认是否为同一人。</value></data>
+  <data name="SimilarFoundEmployed" xml:space="preserve"><value>有 {0} 条记录与这些信息相似，其中一人已在职。提交审批前请确认是否为同一人。</value></data>
+  <data name="WarningsTitle" xml:space="preserve"><value>请再次确认</value></data>
+  <data name="Reason_belowMinimumAge" xml:space="preserve"><value>入职当天须年满 15 周岁。</value></data>
+  <data name="Reason_notAfterStart" xml:space="preserve"><value>必须晚于开始日期。</value></data>
+  <data name="Reason_afterContractEnd" xml:space="preserve"><value>不能晚于合同结束日期。</value></data>
+  <data name="Reason_notAfterBirth" xml:space="preserve"><value>必须晚于出生日期。</value></data>
+  <data name="Reason_overOneYearAgo" xml:space="preserve"><value>早于一年前。如正确请保留。</value></data>
+  <data name="Reason_overSixMonths" xml:space="preserve"><value>距开始日期超过六个月。如正确请保留。</value></data>
+  <data name="ChoiceNoMatches" xml:space="preserve"><value>没有匹配的选项</value></data>
+  <data name="DraftSaveFailed" xml:space="preserve"><value>草稿保存失败。请重试。</value></data>
+  <data name="DraftCancelFailed" xml:space="preserve"><value>草稿取消失败。请重试。</value></data>
 </root>

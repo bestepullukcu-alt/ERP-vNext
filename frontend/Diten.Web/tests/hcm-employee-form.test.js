@@ -9,19 +9,11 @@ const read = (...p) => fs.readFileSync(path.join(webRoot, ...p), "utf8");
 const view = (name) => read("Views", "HCM", "Employees", name)
   .replace(/@\*[\s\S]*?\*@/g, "")
   .replace(/^@(using|inject|model)[^\n]*\n/gm, "");
-const markup = (draftId) => {
-  const steps = [1, 2, 3, 4].map((n) => `<div class="step" data-target="#hcm-step-${n}">`
-    + `<button type="button" class="step-trigger" id="hcm-step-${n}-trigger">${n}</button></div>`).join("");
-  return view("_Form.cshtml")
-    .replace(/^@\{[\s\S]*?\n\}\n/m, "")
-    .replace(/@\{\s*var steps[\s\S]*?@for[\s\S]*?\n {28}\}\n/, `${steps}\n`)
-    .replace(/<partial name="~\/Views\/HCM\/Employees\/(_Form\w+)\.cshtml"[^>]*\/>/g, (_, part) => view(`${part}.cshtml`))
-    .replace("@Html.AntiForgeryToken()", '<input type="hidden" name="__RequestVerificationToken" value="token-1">')
-    .replace("@Model.DraftSessionId", draftId || "")
-    .replace('@(canReadCompanies ? "true" : "false")', "true")
-    .replace(/@title/g, "title")
-    .replace(/@(?:Shared)?Localizer\["(\w+)"\]/g, "$1");
-};
+/* The form as the application draws it, with the fields that do not work yet shown ("open") or hidden ("closed"). Every
+   text of these pages is its key. A web test draws them again and fails where they differ from what is committed. */
+const fixture = (open) => fs.readFileSync(
+  path.join(webRoot, "..", "Diten.Web.Tests", "HCM", "Fixtures", `employee-form-${open ? "open" : "closed"}.html`), "utf8");
+const markup = (draftId, open = false) => fixture(open).replace('data-draft-id=""', `data-draft-id="${draftId || ""}"`);
 
 /* The product's confirmation component, run as it is written; only SweetAlert underneath it is fake. */
 const loadSharedConfirm = () => {
@@ -41,7 +33,7 @@ const resx = (language) => {
 const words = resx("tr");
 /* The words the page takes from the shared resource. */
 const sharedWords = Object.fromEntries([...read("Resources", "SharedResource.tr.resx")
-  .matchAll(/<data name="(BackToList|Loading|SelectPlaceholder)"[^>]*>\s*<value>([\s\S]*?)<\/value>/g)]
+  .matchAll(/<data name="(BackToList|Loading|SelectPlaceholder|NoViewPermission|AskManagerForPermission)"[^>]*>\s*<value>([\s\S]*?)<\/value>/g)]
   .map(([, key, text]) => [key, text]));
 
 const until = async (predicate, ms = 4000) => {
@@ -112,18 +104,19 @@ const service = (overrides = {}) => {
 
 let listeners = [];
 let navigated = [];
-const mount = async (server, { draftId = "", canReadCompanies = true, swal, language = "tr" } = {}) => {
+const mount = async (server, { draftId = "", canReadCompanies = true, swal, language = "tr", open = false } = {}) => {
   listeners.forEach(([target, type, fn]) => target.removeEventListener(type, fn));
   listeners = [];
   const add = document.addEventListener.bind(document);
   document.addEventListener = (type, fn, opts) => { listeners.push([document, type, fn]); return add(type, fn, opts); };
   document.documentElement.setAttribute("lang", language);
-  document.body.innerHTML = markup(draftId);
+  document.body.innerHTML = markup(draftId, open);
   if (!canReadCompanies) document.getElementById("hcm-employee-form-page").dataset.canReadCompanies = "false";
   window.history.replaceState(null, "", "/HCM/Employees/Create");
   window.L10n = {
     ...words, Select: sharedWords.SelectPlaceholder, BackToList: sharedWords.BackToList, Loading: sharedWords.Loading,
-    RequiredProgressText: "{0} / {1}", ValidationErrorsText: "{0}"
+    RequiredProgressText: "{0} / {1}", ValidationErrorsText: "{0}",
+    NoViewPermission: sharedWords.NoViewPermission, AskManagerForPermission: sharedWords.AskManagerForPermission
   };
   window.showToast = vi.fn();
   window.BackboneShell = { handOverToast: vi.fn() };
@@ -166,6 +159,11 @@ const type = async (name, text) => {
   await settle();
 };
 const click = async (selector) => { document.querySelector(selector).click(); await settle(); };
+const stepTo = (key) => click(`#hcm-step-${key}-trigger`);
+const atStep = () => window.HcmEmployeeForm.step();
+const reviewValue = (name) => document.getElementById(`hcm-review-${name}`).textContent;
+const noPermission = () => `${sharedWords.NoViewPermission} ${sharedWords.AskManagerForPermission}`;
+const checks = (server) => server.asked.filter((r) => r.url.endsWith("/check")).length;
 const mistype = async (name, text) => {
   const node = shownBox(name);
   node.focus();
@@ -186,7 +184,7 @@ describe("hiring form", () => {
   it("opens the last step of an empty form, lists ten missing fields as links and opens no draft (AC-18)", async () => {
     const server = service();
     const form = await mount(server);
-    await click("#hcm-step-4-trigger");
+    await click("#hcm-step-review-trigger");
     await until(() => document.querySelectorAll('[data-review="missing"] [data-goto-field]').length > 0);
 
     expect(document.querySelectorAll('[data-review="missing"] [data-goto-field]')).toHaveLength(10);
@@ -198,7 +196,7 @@ describe("hiring form", () => {
     expect(writes(server)).toHaveLength(0);
     expect(form.draftId()).toBe("");
     await click('[data-goto-field="workEmail"]');
-    expect(document.getElementById("hcm-step-1").classList.contains("active")).toBe(true);
+    expect(document.getElementById("hcm-step-person").classList.contains("active")).toBe(true);
   });
 
   it("counts 3 of 10, then 4 of 11 for a fixed term and 4 of 10 with the end date emptied (AC-19)", async () => {
@@ -224,7 +222,7 @@ describe("hiring form", () => {
     await form.save();
     expect(server.stored.draft.contractEndDate).toBeNull();
     // Going to another step changes nothing of the count: the other steps stay counted.
-    await click("#hcm-step-2-trigger");
+    await click("#hcm-step-job-trigger");
     await type("workMode", "full-time");
     expect(counter()).toBe("4 / 10");
     // The steps that are not on the screen stay counted: none of them is hidden with the class the counter skips.
@@ -244,7 +242,7 @@ describe("hiring form", () => {
     expect(Object.keys(form.changes())).toHaveLength(0);
     expect(writes(server)).toHaveLength(0);
     expect(control("legalEntityId").selectedOptions[0].textContent).toBe("Deneme A.Ş.");
-    expect(document.getElementById("hcm-manager").textContent).toBe("Deneme Yönetici");
+    expect(document.getElementById("hcm-manager").textContent).toBe(words.ManagerFound.replace("{0}", "Deneme Yönetici"));
 
     await type("legalMiddleName", "");
     await click("#hcm-form-save");
@@ -279,17 +277,17 @@ describe("hiring form", () => {
   it("saves before the last step only when something changed, and keeps the check result apart from the save message", async () => {
     const server = service({ draft: { ...FULL } });
     await mount(server, { draftId: ID });
-    await click("#hcm-step-4-trigger");
+    await click("#hcm-step-review-trigger");
     await until(() => document.getElementById("hcm-check-result").textContent === words.ReviewReady);
     expect(writes(server)).toHaveLength(0);
 
-    await click("#hcm-step-1-trigger");
+    await click("#hcm-step-person-trigger");
     await type("legalLastName", "Yeni");
-    await click("#hcm-step-4-trigger");
-    await until(() => messageKey() === "DraftSaved" && server.asked.filter((r) => r.url.endsWith("/check")).length === 2);
+    await click("#hcm-step-review-trigger");
+    await until(() => messageKey() === "DraftSaved" && checks(server) === 3);
     await settle();
     expect(document.getElementById("hcm-check-result").textContent).toBe(words.ReviewReady);
-    expect(document.querySelector('[data-summary="legalLastName"]').textContent).toBe("Yeni");
+    expect(document.getElementById("hcm-review-legalLastName").textContent).toBe("Yeni");
 
     // A save on the last step says so in the message of the form and leaves the result of the check alone.
     await type("legalLastName", "Son");
@@ -330,7 +328,8 @@ describe("hiring form", () => {
       await mount(server, { draftId: ID });
       const wrapper = document.querySelector(`[data-field="${field}"]`);
       await until(() => wrapper.querySelector("[data-note]").textContent !== "");
-      expect(wrapper.querySelector("[data-note]").textContent).toBe(words.PermissionRequired.replace("{0}", permission));
+      expect(wrapper.querySelector("[data-note]").textContent).toBe(noPermission());
+      expect(document.body.textContent).not.toContain(permission);
       expect(wrapper.querySelector("[data-control]").classList.contains("d-none")).toBe(true);
     }
 
@@ -339,7 +338,8 @@ describe("hiring form", () => {
       await mount(server, held ? { draftId: ID } : { canReadCompanies: false });
       const wrapper = document.querySelector('[data-field="legalEntityId"]');
       await until(() => wrapper.querySelector("[data-note]").textContent !== "");
-      expect(wrapper.querySelector("[data-note]").textContent).toBe(words.PermissionRequired.replace("{0}", "mdm.legal-entities.read"));
+      expect(wrapper.querySelector("[data-note]").textContent).toBe(noPermission());
+      expect(document.body.textContent).not.toContain("mdm.legal-entities.read");
       expect(wrapper.querySelector("[data-control]").classList.contains("d-none")).toBe(true);
     }
   });
@@ -368,16 +368,16 @@ describe("hiring form", () => {
     expect(control("organizationUnitId").value).toBe("");
     expect(control("positionId").value).toBe("");
     expect(document.querySelector('[data-field="organizationUnitId"] [data-note]').textContent).toContain(words.SelectionRemoved.split("{0}")[0]);
-    expect(document.getElementById("hcm-manager").textContent).not.toBe("Geç Gelen");
+    expect(document.getElementById("hcm-manager").textContent).not.toContain("Geç Gelen");
   });
 
   it("shows the manager of the position in the summary of the last step", async () => {
     await mount(service({ draft: { ...FULL } }), { draftId: ID });
-    await click("#hcm-step-4-trigger");
-    await until(() => document.querySelector('[data-summary="manager"]') !== null);
-    const row = document.querySelector('[data-summary="manager"]');
-    expect(row.textContent).toBe("Deneme Yönetici");
-    expect(row.previousElementSibling.textContent).toBe(words.Manager);
+    await click("#hcm-step-review-trigger");
+    await until(() => reviewValue("manager") !== "NotEntered");
+    expect(reviewValue("manager")).toBe("Deneme Yönetici");
+    const field = document.getElementById("hcm-review-manager").closest(".backbone-preview-field");
+    expect(field.querySelector(".backbone-preview-label").textContent).toBe("Manager");
   });
 
   it("locks what a same-person decision locks and says the birth date is on record (AC-22)", async () => {
@@ -391,9 +391,9 @@ describe("hiring form", () => {
     expect(shown("[data-birth-date-on-record]")).toBe(true);
     control("legalLastName").value = "Elle";
     expect(form.changes()).toEqual({});
-    await click("#hcm-step-4-trigger");
-    await until(() => document.querySelector('[data-summary="dateOfBirth"]') !== null);
-    expect(document.querySelector('[data-summary="dateOfBirth"]').textContent).toBe(words.DateOfBirthOnRecord);
+    await click("#hcm-step-review-trigger");
+    await until(() => reviewValue("dateOfBirth") !== "NotEntered");
+    expect(document.getElementById("hcm-review-dateOfBirth").textContent).toBe(words.DateOfBirthOnRecord);
   });
 
   it("does not send a date of birth it was not given, also when nothing locks it", async () => {
@@ -412,7 +412,7 @@ describe("hiring form", () => {
     const form = await mount(server, { draftId: ID });
     expect(control("positionId").value).toBe(POSITION);
     expect(control("positionId").selectedOptions[0].textContent).toBe(words.NameUnavailable);
-    await click("#hcm-step-4-trigger");
+    await click("#hcm-step-review-trigger");
     await settle();
     expect(form.changes()).toEqual({});
     expect(writes(server)).toHaveLength(0);
@@ -433,9 +433,9 @@ describe("hiring form", () => {
       await mount(server, { draftId: ID });
       expect(control("positionId").value).toBe(POSITION);
       expect(control("positionId").selectedOptions[0].textContent).toBe(text);
-      await click("#hcm-step-4-trigger");
-      await until(() => document.querySelector('[data-summary="positionId"]') !== null);
-      expect(document.querySelector('[data-summary="positionId"]').textContent).toBe(text);
+      await click("#hcm-step-review-trigger");
+      await until(() => reviewValue("positionId") !== "NotEntered");
+      expect(document.getElementById("hcm-review-positionId").textContent).toBe(text);
       expect(writes(server)).toHaveLength(0);
     }
   });
@@ -519,17 +519,17 @@ describe("hiring form", () => {
       }
     });
     await mount(server, { draftId: ID });
-    await click("#hcm-step-4-trigger");
+    await click("#hcm-step-review-trigger");
     await until(() => document.querySelectorAll('input[name="hcm-candidate"]').length === 4);
 
     const block = document.querySelector('[data-review="candidates"]');
     expect(block.textContent).toContain("<b>Eski</b> Çalışan");
     expect(block.querySelector("b")).toBeNull();
-    for (const text of [words.CandidateEmployee, words.StatusCancelled, words.MatchSameEmail, words.CandidateNotSelectable, words.StatusInactive, words.CandidateDifferent]) {
+    for (const text of [words.CandidateEmployee, words.StatusCancelled, words.MatchSameEmail, words.BadgeOpenRequest, words.StatusInactive, words.CandidateDifferent]) {
       expect(block.textContent).toContain(text);
     }
     expect(block.textContent).not.toMatch(/sameEmail|sameNameAndBirthDate|employee|directory|Cancelled|Inactive/);
-    expect(document.querySelector('input[value="c2"]').disabled).toBe(true);
+    expect(document.querySelector('input[value="c2"]').disabled).toBe(false);
     const region = decisionBox();
     expect(region.getAttribute("role")).toBe("status");
     expect(region.getAttribute("aria-live")).toBe("polite");
@@ -548,8 +548,8 @@ describe("hiring form", () => {
     expect(decisionBox()).toBe(region);
     expect(region.textContent.trim()).toBe(words.DecisionSaved);
     expect(messageKey()).toBe("");
-    await click("#hcm-step-1-trigger");
-    await click("#hcm-step-4-trigger");
+    await click("#hcm-step-person-trigger");
+    await click("#hcm-step-review-trigger");
     await until(() => decisionKey() === "");
 
     // The decision is made on the version that was read.
@@ -570,7 +570,7 @@ describe("hiring form", () => {
     ]) {
       const server = service({ draft: { ...FULL }, answers: (m, url) => (url.endsWith("/check") ? ok({ ...required, search }) : null) });
       await mount(server, { draftId: ID });
-      await click("#hcm-step-4-trigger");
+      await click("#hcm-step-review-trigger");
       await until(() => shown('[data-review="search"]'));
       expect(document.querySelector('[data-review="search"]').textContent).toBe(text);
       expect(shown('[data-action="decide"]')).toBe(search.state !== "limitExceeded");
@@ -603,7 +603,7 @@ describe("hiring form", () => {
       }
     });
     await mount(server, { draftId: ID });
-    await click("#hcm-step-4-trigger");
+    await click("#hcm-step-review-trigger");
     await until(() => document.querySelector('input[value=""]') !== null);
     document.querySelector('input[value=""]').checked = true;
     const button = document.querySelector('[data-action="decide"]');
@@ -636,7 +636,7 @@ describe("hiring form", () => {
       }
     });
     await mount(server, { draftId: ID });
-    await click("#hcm-step-4-trigger");
+    await click("#hcm-step-review-trigger");
     await until(() => document.querySelector('input[value=""]') !== null);
     document.querySelector('input[value=""]').checked = true;
     document.querySelector('[data-action="decide"]').click();
@@ -663,7 +663,7 @@ describe("hiring form", () => {
       }
     });
     await mount(server, { draftId: ID });
-    await click("#hcm-step-4-trigger");
+    await click("#hcm-step-review-trigger");
     await until(() => document.querySelector('input[value="c1"]') !== null);
     control("legalLastName").value = "Yazılan";
     document.querySelector('input[value="c1"]').checked = true;
@@ -685,9 +685,9 @@ describe("hiring form", () => {
     await mount(server, { draftId: ID });
     expect(shownBox("dateOfBirth").value).toBe("05.12.1990");
     expect(control("dateOfBirth").value).toBe("1990-12-05");
-    await click("#hcm-step-4-trigger");
-    await until(() => document.querySelector('[data-summary="dateOfBirth"]') !== null);
-    expect(document.querySelector('[data-summary="dateOfBirth"]').textContent).toBe(window.HcmEmployeeUi.formatDate("1990-12-05"));
+    await click("#hcm-step-review-trigger");
+    await until(() => reviewValue("dateOfBirth") !== "NotEntered");
+    expect(document.getElementById("hcm-review-dateOfBirth").textContent).toBe(window.HcmEmployeeUi.formatDate("1990-12-05"));
 
     await mistype("dateOfBirth", "07.03.1991");
     expect(shownBox("dateOfBirth").classList.contains("is-invalid")).toBe(false);
@@ -745,9 +745,9 @@ describe("hiring form", () => {
         const form = await mount(server, { draftId: ID, swal: async () => ({ isConfirmed: true, value: "Yanlış kişi" }) });
         if (failing === "PATCH") {
           await type("legalLastName", "Yeni");
-          await expect(form.save()).resolves.toBe("failed");
+          await expect(form.save()).resolves.toBe("stayed");
         } else if (failing === "decision") {
-          await click("#hcm-step-4-trigger");
+          await click("#hcm-step-review-trigger");
           await until(() => document.querySelector('input[value=""]') !== null);
           document.querySelector('input[value=""]').checked = true;
           await click('[data-action="decide"]');
@@ -761,17 +761,17 @@ describe("hiring form", () => {
     }
   });
 
-  it("offers to leave the rest for later and go to the review, on each of the first three steps", async () => {
+  it("offers to leave the rest for later and go to the review, on each step before it", async () => {
     await mount(service());
-    const buttons = [...document.querySelectorAll('#hcmEmployeeForm [data-step-to="4"][data-skip]')];
+    const buttons = [...document.querySelectorAll('#hcmEmployeeForm [data-step-move="review"][data-skip]')];
     expect(buttons.map((button) => button.textContent.trim())).toEqual(["SkipToReview"]);
-    expect(buttons[0].closest("#hcm-step-1, #hcm-step-2, #hcm-step-3, #hcm-step-4")).toBeNull();
-    await click("#hcm-step-2-trigger");
+    expect(buttons[0].closest(".bs-stepper-content > .content")).toBeNull();
+    await click("#hcm-step-job-trigger");
     expect(shown("[data-skip]")).toBe(true);
     await click("[data-skip]");
     await until(() => document.getElementById("hcm-check-result").textContent === words.ReviewNotReady);
     expect(shown("[data-skip]")).toBe(false);
-    await click("#hcm-step-1-trigger");
+    await click("#hcm-step-person-trigger");
     expect(shown("[data-skip]")).toBe(true);
   });
 
@@ -783,14 +783,18 @@ describe("hiring form", () => {
   /* A test cannot lay a page out. The theme asks 18rem of the list of a `vertical` stepper, which is more than
      its column has: the list is a column by utility classes instead. The widths are for a browser to measure. */
   it("keeps the step list inside its card: numbers at one edge, long names on a second line", () => {
-    const form = view("_Form.cshtml");
-    const classes = (pattern) => pattern.exec(form)[1].split(" ");
-    const stepper = classes(/<div id="hcm-form-stepper" class="([^"]*)"/);
-    expect(stepper).toContain("bs-stepper");
-    expect(stepper).not.toContain("vertical");
-    expect(classes(/<div class="(bs-stepper-header[^"]*)"/)).toEqual(expect.arrayContaining(["flex-column", "align-items-stretch", "gap-3", "m-0", "w-100"]));
-    expect(classes(/<button type="button" class="(step-trigger[^"]*)"/)).toEqual(expect.arrayContaining(["w-100", "justify-content-start", "text-start", "text-wrap"]));
-    expect(classes(/<span class="(bs-stepper-label[^"]*)"/)).toContain("text-wrap");
+    for (const open of [false, true]) {
+      const holder = document.createElement("div");
+      holder.innerHTML = markup("", open);
+      const stepper = holder.querySelector("#hcm-form-stepper");
+      expect(stepper.classList.contains("bs-stepper")).toBe(true);
+      expect(stepper.classList.contains("vertical")).toBe(false);
+      expect([...holder.querySelector(".bs-stepper-header").classList]).toEqual(expect.arrayContaining(["flex-lg-column", "m-0", "w-100"]));
+      for (const trigger of holder.querySelectorAll(".step-trigger")) {
+        expect([...trigger.classList]).toEqual(expect.arrayContaining(["justify-content-start", "text-start", "text-wrap"]));
+      }
+      for (const label of holder.querySelectorAll(".bs-stepper-label")) expect(label.classList.contains("text-wrap")).toBe(true);
+    }
     for (const page of ["Create.cshtml", "Edit.cshtml"]) expect(view(page)).not.toContain("assets/css/HCM/");
   });
 
@@ -807,7 +811,7 @@ describe("hiring form", () => {
       }
     });
     await mount(server, { draftId: ID });
-    await click("#hcm-step-4-trigger");
+    await click("#hcm-step-review-trigger");
     await until(() => shown('[data-review="candidates"]'));
     const block = document.querySelector('[data-review="candidates"]');
     expect(block.querySelector("[data-decision-state]").textContent).toBe(words.DecisionSamePersonState);
@@ -842,7 +846,7 @@ describe("hiring form", () => {
     const server = service({ draft: { ...FULL }, answers: (m, url) => (url.endsWith("/check") ? ok(required) : null) });
     await mount(server, { draftId: ID });
     expect(document.querySelector("[data-required-tracker]").closest("[aria-live]")?.getAttribute("aria-live")).toBe("polite");
-    await click("#hcm-step-4-trigger");
+    await click("#hcm-step-review-trigger");
     await until(() => document.querySelector('input[name="hcm-candidate"]') !== null);
     const group = document.querySelector('input[name="hcm-candidate"]').closest('[role="radiogroup"]');
     expect(document.getElementById(group?.getAttribute("aria-labelledby"))?.textContent.trim()).toBe("CandidatesTitle");
@@ -857,13 +861,14 @@ describe("hiring form", () => {
     };
     const server = service({ draft: { ...FULL }, answers: (m, url) => (url.endsWith("/check") ? ok(answer) : null) });
     await mount(server, { draftId: ID });
-    await click("#hcm-step-4-trigger");
+    await click("#hcm-step-review-trigger");
     await until(() => shown('[data-review="errors"]'));
     expect(document.querySelector('[data-review="errors"]').textContent).toContain(`${words.ContractEndDate}: ${words.Reason_beforeStart}`);
     expect(document.querySelector('[data-review="dependencies"]').textContent).toContain(`${words.Dependency_timeZone}: ${words.CheckUnreachable}`);
     // An unread check is not the reader's own mistake, and it is said so: not as an error answer is.
     expect(document.querySelector('[data-review="dependencies"]').textContent).not.toContain(words.DependencyUnavailable);
-    expect(document.querySelector('[data-review="dependencies"]').textContent).toContain(words.PermissionRequired.replace("{0}", "platform.positions.read"));
+    expect(document.querySelector('[data-review="dependencies"]').textContent).toContain(noPermission());
+    expect(document.body.textContent).not.toContain("platform.positions.read");
   });
 
   describe("error text (Ek-7)", () => {
@@ -891,7 +896,7 @@ describe("hiring form", () => {
             await type("legalLastName", "Yazılan");
             await click("#hcm-form-save");
           } else if (context === "decision") {
-            await click("#hcm-step-4-trigger");
+            await click("#hcm-step-review-trigger");
             await until(() => document.querySelector('input[value="c1"]') !== null);
             document.querySelector('input[value="c1"]').checked = true;
             await click('[data-action="decide"]');
@@ -923,7 +928,7 @@ describe("hiring form", () => {
         }
       });
       await mount(server, { draftId: ID });
-      await click("#hcm-step-4-trigger");
+      await click("#hcm-step-review-trigger");
       await until(() => document.querySelector('input[value="c3"]') !== null);
       document.querySelector('input[value="c1"]').checked = true;
       await click('[data-action="decide"]');
@@ -953,32 +958,34 @@ describe("hiring form", () => {
   });
 
   it("does not call a draft ready while its changes could not be saved", async () => {
-    const server = service({ draft: { ...FULL }, answers: (method) => (method === "PATCH" ? failed(503) : null) });
+    const server = service({ draft: { ...FULL }, answers: (method) => (method === "PATCH" ? failed(400, "HCM_VALIDATION") : null) });
     await mount(server, { draftId: ID });
     await type("legalLastName", "Yeni");
-    await click("#hcm-step-4-trigger");
-    await until(() => server.asked.some((r) => r.url.endsWith("/check")));
+    await stepTo("review");
+    await until(() => checks(server) === 2);
     await settle();
+    expect(atStep()).toBe("review");
     expect(document.getElementById("hcm-check-result").textContent).toBe(words.ReviewNotReady);
   });
 
   it("does not let the answer of an older check replace the newer one", async () => {
     let late;
-    let checks = 0;
+    let readings = 0;
     const server = service({
       draft: { ...FULL },
       answers: (method, url) => {
         if (!url.endsWith("/check")) return null;
-        checks += 1;
-        return checks === 1 ? new Promise((resolve) => { late = resolve; }) : ok({ ...ready, ready: false });
+        readings += 1;
+        if (readings === 1) return ok(ready);
+        return readings === 2 ? new Promise((resolve) => { late = resolve; }) : ok({ ...ready, ready: false });
       }
     });
     await mount(server, { draftId: ID });
-    await click("#hcm-step-4-trigger");
-    await until(() => checks === 1);
-    await click("#hcm-step-1-trigger");
-    await click("#hcm-step-4-trigger");
-    await until(() => checks === 2);
+    await click("#hcm-step-review-trigger");
+    await until(() => readings === 2);
+    await click("#hcm-step-person-trigger");
+    await click("#hcm-step-review-trigger");
+    await until(() => readings === 3);
     await settle();
     late(ok(ready));
     await settle();
@@ -1013,7 +1020,7 @@ describe("hiring form", () => {
     await until(() => control("organizationUnitId").value === "");
     await settle();
     expect(control("positionId").value).toBe("");
-    expect(document.getElementById("hcm-manager").textContent).not.toBe("Deneme Yönetici");
+    expect(document.getElementById("hcm-manager").textContent).not.toContain("Deneme Yönetici");
   });
 
   it("keeps what is typed while a save is on its way", async () => {
@@ -1078,17 +1085,23 @@ describe("hiring form", () => {
     expect(server.asked.filter((r) => r.url.endsWith("/cancel"))[0].headers["If-Match"]).toBe("\"1\"");
   });
 
-  it("holds the four step sections and their headings in the form view itself, as the profile does (compact form)", () => {
+  it("holds the step sections and their headings in the form view itself, as the profile does (compact form)", () => {
     // The page rule reads each view's own text: a heading that moves into a part is not seen.
     const headings = (file) => [...read("Views", "HCM", "Employees", file).matchAll(/<section\b[\s\S]*?<\/section>/g)]
       .map(([block]) => /<h[1-6][^>]*>\s*(?:<i [^>]*><\/i>)?\s*@Localizer\["(\w+)"\]\s*<\/h[1-6]>/.exec(block)?.[1]);
-    expect(headings("_Form.cshtml")).toEqual(["StepIdentity", "StepPlacement", "StepContact", "StepReview"]);
+    expect(headings("_Form.cshtml")).toEqual(["StepIdentity", "StepPlacement", "StepContactAddress", "StepPersonal",
+      "StepBackground", "StepDocuments", "StepReview"]);
     expect(headings("Details.cshtml")).toEqual(["TabGeneral", "TabEmployment", "TabContact", "TabHistory"]);
-    const form = read("Views", "HCM", "Employees", "_Form.cshtml");
-    [["StepIdentity", "_FormStepPerson"], ["StepPlacement", "_FormStepJob"], ["StepContact", "_FormStepContact"], ["StepReview", "_FormStepReview"]]
-      .forEach(([key, part], index) => expect(form).toMatch(new RegExp(
-        `id="hcm-step-${index + 1}" class="content"[^>]*>\\s*<section>\\s*<h6 class="card-section-title mb-4"><i class="bx bx-[a-z-]+" aria-hidden="true"></i>@Localizer\\["${key}"\\]</h6>\\s*`
-        + `<partial name="~/Views/HCM/Employees/${part}\\.cshtml"`)));
+    for (const [open, expected] of [
+      [false, ["StepIdentity", "StepPlacement", "StepContact", "StepReview"]],
+      [true, ["StepIdentity", "StepPlacement", "StepContactAddress", "StepPersonal", "StepBackground", "StepDocuments", "StepReview"]]
+    ]) {
+      const holder = document.createElement("div");
+      holder.innerHTML = markup("", open);
+      const panes = [...holder.querySelectorAll(".bs-stepper-content > .content")];
+      // A step's heading is for the screen reader: the step list shows the name, the cards show their own titles.
+      expect(panes.map((pane) => pane.querySelector("section > h5.card-section-title.visually-hidden").textContent)).toEqual(expected);
+    }
   });
 
   it("asks before leaving only when something would be lost", async () => {
@@ -1146,16 +1159,19 @@ describe("hiring form", () => {
   });
 
   it("writes no sentence of its own into the views or the script (AC-25)", () => {
-    const known = new Set([...Object.keys(words), ...Object.keys(sharedWords), "title", "—", "*"]);
-    const holder = document.createElement("div");
-    holder.innerHTML = markup("");
-    const walker = document.createTreeWalker(holder, NodeFilter.SHOW_TEXT);
-    const written = [];
-    while (walker.nextNode()) {
-      const text = walker.currentNode.textContent.trim();
-      if (text && !/^\d+$/.test(text) && !known.has(text)) written.push(text);
+    // The pages are drawn with every text replaced by its key, so anything that is not a key was written by hand.
+    const known = new Set([...Object.keys(words), ...Object.keys(sharedWords), "—", "*"]);
+    for (const open of [false, true]) {
+      const holder = document.createElement("div");
+      holder.innerHTML = markup("", open);
+      const walker = document.createTreeWalker(holder, NodeFilter.SHOW_TEXT);
+      const written = [];
+      while (walker.nextNode()) {
+        const text = walker.currentNode.textContent.trim();
+        if (text && !/^\d+$/.test(text) && !known.has(text)) written.push(text);
+      }
+      expect(written).toEqual([]);
     }
-    expect(written).toEqual([]);
     expect(read("wwwroot", "assets", "js", "HCM", "Employees", "form.js")).not.toMatch(/textContent = '[A-Za-zÇĞİÖŞÜçğıöşü]{3,}/);
   });
 });
@@ -1199,7 +1215,7 @@ describe("hiring form: what is said, and where", () => {
       answers: (method, url) => (url.endsWith("/check") ? ok({ ...ready, ready: errors.length === 0, errors }) : null)
     });
     await mount(server, { draftId: ID });
-    await click("#hcm-step-4-trigger");
+    await click("#hcm-step-review-trigger");
     await until(() => said("contractEndDate") === words.Reason_afterStart);
     expect(shownBox("contractEndDate").classList.contains("is-invalid")).toBe(true);
 
@@ -1208,7 +1224,7 @@ describe("hiring form: what is said, and where", () => {
     expect(said("contractEndDate")).toBe(words.Reason_afterStart);
 
     errors = [];
-    await click("#hcm-step-4-trigger");
+    await click("#hcm-step-review-trigger");
     await until(() => said("contractEndDate") === "");
     expect(shownBox("contractEndDate").classList.contains("is-invalid")).toBe(false);
   });
@@ -1227,7 +1243,7 @@ describe("hiring form: what is said, and where", () => {
     await mount(server, { draftId: ID });
     await type("legalLastName", "Yeni");
     await click("#hcm-form-save");
-    expect(window.showToast).toHaveBeenLastCalledWith(words.DependencyUnavailable, "error");
+    expect(window.showToast).toHaveBeenLastCalledWith(words.DraftSaveFailed, "error");
 
     window.showToast.mockClear();
     status = 403;
@@ -1299,9 +1315,10 @@ describe("hiring form: what is said, and where", () => {
     const form = read("Views", "HCM", "Employees", "_Form.cshtml");
     expect(form).not.toContain('href="/HCM/Employees"');
     expect([...form.matchAll(/<a asp-controller="Employees" asp-action="Index"/g)]).toHaveLength(4);
-    const review = read("Views", "HCM", "Employees", "_FormStepReview.cshtml");
-    const titles = [...`${form}${review}`.matchAll(/<h6\b[^>]*>/g)].map((m) => m[0]);
-    expect(titles).toHaveLength(9);
+    const parts = ["_FormStepPerson", "_FormStepJob", "_FormStepContact", "_FormStepReview", "_FormClosedGroup"]
+      .map((part) => read("Views", "HCM", "Employees", `${part}.cshtml`)).join("");
+    const titles = [...parts.matchAll(/<h6\b[^>]*>/g)].map((m) => m[0]);
+    expect(titles).toHaveLength(11);
     for (const title of titles) expect(title).toContain("card-section-title");
     expect(form).toMatch(/id="hcm-form-loading" class="card p-4 mb-4 d-none" role="status">\s*<span class="visually-hidden">/);
     expect(form).toContain("shimmer skeleton-row");
@@ -1422,7 +1439,7 @@ describe("hiring form: a refused date, a list that could not be read and a save 
         ? ok({ ...ready, ready: false, errors: [{ field: "contractEndDate", reason: "afterStart" }] }) : null)
     });
     const form = await mount(server, { draftId: ID });
-    await click("#hcm-step-4-trigger");
+    await click("#hcm-step-review-trigger");
     await until(() => said("contractEndDate") === words.Reason_afterStart);
 
     await mistype("contractEndDate", "abc");
@@ -1492,7 +1509,7 @@ describe("hiring form: a refused date, a list that could not be read and a save 
     expect(messageKey()).toBe("");
   });
 
-  it.each(["#hcm-step-4-trigger", "#hcm-step-2-trigger"])("takes the old red message away when the date is put back and a step is opened (%s)", async (step) => {
+  it.each(["#hcm-step-review-trigger", "#hcm-step-job-trigger"])("takes the old red message away when the date is put back and a step is opened (%s)", async (step) => {
     const server = service({ draft: { ...FULL } });
     await mount(server, { draftId: ID });
     await mistype("dateOfBirth", "31.02.abc");
@@ -1512,7 +1529,7 @@ describe("hiring form: a refused date, a list that could not be read and a save 
     await mistype("dateOfBirth", "31.02.abc");
     await click("#hcm-form-save");
 
-    await click("#hcm-step-4-trigger");
+    await click("#hcm-step-review-trigger");
 
     expect(messageKey()).toBe("ValidationFailed");
   });
@@ -1525,7 +1542,7 @@ describe("hiring form: a refused date, a list that could not be read and a save 
     expect(messageKey()).toBe("DependencyUnavailable");
 
     await type("legalLastName", FULL.legalLastName);
-    await click("#hcm-step-4-trigger");
+    await click("#hcm-step-review-trigger");
 
     expect(messageKey()).toBe("DependencyUnavailable");
   });
@@ -1539,7 +1556,7 @@ describe("hiring form: a refused date, a list that could not be read and a save 
 
     await mistype("dateOfBirth", "");
     expect(messageKey()).toBe("ValidationFailed");
-    await click("#hcm-step-4-trigger");
+    await click("#hcm-step-review-trigger");
 
     expect(messageKey()).toBe("");
     expect(writes(server)).toHaveLength(0);
@@ -1675,10 +1692,418 @@ describe("hiring form: a refused date, a list that could not be read and a save 
     const lists = { units: { state: "ok", items: [{ id: UNIT, name: "Üretim" }] }, positions: { state: "ok", items: [{ id: POSITION, name: "Uzman" }] } };
     const answers = (method, url) => (url.endsWith("/options") ? ok({ ...lists, manager: { state: "none" } }) : null);
     await mount(service({ draft: { ...FULL, positionId: null }, answers }), { draftId: ID });
-    expect(document.getElementById("hcm-manager").textContent).toBe("—");
+    expect(document.getElementById("hcm-manager").textContent).toBe(words.ManagerAfterPosition);
 
     await type("positionId", POSITION);
 
-    expect(document.getElementById("hcm-manager").textContent).toBe(words.NoManager);
+    expect(document.getElementById("hcm-manager").textContent).toBe(words.ManagerNone);
+  });
+});
+
+/* MOD-0251 DL-10, the form: the steps and their counts, saving on a step change, what is said where, the similar-person
+   warning, the closed fields and the cancellation window. */
+describe("hiring form: its steps, its warnings and its cancellation (DL-10)", () => {
+  const badgeOf = (key) => document.querySelector(`[data-required-section-badge="${key}"]`).textContent;
+  const marks = () => [...document.querySelectorAll('[data-step-status="review"]')];
+  const warning = () => document.querySelector("[data-similar-warning]");
+  const next = () => click('[data-step-move="next"]');
+  const previous = () => click('[data-step-move="previous"]');
+  // Seen by the reader: nothing around it is put away.
+  const inSight = (node) => {
+    for (let at = node; at && at.id !== "hcm-employee-form-page"; at = at.parentElement) {
+      if (at.classList.contains("d-none") || at.hidden) return false;
+    }
+    return !!node;
+  };
+
+  it("counts each step's required fields, adds the end date of a fixed term and counts a refused field (AC-26)", async () => {
+    await mount(service());
+    expect([badgeOf("person"), badgeOf("job"), badgeOf("contact")]).toEqual(["0 / 7", "0 / 3", ""]);
+    for (const [name, text] of [["legalEntityId", COMPANY], ["plannedStartDate", "2027-03-01"], ["workerType", "permanent"],
+      ["legalFirstName", "Yapay"], ["legalLastName", "Aday"], ["dateOfBirth", "1990-12-05"], ["workEmail", "is@example.test"]]) {
+      await type(name, text);
+    }
+    expect([badgeOf("person"), badgeOf("job")]).toEqual(["7 / 7", "0 / 3"]);
+    await type("contractType", "fixed-term");
+    expect(badgeOf("job")).toBe("1 / 4");
+    await type("contractEndDate", "2027-12-31");
+    expect(badgeOf("job")).toBe("2 / 4");
+
+    const errorMark = () => document.querySelector('.bs-stepper-circle [data-required-section-error="person"]');
+    expect(errorMark().classList.contains("d-none")).toBe(true);
+    await type("workEmail", "bozuk");
+    expect(badgeOf("person")).toBe("1");
+    expect(errorMark().classList.contains("d-none")).toBe(false);
+  });
+
+  it("saves what changed at every step change, and asks nothing where nothing changed (AC-103)", async () => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+    for (const key of ["job", "contact", "review", "person"]) {
+      await stepTo(key);
+      expect(atStep()).toBe(key);
+    }
+    expect(writes(server)).toHaveLength(0);
+
+    await type("legalLastName", "Bir");
+    await next();
+    expect([atStep(), server.stored.draft.legalLastName]).toEqual(["job", "Bir"]);
+    await type("workMode", "full-time");
+    await next();
+    expect([atStep(), server.stored.draft.workMode]).toEqual(["contact", "full-time"]);
+    await type("personalEmail", "yeni@example.test");
+    await next();
+    expect([atStep(), server.stored.draft.personalEmail]).toEqual(["review", "yeni@example.test"]);
+    await previous();
+    expect(atStep()).toBe("contact");
+    await type("mobilePhone", "+1 555.123.4567");
+    await previous();
+    expect([atStep(), server.stored.draft.mobilePhone]).toEqual(["job", "+1 555.123.4567"]);
+    expect(control("mobilePhone").value).toBe("+1 555.123.4567");
+    expect(writes(server)).toHaveLength(4);
+    // A step change says the sentence on the page and gives no notification.
+    expect(window.showToast).not.toHaveBeenCalled();
+  });
+
+  it("opens no draft on a form nobody typed into, whatever steps are opened (AC-103)", async () => {
+    const server = service();
+    await mount(server);
+    for (const key of ["job", "contact", "review", "person"]) await stepTo(key);
+    await next();
+    expect(atStep()).toBe("job");
+    expect(writes(server)).toHaveLength(0);
+  });
+
+  it.each([400, 409, 422])("opens the next step over a refusal the reader can put right (%i), and keeps what was typed", async (status) => {
+    const server = service({ draft: { ...FULL }, answers: (method) => (method === "PATCH" ? failed(status, "HCM_VALIDATION") : null) });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Yazılan");
+    await next();
+    expect(atStep()).toBe("job");
+    expect(control("legalLastName").value).toBe("Yazılan");
+    expect(messageKey()).not.toBe("");
+    expect(window.showToast).not.toHaveBeenCalled();
+  });
+
+  it.each([[500, true], [0, true], [503, true], [401, false], [403, false], [404, false]])(
+    "keeps the reader on the step after %i, with what was typed (notification: %s)", async (status, told) => {
+      const server = service({
+        draft: { ...FULL },
+        answers: (method) => {
+          if (method !== "PATCH") return null;
+          return status === 0 ? Promise.reject(new TypeError("offline")) : failed(status);
+        }
+      });
+      await mount(server, { draftId: ID });
+      await type("legalLastName", "Yazılan");
+      await next();
+      expect(atStep()).toBe("person");
+      expect(document.getElementById("hcm-step-person").classList.contains("active")).toBe(true);
+      expect(control("legalLastName").value).toBe("Yazılan");
+      expect(messageKey()).not.toBe("");
+      expect(window.showToast.mock.calls).toEqual(told ? [[words.DraftSaveFailed, "error"]] : []);
+    });
+
+  it("takes quick step changes one after another, each saved once", async () => {
+    let release;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url, body, stored) => (method === "PATCH" && !release
+        ? new Promise((resolve) => { release = () => resolve(ok({ ...stored.draft, ...body, version: 2, eTag: "\"2\"" })); })
+        : null)
+    });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Hızlı");
+    for (let i = 0; i < 3; i += 1) document.querySelector('[data-step-move="next"]').click();
+    await until(() => !!release);
+    expect(atStep()).toBe("person");
+    release();
+    await until(() => atStep() === "review");
+    await settle();
+    expect(writes(server)).toHaveLength(1);
+  });
+
+  it("makes all six choice boxes the same widget and says the two manager sentences apart (AC-103)", async () => {
+    await mount(service());
+    for (const name of ["legalEntityId", "workerType", "organizationUnitId", "positionId", "contractType", "workMode"]) {
+      expect(window.jQuery(control(name)).data("select2"), name).toBeTruthy();
+      const box = document.querySelector(`[data-field="${name}"] .select2-selection`);
+      const names = box.getAttribute("aria-labelledby").split(" ");
+      expect(document.getElementById(names[0]).getAttribute("for"), name).toBe(`hcm-${name}`);
+    }
+    expect(words.ManagerAfterPosition).not.toBe(words.ManagerNone);
+  });
+
+  it("says the same after the save button and after a step change while a date stands refused", async () => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+    await mistype("dateOfBirth", "31.02.abc");
+    await stepTo("job");
+    expect(atStep()).toBe("job");
+    expect(messageKey()).toBe("ValidationFailed");
+    await click("#hcm-form-save");
+    expect(messageKey()).toBe("ValidationFailed");
+    expect(window.showToast).not.toHaveBeenCalled();
+  });
+
+  it("puts the message directly above the step's content, and the two arrows side by side on a phone", () => {
+    for (const open of [false, true]) {
+      const holder = document.createElement("div");
+      holder.innerHTML = markup("", open);
+      const content = holder.querySelector(".bs-stepper-content");
+      expect(content.previousElementSibling.id).toBe("hcm-form-message");
+      const back = holder.querySelector('[data-step-move="previous"]');
+      const forward = holder.querySelector('.bs-stepper [data-step-move="next"]');
+      const skip = holder.querySelector("[data-skip]").parentElement;
+      expect(back.parentElement).toBe(forward.parentElement);
+      // Below the medium width the shortcut takes a whole line after the two arrows.
+      expect([...skip.classList]).toEqual(expect.arrayContaining(["col-12", "col-md-auto", "order-3", "order-md-2"]));
+      expect([...back.classList]).toContain("order-1");
+      expect([...forward.classList]).toEqual(expect.arrayContaining(["order-2", "ms-auto"]));
+    }
+  });
+
+  it("marks a value the check refuses under its field and counts it, and only says a warning (AC-106)", async () => {
+    const answer = {
+      ...ready, ready: false,
+      errors: [{ field: "workEmail", step: 1, reason: "notReferenceable" }],
+      warnings: [{ field: "probationEndDate", step: 2, reason: "overSixMonths" }]
+    };
+    const server = service({ draft: { ...FULL }, answers: (m, url) => (url.endsWith("/check") ? ok(answer) : null) });
+    await mount(server, { draftId: ID });
+    const feedback = document.querySelector('[data-field="workEmail"] [data-feedback]');
+    expect(feedback.textContent).toBe(words.Reason_notReferenceable);
+    expect(control("workEmail").classList.contains("is-invalid")).toBe(true);
+    expect(badgeOf("person")).toBe("1");
+
+    const line = document.getElementById("hcm-probationEndDate-warning");
+    expect(line.textContent).toBe(words.Reason_overSixMonths);
+    expect(inSight(line)).toBe(true);
+    expect(shownBox("probationEndDate").classList.contains("is-invalid")).toBe(false);
+    expect(badgeOf("job")).toBe("4 / 4");
+    await stepTo("review");
+    expect(document.querySelector('[data-review="warnings"]').textContent).toContain(`${words.ProbationEndDate}: ${words.Reason_overSixMonths}`);
+    await type("legalLastName", "Uyarıyla");
+    await click("#hcm-form-save");
+    expect(server.stored.draft.legalLastName).toBe("Uyarıyla");
+    // A value typed since the check is not spoken for.
+    await type("probationEndDate", "2027-06-01");
+    expect(line.classList.contains("d-none")).toBe(true);
+  });
+
+  it("counts a date the check refuses in its step's badge (AC-106)", async () => {
+    const answer = { ...ready, ready: false, errors: [{ field: "contractEndDate", step: 2, reason: "notAfterStart" }] };
+    await mount(service({ draft: { ...FULL }, answers: (m, url) => (url.endsWith("/check") ? ok(answer) : null) }), { draftId: ID });
+    expect(badgeOf("job")).toBe("1");
+  });
+
+  it.each([true, false])("says that rules on an unseen date of birth are not shown, only when so (%s)", async (hidden) => {
+    const answer = { ...ready, ready: true, birthDateRulesHidden: hidden };
+    const server = service({
+      draft: { ...FULL, dateOfBirth: null, dateOfBirthOnRecord: true },
+      answers: (m, url) => (url.endsWith("/check") ? ok(answer) : null)
+    });
+    await mount(server, { draftId: ID });
+    const byField = document.querySelector("[data-birth-rules-hidden]");
+    expect(byField.textContent.trim()).toBe("BirthDateRulesHidden");
+    expect(inSight(byField)).toBe(hidden);
+    await stepTo("review");
+    expect(inSight(document.querySelector('[data-review="birth-rules"]'))).toBe(hidden);
+    expect(document.getElementById("hcm-check-result").dataset.ready).toBe("true");
+  });
+
+  const candidate = (key, selectable, type = "employee") => ({
+    key, type, fullName: `Aday ${key}`, employeeNumber: null, organizationUnit: { state: "none" }, status: "Active",
+    reasons: ["sameEmail"], selectable
+  });
+
+  it("warns on the first step as the draft opens, until the decision is made (AC-107)", async () => {
+    let decided = false;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url, body, stored) => {
+        if (url.endsWith("/check")) {
+          return ok({ ...ready, ready: decided, candidates: [candidate("c1", true)],
+            decision: decided ? { state: "differentPerson" } : { state: "required" } });
+        }
+        if (!url.endsWith("/similar-person-decision")) return null;
+        decided = true;
+        return ok({ draft: stored.draft, candidates: null });
+      }
+    });
+    await mount(server, { draftId: ID });
+    expect(writes(server)).toHaveLength(0);
+    expect(inSight(warning())).toBe(true);
+    expect(warning().textContent).toContain(words.SimilarFound.replace("{0}", "1"));
+    expect(warning().querySelector(".alert").classList.contains("alert-warning")).toBe(true);
+    expect(marks().map((mark) => mark.textContent)).toEqual([words.DecisionNeeded, words.DecisionNeeded]);
+
+    await click('[data-similar-warning] [data-step-move="review"]');
+    expect(atStep()).toBe("review");
+    await click('input[value=""]');
+    await click('[data-action="decide"]');
+    await until(() => decisionKey() === "DecisionSaved");
+    expect(inSight(warning())).toBe(false);
+    expect(marks().every((mark) => mark.classList.contains("d-none"))).toBe(true);
+  });
+
+  it.each([
+    ["samePersonAlreadyEmployed", "employee", "DecisionAlreadyEmployed", "BadgeEmployed"],
+    ["samePersonOpenRequest", "request", "DecisionOpenRequest", "BadgeOpenRequest"]
+  ])("keeps a red warning for %s and still offers the other choice (AC-107)", async (decision, kind, sentence, badge) => {
+    const answer = { ...ready, ready: false, candidates: [], decision: { state: decision, candidateKey: "gone" } };
+    await mount(service({ draft: { ...FULL }, answers: (m, url) => (url.endsWith("/check") ? ok(answer) : null) }), { draftId: ID });
+    expect(warning().querySelector(".alert").classList.contains("alert-danger")).toBe(true);
+    expect(warning().textContent).toContain(words[sentence]);
+    expect(marks()[0].textContent).toBe(words[badge]);
+    await stepTo("review");
+    expect(document.querySelector('input[name="hcm-candidate"][value=""]')).not.toBeNull();
+    expect(document.querySelector("[data-decision-state]").textContent).toBe(words[sentence]);
+    expect(kind).toBeTruthy();
+  });
+
+  it("says nothing about similar people where the search could not be made", async () => {
+    const answer = { ...ready, ready: false, candidates: [candidate("c1", true)], decision: { state: "required" }, search: { state: "temporary" } };
+    await mount(service({ draft: { ...FULL }, answers: (m, url) => (url.endsWith("/check") ? ok(answer) : null) }), { draftId: ID });
+    expect(inSight(warning())).toBe(false);
+  });
+
+  it("reads the check again after the work e-mail is saved (AC-107)", async () => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+    expect(checks(server)).toBe(1);
+    await type("workEmail", "baska@example.test");
+    await click("#hcm-form-save");
+    await until(() => checks(server) === 2);
+  });
+
+  it("keeps a mark that was not saved over a step change, calls nothing ready and asks before leaving (AC-111)", async () => {
+    const answer = { ...ready, ready: true, candidates: [candidate("c1", true)], decision: { state: "differentPerson" } };
+    const server = service({ draft: { ...FULL }, answers: (m, url) => (url.endsWith("/check") ? ok(answer) : null) });
+    await mount(server, { draftId: ID, swal: async () => ({ isConfirmed: false }) });
+    await stepTo("review");
+    expect(document.getElementById("hcm-check-result").textContent).toBe(words.ReviewReady);
+    await click('input[value="c1"]');
+    expect(document.getElementById("hcm-check-result").textContent).toBe(words.ReviewNotReady);
+    expect(inSight(document.querySelector('[data-review="decision"]'))).toBe(true);
+    await stepTo("person");
+    await stepTo("review");
+    expect(document.querySelector('input[value="c1"]').checked).toBe(true);
+    expect(document.querySelector('input[value="c1"]').closest(".custom-option").classList.contains("checked")).toBe(true);
+    expect(document.getElementById("hcm-check-result").textContent).toBe(words.ReviewNotReady);
+    await click("#hcm-form-leave");
+    expect(window.Swal.fire).toHaveBeenCalledTimes(1);
+    expect(navigated).toEqual([]);
+  });
+
+  it("asks for no closed field, saves none and counts none (AC-102)", async () => {
+    const server = service();
+    await mount(server, { open: true });
+    const closed = [...document.querySelectorAll("[data-closed-field] input, [data-closed-field] select, [data-closed-field] textarea")];
+    expect(closed).toHaveLength(53);
+    expect(closed.every((field) => field.disabled && !field.required && !field.name && !field.value)).toBe(true);
+    expect(counter()).toBe("0 / 10");
+    await type("legalFirstName", "Yapay");
+    await click("#hcm-form-save");
+    await stepTo("personal");
+    await next();
+    await next();
+    await next();
+    expect(atStep()).toBe("review");
+    // What a draft holds, and what the request says about itself; nothing named after a closed field.
+    for (const request of writes(server)) {
+      expect(Object.keys(request.body).filter((key) => !(key in FULL) && !["idempotencyKey", "sourceContext"].includes(key))).toEqual([]);
+    }
+    expect(document.querySelector("#hcm-summary").innerHTML).not.toContain("hcm-x-");
+    expect(server.asked.filter((r) => /systemUser|grade|country|skill|documentType/.test(r.url))).toEqual([]);
+    expect(closed.every((field) => field.disabled)).toBe(true);
+  });
+
+  it("draws a value as text, never as markup, in the review (Ek-4)", async () => {
+    await mount(service({ draft: { ...FULL, legalFirstName: "<img src=x>" } }), { draftId: ID });
+    await stepTo("review");
+    expect(reviewValue("legalFirstName")).toBe("<img src=x>");
+    expect(document.querySelector("#hcm-summary img")).toBeNull();
+  });
+
+  it("draws the step list and the review cards with the shared parts, none written by hand (Ek-4)", () => {
+    const views = fs.readdirSync(path.join(webRoot, "Views", "HCM", "Employees")).filter((name) => name.startsWith("_Form"));
+    for (const name of views) {
+      const text = read("Views", "HCM", "Employees", name);
+      expect([name, /bs-stepper-header|backbone-preview-field|style="/.test(text)]).toEqual([name, false]);
+    }
+    expect(read("Views", "HCM", "Employees", "_Form.cshtml")).toContain("Components/Wizard/_StepList.cshtml");
+    expect(read("Views", "HCM", "Employees", "_FormStepReview.cshtml")).toContain("Components/PreviewField/_PreviewCard.cshtml");
+  });
+
+  it("goes from a review card back to its step", async () => {
+    await mount(service({ draft: { ...FULL } }), { draftId: ID });
+    await stepTo("review");
+    await click("#hcm-review-fix-job");
+    expect(atStep()).toBe("job");
+  });
+
+  it("keeps the reason of a cancellation that failed, and forgets it once one succeeds (AC-105)", async () => {
+    let status = 409;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url) => {
+        if (!url.endsWith("/cancel")) return null;
+        return status === 200 ? ok({ requestStatus: "Cancelled" }) : failed(status);
+      }
+    });
+    const boxes = [];
+    let reason = "Yanlış kişi";
+    await mount(server, {
+      draftId: ID,
+      swal: async (given) => {
+        const popup = document.createElement("div");
+        popup.appendChild(document.createElement("textarea"));
+        given.didOpen?.(popup);
+        boxes.push(popup.querySelector("textarea").value);
+        return { isConfirmed: true, value: reason };
+      }
+    });
+    const cancel = () => click('#hcm-form-actions [data-action="cancel-draft"]');
+    await cancel();
+    expect(window.showToast).not.toHaveBeenCalled();
+    expect(messageKey()).toBe("ConflictReload");
+    status = 500;
+    await cancel();
+    expect(window.showToast.mock.calls).toEqual([[words.DraftCancelFailed, "error"]]);
+    for (const refusedStatus of [401, 403]) {
+      window.showToast.mockClear();
+      status = refusedStatus;
+      await cancel();
+      expect(window.showToast).not.toHaveBeenCalled();
+      expect(messageKey()).not.toBe("");
+    }
+    status = 200;
+    await cancel();
+    await until(() => navigated.length === 1);
+    reason = "Başka";
+    await cancel();
+    expect(boxes).toEqual(["", "Yanlış kişi", "Yanlış kişi", "Yanlış kişi", "Yanlış kişi", ""]);
+  });
+
+  it("uses one word for the request in every text that names it", () => {
+    expect(resx("tr").CandidateRequest).toBe("Açık işe giriş isteği");
+    const index = read("Resources", "Views", "HCM", "Employees", "EmployeeMasterIndex.tr.resx");
+    expect(index).toContain("işe giriş istekleri");
+    expect(`${JSON.stringify(words)}${index}`).not.toMatch(/işe alım/i);
+  });
+
+  it("has the two permission sentences in all seven languages and gives the page every text picked by state", () => {
+    for (const language of languages) {
+      const shared = read("Resources", `SharedResource.${language}.resx`);
+      for (const key of ["NoViewPermission", "AskManagerForPermission"]) {
+        expect([language, new RegExp(`<data name="${key}"[^>]*>\\s*<value>[^<]+</value>`).test(shared)]).toEqual([language, true]);
+      }
+    }
+    const bridge = read("Views", "HCM", "Employees", "_FormL10n.cshtml");
+    const picked = [...read("wwwroot", "assets", "js", "HCM", "Employees", "form.js")
+      .matchAll(/'((?:Decision|Badge|Draft|Manager|Candidate|Match|Similar)[A-Za-z]+)'/g)].map((match) => match[1]);
+    expect(picked.length).toBeGreaterThan(20);
+    expect([...new Set(picked)].filter((key) => !new RegExp(`\\b${key} = Localizer\\["`).test(bridge))).toEqual([]);
   });
 });

@@ -1,0 +1,32 @@
+@using Diten.Web.Models.HCM.Employees
+@using Microsoft.AspNetCore.Mvc.Localization
+@model ClosedField
+@inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@{
+    var id = "hcm-x-" + Model.Name;
+    var top = Model.Kind == ClosedFieldKind.LongText ? " diten-field-icon--top" : string.Empty;
+}
+@* A field that does not work yet: a name and a closed box. No name attribute, no data-field, no value and no list. *@
+<div class="col-12 col-md-@Model.Width" data-closed-field="@Model.Name">
+    <label for="@id" class="form-label fw-medium">@Model.Label</label>
+    <div class="diten-field">
+        <i class="bx @Model.Icon diten-field-icon@(top)" aria-hidden="true"></i>
+        @switch (Model.Kind)
+        {
+            case ClosedFieldKind.Choice:
+                <select id="@id" class="select2 form-select" disabled>
+                    <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
+                </select>
+                break;
+            case ClosedFieldKind.LongText:
+                <textarea id="@id" class="form-control" rows="3" disabled></textarea>
+                break;
+            case ClosedFieldKind.Date:
+                <input type="text" id="@id" class="form-control" autocomplete="off" data-closed-date disabled />
+                break;
+            default:
+                <input type="text" id="@id" class="form-control" autocomplete="off" disabled />
+                break;
+        }
+    </div>
+</div>

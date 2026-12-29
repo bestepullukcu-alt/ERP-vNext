@@ -19,9 +19,9 @@
   <data name="UnsavedChangesText" xml:space="preserve"><value>What you typed since the last save will be lost.</value></data>
   <data name="UnsavedChangesConfirm" xml:space="preserve"><value>Discard changes</value></data>
   <data name="UnsavedChangesStay" xml:space="preserve"><value>Stay on the form</value></data>
-  <data name="StepIdentity" xml:space="preserve"><value>Identity and employment</value></data>
-  <data name="StepPlacement" xml:space="preserve"><value>Placement and contract</value></data>
-  <data name="StepContact" xml:space="preserve"><value>Personal contact</value></data>
+  <data name="StepIdentity" xml:space="preserve"><value>Company and person</value></data>
+  <data name="StepPlacement" xml:space="preserve"><value>Job and contract</value></data>
+  <data name="StepContact" xml:space="preserve"><value>Contact</value></data>
   <data name="StepReview" xml:space="preserve"><value>Review</value></data>
   <data name="Next" xml:space="preserve"><value>Next</value></data>
   <data name="Previous" xml:space="preserve"><value>Previous</value></data>
@@ -51,19 +51,16 @@
   <data name="WorkFullTime" xml:space="preserve"><value>Full-time</value></data>
   <data name="WorkPartTime" xml:space="preserve"><value>Part-time</value></data>
   <data name="DateOfBirthOnRecord" xml:space="preserve"><value>On record</value></data>
-  <data name="NameLockedNote" xml:space="preserve"><value>The name comes from the person you matched and cannot be changed here.</value></data>
-  <data name="PermissionRequired" xml:space="preserve"><value>You need the permission {0}.</value></data>
+  <data name="NameLockedNote" xml:space="preserve"><value>The name comes from the person you matched and cannot be changed here. If it is wrong, change the similar-person decision in the Review step.</value></data>
   <data name="NeedsCompany" xml:space="preserve"><value>Choose the company first</value></data>
   <data name="NeedsUnit" xml:space="preserve"><value>Choose the unit first</value></data>
   <data name="NeedsStart" xml:space="preserve"><value>Enter the start date first</value></data>
   <data name="SelectionRemoved" xml:space="preserve"><value>The chosen value no longer fits and was removed: {0}.</value></data>
   <data name="AssignedToSameEmail" xml:space="preserve"><value>assigned to this work e-mail</value></data>
-  <data name="NoManager" xml:space="preserve"><value>No manager</value></data>
   <data name="NameUnavailable" xml:space="preserve"><value>Could not be read</value></data>
   <data name="LegalEntitySearching" xml:space="preserve"><value>Searching…</value></data>
   <data name="LegalEntityNoMatches" xml:space="preserve"><value>No matching company</value></data>
   <data name="NotEntered" xml:space="preserve"><value>Not entered</value></data>
-  <data name="SummaryTitle" xml:space="preserve"><value>What you entered</value></data>
   <data name="MissingTitle" xml:space="preserve"><value>Missing required fields</value></data>
   <data name="ErrorsTitle" xml:space="preserve"><value>Values to correct</value></data>
   <data name="ReviewReady" xml:space="preserve"><value>Ready</value></data>
@@ -92,9 +89,8 @@
   <data name="SaveDecision" xml:space="preserve"><value>Save the decision</value></data>
   <data name="ChooseCandidate" xml:space="preserve"><value>Choose one of the options first.</value></data>
   <data name="CandidateEmployee" xml:space="preserve"><value>Employee record</value></data>
-  <data name="CandidateRequest" xml:space="preserve"><value>Open hiring request</value></data>
+  <data name="CandidateRequest" xml:space="preserve"><value>Open onboarding request</value></data>
   <data name="CandidateDirectory" xml:space="preserve"><value>Person in the directory</value></data>
-  <data name="CandidateNotSelectable" xml:space="preserve"><value>Has open work, so cannot be chosen.</value></data>
   <data name="MatchSameEmail" xml:space="preserve"><value>Same e-mail</value></data>
   <data name="MatchSameNameAndBirthDate" xml:space="preserve"><value>Same name and date of birth</value></data>
   <data name="MatchSameNameInDirectory" xml:space="preserve"><value>Same name</value></data>
@@ -132,4 +128,147 @@
   <data name="DateLetterDay" xml:space="preserve"><value>dd</value></data>
   <data name="DateLetterMonth" xml:space="preserve"><value>mm</value></data>
   <data name="DateLetterYear" xml:space="preserve"><value>yyyy</value></data>
+  <data name="StepListLabel" xml:space="preserve"><value>Form steps</value></data>
+  <data name="StepCompleted" xml:space="preserve"><value>Completed</value></data>
+  <data name="StepHasError" xml:space="preserve"><value>Has a field to correct</value></data>
+  <data name="StepIdentityText" xml:space="preserve"><value>Company, name, work e-mail</value></data>
+  <data name="StepPlacementText" xml:space="preserve"><value>Unit, position, contract</value></data>
+  <data name="StepContactText" xml:space="preserve"><value>Personal e-mail, telephone</value></data>
+  <data name="StepContactAddress" xml:space="preserve"><value>Contact and address</value></data>
+  <data name="StepContactAddressText" xml:space="preserve"><value>Telephone, address, emergency</value></data>
+  <data name="StepPersonal" xml:space="preserve"><value>Personal and sensitive</value></data>
+  <data name="StepPersonalText" xml:space="preserve"><value>Identity, health, pay</value></data>
+  <data name="StepBackground" xml:space="preserve"><value>Education and experience</value></data>
+  <data name="StepBackgroundText" xml:space="preserve"><value>Schools, jobs, skills</value></data>
+  <data name="StepDocuments" xml:space="preserve"><value>Documents</value></data>
+  <data name="StepDocumentsText" xml:space="preserve"><value>Contract and documents</value></data>
+  <data name="StepReviewText" xml:space="preserve"><value>Look it over and send</value></data>
+  <data name="UnreadableTitle" xml:space="preserve"><value>This draft cannot be opened</value></data>
+  <data name="UnreadableWhat" xml:space="preserve"><value>The recorded date of birth, personal e-mail or mobile number could not be read. The draft was closed so that no wrong information is shown.</value></data>
+  <data name="UnreadableDo" xml:space="preserve"><value>Cancel this draft, then add the employee again. If it happens again, tell your system administrator.</value></data>
+  <data name="GroupCompany" xml:space="preserve"><value>Company and start</value></data>
+  <data name="GroupCompanyText" xml:space="preserve"><value>The company they will work for and the day they start.</value></data>
+  <data name="GroupPerson" xml:space="preserve"><value>Person</value></data>
+  <data name="GroupPersonText" xml:space="preserve"><value>The name on the identity document and the work e-mail.</value></data>
+  <data name="GroupRole" xml:space="preserve"><value>Role</value></data>
+  <data name="GroupRoleText" xml:space="preserve"><value>Unit and position. The manager comes from the position.</value></data>
+  <data name="GroupContract" xml:space="preserve"><value>Contract</value></data>
+  <data name="GroupContractText" xml:space="preserve"><value>The kind of contract and its dates.</value></data>
+  <data name="GroupJobExtra" xml:space="preserve"><value>More job details</value></data>
+  <data name="GroupJobExtraText" xml:space="preserve"><value>Grade, workplace and shift.</value></data>
+  <data name="GroupContact" xml:space="preserve"><value>Personal contact</value></data>
+  <data name="GroupContactText" xml:space="preserve"><value>An address and a telephone apart from work.</value></data>
+  <data name="GroupAddress" xml:space="preserve"><value>Address</value></data>
+  <data name="GroupAddressText" xml:space="preserve"><value>Where they live.</value></data>
+  <data name="GroupEmergency" xml:space="preserve"><value>Emergency contact</value></data>
+  <data name="GroupEmergencyText" xml:space="preserve"><value>The person to call in an emergency.</value></data>
+  <data name="GroupPersonal" xml:space="preserve"><value>Personal</value></data>
+  <data name="GroupPersonalText" xml:space="preserve"><value>Title, nationality and marital status.</value></data>
+  <data name="GroupIdentity" xml:space="preserve"><value>Identity, passport and work permit</value></data>
+  <data name="GroupIdentityText" xml:space="preserve"><value>Official document numbers and expiry days.</value></data>
+  <data name="GroupHealth" xml:space="preserve"><value>Health</value></data>
+  <data name="GroupHealthText" xml:space="preserve"><value>Blood group and insurance.</value></data>
+  <data name="GroupPay" xml:space="preserve"><value>Pay and bank</value></data>
+  <data name="GroupPayText" xml:space="preserve"><value>The pay and the account it goes to.</value></data>
+  <data name="GroupDependants" xml:space="preserve"><value>Dependants</value></data>
+  <data name="GroupDependantsText" xml:space="preserve"><value>Spouse, children and others they support.</value></data>
+  <data name="GroupAbout" xml:space="preserve"><value>About</value></data>
+  <data name="GroupAboutText" xml:space="preserve"><value>Introduces the person in a few sentences.</value></data>
+  <data name="GroupEducation" xml:space="preserve"><value>Education</value></data>
+  <data name="GroupEducationText" xml:space="preserve"><value>The schools they finished.</value></data>
+  <data name="GroupPreviousJobs" xml:space="preserve"><value>Previous jobs</value></data>
+  <data name="GroupPreviousJobsText" xml:space="preserve"><value>Where they worked before.</value></data>
+  <data name="GroupSkills" xml:space="preserve"><value>Skills</value></data>
+  <data name="GroupSkillsText" xml:space="preserve"><value>The skills used at work and their level.</value></data>
+  <data name="GroupLanguages" xml:space="preserve"><value>Foreign languages</value></data>
+  <data name="GroupLanguagesText" xml:space="preserve"><value>The languages they know and the level.</value></data>
+  <data name="GroupCertificates" xml:space="preserve"><value>Certificates</value></data>
+  <data name="GroupCertificatesText" xml:space="preserve"><value>Training and qualification documents that can expire.</value></data>
+  <data name="GroupDocuments" xml:space="preserve"><value>Files</value></data>
+  <data name="GroupDocumentsText" xml:space="preserve"><value>Employment contract, identity document, diploma and similar files.</value></data>
+  <data name="SystemUser" xml:space="preserve"><value>System user</value></data>
+  <data name="SeeRecords" xml:space="preserve"><value>See the records</value></data>
+  <data name="FirstNameHint" xml:space="preserve"><value>Name as on the identity document</value></data>
+  <data name="MiddleNameHint" xml:space="preserve"><value>If any</value></data>
+  <data name="LastNameHint" xml:space="preserve"><value>Surname as on the identity document</value></data>
+  <data name="WorkEmailHint" xml:space="preserve"><value>name.surname@company.com</value></data>
+  <data name="PersonalEmailHint" xml:space="preserve"><value>name@example.com</value></data>
+  <data name="MobilePhoneHint" xml:space="preserve"><value>+90 5XX XXX XX XX</value></data>
+  <data name="BirthDateRulesHidden" xml:space="preserve"><value>Rules that depend on the date of birth are not shown.</value></data>
+  <data name="ManagerAfterPosition" xml:space="preserve"><value>Comes by itself once a position is chosen</value></data>
+  <data name="ManagerFound" xml:space="preserve"><value>Manager: {0}. It comes from the position you chose.</value></data>
+  <data name="ManagerNone" xml:space="preserve"><value>This position has no manager</value></data>
+  <data name="OfferDate" xml:space="preserve"><value>Offer date</value></data>
+  <data name="NoticeDays" xml:space="preserve"><value>Notice period (days)</value></data>
+  <data name="Grade" xml:space="preserve"><value>Grade</value></data>
+  <data name="Workplace" xml:space="preserve"><value>Branch or workplace</value></data>
+  <data name="Shift" xml:space="preserve"><value>Shift</value></data>
+  <data name="CardNumber" xml:space="preserve"><value>Card reader number</value></data>
+  <data name="Country" xml:space="preserve"><value>Country</value></data>
+  <data name="City" xml:space="preserve"><value>City</value></data>
+  <data name="District" xml:space="preserve"><value>District</value></data>
+  <data name="PostalCode" xml:space="preserve"><value>Postal code</value></data>
+  <data name="AddressLine" xml:space="preserve"><value>Street address</value></data>
+  <data name="FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="Relation" xml:space="preserve"><value>Relation</value></data>
+  <data name="Telephone" xml:space="preserve"><value>Telephone</value></data>
+  <data name="Salutation" xml:space="preserve"><value>Title</value></data>
+  <data name="PreferredName" xml:space="preserve"><value>Preferred name</value></data>
+  <data name="Nationality" xml:space="preserve"><value>Nationality</value></data>
+  <data name="Gender" xml:space="preserve"><value>Gender</value></data>
+  <data name="MaritalStatus" xml:space="preserve"><value>Marital status</value></data>
+  <data name="IdentityNumber" xml:space="preserve"><value>Identity number</value></data>
+  <data name="PassportNumber" xml:space="preserve"><value>Passport number</value></data>
+  <data name="PassportExpiry" xml:space="preserve"><value>Passport expiry</value></data>
+  <data name="WorkPermitNumber" xml:space="preserve"><value>Work permit number</value></data>
+  <data name="WorkPermitExpiry" xml:space="preserve"><value>Work permit expiry</value></data>
+  <data name="BloodGroup" xml:space="preserve"><value>Blood group</value></data>
+  <data name="HealthInsurance" xml:space="preserve"><value>Health insurance</value></data>
+  <data name="Salary" xml:space="preserve"><value>Salary</value></data>
+  <data name="Currency" xml:space="preserve"><value>Currency</value></data>
+  <data name="PaymentMethod" xml:space="preserve"><value>Payment method</value></data>
+  <data name="BankName" xml:space="preserve"><value>Bank name</value></data>
+  <data name="Iban" xml:space="preserve"><value>IBAN</value></data>
+  <data name="CostCentre" xml:space="preserve"><value>Cost centre</value></data>
+  <data name="AddPerson" xml:space="preserve"><value>Add person</value></data>
+  <data name="Biography" xml:space="preserve"><value>Short biography</value></data>
+  <data name="School" xml:space="preserve"><value>School</value></data>
+  <data name="FieldOfStudy" xml:space="preserve"><value>Field of study</value></data>
+  <data name="GraduationYear" xml:space="preserve"><value>Graduation year</value></data>
+  <data name="AddSchool" xml:space="preserve"><value>Add school</value></data>
+  <data name="StartedOn" xml:space="preserve"><value>Start</value></data>
+  <data name="EndedOn" xml:space="preserve"><value>End</value></data>
+  <data name="AddJob" xml:space="preserve"><value>Add job</value></data>
+  <data name="Skill" xml:space="preserve"><value>Skill</value></data>
+  <data name="Level" xml:space="preserve"><value>Level</value></data>
+  <data name="AddSkill" xml:space="preserve"><value>Add skill</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="AddLanguage" xml:space="preserve"><value>Add language</value></data>
+  <data name="CertificateName" xml:space="preserve"><value>Certificate name</value></data>
+  <data name="CertificateIssuer" xml:space="preserve"><value>Issued by</value></data>
+  <data name="ValidUntil" xml:space="preserve"><value>Valid until</value></data>
+  <data name="AddCertificate" xml:space="preserve"><value>Add certificate</value></data>
+  <data name="DocumentType" xml:space="preserve"><value>Document type</value></data>
+  <data name="AddFile" xml:space="preserve"><value>Add file</value></data>
+  <data name="CandidatesText" xml:space="preserve"><value>We ask so that one person does not get two records. Choose one and save the decision.</value></data>
+  <data name="DecisionAwaited" xml:space="preserve"><value>The similar-person decision is awaited.</value></data>
+  <data name="DecisionNeeded" xml:space="preserve"><value>Decision needed</value></data>
+  <data name="BadgeEmployed" xml:space="preserve"><value>Already employed</value></data>
+  <data name="BadgeOpenRequest" xml:space="preserve"><value>Has an open request</value></data>
+  <data name="BadgeSamePerson" xml:space="preserve"><value>Same person</value></data>
+  <data name="BadgeDifferentPerson" xml:space="preserve"><value>Different person</value></data>
+  <data name="DecisionAlreadyEmployed" xml:space="preserve"><value>This person is already employed. No second record is opened for the same person. Cancel the draft if it is not needed, or change the decision if you chose wrongly.</value></data>
+  <data name="DecisionOpenRequest" xml:space="preserve"><value>This person already has an open onboarding request. No second record is opened for the same person. Cancel the draft if it is not needed, or change the decision if you chose wrongly.</value></data>
+  <data name="SimilarFound" xml:space="preserve"><value>{0} record(s) look like these details. Check whether it is the same person before sending for approval.</value></data>
+  <data name="SimilarFoundEmployed" xml:space="preserve"><value>{0} record(s) look like these details; one is already employed. Check whether it is the same person before sending for approval.</value></data>
+  <data name="WarningsTitle" xml:space="preserve"><value>Look once more</value></data>
+  <data name="Reason_belowMinimumAge" xml:space="preserve"><value>Must be at least 15 years old on the start day.</value></data>
+  <data name="Reason_notAfterStart" xml:space="preserve"><value>Must be after the start date.</value></data>
+  <data name="Reason_afterContractEnd" xml:space="preserve"><value>Cannot be after the contract ends.</value></data>
+  <data name="Reason_notAfterBirth" xml:space="preserve"><value>Must be after the date of birth.</value></data>
+  <data name="Reason_overOneYearAgo" xml:space="preserve"><value>More than a year ago. Leave it if it is right.</value></data>
+  <data name="Reason_overSixMonths" xml:space="preserve"><value>More than six months after the start. Leave it if it is right.</value></data>
+  <data name="ChoiceNoMatches" xml:space="preserve"><value>No matching option</value></data>
+  <data name="DraftSaveFailed" xml:space="preserve"><value>The draft could not be saved. Try again.</value></data>
+  <data name="DraftCancelFailed" xml:space="preserve"><value>The draft could not be cancelled. Try again.</value></data>
 </root>

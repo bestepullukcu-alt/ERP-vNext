@@ -1,37 +1,88 @@
+@using Diten.Web.Models.HCM.Employees
+@using Diten.Web.Models.PreviewField
 @using Diten.Web.Views.HCM.Employees
 @using Microsoft.AspNetCore.Mvc.Localization
+@model EmployeeFormViewModel
 @inject IHtmlLocalizer<EmployeeDraftCreate> Localizer
+@{
+    // One card for each step that has working fields. The script writes the values by these ids.
+    var titles = EmployeeFormSteps.For(Model.ShowPendingFields).ToDictionary(step => step.Key, step => step.TitleKey);
+    PreviewCardViewModel Card(string step, params (string Name, string Icon, string Label)[] fields) => new()
+    {
+        Title = Localizer[titles[step]].Value,
+        Corner = new PreviewCardCorner { Id = "hcm-review-fix-" + step, Text = Localizer["Fix"].Value, IsButton = true, Tone = PreviewCardTone.Primary },
+        Fields = fields.Select(field => new PreviewFieldViewModel
+        {
+            Id = "hcm-review-" + field.Name,
+            Icon = field.Icon,
+            Label = Localizer[field.Label].Value,
+            EmptyText = Localizer["NotEntered"].Value
+        }).ToList()
+    };
+    var cards = new[]
+    {
+        Card(EmployeeFormSteps.Person,
+            ("legalEntityId", "bx-buildings", "LegalEntity"), ("plannedStartDate", "bx-calendar", "StartDate"), ("workerType", "bx-id-card", "WorkerType"),
+            ("legalFirstName", "bx-user", "FirstName"), ("legalMiddleName", "bx-user", "MiddleName"), ("legalLastName", "bx-user", "LastName"),
+            ("dateOfBirth", "bx-cake", "DateOfBirth"), ("workEmail", "bx-envelope", "WorkEmail")),
+        Card(EmployeeFormSteps.Job,
+            ("organizationUnitId", "bx-sitemap", "OrganizationUnit"), ("positionId", "bx-briefcase", "Position"), ("manager", "bx-user-check", "Manager"),
+            ("contractType", "bx-file", "ContractType"), ("contractEndDate", "bx-calendar", "ContractEndDate"), ("workMode", "bx-time", "WorkMode"),
+            ("probationEndDate", "bx-calendar", "ProbationEndDate"), ("firstHireDate", "bx-calendar", "FirstHireDate")),
+        Card(EmployeeFormSteps.Contact,
+            ("personalEmail", "bx-envelope", "PersonalEmail"), ("mobilePhone", "bx-phone", "MobilePhone"))
+    };
+}
 
 @* What the check of the saved draft says. There is no send button here: sending a request is another delivery. *@
-<div id="hcm-review">
-    <div class="alert d-none" id="hcm-check-result" role="status" aria-live="polite"></div>
-
-    <section class="mb-4 d-none" data-review="missing">
-        <h6 class="card-section-title mb-3"><i class="bx bx-error-circle" aria-hidden="true"></i>@Localizer["MissingTitle"]</h6>
-        <ul class="mb-0" data-list></ul>
-    </section>
-    <section class="mb-4 d-none" data-review="errors">
-        <h6 class="card-section-title mb-3"><i class="bx bx-x-circle" aria-hidden="true"></i>@Localizer["ErrorsTitle"]</h6>
-        <ul class="mb-0" data-list></ul>
-    </section>
-    <section class="mb-4 d-none" data-review="dependencies">
-        <h6 class="card-section-title mb-3"><i class="bx bx-link" aria-hidden="true"></i>@Localizer["DependenciesTitle"]</h6>
-        <ul class="mb-0" data-list></ul>
-    </section>
-    <div class="alert alert-warning d-none" data-review="search" aria-live="polite"></div>
-    <section class="mb-4 d-none" data-review="candidates">
-        <h6 class="card-section-title mb-3" id="hcm-candidates-title"><i class="bx bx-group" aria-hidden="true"></i>@Localizer["CandidatesTitle"]</h6>
-        <p class="text-muted" data-decision-state aria-live="polite"></p>
-        <div data-list role="radiogroup" aria-labelledby="hcm-candidates-title"></div>
-        <button type="button" class="btn btn-primary mt-2" data-action="decide">@Localizer["SaveDecision"]</button>
+<div id="hcm-review" class="d-flex flex-column gap-4">
+    @* The question stands first, on a phone too. *@
+    <section class="card d-none" data-review="candidates">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1" id="hcm-candidates-title"><i class="bx bx-group" aria-hidden="true"></i>@Localizer["CandidatesTitle"]</h6>
+                    <p class="card-section-desc mb-0">@Localizer["CandidatesText"]</p>
+                </div>
+                <span class="badge bg-label-warning flex-shrink-0" data-decision-badge></span>
+            </div>
+            <p class="text-muted" data-decision-state aria-live="polite"></p>
+            <div class="d-flex flex-column gap-3" data-list role="radiogroup" aria-labelledby="hcm-candidates-title"></div>
+            <button type="button" class="btn btn-primary mt-4" data-action="decide">@Localizer["SaveDecision"]</button>
+        </div>
     </section>
     @* Always in the page, so that a screen reader hears what is put into it. *@
-    <div id="hcm-decision-result" class="mb-4" role="status" aria-live="polite"></div>
-    <section class="mb-4">
-        <h6 class="card-section-title mb-3"><i class="bx bx-list-ul" aria-hidden="true"></i>@Localizer["SummaryTitle"]</h6>
-        <div id="hcm-summary"></div>
-    </section>
-</div>
-<div class="d-flex justify-content-start mt-4">
-    <button type="button" class="btn btn-label-secondary" data-step-to="3"><i class="bx bx-chevron-left scaleX-n1-rtl" aria-hidden="true"></i> @Localizer["Previous"]</button>
+    <div id="hcm-decision-result" role="status" aria-live="polite"></div>
+
+    <div class="card d-none" data-review="status">
+        <div class="card-body p-4">
+            <div class="alert d-none" id="hcm-check-result" role="status" aria-live="polite"></div>
+            <div class="alert alert-warning d-none" data-review="decision">@Localizer["DecisionAwaited"]</div>
+            <div class="alert alert-warning d-none" data-review="search" aria-live="polite"></div>
+            <p class="small text-body-secondary mb-3 d-none" data-review="birth-rules">@Localizer["BirthDateRulesHidden"]</p>
+            <section class="mb-3 d-none" data-review="errors">
+                <h6 class="card-section-title mb-2"><i class="bx bx-x-circle" aria-hidden="true"></i>@Localizer["ErrorsTitle"]</h6>
+                <ul class="mb-0" data-list></ul>
+            </section>
+            <section class="mb-3 d-none" data-review="missing">
+                <h6 class="card-section-title mb-2"><i class="bx bx-error-circle" aria-hidden="true"></i>@Localizer["MissingTitle"]</h6>
+                <ul class="mb-0" data-list></ul>
+            </section>
+            <section class="mb-3 d-none" data-review="warnings">
+                <h6 class="card-section-title mb-2"><i class="bx bx-error text-warning" aria-hidden="true"></i>@Localizer["WarningsTitle"]</h6>
+                <ul class="mb-0" data-list></ul>
+            </section>
+            <section class="d-none" data-review="dependencies">
+                <h6 class="card-section-title mb-2"><i class="bx bx-link" aria-hidden="true"></i>@Localizer["DependenciesTitle"]</h6>
+                <ul class="mb-0" data-list></ul>
+            </section>
+        </div>
+    </div>
+
+    <div id="hcm-summary">
+        @foreach (var card in cards)
+        {
+            <partial name="~/Views/Shared/Components/PreviewField/_PreviewCard.cshtml" model="card" />
+        }
+    </div>
 </div>

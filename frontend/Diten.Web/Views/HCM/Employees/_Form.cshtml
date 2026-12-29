@@ -1,4 +1,5 @@
 @using Diten.Web.Models.HCM.Employees
+@using Diten.Web.Models.Wizard
 @using Diten.Web.Views.HCM.Employees
 @using Microsoft.AspNetCore.Mvc.Localization
 @model EmployeeFormViewModel
@@ -7,6 +8,25 @@
 @{
     var canReadCompanies = Diten.Web.Security.PermissionClaims.HasPermission(User, "mdm.legal-entities.read");
     var title = Model.DraftSessionId is null ? Localizer["FormCreateTitle"].Value : Localizer["FormEditTitle"].Value;
+    // The steps drawn: the list, the panes and the numbers all come from this one list.
+    var stepList = new StepListViewModel
+    {
+        Id = "hcm-form-steps",
+        AriaLabel = Localizer["StepListLabel"].Value,
+        CompletedText = Localizer["StepCompleted"].Value,
+        ErrorText = Localizer["StepHasError"].Value,
+        Steps = EmployeeFormSteps.For(Model.ShowPendingFields)
+            .Select((step, index) => new StepListItem
+            {
+                Key = step.Key,
+                Title = Localizer[step.TitleKey].Value,
+                Description = Localizer[step.DescriptionKey].Value,
+                TargetId = "hcm-step-" + step.Key,
+                Active = index == 0,
+                StatusTone = StepStatusTone.Warning
+            })
+            .ToList()
+    };
 }
 
 <div id="hcm-employee-form-page" data-draft-id="@Model.DraftSessionId" data-can-read-companies="@(canReadCompanies ? "true" : "false")">
@@ -28,10 +48,6 @@
         </div>
     </div>
 
-    <div id="hcm-form-message" class="alert d-none" role="status" aria-live="polite">
-        <span data-message></span>
-        <button type="button" class="btn btn-sm btn-label-secondary ms-2 d-none" data-action="reload">@Localizer["Reload"]</button>
-    </div>
     <div id="hcm-form-loading" class="card p-4 mb-4 d-none" role="status">
         <span class="visually-hidden">@SharedLocalizer["Loading"]</span>
         <div class="shimmer skeleton-row w-50" aria-hidden="true"></div>
@@ -43,62 +59,91 @@
         @Localizer["DraftNotFound"] <a asp-controller="Employees" asp-action="Index">@SharedLocalizer["BackToList"]</a>
     </div>
     <div id="hcm-form-unreadable" class="alert alert-danger d-none" role="alert">
-        <p class="mb-2">@Localizer["ProtectedFieldUnreadable"]</p>
-        <button type="button" class="btn btn-danger d-none" data-action="cancel-draft">@Localizer["CancelDraft"]</button>
-        <a asp-controller="Employees" asp-action="Index" class="btn btn-label-secondary">@SharedLocalizer["BackToList"]</a>
+        <p class="fw-medium mb-1">@Localizer["UnreadableTitle"]</p>
+        <p class="mb-1">@Localizer["UnreadableWhat"]</p>
+        <p class="mb-3">@Localizer["UnreadableDo"]</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-controller="Employees" asp-action="Index" class="btn btn-primary">@SharedLocalizer["BackToList"]</a>
+            <button type="button" class="btn btn-label-danger d-none" data-action="cancel-draft">@Localizer["CancelDraft"]</button>
+        </div>
     </div>
 
-    <form id="hcmEmployeeForm" novalidate autocomplete="off" data-required-tracker-target="#hcm-required-tracker">
+    <form id="hcmEmployeeForm" novalidate autocomplete="off" data-required-tracker-target="#hcm-required-tracker" data-required-tracker-sections="#@stepList.Id">
         @Html.AntiForgeryToken()
         <div id="hcm-form-stepper" class="bs-stepper shadow-none bg-transparent d-block">
             <div class="row g-4">
-                <div class="col-12 col-lg-3">
+                <div class="col-12 col-lg-3" data-form-body>
                     <div class="card">
-                        <div class="bs-stepper-header flex-column align-items-stretch gap-3 border-0 m-0 w-100">
-                            @{
-                                var steps = new[] { "StepIdentity", "StepPlacement", "StepContact", "StepReview" };
-                            }
-                            @for (var index = 0; index < steps.Length; index++)
-                            {
-                                <div class="step" data-target="#hcm-step-@(index + 1)">
-                                    <button type="button" class="step-trigger w-100 justify-content-start text-start text-wrap" id="hcm-step-@(index + 1)-trigger">
-                                        <span class="bs-stepper-circle">@(index + 1)</span>
-                                        <span class="bs-stepper-label text-wrap"><span class="bs-stepper-title text-wrap">@Localizer[steps[index]]</span></span>
-                                    </button>
-                                </div>
-                            }
-                        </div>
+                        <partial name="~/Views/Shared/Components/Wizard/_StepList.cshtml" model="stepList" />
                     </div>
                 </div>
                 <div class="col-12 col-lg-9">
-                    <div class="bs-stepper-content card">
-                        <div id="hcm-step-1" class="content" aria-labelledby="hcm-step-1-trigger">
+                    @* A message that stays stands right above the step's content, on a phone too. *@
+                    <div id="hcm-form-message" class="alert d-none" role="status" aria-live="polite">
+                        <span data-message></span>
+                        <button type="button" class="btn btn-sm btn-label-secondary ms-2 d-none" data-action="reload">@Localizer["Reload"]</button>
+                    </div>
+                    <div class="bs-stepper-content p-0 bg-transparent shadow-none" data-form-body>
+                        <div id="hcm-step-person" class="content active dstepper-block" role="tabpanel" aria-labelledby="hcm-step-person-trigger" data-required-section="person">
                             <section>
-                                <h6 class="card-section-title mb-4"><i class="bx bx-user" aria-hidden="true"></i>@Localizer["StepIdentity"]</h6>
+                                <h5 class="card-section-title visually-hidden">@Localizer["StepIdentity"]</h5>
                                 <partial name="~/Views/HCM/Employees/_FormStepPerson.cshtml" model="Model" />
                             </section>
                         </div>
-                        <div id="hcm-step-2" class="content" aria-labelledby="hcm-step-2-trigger">
+                        <div id="hcm-step-job" class="content" role="tabpanel" aria-labelledby="hcm-step-job-trigger" data-required-section="job">
                             <section>
-                                <h6 class="card-section-title mb-4"><i class="bx bx-briefcase" aria-hidden="true"></i>@Localizer["StepPlacement"]</h6>
+                                <h5 class="card-section-title visually-hidden">@Localizer["StepPlacement"]</h5>
                                 <partial name="~/Views/HCM/Employees/_FormStepJob.cshtml" model="Model" />
                             </section>
                         </div>
-                        <div id="hcm-step-3" class="content" aria-labelledby="hcm-step-3-trigger">
+                        <div id="hcm-step-contact" class="content" role="tabpanel" aria-labelledby="hcm-step-contact-trigger" data-required-section="contact">
                             <section>
-                                <h6 class="card-section-title mb-4"><i class="bx bx-envelope" aria-hidden="true"></i>@Localizer["StepContact"]</h6>
+                                @if (Model.ShowPendingFields)
+                                {
+                                    <h5 class="card-section-title visually-hidden">@Localizer["StepContactAddress"]</h5>
+                                }
+                                else
+                                {
+                                    <h5 class="card-section-title visually-hidden">@Localizer["StepContact"]</h5>
+                                }
                                 <partial name="~/Views/HCM/Employees/_FormStepContact.cshtml" model="Model" />
                             </section>
                         </div>
-                        <div id="hcm-step-4" class="content" aria-labelledby="hcm-step-4-trigger">
+                        @if (Model.ShowPendingFields)
+                        {
+                            <div id="hcm-step-personal" class="content" role="tabpanel" aria-labelledby="hcm-step-personal-trigger" data-required-section="personal">
+                                <section>
+                                    <h5 class="card-section-title visually-hidden">@Localizer["StepPersonal"]</h5>
+                                    <partial name="~/Views/HCM/Employees/_FormStepPersonal.cshtml" />
+                                </section>
+                            </div>
+                            <div id="hcm-step-background" class="content" role="tabpanel" aria-labelledby="hcm-step-background-trigger" data-required-section="background">
+                                <section>
+                                    <h5 class="card-section-title visually-hidden">@Localizer["StepBackground"]</h5>
+                                    <partial name="~/Views/HCM/Employees/_FormStepBackground.cshtml" />
+                                </section>
+                            </div>
+                            <div id="hcm-step-documents" class="content" role="tabpanel" aria-labelledby="hcm-step-documents-trigger" data-required-section="documents">
+                                <section>
+                                    <h5 class="card-section-title visually-hidden">@Localizer["StepDocuments"]</h5>
+                                    <partial name="~/Views/HCM/Employees/_FormStepDocuments.cshtml" />
+                                </section>
+                            </div>
+                        }
+                        <div id="hcm-step-review" class="content" role="tabpanel" aria-labelledby="hcm-step-review-trigger" data-required-section="review">
                             <section>
-                                <h6 class="card-section-title mb-4"><i class="bx bx-check-circle" aria-hidden="true"></i>@Localizer["StepReview"]</h6>
-                                <partial name="~/Views/HCM/Employees/_FormStepReview.cshtml" />
+                                <h5 class="card-section-title visually-hidden">@Localizer["StepReview"]</h5>
+                                <partial name="~/Views/HCM/Employees/_FormStepReview.cshtml" model="Model" />
                             </section>
                         </div>
                     </div>
-                    <div class="d-flex justify-content-end mt-2">
-                        <button type="button" class="btn btn-link" data-step-to="4" data-skip>@Localizer["SkipToReview"]</button>
+                    @* On a phone the two arrows stand side by side and the shortcut takes its own line. *@
+                    <div class="d-flex flex-wrap align-items-center gap-2 mt-4" data-form-body>
+                        <button type="button" class="btn btn-label-secondary order-1 d-none" data-step-move="previous"><i class="bx bx-chevron-left scaleX-n1-rtl" aria-hidden="true"></i> @Localizer["Previous"]</button>
+                        <div class="col-12 col-md-auto ms-md-auto order-3 order-md-2 text-center">
+                            <button type="button" class="btn btn-link" data-step-move="review" data-skip>@Localizer["SkipToReview"]</button>
+                        </div>
+                        <button type="button" class="btn btn-primary order-2 order-md-3 ms-auto ms-md-0" data-step-move="next">@Localizer["Next"] <i class="bx bx-chevron-right scaleX-n1-rtl" aria-hidden="true"></i></button>
                     </div>
                 </div>
             </div>

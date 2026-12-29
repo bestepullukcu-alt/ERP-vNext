@@ -1,0 +1,1235 @@
+<div id="hcm-employee-form-page" data-draft-id="" data-can-read-companies="true">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div>
+            <h5 class="mb-0">FormCreateTitle</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="/HCM/Employees">EmployeesCrumb</a></li>
+                    <li class="breadcrumb-item active text-primary">FormCreateTitle</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2" id="hcm-form-actions">
+            <div id="hcm-required-tracker" aria-live="polite"></div>
+            <a class="btn btn-label-secondary" id="hcm-form-leave" href="/HCM/Employees">Leave</a>
+            <button type="button" class="btn btn-label-danger d-none" data-action="cancel-draft">CancelDraft</button>
+            <button type="submit" form="hcmEmployeeForm" class="btn btn-primary" id="hcm-form-save">SaveDraft</button>
+        </div>
+    </div>
+    <div id="hcm-form-loading" class="card p-4 mb-4 d-none" role="status">
+        <span class="visually-hidden">Loading</span>
+        <div class="shimmer skeleton-row w-50" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row w-75" aria-hidden="true"></div>
+    </div>
+    <div id="hcm-form-notfound" class="alert alert-warning d-none" role="alert">
+        DraftNotFound <a href="/HCM/Employees">BackToList</a>
+    </div>
+    <div id="hcm-form-unreadable" class="alert alert-danger d-none" role="alert">
+        <p class="fw-medium mb-1">UnreadableTitle</p>
+        <p class="mb-1">UnreadableWhat</p>
+        <p class="mb-3">UnreadableDo</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary" href="/HCM/Employees">BackToList</a>
+            <button type="button" class="btn btn-label-danger d-none" data-action="cancel-draft">CancelDraft</button>
+        </div>
+    </div>
+    <form id="hcmEmployeeForm" novalidate autocomplete="off" data-required-tracker-target="#hcm-required-tracker" data-required-tracker-sections="#hcm-form-steps">
+        <input name="__RequestVerificationToken" type="hidden" value="token-1" />
+        <div id="hcm-form-stepper" class="bs-stepper shadow-none bg-transparent d-block">
+            <div class="row g-4">
+                <div class="col-12 col-lg-3" data-form-body>
+                    <div class="card">
+                        <div class="bs-stepper-header flex-row flex-wrap flex-lg-column align-items-center align-items-lg-stretch gap-2 gap-lg-3 border-0 m-0 w-100" id="hcm-form-steps" role="tablist" aria-label="StepListLabel">
+        <div class="step active" data-target="#hcm-step-person" data-step-key="person">
+            <button type="button" class="step-trigger justify-content-start text-start text-wrap" id="hcm-step-person-trigger" role="tab" aria-selected="true" aria-controls="hcm-step-person">
+                <span class="bs-stepper-circle position-relative">1<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="person"></i></span>
+                <span class="bs-stepper-label text-wrap d-lg-grid" data-step-label>
+                    <span class="bs-stepper-title text-wrap">StepIdentity</span>
+                        <span class="bs-stepper-subtitle text-wrap">StepIdentityText</span>
+                    <span class="d-flex flex-wrap align-items-center gap-1">
+                        <span data-required-section-badge="person"></span>
+                        <i class="bx bx-check-circle text-success d-none" aria-hidden="true" data-required-section-done="person"></i>
+                        <span class="badge bg-label-warning d-none" data-step-status="person"></span>
+                    </span>
+                </span>
+                <span class="visually-hidden d-lg-none d-none" data-step-narrow-text>StepIdentity <span class="d-none" data-step-status="person"></span></span>
+                <span class="visually-hidden d-none" data-required-section-done="person">StepCompleted</span>
+                <span class="visually-hidden d-none" data-required-section-error="person">StepHasError</span>
+            </button>
+        </div>
+        <div class="step" data-target="#hcm-step-job" data-step-key="job">
+            <button type="button" class="step-trigger justify-content-start text-start text-wrap" id="hcm-step-job-trigger" role="tab" aria-selected="false" aria-controls="hcm-step-job">
+                <span class="bs-stepper-circle position-relative">2<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="job"></i></span>
+                <span class="bs-stepper-label text-wrap d-lg-grid d-none" data-step-label>
+                    <span class="bs-stepper-title text-wrap">StepPlacement</span>
+                        <span class="bs-stepper-subtitle text-wrap">StepPlacementText</span>
+                    <span class="d-flex flex-wrap align-items-center gap-1">
+                        <span data-required-section-badge="job"></span>
+                        <i class="bx bx-check-circle text-success d-none" aria-hidden="true" data-required-section-done="job"></i>
+                        <span class="badge bg-label-warning d-none" data-step-status="job"></span>
+                    </span>
+                </span>
+                <span class="visually-hidden d-lg-none" data-step-narrow-text>StepPlacement <span class="d-none" data-step-status="job"></span></span>
+                <span class="visually-hidden d-none" data-required-section-done="job">StepCompleted</span>
+                <span class="visually-hidden d-none" data-required-section-error="job">StepHasError</span>
+            </button>
+        </div>
+        <div class="step" data-target="#hcm-step-contact" data-step-key="contact">
+            <button type="button" class="step-trigger justify-content-start text-start text-wrap" id="hcm-step-contact-trigger" role="tab" aria-selected="false" aria-controls="hcm-step-contact">
+                <span class="bs-stepper-circle position-relative">3<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="contact"></i></span>
+                <span class="bs-stepper-label text-wrap d-lg-grid d-none" data-step-label>
+                    <span class="bs-stepper-title text-wrap">StepContactAddress</span>
+                        <span class="bs-stepper-subtitle text-wrap">StepContactAddressText</span>
+                    <span class="d-flex flex-wrap align-items-center gap-1">
+                        <span data-required-section-badge="contact"></span>
+                        <i class="bx bx-check-circle text-success d-none" aria-hidden="true" data-required-section-done="contact"></i>
+                        <span class="badge bg-label-warning d-none" data-step-status="contact"></span>
+                    </span>
+                </span>
+                <span class="visually-hidden d-lg-none" data-step-narrow-text>StepContactAddress <span class="d-none" data-step-status="contact"></span></span>
+                <span class="visually-hidden d-none" data-required-section-done="contact">StepCompleted</span>
+                <span class="visually-hidden d-none" data-required-section-error="contact">StepHasError</span>
+            </button>
+        </div>
+        <div class="step" data-target="#hcm-step-personal" data-step-key="personal">
+            <button type="button" class="step-trigger justify-content-start text-start text-wrap" id="hcm-step-personal-trigger" role="tab" aria-selected="false" aria-controls="hcm-step-personal">
+                <span class="bs-stepper-circle position-relative">4<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="personal"></i></span>
+                <span class="bs-stepper-label text-wrap d-lg-grid d-none" data-step-label>
+                    <span class="bs-stepper-title text-wrap">StepPersonal</span>
+                        <span class="bs-stepper-subtitle text-wrap">StepPersonalText</span>
+                    <span class="d-flex flex-wrap align-items-center gap-1">
+                        <span data-required-section-badge="personal"></span>
+                        <i class="bx bx-check-circle text-success d-none" aria-hidden="true" data-required-section-done="personal"></i>
+                        <span class="badge bg-label-warning d-none" data-step-status="personal"></span>
+                    </span>
+                </span>
+                <span class="visually-hidden d-lg-none" data-step-narrow-text>StepPersonal <span class="d-none" data-step-status="personal"></span></span>
+                <span class="visually-hidden d-none" data-required-section-done="personal">StepCompleted</span>
+                <span class="visually-hidden d-none" data-required-section-error="personal">StepHasError</span>
+            </button>
+        </div>
+        <div class="step" data-target="#hcm-step-background" data-step-key="background">
+            <button type="button" class="step-trigger justify-content-start text-start text-wrap" id="hcm-step-background-trigger" role="tab" aria-selected="false" aria-controls="hcm-step-background">
+                <span class="bs-stepper-circle position-relative">5<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="background"></i></span>
+                <span class="bs-stepper-label text-wrap d-lg-grid d-none" data-step-label>
+                    <span class="bs-stepper-title text-wrap">StepBackground</span>
+                        <span class="bs-stepper-subtitle text-wrap">StepBackgroundText</span>
+                    <span class="d-flex flex-wrap align-items-center gap-1">
+                        <span data-required-section-badge="background"></span>
+                        <i class="bx bx-check-circle text-success d-none" aria-hidden="true" data-required-section-done="background"></i>
+                        <span class="badge bg-label-warning d-none" data-step-status="background"></span>
+                    </span>
+                </span>
+                <span class="visually-hidden d-lg-none" data-step-narrow-text>StepBackground <span class="d-none" data-step-status="background"></span></span>
+                <span class="visually-hidden d-none" data-required-section-done="background">StepCompleted</span>
+                <span class="visually-hidden d-none" data-required-section-error="background">StepHasError</span>
+            </button>
+        </div>
+        <div class="step" data-target="#hcm-step-documents" data-step-key="documents">
+            <button type="button" class="step-trigger justify-content-start text-start text-wrap" id="hcm-step-documents-trigger" role="tab" aria-selected="false" aria-controls="hcm-step-documents">
+                <span class="bs-stepper-circle position-relative">6<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="documents"></i></span>
+                <span class="bs-stepper-label text-wrap d-lg-grid d-none" data-step-label>
+                    <span class="bs-stepper-title text-wrap">StepDocuments</span>
+                        <span class="bs-stepper-subtitle text-wrap">StepDocumentsText</span>
+                    <span class="d-flex flex-wrap align-items-center gap-1">
+                        <span data-required-section-badge="documents"></span>
+                        <i class="bx bx-check-circle text-success d-none" aria-hidden="true" data-required-section-done="documents"></i>
+                        <span class="badge bg-label-warning d-none" data-step-status="documents"></span>
+                    </span>
+                </span>
+                <span class="visually-hidden d-lg-none" data-step-narrow-text>StepDocuments <span class="d-none" data-step-status="documents"></span></span>
+                <span class="visually-hidden d-none" data-required-section-done="documents">StepCompleted</span>
+                <span class="visually-hidden d-none" data-required-section-error="documents">StepHasError</span>
+            </button>
+        </div>
+        <div class="step" data-target="#hcm-step-review" data-step-key="review">
+            <button type="button" class="step-trigger justify-content-start text-start text-wrap" id="hcm-step-review-trigger" role="tab" aria-selected="false" aria-controls="hcm-step-review">
+                <span class="bs-stepper-circle position-relative">7<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="review"></i></span>
+                <span class="bs-stepper-label text-wrap d-lg-grid d-none" data-step-label>
+                    <span class="bs-stepper-title text-wrap">StepReview</span>
+                        <span class="bs-stepper-subtitle text-wrap">StepReviewText</span>
+                    <span class="d-flex flex-wrap align-items-center gap-1">
+                        <span data-required-section-badge="review"></span>
+                        <i class="bx bx-check-circle text-success d-none" aria-hidden="true" data-required-section-done="review"></i>
+                        <span class="badge bg-label-warning d-none" data-step-status="review"></span>
+                    </span>
+                </span>
+                <span class="visually-hidden d-lg-none" data-step-narrow-text>StepReview <span class="d-none" data-step-status="review"></span></span>
+                <span class="visually-hidden d-none" data-required-section-done="review">StepCompleted</span>
+                <span class="visually-hidden d-none" data-required-section-error="review">StepHasError</span>
+            </button>
+        </div>
+</div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-9">
+                    <div id="hcm-form-message" class="alert d-none" role="status" aria-live="polite">
+                        <span data-message></span>
+                        <button type="button" class="btn btn-sm btn-label-secondary ms-2 d-none" data-action="reload">Reload</button>
+                    </div>
+                    <div class="bs-stepper-content p-0 bg-transparent shadow-none" data-form-body>
+                        <div id="hcm-step-person" class="content active dstepper-block" role="tabpanel" aria-labelledby="hcm-step-person-trigger" data-required-section="person">
+                            <section>
+                                <h5 class="card-section-title visually-hidden">StepIdentity</h5>
+<div class="d-flex flex-column gap-4">
+    <div class="card">
+        <div class="card-body p-4">
+            <h6 class="card-section-title mb-1"><i class="bx bx-buildings" aria-hidden="true"></i>GroupCompany</h6>
+            <p class="card-section-desc mb-4">GroupCompanyText</p>
+            <div class="row g-3">
+                <div class="col-12" data-field="legalEntityId">
+                    <label for="hcm-legalEntityId" class="form-label fw-medium">LegalEntity <span class="text-danger">*</span></label>
+                    <div class="diten-field" data-control>
+                        <i class="bx bx-buildings diten-field-icon" aria-hidden="true"></i>
+                        <select id="hcm-legalEntityId" class="select2 form-select" required>
+                            <option value="">SelectPlaceholder</option>
+                        </select>
+                    </div>
+                    <div class="invalid-feedback" id="hcm-legalEntityId-error" data-feedback></div>
+                    <div class="form-text" data-note aria-live="polite"></div>
+                </div>
+                <div class="col-12 col-md-6" data-field="plannedStartDate">
+                    <label for="hcm-plannedStartDate" class="form-label fw-medium">StartDate <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="hcm-plannedStartDate" class="form-control flatpickr-date" autocomplete="off" required />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-plannedStartDate-error" data-feedback></div>
+                    <div class="form-text text-heading d-none" id="hcm-plannedStartDate-warning" data-warning role="status"></div>
+                </div>
+                <div class="col-12 col-md-6" data-field="workerType">
+                    <label for="hcm-workerType" class="form-label fw-medium">WorkerType <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-id-card diten-field-icon" aria-hidden="true"></i>
+                        <select id="hcm-workerType" class="select2 form-select" required>
+                            <option value="">SelectPlaceholder</option>
+                            <option value="permanent">WorkerPermanent</option>
+                            <option value="intern">WorkerIntern</option>
+                        </select>
+                    </div>
+                    <div class="invalid-feedback" id="hcm-workerType-error" data-feedback></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body p-4">
+            <h6 class="card-section-title mb-1"><i class="bx bx-user" aria-hidden="true"></i>GroupPerson</h6>
+            <p class="card-section-desc mb-4">GroupPersonText</p>
+            <div class="d-none" data-similar-warning>
+                <div class="alert d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4" role="status">
+                    <span class="d-flex align-items-center gap-2 text-heading">
+                        <i class="bx bx-group icon-md flex-shrink-0" aria-hidden="true"></i>
+                        <span data-message></span>
+                    </span>
+                    <button type="button" class="btn btn-sm flex-shrink-0" data-step-move="review">SeeRecords</button>
+                </div>
+            </div>
+            <div class="alert alert-info dt-inline-alert align-items-center mb-4" role="status" data-name-locked-note hidden>
+                <i class="bx bx-lock-alt mt-0" aria-hidden="true"></i>
+                <span class="text-heading">NameLockedNote</span>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-12" data-closed-field="systemUser">
+    <label for="hcm-x-systemUser" class="form-label fw-medium">SystemUser</label>
+    <div class="diten-field">
+        <i class="bx bx-user-circle diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-systemUser" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-field="legalFirstName">
+                    <label for="hcm-legalFirstName" class="form-label fw-medium">FirstName <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="hcm-legalFirstName" class="form-control" maxlength="100" placeholder="FirstNameHint" required />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-legalFirstName-error" data-feedback></div>
+                </div>
+                <div class="col-12 col-md-4" data-field="legalMiddleName">
+                    <label for="hcm-legalMiddleName" class="form-label fw-medium">MiddleName</label>
+                    <div class="diten-field">
+                        <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="hcm-legalMiddleName" class="form-control" maxlength="100" placeholder="MiddleNameHint" />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-legalMiddleName-error" data-feedback></div>
+                </div>
+                <div class="col-12 col-md-4" data-field="legalLastName">
+                    <label for="hcm-legalLastName" class="form-label fw-medium">LastName <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="hcm-legalLastName" class="form-control" maxlength="100" placeholder="LastNameHint" required />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-legalLastName-error" data-feedback></div>
+                </div>
+                <div class="col-12 col-md-6" data-field="dateOfBirth">
+                    <label for="hcm-dateOfBirth" class="form-label fw-medium">DateOfBirth <span class="text-danger">*</span></label>
+                    <div class="diten-field" data-control>
+                        <i class="bx bx-cake diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="hcm-dateOfBirth" class="form-control flatpickr-date" autocomplete="off" required />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-dateOfBirth-error" data-feedback></div>
+                    <div class="form-text text-heading d-none" id="hcm-dateOfBirth-warning" data-warning role="status"></div>
+                </div>
+                <div class="col-12 col-md-6 d-none" data-birth-date-on-record>
+                    <span class="form-label fw-medium d-block">DateOfBirth</span>
+                    <span class="badge bg-label-secondary">DateOfBirthOnRecord</span>
+                    <div class="form-text d-none" data-birth-rules-hidden>BirthDateRulesHidden</div>
+                </div>
+                <div class="col-12 col-md-6" data-field="workEmail">
+                    <label for="hcm-workEmail" class="form-label fw-medium">WorkEmail <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-envelope diten-field-icon" aria-hidden="true"></i>
+                        <input type="email" id="hcm-workEmail" class="form-control" maxlength="256" placeholder="WorkEmailHint" required />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-workEmail-error" data-feedback></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+                            </section>
+                        </div>
+                        <div id="hcm-step-job" class="content" role="tabpanel" aria-labelledby="hcm-step-job-trigger" data-required-section="job">
+                            <section>
+                                <h5 class="card-section-title visually-hidden">StepPlacement</h5>
+<div class="d-flex flex-column gap-4">
+    <div class="card">
+        <div class="card-body p-4">
+            <h6 class="card-section-title mb-1"><i class="bx bx-briefcase" aria-hidden="true"></i>GroupRole</h6>
+            <p class="card-section-desc mb-4">GroupRoleText</p>
+            <div class="row g-3">
+                <div class="col-12 col-md-6" data-field="organizationUnitId">
+                    <label for="hcm-organizationUnitId" class="form-label fw-medium">OrganizationUnit <span class="text-danger">*</span></label>
+                    <div class="diten-field" data-control>
+                        <i class="bx bx-sitemap diten-field-icon" aria-hidden="true"></i>
+                        <select id="hcm-organizationUnitId" class="select2 form-select" required>
+                            <option value="">SelectPlaceholder</option>
+                        </select>
+                    </div>
+                    <div class="invalid-feedback" id="hcm-organizationUnitId-error" data-feedback></div>
+                    <div class="form-text" data-note aria-live="polite"></div>
+                </div>
+                <div class="col-12 col-md-6" data-field="positionId">
+                    <label for="hcm-positionId" class="form-label fw-medium">Position <span class="text-danger">*</span></label>
+                    <div class="diten-field" data-control>
+                        <i class="bx bx-briefcase diten-field-icon" aria-hidden="true"></i>
+                        <select id="hcm-positionId" class="select2 form-select" required>
+                            <option value="">SelectPlaceholder</option>
+                        </select>
+                    </div>
+                    <div class="invalid-feedback" id="hcm-positionId-error" data-feedback></div>
+                    <div class="form-text" data-note aria-live="polite"></div>
+                </div>
+                <div class="col-12">
+                    <div class="alert alert-secondary dt-inline-alert align-items-center mb-0" role="status" data-manager-box>
+                        <i class="bx bx-info-circle mt-0" aria-hidden="true"></i>
+                        <span class="text-heading" id="hcm-manager">ManagerAfterPosition</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body p-4">
+            <h6 class="card-section-title mb-1"><i class="bx bx-file" aria-hidden="true"></i>GroupContract</h6>
+            <p class="card-section-desc mb-4">GroupContractText</p>
+            <div class="row g-3">
+                <div class="col-12 col-md-6" data-field="contractType">
+                    <label for="hcm-contractType" class="form-label fw-medium">ContractType <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-file diten-field-icon" aria-hidden="true"></i>
+                        <select id="hcm-contractType" class="select2 form-select" required>
+                            <option value="">SelectPlaceholder</option>
+                            <option value="indefinite">ContractIndefinite</option>
+                            <option value="fixed-term">ContractFixedTerm</option>
+                        </select>
+                    </div>
+                    <div class="invalid-feedback" id="hcm-contractType-error" data-feedback></div>
+                </div>
+                <div class="col-12 col-md-6" data-field="workMode">
+                    <label for="hcm-workMode" class="form-label fw-medium">WorkMode</label>
+                    <div class="diten-field">
+                        <i class="bx bx-time diten-field-icon" aria-hidden="true"></i>
+                        <select id="hcm-workMode" class="select2 form-select">
+                            <option value="">SelectPlaceholder</option>
+                            <option value="full-time">WorkFullTime</option>
+                            <option value="part-time">WorkPartTime</option>
+                        </select>
+                    </div>
+                    <div class="invalid-feedback" id="hcm-workMode-error" data-feedback></div>
+                </div>
+                <div class="col-12 col-md-4 d-none" data-field="contractEndDate">
+                    <label for="hcm-contractEndDate" class="form-label fw-medium">ContractEndDate <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="hcm-contractEndDate" class="form-control flatpickr-date" autocomplete="off" required />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-contractEndDate-error" data-feedback></div>
+                    <div class="form-text text-heading d-none" id="hcm-contractEndDate-warning" data-warning role="status"></div>
+                </div>
+                <div class="col-12 col-md-6" data-field="probationEndDate" data-shares-row>
+                    <label for="hcm-probationEndDate" class="form-label fw-medium">ProbationEndDate</label>
+                    <div class="diten-field">
+                        <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="hcm-probationEndDate" class="form-control flatpickr-date" autocomplete="off" />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-probationEndDate-error" data-feedback></div>
+                    <div class="form-text text-heading d-none" id="hcm-probationEndDate-warning" data-warning role="status"></div>
+                </div>
+                <div class="col-12 col-md-6" data-field="firstHireDate" data-shares-row>
+                    <label for="hcm-firstHireDate" class="form-label fw-medium">FirstHireDate</label>
+                    <div class="diten-field">
+                        <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="hcm-firstHireDate" class="form-control flatpickr-date" autocomplete="off" />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-firstHireDate-error" data-feedback></div>
+                    <div class="form-text text-heading d-none" id="hcm-firstHireDate-warning" data-warning role="status"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+<div class="card">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx bx-list-ul" aria-hidden="true"></i>GroupJobExtra</h6>
+        <p class="card-section-desc mb-4">GroupJobExtraText</p>
+        <div class="row g-3">
+                <div class="col-12 col-md-4" data-closed-field="offerDate">
+    <label for="hcm-x-offerDate" class="form-label fw-medium">OfferDate</label>
+    <div class="diten-field">
+        <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-offerDate" class="form-control" autocomplete="off" data-closed-date disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="noticeDays">
+    <label for="hcm-x-noticeDays" class="form-label fw-medium">NoticeDays</label>
+    <div class="diten-field">
+        <i class="bx bx-time diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-noticeDays" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="grade">
+    <label for="hcm-x-grade" class="form-label fw-medium">Grade</label>
+    <div class="diten-field">
+        <i class="bx bx-bar-chart diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-grade" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="workplace">
+    <label for="hcm-x-workplace" class="form-label fw-medium">Workplace</label>
+    <div class="diten-field">
+        <i class="bx bx-map diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-workplace" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="shift">
+    <label for="hcm-x-shift" class="form-label fw-medium">Shift</label>
+    <div class="diten-field">
+        <i class="bx bx-time diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-shift" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="cardNumber">
+    <label for="hcm-x-cardNumber" class="form-label fw-medium">CardNumber</label>
+    <div class="diten-field">
+        <i class="bx bx-id-card diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-cardNumber" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+        </div>
+    </div>
+</div>
+</div>
+                            </section>
+                        </div>
+                        <div id="hcm-step-contact" class="content" role="tabpanel" aria-labelledby="hcm-step-contact-trigger" data-required-section="contact">
+                            <section>
+                                    <h5 class="card-section-title visually-hidden">StepContactAddress</h5>
+<div class="d-flex flex-column gap-4">
+    <div class="card">
+        <div class="card-body p-4">
+            <h6 class="card-section-title mb-1"><i class="bx bx-envelope" aria-hidden="true"></i>GroupContact</h6>
+            <p class="card-section-desc mb-4">GroupContactText</p>
+            <div class="row g-3">
+                <div class="col-12 col-md-6" data-field="personalEmail">
+                    <label for="hcm-personalEmail" class="form-label fw-medium">PersonalEmail</label>
+                    <div class="diten-field">
+                        <i class="bx bx-envelope diten-field-icon" aria-hidden="true"></i>
+                        <input type="email" id="hcm-personalEmail" class="form-control" maxlength="256" placeholder="PersonalEmailHint" />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-personalEmail-error" data-feedback></div>
+                </div>
+                <div class="col-12 col-md-6" data-field="mobilePhone">
+                    <label for="hcm-mobilePhone" class="form-label fw-medium">MobilePhone</label>
+                    <div class="diten-field">
+                        <i class="bx bx-phone diten-field-icon" aria-hidden="true"></i>
+                        <input type="tel" id="hcm-mobilePhone" class="form-control phone-mask" maxlength="32" placeholder="MobilePhoneHint" />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-mobilePhone-error" data-feedback></div>
+                </div>
+            </div>
+        </div>
+    </div>
+<div class="card">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx bx-map" aria-hidden="true"></i>GroupAddress</h6>
+        <p class="card-section-desc mb-4">GroupAddressText</p>
+        <div class="row g-3">
+                <div class="col-12 col-md-6" data-closed-field="country">
+    <label for="hcm-x-country" class="form-label fw-medium">Country</label>
+    <div class="diten-field">
+        <i class="bx bx-globe diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-country" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+                <div class="col-12 col-md-6" data-closed-field="city">
+    <label for="hcm-x-city" class="form-label fw-medium">City</label>
+    <div class="diten-field">
+        <i class="bx bx-map diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-city" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-6" data-closed-field="district">
+    <label for="hcm-x-district" class="form-label fw-medium">District</label>
+    <div class="diten-field">
+        <i class="bx bx-map diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-district" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-6" data-closed-field="postalCode">
+    <label for="hcm-x-postalCode" class="form-label fw-medium">PostalCode</label>
+    <div class="diten-field">
+        <i class="bx bx-hash diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-postalCode" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-12" data-closed-field="addressLine">
+    <label for="hcm-x-addressLine" class="form-label fw-medium">AddressLine</label>
+    <div class="diten-field">
+        <i class="bx bx-map diten-field-icon diten-field-icon--top" aria-hidden="true"></i>
+                <textarea id="hcm-x-addressLine" class="form-control" rows="3" disabled></textarea>
+    </div>
+</div>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx bx-phone" aria-hidden="true"></i>GroupEmergency</h6>
+        <p class="card-section-desc mb-4">GroupEmergencyText</p>
+        <div class="row g-3">
+                <div class="col-12 col-md-4" data-closed-field="emergencyName">
+    <label for="hcm-x-emergencyName" class="form-label fw-medium">FullName</label>
+    <div class="diten-field">
+        <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-emergencyName" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="emergencyRelation">
+    <label for="hcm-x-emergencyRelation" class="form-label fw-medium">Relation</label>
+    <div class="diten-field">
+        <i class="bx bx-group diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-emergencyRelation" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="emergencyPhone">
+    <label for="hcm-x-emergencyPhone" class="form-label fw-medium">Telephone</label>
+    <div class="diten-field">
+        <i class="bx bx-phone diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-emergencyPhone" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+        </div>
+    </div>
+</div>
+</div>
+                            </section>
+                        </div>
+                            <div id="hcm-step-personal" class="content" role="tabpanel" aria-labelledby="hcm-step-personal-trigger" data-required-section="personal">
+                                <section>
+                                    <h5 class="card-section-title visually-hidden">StepPersonal</h5>
+<div class="d-flex flex-column gap-4">
+<div class="card">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx bx-user" aria-hidden="true"></i>GroupPersonal</h6>
+        <p class="card-section-desc mb-4">GroupPersonalText</p>
+        <div class="row g-3">
+                <div class="col-12 col-md-4" data-closed-field="salutation">
+    <label for="hcm-x-salutation" class="form-label fw-medium">Salutation</label>
+    <div class="diten-field">
+        <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-salutation" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="preferredName">
+    <label for="hcm-x-preferredName" class="form-label fw-medium">PreferredName</label>
+    <div class="diten-field">
+        <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-preferredName" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="nationality">
+    <label for="hcm-x-nationality" class="form-label fw-medium">Nationality</label>
+    <div class="diten-field">
+        <i class="bx bx-globe diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-nationality" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+                <div class="col-12 col-md-6" data-closed-field="gender">
+    <label for="hcm-x-gender" class="form-label fw-medium">Gender</label>
+    <div class="diten-field">
+        <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-gender" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+                <div class="col-12 col-md-6" data-closed-field="maritalStatus">
+    <label for="hcm-x-maritalStatus" class="form-label fw-medium">MaritalStatus</label>
+    <div class="diten-field">
+        <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-maritalStatus" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx bx-id-card" aria-hidden="true"></i>GroupIdentity</h6>
+        <p class="card-section-desc mb-4">GroupIdentityText</p>
+        <div class="row g-3">
+                <div class="col-12 col-md-12" data-closed-field="identityNumber">
+    <label for="hcm-x-identityNumber" class="form-label fw-medium">IdentityNumber</label>
+    <div class="diten-field">
+        <i class="bx bx-id-card diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-identityNumber" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-6" data-closed-field="passportNumber">
+    <label for="hcm-x-passportNumber" class="form-label fw-medium">PassportNumber</label>
+    <div class="diten-field">
+        <i class="bx bx-id-card diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-passportNumber" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-6" data-closed-field="passportExpiry">
+    <label for="hcm-x-passportExpiry" class="form-label fw-medium">PassportExpiry</label>
+    <div class="diten-field">
+        <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-passportExpiry" class="form-control" autocomplete="off" data-closed-date disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-6" data-closed-field="workPermitNumber">
+    <label for="hcm-x-workPermitNumber" class="form-label fw-medium">WorkPermitNumber</label>
+    <div class="diten-field">
+        <i class="bx bx-id-card diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-workPermitNumber" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-6" data-closed-field="workPermitExpiry">
+    <label for="hcm-x-workPermitExpiry" class="form-label fw-medium">WorkPermitExpiry</label>
+    <div class="diten-field">
+        <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-workPermitExpiry" class="form-control" autocomplete="off" data-closed-date disabled />
+    </div>
+</div>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx bx-plus-medical" aria-hidden="true"></i>GroupHealth</h6>
+        <p class="card-section-desc mb-4">GroupHealthText</p>
+        <div class="row g-3">
+                <div class="col-12 col-md-6" data-closed-field="bloodGroup">
+    <label for="hcm-x-bloodGroup" class="form-label fw-medium">BloodGroup</label>
+    <div class="diten-field">
+        <i class="bx bx-plus-medical diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-bloodGroup" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+                <div class="col-12 col-md-6" data-closed-field="healthInsurance">
+    <label for="hcm-x-healthInsurance" class="form-label fw-medium">HealthInsurance</label>
+    <div class="diten-field">
+        <i class="bx bx-shield diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-healthInsurance" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx bx-wallet" aria-hidden="true"></i>GroupPay</h6>
+        <p class="card-section-desc mb-4">GroupPayText</p>
+        <div class="row g-3">
+                <div class="col-12 col-md-4" data-closed-field="salary">
+    <label for="hcm-x-salary" class="form-label fw-medium">Salary</label>
+    <div class="diten-field">
+        <i class="bx bx-wallet diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-salary" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="currency">
+    <label for="hcm-x-currency" class="form-label fw-medium">Currency</label>
+    <div class="diten-field">
+        <i class="bx bx-money diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-currency" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="paymentMethod">
+    <label for="hcm-x-paymentMethod" class="form-label fw-medium">PaymentMethod</label>
+    <div class="diten-field">
+        <i class="bx bx-credit-card diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-paymentMethod" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="bankName">
+    <label for="hcm-x-bankName" class="form-label fw-medium">BankName</label>
+    <div class="diten-field">
+        <i class="bx bx-building-house diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-bankName" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="iban">
+    <label for="hcm-x-iban" class="form-label fw-medium">Iban</label>
+    <div class="diten-field">
+        <i class="bx bx-credit-card diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-iban" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="costCentre">
+    <label for="hcm-x-costCentre" class="form-label fw-medium">CostCentre</label>
+    <div class="diten-field">
+        <i class="bx bx-hash diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-costCentre" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx bx-group" aria-hidden="true"></i>GroupDependants</h6>
+        <p class="card-section-desc mb-4">GroupDependantsText</p>
+        <div class="row g-3">
+                <div class="col-12 col-md-4" data-closed-field="dependantName">
+    <label for="hcm-x-dependantName" class="form-label fw-medium">FullName</label>
+    <div class="diten-field">
+        <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-dependantName" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="dependantRelation">
+    <label for="hcm-x-dependantRelation" class="form-label fw-medium">Relation</label>
+    <div class="diten-field">
+        <i class="bx bx-group diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-dependantRelation" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="dependantBirthDate">
+    <label for="hcm-x-dependantBirthDate" class="form-label fw-medium">DateOfBirth</label>
+    <div class="diten-field">
+        <i class="bx bx-cake diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-dependantBirthDate" class="form-control" autocomplete="off" data-closed-date disabled />
+    </div>
+</div>
+        </div>
+            <button type="button" class="btn btn-sm btn-label-primary mt-3" disabled><i class="bx bx-plus me-1" aria-hidden="true"></i>AddPerson</button>
+    </div>
+</div>
+</div>
+                                </section>
+                            </div>
+                            <div id="hcm-step-background" class="content" role="tabpanel" aria-labelledby="hcm-step-background-trigger" data-required-section="background">
+                                <section>
+                                    <h5 class="card-section-title visually-hidden">StepBackground</h5>
+<div class="d-flex flex-column gap-4">
+<div class="card">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx bx-detail" aria-hidden="true"></i>GroupAbout</h6>
+        <p class="card-section-desc mb-4">GroupAboutText</p>
+        <div class="row g-3">
+                <div class="col-12 col-md-12" data-closed-field="biography">
+    <label for="hcm-x-biography" class="form-label fw-medium">Biography</label>
+    <div class="diten-field">
+        <i class="bx bx-detail diten-field-icon diten-field-icon--top" aria-hidden="true"></i>
+                <textarea id="hcm-x-biography" class="form-control" rows="3" disabled></textarea>
+    </div>
+</div>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx bx-book" aria-hidden="true"></i>GroupEducation</h6>
+        <p class="card-section-desc mb-4">GroupEducationText</p>
+        <div class="row g-3">
+                <div class="col-12 col-md-4" data-closed-field="school">
+    <label for="hcm-x-school" class="form-label fw-medium">School</label>
+    <div class="diten-field">
+        <i class="bx bx-book diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-school" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="fieldOfStudy">
+    <label for="hcm-x-fieldOfStudy" class="form-label fw-medium">FieldOfStudy</label>
+    <div class="diten-field">
+        <i class="bx bx-book diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-fieldOfStudy" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="graduationYear">
+    <label for="hcm-x-graduationYear" class="form-label fw-medium">GraduationYear</label>
+    <div class="diten-field">
+        <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-graduationYear" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+        </div>
+            <button type="button" class="btn btn-sm btn-label-primary mt-3" disabled><i class="bx bx-plus me-1" aria-hidden="true"></i>AddSchool</button>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx bx-briefcase" aria-hidden="true"></i>GroupPreviousJobs</h6>
+        <p class="card-section-desc mb-4">GroupPreviousJobsText</p>
+        <div class="row g-3">
+                <div class="col-12 col-md-6" data-closed-field="previousCompany">
+    <label for="hcm-x-previousCompany" class="form-label fw-medium">LegalEntity</label>
+    <div class="diten-field">
+        <i class="bx bx-buildings diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-previousCompany" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-6" data-closed-field="previousRole">
+    <label for="hcm-x-previousRole" class="form-label fw-medium">GroupRole</label>
+    <div class="diten-field">
+        <i class="bx bx-briefcase diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-previousRole" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-6" data-closed-field="previousFrom">
+    <label for="hcm-x-previousFrom" class="form-label fw-medium">StartedOn</label>
+    <div class="diten-field">
+        <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-previousFrom" class="form-control" autocomplete="off" data-closed-date disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-6" data-closed-field="previousTo">
+    <label for="hcm-x-previousTo" class="form-label fw-medium">EndedOn</label>
+    <div class="diten-field">
+        <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-previousTo" class="form-control" autocomplete="off" data-closed-date disabled />
+    </div>
+</div>
+        </div>
+            <button type="button" class="btn btn-sm btn-label-primary mt-3" disabled><i class="bx bx-plus me-1" aria-hidden="true"></i>AddJob</button>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx bx-star" aria-hidden="true"></i>GroupSkills</h6>
+        <p class="card-section-desc mb-4">GroupSkillsText</p>
+        <div class="row g-3">
+                <div class="col-12 col-md-6" data-closed-field="skill">
+    <label for="hcm-x-skill" class="form-label fw-medium">Skill</label>
+    <div class="diten-field">
+        <i class="bx bx-star diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-skill" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+                <div class="col-12 col-md-6" data-closed-field="skillLevel">
+    <label for="hcm-x-skillLevel" class="form-label fw-medium">Level</label>
+    <div class="diten-field">
+        <i class="bx bx-bar-chart diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-skillLevel" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+        </div>
+            <button type="button" class="btn btn-sm btn-label-primary mt-3" disabled><i class="bx bx-plus me-1" aria-hidden="true"></i>AddSkill</button>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx bx-globe" aria-hidden="true"></i>GroupLanguages</h6>
+        <p class="card-section-desc mb-4">GroupLanguagesText</p>
+        <div class="row g-3">
+                <div class="col-12 col-md-6" data-closed-field="language">
+    <label for="hcm-x-language" class="form-label fw-medium">Language</label>
+    <div class="diten-field">
+        <i class="bx bx-globe diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-language" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+                <div class="col-12 col-md-6" data-closed-field="languageLevel">
+    <label for="hcm-x-languageLevel" class="form-label fw-medium">Level</label>
+    <div class="diten-field">
+        <i class="bx bx-bar-chart diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-languageLevel" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+        </div>
+            <button type="button" class="btn btn-sm btn-label-primary mt-3" disabled><i class="bx bx-plus me-1" aria-hidden="true"></i>AddLanguage</button>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx bx-award" aria-hidden="true"></i>GroupCertificates</h6>
+        <p class="card-section-desc mb-4">GroupCertificatesText</p>
+        <div class="row g-3">
+                <div class="col-12 col-md-4" data-closed-field="certificateName">
+    <label for="hcm-x-certificateName" class="form-label fw-medium">CertificateName</label>
+    <div class="diten-field">
+        <i class="bx bx-award diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-certificateName" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="certificateIssuer">
+    <label for="hcm-x-certificateIssuer" class="form-label fw-medium">CertificateIssuer</label>
+    <div class="diten-field">
+        <i class="bx bx-buildings diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-certificateIssuer" class="form-control" autocomplete="off" disabled />
+    </div>
+</div>
+                <div class="col-12 col-md-4" data-closed-field="certificateExpiry">
+    <label for="hcm-x-certificateExpiry" class="form-label fw-medium">ValidUntil</label>
+    <div class="diten-field">
+        <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-certificateExpiry" class="form-control" autocomplete="off" data-closed-date disabled />
+    </div>
+</div>
+        </div>
+            <button type="button" class="btn btn-sm btn-label-primary mt-3" disabled><i class="bx bx-plus me-1" aria-hidden="true"></i>AddCertificate</button>
+    </div>
+</div>
+</div>
+                                </section>
+                            </div>
+                            <div id="hcm-step-documents" class="content" role="tabpanel" aria-labelledby="hcm-step-documents-trigger" data-required-section="documents">
+                                <section>
+                                    <h5 class="card-section-title visually-hidden">StepDocuments</h5>
+<div class="d-flex flex-column gap-4">
+<div class="card">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx bx-paperclip" aria-hidden="true"></i>GroupDocuments</h6>
+        <p class="card-section-desc mb-4">GroupDocumentsText</p>
+        <div class="row g-3">
+                <div class="col-12 col-md-6" data-closed-field="documentType">
+    <label for="hcm-x-documentType" class="form-label fw-medium">DocumentType</label>
+    <div class="diten-field">
+        <i class="bx bx-file diten-field-icon" aria-hidden="true"></i>
+                <select id="hcm-x-documentType" class="select2 form-select" disabled>
+                    <option value="">SelectPlaceholder</option>
+                </select>
+    </div>
+</div>
+                <div class="col-12 col-md-6" data-closed-field="documentExpiry">
+    <label for="hcm-x-documentExpiry" class="form-label fw-medium">ValidUntil</label>
+    <div class="diten-field">
+        <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
+                <input type="text" id="hcm-x-documentExpiry" class="form-control" autocomplete="off" data-closed-date disabled />
+    </div>
+</div>
+        </div>
+            <button type="button" class="btn btn-sm btn-label-primary mt-3" disabled><i class="bx bx-plus me-1" aria-hidden="true"></i>AddFile</button>
+    </div>
+</div>
+</div>
+                                </section>
+                            </div>
+                        <div id="hcm-step-review" class="content" role="tabpanel" aria-labelledby="hcm-step-review-trigger" data-required-section="review">
+                            <section>
+                                <h5 class="card-section-title visually-hidden">StepReview</h5>
+<div id="hcm-review" class="d-flex flex-column gap-4">
+    <section class="card d-none" data-review="candidates">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1" id="hcm-candidates-title"><i class="bx bx-group" aria-hidden="true"></i>CandidatesTitle</h6>
+                    <p class="card-section-desc mb-0">CandidatesText</p>
+                </div>
+                <span class="badge bg-label-warning flex-shrink-0" data-decision-badge></span>
+            </div>
+            <p class="text-muted" data-decision-state aria-live="polite"></p>
+            <div class="d-flex flex-column gap-3" data-list role="radiogroup" aria-labelledby="hcm-candidates-title"></div>
+            <button type="button" class="btn btn-primary mt-4" data-action="decide">SaveDecision</button>
+        </div>
+    </section>
+    <div id="hcm-decision-result" role="status" aria-live="polite"></div>
+    <div class="card d-none" data-review="status">
+        <div class="card-body p-4">
+            <div class="alert d-none" id="hcm-check-result" role="status" aria-live="polite"></div>
+            <div class="alert alert-warning d-none" data-review="decision">DecisionAwaited</div>
+            <div class="alert alert-warning d-none" data-review="search" aria-live="polite"></div>
+            <p class="small text-body-secondary mb-3 d-none" data-review="birth-rules">BirthDateRulesHidden</p>
+            <section class="mb-3 d-none" data-review="errors">
+                <h6 class="card-section-title mb-2"><i class="bx bx-x-circle" aria-hidden="true"></i>ErrorsTitle</h6>
+                <ul class="mb-0" data-list></ul>
+            </section>
+            <section class="mb-3 d-none" data-review="missing">
+                <h6 class="card-section-title mb-2"><i class="bx bx-error-circle" aria-hidden="true"></i>MissingTitle</h6>
+                <ul class="mb-0" data-list></ul>
+            </section>
+            <section class="mb-3 d-none" data-review="warnings">
+                <h6 class="card-section-title mb-2"><i class="bx bx-error text-warning" aria-hidden="true"></i>WarningsTitle</h6>
+                <ul class="mb-0" data-list></ul>
+            </section>
+            <section class="d-none" data-review="dependencies">
+                <h6 class="card-section-title mb-2"><i class="bx bx-link" aria-hidden="true"></i>DependenciesTitle</h6>
+                <ul class="mb-0" data-list></ul>
+            </section>
+        </div>
+    </div>
+    <div id="hcm-summary">
+                <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-0">StepIdentity</h6>
+                </div>
+                        <button type="button" class="btn btn-sm btn-label-primary" id="hcm-review-fix-person">Fix</button>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-legalEntityId">
+    <i class="bx bx-buildings" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">LegalEntity</div>
+        <div class="backbone-preview-value"><span id="hcm-review-legalEntityId">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-plannedStartDate">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">StartDate</div>
+        <div class="backbone-preview-value"><span id="hcm-review-plannedStartDate">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-workerType">
+    <i class="bx bx-id-card" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">WorkerType</div>
+        <div class="backbone-preview-value"><span id="hcm-review-workerType">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-legalFirstName">
+    <i class="bx bx-user" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">FirstName</div>
+        <div class="backbone-preview-value"><span id="hcm-review-legalFirstName">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-legalMiddleName">
+    <i class="bx bx-user" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">MiddleName</div>
+        <div class="backbone-preview-value"><span id="hcm-review-legalMiddleName">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-legalLastName">
+    <i class="bx bx-user" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">LastName</div>
+        <div class="backbone-preview-value"><span id="hcm-review-legalLastName">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-dateOfBirth">
+    <i class="bx bx-cake" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">DateOfBirth</div>
+        <div class="backbone-preview-value"><span id="hcm-review-dateOfBirth">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-workEmail">
+    <i class="bx bx-envelope" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">WorkEmail</div>
+        <div class="backbone-preview-value"><span id="hcm-review-workEmail">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+                <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-0">StepPlacement</h6>
+                </div>
+                        <button type="button" class="btn btn-sm btn-label-primary" id="hcm-review-fix-job">Fix</button>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-organizationUnitId">
+    <i class="bx bx-sitemap" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">OrganizationUnit</div>
+        <div class="backbone-preview-value"><span id="hcm-review-organizationUnitId">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-positionId">
+    <i class="bx bx-briefcase" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Position</div>
+        <div class="backbone-preview-value"><span id="hcm-review-positionId">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-manager">
+    <i class="bx bx-user-check" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Manager</div>
+        <div class="backbone-preview-value"><span id="hcm-review-manager">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-contractType">
+    <i class="bx bx-file" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">ContractType</div>
+        <div class="backbone-preview-value"><span id="hcm-review-contractType">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-contractEndDate">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">ContractEndDate</div>
+        <div class="backbone-preview-value"><span id="hcm-review-contractEndDate">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-workMode">
+    <i class="bx bx-time" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">WorkMode</div>
+        <div class="backbone-preview-value"><span id="hcm-review-workMode">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-probationEndDate">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">ProbationEndDate</div>
+        <div class="backbone-preview-value"><span id="hcm-review-probationEndDate">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-firstHireDate">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">FirstHireDate</div>
+        <div class="backbone-preview-value"><span id="hcm-review-firstHireDate">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+                <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-0">StepContactAddress</h6>
+                </div>
+                        <button type="button" class="btn btn-sm btn-label-primary" id="hcm-review-fix-contact">Fix</button>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-personalEmail">
+    <i class="bx bx-envelope" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">PersonalEmail</div>
+        <div class="backbone-preview-value"><span id="hcm-review-personalEmail">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-review-mobilePhone">
+    <i class="bx bx-phone" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">MobilePhone</div>
+        <div class="backbone-preview-value"><span id="hcm-review-mobilePhone">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+    </div>
+</div>
+                            </section>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mt-4" data-form-body>
+                        <button type="button" class="btn btn-label-secondary order-1 d-none" data-step-move="previous"><i class="bx bx-chevron-left scaleX-n1-rtl" aria-hidden="true"></i> Previous</button>
+                        <div class="col-12 col-md-auto ms-md-auto order-3 order-md-2 text-center">
+                            <button type="button" class="btn btn-link" data-step-move="review" data-skip>SkipToReview</button>
+                        </div>
+                        <button type="button" class="btn btn-primary order-2 order-md-3 ms-auto ms-md-0" data-step-move="next">Next <i class="bx bx-chevron-right scaleX-n1-rtl" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

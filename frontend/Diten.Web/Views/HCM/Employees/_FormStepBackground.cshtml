@@ -1,0 +1,40 @@
+@using Diten.Web.Models.HCM.Employees
+@using Diten.Web.Views.HCM.Employees
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<EmployeeDraftCreate> Localizer
+
+<div class="d-flex flex-column gap-4">
+    <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model='new ClosedFieldGroup(Localizer["GroupAbout"].Value, Localizer["GroupAboutText"].Value, "bx-detail", new ClosedField[]
+    {
+        new("biography", Localizer["Biography"].Value, ClosedFieldKind.LongText, "bx-detail", 12)
+    })' />
+    <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model='new ClosedFieldGroup(Localizer["GroupEducation"].Value, Localizer["GroupEducationText"].Value, "bx-book", new ClosedField[]
+    {
+        new("school", Localizer["School"].Value, ClosedFieldKind.Text, "bx-book", 4),
+        new("fieldOfStudy", Localizer["FieldOfStudy"].Value, ClosedFieldKind.Text, "bx-book", 4),
+        new("graduationYear", Localizer["GraduationYear"].Value, ClosedFieldKind.Text, "bx-calendar", 4)
+    }, Localizer["AddSchool"].Value)' />
+    <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model='new ClosedFieldGroup(Localizer["GroupPreviousJobs"].Value, Localizer["GroupPreviousJobsText"].Value, "bx-briefcase", new ClosedField[]
+    {
+        new("previousCompany", Localizer["LegalEntity"].Value, ClosedFieldKind.Text, "bx-buildings"),
+        new("previousRole", Localizer["GroupRole"].Value, ClosedFieldKind.Text, "bx-briefcase"),
+        new("previousFrom", Localizer["StartedOn"].Value, ClosedFieldKind.Date, "bx-calendar"),
+        new("previousTo", Localizer["EndedOn"].Value, ClosedFieldKind.Date, "bx-calendar")
+    }, Localizer["AddJob"].Value)' />
+    <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model='new ClosedFieldGroup(Localizer["GroupSkills"].Value, Localizer["GroupSkillsText"].Value, "bx-star", new ClosedField[]
+    {
+        new("skill", Localizer["Skill"].Value, ClosedFieldKind.Choice, "bx-star"),
+        new("skillLevel", Localizer["Level"].Value, ClosedFieldKind.Choice, "bx-bar-chart")
+    }, Localizer["AddSkill"].Value)' />
+    <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model='new ClosedFieldGroup(Localizer["GroupLanguages"].Value, Localizer["GroupLanguagesText"].Value, "bx-globe", new ClosedField[]
+    {
+        new("language", Localizer["Language"].Value, ClosedFieldKind.Choice, "bx-globe"),
+        new("languageLevel", Localizer["Level"].Value, ClosedFieldKind.Choice, "bx-bar-chart")
+    }, Localizer["AddLanguage"].Value)' />
+    <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model='new ClosedFieldGroup(Localizer["GroupCertificates"].Value, Localizer["GroupCertificatesText"].Value, "bx-award", new ClosedField[]
+    {
+        new("certificateName", Localizer["CertificateName"].Value, ClosedFieldKind.Text, "bx-award", 4),
+        new("certificateIssuer", Localizer["CertificateIssuer"].Value, ClosedFieldKind.Text, "bx-buildings", 4),
+        new("certificateExpiry", Localizer["ValidUntil"].Value, ClosedFieldKind.Date, "bx-calendar", 4)
+    }, Localizer["AddCertificate"].Value)' />
+</div>

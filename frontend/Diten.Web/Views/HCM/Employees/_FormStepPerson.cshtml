@@ -5,86 +5,118 @@
 @inject IHtmlLocalizer<EmployeeDraftCreate> Localizer
 @inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
 
-<div class="row g-3">
-    <div class="col-12" data-field="legalEntityId">
-        <label for="hcm-legalEntityId" class="form-label fw-medium">@Localizer["LegalEntity"] <span class="text-danger">*</span></label>
-        <div class="diten-field" data-control>
-            <i class="bx bx-buildings diten-field-icon" aria-hidden="true"></i>
-            <select id="hcm-legalEntityId" class="select2 form-select" required>
-                <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
-            </select>
+<div class="d-flex flex-column gap-4">
+    <div class="card">
+        <div class="card-body p-4">
+            <h6 class="card-section-title mb-1"><i class="bx bx-buildings" aria-hidden="true"></i>@Localizer["GroupCompany"]</h6>
+            <p class="card-section-desc mb-4">@Localizer["GroupCompanyText"]</p>
+            <div class="row g-3">
+                <div class="col-12" data-field="legalEntityId">
+                    <label for="hcm-legalEntityId" class="form-label fw-medium">@Localizer["LegalEntity"] <span class="text-danger">*</span></label>
+                    <div class="diten-field" data-control>
+                        <i class="bx bx-buildings diten-field-icon" aria-hidden="true"></i>
+                        <select id="hcm-legalEntityId" class="select2 form-select" required>
+                            <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
+                        </select>
+                    </div>
+                    <div class="invalid-feedback" id="hcm-legalEntityId-error" data-feedback></div>
+                    <div class="form-text" data-note aria-live="polite"></div>
+                </div>
+                <div class="col-12 col-md-6" data-field="plannedStartDate">
+                    <label for="hcm-plannedStartDate" class="form-label fw-medium">@Localizer["StartDate"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="hcm-plannedStartDate" class="form-control flatpickr-date" autocomplete="off" required />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-plannedStartDate-error" data-feedback></div>
+                    <div class="form-text text-heading d-none" id="hcm-plannedStartDate-warning" data-warning role="status"></div>
+                </div>
+                <div class="col-12 col-md-6" data-field="workerType">
+                    <label for="hcm-workerType" class="form-label fw-medium">@Localizer["WorkerType"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-id-card diten-field-icon" aria-hidden="true"></i>
+                        <select id="hcm-workerType" class="select2 form-select" required>
+                            <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
+                            <option value="permanent">@Localizer["WorkerPermanent"]</option>
+                            <option value="intern">@Localizer["WorkerIntern"]</option>
+                        </select>
+                    </div>
+                    <div class="invalid-feedback" id="hcm-workerType-error" data-feedback></div>
+                </div>
+            </div>
         </div>
-        <div class="invalid-feedback" id="hcm-legalEntityId-error" data-feedback></div>
-        <div class="form-text" data-note aria-live="polite"></div>
     </div>
-    <div class="col-12 col-md-6" data-field="plannedStartDate">
-        <label for="hcm-plannedStartDate" class="form-label fw-medium">@Localizer["StartDate"] <span class="text-danger">*</span></label>
-        <div class="diten-field">
-            <i class="bx bx-calendar diten-field-icon" aria-hidden="true"></i>
-            <input type="text" id="hcm-plannedStartDate" class="form-control flatpickr-date" autocomplete="off" required />
+    <div class="card">
+        <div class="card-body p-4">
+            <h6 class="card-section-title mb-1"><i class="bx bx-user" aria-hidden="true"></i>@Localizer["GroupPerson"]</h6>
+            <p class="card-section-desc mb-4">@Localizer["GroupPersonText"]</p>
+            @* What the check of the saved draft says about people who may already be this one. *@
+            <div class="d-none" data-similar-warning>
+                <div class="alert d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4" role="status">
+                    <span class="d-flex align-items-center gap-2 text-heading">
+                        <i class="bx bx-group icon-md flex-shrink-0" aria-hidden="true"></i>
+                        <span data-message></span>
+                    </span>
+                    <button type="button" class="btn btn-sm flex-shrink-0" data-step-move="review">@Localizer["SeeRecords"]</button>
+                </div>
+            </div>
+            <div class="alert alert-info dt-inline-alert align-items-center mb-4" role="status" data-name-locked-note hidden>
+                <i class="bx bx-lock-alt mt-0" aria-hidden="true"></i>
+                <span class="text-heading">@Localizer["NameLockedNote"]</span>
+            </div>
+            <div class="row g-3">
+                @if (Model.ShowPendingFields)
+                {
+                    <partial name="~/Views/HCM/Employees/_FormClosedField.cshtml" model='new ClosedField("systemUser", Localizer["SystemUser"].Value, ClosedFieldKind.Choice, "bx-user-circle", 12)' />
+                }
+                <div class="col-12 col-md-4" data-field="legalFirstName">
+                    <label for="hcm-legalFirstName" class="form-label fw-medium">@Localizer["FirstName"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="hcm-legalFirstName" class="form-control" maxlength="100" placeholder="@Localizer["FirstNameHint"]" required />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-legalFirstName-error" data-feedback></div>
+                </div>
+                <div class="col-12 col-md-4" data-field="legalMiddleName">
+                    <label for="hcm-legalMiddleName" class="form-label fw-medium">@Localizer["MiddleName"]</label>
+                    <div class="diten-field">
+                        <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="hcm-legalMiddleName" class="form-control" maxlength="100" placeholder="@Localizer["MiddleNameHint"]" />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-legalMiddleName-error" data-feedback></div>
+                </div>
+                <div class="col-12 col-md-4" data-field="legalLastName">
+                    <label for="hcm-legalLastName" class="form-label fw-medium">@Localizer["LastName"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="hcm-legalLastName" class="form-control" maxlength="100" placeholder="@Localizer["LastNameHint"]" required />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-legalLastName-error" data-feedback></div>
+                </div>
+                <div class="col-12 col-md-6" data-field="dateOfBirth">
+                    <label for="hcm-dateOfBirth" class="form-label fw-medium">@Localizer["DateOfBirth"] <span class="text-danger">*</span></label>
+                    <div class="diten-field" data-control>
+                        <i class="bx bx-cake diten-field-icon" aria-hidden="true"></i>
+                        <input type="text" id="hcm-dateOfBirth" class="form-control flatpickr-date" autocomplete="off" required />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-dateOfBirth-error" data-feedback></div>
+                    <div class="form-text text-heading d-none" id="hcm-dateOfBirth-warning" data-warning role="status"></div>
+                </div>
+                <div class="col-12 col-md-6 d-none" data-birth-date-on-record>
+                    <span class="form-label fw-medium d-block">@Localizer["DateOfBirth"]</span>
+                    <span class="badge bg-label-secondary">@Localizer["DateOfBirthOnRecord"]</span>
+                    @* Said whatever the rules would have found: it tells nothing about them. *@
+                    <div class="form-text d-none" data-birth-rules-hidden>@Localizer["BirthDateRulesHidden"]</div>
+                </div>
+                <div class="col-12 col-md-6" data-field="workEmail">
+                    <label for="hcm-workEmail" class="form-label fw-medium">@Localizer["WorkEmail"] <span class="text-danger">*</span></label>
+                    <div class="diten-field">
+                        <i class="bx bx-envelope diten-field-icon" aria-hidden="true"></i>
+                        <input type="email" id="hcm-workEmail" class="form-control" maxlength="256" placeholder="@Localizer["WorkEmailHint"]" required />
+                    </div>
+                    <div class="invalid-feedback" id="hcm-workEmail-error" data-feedback></div>
+                </div>
+            </div>
         </div>
-        <div class="invalid-feedback" id="hcm-plannedStartDate-error" data-feedback></div>
     </div>
-    <div class="col-12 col-md-6" data-field="workerType">
-        <label for="hcm-workerType" class="form-label fw-medium">@Localizer["WorkerType"] <span class="text-danger">*</span></label>
-        <div class="diten-field">
-            <i class="bx bx-id-card diten-field-icon" aria-hidden="true"></i>
-            <select id="hcm-workerType" class="form-select" required>
-                <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
-                <option value="permanent">@Localizer["WorkerPermanent"]</option>
-                <option value="intern">@Localizer["WorkerIntern"]</option>
-            </select>
-        </div>
-        <div class="invalid-feedback" id="hcm-workerType-error" data-feedback></div>
-    </div>
-    <div class="col-12 col-md-4" data-field="legalFirstName">
-        <label for="hcm-legalFirstName" class="form-label fw-medium">@Localizer["FirstName"] <span class="text-danger">*</span></label>
-        <div class="diten-field">
-            <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
-            <input type="text" id="hcm-legalFirstName" class="form-control" maxlength="100" required />
-        </div>
-        <div class="invalid-feedback" id="hcm-legalFirstName-error" data-feedback></div>
-    </div>
-    <div class="col-12 col-md-4" data-field="legalMiddleName">
-        <label for="hcm-legalMiddleName" class="form-label fw-medium">@Localizer["MiddleName"]</label>
-        <div class="diten-field">
-            <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
-            <input type="text" id="hcm-legalMiddleName" class="form-control" maxlength="100" />
-        </div>
-        <div class="invalid-feedback" id="hcm-legalMiddleName-error" data-feedback></div>
-    </div>
-    <div class="col-12 col-md-4" data-field="legalLastName">
-        <label for="hcm-legalLastName" class="form-label fw-medium">@Localizer["LastName"] <span class="text-danger">*</span></label>
-        <div class="diten-field">
-            <i class="bx bx-user diten-field-icon" aria-hidden="true"></i>
-            <input type="text" id="hcm-legalLastName" class="form-control" maxlength="100" required />
-        </div>
-        <div class="invalid-feedback" id="hcm-legalLastName-error" data-feedback></div>
-    </div>
-    <div class="col-12" data-name-locked-note hidden>
-        <div class="form-text">@Localizer["NameLockedNote"]</div>
-    </div>
-    <div class="col-12 col-md-6" data-field="dateOfBirth">
-        <label for="hcm-dateOfBirth" class="form-label fw-medium">@Localizer["DateOfBirth"] <span class="text-danger">*</span></label>
-        <div class="diten-field" data-control>
-            <i class="bx bx-cake diten-field-icon" aria-hidden="true"></i>
-            <input type="text" id="hcm-dateOfBirth" class="form-control flatpickr-date" autocomplete="off" required />
-        </div>
-        <div class="invalid-feedback" id="hcm-dateOfBirth-error" data-feedback></div>
-    </div>
-    <div class="col-12 col-md-6 d-none" data-birth-date-on-record>
-        <span class="form-label fw-medium d-block">@Localizer["DateOfBirth"]</span>
-        <span class="badge bg-label-secondary">@Localizer["DateOfBirthOnRecord"]</span>
-    </div>
-    <div class="col-12 col-md-6" data-field="workEmail">
-        <label for="hcm-workEmail" class="form-label fw-medium">@Localizer["WorkEmail"] <span class="text-danger">*</span></label>
-        <div class="diten-field">
-            <i class="bx bx-envelope diten-field-icon" aria-hidden="true"></i>
-            <input type="email" id="hcm-workEmail" class="form-control" maxlength="256" required />
-        </div>
-        <div class="invalid-feedback" id="hcm-workEmail-error" data-feedback></div>
-    </div>
-</div>
-<div class="d-flex justify-content-end mt-4">
-    <button type="button" class="btn btn-primary" data-step-to="2">@Localizer["Next"] <i class="bx bx-chevron-right scaleX-n1-rtl" aria-hidden="true"></i></button>
 </div>

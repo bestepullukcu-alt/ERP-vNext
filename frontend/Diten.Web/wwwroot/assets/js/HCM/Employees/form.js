@@ -1,8 +1,9 @@
 'use strict';
 
-// MOD-0251 — the hiring form: four steps, explicit saves, the check of the saved draft, the similar-person decision and the
-// cancellation by the owner. Only what changed is sent. A sentence of a server is never shown: the code, then the status,
-// chooses a text of the screen.
+// MOD-0251 — the hiring form: its steps, saving on a button or on a step change, the check of the saved draft, the
+// similar-person decision and the cancellation by the owner. Only what changed is sent. A sentence of a server is never
+// shown: the code, then the status, chooses a text of the screen. A field that does not work yet has no data-field and is
+// not listed here, so nothing of it is read, sent or asked for.
 // Not on DOMContentLoaded: the script ends the page, and the shared counter, which counts on that event, needs the fields ready.
 (function () {
     const root = document.getElementById('hcm-employee-form-page');
@@ -16,12 +17,12 @@
 
     // Name of the field in the service, step of the form, key of its label.
     const FIELDS = [
-        ['legalEntityId', 1, 'LegalEntity'], ['plannedStartDate', 1, 'StartDate'], ['workerType', 1, 'WorkerType'],
-        ['legalFirstName', 1, 'FirstName'], ['legalMiddleName', 1, 'MiddleName'], ['legalLastName', 1, 'LastName'],
-        ['dateOfBirth', 1, 'DateOfBirth'], ['workEmail', 1, 'WorkEmail'], ['organizationUnitId', 2, 'OrganizationUnit'],
-        ['positionId', 2, 'Position'], ['contractType', 2, 'ContractType'], ['contractEndDate', 2, 'ContractEndDate'],
-        ['workMode', 2, 'WorkMode'], ['probationEndDate', 2, 'ProbationEndDate'], ['firstHireDate', 2, 'FirstHireDate'],
-        ['personalEmail', 3, 'PersonalEmail'], ['mobilePhone', 3, 'MobilePhone']
+        ['legalEntityId', 'person', 'LegalEntity'], ['plannedStartDate', 'person', 'StartDate'], ['workerType', 'person', 'WorkerType'],
+        ['legalFirstName', 'person', 'FirstName'], ['legalMiddleName', 'person', 'MiddleName'], ['legalLastName', 'person', 'LastName'],
+        ['dateOfBirth', 'person', 'DateOfBirth'], ['workEmail', 'person', 'WorkEmail'], ['organizationUnitId', 'job', 'OrganizationUnit'],
+        ['positionId', 'job', 'Position'], ['contractType', 'job', 'ContractType'], ['contractEndDate', 'job', 'ContractEndDate'],
+        ['workMode', 'job', 'WorkMode'], ['probationEndDate', 'job', 'ProbationEndDate'], ['firstHireDate', 'job', 'FirstHireDate'],
+        ['personalEmail', 'contact', 'PersonalEmail'], ['mobilePhone', 'contact', 'MobilePhone']
     ];
     const NAMES = FIELDS.map(([name]) => name);
     const REQUIRED = ['legalEntityId', 'plannedStartDate', 'workerType', 'legalFirstName', 'legalLastName', 'dateOfBirth',
@@ -33,9 +34,11 @@
         organizationUnitId: ['legalEntityId', 'plannedStartDate'],
         positionId: ['legalEntityId', 'plannedStartDate', 'organizationUnitId']
     };
-    const SEARCH_PERMISSION = 'mdm.legal-entities.read';
-    const UNIT_PERMISSION = 'platform.organization-units.read';
-    const POSITION_PERMISSION = 'platform.positions.read';
+    // A decision that says the person is already employed, or already has an open request: the draft cannot go on as it is.
+    const BLOCKED = ['samePersonAlreadyEmployed', 'samePersonOpenRequest'];
+    const DECIDED_SAME = ['samePerson', ...BLOCKED];
+    // The panes drawn, in their order: a step that was not drawn is not here.
+    const STEPS = Array.from(form.querySelectorAll('.bs-stepper-content > .content'), (pane) => pane.id.replace('hcm-step-', ''));
 
     const state = {
         draftId: root.dataset.draftId || '',
@@ -54,7 +57,19 @@
         applying: false,
         leaving: false,
         asking: 0,
-        step: 1
+        step: STEPS[0],
+        // Step changes wait for one another; one that stays drops those that were asked for behind it.
+        moves: Promise.resolve(),
+        stays: 0,
+        wanted: null,
+        showing: false,
+        check: null,
+        checkStale: false,
+        // What the reader marked and has not saved. It outlives a step change.
+        picked: null,
+        manager: null,
+        // The reason of a cancellation that failed: kept in this page's memory only.
+        cancelReason: ''
     };
 
     const find = (selector) => root.querySelector(selector);
@@ -71,6 +86,11 @@
     };
 
     const value = (name) => blank(input(name)?.value);
+    const failed = (outcome) => outcome === 'failed' || outcome === 'stayed';
+    // What the reader can put right. Anything else keeps them where they are.
+    const correctable = (status) => [400, 409, 422].includes(status);
+    const general = (status) => status === 0 || status >= 500;
+    const noPermission = () => `${t('NoViewPermission')} ${t('AskManagerForPermission')}`;
 
     // Text the date field would not take: the field was emptied for it and stays marked until a date is chosen.
     const refusedText = (name) => {
@@ -141,6 +161,10 @@
     const followContractType = () => {
         const fixed = value('contractType') === FIXED_TERM;
         show(wrapper('contractEndDate'), fixed);
+        form.querySelectorAll('[data-shares-row]').forEach((column) => {
+            column.classList.toggle('col-md-4', fixed);
+            column.classList.toggle('col-md-6', !fixed);
+        });
         if (fixed) return;
         if (value('contractEndDate') || refusedText('contractEndDate')) set('contractEndDate', null);
         markField('contractEndDate', false);
@@ -149,7 +173,6 @@
     const applyLocks = () => {
         const draft = state.draft || {};
         NAME_FIELDS.forEach((name) => { input(name).readOnly = draft.nameLocked === true; });
-        show(find('[data-name-locked-note]'), true);
         find('[data-name-locked-note]').hidden = draft.nameLocked !== true;
         const birth = input('dateOfBirth');
         birth.disabled = draft.dateOfBirthLocked === true;
@@ -291,6 +314,14 @@
         }
     };
 
+    // The message stands right above the step's content; where the form itself is not drawn it stands in the page.
+    const messageBox = find('#hcm-form-message');
+    const messageHome = messageBox.parentElement;
+    const placeMessage = (outside) => {
+        if (outside) root.insertBefore(messageBox, find('#hcm-form-loading'));
+        else if (messageBox.parentElement !== messageHome) messageHome.prepend(messageBox);
+    };
+
     const message = (key, kind, reload) => {
         const box = find('#hcm-form-message');
         box.classList.remove('d-none', 'alert-success', 'alert-danger', 'alert-info');
@@ -323,10 +354,12 @@
         box.classList.add('d-none');
     };
 
+    // What the reader can put right stays on the page and gets no notification; a general failure gets one.
     const refused = (result, context) => {
         const key = errorKey(result, context);
         message(key, 'danger', result.status === 409 && key !== 'PersonSearchLimit' && key !== 'SimilarPersonListChanged');
-        if (context !== 'load' && result.status !== 401 && result.status !== 403) toast(key, 'error');
+        if (context === 'load' || !general(result.status)) return;
+        toast({ save: 'DraftSaveFailed', cancel: 'DraftCancelFailed' }[context] || key, 'error');
     };
 
     const offerCancel = (visible) => root.querySelectorAll('#hcm-form-actions [data-action="cancel-draft"]')
@@ -344,13 +377,13 @@
         const result = await request('POST', `${base}/drafts/api`, { sourceContext: 'hcm-employee-form', idempotencyKey: state.createKey });
         if (!result.ok || !result.data?.draftSessionId) {
             refused(result, 'save');
-            return false;
+            return correctable(result.status) ? 'failed' : 'stayed';
         }
         state.draftId = result.data.draftSessionId;
         state.draft = { requestStatus: 'Draft', eTag: result.data.eTag };
         window.history.replaceState(null, '', `${base}/Edit/${state.draftId}`);
         offerCancel(true);
-        return true;
+        return 'created';
     };
 
     // Nothing waits to be sent: once no date is refused, what was refused has been put right and the message about it
@@ -360,37 +393,42 @@
         if (box.dataset.key === 'ValidationFailed' && !anyRefused() && !form.classList.contains('d-none')) box.classList.add('d-none');
     };
 
-    // Resolves to 'saved', 'unchanged', 'empty' or 'failed'.
+    // With nothing left to send, a date the field would not take is still said: a save and a step change agree.
+    const nothingSent = (outcome) => {
+        if (anyRefused()) message('ValidationFailed', 'danger');
+        else closeSettledMessage();
+        return outcome;
+    };
+
+    // Resolves to 'saved', 'unchanged', 'empty', 'failed' (the reader can put it right) or 'stayed' (they cannot).
     const saveOnce = async () => {
+        if (state.draft && state.draft.requestStatus !== 'Draft') return 'unchanged';
         await datesJudged();
         if (!state.draftId) {
             // An empty form opens no draft.
-            if (Object.keys(changes()).length === 0) {
-                closeSettledMessage();
-                return 'empty';
-            }
-            if (!(await create())) return 'failed';
+            if (Object.keys(changes()).length === 0) return nothingSent('empty');
+            const created = await create();
+            if (created !== 'created') return created;
             // A date box may have been left while the draft was being opened.
             await datesJudged();
         }
         const changed = changes();
-        if (Object.keys(changed).length === 0) {
-            closeSettledMessage();
-            return 'unchanged';
-        }
+        if (Object.keys(changed).length === 0) return nothingSent('unchanged');
         const result = await request(
             'PATCH', `${base}/drafts/api/${state.draftId}`,
             Object.assign({ idempotencyKey: attempt('patch', changed) }, changed), state.draft?.eTag);
-        NAMES.forEach((name) => markField(name, false));
         if (!result.ok || !result.data) {
+            Object.keys(changed).forEach((name) => markField(name, false));
             refused(result, 'save');
             if (result.status === 400 && Array.isArray(result.data?.fields)) {
                 result.data.fields.filter((name) => NAMES.includes(name)).forEach((name) => markField(name, true));
             }
-            return 'failed';
+            return correctable(result.status) ? 'failed' : 'stayed';
         }
         delete state.attempts.patch;
+        Object.keys(changed).forEach((name) => markField(name, false));
         applyDraft(result.data, changed);
+        state.checkStale = true;
         if (anyRefused()) message('ValidationFailed', 'danger');
         else message('DraftSaved', 'success');
         return 'saved';
@@ -402,7 +440,12 @@
         state.queue = next.catch(() => 'failed');
         return next;
     };
-    const save = () => queued(saveOnce);
+    // What was saved is checked again, unless the caller reads the check itself.
+    const save = async ({ reading = true } = {}) => {
+        const outcome = await queued(saveOnce);
+        if (reading && state.checkStale) readCheck();
+        return outcome;
+    };
 
     // ---- company, unit, position, manager --------------------------------------------------------------------------------
     const note = (name, text) => {
@@ -416,7 +459,7 @@
 
     const forbidCompanies = () => {
         offerControl('legalEntityId', false);
-        note('legalEntityId', fill(t('PermissionRequired'), SEARCH_PERMISSION));
+        note('legalEntityId', noPermission());
     };
 
     // The answer of the company search is a list in `data`. No lifecycle code is shown.
@@ -466,7 +509,7 @@
         const chosenText = chosen ? select.selectedOptions[0]?.textContent || '' : '';
         offerControl(name, list.state !== 'forbidden');
         if (list.state === 'forbidden') {
-            note(name, fill(t('PermissionRequired'), list.permission));
+            note(name, noPermission());
             return false;
         }
         if (list.state === 'unavailable') {
@@ -497,15 +540,28 @@
         return false;
     };
 
-    const renderManager = (manager) => {
-        const texts = {
-            ok: () => manager.name || '—',
-            // Without a position there is nobody to work out yet, which is not the same as having no manager.
-            none: () => (value('positionId') ? t('NoManager') : '—'),
-            forbidden: () => fill(t('PermissionRequired'), POSITION_PERMISSION),
-            unavailable: () => t('NameUnavailable')
+    // The manager is worked out, not typed. No position yet and a position without a manager are two different things.
+    const managerView = () => {
+        const manager = state.manager;
+        const views = {
+            ok: () => ({ text: manager.name ? fill(t('ManagerFound'), manager.name) : '—', short: manager.name || '—', tone: 'primary', icon: 'bx-user-check' }),
+            none: () => (value('positionId')
+                ? { text: t('ManagerNone'), short: t('ManagerNone'), tone: 'warning', icon: 'bx-error' }
+                : null),
+            forbidden: () => ({ text: noPermission(), short: noPermission(), tone: 'secondary', icon: 'bx-lock-alt' }),
+            unavailable: () => ({ text: t('NameUnavailable'), short: t('NameUnavailable'), tone: 'warning', icon: 'bx-error' })
         };
-        find('#hcm-manager').textContent = (texts[manager?.state] || (() => '—'))() || '—';
+        return views[manager?.state]?.() || { text: t('ManagerAfterPosition'), short: '', tone: 'secondary', icon: 'bx-info-circle' };
+    };
+
+    const renderManager = (manager) => {
+        state.manager = manager || null;
+        const view = managerView();
+        const box = find('[data-manager-box]');
+        box.classList.remove('alert-primary', 'alert-warning', 'alert-secondary');
+        box.classList.add(`alert-${view.tone}`);
+        box.querySelector('i').className = `bx ${view.icon} mt-0`;
+        find('#hcm-manager').textContent = view.text;
     };
 
     const unread = () => ({ state: 'unavailable', items: [] });
@@ -513,10 +569,10 @@
 
     // The choices follow the saved draft, so a changed field is saved before they are read. A late answer of an earlier
     // reading is dropped.
-    const refreshOptions = async () => {
+    const refreshOptions = async (saved) => {
         const sequence = ++state.optionsSequence;
-        // With nothing to send this asks nothing of the service.
-        if ((await save()) === 'failed') return;
+        // A step change has saved already; with nothing to send this asks nothing of the service.
+        if (failed(saved ?? await save())) return;
         if (sequence !== state.optionsSequence) return;
         if (!state.draftId) {
             renderChoice('organizationUnitId', waiting('needsCompany'), (unit) => unit.name);
@@ -547,50 +603,74 @@
     const shownValue = (name) => {
         if (name === 'dateOfBirth' && state.draft?.dateOfBirthOnRecord) return t('DateOfBirthOnRecord');
         const control = input(name);
-        if (!value(name)) return t('NotEntered');
-        if (control.tagName === 'SELECT') return control.selectedOptions[0]?.textContent || t('NotEntered');
+        if (!value(name)) return '';
+        if (control.tagName === 'SELECT') return control.selectedOptions[0]?.textContent || '';
         return control._flatpickr?.altInput?.value || value(name);
     };
 
-    const goTo = (step) => {
-        if (state.stepper) state.stepper.to(step);
-        else entered(step);
+    // ---- the steps ------------------------------------------------------------------------------------------------------
+    const showStep = (key) => {
+        state.showing = true;
+        state.stepper?.to(STEPS.indexOf(key) + 1);
+        state.showing = false;
+        state.step = key;
+        // Below the large width only the chosen step's name is written out.
+        form.querySelectorAll('[data-step-key]').forEach((step) => {
+            const chosen = step.dataset.stepKey === key;
+            step.querySelector('[data-step-label]')?.classList.toggle('d-none', !chosen);
+            step.querySelector('[data-step-narrow-text]')?.classList.toggle('d-none', chosen);
+        });
+        const last = key === STEPS[STEPS.length - 1];
+        show(find('[data-step-move="previous"]'), key !== STEPS[0]);
+        show(find('[data-step-move="next"]'), !last);
+        show(find('[data-skip]'), !last);
     };
 
-    const focusField = (name) => {
+    // A step change saves first. It waits where the failure is not the reader's to put right.
+    const goTo = (key) => {
+        if (!STEPS.includes(key)) return Promise.resolve();
+        const born = state.stays;
+        state.wanted = key;
+        let reading = Promise.resolve();
+        const turn = state.moves.then(async () => {
+            if (born !== state.stays || key === state.step) return;
+            const outcome = await save({ reading: key !== 'review' });
+            if (outcome === 'stayed') {
+                state.stays += 1;
+                state.wanted = null;
+                return;
+            }
+            showStep(key);
+            reading = entered(key, outcome);
+        });
+        state.moves = turn.catch(() => {}).then(() => { if (state.wanted === key) state.wanted = null; });
+        return turn.then(() => reading);
+    };
+
+    // Counted from the step last asked for, so that quick clicks go on from one another.
+    const neighbour = (offset) => STEPS[STEPS.indexOf(state.wanted || state.step) + offset];
+
+    const focusField = async (name) => {
         const entry = FIELDS.find(([field]) => field === name);
         if (!entry) return;
-        goTo(entry[1]);
-        window.setTimeout(() => (input(name)?._flatpickr?.altInput || input(name))?.focus(), 0);
+        await goTo(entry[1]);
+        if (state.step !== entry[1]) return;
+        window.setTimeout(() => focusTarget(name)?.focus(), 0);
+    };
+
+    // The review's cards are drawn by the server; their values are written here, as text.
+    const writeReview = (name, text) => {
+        const target = find(`#hcm-review-${name}`);
+        if (!target) return;
+        target.textContent = text || t('NotEntered');
+        target.closest('.backbone-preview-field')?.classList.toggle('backbone-preview-field-muted', !text);
     };
 
     const renderSummary = () => {
-        const summary = find('#hcm-summary');
-        summary.textContent = '';
-        [1, 2, 3].forEach((step) => {
-            const head = element('div', 'd-flex justify-content-between align-items-center border-bottom pb-1 mb-2');
-            head.appendChild(element('span', 'fw-medium', t(['StepIdentity', 'StepPlacement', 'StepContact'][step - 1])));
-            const fix = element('button', 'btn btn-sm btn-label-secondary', t('Fix'));
-            fix.type = 'button';
-            fix.dataset.stepTo = String(step);
-            head.appendChild(fix);
-            summary.appendChild(head);
-            const list = element('dl', 'row mb-3');
-            const row = (name, label, text) => {
-                list.appendChild(element('dt', 'col-sm-4 text-muted', label));
-                const shown = element('dd', 'col-sm-8 text-break', text);
-                shown.dataset.summary = name;
-                list.appendChild(shown);
-            };
-            FIELDS.filter((field) => field[1] === step)
-                .filter(([name]) => name !== 'contractEndDate' || value('contractType') === FIXED_TERM)
-                .forEach(([name, , key]) => {
-                    row(name, t(key), shownValue(name));
-                    // The manager is worked out, not typed; it follows the position it belongs to.
-                    if (name === 'positionId') row('manager', t('Manager'), find('#hcm-manager').textContent);
-                });
-            summary.appendChild(list);
-        });
+        NAMES.forEach((name) => writeReview(name, shownValue(name)));
+        writeReview('manager', managerView().short);
+        show(find('#hcm-review-contractEndDate')?.closest('.backbone-preview-field')?.parentElement,
+            value('contractType') === FIXED_TERM);
     };
 
     const section = (name, items) => {
@@ -610,36 +690,66 @@
         return row;
     };
 
-    const result = (ready) => {
+    const savedChoice = () => {
+        const decision = state.decision;
+        if (!decision) return null;
+        if (decision.state === 'differentPerson') return '';
+        return DECIDED_SAME.includes(decision.state) ? decision.candidateKey || null : null;
+    };
+    const unsavedDecision = () => state.picked !== null && state.picked !== savedChoice();
+    const blockedState = () => (!unsavedDecision() && BLOCKED.includes(state.decision?.state) ? state.decision.state : '');
+    const decisionAwaited = () => unsavedDecision() || state.decision?.state === 'samePersonUnavailable'
+        || (state.decision?.state === 'required' && state.candidates.length > 0);
+
+    // Ready only when the service says so and nothing here is still waiting to be saved.
+    const showResult = () => {
+        const card = find('[data-review="status"]');
         const box = find('#hcm-check-result');
         box.classList.remove('d-none', 'alert-success', 'alert-warning');
-        if (ready === null) {
+        show(card, !!state.check);
+        if (!state.check) {
             box.classList.add('d-none');
             box.textContent = '';
             return;
         }
+        const ready = state.check.ready === true && !unsavedDecision() && !anyRefused() && Object.keys(changes()).length === 0;
         box.classList.add(ready ? 'alert-success' : 'alert-warning');
         box.dataset.ready = String(ready);
         box.textContent = t(ready ? 'ReviewReady' : 'ReviewNotReady');
+        show(find('[data-review="decision"]'), decisionAwaited());
     };
 
     const unitText = (unit) => ({
         ok: () => unit.name,
-        forbidden: () => fill(t('PermissionRequired'), UNIT_PERMISSION),
+        forbidden: () => noPermission(),
         unavailable: () => t('NameUnavailable')
     }[unit?.state] || (() => '—'))() || '—';
 
-    const radio = (key, checked, disabled, lines) => {
-        const label = element('label', 'd-flex gap-2 border rounded p-3 mb-2');
-        const choice = element('input', 'form-check-input mt-1');
+    const BADGES = { samePersonAlreadyEmployed: 'BadgeEmployed', samePersonOpenRequest: 'BadgeOpenRequest' };
+
+    // The theme's option box; the chosen one carries `checked`.
+    const option = ({ key, checked, lines, badge, tone, icon }) => {
+        const label = element('label', 'form-check custom-option custom-option-basic d-flex align-items-center gap-3 p-3 mb-0');
+        label.classList.toggle('checked', checked);
+        const choice = element('input', 'form-check-input flex-shrink-0 m-0');
         choice.type = 'radio';
         choice.name = 'hcm-candidate';
         choice.value = key;
         choice.checked = checked;
-        choice.disabled = disabled;
         label.appendChild(choice);
-        const body = element('span');
-        lines.filter(Boolean).forEach((line, index) => body.appendChild(element('span', index === 0 ? 'd-block fw-medium' : 'd-block small text-muted', line)));
+        const avatar = element('span', 'avatar flex-shrink-0');
+        const initial = element('span', `avatar-initial rounded-circle bg-label-${tone}`);
+        const glyph = element('i', `bx ${icon}`);
+        glyph.setAttribute('aria-hidden', 'true');
+        initial.appendChild(glyph);
+        avatar.appendChild(initial);
+        label.appendChild(avatar);
+        const body = element('span', 'flex-grow-1');
+        const head = element('span', 'd-flex flex-wrap align-items-center gap-2');
+        head.appendChild(element('span', 'fw-medium text-heading', lines[0]));
+        if (badge) head.appendChild(element('span', 'badge bg-label-danger', badge));
+        body.appendChild(head);
+        lines.slice(1).filter(Boolean).forEach((line) => body.appendChild(element('span', 'd-block small text-body-secondary', line)));
         label.appendChild(body);
         return label;
     };
@@ -647,48 +757,128 @@
     const renderCandidates = (candidates, decision, limited) => {
         state.candidates = candidates;
         state.decision = decision;
+        // A mark whose candidate is gone says nothing any more.
+        if (state.picked && !candidates.some((candidate) => candidate.key === state.picked)) state.picked = null;
+        const chosen = state.picked ?? savedChoice();
         const block = find('[data-review="candidates"]');
         const list = block.querySelector('[data-list]');
         list.textContent = '';
         candidates.forEach((candidate) => {
             const kinds = { employee: 'CandidateEmployee', request: 'CandidateRequest', directory: 'CandidateDirectory' };
             const reasons = { sameEmail: 'MatchSameEmail', sameNameAndBirthDate: 'MatchSameNameAndBirthDate', sameNameInDirectory: 'MatchSameNameInDirectory' };
-            list.appendChild(radio(candidate.key, decision.state === 'samePerson' && decision.candidateKey === candidate.key, !candidate.selectable, [
-                [candidate.fullName, candidate.employeeNumber].filter(Boolean).join(' · '),
-                [t(kinds[candidate.type]), candidate.status ? t(`Status${candidate.status}`) : ''].filter(Boolean).join(' · '),
-                unitText(candidate.organizationUnit),
-                (candidate.reasons || []).map((reason) => t(reasons[reason])).filter(Boolean).join(', '),
-                candidate.selectable ? '' : t('CandidateNotSelectable')
-            ]));
+            // A candidate who is employed or has a request can be chosen too: the decision then says so.
+            list.appendChild(option({
+                key: candidate.key,
+                checked: chosen === candidate.key,
+                tone: candidate.selectable ? 'primary' : 'danger',
+                icon: 'bx-user',
+                badge: candidate.selectable ? '' : t(candidate.type === 'request' ? 'BadgeOpenRequest' : 'BadgeEmployed'),
+                lines: [
+                    [candidate.fullName, candidate.employeeNumber].filter(Boolean).join(' · '),
+                    [t(kinds[candidate.type]), candidate.status ? t(`Status${candidate.status}`) : ''].filter(Boolean).join(' · '),
+                    unitText(candidate.organizationUnit),
+                    (candidate.reasons || []).map((reason) => t(reasons[reason])).filter(Boolean).join(', ')
+                ]
+            }));
         });
         // A decision that was made stays in sight when its candidates are gone, so that it can be taken back.
-        const made = ['samePerson', 'differentPerson', 'samePersonUnavailable'].includes(decision.state);
+        const made = [...DECIDED_SAME, 'differentPerson', 'samePersonUnavailable'].includes(decision.state);
         if (candidates.length > 0 || made) {
-            list.appendChild(radio('', decision.state === 'differentPerson', false, [t('CandidateDifferent')]));
+            list.appendChild(option({ key: '', checked: chosen === '', tone: 'secondary', icon: 'bx-user-plus', lines: [t('CandidateDifferent')] }));
         }
-        const states = {
-            required: 'DecisionRequired', samePerson: 'DecisionSamePersonState', differentPerson: 'DecisionDifferentPersonState',
-            samePersonUnavailable: 'DecisionSamePersonUnavailable'
-        };
-        block.querySelector('[data-decision-state]').textContent = t(states[decision.state]) || '';
         show(block.querySelector('[data-action="decide"]'), !limited);
         show(block, candidates.length > 0 || made);
     };
 
-    // The values the check did not accept are also marked where they are typed.
+    // What the decision stands at, said in three places: on the question, on the first step and in the step list.
+    const renderSimilar = () => {
+        const decision = state.decision?.state || 'none';
+        const blocked = blockedState();
+        const awaited = decisionAwaited();
+        const states = {
+            required: 'DecisionRequired', samePerson: 'DecisionSamePersonState', differentPerson: 'DecisionDifferentPersonState',
+            samePersonUnavailable: 'DecisionSamePersonUnavailable', samePersonAlreadyEmployed: 'DecisionAlreadyEmployed',
+            samePersonOpenRequest: 'DecisionOpenRequest'
+        };
+        const said = find('[data-decision-state]');
+        said.textContent = t(states[decision]) || '';
+        said.className = BLOCKED.includes(decision) ? 'alert alert-danger' : 'text-muted';
+
+        const badge = find('[data-decision-badge]');
+        const saved = { samePerson: 'BadgeSamePerson', differentPerson: 'BadgeDifferentPerson', ...BADGES }[decision];
+        badge.textContent = t(awaited || !saved ? 'DecisionNeeded' : saved);
+        window.HcmEmployeeUi.paint(badge, awaited || !saved ? 'bg-label-warning' : BADGES[decision] ? 'bg-label-danger' : 'bg-label-success');
+
+        const step = blocked ? BADGES[blocked] : awaited ? 'DecisionNeeded' : '';
+        form.querySelectorAll('[data-step-status="review"]').forEach((mark) => {
+            mark.textContent = step ? t(step) : '';
+            show(mark, !!step);
+            if (mark.classList.contains('badge')) window.HcmEmployeeUi.paint(mark, blocked ? 'bg-label-danger' : 'bg-label-warning');
+        });
+
+        const warning = find('[data-similar-warning]');
+        const found = state.candidates.length > 0 && ['required', 'samePersonUnavailable'].includes(decision)
+            && state.check?.search?.state === 'ok';
+        const stands = BLOCKED.includes(decision);
+        show(warning, stands || found);
+        if (!stands && !found) return;
+        const alert = warning.querySelector('.alert');
+        alert.classList.toggle('alert-danger', stands);
+        alert.classList.toggle('alert-warning', !stands);
+        const button = alert.querySelector('button');
+        button.classList.toggle('btn-danger', stands);
+        button.classList.toggle('btn-warning', !stands);
+        const employed = state.candidates.some((candidate) => !candidate.selectable && candidate.type !== 'request');
+        alert.querySelector('[data-message]').textContent = stands
+            ? t(states[decision])
+            : fill(t(employed ? 'SimilarFoundEmployed' : 'SimilarFound'), state.candidates.length);
+    };
+
+    // The values the check did not accept are marked where they are typed; a value typed since is not spoken for.
+    const speaksFor = (name) => NAMES.includes(name) && value(name) === (state.saved[name] ?? null);
+
     const markChecked = (errors) => {
         state.checked.forEach((name) => markField(name, false));
-        const known = errors.filter((item) => NAMES.includes(item.field));
+        const known = errors.filter((item) => speaksFor(item.field));
         state.checked = known.map((item) => item.field);
         known.forEach((item) => markField(item.field, true, t(`Reason_${item.reason}`)));
     };
 
+    // Unusual but allowed: said under the field, not counted, and nothing is held back for it.
+    const warn = (name, text) => {
+        const line = wrapper(name)?.querySelector('[data-warning]');
+        if (!line) return;
+        line.textContent = '';
+        show(line, !!text);
+        if (!text) return;
+        const glyph = element('i', 'bx bx-error text-warning me-1');
+        glyph.setAttribute('aria-hidden', 'true');
+        line.appendChild(glyph);
+        line.appendChild(document.createTextNode(text));
+    };
+
+    const markWarnings = (warnings) => {
+        NAMES.forEach((name) => warn(name, ''));
+        warnings.filter((item) => speaksFor(item.field)).forEach((item) => warn(item.field, t(`Reason_${item.reason}`)));
+    };
+
+    // The rules that look at a date of birth the reader may not see are said to be unshown, whatever they would find.
+    const showBirthRules = (hidden) => {
+        show(find('[data-birth-rules-hidden]'), hidden);
+        show(find('[data-review="birth-rules"]'), hidden);
+    };
+
     const renderCheck = (data) => {
+        state.check = data;
+        const reasoned = (item) => fieldLink(item.field, `${labelOf(item.field)}: ${t(`Reason_${item.reason}`)}`);
         markChecked(data.errors || []);
+        markWarnings(data.warnings || []);
+        showBirthRules(data.birthDateRulesHidden === true);
         section('missing', (data.missing || []).map((item) => fieldLink(item.field, labelOf(item.field))));
-        section('errors', (data.errors || []).map((item) => fieldLink(item.field, `${labelOf(item.field)}: ${t(`Reason_${item.reason}`)}`)));
+        section('errors', (data.errors || []).map(reasoned));
+        section('warnings', (data.warnings || []).map(reasoned));
         section('dependencies', (data.dependencies || []).map((item) => element('li', '',
-            `${t(`Dependency_${item.name}`)}: ${item.state === 'forbidden' ? fill(t('PermissionRequired'), item.permission) : t('CheckUnreachable')}`)));
+            `${t(`Dependency_${item.name}`)}: ${item.state === 'forbidden' ? noPermission() : t('CheckUnreachable')}`)));
         const search = data.search || { state: 'ok' };
         const notice = find('[data-review="search"]');
         notice.textContent = search.state === 'temporary' ? t('SearchTemporary')
@@ -696,7 +886,19 @@
                 ? fill(t(search.scope === 'records' ? 'SearchLimitRecords' : 'SearchLimitExceeded'), search.limit) : '';
         show(notice, search.state !== 'ok');
         renderCandidates(data.candidates || [], data.decision || { state: 'none' }, search.state === 'limitExceeded');
-        result(data.ready === true);
+        renderSimilar();
+        showResult();
+    };
+
+    // Resolves to the answer, or to null where a later reading has taken its place.
+    const readCheck = async () => {
+        if (!state.draftId) return null;
+        state.checkStale = false;
+        const sequence = ++state.checkSequence;
+        const answer = await request('GET', `${base}/drafts/api/${state.draftId}/check`);
+        if (sequence !== state.checkSequence) return null;
+        if (answer.ok && answer.data) renderCheck(answer.data);
+        return answer;
     };
 
     // What an empty form lacks, read from the form itself: there is no draft to ask about.
@@ -705,28 +907,24 @@
         return { ready: false, missing: required.filter((name) => !value(name)).map((field) => ({ field })) };
     };
 
-    const review = async () => {
+    const review = async (saved) => {
         clearDecisionResult();
-        const sequence = ++state.checkSequence;
-        result(null);
         renderSummary();
-        const outcome = await save();
-        if (sequence !== state.checkSequence) return;
+        const outcome = saved ?? await save({ reading: false });
         renderSummary();
         if (!state.draftId) {
             renderCheck(localCheck());
             return;
         }
-        const answer = await request('GET', `${base}/drafts/api/${state.draftId}/check`);
-        if (sequence !== state.checkSequence) return;
-        if (!answer.ok || !answer.data) {
+        const answer = await readCheck();
+        if (answer && (!answer.ok || !answer.data)) {
             refused(answer, 'load');
-            result(false);
-            return;
+            state.check = { ...(state.check || {}), ready: false };
         }
-        renderCheck(answer.data);
         // A check of the stored draft does not speak for values that could not be saved.
-        if (outcome === 'failed' || anyRefused()) result(false);
+        if (failed(outcome) && state.check) state.check = { ...state.check, ready: false };
+        renderSummary();
+        showResult();
     };
 
     const sendDecision = async () => {
@@ -737,7 +935,7 @@
             sayAtDecision();
             return;
         }
-        if ((await save()) === 'failed') {
+        if (failed(await save({ reading: false }))) {
             sayAtDecision();
             return;
         }
@@ -758,13 +956,16 @@
         if (!answer.ok || !answer.data?.draft) {
             if (Array.isArray(answer.data?.candidates)) {
                 renderCandidates(answer.data.candidates, { state: 'required' }, false);
-                result(false);
+                state.check = { ...(state.check || {}), ready: false };
+                renderSimilar();
+                showResult();
             }
             refused(answer, 'decision');
             sayAtDecision();
             return;
         }
         delete state.attempts.decision;
+        state.picked = null;
         await review();
         message('DecisionSaved', 'success');
         sayAtDecision();
@@ -816,9 +1017,15 @@
             inputAttributes: { maxlength: '500', autocomplete: 'off' },
             inputValidator: (reason) => (reasonIsUsable(reason) ? undefined : t('CancelReasonInvalid')),
             confirmButtonText: t('CancelDraft'),
-            cancelButtonText: t('CancelDraftKeep')
+            cancelButtonText: t('CancelDraftKeep'),
+            // A reason that was not taken the last time is in the box again.
+            didOpen: (popup) => {
+                const box = popup?.querySelector('textarea');
+                if (box && state.cancelReason) box.value = state.cancelReason;
+            }
         });
         if (!asked?.isConfirmed || !reasonIsUsable(asked.value)) return;
+        state.cancelReason = asked.value;
         await state.queue;
         const reason = oneLine(asked.value);
         const answer = await request(
@@ -828,13 +1035,14 @@
             refused(answer, 'cancel');
             return;
         }
+        state.cancelReason = '';
         // The list page says it: this one is left.
         window.BackboneShell?.handOverToast(t('DraftCancelled'), 'success');
         leave(base);
     };
 
     const discard = async () => {
-        if (Object.keys(changes()).length === 0) return true;
+        if (Object.keys(changes()).length === 0 && !unsavedDecision()) return true;
         const asked = await confirmAsked(t('UnsavedChangesTitle'), {
             subtext: t('UnsavedChangesText'),
             type: 'warning',
@@ -847,6 +1055,7 @@
     const onlyPanel = (id) => {
         ['#hcm-form-loading', '#hcm-form-notfound', '#hcm-form-unreadable'].forEach((panel) => show(find(panel), panel === id));
         form.classList.toggle('d-none', id !== null);
+        placeMessage(id !== null);
         show(find('#hcm-form-actions'), id === null);
     };
 
@@ -863,6 +1072,7 @@
             await refreshOptions();
             return;
         }
+        state.picked = null;
         onlyPanel('#hcm-form-loading');
         const answer = await request('GET', `${base}/drafts/api/${state.draftId}`);
         if (!answer.ok || !answer.data) {
@@ -871,6 +1081,7 @@
             else {
                 onlyPanel(null);
                 form.classList.add('d-none');
+                placeMessage(true);
                 message(errorKey(answer, 'load'), 'danger', true);
             }
             return;
@@ -880,7 +1091,8 @@
         applyDraft(answer.data);
         Object.keys(PARENTS).forEach((name) => { state.under[name] = underOf(name); });
         if (answer.data.requestStatus !== 'Draft') {
-            form.querySelectorAll('input, select').forEach((control) => { control.disabled = true; });
+            form.querySelectorAll('input, select, textarea').forEach((control) => { control.disabled = true; });
+            root.querySelectorAll('[id^="hcm-review-fix-"]').forEach((button) => show(button, false));
             show(find('#hcm-form-save'), false);
             message('DraftNotEditable', 'info');
             return;
@@ -888,13 +1100,12 @@
         offerCancel(true);
         await resolveCompany();
         await refreshOptions();
+        await readCheck();
     };
 
-    const entered = (step) => {
-        state.step = step;
-        show(find('[data-skip]'), step !== 4);
-        if (step === 2) return refreshOptions();
-        if (step === 4) return review();
+    const entered = (key, saved) => {
+        if (key === 'job') return refreshOptions(saved);
+        if (key === 'review') return review(saved);
         return Promise.resolve();
     };
 
@@ -920,7 +1131,7 @@
     ['legalEntityId', 'organizationUnitId', 'plannedStartDate'].forEach((name) => onChange(name, () => {
         note(name, '');
         // Only a saved draft is read again; a form that has none yet is saved when its choices are asked for.
-        if (state.draftId || state.step === 2) refreshOptions();
+        if (state.draftId || state.step === 'job') refreshOptions();
     }));
     Object.keys(PARENTS).forEach((name) => onChange(name, () => { state.under[name] = underOf(name); }));
     onChange('positionId', () => {
@@ -934,10 +1145,9 @@
         const behind = state.asking > 0;
         state.asking += 1;
         const outcome = await save().finally(() => { state.asking -= 1; });
-        if (outcome !== 'failed' && anyRefused()) {
-            message('ValidationFailed', 'danger');
-            toast('ValidationFailed', 'error');
-        } else if (outcome === 'empty') {
+        // A refused date is already said on the page; what the reader can put right gets no notification.
+        if (failed(outcome) || anyRefused()) return;
+        if (outcome === 'empty') {
             message('NothingToSave', 'info');
         } else if (outcome === 'saved' || (outcome === 'unchanged' && !behind && state.draft && !form.classList.contains('d-none'))) {
             // Asked for by the save button: the notification says it once. With nothing to send the draft is saved already,
@@ -949,9 +1159,11 @@
     });
 
     root.addEventListener('click', async (event) => {
-        const target = event.target.closest('[data-step-to], [data-goto-field], [data-action], #hcm-form-leave');
+        const target = event.target.closest('[data-step-move], [data-goto-field], [data-action], #hcm-form-leave, [id^="hcm-review-fix-"]');
         if (!target || !root.contains(target)) return;
-        if (target.dataset.stepTo) goTo(Number(target.dataset.stepTo));
+        const move = target.dataset.stepMove;
+        if (move) goTo(move === 'review' ? 'review' : neighbour(move === 'next' ? 1 : -1));
+        else if (target.id.startsWith('hcm-review-fix-')) goTo(target.id.slice('hcm-review-fix-'.length));
         else if (target.dataset.gotoField) focusField(target.dataset.gotoField);
         else if (target.id === 'hcm-form-leave') {
             event.preventDefault();
@@ -961,21 +1173,29 @@
         else if (target.dataset.action === 'reload' && (await discard())) await load();
     });
 
-    find('[data-review="candidates"]').addEventListener('change', clearDecisionResult);
+    find('[data-review="candidates"]').addEventListener('change', (event) => {
+        if (event.target.name !== 'hcm-candidate') return;
+        state.picked = event.target.value;
+        event.currentTarget.querySelectorAll('.custom-option').forEach((box) => box.classList.toggle('checked', box.contains(event.target)));
+        clearDecisionResult();
+        renderSimilar();
+        showResult();
+    });
 
     NAMES.forEach((name) => {
         const changedByHand = () => {
             if (state.applying) return;
             markField(name, false);
+            warn(name, '');
             followRefusedDate(name);
         };
         if (window.jQuery) window.jQuery(input(name)).on('input change', changedByHand);
         else ['input', 'change'].forEach((type) => input(name).addEventListener(type, changedByHand));
     });
 
-    // What the service accepts: digits, spaces and + - ( ). A pasted tab or non-breaking space becomes a plain space.
+    // What the service accepts: digits, spaces and + - . ( ). A pasted tab or non-breaking space becomes a plain space.
     form.querySelectorAll('.phone-mask').forEach((phone) => phone.addEventListener('input', () => {
-        const kept = phone.value.replace(/\s/g, ' ').replace(/[^0-9 +\-()]/g, '');
+        const kept = phone.value.replace(/\s/g, ' ').replace(/[^0-9 +\-().]/g, '');
         if (kept !== phone.value) phone.value = kept;
     }));
 
@@ -991,7 +1211,7 @@
     const datePlaceholder = window.HcmEmployeeUi.dateFieldPlaceholder({
         day: t('DateLetterDay'), month: t('DateLetterMonth'), year: t('DateLetterYear')
     });
-    form.querySelectorAll('.flatpickr-date').forEach((field) => { field.placeholder = datePlaceholder; });
+    form.querySelectorAll('.flatpickr-date, [data-closed-date]').forEach((field) => { field.placeholder = datePlaceholder; });
     // A date is shown as the profile and the summary write it; what is sent stays year-month-day.
     window.DitenDateField?.enhance(form, {
         altInput: true,
@@ -1020,42 +1240,49 @@
             state.judging = judging;
         });
     });
+    // Every select box of the form is the same widget, made before the counter starts so that it counts them.
     if (window.jQuery?.fn?.select2) {
-        const select = window.jQuery(input('legalEntityId'));
-        select.select2({
-            width: '100%',
-            dropdownParent: window.jQuery(wrapper('legalEntityId')),
-            placeholder: t('Select'),
-            language: {
-                searching: () => t('LegalEntitySearching'),
-                noResults: () => t('LegalEntityNoMatches')
-            },
-            ajax: {
-                delay: 250,
-                transport: (params, success, failure) => {
-                    searchCompanies(params.data?.term).then((results) => success({ results }), failure);
-                }
+        const noResults = (id) => () => t({ 'hcm-organizationUnitId': 'UnitNoMatches', 'hcm-positionId': 'PositionNoMatches' }[id] || 'ChoiceNoMatches');
+        form.querySelectorAll('select.select2').forEach((select) => {
+            const shared = { width: '100%', dropdownParent: window.jQuery(select.parentElement), language: { noResults: noResults(select.id) } };
+            if (select.id === 'hcm-legalEntityId') {
+                Object.assign(shared, {
+                    placeholder: t('Select'),
+                    language: { searching: () => t('LegalEntitySearching'), noResults: () => t('LegalEntityNoMatches') },
+                    ajax: {
+                        delay: 250,
+                        transport: (params, success, failure) => {
+                            searchCompanies(params.data?.term).then((results) => success({ results }), failure);
+                        }
+                    }
+                });
             }
+            window.jQuery(select).select2(shared);
+            // The widget is named by its label and then by what is chosen in it.
+            const label = form.querySelector(`label[for="${select.id}"]`);
+            const box = select.nextElementSibling?.querySelector('.select2-selection');
+            if (!label || !box) return;
+            label.id = label.id || `${select.id}-label`;
+            box.setAttribute('aria-labelledby', [label.id, box.getAttribute('aria-labelledby')].filter(Boolean).join(' '));
         });
-        ['organizationUnitId', 'positionId'].forEach((name) => window.jQuery(input(name)).select2({
-            width: '100%',
-            dropdownParent: window.jQuery(wrapper(name)),
-            language: { noResults: () => (name === 'organizationUnitId' ? t('UnitNoMatches') : t('PositionNoMatches')) }
-        }));
     }
     if (root.dataset.canReadCompanies !== 'true') forbidCompanies();
 
     const stepper = find('#hcm-form-stepper');
     if (window.Stepper && stepper) {
-        // Not linear: every step, the last one too, opens at any time.
+        // Not linear: every step, the last one too, opens at any time. A click waits for the save like every other move.
         state.stepper = new window.Stepper(stepper, { linear: false, animation: false });
-        stepper.addEventListener('shown.bs-stepper', (event) => entered(event.detail.indexStep + 1));
+        stepper.addEventListener('show.bs-stepper', (event) => {
+            if (state.showing) return;
+            event.preventDefault();
+            goTo(STEPS[event.detail.indexStep]);
+        });
     }
 
     Object.assign(api, {
         navigate: (url) => window.location.assign(url),
         save, review, decide, cancel, load, changes, errorKey, searchCompanies, refreshOptions,
-        goTo, draftId: () => state.draftId
+        goTo, step: () => state.step, draftId: () => state.draftId
     });
     window.HcmEmployeeForm = api;
     api.ready = load();
