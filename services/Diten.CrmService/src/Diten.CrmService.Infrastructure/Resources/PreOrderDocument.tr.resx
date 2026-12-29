@@ -53,4 +53,5 @@
   <data name="DisclaimerSeller" xml:space="preserve"><value>Bu bir ön sipariştir; faturayı satan distribütör düzenler.</value></data>
   <data name="QuantityModeSeller" xml:space="preserve"><value>Yalnız adet — fiyatı satan distribütör uygular.</value></data>
   <data name="Title_depot_delivering" xml:space="preserve"><value>Ön sipariş — teslim eden depo nüshası</value></data>
+  <data name="EnglishOnly" xml:space="preserve"><value>Bu belge alıcının dilinde henüz basılamıyor; İngilizce düzenlenmiştir.</value></data>
 </root>
