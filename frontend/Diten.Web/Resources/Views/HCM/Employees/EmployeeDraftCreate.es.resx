@@ -272,7 +272,7 @@
   <data name="DraftSaveFailed" xml:space="preserve"><value>No se pudo guardar el borrador. Inténtelo de nuevo.</value></data>
   <data name="DraftCancelFailed" xml:space="preserve"><value>No se pudo cancelar el borrador. Inténtelo de nuevo.</value></data>
   <data name="NoUnitsYet" xml:space="preserve"><value>Esta empresa todavía no tiene unidades. Primero hay que crearlas en las páginas Unidades organizativas y Puestos del menú Organización. Puede guardar el borrador ahora y completarlo más tarde.</value></data>
-  <data name="RefusedName" xml:space="preserve"><value>Solo se admiten letras, espacios, puntos, guiones y apóstrofos; 100 caracteres como máximo.</value></data>
+  <data name="RefusedName" xml:space="preserve"><value>Se necesita al menos una letra; solo se admiten letras, espacios, puntos, guiones y apóstrofos; 100 caracteres como máximo.</value></data>
   <data name="RefusedEmail" xml:space="preserve"><value>La dirección de correo no es válida.</value></data>
   <data name="RefusedPhone" xml:space="preserve"><value>Solo se admiten cifras, espacios y + - . ( ); se necesitan al menos 7 cifras.</value></data>
   <data name="RefusedDate" xml:space="preserve"><value>La fecha debe estar entre 1900 y 2100.</value></data>

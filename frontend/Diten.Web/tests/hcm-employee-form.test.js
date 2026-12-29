@@ -1322,6 +1322,13 @@ describe("hiring form: what is said, and where", () => {
     };
     const fields = Object.values(byWord).flat();
     expect(fields).toHaveLength(17);
+    // The name rule of the service wants a letter too, and the sentence says it in every language.
+    const oneLetter = { en: "At least one letter", tr: "En az bir harf", fr: "Au moins une lettre", es: "al menos una letra",
+      zh: "至少要有一个字母", ar: "حرف واحد على الأقل", ru: "хотя бы одна буква" };
+    for (const language of languages) {
+      expect(resx(language).RefusedName, language).toContain(oneLetter[language]);
+      expect(resx(language).RefusedName, language).toContain("100");
+    }
     const server = service({
       draft: { ...FULL },
       answers: (method) => (method === "PATCH" ? failed(400, "HCM_VALIDATION", { fields }) : null)
