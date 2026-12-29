@@ -1,0 +1,87 @@
+{
+  "observed_at_utc": "2026-12-24T12:33:53.227024+00:00",
+  "branch": "chore/ct/pvg-ct-01",
+  "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "status_porcelain": "",
+  "git_pins": [
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385",
+      "raw_sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "bytes": 526854,
+      "lines": 3583
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+      "raw_sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "bytes": 3867,
+      "lines": 38
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "blob": "64c5325297402b9e9cd1991d68c3ce253af55368",
+      "raw_sha256": "7d7ffc99ed765b897d2ee06120514a707d2bd91be4fd9f787ab16c1fd174705f",
+      "bytes": 13203,
+      "lines": 31
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgFieldSecurityRequest.cs",
+      "blob": "cae1e0d409e5ea6918e6fb45d501849f6c2a4b0b",
+      "raw_sha256": "e166245e490a5d08f3fa1ad79ecc09a5dc0f77b9248e0252b18f196d79071df8",
+      "bytes": 308,
+      "lines": 12
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgEvidenceLinkRequest.cs",
+      "blob": "f6991ac0333c3073b5e8d86a5339a677adfbcaa8",
+      "raw_sha256": "2a9810ec5d62a771b8f8a20d4980be88fc61744d868be10308895204d83dede8",
+      "bytes": 293,
+      "lines": 11
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "blob": "64bed02b54400f79c9eecb5cf653b0a2daf807bd",
+      "raw_sha256": "92a8eb7af91624f50ce6952965e3d40fc28ee2cdce05e41a0588d44e8cb7228a",
+      "bytes": 36596,
+      "lines": 875
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeFieldDefinition.cs",
+      "blob": "e2a959b7c9c78f534f68ca0595c56573a7a49ecc",
+      "raw_sha256": "0475a2136f2f00fd9ab1a151edb1dc972202cd25b4187a5e94de58e7bdda69ae",
+      "bytes": 3449,
+      "lines": 46
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllFieldSecurityPolicy.cs",
+      "blob": "c95be0b11ebcd176b4f6aec2b80ec6186fd80b3c",
+      "raw_sha256": "6d92de9185f8744c99739663aa24e26d0088745b6d41d2e2bc612250dbcdf729",
+      "bytes": 399,
+      "lines": 11
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllEvidenceLinkPort.cs",
+      "blob": "de8847f264f1f2df7e3c04936edc66186f1b6867",
+      "raw_sha256": "4cd1e95bc78740489ebdd1eaac2a02b95f106ad04ba43ff74d912d20db5cab37",
+      "bytes": 391,
+      "lines": 11
+    }
+  ],
+  "task_parent": "PVG-M1-03\tMOD-0230 Case Intake & Triage — operasyonel runtime için açık sahip onayları listesi (RBAC, FieldSecurity, AuditEvent, WorkflowTransitionGate, EvidenceLink, TraceBundle, Retention/LegalHold); onay değildir\tMOD-0230\tINSPECTION_REQUIRED\tPVG paket sahibi\tPVG-M1-02\t-\t2026-10-20\tdocs/records/audits/2026-10/pvg-m1-01-discovery-01/RECORD.md\t-",
+  "scope": "M103-FIELD and M103-EVIDENCE PVG-owned source and contract evidence drafts only; unsigned and NONDISPATCH",
+  "source_is_expected_head": false,
+  "runtime_or_code_authority_created": false,
+  "network_gate_test_build_or_Git_mutation": false,
+  "remote_PR_or_main_freshness_verified": false,
+  "user_restriction": "No push or merge before PR568 merge; one later combined PR after authorized work complete."
+}

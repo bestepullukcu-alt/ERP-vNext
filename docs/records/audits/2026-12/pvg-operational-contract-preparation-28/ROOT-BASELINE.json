@@ -1,0 +1,87 @@
+{
+  "observed_at_utc": "2026-12-24T12:23:18.137281+00:00",
+  "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "branch": "chore/ct/pvg-ct-01",
+  "status_porcelain": "",
+  "source_is_expected_head": false,
+  "git_pins": [
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385",
+      "raw_sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "bytes": 526854,
+      "lines": 3583
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+      "raw_sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "bytes": 3867,
+      "lines": 38
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "blob": "64c5325297402b9e9cd1991d68c3ce253af55368",
+      "raw_sha256": "7d7ffc99ed765b897d2ee06120514a707d2bd91be4fd9f787ab16c1fd174705f",
+      "bytes": 13203,
+      "lines": 31
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "blob": "311177b4ca4522be0480650b09dee117e210e622",
+      "raw_sha256": "ca040ac3cc017195337ffee24c73ea45befc64ad80c0f00a16efcebdcc8ed62a",
+      "bytes": 16006,
+      "lines": 369
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "blob": "3a3b26246f7c68ae6caf5836cdbdd33299c17718",
+      "raw_sha256": "2d942615a490be52d14885f583466320df1562d3f1ae0cd0a33088989e1cf91e",
+      "bytes": 25799,
+      "lines": 694
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "frontend/Diten.Web/Controllers/PharmacovigilanceCaseIntakeTriageController.cs",
+      "blob": "466dd73499ce65db1acb41f62b41c159c5b5acba",
+      "raw_sha256": "1b7ffe7d4cea66826ee21fd79e3085c4b3f50ee32edb61042af2ef1773d30257",
+      "bytes": 25995,
+      "lines": 578
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPermissionRequest.cs",
+      "blob": "9137b0871273637a991462abe319c2c99a14a778",
+      "raw_sha256": "a1eb6c01cc370bde0eb6babe5281e144959c6b6d4f9789d34300f23773bc3875",
+      "bytes": 272,
+      "lines": 10
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgWorkflowTransitionRequest.cs",
+      "blob": "b007b24e30455b7e670e2f7a52c30adb641e8fdf",
+      "raw_sha256": "670a32082881ef4328052c2b27d452737d26ccf13faa8961df2a6a53f9fd8404",
+      "bytes": 340,
+      "lines": 13
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "blob": "64bed02b54400f79c9eecb5cf653b0a2daf807bd",
+      "raw_sha256": "92a8eb7af91624f50ce6952965e3d40fc28ee2cdce05e41a0588d44e8cb7228a",
+      "bytes": 36596,
+      "lines": 875
+    }
+  ],
+  "parent_task_row": "PVG-M1-03\tMOD-0230 Case Intake & Triage — operasyonel runtime için açık sahip onayları listesi (RBAC, FieldSecurity, AuditEvent, WorkflowTransitionGate, EvidenceLink, TraceBundle, Retention/LegalHold); onay değildir\tMOD-0230\tINSPECTION_REQUIRED\tPVG paket sahibi\tPVG-M1-02\t-\t2026-10-20\tdocs/records/audits/2026-10/pvg-m1-01-discovery-01/RECORD.md\t-",
+  "scope": "M103-RBAC and M103-WORKFLOW PVG-owned contract evidence drafts only; independent from waiting MOD0231/0232 HIGH approval and frozen DL5; no implementation",
+  "pack_frontmatter_scope_warning": "revision23 approved field reflects narrow ACL source-transition human scope approval, not workflow/RBAC adapter or operational authorization",
+  "push_merge_new_PR": false,
+  "network_gate_runtime_test_build": false,
+  "remote_PR_or_main_freshness_verified": false
+}

@@ -532,6 +532,9 @@
   <data name="SignedNote" xml:space="preserve">
     <value>Входит в документ заказа.</value>
   </data>
+  <data name="SignAgainDistributor" xml:space="preserve">
+    <value>Компания, которая продаёт через этого дистрибьютора, изменилась, поэтому подпись удалена. Попросите провизора подписать ещё раз, затем отправьте.</value>
+  </data>
   <data name="Resign" xml:space="preserve">
     <value>Подписать снова</value>
   </data>
@@ -594,6 +597,15 @@
   </data>
   <data name="CancelConfirm" xml:space="preserve">
     <value>Отменить заказ</value>
+  </data>
+  <data name="CancelOnlyConfirm" xml:space="preserve">
+    <value>Новый заказ открыть нельзя. Только отменить этот заказ?</value>
+  </data>
+  <data name="OrderPharmacyGone" xml:space="preserve">
+    <value>Аптека этого заказа больше недоступна.</value>
+  </data>
+  <data name="OrderDepotGone" xml:space="preserve">
+    <value>Дистрибьютор этого заказа больше недоступен.</value>
   </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>Предзаказ отменён.</value>

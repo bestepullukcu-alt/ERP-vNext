@@ -168,18 +168,21 @@ public sealed class ContactPeriodStatusReader
 
         DateTimeOffset? lastVisit = completed.Count == 0 ? null : completed.Max(x => x.Report!.ExecutedAt);
 
+        // WP-VW-W4-FIX-g (K-g8) — a quick visit is the last visit, but it never counts toward the frequency: not as done,
+        // not as planned (while it is still open), nor as the visit "due this week" is measured from.
         var done = 0;
         var planned = 0;
         DateOnly? lastInPeriod = null;
         if (period is not null)
         {
-            var inPeriod = completed.Where(x => x.Plan.PlannedDate >= period.Start && x.Plan.PlannedDate <= period.End).ToList();
+            var inPeriod = completed.Where(x => PlannedVisitDepths.CountsTowardFrequency(x.Plan)
+                                                && x.Plan.PlannedDate >= period.Start && x.Plan.PlannedDate <= period.End).ToList();
             done = inPeriod.Count;
             lastInPeriod = inPeriod.Count == 0
                 ? null
                 : DateOnly.FromDateTime(inPeriod.Max(x => x.Report!.ExecutedAt).UtcDateTime);
             var from = today > period.Start ? today : period.Start;
-            planned = counting.Count(p => p.PlannedDate >= from && p.PlannedDate <= period.End && !reportByPlan.ContainsKey(p.Id));
+            planned = counting.Count(p => PlannedVisitDepths.CountsTowardFrequency(p) && p.PlannedDate >= from && p.PlannedDate <= period.End && !reportByPlan.ContainsKey(p.Id));
         }
 
         int? required = period is null ? null : RequiredInPeriod(frequency, period);
@@ -206,9 +209,10 @@ public sealed class ContactPeriodStatusReader
             // never drops under 0.
             OverFrequency = required is { } over && period is not null ? Math.Max(0, done + planned - over) : 0,
             // WP-VP-4M (2) — a WRITTEN (planned / approved, not cancelled / archived) visit in the selected week; a draft
-            // week's visits live in the preview only, so they are not counted here. Null without a selected week.
+            // week's visits live in the preview only, so they are not counted here. Null without a selected week. A quick visit
+            // is no planned visit of the week (WP-VW-W4-FIX-g, K-g8).
             PlannedThisWeek = weekStart is { } ws
-                ? counting.Any(p => p.PlannedDate >= ws && p.PlannedDate <= ws.AddDays(6))
+                ? counting.Any(p => PlannedVisitDepths.CountsTowardFrequency(p) && p.PlannedDate >= ws && p.PlannedDate <= ws.AddDays(6))
                 : null
         };
     }

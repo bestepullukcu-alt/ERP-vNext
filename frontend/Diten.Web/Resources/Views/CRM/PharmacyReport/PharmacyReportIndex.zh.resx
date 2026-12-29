@@ -148,4 +148,6 @@
   <data name="Err_permission_denied" xml:space="preserve"><value>您没有此操作的权限。</value></data>
   <data name="Err_unavailable" xml:space="preserve"><value>无法连接服务器；您的答案保留在此页面。</value></data>
   <data name="Err_generic" xml:space="preserve"><value>操作未能完成。</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>短拜访</value></data>
+  <data name="LightStockHint" xml:space="preserve"><value>可选：如添加产品，请同时选择其库存水平。</value></data>
 </root>

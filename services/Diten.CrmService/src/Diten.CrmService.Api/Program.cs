@@ -1,6 +1,7 @@
 using System.Text;
 using Diten.BuildingBlocks.CentralAudit;
 using Diten.CrmService.Api.CentralAudit;
+using Diten.CrmService.Api.Observability;
 using Diten.CrmService.Application;
 using Diten.CrmService.Infrastructure;
 using Diten.CrmService.Persistence;
@@ -23,6 +24,9 @@ builder.Configuration
     .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json", optional: true, reloadOnChange: false)
     .AddEnvironmentVariables()
     .AddCommandLine(args);
+
+// CreateEmptyBuilder registers no logging provider either: without this line every ILogger line is lost.
+builder.AddCrmLogging();
 
 // Dev-fleet bind fix (WP-CRM-PORTFIX): CreateEmptyBuilder does NOT flow ASPNETCORE_URLS into Kestrel the way
 // CreateBuilder's default host config does, so dev falls back to :5000 (the Gateway port) and every gateway
@@ -149,6 +153,7 @@ app.UseAuthorization();
 app.MapGet("/health", () => Results.Ok(new { status = "Healthy", service = "Diten.CrmService" })).AllowAnonymous();
 app.MapHealthChecks("/health/central-audit").AllowAnonymous(); // CRM-AUD-KN-01: Degraded while audit delivery is unconfigured / stuck
 app.MapControllers();
+app.LogCrmStarted();
 
 app.Run();
 

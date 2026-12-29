@@ -64,7 +64,7 @@
   <data name="Flag_location_missing" xml:space="preserve"><value>Местоположение не получено</value></data>
   <data name="Flag_location_inaccurate" xml:space="preserve"><value>Низкая точность местоположения</value></data>
   <data name="Flag_account_location_unknown" xml:space="preserve"><value>Нет координат учреждения</value></data>
-  <data name="Flag_short_visit" xml:space="preserve"><value>Короткий визит</value></data>
+  <data name="Flag_short_visit" xml:space="preserve"><value>Короткая длительность</value></data>
   <data name="Flag_started_with_exception" xml:space="preserve"><value>Начат по исключению</value></data>
   <data name="Flag_qr_not_issued" xml:space="preserve"><value>У учреждения нет QR-кода</value></data>
   <data name="Flag_qr_invalid" xml:space="preserve"><value>Недействительный QR</value></data>

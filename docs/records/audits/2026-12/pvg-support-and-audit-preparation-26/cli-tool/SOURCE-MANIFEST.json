@@ -1,0 +1,92 @@
+{
+  "observed_at_utc": "2026-12-24T11:39:54.471691+00:00",
+  "agent": "/root/pvg_real_gh_tool_prep_26",
+  "profile_requested": "inherited Codex; no override",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "source_release_url": "https://github.com/cli/cli/releases/tag/v2.108.0",
+  "release_tag": "v2.108.0",
+  "archive": {
+    "file": "gh_2.108.0_windows_amd64.zip",
+    "bytes": 15420133,
+    "sha256": "fbf16c540c4c167fd0b55da15e52cd62ee47a36bdb54e3092583699eff301ef7",
+    "published_checksum_matched": true,
+    "asset_digest_matched": true
+  },
+  "executable": {
+    "path": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/cli-tool/gh-2.108.0-windows-amd64/bin/gh.exe",
+    "bytes": 42445624,
+    "sha256": "0f91a3524706cd8dd4842ba269d972952683e5380dbf73c86330195e7a6e8cab",
+    "authenticode_status": "Valid",
+    "publisher_subject": "CN=\"GitHub, Inc.\", O=\"GitHub, Inc.\", L=San Francisco, S=California, C=US",
+    "publisher_thumbprint": "7F8A5478145B1FB1B06D522CA672D9E22F366DAF"
+  },
+  "version": {
+    "exit_code": 0,
+    "line": "gh version 2.108.0 (2026-12-16)",
+    "stderr_bytes": 0,
+    "invocations": 1
+  },
+  "explicit_search_path_resolution": {
+    "provided_bin_directory": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/cli-tool/gh-2.108.0-windows-amd64/bin",
+    "resolved": "C:/Users/epenc/.codex/visualizations/2026/11/20/01a1f7d8-bf54-7703-ae91-a8ba29312b0d/pvg-support-and-audit-preparation-20261224-26/cli-tool/gh-2.108.0-windows-amd64/bin/gh.EXE",
+    "same_verified_executable": true,
+    "default_or_global_PATH_changed": false
+  },
+  "evidence_files": [
+    {
+      "file": "SOURCE-METADATA.json",
+      "bytes": 1414,
+      "sha256": "7a0b6ed4268be6da4cdc306874a253f9d2bb53e8e75d62ea554fcf9e9dea3a7f"
+    },
+    {
+      "file": "gh_2.108.0_checksums.txt",
+      "bytes": 1971,
+      "sha256": "4fd0bf8b248d6a2c9f8a2701af24241e577d0995c5bba6cdcc2e4cf81ed13cac"
+    },
+    {
+      "file": "DOWNLOAD-RECEIPT.json",
+      "bytes": 1300,
+      "sha256": "1cb45c73952792aa2c4798df0043bef2fe25fd68ff3a900497b8200082c0c5e7"
+    },
+    {
+      "file": "SIGNATURE.json",
+      "bytes": 521,
+      "sha256": "3e81b80450b2fefe92241f36f8163c9070d460f715c1755513fd3a08a8aefdbb"
+    },
+    {
+      "file": "VERSION.json",
+      "bytes": 1104,
+      "sha256": "d4c699ebefb03588eb70e69d2a6752a599adaa14587dca187182cb00c363ccea"
+    },
+    {
+      "file": "fetch_metadata.py",
+      "bytes": 3032,
+      "sha256": "2d1dfffd00f9cab89d9ee8fd5268dc786965367347e8a2edf888b577410e1133"
+    },
+    {
+      "file": "prepare_binary.py",
+      "bytes": 3729,
+      "sha256": "158939d7b037b6dcefc22c9c0c90514446b3bb122f564da10c7f31a7c8703c99"
+    },
+    {
+      "file": "verify_version.py",
+      "bytes": 2174,
+      "sha256": "818f5d54c1ba8bdd853bad325aa8a0f7dcc1a7d366a8e0d3043873e85086451a"
+    },
+    {
+      "file": "REPORT.md",
+      "bytes": 3545,
+      "sha256": "fb1a1b9375e3105a14b0a9d98b22e0d3e36b1ac70d00222eee3d397a1978e5ad"
+    },
+    {
+      "file": "LOCAL-INVOKE.md",
+      "bytes": 2135,
+      "sha256": "638183783365bb86d70334c97b532aa865f53b275013f5f481d56fd9b17d1b83"
+    }
+  ],
+  "no_auth_or_API_or_normal_gate_executed": true,
+  "no_repo_or_Git_or_persistent_system_change": true,
+  "ZIP_and_exe_excluded_from_future_PR": true,
+  "scope": "Workspace-local genuine signed CLI plus version-only proof; not installation/auth/gate/humanapproval/codeGO"
+}

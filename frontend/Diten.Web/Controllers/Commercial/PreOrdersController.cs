@@ -526,7 +526,19 @@ public sealed class PreOrdersController : CrmGatewayProxy
     /// <summary>One picker option.</summary>
     public sealed record Option(string Id, string Text, string? Sub);
 
-    /// <summary>Pharmacies (MOD-0149 accounts of type pharmacy) by name / code — the CRM's account read.</summary>
+    /// <summary>MOD-0168-FU02 (§4.3.2) — the order FORM's pharmacies: the CRM's own picker (the rep's territory and countries),
+    /// so the form never offers what the order would refuse.</summary>
+    [HttpGet("api/pickers/pharmacies")]
+    public async Task<IActionResult> PharmacyPicker([FromQuery] string? q, CancellationToken ct)
+        => HasAny(Create) ? Options(await PickerAsync("pharmacies", null, q, ct)) : Denied();
+
+    /// <summary>MOD-0168-FU02 (§4.3.2) — the order FORM's depots: every depot of the rep's countries.</summary>
+    [HttpGet("api/pickers/depots")]
+    public async Task<IActionResult> DepotPicker([FromQuery] string? q, CancellationToken ct)
+        => HasAny(Create) ? Options(await PickerAsync("depots", "scope=all", q, ct)) : Denied();
+
+    /// <summary>The LIST's pharmacy filter (MOD-0149 accounts of type pharmacy) by name / code — the CRM's account read: a
+    /// manager filters another country's orders too.</summary>
     [HttpGet("api/lookups/pharmacies")]
     public async Task<IActionResult> Pharmacies([FromQuery] string? q, CancellationToken ct)
     {
@@ -534,7 +546,7 @@ public sealed class PreOrdersController : CrmGatewayProxy
         return Options(await AccountsAsync(["pharmacy"], q, ct));
     }
 
-    /// <summary>Depots (a distributor or a wholesaler, K-W13).</summary>
+    /// <summary>The LIST's depot filter (a distributor or a wholesaler, K-W13).</summary>
     [HttpGet("api/lookups/depots")]
     public async Task<IActionResult> Depots([FromQuery] string? q, CancellationToken ct)
     {
@@ -570,6 +582,25 @@ public sealed class PreOrdersController : CrmGatewayProxy
             if (!Guid.TryParse(Str(item, "skuId"), out var id)) continue;
             var name = Str(item, "name") ?? Str(item, "canonicalCode") ?? id.ToString("D");
             options.Add(new Option(id.ToString("D"), name, string.Join(" · ", new[] { Str(item, "canonicalCode"), level }.Where(x => !string.IsNullOrWhiteSpace(x)))));
+        }
+
+        return options;
+    }
+
+    private async Task<List<Option>?> PickerAsync(string picker, string? extra, string? q, CancellationToken ct)
+    {
+        var search = string.IsNullOrWhiteSpace(q) ? string.Empty : "&search=" + Uri.EscapeDataString(q.Trim());
+        var data = await ReadDataAsync($"{Orders}/pickers/{picker}?{(extra is null ? string.Empty : extra + "&")}page=1&pageSize=20{search}", ct);
+        if (data is not { ValueKind: JsonValueKind.Object } page || !page.TryGetProperty("items", out var items) || items.ValueKind != JsonValueKind.Array)
+        {
+            return null;
+        }
+
+        var options = new List<Option>();
+        foreach (var item in items.EnumerateArray())
+        {
+            if (!Guid.TryParse(Str(item, "accountId"), out var id)) continue;
+            options.Add(new Option(id.ToString("D"), Str(item, "name") ?? Str(item, "accountCode") ?? id.ToString("D"), Str(item, "accountCode")));
         }
 
         return options;

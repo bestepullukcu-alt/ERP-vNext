@@ -8,10 +8,13 @@
  * computes none of them (MOD-0168 §4.2). In quantity mode there is no discount and no price field (AC-PRICE-3).
  *
  * The draft is saved explicitly ("Save draft"; the first save gives the ORD number — D15). The pharmacist signs on the
- * pad (touch / pen / mouse); a change of lines or pharmacy after signing clears the signature (the CRM's rule). "Send" stays
- * closed with its reasons written under it; the CRM refuses on its own too (AC-FLOW-3). A submitted order is drawn locked:
+ * pad (touch / pen / mouse); a change of lines, pharmacy or depot after signing clears the signature (the CRM's rule), so
+ * the page drops the drawing and the name at that moment too: they were given for something else (MOD-0168-FU02). "Send"
+ * stays closed with its reasons written under it; the CRM refuses on its own too (AC-FLOW-3) — when it refuses because the
+ * selling distributor changed, the draft is read again and the pad opens. A submitted order is drawn locked:
  * the timeline, and "Cancel and open a new order" (approved / transmitted / failed — a reason is required, D5) or "Copy
- * and open a new order" (rejected / cancelled — D6).
+ * and open a new order" (rejected / cancelled — D6). A cancellation cannot be taken back, so the preview is asked first
+ * whether the new order could be opened at all (MOD-0168-FU02): refused → "only cancel?"; no answer → nothing is done.
  */
 'use strict';
 
@@ -25,7 +28,7 @@ const PreOrderForm = (function () {
     const endpoint = '/Commercial/PreOrders/api';
     const flag = (name) => !!root && root.getAttribute('data-' + name) === 'true';
 
-    const S = { order: null, context: null, preview: null, lines: [], pharmacy: null, depot: null, dirty: false, busy: false, seq: 0, previewToken: 0, previewTimer: null };
+    const S = { order: null, context: null, preview: null, lines: [], pharmacy: null, depot: null, dirty: false, busy: false, seq: 0, previewToken: 0, previewTimer: null, wasSigned: false, signReason: '', reread: false, resigning: false };
 
     const isPriced = () => {
         if (S.order && S.order.status !== 'draft') return S.order.priceMode === 'priced';
@@ -37,7 +40,8 @@ const PreOrderForm = (function () {
     const locked = () => !!lock().locked;
     const newKey = () => 'l' + (++S.seq);
 
-    const alertBox = (text) => { const a = byId('po-alert'); if (!a) return; a.textContent = text || ''; a.classList.toggle('d-none', !text); if (text) { a.scrollIntoView({ block: 'nearest' }); } };
+    /** The page's one message line. Without a message of its own it shows why the pharmacist must sign again, until they did. */
+    const alertBox = (message) => { const text = message || S.signReason; const a = byId('po-alert'); if (!a) return; a.textContent = text || ''; a.classList.toggle('d-none', !text); if (text) { a.scrollIntoView({ block: 'nearest' }); } };
 
     // ── the "from the system 🔒" strip ────────────────────────────────────────────────────────────────────────
     const drawSystem = () => {
@@ -92,16 +96,20 @@ const PreOrderForm = (function () {
         });
     };
 
+    // the search was not answered (available: false, or a failed call) → the picker says so, never "nothing found"
+    const answerPicker = (success, failure) => (r) => (r.ok && ((r.body || {}).data || {}).available !== false ? success(r.body) : failure());
+    const pickerWords = () => ({ inputTooShort: () => L().SearchHint || '', noResults: () => L().NoMatch || '', searching: () => L().Searching || '', errorLoading: () => L().Err_unavailable || '' });
+
     const skuPicker = (el) => {
         if (!$ || !$.fn.select2 || !el) return;
         $(el).select2({
             width: '100%',
             placeholder: L().ProductPlaceholder || '',
             minimumInputLength: 2,
-            language: { inputTooShort: () => L().SearchHint || '', noResults: () => L().NoMatch || '', searching: () => L().Searching || '' },
+            language: pickerWords(),
             ajax: {
                 delay: 250,
-                transport: (params, success, failure) => U.request('GET', endpoint + '/lookups/skus?q=' + encodeURIComponent((params.data && params.data.term) || '')).then((r) => (r.ok ? success(r.body) : failure())),
+                transport: (params, success, failure) => U.request('GET', endpoint + '/lookups/skus?q=' + encodeURIComponent((params.data && params.data.term) || '')).then(answerPicker(success, failure)),
                 processResults: (body) => ({ results: (((body || {}).data || {}).items || []).map((o) => ({ id: o.id, text: o.text, sub: o.sub })) })
             },
             templateResult: (o) => (o.sub ? $('<div></div>').append($('<div></div>').text(o.text)).append($('<small class="text-muted"></small>').text(o.sub)) : o.text)
@@ -112,6 +120,7 @@ const PreOrderForm = (function () {
             line.skuId = e.params.data.id;
             line.skuText = e.params.data.text;
             line.sku = null;
+            voidSignature();
             changed();
         });
     };
@@ -138,6 +147,7 @@ const PreOrderForm = (function () {
         if (t.classList.contains('po-qty')) line.quantity = t.value;
         if (t.classList.contains('po-mf')) { line.mf = t.value; t.classList.toggle('is-invalid', C.parseMf(t.value) === 'invalid'); }
         if (t.classList.contains('po-disc')) { line.discount = t.value; t.classList.toggle('is-invalid', C.parseDiscount(t.value) === 'invalid'); }
+        if (line.skuId) voidSignature();
         changed();
     };
 
@@ -189,8 +199,8 @@ const PreOrderForm = (function () {
         const sig = S.order && S.order.signature;
         const isLocked = locked();
         byId('po-signed').classList.toggle('d-none', !sig);
-        byId('po-sign-pad').classList.toggle('d-none', !!sig || isLocked);
-        byId('po-resign').classList.toggle('d-none', !sig || isLocked);
+        byId('po-sign-pad').classList.toggle('d-none', (!!sig && !S.resigning) || isLocked);
+        byId('po-resign').classList.toggle('d-none', !sig || S.resigning || isLocked);
         if (sig) { byId('po-signed').innerHTML = '<div class="po-signed text-heading"><i class="bx bx-check-shield text-success me-1"></i>' + U.Th('SignedBy', sig.signerName, U.moment(sig.signedAt)) + '</div><small class="text-muted">' + U.esc(L().SignedNote) + '</small>'; }
         if (!sig && isLocked) { byId('po-signed').classList.remove('d-none'); byId('po-signed').innerHTML = '<small class="text-muted">' + U.esc(L().SignatureNone) + '</small>'; }
     };
@@ -259,7 +269,21 @@ const PreOrderForm = (function () {
 
     const changed = () => { S.dirty = true; drawSend(); schedulePreview(); };
 
+    /**
+     * MOD-0168-FU02 — what was signed is no longer what is on the screen (depot, pharmacy, a line): the CRM drops the saved
+     * signature with the next save, and a drawing or name not saved yet belongs to the old order as well. Done at the change,
+     * not after the save: a signature drawn after the change is a new one and stays.
+     */
+    const voidSignature = () => {
+        if (locked()) return;
+        if (S.order) { S.order.signature = null; }
+        byId('po-signer').value = '';
+        drawSignature();
+        pad.clear();
+    };
+
     // ── the pickers ──────────────────────────────────────────────────────────────────────────────────────────
+    // MOD-0168-FU02 — the CRM's order pickers (the rep's own countries), never the account list: the order refuses the rest
     const accountPicker = (id, source, onPick) => {
         const el = byId(id);
         if (!$ || !$.fn.select2 || !el) return;
@@ -267,10 +291,10 @@ const PreOrderForm = (function () {
             width: '100%',
             placeholder: el.getAttribute('data-placeholder') || '',
             minimumInputLength: 2,
-            language: { inputTooShort: () => L().SearchHint || '', noResults: () => L().NoMatch || '', searching: () => L().Searching || '' },
+            language: pickerWords(),
             ajax: {
                 delay: 250,
-                transport: (params, success, failure) => U.request('GET', endpoint + '/lookups/' + source + '?q=' + encodeURIComponent((params.data && params.data.term) || '')).then((r) => (r.ok ? success(r.body) : failure())),
+                transport: (params, success, failure) => U.request('GET', endpoint + '/pickers/' + source + '?q=' + encodeURIComponent((params.data && params.data.term) || '')).then(answerPicker(success, failure)),
                 processResults: (body) => ({ results: (((body || {}).data || {}).items || []).map((o) => ({ id: o.id, text: o.text + (o.sub ? ' · ' + o.sub : '') })) })
             }
         });
@@ -313,6 +337,8 @@ const PreOrderForm = (function () {
 
     const fill = (order) => {
         S.order = order;
+        S.wasSigned = !!order.signature;
+        S.resigning = false;
         S.pharmacy = order.pharmacy && order.pharmacy.accountId ? { id: order.pharmacy.accountId, text: order.pharmacy.name } : null;
         S.depot = order.depot && order.depot.accountId ? { id: order.depot.accountId, text: order.depot.name } : null;
         S.lines = (order.lines || []).map((l) => ({ key: newKey(), skuId: l.skuId, skuText: (l.sku || {}).name || (l.sku || {}).code || l.skuId, sku: l.sku || null, quantity: l.quantity, mf: C.mfText(l.mf), discount: l.discountPct == null ? '' : String(l.discountPct) }));
@@ -329,24 +355,65 @@ const PreOrderForm = (function () {
         }
     };
 
+    const sellerOf = (order) => (order && order.distributor && order.distributor.accountId) || null;
+
+    /** What the pharmacist sees and signs: the pharmacy, the depot, the lines. */
+    const signedPart = (order) => JSON.stringify([(order.pharmacy || {}).accountId || null, (order.depot || {}).accountId || null,
+        (order.lines || []).map((l) => [l.skuId, l.quantity, l.mf ? [l.mf.buy, l.mf.free] : null, l.discountPct == null ? null : l.discountPct])]);
+
+    /** The refused submission changed one thing in one version: who sells. Anything else is somebody else's change. */
+    const onlyResold = (before, now) => now.version === before.version + 1 && signedPart(now) === signedPart(before) && sellerOf(now) !== sellerOf(before);
+
+    /**
+     * The draft the CRM changed under this page, read before anything else goes to the CRM. True = go on (also when there is nothing
+     * to read). When it cannot be read the page stays unsigned and the next attempt asks again. What was typed or drawn since the
+     * refusal stays only when the draft is the one it was typed and drawn for. Somebody else changed it: with something typed the
+     * page keeps its old version, so the save is the usual conflict; without, the new draft is shown, an unsaved drawing goes and
+     * the attempt stops there — the pharmacist never signs what was not on the screen.
+     */
+    const readAgain = async () => {
+        if (!S.reread) return true;
+        const r = await U.request('GET', endpoint + '/orders/' + encodeURIComponent(S.order.id));
+        const order = U.data(r);
+        if (!order) { alertBox((S.signReason + ' ' + U.errorText(r)).trim()); return false; }
+        S.reread = false;
+        alertBox('');
+        const expected = onlyResold(S.order, order);
+        if (S.dirty) { if (expected) { S.order = order; } return true; }
+        fill(order);
+        if (expected) return true;
+        if (order.signature) { S.signReason = ''; alertBox(''); }   // signed elsewhere meanwhile: nothing to sign again
+        byId('po-signer').value = '';
+        pad.clear();
+        schedulePreview();
+        return false;
+    };
+
     const save = async (quiet) => {
         const problem = C.inputProblem(S.lines, isPriced());
         if (problem) { alertBox(L()[problem] || ''); return false; }
         S.busy = true; drawSend();
+        if (!(await readAgain())) { S.busy = false; drawSend(); return false; }
+        const sellerBefore = sellerOf(S.order);
         const r = S.order
             ? await U.request('PUT', endpoint + '/orders/' + encodeURIComponent(S.order.id), input())
             : await U.request('POST', endpoint + '/orders', input());
         S.busy = false;
         if (!r.ok) { alertBox(U.errorText(r)); drawSend(); return false; }
+        // MOD-0168-FU02: another distributor sells now. Whatever was signed or drawn was given for the one before, so it goes in every
+        // case — also a drawing not saved yet, which the CRM cannot see. A draft nobody signed or drew on only gets its new seller.
+        const resold = sellerBefore !== null && sellerBefore !== sellerOf(U.data(r));
+        if (resold && (S.wasSigned || !pad.empty || signerName())) { S.signReason = L().SignAgainDistributor || ''; }
         alertBox('');
         fill(U.data(r));
+        if (resold) { voidSignature(); }
         if (!quiet) { U.toast(L().DraftSaved, 'success'); }
         schedulePreview();
         return true;
     };
 
     // the signature pad: pointer events (touch, pen, mouse), drawn in the theme's text colour
-    const pad = { drawing: false, empty: true };
+    const pad = { drawing: false, empty: true, clear: () => { pad.drawing = false; pad.empty = true; syncPad(); } };
     const initPad = () => {
         const canvas = byId('po-sign-canvas');
         if (!canvas || !canvas.getContext) return;
@@ -355,6 +422,7 @@ const PreOrderForm = (function () {
         canvas.addEventListener('pointerdown', (e) => { if (locked()) return; pad.drawing = true; canvas.setPointerCapture(e.pointerId); const p = at(e); const g = canvas.getContext('2d'); g.beginPath(); g.moveTo(p.x, p.y); });
         canvas.addEventListener('pointermove', (e) => { if (!pad.drawing) return; const p = at(e); const g = canvas.getContext('2d'); g.lineTo(p.x, p.y); g.stroke(); pad.empty = false; });
         ['pointerup', 'pointercancel', 'pointerleave'].forEach((n) => canvas.addEventListener(n, () => { if (pad.drawing) { pad.drawing = false; syncPad(); } }));
+        pad.clear = () => { pad.drawing = false; fit(); };
         byId('po-sign-clear').addEventListener('click', fit);
         byId('po-signer').addEventListener('input', syncPad);
         window.addEventListener('resize', () => { if (pad.empty) { fit(); } });
@@ -362,16 +430,38 @@ const PreOrderForm = (function () {
     };
     const syncPad = () => { byId('po-sign-save').disabled = pad.empty || !byId('po-signer').value.trim() || S.busy; };
 
+    const signerName = () => byId('po-signer').value.trim();
     const sign = async () => {
+        if (S.busy || pad.empty || !signerName()) return;
+        S.busy = true; syncPad();
+        const read = await readAgain();
+        S.busy = false; syncPad();
+        if (!read) return;
         if ((!S.order || S.dirty) && !(await save(true))) return;
+        if (pad.empty || !signerName()) return; // cleared while the draft was being saved: another distributor, or the rep changed something
         S.busy = true; syncPad();
         const image = byId('po-sign-canvas').toDataURL('image/png');
-        const r = await U.request('POST', endpoint + '/orders/' + encodeURIComponent(S.order.id) + '/signature', { signerName: byId('po-signer').value.trim(), imageBase64: image, mediaType: 'image/png', expectedVersion: S.order.version });
+        const r = await U.request('POST', endpoint + '/orders/' + encodeURIComponent(S.order.id) + '/signature', { signerName: signerName(), imageBase64: image, mediaType: 'image/png', expectedVersion: S.order.version });
         S.busy = false; syncPad();
         if (!r.ok) { alertBox(U.errorText(r)); return; }
+        S.signReason = '';
         alertBox('');
         fill(U.data(r));
         U.toast(L().SignatureSaved, 'success');
+        schedulePreview();
+    };
+
+    /**
+     * MOD-0168-FU02 (AC-42) — the depot's distributor changed after the pharmacist signed: the CRM took the signature off the
+     * draft and saved it, so this page's version is old. The pad opens empty at once, the draft is read again and the reason
+     * stays until a new signature is saved.
+     */
+    const signAgain = async () => {
+        S.signReason = L().SignAgainDistributor || '';
+        S.reread = true;
+        voidSignature();
+        alertBox('');
+        await readAgain();
         schedulePreview();
     };
 
@@ -379,6 +469,7 @@ const PreOrderForm = (function () {
         if (blockers().length || !S.order) return;
         S.busy = true; drawSend();
         const r = await U.request('POST', endpoint + '/orders/' + encodeURIComponent(S.order.id) + '/submit', { expectedVersion: S.order.version });
+        if (r.status === 422 && C.errorCode(r.body) === 'pre_order_signature_required') { await signAgain(); S.busy = false; syncPad(); drawSend(); return; }
         S.busy = false;
         if (!r.ok) { alertBox(U.errorText(r)); drawSend(); return; }
         alertBox('');
@@ -393,11 +484,29 @@ const PreOrderForm = (function () {
     const discard = () => {
         if (!S.order) return;
         U.confirm(L().DiscardDraft, L().DiscardConfirm, L().DiscardDraft, 'danger', async () => {
+            if (!(await readAgain())) return;
             const r = await U.request('POST', endpoint + '/orders/' + encodeURIComponent(S.order.id) + '/discard', { expectedVersion: S.order.version });
             if (!r.ok) { alertBox(U.errorText(r)); return; }
             window.location.href = '/Commercial/PreOrders';
         });
     };
+
+    const cancelOrder = async (reason) => {
+        const c = await U.request('POST', endpoint + '/orders/' + encodeURIComponent(S.order.id) + '/cancel', { reason: reason, expectedVersion: S.order.version });
+        if (!c.ok) { alertBox(U.errorText(c)); }
+        return c.ok;
+    };
+
+    /**
+     * MOD-0168-FU02 — could the copy be opened? The preview's own check of the order's parties and products, nothing saved.
+     * No discount travels: the copy drops it where no price list is in force, so it must not refuse here. The pharmacy
+     * and the depot are both checked: a party the copy would refuse is a 400 here, before anything is cancelled (AC-41).
+     */
+    const askNewOrder = () => U.request('POST', endpoint + '/preview', { pharmacyAccountId: (S.order.pharmacy || {}).accountId || null, depotAccountId: (S.order.depot || {}).accountId || null, lines: C.linesInput(S.lines, false) });
+
+    // why no new order can be opened: the rule's words for a party tell the form's user to choose one — here there is nothing to choose
+    const GONE = { pre_order_pharmacy_invalid: 'OrderPharmacyGone', pre_order_depot_invalid: 'OrderDepotGone' };
+    const whyNoNewOrder = (r) => L()[GONE[C.errorCode(r.body)]] || U.errorText(r);
 
     const wayOut = async () => {
         const action = byId('po-lock-action').getAttribute('data-action');
@@ -405,8 +514,17 @@ const PreOrderForm = (function () {
         if (action === 'cancel-new') {
             const reason = await U.askReason(L().CancelTitle, L().CancelText, L().CancelConfirm);
             if (!reason) return;
-            const c = await U.request('POST', endpoint + '/orders/' + encodeURIComponent(S.order.id) + '/cancel', { reason: reason, expectedVersion: S.order.version });
-            if (!c.ok) { alertBox(U.errorText(c)); return; }
+            const p = await askNewOrder();
+            if (p.status === 400) {
+                U.confirm(L().CancelTitle, whyNoNewOrder(p) + ' ' + (L().CancelOnlyConfirm || ''), L().CancelConfirm, 'danger', async () => {
+                    if (!(await cancelOrder(reason))) return;
+                    U.flashToast(L().CancelledToast, 'success');
+                    window.location.href = '/Commercial/PreOrders/Details/' + encodeURIComponent(S.order.id);
+                });
+                return;
+            }
+            if (!p.ok) { alertBox(U.errorText(p)); return; }
+            if (!(await cancelOrder(reason))) return;
         }
         const r = await U.request('POST', endpoint + '/orders/' + encodeURIComponent(S.order.id) + '/copy', {});
         const copy = U.data(r);
@@ -428,14 +546,16 @@ const PreOrderForm = (function () {
             window.DitenDateField?.guardAgainstSilentMisparse?.(delivery._flatpickr, 'altFormat');
             delivery.closest('.diten-field')?.querySelector('.diten-field-icon')?.addEventListener('click', () => delivery._flatpickr?.open());
         }
-        accountPicker('po-pharmacy', 'pharmacies', (v) => { S.pharmacy = v; changed(); loadPrevious(); });
-        accountPicker('po-depot', 'depots', (v) => { S.depot = v; changed(); });
+        accountPicker('po-pharmacy', 'pharmacies', (v) => { if (!S.pharmacy || S.pharmacy.id !== v.id) voidSignature(); S.pharmacy = v; changed(); loadPrevious(); });
+        accountPicker('po-depot', 'depots', (v) => { if (!S.depot || S.depot.id !== v.id) voidSignature(); S.depot = v; changed(); });
         byId('po-note').addEventListener('input', () => changed());
         byId('po-lines').addEventListener('input', onLineInput);
         byId('po-lines').addEventListener('click', (e) => {
             const b = e.target.closest && e.target.closest('.po-remove');
             if (!b) return;
-            S.lines = S.lines.filter((l) => l.key !== b.getAttribute('data-key'));
+            const gone = S.lines.find((l) => l.key === b.getAttribute('data-key'));
+            if (gone && gone.skuId) voidSignature();
+            S.lines = S.lines.filter((l) => l !== gone);
             drawLines(); changed();
         });
         byId('po-add-line').addEventListener('click', () => { S.lines.push({ key: newKey(), skuId: null, skuText: '', quantity: '', mf: '', discount: '' }); drawLines(); drawSend(); });
@@ -443,7 +563,7 @@ const PreOrderForm = (function () {
         byId('po-discard').addEventListener('click', discard);
         byId('po-send').addEventListener('click', send);
         byId('po-sign-save').addEventListener('click', sign);
-        byId('po-resign').addEventListener('click', () => { byId('po-sign-pad').classList.remove('d-none'); byId('po-resign').classList.add('d-none'); });
+        byId('po-resign').addEventListener('click', () => { S.resigning = true; drawSignature(); pad.clear(); });
         byId('po-lock-action').addEventListener('click', wayOut);
         initPad();
 

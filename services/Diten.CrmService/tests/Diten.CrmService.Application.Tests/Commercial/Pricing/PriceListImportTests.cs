@@ -89,6 +89,39 @@ public sealed class PriceListImportTests : IDisposable
         Assert.Equal(1, _w.Lists.Store.Count(l => l.SourceImportId == import.Id));
     }
 
+    /// <summary>MOD-0156-FU04 — the draft of a file is our team's, records who converted it, and takes the next number of the
+    /// compared list's family whatever the country of its versions.</summary>
+    [Fact]
+    public async Task F4_the_converted_draft_is_our_teams_records_the_converter_and_continues_the_family()
+    {
+        var inForce = _w.SeedPublishedList(PricingWorld.LeTr, "TR", "TRY", _w.Today.AddDays(-19), PricingWorld.TrPrices, 10m);
+        inForce.ListVersion = 2;
+        var elsewhere = _w.SeedPublishedList(PricingWorld.LeTr, "AE", "TRY", _w.Today.AddDays(-9), PricingWorld.TrPrices, 10m);
+        (elsewhere.FamilyId, elsewhere.ListVersion) = (inForce.FamilyId, 6);
+        var stranger = _w.SeedPublishedList(PricingWorld.LeTr, "AE", "TRY", _w.Today.AddDays(-8), PricingWorld.TrPrices, 10m);
+        stranger.ListVersion = 40;
+        var import = (await _w.Send(new UploadPriceListImportCommand(Upload()), PricingWorld.Marketing)).Data!;
+
+        var converted = await _w.Send(new ConvertPriceListImportCommand(import.Id), "user-converter");
+
+        Assert.True(converted.IsSuccessful, string.Join(" | ", converted.Errors ?? []));
+        var draft = _w.Lists.Store.Single(l => l.Id == converted.Data!.Id);
+        Assert.Equal((PriceListEntryOrigins.OwnTeam, inForce.FamilyId, 7), (draft.EntryOrigin, draft.FamilyId, draft.ListVersion));
+        Assert.Equal(["user-converter"], draft.ContributorIds!);
+        Assert.Null(draft.SellerAccountId);
+    }
+
+    [Fact]
+    public async Task F4_a_file_without_a_compared_list_starts_its_own_family()
+    {
+        var import = (await _w.Send(new UploadPriceListImportCommand(Upload()), PricingWorld.Marketing)).Data!;
+
+        var id = (await _w.Send(new ConvertPriceListImportCommand(import.Id), PricingWorld.Marketing)).Data!.Id;
+
+        var draft = _w.Lists.Store.Single(l => l.Id == id);
+        Assert.Equal((id, 1, (Guid?)null), (draft.FamilyId, draft.ListVersion, draft.PreviousPriceListId));
+    }
+
     [Fact]
     public async Task I3_an_xlsx_file_is_read_by_its_header_names()
     {

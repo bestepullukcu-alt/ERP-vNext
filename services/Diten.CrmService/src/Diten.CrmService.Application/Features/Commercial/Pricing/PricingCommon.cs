@@ -36,6 +36,10 @@ public static class PricingCommon
     public static Response<T> MdmUnavailable<T>() => Fail<T>(PricingErrors.MdmUnavailable,
         "The product / legal entity master cannot be reached. Nothing was changed.", 503);
 
+    /// <summary>MOD-0156-FU04 — the accounts (the list owner, its distributor) cannot be read: fail closed.</summary>
+    public static Response<T> AccountsUnavailable<T>() => Fail<T>(PricingErrors.AccountDataUnavailable,
+        "The accounts and their relationships cannot be read. Nothing was changed.", 503);
+
     public static string? Clean(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 
     public static bool IsCurrency(string? value) => value is { Length: 3 } && value.All(c => c is >= 'A' and <= 'Z');
@@ -74,14 +78,26 @@ public static class PricingCommon
 
     /// <summary>
     /// The phase of a published list on <paramref name="today"/> (§4.1.1–§4.1.2): planned before its first day; past after its
-    /// own end or once a LATER published list of the same (legal entity, country) has come into force; else in force.
-    /// <paramref name="sameKey"/> = the published lists of the same (legal entity, country), this one included or not.
+    /// own end or once a LATER published list of the same owner has come into force; else in force.
+    /// <para>MOD-0156-FU04 §4.3 — an account's last started list stays usable after its own end (<c>expired-in-use</c>), and a list
+    /// published for another distributor than <paramref name="currentDistributorId"/> is <c>seller-changed</c> unless it is past
+    /// anyway. Null = our company's list, or the distributor cannot be found: the phase of the dates.</para>
+    /// <paramref name="published"/> = published lists, those of other owners are ignored; this one included or not.
     /// </summary>
-    public static string? PhaseOf(PriceList list, IEnumerable<PriceList> sameKey, DateOnly today)
+    public static string? PhaseOf(PriceList list, IEnumerable<PriceList> published, DateOnly today, Guid? currentDistributorId)
     {
         if (!list.IsPublished())
         {
             return null;
+        }
+
+        var sameKey = published.Where(list.SharesKeyWith).ToList();
+        if (list.SellerAccountId is not null)
+        {
+            var phase = SellerPhaseOf(list, sameKey, today);
+            return phase != PriceListPhases.Past && currentDistributorId is { } current && current != list.DistributorAccountId
+                ? PriceListPhases.SellerChanged
+                : phase;
         }
 
         if (list.ValidFrom > today)
@@ -99,6 +115,31 @@ public static class PricingCommon
             : PriceListPhases.InForce;
     }
 
+    private static string SellerPhaseOf(PriceList list, IReadOnlyCollection<PriceList> sameKey, DateOnly today)
+    {
+        if (list.ValidFrom > today)
+        {
+            return PriceListPhases.Planned;
+        }
+
+        if (LastValidOn(sameKey.Where(l => l.Id != list.Id).Append(list), today)?.Id != list.Id)
+        {
+            return PriceListPhases.Past;
+        }
+
+        return list.ValidTo is { } end && end < today ? PriceListPhases.ExpiredInUse : PriceListPhases.InForce;
+    }
+
+    /// <summary>MOD-0156-FU04 §4.3 (K-DF-3) — an account's list used on <paramref name="day"/>: the latest first day not after the
+    /// day; its own end does not drop it. Two lists of one day (no unique index): the last published, then the greater id — never
+    /// the read order.</summary>
+    public static PriceList? LastValidOn(IEnumerable<PriceList> published, DateOnly day)
+        => published.Where(l => l.IsPublished() && l.ValidFrom <= day)
+            .OrderByDescending(l => l.ValidFrom)
+            .ThenByDescending(l => l.PublishedAt)
+            .ThenByDescending(l => l.Id)
+            .FirstOrDefault();
+
     /// <summary>The ONE list in force on <paramref name="day"/> among the published lists of a (legal entity, country): the
     /// latest first day not after the day whose own end has not passed. Null = none (quantity mode).</summary>
     public static PriceList? InForceOn(IEnumerable<PriceList> published, DateOnly day)
@@ -108,10 +149,11 @@ public static class PricingCommon
             ? latest
             : null;
 
-    /// <summary>The day the list ends: its own end, else the day before the next published list of the same key begins.</summary>
-    public static DateOnly? EffectiveValidTo(PriceList list, IEnumerable<PriceList> sameKey)
+    /// <summary>The day the list ends: its own end, else the day before the next published list of the same owner begins (lists of
+    /// other owners in <paramref name="published"/> are ignored).</summary>
+    public static DateOnly? EffectiveValidTo(PriceList list, IEnumerable<PriceList> published)
     {
-        var next = sameKey.Where(o => o.Id != list.Id && o.IsPublished() && o.ValidFrom > list.ValidFrom)
+        var next = published.Where(o => o.Id != list.Id && o.SharesKeyWith(list) && o.IsPublished() && o.ValidFrom > list.ValidFrom)
             .Select(o => (DateOnly?)o.ValidFrom.AddDays(-1)).Min();
         return (list.ValidTo, next) switch
         {

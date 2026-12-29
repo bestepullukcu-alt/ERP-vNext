@@ -1,0 +1,105 @@
+{
+  "observed_at_utc": "2026-12-28T11:18:46.079964+00:00",
+  "consumer_head": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "provider_main": "202dde1d25d780e048ba95cc58358e9917341587",
+  "source_pair_is_joint_test_or_ExpectedHEAD": false,
+  "branch": "chore/ct/pvg-ct-01",
+  "status_porcelain": "",
+  "critical_pins": [
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgCorrelationContext.cs",
+      "blob": "4d77e3ab3fef18814bdbcebfcc6f58081affe9be",
+      "raw_sha256": "5638949df7666f22ea544179fe89cebcd629057b6e915e76ad487c32fa10e8a0",
+      "bytes": 117,
+      "lines": 3
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgAuditIntent.cs",
+      "blob": "114a2226cec12d9b988ebeabe80ae923de9a8911",
+      "raw_sha256": "cf9a0ae7dd91d2e9625c19faf0e5a1b6a810ff88c4a8660c183b43400ba9a664",
+      "bytes": 354,
+      "lines": 12
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "blob": "64bed02b54400f79c9eecb5cf653b0a2daf807bd",
+      "raw_sha256": "92a8eb7af91624f50ce6952965e3d40fc28ee2cdce05e41a0588d44e8cb7228a",
+      "bytes": 36596,
+      "lines": 875
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "blob": "3a3b26246f7c68ae6caf5836cdbdd33299c17718",
+      "raw_sha256": "2d942615a490be52d14885f583466320df1562d3f1ae0cd0a33088989e1cf91e",
+      "bytes": 25799,
+      "lines": 694
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/SafetyCaseIntake.cs",
+      "blob": "b320dbad8fe226b416cf2a619a0f9f763a882d7a",
+      "raw_sha256": "f92e278ad02e5e385d8aed934e12a0d85864168aa187b1d01bbfba3a8c825d80",
+      "bytes": 2943,
+      "lines": 76
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgIntakeDraftStore.cs",
+      "blob": "766900bb2156aa2d19938024bd6cfdec98eacfbd",
+      "raw_sha256": "af080238b64291547f770761372d00964cd257a605b51d3e7b5d10a260caf5cd",
+      "bytes": 2238,
+      "lines": 67
+    },
+    {
+      "ref": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385",
+      "raw_sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "bytes": 526854,
+      "lines": 3583
+    },
+    {
+      "ref": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "blob": "d79d1431cda448137997c61a88072e83953d266e",
+      "raw_sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "bytes": 51000,
+      "lines": 409
+    },
+    {
+      "ref": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+      "raw_sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "bytes": 3867,
+      "lines": 38
+    },
+    {
+      "ref": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "execution/domains/platform-shared-services/module-packs/MOD-0021-FU03-central-audit-forwarder-extensions.md",
+      "blob": "22ed3926ba6d336f1c3f12e9ae91a50aeb77ce44",
+      "raw_sha256": "bac14a08e4f271cf7740e53c422c8d683a0a1451a19587961a135b322fbd54e6",
+      "bytes": 123350,
+      "lines": 881
+    },
+    {
+      "ref": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "services/Diten.Platform/src/Diten.Platform.Application/Features/Audit/AuditRetentionPolicyResolver.cs",
+      "blob": "80a22927c6fc9af98c8ed83abd0d749d7e9b5c9b",
+      "raw_sha256": "c357831a591e4bafb1acb99ed1ddb864e9f89f0d5e29d107e79b4d88de291c93",
+      "bytes": 3492,
+      "lines": 83
+    }
+  ],
+  "core_governance_and_PVG_source_S_M_diff_empty": true,
+  "fresh_fetch_only_refs_updated": true,
+  "PR568_merged_condition_observed": true,
+  "published_head_ancestor_of_main": true,
+  "MOD0231_MOD0232_approval_rows_at_M": 0,
+  "no_code_or_operational_GO": true,
+  "source_or_index_mutation": false
+}

@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Diten.InventoryService.Tests.TestInfrastructure;
 using MongoDB.Bson;
+using MongoDB.Driver;
 using Xunit;
 
 namespace Diten.InventoryService.Tests.Recall;
@@ -99,6 +100,15 @@ public sealed class RecallDashboardApiTests : IClassFixture<RecallApiFactory>
     public async Task Lot_coverage_and_trace_gaps_count_the_lot_controlled_outbound_of_the_window_in_the_company()
     {
         var w = await RecallTraceWorld.CreateAsync(_factory); // GOODS_ISSUE_PROD of Rm (lot) + GOODS_ISSUE_SALES of Fg (lot)
+        // The world posts on the fixed InventoryScenario.PostingDate, but the panel counts the last 90 days from NOW: move its rows to yesterday.
+        var ledger = w.S.Factory.Database.GetCollection<BsonDocument>("inventory_transactions");
+        foreach (var row in w.S.Persisted("inventory_transactions"))
+        {
+            Assert.True(row["PostingDate"].IsBsonDateTime);
+            ledger.UpdateOne(Builders<BsonDocument>.Filter.Eq("_id", row["_id"]),
+                Builders<BsonDocument>.Update.Set("PostingDate", new BsonDateTime(DateTime.UtcNow.AddDays(-1))));
+        }
+
         var lotless = Guid.NewGuid().ToString("D");
         w.CloneTransaction(w.Shipment, d => { d["LotId"] = BsonNull.Value; d["SourceDocumentId"] = lotless; });                       // in window, no lot
         w.CloneTransaction(w.Shipment, d => { d["LotId"] = BsonNull.Value; d["SourceDocumentId"] = Guid.NewGuid().ToString("D");
