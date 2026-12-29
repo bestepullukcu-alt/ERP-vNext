@@ -60,7 +60,7 @@
   <data name="XNewTitle" xml:space="preserve"><value>New time-boxed exception</value></data>
   <data name="XRep" xml:space="preserve"><value>Rep</value></data>
   <data name="XRules" xml:space="preserve"><value>Rules to relax</value></data>
-  <data name="XRulesHint" xml:space="preserve"><value>Thresholds (distance, accuracy, short visit) cannot be changed by an exception.</value></data>
+  <data name="XRulesHint" xml:space="preserve"><value>Thresholds (distance, accuracy, short duration) cannot be changed by an exception.</value></data>
   <data name="XFrom" xml:space="preserve"><value>Start</value></data>
   <data name="XTo" xml:space="preserve"><value>End</value></data>
   <data name="XReason" xml:space="preserve"><value>Reason</value></data>
@@ -75,7 +75,7 @@
   <data name="F_photoMode" xml:space="preserve"><value>Photo</value></data>
   <data name="F_doctorConfirmation" xml:space="preserve"><value>Doctor approval (signature)</value></data>
   <data name="F_durationConsistency" xml:space="preserve"><value>Duration consistency</value></data>
-  <data name="F_shortVisitSeconds" xml:space="preserve"><value>Short visit threshold</value></data>
+  <data name="F_shortVisitSeconds" xml:space="preserve"><value>Short duration threshold</value></data>
   <data name="D_locationMode_required" xml:space="preserve"><value>Required: the rep cannot start the visit unless near the institution.</value></data>
   <data name="D_locationMode_info" xml:space="preserve"><value>Information: the location is recorded; the visit can always be started.</value></data>
   <data name="D_accountWithoutLocation" xml:space="preserve"><value>When the institution record has no coordinates</value></data>
@@ -89,7 +89,7 @@
   <data name="Opt_accountWithoutLocation_block" xml:space="preserve"><value>Block it</value></data>
   <data name="R_radiusMeters" xml:space="preserve"><value>50–5000 m · tenant default 300</value></data>
   <data name="R_maxAccuracyMeters" xml:space="preserve"><value>10–1000 m · tenant default 150</value></data>
-  <data name="R_shortVisitSeconds" xml:space="preserve"><value>30–1800 s · a visit shorter than this is flagged.</value></data>
+  <data name="R_shortVisitSeconds" xml:space="preserve"><value>30–1800 s · a visit that lasts less than this is flagged.</value></data>
   <data name="G_location" xml:space="preserve"><value>Location</value></data>
   <data name="G_photo" xml:space="preserve"><value>Photo</value></data>
   <data name="G_approval" xml:space="preserve"><value>Approval and duration</value></data>
@@ -112,7 +112,7 @@
   <data name="PvAccuracy" xml:space="preserve"><value>A location less accurate than {0} m counts as invalid.</value></data>
   <data name="PvNoLocationFlag" xml:space="preserve"><value>At an institution without coordinates the visit starts and is flagged.</value></data>
   <data name="PvNoLocationBlock" xml:space="preserve"><value>At an institution without coordinates the visit cannot start.</value></data>
-  <data name="PvShort" xml:space="preserve"><value>Visits shorter than {0} s are flagged.</value></data>
+  <data name="PvShort" xml:space="preserve"><value>Visits that last less than {0} s are flagged.</value></data>
   <data name="Reps" xml:space="preserve"><value>{0} reps</value></data>
   <data name="AllFields" xml:space="preserve"><value>All fields set</value></data>
   <data name="DefaultPolicy" xml:space="preserve"><value>Default values · not saved yet</value></data>

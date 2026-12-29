@@ -169,8 +169,10 @@ public sealed class PricingRulesController : CustomBaseController
     [HttpGet(Base)]
     [HasPermission(PricingPermissions.PricingRulesRead)]
     public async Task<IActionResult> List([FromQuery] Guid? legalEntityId, [FromQuery] Guid? skuId, [FromQuery] string? segmentCode,
-        [FromQuery] string? status, [FromQuery] string? search, [FromQuery] int? page, [FromQuery] int? pageSize, CancellationToken ct)
-        => CreateActionResultInstance(await _mediator.Send(new GetPricingRuleListQuery(legalEntityId, skuId, segmentCode, status, search, page, pageSize), ct));
+        [FromQuery] string? status, [FromQuery] string? search, [FromQuery] string? destinationCountryCode, [FromQuery] Guid? distributorAccountId,
+        [FromQuery] int? page, [FromQuery] int? pageSize, CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(new GetPricingRuleListQuery(legalEntityId, skuId, segmentCode, status, search, page, pageSize,
+            destinationCountryCode, distributorAccountId), ct));
 
     [HttpPost(Base)]
     [HasPermission(PricingPermissions.PricingRulesCreate)]

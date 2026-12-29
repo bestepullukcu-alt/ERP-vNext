@@ -60,7 +60,7 @@
   <data name="XNewTitle" xml:space="preserve"><value>Nouvelle exception temporaire</value></data>
   <data name="XRep" xml:space="preserve"><value>Délégué</value></data>
   <data name="XRules" xml:space="preserve"><value>Règles à assouplir</value></data>
-  <data name="XRulesHint" xml:space="preserve"><value>Les seuils (distance, précision, visite courte) ne peuvent pas être modifiés par une exception.</value></data>
+  <data name="XRulesHint" xml:space="preserve"><value>Les seuils (distance, précision, durée courte) ne peuvent pas être modifiés par une exception.</value></data>
   <data name="XFrom" xml:space="preserve"><value>Début</value></data>
   <data name="XTo" xml:space="preserve"><value>Fin</value></data>
   <data name="XReason" xml:space="preserve"><value>Motif</value></data>
@@ -75,7 +75,7 @@
   <data name="F_photoMode" xml:space="preserve"><value>Photo</value></data>
   <data name="F_doctorConfirmation" xml:space="preserve"><value>Approbation du médecin (signature)</value></data>
   <data name="F_durationConsistency" xml:space="preserve"><value>Cohérence de durée</value></data>
-  <data name="F_shortVisitSeconds" xml:space="preserve"><value>Seuil de visite courte</value></data>
+  <data name="F_shortVisitSeconds" xml:space="preserve"><value>Seuil de durée courte</value></data>
   <data name="D_locationMode_required" xml:space="preserve"><value>Obligatoire : le délégué ne peut démarrer la visite que près de l'établissement.</value></data>
   <data name="D_locationMode_info" xml:space="preserve"><value>Information : la position est enregistrée ; la visite peut toujours démarrer.</value></data>
   <data name="D_accountWithoutLocation" xml:space="preserve"><value>Lorsque la fiche de l'établissement n'a pas de coordonnées</value></data>
@@ -89,7 +89,7 @@
   <data name="Opt_accountWithoutLocation_block" xml:space="preserve"><value>Bloquer</value></data>
   <data name="R_radiusMeters" xml:space="preserve"><value>50–5000 m · défaut du locataire 300</value></data>
   <data name="R_maxAccuracyMeters" xml:space="preserve"><value>10–1000 m · défaut du locataire 150</value></data>
-  <data name="R_shortVisitSeconds" xml:space="preserve"><value>30–1800 s · une visite plus courte est signalée.</value></data>
+  <data name="R_shortVisitSeconds" xml:space="preserve"><value>30–1800 s · une visite qui dure moins est signalée.</value></data>
   <data name="G_location" xml:space="preserve"><value>Position</value></data>
   <data name="G_photo" xml:space="preserve"><value>Photo</value></data>
   <data name="G_approval" xml:space="preserve"><value>Approbation et durée</value></data>
@@ -112,7 +112,7 @@
   <data name="PvAccuracy" xml:space="preserve"><value>Une position moins précise que {0} m est considérée comme non valide.</value></data>
   <data name="PvNoLocationFlag" xml:space="preserve"><value>Dans un établissement sans coordonnées, la visite démarre et est signalée.</value></data>
   <data name="PvNoLocationBlock" xml:space="preserve"><value>Dans un établissement sans coordonnées, la visite ne peut pas démarrer.</value></data>
-  <data name="PvShort" xml:space="preserve"><value>Les visites de moins de {0} s sont signalées.</value></data>
+  <data name="PvShort" xml:space="preserve"><value>Les visites qui durent moins de {0} s sont signalées.</value></data>
   <data name="Reps" xml:space="preserve"><value>{0} délégués</value></data>
   <data name="AllFields" xml:space="preserve"><value>Tous les champs renseignés</value></data>
   <data name="DefaultPolicy" xml:space="preserve"><value>Valeurs par défaut · pas encore enregistrées</value></data>

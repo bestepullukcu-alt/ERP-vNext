@@ -64,7 +64,7 @@
   <data name="Flag_location_missing" xml:space="preserve"><value>未获取位置</value></data>
   <data name="Flag_location_inaccurate" xml:space="preserve"><value>位置精度低</value></data>
   <data name="Flag_account_location_unknown" xml:space="preserve"><value>无机构位置</value></data>
-  <data name="Flag_short_visit" xml:space="preserve"><value>拜访过短</value></data>
+  <data name="Flag_short_visit" xml:space="preserve"><value>时长过短</value></data>
   <data name="Flag_started_with_exception" xml:space="preserve"><value>以例外开始</value></data>
   <data name="Flag_qr_not_issued" xml:space="preserve"><value>机构没有二维码</value></data>
   <data name="Flag_qr_invalid" xml:space="preserve"><value>二维码无效</value></data>

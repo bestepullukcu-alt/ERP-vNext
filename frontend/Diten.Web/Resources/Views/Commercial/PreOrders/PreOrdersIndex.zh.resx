@@ -532,6 +532,9 @@
   <data name="SignedNote" xml:space="preserve">
     <value>属于订单单据的一部分。</value>
   </data>
+  <data name="SignAgainDistributor" xml:space="preserve">
+    <value>通过该经销商销售的公司已变更，因此签名已被删除。请让药剂师重新签名，然后再发送。</value>
+  </data>
   <data name="Resign" xml:space="preserve">
     <value>重新签名</value>
   </data>
@@ -594,6 +597,15 @@
   </data>
   <data name="CancelConfirm" xml:space="preserve">
     <value>取消订单</value>
+  </data>
+  <data name="CancelOnlyConfirm" xml:space="preserve">
+    <value>无法新建订单。仅取消此订单吗？</value>
+  </data>
+  <data name="OrderPharmacyGone" xml:space="preserve">
+    <value>订单中的药店已无法使用。</value>
+  </data>
+  <data name="OrderDepotGone" xml:space="preserve">
+    <value>订单中的经销商已无法使用。</value>
   </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>预订单已取消。</value>

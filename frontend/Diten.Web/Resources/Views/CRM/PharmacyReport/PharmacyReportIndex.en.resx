@@ -148,4 +148,6 @@
   <data name="Err_permission_denied" xml:space="preserve"><value>You do not have permission for this.</value></data>
   <data name="Err_unavailable" xml:space="preserve"><value>The server could not be reached; your answers are kept on this screen.</value></data>
   <data name="Err_generic" xml:space="preserve"><value>The operation could not be completed.</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>Short visit</value></data>
+  <data name="LightStockHint" xml:space="preserve"><value>Optional: if you add a product, choose its stock level too.</value></data>
 </root>

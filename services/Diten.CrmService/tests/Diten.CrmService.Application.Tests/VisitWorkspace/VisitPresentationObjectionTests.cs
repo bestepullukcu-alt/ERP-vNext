@@ -20,7 +20,7 @@ namespace Diten.CrmService.Application.Tests.VisitWorkspace;
 /// changes, approved claims only) and the visit presentation read (slide choice, approved claims / answers only, a
 /// foreign plan is 404, the target-time fallback, labels in the request language).
 /// </summary>
-public sealed class VisitPresentationObjectionTests
+public sealed partial class VisitPresentationObjectionTests
 {
     private static readonly Guid Tenant = Guid.Parse("97c50000-0000-0000-0000-000000000001");
     private static readonly Guid ProductA = Guid.NewGuid(), ProductB = Guid.NewGuid();

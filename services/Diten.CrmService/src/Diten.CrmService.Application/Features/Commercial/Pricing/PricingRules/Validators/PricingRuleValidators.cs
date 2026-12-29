@@ -1,11 +1,13 @@
 using Diten.CrmService.Application.Features.Commercial.Pricing.Evaluation;
 using Diten.CrmService.Domain.Entities.Commercial;
+using AccountCountryCodes = Diten.CrmService.Application.Features.Account.Visibility.CountryCodes;
 
 namespace Diten.CrmService.Application.Features.Commercial.Pricing.PricingRules.Validators;
 
 /// <summary>MOD-0156 §4.3 / §13.1 — the limits of a rule: at least one criterion; each soft ≤ its hard; Min ≤ SoftMax ≤
 /// HardMax; percentages 0–100 with one decimal; MF a, b ≥ 1 and ratio(soft) ≤ ratio(hard); the period's end not before its
-/// start; no segment in the first release (§20.3 AÇIK-3).</summary>
+/// start; no segment in the first release (§20.3 AÇIK-3). MOD-0156-FU03: two letters for a new destination country, the closed
+/// list of the cost bearer; the criteria are fixed after creation, so <see cref="Apply"/> never writes them.</summary>
 public static class PricingRuleValidator
 {
     public static (string Code, string Message)? Check(PricingRuleInput? input, bool create)
@@ -28,6 +30,16 @@ public static class PricingRuleValidator
         if (PricingCommon.Clean(input.SegmentCode) is not null && !RuleSpecificity.SegmentsEnabled)
         {
             return (PricingErrors.SegmentNotEnabled, "The pharmacy segment is not a rule criterion yet; leave it empty.");
+        }
+
+        if (create && PricingCommon.Clean(input.DestinationCountryCode) is not null && AccountCountryCodes.Normalize(input.DestinationCountryCode) is null)
+        {
+            return (PricingErrors.Invalid, "The destination country is a two-letter code.");
+        }
+
+        if (CostBearerOf(input) is { } bearer && !PricingCommon.In(bearer, PricingCostBearers.All))
+        {
+            return (PricingErrors.CostBearerInvalid, "costBearer is own-company or distributor.");
         }
 
         if (input.ValidFrom is { } from && input.ValidTo is { } to && to < from)
@@ -85,6 +97,15 @@ public static class PricingRuleValidator
         return null;
     }
 
+    /// <summary>The cost bearer the body chooses; null = not sent (our company on a new rule, the stored one on an edit).</summary>
+    public static string? CostBearerOf(PricingRuleInput input) => PricingCommon.Clean(input.CostBearer)?.ToLowerInvariant();
+
+    /// <summary>The body names no destination country and no distributor, or the stored ones.</summary>
+    public static bool KeepsCriteria(PricingRule rule, PricingRuleInput input)
+        => (PricingCommon.Clean(input.DestinationCountryCode) is not { } country
+            || string.Equals(country, rule.DestinationCountryCode, StringComparison.OrdinalIgnoreCase))
+           && (input.DistributorAccountId is null || input.DistributorAccountId == rule.DistributorAccountId);
+
     private static string? Pct(PricingPctLimitInput? limit)
     {
         if (limit is null)
@@ -112,15 +133,20 @@ public static class PricingRuleValidator
         rule.MaxMf = new PricingMfLimit { Soft = Term(input.MaxMf?.Soft), Hard = Term(input.MaxMf?.Hard) };
         rule.MaxCombinedPct = new PricingPctLimit { Soft = input.MaxCombinedPct?.Soft, Hard = input.MaxCombinedPct?.Hard };
         rule.Quantity = new PricingQuantityLimit { Min = input.Quantity?.Min, SoftMax = input.Quantity?.SoftMax, HardMax = input.Quantity?.HardMax };
+        if (CostBearerOf(input) is { } bearer)
+        {
+            rule.CostBearer = bearer == PricingCostBearers.OwnCompany ? null : bearer; // our company is never stored (§4.4)
+        }
     }
 
     private static PricingMfTerm? Term(PricingMfTermInput? term) => term is null ? null : new PricingMfTerm { Buy = term.Buy, Free = term.Free };
 
-    /// <summary>The change-log view of a rule's limits.</summary>
+    /// <summary>The change-log view of a rule's criteria and limits.</summary>
     public static (string, object?)[] Fields(PricingRule r)
         =>
         [
-            ("segment", r.SegmentCode), ("validFrom", r.ValidFrom), ("validTo", r.ValidTo),
+            ("destinationCountry", r.DestinationCountryCode), ("distributor", r.DistributorCode ?? r.DistributorName ?? r.DistributorAccountId?.ToString("D")),
+            ("costBearer", r.CostBearerOrDefault()), ("segment", r.SegmentCode), ("validFrom", r.ValidFrom), ("validTo", r.ValidTo),
             ("discountSoft", r.MaxDiscountPct.Soft), ("discountHard", r.MaxDiscountPct.Hard),
             ("mfSoft", r.MaxMf.Soft is { } ms ? PricingMath.MfText(ms.Buy, ms.Free) : null), ("mfHard", r.MaxMf.Hard is { } mh ? PricingMath.MfText(mh.Buy, mh.Free) : null),
             ("combinedSoft", r.MaxCombinedPct.Soft), ("combinedHard", r.MaxCombinedPct.Hard),

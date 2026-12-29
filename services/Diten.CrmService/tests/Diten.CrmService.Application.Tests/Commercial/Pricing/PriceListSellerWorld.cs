@@ -310,7 +310,7 @@ internal static class MongoScript
         globalThis.print = (...parts) => send({ op: 'print', text: parts.join(' ') });
         globalThis.require = require;
         globalThis.NumberLong = text => ({ $numberLong: String(text) });
-        globalThis.db = { getCollection: c => ({
+        globalThis.db = { getName: () => process.argv[3], getCollection: c => ({
           countDocuments: f => call('count', c, f), deleteMany: f => call('deleteMany', c, f),
           insertOne: d => call('insertOne', c, d), getIndexes: () => call('getIndexes', c, {}),
           updateMany: (f, u) => call('updateMany', c, f, u), updateOne: (f, u) => call('updateOne', c, f, u),
@@ -333,6 +333,7 @@ internal static class MongoScript
             };
             start.ArgumentList.Add(shim);
             start.ArgumentList.Add(Path.Combine(RepositoryRoot(), "scripts", "golive", script));
+            start.ArgumentList.Add(db.DatabaseNamespace.DatabaseName);
             foreach (var name in start.Environment.Keys.Where(k => k.StartsWith("FU04_", StringComparison.OrdinalIgnoreCase)).ToList())
             {
                 start.Environment.Remove(name);
@@ -409,7 +410,7 @@ internal static class MongoScript
         return new BsonArray();
     }
 
-    private static string RepositoryRoot()
+    internal static string RepositoryRoot()
     {
         var folder = new DirectoryInfo(CrmSourceTree.ApplicationRoot());
         while (folder is not null && !Directory.Exists(Path.Combine(folder.FullName, "scripts", "golive")))

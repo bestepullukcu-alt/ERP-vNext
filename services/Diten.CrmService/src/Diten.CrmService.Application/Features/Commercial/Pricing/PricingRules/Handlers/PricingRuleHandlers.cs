@@ -1,25 +1,35 @@
 using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
+using Diten.CrmService.Application.Common.ReferenceValidation;
 using Diten.CrmService.Application.Features.Approvals;
 using Diten.CrmService.Application.Features.Commercial.Pricing.Contracts;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PriceLists.Handlers.CommandHandlers;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PricingRules.Commands;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PricingRules.Queries;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PricingRules.Validators;
+using Diten.CrmService.Application.Features.Commercial.Sellers;
 using Diten.CrmService.Application.Features.ContentComposition.Claims;
 using Diten.CrmService.Domain.Entities;
 using Diten.CrmService.Domain.Entities.Commercial;
 using Diten.CrmService.Domain.Repositories.Commercial;
 using MediatR;
+using AccountCountryCodes = Diten.CrmService.Application.Features.Account.Visibility.CountryCodes;
+using AccountEntity = Diten.CrmService.Domain.Entities.Account;
 
 namespace Diten.CrmService.Application.Features.Commercial.Pricing.PricingRules.Handlers;
 
 /// <summary>What the rule handlers share.</summary>
 public sealed class PricingRuleContext
 {
+    private readonly IPricingScopedRuleSettings? _scoped;
+
     public PricingRuleContext(ITenantContext tenant, IActorContext actor, IPricingRuleRepository rules, IPricingLegalEntityDirectory legalEntities,
-        IPricingSkuDirectory skus, PricingChangeLogWriter log)
+        IPricingSkuDirectory skus, PricingChangeLogWriter log, IReferenceDataValidator references, SellerResolver sellers,
+        IPricingScopedRuleSettings? scoped = null)
     {
+        References = references;
+        Sellers = sellers;
+        _scoped = scoped;
         Tenant = tenant;
         Actor = actor;
         Rules = rules;
@@ -34,6 +44,32 @@ public sealed class PricingRuleContext
     public IPricingLegalEntityDirectory LegalEntities { get; }
     public IPricingSkuDirectory Skus { get; }
     public PricingChangeLogWriter Log { get; }
+    public IReferenceDataValidator References { get; }
+    public SellerResolver Sellers { get; }
+
+    /// <summary>MOD-0156-FU03 §12 — the write gate, asked after every other check and right before the write: null = open, or the
+    /// body makes no new choice. An edit passes the <paramref name="stored"/> rule: what it already has is no new choice.</summary>
+    public Response<PricingRuleDto>? GateRefusal(PricingRuleInput input, PricingRule? stored)
+    {
+        if (_scoped?.ScopedRuleWritesEnabled == true)
+        {
+            return null;
+        }
+
+        if (stored is null && PricingCommon.Clean(input.DestinationCountryCode) is not null)
+        {
+            return PricingCommon.Fail<PricingRuleDto>(PricingErrors.DestinationNotEnabled, "Rules for a destination country are not enabled yet; leave it empty.", 400);
+        }
+
+        if (stored is null && input.DistributorAccountId is not null)
+        {
+            return PricingCommon.Fail<PricingRuleDto>(PricingErrors.DistributorNotEnabled, "Rules for a distributor are not enabled yet; leave it empty.", 400);
+        }
+
+        return PricingRuleValidator.CostBearerOf(input) == PricingCostBearers.Distributor && stored?.CostBearerOrDefault() != PricingCostBearers.Distributor
+            ? PricingCommon.Fail<PricingRuleDto>(PricingErrors.CostBearerNotEnabled, "A cost borne by the distributor is not enabled yet; choose own-company.", 400)
+            : null;
+    }
 
     public async Task<PricingRule?> GetAsync(Guid tenantId, Guid id, CancellationToken ct)
         => await Rules.GetByIdAsync(tenantId, id, ct) is { } rule && rule.TenantId == tenantId && !rule.IsDeleted ? rule : null;
@@ -92,12 +128,36 @@ public sealed class CreatePricingRuleHandler : IRequestHandler<CreatePricingRule
             return PricingCommon.Fail<PricingRuleDto>(PricingErrors.SkuRetired, $"The SKU {sku.Code} is Retired; a rule cannot be written for it.", 400);
         }
 
+        var country = AccountCountryCodes.Normalize(input.DestinationCountryCode);
+        if (country is not null && await PricingCountryReference.CheckAsync(_c.References, country, ct) is { } countryRefusal)
+        {
+            return PricingCommon.Fail<PricingRuleDto>(countryRefusal.Code, countryRefusal.Message, countryRefusal.Status);
+        }
+
+        AccountEntity? distributor = null;
+        if (input.DistributorAccountId is { } distributorId)
+        {
+            var check = await PricingRuleDistributor.CheckAsync<PricingRuleDto>(_c.Sellers, tenantId, distributorId, ct);
+            if (check.Refusal is { } distributorRefusal)
+            {
+                return distributorRefusal;
+            }
+
+            distributor = check.Distributor;
+        }
+
+        if (_c.GateRefusal(input, stored: null) is { } closed)
+        {
+            return closed;
+        }
+
         var actor = _c.Actor.ActorName;
         var rule = new PricingRule
         {
             TenantId = tenantId, RuleKey = Guid.NewGuid(), RuleVersion = 1, LegalEntityId = le.Id, LegalEntityName = le.Name, SkuId = sku.SkuId,
             SkuLevel = sku.SkuLevel, SkuCode = sku.Code, SkuName = sku.Name, Status = PricingRuleStatuses.Draft, ChangeKind = PricingRuleChangeKinds.Create,
-            CreatedBy = actor, UpdatedBy = actor
+            DestinationCountryCode = country, DistributorAccountId = distributor?.Id, DistributorName = distributor?.AccountName,
+            DistributorCode = distributor?.AccountCode, CreatedBy = actor, UpdatedBy = actor
         };
         PricingRuleValidator.Apply(rule, input);
         await _c.Rules.InsertAsync(rule, ct);
@@ -138,6 +198,11 @@ public sealed class UpdatePricingRuleHandler : IRequestHandler<UpdatePricingRule
             return PricingCommon.Invalid<PricingRuleDto>("The legal entity and the SKU of a rule are fixed; write a new rule for another pair.");
         }
 
+        if (!PricingRuleValidator.KeepsCriteria(rule, request.Input))
+        {
+            return PricingCommon.Invalid<PricingRuleDto>("The destination country and the distributor of a rule are fixed; write a new rule for others.");
+        }
+
         if (request.Input.ExpectedVersion is { } expected && expected != rule.Version)
         {
             return PricingCommon.Stale<PricingRuleDto>();
@@ -154,6 +219,11 @@ public sealed class UpdatePricingRuleHandler : IRequestHandler<UpdatePricingRule
             if (await _c.HasOpenVersionAsync(tenantId, rule.RuleKey, null, ct))
             {
                 return PricingCommon.Fail<PricingRuleDto>(PricingErrors.RuleOpenDraftExists, "This rule already has an open draft; finish it first.", 409);
+            }
+
+            if (_c.GateRefusal(request.Input, rule) is { } closedRevision)
+            {
+                return closedRevision;
             }
 
             var versions = await _c.Rules.ListByRuleKeyAsync(tenantId, rule.RuleKey, ct);
@@ -176,6 +246,11 @@ public sealed class UpdatePricingRuleHandler : IRequestHandler<UpdatePricingRule
             return PricingCommon.Fail<PricingRuleDto>(PricingErrors.RuleNotEditable, "A retirement request carries no limits to edit.", 409);
         }
 
+        if (_c.GateRefusal(request.Input, rule) is { } closed)
+        {
+            return closed;
+        }
+
         var before = Copy(rule, rule.RuleVersion, rule.ChangeKind, rule.UpdatedBy);
         PricingRuleValidator.Apply(rule, request.Input);
         rule.UpdatedBy = actor;
@@ -195,6 +270,8 @@ public sealed class UpdatePricingRuleHandler : IRequestHandler<UpdatePricingRule
         TenantId = source.TenantId, RuleKey = source.RuleKey, RuleVersion = version, LegalEntityId = source.LegalEntityId,
         LegalEntityName = source.LegalEntityName, SkuId = source.SkuId, SkuLevel = source.SkuLevel, SkuCode = source.SkuCode, SkuName = source.SkuName,
         SegmentCode = source.SegmentCode, ValidFrom = source.ValidFrom, ValidTo = source.ValidTo,
+        DestinationCountryCode = source.DestinationCountryCode, DistributorAccountId = source.DistributorAccountId,
+        DistributorName = source.DistributorName, DistributorCode = source.DistributorCode, CostBearer = source.CostBearer,
         MaxDiscountPct = new PricingPctLimit { Soft = source.MaxDiscountPct.Soft, Hard = source.MaxDiscountPct.Hard },
         MaxMf = new PricingMfLimit
         {
@@ -345,7 +422,7 @@ public sealed class SubmitPricingRuleHandler : IRequestHandler<SubmitPricingRule
         var product = !string.IsNullOrWhiteSpace(rule.SkuName) ? rule.SkuName
             : !string.IsNullOrWhiteSpace(rule.SkuCode) ? rule.SkuCode : rule.SkuId.ToString("D");
         var display = new ClaimWorkflowDisplayContext($"{product} · {rule.LegalEntityName}",
-            $"{rule.ChangeKind} · v{rule.RuleVersion}", PricingAudit.SourceModule, PricingApprovalKinds.PricingRule.Link(rule.Id),
+            ScopeText(rule), PricingAudit.SourceModule, PricingApprovalKinds.PricingRule.Link(rule.Id),
             new[] { rule.ChangeKind, "v" + rule.RuleVersion });
         if (await _flow.SubmitAsync<PricingRule, PricingRuleDto>(_applier.Rules, rule, PricingApprovalKinds.PricingRule,
                 _settings?.TemplateCode ?? PricingApprovalDefaults.TemplateCode, display, PricingRuleStatuses.InReview, ct) is { } refused)
@@ -357,6 +434,17 @@ public sealed class SubmitPricingRuleHandler : IRequestHandler<SubmitPricingRule
         await _c.Log.WriteAsync(tenantId, PricingChangeEntityTypes.PricingRule, current.Id, current.Version, current.RuleKey, PricingChangeActions.Submitted,
             _c.Actor.ActorName, PricingChangeLogWriter.Diff(("status", PricingRuleStatuses.Draft, current.Status)), ct);
         return PricingRuleContext.Ok(current);
+    }
+
+    /// <summary>MOD-0156-FU03 §4.1 — what the approver must see before deciding: the change, the version, the destination country and
+    /// the distributor when the rule has them, and who bears the cost. Codes, no words: the text has no language.</summary>
+    private static string ScopeText(PricingRule rule)
+    {
+        var distributor = rule.DistributorAccountId is { } id
+            ? PricingCommon.Clean(rule.DistributorName) ?? PricingCommon.Clean(rule.DistributorCode) ?? id.ToString("D")
+            : null;
+        return string.Join(" · ", new[] { rule.ChangeKind, $"v{rule.RuleVersion}", rule.DestinationCountryCode, distributor, rule.CostBearerOrDefault() }
+            .Where(part => part is not null));
     }
 }
 
@@ -450,12 +538,14 @@ public sealed class PricingRuleQueryHandlers :
     private readonly IPricingRuleRepository _rules;
     private readonly IPricingEvaluator _evaluator;
     private readonly IPricingLegalEntityDirectory _legalEntities;
+    private readonly SellerResolver _sellers;
     private readonly PricingApprovalReconciler? _reconciler;
     private readonly TimeProvider _clock;
 
     public PricingRuleQueryHandlers(ITenantContext tenant, IPricingRuleRepository rules, IPricingEvaluator evaluator,
-        IPricingLegalEntityDirectory legalEntities, PricingApprovalReconciler? reconciler = null, TimeProvider? clock = null)
+        IPricingLegalEntityDirectory legalEntities, SellerResolver sellers, PricingApprovalReconciler? reconciler = null, TimeProvider? clock = null)
     {
+        _sellers = sellers;
         _tenant = tenant;
         _rules = rules;
         _evaluator = evaluator;
@@ -477,9 +567,16 @@ public sealed class PricingRuleQueryHandlers :
             return PricingCommon.Invalid<PricingRulePageDto>("status is draft, in_review, active, superseded, retired or discarded.");
         }
 
+        var destination = AccountCountryCodes.Normalize(request.DestinationCountryCode);
+        if (destination is null && PricingCommon.Clean(request.DestinationCountryCode) is not null)
+        {
+            return PricingCommon.Invalid<PricingRulePageDto>("destinationCountryCode is a two-letter code.");
+        }
+
         var (page, size) = PriceLists.Handlers.QueryHandlers.PriceListQueryHandlers.Paging(request.Page, request.PageSize);
         var (items, total) = await _rules.ListAsync(tenantId, new PricingRuleFilter(request.LegalEntityId, request.SkuId,
-            PricingCommon.Clean(request.SegmentCode), status is null ? null : new[] { status }, PricingCommon.Clean(request.Search)), (page - 1) * size, size, ct);
+            PricingCommon.Clean(request.SegmentCode), status is null ? null : new[] { status }, PricingCommon.Clean(request.Search),
+            destination, request.DistributorAccountId), (page - 1) * size, size, ct);
         items = await ReconcileAsync(tenantId, items, ct);
         return Response<PricingRulePageDto>.Success(new PricingRulePageDto(
             items.Where(r => r.TenantId == tenantId).Select(PricingRuleMapping.ToDto).ToList(), total, page, size));
@@ -530,6 +627,18 @@ public sealed class PricingRuleQueryHandlers :
             return PricingCommon.Invalid<EvaluationResult>("tier is depot, pharmacist-purchase or public.");
         }
 
+        var destination = AccountCountryCodes.Normalize(input.DestinationCountryCode);
+        if (destination is null && PricingCommon.Clean(input.DestinationCountryCode) is not null)
+        {
+            return PricingCommon.Invalid<EvaluationResult>("The destination country is a two-letter code.");
+        }
+
+        if (input.DistributorAccountId is { } distributorId
+            && (await PricingRuleDistributor.CheckAsync<EvaluationResult>(_sellers, tenantId, distributorId, ct)).Refusal is { } distributorRefusal)
+        {
+            return distributorRefusal;
+        }
+
         var country = PricingCommon.Clean(input.CountryCode)?.ToUpperInvariant();
         if (country is null)
         {
@@ -550,7 +659,7 @@ public sealed class PricingRuleQueryHandlers :
         var result = await _evaluator.EvaluateAsync(new EvaluationRequest(tenantId, legalEntityId, country, input.AsOf ?? PricingCommon.Today(_clock),
             tier, PricingCommon.Clean(input.PharmacySegmentCode),
             lines.Select((l, i) => new EvaluationLine(i + 1, l.SkuId!.Value, l.Quantity!.Value, l.Mf is null ? null : new MfInput(l.Mf.Buy, l.Mf.Free),
-                l.DiscountPct)).ToList()), ct);
+                l.DiscountPct)).ToList(), destination, input.DistributorAccountId), ct);
         return Response<EvaluationResult>.Success(result);
     }
 

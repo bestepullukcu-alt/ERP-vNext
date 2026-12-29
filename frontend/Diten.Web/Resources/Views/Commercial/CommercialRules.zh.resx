@@ -304,6 +304,24 @@
   <data name="Rule.pricing_segment_not_enabled" xml:space="preserve">
     <value>药店细分尚未启用：请将细分留空。</value>
   </data>
+  <data name="Rule.pricing_destination_invalid" xml:space="preserve">
+    <value>目的国不是已发布的国家代码。请从列表中选择国家。</value>
+  </data>
+  <data name="Rule.pricing_destination_not_enabled" xml:space="preserve">
+    <value>按目的国设置规则尚未开放：请将目的国留空。</value>
+  </data>
+  <data name="Rule.pricing_distributor_invalid" xml:space="preserve">
+    <value>规则的经销商必须是以自身名义销售的经销商或批发商客户；不能选择仓库客户。</value>
+  </data>
+  <data name="Rule.pricing_distributor_not_enabled" xml:space="preserve">
+    <value>按经销商设置规则尚未开放：请将经销商留空。</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_invalid" xml:space="preserve">
+    <value>请选择由谁承担折扣成本：我公司或经销商。</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_not_enabled" xml:space="preserve">
+    <value>目前还不能选择由经销商承担成本：请选择我公司。</value>
+  </data>
   <data name="Rule.fx_rate_duplicate" xml:space="preserve">
     <value>该公司、货币对和日期的汇率已存在：请更正该条。</value>
   </data>
@@ -314,6 +332,6 @@
     <value>其他人在此期间已修改。请刷新后重试。</value>
   </data>
   <data name="Rule.pricing_reference_data_unavailable" xml:space="preserve">
-    <value>暂时无法读取货币列表。未保存任何内容，请稍后重试。</value>
+    <value>暂时无法读取货币或国家列表。未保存任何内容，请稍后重试。</value>
   </data>
 </root>

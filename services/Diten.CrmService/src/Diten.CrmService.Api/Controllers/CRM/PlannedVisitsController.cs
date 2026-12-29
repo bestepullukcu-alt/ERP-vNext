@@ -70,7 +70,7 @@ public sealed class PlannedVisitsController : CustomBaseController
                 request.ContentEngagementJourneyId, request.ContentEngagementJourneyStageId,
                 request.PlanStatus, request.Source, request.ContentSource,
                 request.StrategyTemplateId, request.SegmentId, request.Unplanned == true,
-                Products(request.Products)),
+                Products(request.Products), request.VisitDepth),
             cancellationToken));
 
     /// <summary>

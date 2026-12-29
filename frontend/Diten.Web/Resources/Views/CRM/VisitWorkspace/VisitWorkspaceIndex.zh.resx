@@ -372,4 +372,9 @@
   <data name="UnpProductsLabel" xml:space="preserve"><value>产品（可选）</value></data>
   <data name="EditProducts" xml:space="preserve"><value>编辑产品</value></data>
   <data name="XpEditTitle" xml:space="preserve"><value>拜访产品</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>短拜访</value></data>
+  <data name="UnpLightVisit" xml:space="preserve"><value>短拜访</value></data>
+  <data name="UnpLightHint" xml:space="preserve"><value>无需演示；填写简短报告即可。</value></data>
+  <data name="Err_planned_visit_depth_invalid" xml:space="preserve"><value>无法识别拜访类型；请刷新页面后重试。</value></data>
+  <data name="Err_planned_visit_depth_unplanned_only" xml:space="preserve"><value>只有计划外拜访才能选择短拜访。</value></data>
 </root>

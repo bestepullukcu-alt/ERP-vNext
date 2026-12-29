@@ -266,10 +266,12 @@
         const st = m.status;
         const icons = (m.pinned ? '<i class="bx bxs-pin" title="' + esc(L.Icon_Pinned || '') + (v.pinnedTime ? ' ' + esc(v.pinnedTime) : '') + '"></i>' : '')
             + (m.unplanned ? '<i class="bx bx-user-plus" title="' + esc(L.Icon_Unplanned || '') + '"></i>' : '')
+            + (m.light ? '<i class="bx bx-run" title="' + esc(L.LightBadge || '') + '"></i>' : '') // WP-VW-W4-FIX-g
             + (m.rescheduledFrom ? '<i class="bx bx-calendar-edit" title="' + esc(L.Icon_Rescheduled || '') + '"></i>' : '')
             + (m.live ? '<span class="vw-live" aria-hidden="true"></span>' : '') // WP-VW-W3 — in_progress: the pulse dot
             + '<i class="bx ' + m.icon + ' vw-st-icon" title="' + esc(L[st.labelKey] || '') + '"></i>';
-        const chips = m.chips.map(c => '<span class="vw-pchip ' + (c.promo ? 'vw-pchip-promo' : 'vw-pchip-reminder') + '">' + F.bidi(c.name) + '</span>').join('');
+        const chips = (m.light ? '<span class="vw-pchip vw-light-badge">' + esc(L.LightBadge || '') + '</span>' : '')
+            + m.chips.map(c => '<span class="vw-pchip ' + (c.promo ? 'vw-pchip-promo' : 'vw-pchip-reminder') + '">' + F.bidi(c.name) + '</span>').join('');
         return '<div class="vw-card ' + st.cssClass + (st.dashed ? ' vw-dashed' : '') + (st.strike ? ' vw-strike' : '') + (m.compact ? ' vw-compact' : '') + (m.tiny ? ' vw-tiny' : '') + '" title="' + esc(m.time) + '">'
             + '<div class="vw-card-top"><span class="vw-time">' + esc(m.tiny ? m.shortTime : m.time) + '</span><span class="vw-icons">' + icons + '</span></div>'
             + '<div class="vw-name">' + F.bidi(v.targetDisplayName || '—') + '</div>'
@@ -473,7 +475,8 @@
         // D1 — the status chip (+ pinned / unplanned), the name, the specialty LABEL (never its code) and the badges
         el('vw-detail-chips').innerHTML = '<span class="vw-status-chip ' + st.cssClass + (st.dashed ? ' vw-dashed' : '') + '"><i class="bx ' + st.icon + '"></i> ' + esc(L[st.labelKey] || v.workStatus) + '</span>'
             + (v.isPinned ? '<span class="vw-flag"><i class="bx bxs-pin"></i> ' + esc(L.DetailPinned || '') + (v.pinnedTime ? ' ' + esc(v.pinnedTime) : '') + '</span>' : '')
-            + (v.source === 'unplanned' ? '<span class="vw-flag"><i class="bx bx-user-plus"></i> ' + esc(L.DetailUnplanned || '') + '</span>' : '');
+            + (v.source === 'unplanned' ? '<span class="vw-flag"><i class="bx bx-user-plus"></i> ' + esc(L.DetailUnplanned || '') + '</span>' : '')
+            + (C.isLight(v) ? '<span class="vw-flag vw-light-badge"><i class="bx bx-run"></i> ' + esc(L.LightBadge || '') + '</span>' : '');
         el('vw-detail-title').innerHTML = F.bidi(v.targetDisplayName || '—');
         const tags = (v.specialtyLabel ? '<span class="vw-spec-chip">' + F.bidi(v.specialtyLabel) + '</span>' : '')
             + (Array.isArray(v.badges) ? v.badges : []).map(b => '<span class="vw-seg-chip">' + F.bidi(b) + '</span>').join('');
@@ -1247,6 +1250,7 @@
         el('vw-unp-type-box').classList.toggle('d-none', !perms.pharmacies);
         setUnplannedType('contact');
         el('vw-unp-time').value = '';
+        el('vw-unp-light').checked = true; // WP-VW-W4-FIX-g (K-g1) — a short visit unless the rep switches it off
         el('vw-unp-day').textContent = F.dayLabel(todayYmd());
         el('vw-unp-error').classList.add('d-none');
         el('vw-unp-save').disabled = true;
@@ -1288,7 +1292,7 @@
         // WP-VW-W4-FIX-e — the doctor's link (the CRM derives the institution) and the optional products
         const target = { type: unp.type, id: unp.targetId, linkId: doctor ? unp.linkId : null };
         const products = doctor && unp.picker && perms.products ? XC.productsBody(unp.picker.chips()) : [];
-        post('/planned-visits/unplanned', C.unplannedBody(target, todayYmd(), el('vw-unp-time').value || null, Date.now(), products)).then(r => {
+        post('/planned-visits/unplanned', C.unplannedBody(target, todayYmd(), el('vw-unp-time').value || null, Date.now(), products, el('vw-unp-light').checked)).then(r => {
             syncUnplanned();
             if (r.ok) { hideModal('vw-unplanned-modal'); toast(L.Saved || ''); load(true); return; }
             const box = el('vw-unp-error'); box.textContent = C.errorText(r, L); box.classList.remove('d-none');

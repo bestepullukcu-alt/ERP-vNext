@@ -35,7 +35,7 @@ namespace Diten.CrmService.Application.Tests.VisitReport;
 /// A6 the unified calendar · A7 reschedule options · the reason list read · the endpoint keys. (Acceptance 1 = Platform
 /// <c>CrmVisitReferenceCatalogTests</c>; 5 = <c>PlannedVisitRuntimeTests</c>.)
 /// </summary>
-public sealed class VisitWorkspaceW2Tests
+public sealed partial class VisitWorkspaceW2Tests
 {
     private static readonly Guid Tenant = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa");
     private static readonly Guid PeriodId = Guid.Parse("30000000-0000-0000-0000-000000000030");

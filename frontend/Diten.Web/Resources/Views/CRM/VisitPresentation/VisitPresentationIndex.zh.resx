@@ -68,7 +68,7 @@
   <data name="CoVisitorsPlaceholder" xml:space="preserve"><value>选择同行人员</value></data>
   <data name="CoVisitorsMax" xml:space="preserve"><value>最多 {0} 人。</value></data>
   <data name="NoPeople" xml:space="preserve"><value>没有可选择的人员。</value></data>
-  <data name="DurationConsistency" xml:space="preserve"><value>时长一致性已开启：记录每页时间；短于 {0} 的拜访将被标记。</value></data>
+  <data name="DurationConsistency" xml:space="preserve"><value>时长一致性已开启：记录每页时间；时长低于 {0} 的拜访将被标记。</value></data>
   <data name="FinishVisit" xml:space="preserve"><value>结束拜访</value></data>
   <data name="FinishConfirmTitle" xml:space="preserve"><value>结束拜访？</value></data>
   <data name="FinishConfirmText" xml:space="preserve"><value>结束时间取自服务器；演示之后不可再更改。</value></data>
@@ -85,7 +85,7 @@
   <data name="RolePromo" xml:space="preserve"><value>推广</value></data>
   <data name="RoleReminder" xml:space="preserve"><value>提醒</value></data>
   <data name="MinutesClock" xml:space="preserve"><value>{0} 分钟</value></data>
-  <data name="ShortVisitWarning" xml:space="preserve"><value>拜访短于 {0}，已因时长一致性被标记。</value></data>
+  <data name="ShortVisitWarning" xml:space="preserve"><value>时长过短：拜访时长低于 {0}，已因时长一致性被标记。</value></data>
   <data name="NotesHeading" xml:space="preserve"><value>备注</value></data>
   <data name="CoVisitorsLine" xml:space="preserve"><value>联合拜访：{0}</value></data>
   <data name="SignatureTitleApproval" xml:space="preserve"><value>医生确认</value></data>
@@ -143,4 +143,6 @@
   <data name="AddProductHint" xml:space="preserve"><value>添加的产品排在列表末尾，不推进内容旅程；拜访进行中不能移除。</value></data>
   <data name="AddProductSave" xml:space="preserve"><value>添加</value></data>
   <data name="ProductsAdded" xml:space="preserve"><value>产品已添加。</value></data>
+  <data name="LightVisitText" xml:space="preserve"><value>短拜访 — 无需演示。</value></data>
+  <data name="OpenPresentation" xml:space="preserve"><value>打开演示</value></data>
 </root>

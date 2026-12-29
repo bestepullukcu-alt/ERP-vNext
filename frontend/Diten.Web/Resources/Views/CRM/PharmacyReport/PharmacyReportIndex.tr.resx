@@ -148,4 +148,6 @@
   <data name="Err_permission_denied" xml:space="preserve"><value>Bu işlem için yetkiniz yok.</value></data>
   <data name="Err_unavailable" xml:space="preserve"><value>Sunucuya ulaşılamadı; yanıtlarınız bu ekranda korunuyor.</value></data>
   <data name="Err_generic" xml:space="preserve"><value>İşlem tamamlanamadı.</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>Kısa ziyaret</value></data>
+  <data name="LightStockHint" xml:space="preserve"><value>İsteğe bağlı: ürün eklerseniz stok düzeyini de seçin.</value></data>
 </root>

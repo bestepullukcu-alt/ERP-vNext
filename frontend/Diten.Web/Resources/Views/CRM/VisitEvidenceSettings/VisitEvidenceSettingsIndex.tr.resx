@@ -60,7 +60,7 @@
   <data name="XNewTitle" xml:space="preserve"><value>Yeni süreli istisna</value></data>
   <data name="XRep" xml:space="preserve"><value>Temsilci</value></data>
   <data name="XRules" xml:space="preserve"><value>Gevşetilecek kurallar</value></data>
-  <data name="XRulesHint" xml:space="preserve"><value>Eşik değerleri (mesafe, doğruluk, kısa ziyaret) istisnayla değiştirilemez.</value></data>
+  <data name="XRulesHint" xml:space="preserve"><value>Eşik değerleri (mesafe, doğruluk, kısa süre) istisnayla değiştirilemez.</value></data>
   <data name="XFrom" xml:space="preserve"><value>Başlangıç</value></data>
   <data name="XTo" xml:space="preserve"><value>Bitiş</value></data>
   <data name="XReason" xml:space="preserve"><value>Gerekçe</value></data>
@@ -75,7 +75,7 @@
   <data name="F_photoMode" xml:space="preserve"><value>Fotoğraf</value></data>
   <data name="F_doctorConfirmation" xml:space="preserve"><value>Doktor onayı (imza)</value></data>
   <data name="F_durationConsistency" xml:space="preserve"><value>Süre tutarlılığı</value></data>
-  <data name="F_shortVisitSeconds" xml:space="preserve"><value>Kısa ziyaret eşiği</value></data>
+  <data name="F_shortVisitSeconds" xml:space="preserve"><value>Kısa süre eşiği</value></data>
   <data name="D_locationMode_required" xml:space="preserve"><value>Zorunlu: temsilci kuruma yakın değilse ziyareti başlatamaz.</value></data>
   <data name="D_locationMode_info" xml:space="preserve"><value>Bilgi: konum kaydedilir; ziyaret her durumda başlatılabilir.</value></data>
   <data name="D_accountWithoutLocation" xml:space="preserve"><value>Kurum kaydında koordinat yoksa</value></data>
@@ -89,7 +89,7 @@
   <data name="Opt_accountWithoutLocation_block" xml:space="preserve"><value>Engellensin</value></data>
   <data name="R_radiusMeters" xml:space="preserve"><value>50–5000 m · kiracı varsayılanı 300</value></data>
   <data name="R_maxAccuracyMeters" xml:space="preserve"><value>10–1000 m · kiracı varsayılanı 150</value></data>
-  <data name="R_shortVisitSeconds" xml:space="preserve"><value>30–1800 sn · Bu süreden kısa ziyaret işaretlenir.</value></data>
+  <data name="R_shortVisitSeconds" xml:space="preserve"><value>30–1800 sn · Süresi bunun altında kalan ziyaret işaretlenir.</value></data>
   <data name="G_location" xml:space="preserve"><value>Konum</value></data>
   <data name="G_photo" xml:space="preserve"><value>Fotoğraf</value></data>
   <data name="G_approval" xml:space="preserve"><value>Onay ve süre</value></data>
@@ -112,7 +112,7 @@
   <data name="PvAccuracy" xml:space="preserve"><value>Konum doğruluğu {0} m'den kötüyse konum geçersiz sayılır.</value></data>
   <data name="PvNoLocationFlag" xml:space="preserve"><value>Koordinatı olmayan kurumda ziyaret başlatılır ve işaretlenir.</value></data>
   <data name="PvNoLocationBlock" xml:space="preserve"><value>Koordinatı olmayan kurumda ziyaret başlatılamaz.</value></data>
-  <data name="PvShort" xml:space="preserve"><value>{0} sn'den kısa ziyaretler işaretlenir.</value></data>
+  <data name="PvShort" xml:space="preserve"><value>Süresi {0} sn'nin altında kalan ziyaretler işaretlenir.</value></data>
   <data name="Reps" xml:space="preserve"><value>{0} temsilci</value></data>
   <data name="AllFields" xml:space="preserve"><value>Tüm alanlar dolu</value></data>
   <data name="DefaultPolicy" xml:space="preserve"><value>Varsayılan değerler · henüz kaydedilmedi</value></data>

@@ -148,4 +148,6 @@
   <data name="Err_permission_denied" xml:space="preserve"><value>No tiene permiso para esto.</value></data>
   <data name="Err_unavailable" xml:space="preserve"><value>No se pudo contactar con el servidor; sus respuestas se conservan en esta pantalla.</value></data>
   <data name="Err_generic" xml:space="preserve"><value>No se pudo completar la operación.</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>Visita corta</value></data>
+  <data name="LightStockHint" xml:space="preserve"><value>Opcional: si añade un producto, elija también su nivel de stock.</value></data>
 </root>

@@ -1042,6 +1042,9 @@ public static class DependencyInjection
             map.GetMemberMap(v => v.PlannedDate).SetSerializer(dateOnlyString);
             // WP-VW-W2 — the reschedule back link (string Guid, the CRM class-map rule).
             map.GetMemberMap(v => v.RescheduledFromPlannedVisitId).SetSerializer(new NullableSerializer<Guid>(stringGuid));
+            // WP-VW-W4-FIX-g (F-1) — only a short visit carries the field, so a rollback touches the short visits alone
+            // (the maps are strict: an older version cannot read a document with a field it does not know).
+            map.GetMemberMap(v => v.VisitDepth).SetIgnoreIfNull(true);
         });
         if (!BsonClassMap.IsClassMapRegistered(typeof(PlannedVisitResourceRef)))
         {
@@ -1300,7 +1303,11 @@ public static class DependencyInjection
         var nullableStringGuidV2 = new NullableSerializer<Guid>(stringGuid);
         var nullableDateOnlyV2 = new NullableSerializer<DateOnly>(dateOnlyString);
         Map<VisitReportGeneral>(map => map.GetMemberMap(g => g.MetContactId).SetSerializer(nullableStringGuidV2));
-        Map<VisitReportProductSection>(map => map.GetMemberMap(p => p.ProductId).SetSerializer(stringGuid));
+        Map<VisitReportProductSection>(map =>
+        {
+            map.GetMemberMap(p => p.ProductId).SetSerializer(stringGuid);
+            map.GetMemberMap(p => p.Presented).SetIgnoreIfNull(true); // WP-VW-W4-FIX-g (F-1) — a full report never carries it
+        });
         Map<VisitReportPresentedStep>(map => map.GetMemberMap(s => s.StepId).SetSerializer(stringGuid));
         Map<VisitReportPotential>(_ => { });
         Map<VisitReportPotentialRow>(map =>
@@ -1506,6 +1513,13 @@ public static class DependencyInjection
             map.GetMemberMap(r => r.SkuId).SetSerializer(stringGuid);
             map.GetMemberMap(r => r.ValidFrom).SetSerializer(pricingDate);
             map.GetMemberMap(r => r.ValidTo).SetSerializer(pricingDate);
+            // MOD-0156-FU03 — written only when set: the maps are strict, so an older service version could not read a rule that
+            // carries them (§4.4); a rule without the new choices is stored as before.
+            map.GetMemberMap(r => r.DestinationCountryCode).SetIgnoreIfNull(true);
+            map.GetMemberMap(r => r.DistributorAccountId).SetSerializer(nullableStringGuid).SetIgnoreIfNull(true);
+            map.GetMemberMap(r => r.DistributorName).SetIgnoreIfNull(true);
+            map.GetMemberMap(r => r.DistributorCode).SetIgnoreIfNull(true);
+            map.GetMemberMap(r => r.CostBearer).SetIgnoreIfNull(true);
         });
         Map<Domain.Entities.Commercial.PricingPctLimit>(_ => { });
         Map<Domain.Entities.Commercial.PricingMfLimit>(_ => { });
@@ -1532,10 +1546,22 @@ public static class DependencyInjection
             map.GetMemberMap(o => o.CopiedFromPreOrderId).SetSerializer(nullableStringGuid);
             map.GetMemberMap(o => o.RequestedDeliveryDate).SetSerializer(pricingDate);
             map.GetMemberMap(o => o.Idempotency).SetIgnoreIfNull(true); // MOD-0168-FU01 — an order without a key is stored as before
+            map.GetMemberMap(o => o.Distributor).SetIgnoreIfNull(true); // MOD-0168-FU02 — an order without a depot is stored as before
         });
         Map<Domain.Entities.Commercial.PreOrderIdempotency>(map => map.GetMemberMap(i => i.UserId).SetSerializer(stringGuid)); // MOD-0168-FU01
         Map<Domain.Entities.Commercial.PreOrderSeller>(map => map.GetMemberMap(s => s.LegalEntityId).SetSerializer(stringGuid));
-        Map<Domain.Entities.Commercial.PreOrderParty>(map => map.GetMemberMap(p => p.AccountId).SetSerializer(stringGuid));
+        Map<Domain.Entities.Commercial.PreOrderParty>(map =>
+        {
+            map.GetMemberMap(p => p.AccountId).SetSerializer(stringGuid);
+            map.GetMemberMap(p => p.CountryCode).SetIgnoreIfNull(true); // MOD-0168-FU02
+        });
+        Map<Domain.Entities.Commercial.PreOrderDistributor>(map => // MOD-0168-FU02
+        {
+            map.GetMemberMap(d => d.AccountId).SetSerializer(stringGuid);
+            map.GetMemberMap(d => d.AccountCode).SetIgnoreIfNull(true);
+            map.GetMemberMap(d => d.Address).SetIgnoreIfNull(true);
+            map.GetMemberMap(d => d.CountryCode).SetIgnoreIfNull(true);
+        });
         Map<Domain.Entities.Commercial.PreOrderRep>(map =>
         {
             map.GetMemberMap(r => r.UserId).SetSerializer(stringGuid);

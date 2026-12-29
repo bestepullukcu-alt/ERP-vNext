@@ -59,7 +59,7 @@ public sealed class PricingEvaluator : IPricingEvaluator
         foreach (var line in lines.OrderBy(l => l.LineNo))
         {
             var rule = rulesBySku.TryGetValue(line.SkuId, out var skuRules)
-                ? RuleSpecificity.Pick(skuRules, request.AsOf, request.PharmacySegmentCode)
+                ? RuleSpecificity.Pick(skuRules, request.AsOf, request.PharmacySegmentCode, request.DestinationCountryCode, request.DistributorAccountId)
                 : null;
             if (rule is not null)
             {
@@ -157,7 +157,7 @@ public sealed class PricingEvaluator : IPricingEvaluator
             .Aggregate(PricingOutcomes.Ok, PricingOutcomes.Worst);
         return new EvaluatedLine(line.LineNo, line.SkuId, outcome, unitPrice, vatRate, net, vat, free,
             mfRatio is { } r2 ? PricingMath.Pct(r2) : null, combinedPct, findings,
-            rule is null ? null : new AppliedRuleRef(rule.RuleKey, rule.RuleVersion, RuleSpecificity.Of(rule)));
+            rule is null ? null : new AppliedRuleRef(rule.RuleKey, rule.RuleVersion, RuleSpecificity.Of(rule), rule.CostBearerOrDefault()));
     }
 
     // discount / combined: > hard → hard; else > soft → soft
