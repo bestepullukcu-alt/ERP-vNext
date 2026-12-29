@@ -764,8 +764,11 @@
     const renderCandidates = (candidates, decision, limited) => {
         state.candidates = candidates;
         state.decision = decision;
-        // A mark whose candidate is gone says nothing any more.
-        if (state.picked && !candidates.some((candidate) => candidate.key === state.picked)) state.picked = null;
+        // A decision that was made stays in sight when its candidates are gone, so that it can be taken back.
+        const made = [...DECIDED_SAME, 'differentPerson', 'samePersonUnavailable'].includes(decision.state);
+        // A mark whose candidate is gone says nothing any more; neither does any mark once nobody is left to decide about.
+        const nobody = candidates.length === 0 && !made;
+        if (nobody || (state.picked && !candidates.some((candidate) => candidate.key === state.picked))) state.picked = null;
         const chosen = state.picked ?? savedChoice();
         const block = find('[data-review="candidates"]');
         const list = block.querySelector('[data-list]');
@@ -788,8 +791,6 @@
                 ]
             }));
         });
-        // A decision that was made stays in sight when its candidates are gone, so that it can be taken back.
-        const made = [...DECIDED_SAME, 'differentPerson', 'samePersonUnavailable'].includes(decision.state);
         if (candidates.length > 0 || made) {
             list.appendChild(option({ key: '', checked: chosen === '', tone: 'secondary', icon: 'bx-user-plus', lines: [t('CandidateDifferent')] }));
         }

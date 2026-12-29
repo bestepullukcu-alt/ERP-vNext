@@ -2023,6 +2023,25 @@ describe("hiring form: its steps, its warnings and its cancellation (DL-10)", ()
     expect(navigated).toEqual([]);
   });
 
+  it("drops a mark that was not saved once nobody is left to decide about", async () => {
+    let corrected = false;
+    const asking = { ...ready, ready: false, candidates: [candidate("c1", true)], decision: { state: "required" } };
+    const server = service({ draft: { ...FULL }, answers: (m, url) => (url.endsWith("/check") ? ok(corrected ? ready : asking) : null) });
+    await mount(server, { draftId: ID, swal: async () => ({ isConfirmed: false }) });
+    await stepTo("review");
+    await click('input[name="hcm-candidate"][value=""]');
+    await stepTo("person");
+    corrected = true;
+    await type("workEmail", "duzeltildi@example.test");
+    await stepTo("review");
+
+    await until(() => document.getElementById("hcm-check-result").textContent === words.ReviewReady);
+    expect(marks().every((mark) => mark.classList.contains("d-none"))).toBe(true);
+    await click("#hcm-form-leave");
+    expect(window.Swal.fire).not.toHaveBeenCalled();
+    expect(navigated).toEqual(["/HCM/Employees"]);
+  });
+
   it("asks for no closed field, saves none and counts none (AC-102)", async () => {
     const server = service();
     await mount(server, { open: true });
