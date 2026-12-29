@@ -52,4 +52,5 @@
   <data name="DeliveringDepotEmail" xml:space="preserve"><value>E-mail склада</value></data>
   <data name="DisclaimerSeller" xml:space="preserve"><value>Это предварительный заказ; счёт выставляет дистрибьютор-продавец.</value></data>
   <data name="QuantityModeSeller" xml:space="preserve"><value>Только количества — цену применяет дистрибьютор-продавец.</value></data>
+  <data name="Title_depot_delivering" xml:space="preserve"><value>Предзаказ — экземпляр склада отгрузки</value></data>
 </root>

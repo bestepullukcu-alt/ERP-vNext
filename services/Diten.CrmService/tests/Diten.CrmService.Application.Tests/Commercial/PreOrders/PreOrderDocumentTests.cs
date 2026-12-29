@@ -63,7 +63,7 @@ public sealed class PreOrderDocumentTests : PreOrderTestBase
         Assert.Contains("5 %", pharmacy);
         Assert.Contains(pharmacy, t => t.StartsWith("Etkin indirim %: ", StringComparison.Ordinal));
         Assert.All(new[] { depot, pharmacy }, text => Assert.Contains("Bu bir ön sipariştir; faturayı depo düzenler.", text));
-        Assert.Contains("Ön sipariş — depo nüshası", depot);
+        Assert.Contains("Ön sipariş — teslim eden depo nüshası", depot);                                      // MOD-0168-FU02: an order with a distributor; one without: D4
         Assert.Contains("Ön sipariş — eczane kopyası", pharmacy);
         Assert.Contains(depot, t => t.StartsWith("Onaylayan: Yönetici b200 ·", StringComparison.Ordinal));   // the name PLT-W6 resolved at submission
         Assert.Contains(depot, t => t.StartsWith("Not: Kasım siparişi", StringComparison.Ordinal));

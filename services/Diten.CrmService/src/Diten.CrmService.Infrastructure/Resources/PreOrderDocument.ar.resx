@@ -52,4 +52,5 @@
   <data name="DeliveringDepotEmail" xml:space="preserve"><value>البريد الإلكتروني للمستودع</value></data>
   <data name="DisclaimerSeller" xml:space="preserve"><value>هذا طلب مسبق؛ يُصدر الموزّع البائع الفاتورة.</value></data>
   <data name="QuantityModeSeller" xml:space="preserve"><value>كميات فقط — يطبّق الموزّع البائع السعر.</value></data>
+  <data name="Title_depot_delivering" xml:space="preserve"><value>طلب مسبق — نسخة المستودع المسلِّم</value></data>
 </root>

@@ -52,4 +52,5 @@
   <data name="DeliveringDepotEmail" xml:space="preserve"><value>Correo del depósito</value></data>
   <data name="DisclaimerSeller" xml:space="preserve"><value>Esto es un prepedido; el distribuidor vendedor emite la factura.</value></data>
   <data name="QuantityModeSeller" xml:space="preserve"><value>Solo cantidades: el distribuidor vendedor aplica el precio.</value></data>
+  <data name="Title_depot_delivering" xml:space="preserve"><value>Prepedido — copia del depósito de entrega</value></data>
 </root>

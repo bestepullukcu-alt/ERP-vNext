@@ -61,10 +61,13 @@ public sealed class PreOrderDocumentRenderer : IPreOrderDocumentRenderer
     {
         ArgumentNullException.ThrowIfNull(model);
         var page = new Page(model.Language);
-        var (document, section) = MigraDocPdf.Create(model.OrderCode, page.Word("Title_" + model.Copy));
+        var title = page.Word(model.Distributor is not null && model.Copy == PreOrderDocumentCopies.Depot
+            ? "Title_depot_delivering"      // MOD-0168-FU02: Title_depot calls the depot "distributor" in es, zh and ru
+            : "Title_" + model.Copy);
+        var (document, section) = MigraDocPdf.Create(model.OrderCode, title);
         section.PageSetup.LeftMargin = Unit.FromCentimeter(SideMarginCm);
         section.PageSetup.RightMargin = Unit.FromCentimeter(SideMarginCm);
-        page.Title(section, page.Word("Title_" + model.Copy));
+        page.Title(section, title);
 
         if (model.Distributor is null)
         {

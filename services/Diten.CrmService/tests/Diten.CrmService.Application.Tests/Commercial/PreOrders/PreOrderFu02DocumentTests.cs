@@ -116,6 +116,23 @@ public sealed class PreOrderFu02DocumentTests : PreOrderTestBase
     }
 
     [Fact]
+    public async Task AC12_the_depot_copy_prints_the_eight_columns_the_totals_and_the_signature_in_order()
+    {
+        await Transmitted(Input(AddAccount("Kadıköy Depo", AddAccount("Ana Distribütör"))));
+        var text = Renderer.Text(DepotCopy);
+
+        Assert.Equal(
+            [
+                "Ürün", "Barkod", "Adet", "MF", "İskonto %", "Birim fiyat", "KDV %", "Satır toplamı",
+                "TUTUKON 100 mg 28 tablet", "—", "20", "10+2 (+4)", "5 %", "412,60", "10 %", "7.839,40",
+                "Ara toplam (KDV hariç, liste): 8.252,00 TRY", "İskonto: 412,60 TRY", "Net: 7.839,40 TRY", "KDV: 783,94 TRY", "Toplam: 8.623,34 TRY",
+                "Eczacı imzası", "İmzalayan: Ecz. Ali Veli · 21.10.2026 12:00 (Europe/Istanbul)", "Onaylayan: Yönetici b200 · 21.10.2026 12:00 (Europe/Istanbul)",
+                "Not: Kasım siparişi", "Bu bir ön sipariştir; faturayı satan distribütör düzenler."
+            ],
+            From(text, "Ürün", 26));
+    }
+
+    [Fact]
     public async Task AC12_a_depot_that_sells_itself_is_both_the_seller_and_the_delivering_depot()
     {
         await Transmitted();
@@ -148,7 +165,7 @@ public sealed class PreOrderFu02DocumentTests : PreOrderTestBase
         var (ru, ar) = (Renderer.Calls.Single(c => c.Copy == DepotCopy), Renderer.Calls.Single(c => c.Copy == PharmacyCopy));
         Assert.Equal(("ru", "Europe/Moscow", TimeSpan.FromHours(3)), (ru.Language, ru.TimeZone, ru.SignedAt!.Value.Offset));
         Assert.Equal(("ar", "Asia/Dubai", TimeSpan.FromHours(4)), (ar.Language, ar.TimeZone, ar.SignedAt!.Value.Offset));
-        Assert.Equal("Предзаказ — экземпляр дистрибьютора", Renderer.Text(DepotCopy)[0]);
+        Assert.Equal("Предзаказ — экземпляр склада отгрузки", Renderer.Text(DepotCopy)[0]);                  // the distributor is the seller, not the one this copy is for
         Assert.Equal("طلب مسبق — نسخة الصيدلية", Renderer.Text(PharmacyCopy)[0]);
         Assert.Equal(("ru", "ar"), (Mail(PreOrderNotificationEvents.TransmittedDepot).To.Single().Locale, Mail(PreOrderNotificationEvents.PharmacyCopy).To.Single().Locale));
 
@@ -315,7 +332,7 @@ public sealed class PreOrderFu02DocumentTests : PreOrderTestBase
         Dictionary<string, string?> Of(CultureInfo culture)
             => words.GetResourceSet(culture, createIfNotExists: true, tryParents: false)!.Cast<DictionaryEntry>().ToDictionary(e => (string)e.Key, e => (string?)e.Value);
         var english = Of(CultureInfo.InvariantCulture);
-        string[] added = ["Buyer", "Supplier", "DeliveringDepot", "DeliveringDepotEmail", "DisclaimerSeller", "QuantityModeSeller"];
+        string[] added = ["Buyer", "Supplier", "DeliveringDepot", "DeliveringDepotEmail", "DisclaimerSeller", "QuantityModeSeller", "Title_depot_delivering"];
 
         Assert.Equal(["ar", "en", "es", "fr", "ru", "tr", "zh"], PreOrderDocumentRenderer.SupportedLanguages.Order(StringComparer.Ordinal));
         Assert.Subset(english.Keys.ToHashSet(), added.ToHashSet());
@@ -329,14 +346,14 @@ public sealed class PreOrderFu02DocumentTests : PreOrderTestBase
     }
 
     [Theory]
-    [InlineData("en", "Seller", "Buyer (pharmacy)", "Supplier", "Delivering depot: ")]
-    [InlineData("tr", "Satan", "Alıcı (eczane)", "Tedarikçi", "Teslim eden depo: ")]
-    [InlineData("fr", "Vendeur", "Acheteur (pharmacie)", "Fournisseur", "Dépôt de livraison: ")]
-    [InlineData("es", "Vendedor", "Comprador (farmacia)", "Proveedor", "Depósito de entrega: ")]
-    [InlineData("zh", "销售方", "购买方（药店）", "供应商", "发货仓库: ")]
-    [InlineData("ar", "البائع", "المشتري (الصيدلية)", "المورّد", "المستودع المسلِّم: ")]
-    [InlineData("ru", "Продавец", "Покупатель (аптека)", "Поставщик", "Склад отгрузки: ")]
-    public async Task AC20_the_parties_are_named_in_the_language_of_the_copy(string language, string seller, string buyer, string supplier, string depot)
+    [InlineData("en", "Seller", "Buyer (pharmacy)", "Supplier", "Delivering depot: ", "Pre-order — delivering depot copy")]
+    [InlineData("tr", "Satan", "Alıcı (eczane)", "Tedarikçi", "Teslim eden depo: ", "Ön sipariş — teslim eden depo nüshası")]
+    [InlineData("fr", "Vendeur", "Acheteur (pharmacie)", "Fournisseur", "Dépôt de livraison: ", "Pré-commande — exemplaire du dépôt de livraison")]
+    [InlineData("es", "Vendedor", "Comprador (farmacia)", "Proveedor", "Depósito de entrega: ", "Prepedido — copia del depósito de entrega")]
+    [InlineData("zh", "销售方", "购买方（药店）", "供应商", "发货仓库: ", "预订单 — 发货仓库联")]
+    [InlineData("ar", "البائع", "المشتري (الصيدلية)", "المورّد", "المستودع المسلِّم: ", "طلب مسبق — نسخة المستودع المسلِّم")]
+    [InlineData("ru", "Продавец", "Покупатель (аптека)", "Поставщик", "Склад отгрузки: ", "Предзаказ — экземпляр склада отгрузки")]
+    public async Task AC20_the_parties_are_named_in_the_language_of_the_copy(string language, string seller, string buyer, string supplier, string depot, string title)
     {
         var order = W.Stored((await Pending(input: Input(AddAccount("Depo A", AddAccount("Distribütör B"))))).Id);
 
@@ -348,6 +365,9 @@ public sealed class PreOrderFu02DocumentTests : PreOrderTestBase
             Assert.Equal((supplier, "Grand Medical TR"), (From(text, supplier, 2)[0], From(text, supplier, 2)[1]));
             Assert.Contains(depot + "Depo A", text);
         }
+
+        Assert.Equal(title, Render(order, DepotCopy, language)[0]);
+        Assert.NotEqual(title, Render(order, PharmacyCopy, language)[0]);
     }
 
     // ── AC-27: no way into CRM from outside ──────────────────────────────────────────────────────────────────────

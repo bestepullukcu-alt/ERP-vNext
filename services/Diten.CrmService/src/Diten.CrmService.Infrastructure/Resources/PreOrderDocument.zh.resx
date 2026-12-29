@@ -52,4 +52,5 @@
   <data name="DeliveringDepotEmail" xml:space="preserve"><value>仓库邮箱</value></data>
   <data name="DisclaimerSeller" xml:space="preserve"><value>这是一份预订单；发票由销售方经销商开具。</value></data>
   <data name="QuantityModeSeller" xml:space="preserve"><value>仅数量 — 价格由销售方经销商确定。</value></data>
+  <data name="Title_depot_delivering" xml:space="preserve"><value>预订单 — 发货仓库联</value></data>
 </root>
