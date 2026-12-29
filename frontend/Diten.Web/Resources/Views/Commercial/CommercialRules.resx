@@ -304,6 +304,24 @@
   <data name="Rule.pricing_segment_not_enabled" xml:space="preserve">
     <value>Pharmacy segments are not in use yet: leave the segment empty.</value>
   </data>
+  <data name="Rule.pricing_destination_invalid" xml:space="preserve">
+    <value>The destination country is not a published country code. Choose a country from the list.</value>
+  </data>
+  <data name="Rule.pricing_destination_not_enabled" xml:space="preserve">
+    <value>Rules for a destination country are not open yet: leave the destination country empty.</value>
+  </data>
+  <data name="Rule.pricing_distributor_invalid" xml:space="preserve">
+    <value>The distributor of a rule must be a distributor or wholesaler account that sells in its own name; a depot account cannot be chosen.</value>
+  </data>
+  <data name="Rule.pricing_distributor_not_enabled" xml:space="preserve">
+    <value>Rules for a distributor are not open yet: leave the distributor empty.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_invalid" xml:space="preserve">
+    <value>Choose who bears the cost of the discount: our company or the distributor.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_not_enabled" xml:space="preserve">
+    <value>The distributor cannot be chosen to bear the cost yet: choose our company.</value>
+  </data>
   <data name="Rule.fx_rate_duplicate" xml:space="preserve">
     <value>A rate of this company, pair and day already exists: correct that one.</value>
   </data>
@@ -314,6 +332,6 @@
     <value>Someone else changed this in the meantime. Reload and try again.</value>
   </data>
   <data name="Rule.pricing_reference_data_unavailable" xml:space="preserve">
-    <value>The currency list cannot be read right now. Nothing was saved; try again later.</value>
+    <value>The currency or country list cannot be read right now. Nothing was saved; try again later.</value>
   </data>
 </root>

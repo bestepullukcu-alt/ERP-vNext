@@ -433,6 +433,8 @@ internal sealed class MemoryRules : MemoryStore<PricingRule>, IPricingRuleReposi
 
     public Task<(IReadOnlyList<PricingRule> Items, long Total)> ListAsync(Guid tenantId, PricingRuleFilter f, int skip, int take, CancellationToken cancellationToken)
         => Task.FromResult(Page(Live(tenantId).Where(x => (f.LegalEntityId is null || x.LegalEntityId == f.LegalEntityId) && (f.SkuId is null || x.SkuId == f.SkuId)
+                                                         && (f.DestinationCountryCode is null || x.DestinationCountryCode == f.DestinationCountryCode)
+                                                         && (f.DistributorAccountId is null || x.DistributorAccountId == f.DistributorAccountId)
                                                          && (f.Statuses is null || f.Statuses.Contains(x.Status))).OrderBy(x => x.SkuCode), skip, take));
 
     public Task<IReadOnlyList<PricingRule>> ListByRuleKeyAsync(Guid tenantId, Guid ruleKey, CancellationToken cancellationToken)

@@ -64,7 +64,8 @@ public sealed class PriceListSellerBaselineTests : IDisposable
         ]);
         var result = await _w.Get<IPricingEvaluator>().EvaluateAsync(request);
 
-        var text = JsonSerializer.Serialize(result);
+        // MOD-0156-FU03 added the cost bearer to the applied rule; the digests are of the result without it
+        var text = JsonSerializer.Serialize(result).Replace(",\"CostBearer\":\"own-company\"", string.Empty);
         Assert.Equal(digest, Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)))[..16]);
     }
 

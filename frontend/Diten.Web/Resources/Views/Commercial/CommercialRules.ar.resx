@@ -304,6 +304,24 @@
   <data name="Rule.pricing_segment_not_enabled" xml:space="preserve">
     <value>لم تُفعَّل شرائح الصيدليات بعد: اترك الشريحة فارغة.</value>
   </data>
+  <data name="Rule.pricing_destination_invalid" xml:space="preserve">
+    <value>بلد الوجهة ليس رمز بلد منشورًا. اختر بلدًا من القائمة.</value>
+  </data>
+  <data name="Rule.pricing_destination_not_enabled" xml:space="preserve">
+    <value>القواعد الخاصة ببلد الوجهة غير متاحة بعد: اترك بلد الوجهة فارغًا.</value>
+  </data>
+  <data name="Rule.pricing_distributor_invalid" xml:space="preserve">
+    <value>يجب أن يكون موزع القاعدة حساب موزع أو تاجر جملة يبيع باسمه الخاص؛ ولا يمكن اختيار حساب مستودع.</value>
+  </data>
+  <data name="Rule.pricing_distributor_not_enabled" xml:space="preserve">
+    <value>القواعد الخاصة بموزع غير متاحة بعد: اترك الموزع فارغًا.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_invalid" xml:space="preserve">
+    <value>اختر من يتحمل تكلفة الخصم: شركتنا أو الموزع.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_not_enabled" xml:space="preserve">
+    <value>لا يمكن بعد اختيار تحمّل الموزع للتكلفة: اختر شركتنا.</value>
+  </data>
   <data name="Rule.fx_rate_duplicate" xml:space="preserve">
     <value>يوجد سعر لهذه الشركة والزوج واليوم بالفعل: صحّحه.</value>
   </data>
@@ -314,6 +332,6 @@
     <value>قام شخص آخر بتغييره في الأثناء. أعد التحميل وحاول مجددًا.</value>
   </data>
   <data name="Rule.pricing_reference_data_unavailable" xml:space="preserve">
-    <value>تعذّرت قراءة قائمة العملات حاليًا. لم يُحفظ أي شيء؛ حاول مرة أخرى لاحقًا.</value>
+    <value>تتعذر قراءة قائمة العملات أو البلدان حاليًا. لم يُحفظ أي شيء؛ حاول مرة أخرى لاحقًا.</value>
   </data>
 </root>

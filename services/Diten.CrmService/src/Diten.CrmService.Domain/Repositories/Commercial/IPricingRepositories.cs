@@ -73,7 +73,7 @@ public interface IPriceListImportRepository
 
 public sealed record PricingRuleFilter(
     Guid? LegalEntityId = null, Guid? SkuId = null, string? SegmentCode = null, IReadOnlyCollection<string>? Statuses = null,
-    string? Search = null);
+    string? Search = null, string? DestinationCountryCode = null, Guid? DistributorAccountId = null);
 
 public interface IPricingRuleRepository
 {

@@ -15,11 +15,13 @@ public sealed record PricingMfLimitInput(PricingMfTermInput? Soft, PricingMfTerm
 
 public sealed record PricingQuantityLimitInput(int? Min, int? SoftMax, int? HardMax);
 
-/// <summary>A rule draft. The legal entity and the SKU are set when the rule is created and stay with its key.</summary>
+/// <summary>A rule draft. The legal entity, the SKU and (MOD-0156-FU03) the destination country and the distributor are set when the
+/// rule is created and stay with its key: on an edit or a revision they are absent or the stored ones. An absent
+/// <paramref name="CostBearer"/> = our company on a new rule, the stored one on an edit.</summary>
 public sealed record PricingRuleInput(
     Guid? LegalEntityId, Guid? SkuId, string? SegmentCode, DateOnly? ValidFrom, DateOnly? ValidTo,
     PricingPctLimitInput? MaxDiscountPct, PricingMfLimitInput? MaxMf, PricingPctLimitInput? MaxCombinedPct, PricingQuantityLimitInput? Quantity,
-    int? ExpectedVersion = null);
+    int? ExpectedVersion = null, string? DestinationCountryCode = null, Guid? DistributorAccountId = null, string? CostBearer = null);
 
 /// <summary><c>POST …/{id}/revisions</c>: <c>revise</c> (a new version with the given limits) | <c>retire</c>.</summary>
 public sealed record PricingRuleRevisionInput(string? ChangeKind, PricingRuleInput? Rule);
@@ -39,7 +41,8 @@ public sealed record PricingRuleDto(
     string? SkuName, string? SegmentCode, DateOnly? ValidFrom, DateOnly? ValidTo, PricingPctLimitDto MaxDiscountPct, PricingMfLimitDto MaxMf,
     PricingPctLimitDto MaxCombinedPct, PricingQuantityLimitDto Quantity, string Status, string ChangeKind, int Specificity,
     string? CreatedBy, DateTimeOffset CreatedAt, string? UpdatedBy, DateTimeOffset? UpdatedAt, string? ActivatedBy, DateTimeOffset? ActivatedAt,
-    int Version, IReadOnlyList<ApprovalRoundDto> Rounds, IReadOnlyList<ApprovalDecisionDto> Decisions);
+    int Version, IReadOnlyList<ApprovalRoundDto> Rounds, IReadOnlyList<ApprovalDecisionDto> Decisions,
+    string? DestinationCountryCode, Guid? DistributorAccountId, string? DistributorName, string? DistributorCode, string CostBearer);
 
 public sealed record PricingRulePageDto(IReadOnlyList<PricingRuleDto> Items, long Total, int Page, int PageSize);
 
@@ -49,7 +52,8 @@ public sealed record PricingRuleDetailDto(PricingRuleDto Rule, IReadOnlyList<Pri
 public sealed record PricingTrialLineInput(Guid? SkuId, int? Quantity, PricingMfTermInput? Mf, decimal? DiscountPct);
 
 public sealed record PricingTrialInput(
-    Guid? LegalEntityId, string? CountryCode, DateOnly? AsOf, string? Tier, string? PharmacySegmentCode, IReadOnlyList<PricingTrialLineInput>? Lines);
+    Guid? LegalEntityId, string? CountryCode, DateOnly? AsOf, string? Tier, string? PharmacySegmentCode, IReadOnlyList<PricingTrialLineInput>? Lines,
+    string? DestinationCountryCode = null, Guid? DistributorAccountId = null);
 
 public static class PricingRuleMapping
 {
@@ -59,7 +63,7 @@ public static class PricingRuleMapping
             new PricingMfLimitDto(Term(r.MaxMf.Soft), Term(r.MaxMf.Hard)), new PricingPctLimitDto(r.MaxCombinedPct.Soft, r.MaxCombinedPct.Hard),
             new PricingQuantityLimitDto(r.Quantity.Min, r.Quantity.SoftMax, r.Quantity.HardMax), r.Status, r.ChangeKind, RuleSpecificity.Of(r),
             r.CreatedBy, r.CreatedAt, r.UpdatedBy, r.UpdatedAt, r.ActivatedBy, r.ActivatedAt, r.Version, ApprovalRoundDto.From(r),
-            ApprovalDecisionDto.From(r));
+            ApprovalDecisionDto.From(r), r.DestinationCountryCode, r.DistributorAccountId, r.DistributorName, r.DistributorCode, r.CostBearerOrDefault());
 
     private static PricingMfTermDto? Term(PricingMfTerm? term)
         => term is null ? null : new PricingMfTermDto(term.Buy, term.Free, PricingMath.MfText(term.Buy, term.Free), PricingMath.Pct(PricingMath.MfRatio(term)!.Value));
