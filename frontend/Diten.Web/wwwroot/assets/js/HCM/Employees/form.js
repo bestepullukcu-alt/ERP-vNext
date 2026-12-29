@@ -647,12 +647,8 @@
         state.stepper?.to(STEPS.indexOf(key) + 1);
         state.showing = false;
         state.step = key;
-        // Below the large width only the chosen step's name is written out.
-        form.querySelectorAll('[data-step-key]').forEach((step) => {
-            const chosen = step.dataset.stepKey === key;
-            step.querySelector('[data-step-label]')?.classList.toggle('d-none', !chosen);
-            step.querySelector('[data-step-narrow-text]')?.classList.toggle('d-none', chosen);
-        });
+        // Below the large width one summary under the numbers says the chosen step.
+        form.querySelectorAll('[data-step-summary]').forEach((summary) => summary.classList.toggle('d-none', summary.dataset.stepSummary !== key));
         const last = key === STEPS[STEPS.length - 1];
         show(find('[data-step-move="previous"]'), key !== STEPS[0]);
         show(find('[data-step-move="next"]'), !last);

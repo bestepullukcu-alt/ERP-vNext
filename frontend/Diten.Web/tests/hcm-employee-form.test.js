@@ -1257,7 +1257,7 @@ describe("hiring form", () => {
       const walker = document.createTreeWalker(holder, NodeFilter.SHOW_TEXT);
       const written = [];
       while (walker.nextNode()) {
-        const text = walker.currentNode.textContent.trim();
+        const text = walker.currentNode.textContent.trim().replace(/^\d+ \/ \d+ · /, "");
         if (text && !/^\d+$/.test(text) && !known.has(text)) written.push(text);
       }
       expect(written).toEqual([]);
@@ -1848,6 +1848,19 @@ describe("hiring form: its steps, its warnings and its cancellation (DL-10)", ()
     return !!node;
   };
 
+  it("says under the numbers, below the large width, the step that is chosen and only that one", async () => {
+    await mount(service());
+    const summaries = () => [...document.querySelectorAll("[data-step-summary]")];
+    const seen = () => summaries().filter((summary) => !summary.classList.contains("d-none")).map((summary) => summary.dataset.stepSummary);
+    expect(summaries().map((summary) => summary.dataset.stepSummary)).toEqual(["person", "job", "contact", "review"]);
+    expect(seen()).toEqual(["person"]);
+    await next();
+    expect(seen()).toEqual(["job"]);
+    expect(document.querySelector('[data-step-summary="job"]').textContent).toContain("2 / 4 · StepPlacement");
+    await previous();
+    expect(seen()).toEqual(["person"]);
+  });
+
   it("counts each step's required fields, adds the end date of a fixed term and counts a refused field (AC-26)", async () => {
     await mount(service());
     expect([badgeOf("person"), badgeOf("job"), badgeOf("contact")]).toEqual(["0 / 7", "0 / 3", ""]);
@@ -2095,7 +2108,7 @@ describe("hiring form: its steps, its warnings and its cancellation (DL-10)", ()
     expect(inSight(warning())).toBe(true);
     expect(warning().textContent).toContain(words.SimilarFound.replace("{0}", "1"));
     expect(warning().querySelector(".alert").classList.contains("alert-warning")).toBe(true);
-    expect(marks().map((mark) => mark.textContent)).toEqual([words.DecisionNeeded, words.DecisionNeeded]);
+    expect(marks().map((mark) => mark.textContent)).toEqual([words.DecisionNeeded, words.DecisionNeeded, words.DecisionNeeded]);
 
     await click('[data-similar-warning] [data-step-move="review"]');
     expect(atStep()).toBe("review");

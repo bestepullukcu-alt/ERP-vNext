@@ -41,11 +41,12 @@
             <div class="row g-4">
                 <div class="col-12 col-lg-3" data-form-body>
                     <div class="card">
-                        <div class="bs-stepper-header flex-row flex-wrap flex-lg-column align-items-center align-items-lg-stretch gap-2 gap-lg-3 border-0 m-0 w-100" id="hcm-form-steps" role="tablist" aria-label="StepListLabel">
+                        <div id="hcm-form-steps">
+<div class="bs-stepper-header flex-row flex-nowrap flex-lg-column justify-content-between justify-content-lg-start align-items-center align-items-lg-stretch gap-0 gap-lg-3 border-0 m-0 w-100 px-2 px-lg-6 py-3 py-lg-6" role="tablist" aria-label="StepListLabel">
         <div class="step active" data-target="#hcm-step-person" data-step-key="person">
-            <button type="button" class="step-trigger justify-content-start text-start text-wrap" id="hcm-step-person-trigger" role="tab" aria-selected="true" aria-controls="hcm-step-person">
-                <span class="bs-stepper-circle position-relative">1<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="person"></i></span>
-                <span class="bs-stepper-label text-wrap d-lg-grid" data-step-label>
+            <button type="button" class="step-trigger justify-content-start text-start text-wrap py-0" id="hcm-step-person-trigger" role="tab" aria-selected="true" aria-controls="hcm-step-person">
+                <span class="bs-stepper-circle position-relative m-0 m-lg-1">1<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="person"></i></span>
+                <span class="bs-stepper-label text-wrap d-none d-lg-grid">
                     <span class="bs-stepper-title text-wrap">StepIdentity</span>
                         <span class="bs-stepper-subtitle text-wrap">StepIdentityText</span>
                     <span class="d-flex flex-wrap align-items-center gap-1">
@@ -54,15 +55,15 @@
                         <span class="badge bg-label-warning d-none" data-step-status="person"></span>
                     </span>
                 </span>
-                <span class="visually-hidden d-lg-none d-none" data-step-narrow-text>StepIdentity <span class="d-none" data-step-status="person"></span></span>
+                <span class="visually-hidden d-lg-none">StepIdentity <span class="d-none" data-step-status="person"></span></span>
                 <span class="visually-hidden d-none" data-required-section-done="person">StepCompleted</span>
                 <span class="visually-hidden d-none" data-required-section-error="person">StepHasError</span>
             </button>
         </div>
         <div class="step" data-target="#hcm-step-job" data-step-key="job">
-            <button type="button" class="step-trigger justify-content-start text-start text-wrap" id="hcm-step-job-trigger" role="tab" aria-selected="false" aria-controls="hcm-step-job">
-                <span class="bs-stepper-circle position-relative">2<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="job"></i></span>
-                <span class="bs-stepper-label text-wrap d-lg-grid d-none" data-step-label>
+            <button type="button" class="step-trigger justify-content-start text-start text-wrap py-0" id="hcm-step-job-trigger" role="tab" aria-selected="false" aria-controls="hcm-step-job">
+                <span class="bs-stepper-circle position-relative m-0 m-lg-1">2<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="job"></i></span>
+                <span class="bs-stepper-label text-wrap d-none d-lg-grid">
                     <span class="bs-stepper-title text-wrap">StepPlacement</span>
                         <span class="bs-stepper-subtitle text-wrap">StepPlacementText</span>
                     <span class="d-flex flex-wrap align-items-center gap-1">
@@ -71,15 +72,15 @@
                         <span class="badge bg-label-warning d-none" data-step-status="job"></span>
                     </span>
                 </span>
-                <span class="visually-hidden d-lg-none" data-step-narrow-text>StepPlacement <span class="d-none" data-step-status="job"></span></span>
+                <span class="visually-hidden d-lg-none">StepPlacement <span class="d-none" data-step-status="job"></span></span>
                 <span class="visually-hidden d-none" data-required-section-done="job">StepCompleted</span>
                 <span class="visually-hidden d-none" data-required-section-error="job">StepHasError</span>
             </button>
         </div>
         <div class="step" data-target="#hcm-step-contact" data-step-key="contact">
-            <button type="button" class="step-trigger justify-content-start text-start text-wrap" id="hcm-step-contact-trigger" role="tab" aria-selected="false" aria-controls="hcm-step-contact">
-                <span class="bs-stepper-circle position-relative">3<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="contact"></i></span>
-                <span class="bs-stepper-label text-wrap d-lg-grid d-none" data-step-label>
+            <button type="button" class="step-trigger justify-content-start text-start text-wrap py-0" id="hcm-step-contact-trigger" role="tab" aria-selected="false" aria-controls="hcm-step-contact">
+                <span class="bs-stepper-circle position-relative m-0 m-lg-1">3<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="contact"></i></span>
+                <span class="bs-stepper-label text-wrap d-none d-lg-grid">
                     <span class="bs-stepper-title text-wrap">StepContactAddress</span>
                         <span class="bs-stepper-subtitle text-wrap">StepContactAddressText</span>
                     <span class="d-flex flex-wrap align-items-center gap-1">
@@ -88,15 +89,15 @@
                         <span class="badge bg-label-warning d-none" data-step-status="contact"></span>
                     </span>
                 </span>
-                <span class="visually-hidden d-lg-none" data-step-narrow-text>StepContactAddress <span class="d-none" data-step-status="contact"></span></span>
+                <span class="visually-hidden d-lg-none">StepContactAddress <span class="d-none" data-step-status="contact"></span></span>
                 <span class="visually-hidden d-none" data-required-section-done="contact">StepCompleted</span>
                 <span class="visually-hidden d-none" data-required-section-error="contact">StepHasError</span>
             </button>
         </div>
         <div class="step" data-target="#hcm-step-personal" data-step-key="personal">
-            <button type="button" class="step-trigger justify-content-start text-start text-wrap" id="hcm-step-personal-trigger" role="tab" aria-selected="false" aria-controls="hcm-step-personal">
-                <span class="bs-stepper-circle position-relative">4<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="personal"></i></span>
-                <span class="bs-stepper-label text-wrap d-lg-grid d-none" data-step-label>
+            <button type="button" class="step-trigger justify-content-start text-start text-wrap py-0" id="hcm-step-personal-trigger" role="tab" aria-selected="false" aria-controls="hcm-step-personal">
+                <span class="bs-stepper-circle position-relative m-0 m-lg-1">4<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="personal"></i></span>
+                <span class="bs-stepper-label text-wrap d-none d-lg-grid">
                     <span class="bs-stepper-title text-wrap">StepPersonal</span>
                         <span class="bs-stepper-subtitle text-wrap">StepPersonalText</span>
                     <span class="d-flex flex-wrap align-items-center gap-1">
@@ -105,15 +106,15 @@
                         <span class="badge bg-label-warning d-none" data-step-status="personal"></span>
                     </span>
                 </span>
-                <span class="visually-hidden d-lg-none" data-step-narrow-text>StepPersonal <span class="d-none" data-step-status="personal"></span></span>
+                <span class="visually-hidden d-lg-none">StepPersonal <span class="d-none" data-step-status="personal"></span></span>
                 <span class="visually-hidden d-none" data-required-section-done="personal">StepCompleted</span>
                 <span class="visually-hidden d-none" data-required-section-error="personal">StepHasError</span>
             </button>
         </div>
         <div class="step" data-target="#hcm-step-background" data-step-key="background">
-            <button type="button" class="step-trigger justify-content-start text-start text-wrap" id="hcm-step-background-trigger" role="tab" aria-selected="false" aria-controls="hcm-step-background">
-                <span class="bs-stepper-circle position-relative">5<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="background"></i></span>
-                <span class="bs-stepper-label text-wrap d-lg-grid d-none" data-step-label>
+            <button type="button" class="step-trigger justify-content-start text-start text-wrap py-0" id="hcm-step-background-trigger" role="tab" aria-selected="false" aria-controls="hcm-step-background">
+                <span class="bs-stepper-circle position-relative m-0 m-lg-1">5<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="background"></i></span>
+                <span class="bs-stepper-label text-wrap d-none d-lg-grid">
                     <span class="bs-stepper-title text-wrap">StepBackground</span>
                         <span class="bs-stepper-subtitle text-wrap">StepBackgroundText</span>
                     <span class="d-flex flex-wrap align-items-center gap-1">
@@ -122,15 +123,15 @@
                         <span class="badge bg-label-warning d-none" data-step-status="background"></span>
                     </span>
                 </span>
-                <span class="visually-hidden d-lg-none" data-step-narrow-text>StepBackground <span class="d-none" data-step-status="background"></span></span>
+                <span class="visually-hidden d-lg-none">StepBackground <span class="d-none" data-step-status="background"></span></span>
                 <span class="visually-hidden d-none" data-required-section-done="background">StepCompleted</span>
                 <span class="visually-hidden d-none" data-required-section-error="background">StepHasError</span>
             </button>
         </div>
         <div class="step" data-target="#hcm-step-documents" data-step-key="documents">
-            <button type="button" class="step-trigger justify-content-start text-start text-wrap" id="hcm-step-documents-trigger" role="tab" aria-selected="false" aria-controls="hcm-step-documents">
-                <span class="bs-stepper-circle position-relative">6<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="documents"></i></span>
-                <span class="bs-stepper-label text-wrap d-lg-grid d-none" data-step-label>
+            <button type="button" class="step-trigger justify-content-start text-start text-wrap py-0" id="hcm-step-documents-trigger" role="tab" aria-selected="false" aria-controls="hcm-step-documents">
+                <span class="bs-stepper-circle position-relative m-0 m-lg-1">6<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="documents"></i></span>
+                <span class="bs-stepper-label text-wrap d-none d-lg-grid">
                     <span class="bs-stepper-title text-wrap">StepDocuments</span>
                         <span class="bs-stepper-subtitle text-wrap">StepDocumentsText</span>
                     <span class="d-flex flex-wrap align-items-center gap-1">
@@ -139,15 +140,15 @@
                         <span class="badge bg-label-warning d-none" data-step-status="documents"></span>
                     </span>
                 </span>
-                <span class="visually-hidden d-lg-none" data-step-narrow-text>StepDocuments <span class="d-none" data-step-status="documents"></span></span>
+                <span class="visually-hidden d-lg-none">StepDocuments <span class="d-none" data-step-status="documents"></span></span>
                 <span class="visually-hidden d-none" data-required-section-done="documents">StepCompleted</span>
                 <span class="visually-hidden d-none" data-required-section-error="documents">StepHasError</span>
             </button>
         </div>
         <div class="step" data-target="#hcm-step-review" data-step-key="review">
-            <button type="button" class="step-trigger justify-content-start text-start text-wrap" id="hcm-step-review-trigger" role="tab" aria-selected="false" aria-controls="hcm-step-review">
-                <span class="bs-stepper-circle position-relative">7<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="review"></i></span>
-                <span class="bs-stepper-label text-wrap d-lg-grid d-none" data-step-label>
+            <button type="button" class="step-trigger justify-content-start text-start text-wrap py-0" id="hcm-step-review-trigger" role="tab" aria-selected="false" aria-controls="hcm-step-review">
+                <span class="bs-stepper-circle position-relative m-0 m-lg-1">7<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none d-none" aria-hidden="true" data-required-section-error="review"></i></span>
+                <span class="bs-stepper-label text-wrap d-none d-lg-grid">
                     <span class="bs-stepper-title text-wrap">StepReview</span>
                         <span class="bs-stepper-subtitle text-wrap">StepReviewText</span>
                     <span class="d-flex flex-wrap align-items-center gap-1">
@@ -156,11 +157,103 @@
                         <span class="badge bg-label-warning d-none" data-step-status="review"></span>
                     </span>
                 </span>
-                <span class="visually-hidden d-lg-none" data-step-narrow-text>StepReview <span class="d-none" data-step-status="review"></span></span>
+                <span class="visually-hidden d-lg-none">StepReview <span class="d-none" data-step-status="review"></span></span>
                 <span class="visually-hidden d-none" data-required-section-done="review">StepCompleted</span>
                 <span class="visually-hidden d-none" data-required-section-error="review">StepHasError</span>
             </button>
         </div>
+</div>
+    <div class="d-lg-none px-3 pb-3" data-step-summary="person">
+        <div class="d-flex align-items-start justify-content-between gap-2">
+            <div>
+                <span class="d-block fw-medium text-heading">1 / 7 &#xB7; StepIdentity</span>
+                    <span class="d-block small text-body-secondary">StepIdentityText</span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center justify-content-end gap-1">
+                <span data-required-section-badge="person"></span>
+                <i class="bx bx-check-circle text-success d-none" aria-hidden="true" data-required-section-done="person"></i>
+                <span class="badge bg-label-warning d-none" data-step-status="person"></span>
+            </div>
+        </div>
+    </div>
+    <div class="d-lg-none px-3 pb-3 d-none" data-step-summary="job">
+        <div class="d-flex align-items-start justify-content-between gap-2">
+            <div>
+                <span class="d-block fw-medium text-heading">2 / 7 &#xB7; StepPlacement</span>
+                    <span class="d-block small text-body-secondary">StepPlacementText</span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center justify-content-end gap-1">
+                <span data-required-section-badge="job"></span>
+                <i class="bx bx-check-circle text-success d-none" aria-hidden="true" data-required-section-done="job"></i>
+                <span class="badge bg-label-warning d-none" data-step-status="job"></span>
+            </div>
+        </div>
+    </div>
+    <div class="d-lg-none px-3 pb-3 d-none" data-step-summary="contact">
+        <div class="d-flex align-items-start justify-content-between gap-2">
+            <div>
+                <span class="d-block fw-medium text-heading">3 / 7 &#xB7; StepContactAddress</span>
+                    <span class="d-block small text-body-secondary">StepContactAddressText</span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center justify-content-end gap-1">
+                <span data-required-section-badge="contact"></span>
+                <i class="bx bx-check-circle text-success d-none" aria-hidden="true" data-required-section-done="contact"></i>
+                <span class="badge bg-label-warning d-none" data-step-status="contact"></span>
+            </div>
+        </div>
+    </div>
+    <div class="d-lg-none px-3 pb-3 d-none" data-step-summary="personal">
+        <div class="d-flex align-items-start justify-content-between gap-2">
+            <div>
+                <span class="d-block fw-medium text-heading">4 / 7 &#xB7; StepPersonal</span>
+                    <span class="d-block small text-body-secondary">StepPersonalText</span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center justify-content-end gap-1">
+                <span data-required-section-badge="personal"></span>
+                <i class="bx bx-check-circle text-success d-none" aria-hidden="true" data-required-section-done="personal"></i>
+                <span class="badge bg-label-warning d-none" data-step-status="personal"></span>
+            </div>
+        </div>
+    </div>
+    <div class="d-lg-none px-3 pb-3 d-none" data-step-summary="background">
+        <div class="d-flex align-items-start justify-content-between gap-2">
+            <div>
+                <span class="d-block fw-medium text-heading">5 / 7 &#xB7; StepBackground</span>
+                    <span class="d-block small text-body-secondary">StepBackgroundText</span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center justify-content-end gap-1">
+                <span data-required-section-badge="background"></span>
+                <i class="bx bx-check-circle text-success d-none" aria-hidden="true" data-required-section-done="background"></i>
+                <span class="badge bg-label-warning d-none" data-step-status="background"></span>
+            </div>
+        </div>
+    </div>
+    <div class="d-lg-none px-3 pb-3 d-none" data-step-summary="documents">
+        <div class="d-flex align-items-start justify-content-between gap-2">
+            <div>
+                <span class="d-block fw-medium text-heading">6 / 7 &#xB7; StepDocuments</span>
+                    <span class="d-block small text-body-secondary">StepDocumentsText</span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center justify-content-end gap-1">
+                <span data-required-section-badge="documents"></span>
+                <i class="bx bx-check-circle text-success d-none" aria-hidden="true" data-required-section-done="documents"></i>
+                <span class="badge bg-label-warning d-none" data-step-status="documents"></span>
+            </div>
+        </div>
+    </div>
+    <div class="d-lg-none px-3 pb-3 d-none" data-step-summary="review">
+        <div class="d-flex align-items-start justify-content-between gap-2">
+            <div>
+                <span class="d-block fw-medium text-heading">7 / 7 &#xB7; StepReview</span>
+                    <span class="d-block small text-body-secondary">StepReviewText</span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center justify-content-end gap-1">
+                <span data-required-section-badge="review"></span>
+                <i class="bx bx-check-circle text-success d-none" aria-hidden="true" data-required-section-done="review"></i>
+                <span class="badge bg-label-warning d-none" data-step-status="review"></span>
+            </div>
+        </div>
+    </div>
 </div>
                     </div>
                 </div>
