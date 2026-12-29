@@ -422,6 +422,18 @@ dosyaya, sohbete ya da günlüğe yazılmaz.
 
 Eski anahtar erken çıkarılırsa servis açılmaz. Anahtarı geri koymak yeterlidir, veri kaybolmaz.
 
+**Ekranda "Görme yetkiniz yok" yazıyorsa (DL-10).** Ekran izin adını ve kodunu yazmaz. Alana göre gereken izin:
+
+| Ekrandaki alan | Gereken izin |
+|---|---|
+| Şirket (form) | `mdm.legal-entities.read` |
+| Birim | `platform.organization-units.read` |
+| Pozisyon | `platform.positions.read` ve `platform.position-assignments.read` |
+| Yönetici | Pozisyon alanının izinleri |
+
+**Henüz çalışmayan alanlar.** `FeatureFlags:ShowPendingEmployeeFields` yazılmazsa ya da `false` ise bu alanlar ekranda hiç
+yoktur; canlıda böyle bırakın. `true` olursa adlarıyla ve kapalı kutuyla çizilir, hiçbir değer alınmaz ve saklanmaz.
+
 ---
 
 ## Tamamlananlar
