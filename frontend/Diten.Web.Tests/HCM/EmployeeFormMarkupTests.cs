@@ -19,9 +19,8 @@ namespace Diten.Web.Tests.HCM;
 /// hidden. Every text is its key. What is drawn is compared with the two committed pages the script tests run against, so
 /// that they never run against a page the application no longer draws. Set HCM_WRITE_FIXTURES=1 to write them again.
 /// </summary>
-public sealed class EmployeeFormMarkupTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class EmployeeFormMarkupTests : IClassFixture<EmployeeMarkupApps>
 {
-    private const string Setting = "FeatureFlags:ShowPendingEmployeeFields";
     private const string NewForm = "/HCM/Employees/Create";
     private const string SavedForm = "/HCM/Employees/Edit/22222222-3333-4444-5555-666666666666";
     private static readonly Guid Tenant = Guid.Parse("11111111-2222-3333-4444-555555555555");
@@ -48,9 +47,9 @@ public sealed class EmployeeFormMarkupTests : IClassFixture<WebApplicationFactor
         "firstHireDate", "personalEmail", "mobilePhone"
     };
 
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly EmployeeMarkupApps _apps;
 
-    public EmployeeFormMarkupTests(WebApplicationFactory<Program> factory) => _factory = factory;
+    public EmployeeFormMarkupTests(EmployeeMarkupApps apps) => _apps = apps;
 
     [Theory]
     [InlineData(true, "employee-form-open.html")]
@@ -172,15 +171,7 @@ public sealed class EmployeeFormMarkupTests : IClassFixture<WebApplicationFactor
 
     private async Task<string> BodyAsync(bool? shown, string address = NewForm, Action<HttpRequestMessage>? with = null)
     {
-        using var app = _factory.WithWebHostBuilder(builder =>
-        {
-            if (shown is not null)
-            {
-                builder.UseSetting(Setting, shown.Value ? "true" : "false");
-            }
-
-            builder.ConfigureTestServices(services => services.AddSingleton<IStringLocalizerFactory, Keys>());
-        });
+        var app = _apps.For(shown);
         var client = app.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, HandleCookies = false });
         var settings = app.Services.GetRequiredService<IConfiguration>();
         var token = new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(

@@ -19,9 +19,8 @@ namespace Diten.Web.Tests.HCM;
 /// key. What is drawn is compared with the committed pages the script tests run against; set HCM_WRITE_FIXTURES=1 to
 /// write them again.
 /// </summary>
-public sealed class EmployeeReadMarkupTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class EmployeeReadMarkupTests : IClassFixture<EmployeeMarkupApps>
 {
-    private const string Setting = "FeatureFlags:ShowPendingEmployeeFields";
     private const string Profile = "/HCM/Employees/Details/22222222-3333-4444-5555-666666666666";
     private const string Request = "/HCM/Employees/Requests/33333333-4444-5555-6666-777777777777";
     private const string List = "/HCM/Employees";
@@ -52,9 +51,9 @@ public sealed class EmployeeReadMarkupTests : IClassFixture<WebApplicationFactor
         "paymentMethod", "bankName", "iban", "costCentre", "biography"
     };
 
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly EmployeeMarkupApps _apps;
 
-    public EmployeeReadMarkupTests(WebApplicationFactory<Program> factory) => _factory = factory;
+    public EmployeeReadMarkupTests(EmployeeMarkupApps apps) => _apps = apps;
 
     [Theory]
     [InlineData(Profile, true, "employee-profile-open.html")]
@@ -212,15 +211,7 @@ public sealed class EmployeeReadMarkupTests : IClassFixture<WebApplicationFactor
 
     private async Task<(HttpStatusCode Status, string Html)> AnswerAsync(string address, bool? shown, string[] permissions)
     {
-        using var app = _factory.WithWebHostBuilder(builder =>
-        {
-            if (shown is not null)
-            {
-                builder.UseSetting(Setting, shown.Value ? "true" : "false");
-            }
-
-            builder.ConfigureTestServices(services => services.AddSingleton<IStringLocalizerFactory, EmployeeFormMarkupTests.Keys>());
-        });
+        var app = _apps.For(shown);
         var client = app.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, HandleCookies = false });
         var settings = app.Services.GetRequiredService<IConfiguration>();
         var token = new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(

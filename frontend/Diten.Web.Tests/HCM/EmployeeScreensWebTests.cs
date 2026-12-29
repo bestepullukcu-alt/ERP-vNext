@@ -272,6 +272,8 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
     private WebApplicationFactory<Program> App(Gateway gateway, CaptureProvider? capture = null)
         => _factory.WithWebHostBuilder(builder =>
         {
+            // As for the drawn pages: no settings file changes while a test runs, so none is watched.
+            builder.UseSetting("hostBuilder:reloadConfigOnChange", "false");
             if (capture is not null)
             {
                 builder.ConfigureLogging(logging => logging.AddProvider(capture).AddFilter<CaptureProvider>(null, LogLevel.Information));
