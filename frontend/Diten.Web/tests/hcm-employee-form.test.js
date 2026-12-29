@@ -1336,6 +1336,14 @@ describe("hiring form: what is said, and where", () => {
     await click("#hcm-form-save");
     expect(messageKey()).toBe("PermissionDenied");
     expect(window.showToast).not.toHaveBeenCalled();
+
+    // What the reader can put right, or has to read again, is said on the page only.
+    for (const [refusal, key] of [[409, "DraftChangedReload"], [400, "ValidationFailed"]]) {
+      status = refusal;
+      await click("#hcm-form-save");
+      expect([refusal, messageKey()]).toEqual([refusal, key]);
+      expect(window.showToast).not.toHaveBeenCalled();
+    }
   });
 
   it("hands the word of a cancellation to the list page", async () => {
@@ -2150,6 +2158,8 @@ describe("hiring form: its steps, its warnings and its cancellation (DL-10)", ()
     expect(closed.every((field) => field.disabled && !field.required && !field.name && !field.value)).toBe(true);
     expect(counter()).toBe("0 / 10");
     await type("legalFirstName", "Yapay");
+    // A closed box that holds something all the same (a script, the browser's own fill) still goes nowhere.
+    closed.filter((field) => field.tagName !== "SELECT").forEach((field) => { field.value = "SIZAN"; });
     await click("#hcm-form-save");
     await stepTo("personal");
     await next();
@@ -2160,7 +2170,9 @@ describe("hiring form: its steps, its warnings and its cancellation (DL-10)", ()
     for (const request of writes(server)) {
       expect(Object.keys(request.body).filter((key) => !(key in FULL) && !["idempotencyKey", "sourceContext"].includes(key))).toEqual([]);
     }
+    expect(JSON.stringify(writes(server).map((request) => request.body))).not.toContain("SIZAN");
     expect(document.querySelector("#hcm-summary").innerHTML).not.toContain("hcm-x-");
+    expect(document.querySelector("#hcm-summary").textContent).not.toContain("SIZAN");
     expect(server.asked.filter((r) => /systemUser|grade|country|skill|documentType/.test(r.url))).toEqual([]);
     expect(closed.every((field) => field.disabled)).toBe(true);
   });

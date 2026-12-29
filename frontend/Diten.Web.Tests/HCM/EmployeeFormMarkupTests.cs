@@ -101,6 +101,8 @@ public sealed class EmployeeFormMarkupTests : IClassFixture<WebApplicationFactor
 
         Assert.Equal(Working, Fields(page));
         Assert.Equal(new[] { "person", "job", "contact", "personal", "background", "documents", "review" }, Steps(page));
+        Assert.Equal(new[] { 1, 2, 3, 4, 5, 6, 7 }, Numbers(page));
+        Assert.Equal(new[] { "person", "job", "contact" }, ReviewCards(page));
         Assert.Contains("StepContactAddress", page, StringComparison.Ordinal);
     }
 
@@ -125,6 +127,10 @@ public sealed class EmployeeFormMarkupTests : IClassFixture<WebApplicationFactor
         Assert.DoesNotContain("StepDocuments", page, StringComparison.Ordinal);
         Assert.Equal(Working, Fields(page));
         Assert.Equal(new[] { "person", "job", "contact", "review" }, Steps(page));
+        // The numbers follow the steps that are drawn: no gap where one was left out.
+        Assert.Equal(new[] { 1, 2, 3, 4 }, Numbers(page));
+        // The review has a card for each step that has a field to read, and no empty one.
+        Assert.Equal(new[] { "person", "job", "contact" }, ReviewCards(page));
     }
 
     /// <summary>Only the setting of the server decides: nothing sent with the request turns the fields on.</summary>
@@ -145,6 +151,12 @@ public sealed class EmployeeFormMarkupTests : IClassFixture<WebApplicationFactor
 
     private static string[] Steps(string page)
         => Regex.Matches(page, "data-step-key=\"(\\w+)\"").Select(match => match.Groups[1].Value).ToArray();
+
+    private static int[] Numbers(string page)
+        => Regex.Matches(page, "<span class=\"bs-stepper-circle[^\"]*\">(\\d+)<").Select(match => int.Parse(match.Groups[1].Value)).ToArray();
+
+    private static string[] ReviewCards(string page)
+        => Regex.Matches(page, "id=\"hcm-review-fix-(\\w+)\"").Select(match => match.Groups[1].Value).ToArray();
 
     /// <summary>The form's own part of the page, with line ends and the forgery token made the same every time.</summary>
     private async Task<string> FormAsync(bool? shown, string address = NewForm, Action<HttpRequestMessage>? with = null)
