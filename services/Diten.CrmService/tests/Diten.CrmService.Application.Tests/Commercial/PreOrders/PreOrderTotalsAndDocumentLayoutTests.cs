@@ -106,8 +106,9 @@ public sealed class PreOrderTotalsAndDocumentLayoutTests : PreOrderTestBase
     [Fact]
     public async Task E1_the_depot_copy_has_the_letterhead_the_eight_columns_the_totals_and_local_times_and_no_attempt_or_effective_pct()
     {
-        await Approved(delivery: true);
-        var depot = Renderer.Text(PreOrderDocumentCopies.Depot);
+        var order = W.Stored((await Approved(delivery: true)).Id);
+        order.Distributor = null; // an order from before MOD-0168-FU02 (AC-4); a new one: PreOrderFu02DocumentTests AC12
+        var depot = new PreOrderDocumentRenderer().Render(PreOrderDocumentRules.Build(order, PreOrderDocumentCopies.Depot, "tr", null)).Text;
 
         // V-13 the letterhead (MDM legal entity)
         Assert.Equal("Grand Medical TR", depot[1]);
@@ -154,6 +155,7 @@ public sealed class PreOrderTotalsAndDocumentLayoutTests : PreOrderTestBase
     public async Task E3_no_delivery_date_no_line_and_the_zone_follows_the_selling_companys_country()
     {
         var order = W.Stored((await Approved()).Id);
+        order.Distributor = null; // an order from before MOD-0168-FU02; a new one: PreOrderFu02DocumentTests AC13
 
         var tr = new PreOrderDocumentRenderer().Render(PreOrderDocumentRules.Build(order, PreOrderDocumentCopies.Depot, "tr", null)).Text;
         Assert.DoesNotContain(tr, t => t.StartsWith("Teslim tarihi", StringComparison.Ordinal));
@@ -174,6 +176,7 @@ public sealed class PreOrderTotalsAndDocumentLayoutTests : PreOrderTestBase
     {
         var pending = await Pending(PreOrderWorld.RepKg, Input(lines: Line("GLU", 40, (20, 3))));
         var order = W.Stored(Ok(await Decide(pending.Id, PreOrderDecisions.Approve)).Id);
+        order.Distributor = null; // an order from before MOD-0168-FU02
 
         var text = new PreOrderDocumentRenderer().Render(PreOrderDocumentRules.Build(order, PreOrderDocumentCopies.Depot, "tr", null)).Text;
         Assert.Equal(new[] { "Ürün", "Barkod", "Adet", "MF", "İskonto %" }, text.Where(t => t is "Ürün" or "Barkod" or "Adet" or "MF" or "İskonto %"));
@@ -249,6 +252,7 @@ public sealed class PreOrderTotalsAndDocumentLayoutTests : PreOrderTestBase
         var order = W.Stored(draft.Id);
         order.Seller.Address = null;
         order.Seller.TaxNumber = null;
+        order.Distributor = null; // an order from before MOD-0168-FU02: our letterhead
         var text = new PreOrderDocumentRenderer().Render(PreOrderDocumentRules.Build(order, PreOrderDocumentCopies.Depot, "tr", null)).Text;
         Assert.Equal("Grand Medical TR", text[1]);
         Assert.DoesNotContain(text, t => t.StartsWith("VKN", StringComparison.Ordinal));

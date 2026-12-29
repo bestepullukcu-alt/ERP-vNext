@@ -113,8 +113,9 @@ public sealed class PreOrderDocumentTests : PreOrderTestBase
         var approved = await Approved();
         var order = W.Stored(approved.Id);
         order.CountryCode = country;
+        order.Distributor = null; // an order from before MOD-0168-FU02; a new one: PreOrderFu02DocumentTests AC13
 
-        var language = PreOrderDocumentRules.LanguageOf(order, "en");
+        var language = PreOrderDocumentRules.LanguageOf(order, PreOrderDocumentCopies.Depot, "en");
         var rendered = new PreOrderDocumentRenderer().Render(PreOrderDocumentRules.Build(order, PreOrderDocumentCopies.Depot, language, null));
 
         Assert.Equal(title, rendered.Text[0]);

@@ -46,4 +46,10 @@
   <data name="DepotEmail" xml:space="preserve"><value>E-mail du dépositaire</value></data>
   <data name="ListSubtotal" xml:space="preserve"><value>Sous-total (tarif, HT)</value></data>
   <data name="DiscountAmount" xml:space="preserve"><value>Remise</value></data>
+  <data name="Buyer" xml:space="preserve"><value>Acheteur (pharmacie)</value></data>
+  <data name="Supplier" xml:space="preserve"><value>Fournisseur</value></data>
+  <data name="DeliveringDepot" xml:space="preserve"><value>Dépôt de livraison</value></data>
+  <data name="DeliveringDepotEmail" xml:space="preserve"><value>E-mail du dépôt</value></data>
+  <data name="DisclaimerSeller" xml:space="preserve"><value>Ceci est une pré-commande ; le distributeur vendeur établit la facture.</value></data>
+  <data name="QuantityModeSeller" xml:space="preserve"><value>Quantités seulement — le distributeur vendeur applique le prix.</value></data>
 </root>

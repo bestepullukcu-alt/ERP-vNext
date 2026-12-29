@@ -46,4 +46,10 @@
   <data name="DepotEmail" xml:space="preserve"><value>Depot e-mail</value></data>
   <data name="ListSubtotal" xml:space="preserve"><value>Subtotal (list, excl. VAT)</value></data>
   <data name="DiscountAmount" xml:space="preserve"><value>Discount</value></data>
+  <data name="Buyer" xml:space="preserve"><value>Buyer (pharmacy)</value></data>
+  <data name="Supplier" xml:space="preserve"><value>Supplier</value></data>
+  <data name="DeliveringDepot" xml:space="preserve"><value>Delivering depot</value></data>
+  <data name="DeliveringDepotEmail" xml:space="preserve"><value>Depot e-mail</value></data>
+  <data name="DisclaimerSeller" xml:space="preserve"><value>This is a pre-order; the selling distributor issues the invoice.</value></data>
+  <data name="QuantityModeSeller" xml:space="preserve"><value>Quantities only — the selling distributor applies the price.</value></data>
 </root>

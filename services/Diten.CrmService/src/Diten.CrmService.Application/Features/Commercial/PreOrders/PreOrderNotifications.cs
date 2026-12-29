@@ -1,5 +1,4 @@
 using System.Globalization;
-using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Features.VisitNotifications;
 using Diten.CrmService.Domain.Entities.Commercial;
 using Microsoft.Extensions.Logging;
@@ -76,19 +75,22 @@ public interface IPreOrderTransmissionMailer
 /// cancellation stands whatever the mail did; only the depot mail decides a transmission (the transmitter reads it).
 /// Recipients: internal users by user id (their own language); the approvers as resolved at submission; the line manager
 /// by <c>lineManagerOf</c> the rep; the depot and the pharmacy (external, no language of their own) by their business
-/// e-mail in the selling company's country language (decision B). Variables are display text; no address, no token
-/// and no discount percentage ever goes into the log.
+/// e-mail in the language of their copy (<see cref="PreOrderDocumentRules.MailLanguageOf"/>, MOD-0168-FU02). Variables are
+/// display text; no address, no token and no discount percentage ever goes into the log.
 /// </summary>
 public sealed class PlatformPreOrderNotifier : IPreOrderNotifier, IPreOrderTransmissionMailer
 {
     private readonly IPlatformNotificationClient _platform;
     private readonly IPreOrderLinks _links;
+    private readonly IPreOrderDocumentSettings _settings;
     private readonly ILogger<PlatformPreOrderNotifier> _logger;
 
-    public PlatformPreOrderNotifier(IPlatformNotificationClient platform, IPreOrderLinks links, ILogger<PlatformPreOrderNotifier>? logger = null)
+    public PlatformPreOrderNotifier(IPlatformNotificationClient platform, IPreOrderLinks links, IPreOrderDocumentSettings settings,
+        ILogger<PlatformPreOrderNotifier>? logger = null)
     {
         _platform = platform;
         _links = links;
+        _settings = settings;
         _logger = logger ?? NullLogger<PlatformPreOrderNotifier>.Instance;
     }
 
@@ -120,12 +122,12 @@ public sealed class PlatformPreOrderNotifier : IPreOrderNotifier, IPreOrderTrans
         var external = WithReason(External(order), reason);
         if (order.Cancellation?.NotifiedDepot == true && PreOrderExternalEmail.Depot(order) is { } depot)
         {
-            await SendQuietlyAsync(order, PreOrderNotificationEvents.Cancelled, 1, "depot", [ExternalRecipient(order, depot)], [], external, ct);
+            await SendQuietlyAsync(order, PreOrderNotificationEvents.Cancelled, 1, "depot", [ExternalRecipient(order, PreOrderDocumentCopies.Depot, depot)], [], external, ct);
         }
 
         if (order.Cancellation?.NotifiedPharmacy == true && PreOrderExternalEmail.Pharmacy(order) is { } pharmacy)
         {
-            await SendQuietlyAsync(order, PreOrderNotificationEvents.Cancelled, 1, "pharmacy", [ExternalRecipient(order, pharmacy)], [], external, ct);
+            await SendQuietlyAsync(order, PreOrderNotificationEvents.Cancelled, 1, "pharmacy", [ExternalRecipient(order, PreOrderDocumentCopies.Pharmacy, pharmacy)], [], external, ct);
         }
     }
 
@@ -138,13 +140,16 @@ public sealed class PlatformPreOrderNotifier : IPreOrderNotifier, IPreOrderTrans
 
         var vars = External(order);
         vars["note"] = order.Note?.Trim() ?? string.Empty;
-        return await SendAsync(order, PreOrderNotificationEvents.TransmittedDepot, attemptNo, null, [ExternalRecipient(order, depot)], [], vars, ct,
+        vars["repName"] = order.Rep.DisplayName?.Trim() ?? string.Empty; // MOD-0168-FU02 (K-DS-3): this mail only
+        return await SendAsync(order, PreOrderNotificationEvents.TransmittedDepot, attemptNo, null,
+            [ExternalRecipient(order, PreOrderDocumentCopies.Depot, depot)], [], vars, ct,
             Attachment(order, PreOrderDocumentCopies.Depot, documents.DepotDocumentRef));
     }
 
     public async Task<PlatformNotificationResult?> SendPharmacyCopyAsync(PreOrder order, int attemptNo, PreOrderDocuments documents, CancellationToken ct)
         => PreOrderExternalEmail.Pharmacy(order) is { } pharmacy
-            ? await SendAsync(order, PreOrderNotificationEvents.PharmacyCopy, attemptNo, null, [ExternalRecipient(order, pharmacy)], [], External(order), ct,
+            ? await SendAsync(order, PreOrderNotificationEvents.PharmacyCopy, attemptNo, null,
+                [ExternalRecipient(order, PreOrderDocumentCopies.Pharmacy, pharmacy)], [], External(order), ct,
                 Attachment(order, PreOrderDocumentCopies.Pharmacy, documents.PharmacyCopyRef))
             : null;
 
@@ -197,9 +202,9 @@ public sealed class PlatformPreOrderNotifier : IPreOrderNotifier, IPreOrderTrans
 
     private static PlatformNotificationRecipient ManagerOf(PreOrder order) => new(LineManagerOf: order.Rep.UserId.ToString("D"));
 
-    /// <summary>An external party: its business e-mail, in the selling company's country language (null = the tenant's).</summary>
-    private static PlatformNotificationRecipient ExternalRecipient(PreOrder order, string email)
-        => new(Email: email, Locale: ExternalRecipientLanguages.ForCountry(order.CountryCode));
+    /// <summary>An external party: its business e-mail, in the language of its copy (null = the tenant's).</summary>
+    private PlatformNotificationRecipient ExternalRecipient(PreOrder order, string copy, string email)
+        => new(Email: email, Locale: PreOrderDocumentRules.MailLanguageOf(order, copy, _settings.FallbackLanguage));
 
     /// <summary>What every pre-order mail shows (display text; the Platform template words it).</summary>
     private static Dictionary<string, string> Common(PreOrder order) => new(StringComparer.Ordinal)
@@ -225,7 +230,8 @@ public sealed class PlatformPreOrderNotifier : IPreOrderNotifier, IPreOrderTrans
         return vars;
     }
 
-    /// <summary>An external mail: no CRM link (an empty orderUrl hides the button) and no person's name.</summary>
+    /// <summary>An external mail: no CRM link (an empty orderUrl hides the button) and no person's name (the depot's
+    /// transmission mail adds the rep's).</summary>
     private static Dictionary<string, string> External(PreOrder order)
     {
         var vars = Common(order);

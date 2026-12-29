@@ -46,4 +46,10 @@
   <data name="DepotEmail" xml:space="preserve"><value>经销商邮箱</value></data>
   <data name="ListSubtotal" xml:space="preserve"><value>小计（价目表，不含增值税）</value></data>
   <data name="DiscountAmount" xml:space="preserve"><value>折扣</value></data>
+  <data name="Buyer" xml:space="preserve"><value>购买方（药店）</value></data>
+  <data name="Supplier" xml:space="preserve"><value>供应商</value></data>
+  <data name="DeliveringDepot" xml:space="preserve"><value>发货仓库</value></data>
+  <data name="DeliveringDepotEmail" xml:space="preserve"><value>仓库邮箱</value></data>
+  <data name="DisclaimerSeller" xml:space="preserve"><value>这是一份预订单；发票由销售方经销商开具。</value></data>
+  <data name="QuantityModeSeller" xml:space="preserve"><value>仅数量 — 价格由销售方经销商确定。</value></data>
 </root>

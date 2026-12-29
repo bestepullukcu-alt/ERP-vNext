@@ -9,7 +9,7 @@
   <data name="OrderNo" xml:space="preserve"><value>Sipariş no</value></data>
   <data name="OrderDate" xml:space="preserve"><value>Sipariş tarihi</value></data>
   <data name="Delivery" xml:space="preserve"><value>Teslim tarihi</value></data>
-  <data name="Seller" xml:space="preserve"><value>Satıcı</value></data>
+  <data name="Seller" xml:space="preserve"><value>Satan</value></data>
   <data name="Depot" xml:space="preserve"><value>Depo</value></data>
   <data name="Rep" xml:space="preserve"><value>Temsilci</value></data>
   <data name="Pharmacy" xml:space="preserve"><value>Eczane</value></data>
@@ -46,4 +46,10 @@
   <data name="DepotEmail" xml:space="preserve"><value>Depo e-postası</value></data>
   <data name="ListSubtotal" xml:space="preserve"><value>Ara toplam (KDV hariç, liste)</value></data>
   <data name="DiscountAmount" xml:space="preserve"><value>İskonto</value></data>
+  <data name="Buyer" xml:space="preserve"><value>Alıcı (eczane)</value></data>
+  <data name="Supplier" xml:space="preserve"><value>Tedarikçi</value></data>
+  <data name="DeliveringDepot" xml:space="preserve"><value>Teslim eden depo</value></data>
+  <data name="DeliveringDepotEmail" xml:space="preserve"><value>Depo e-postası</value></data>
+  <data name="DisclaimerSeller" xml:space="preserve"><value>Bu bir ön sipariştir; faturayı satan distribütör düzenler.</value></data>
+  <data name="QuantityModeSeller" xml:space="preserve"><value>Yalnız adet — fiyatı satan distribütör uygular.</value></data>
 </root>
