@@ -96,6 +96,9 @@ Yollar `frontend/Diten.Web/` altındadır.
 | Davet kartı | Toplantı daveti, Kabul ve Reddet | `wwwroot/assets/js/shared/diten-invite-card.js` |
 | Bağlı kayıt satırı | Başka kayda giden satır | `wwwroot/assets/js/shared/diten-related-records.js` |
 | Kontrol listesi satırı | Yazma ve okuma hâli olan madde satırı | `wwwroot/assets/js/shared/diten-checkitem.js` |
+| Adım listesi | Adım adım formun adımları: numara, ad, açıklama, sayaç yeri, tik, ikinci durum | `Views/Shared/Components/Wizard/_StepList.cshtml` |
+| Alan kartı | Salt okunur tek alan: simge, ad, değer, boş metin | `Views/Shared/Components/PreviewField/_PreviewField.cshtml` |
+| Alan kartı kabuğu | Alanları toplayan kart: başlık, sağ üst düğme ya da rozet, bir ya da iki sütun | `Views/Shared/Components/PreviewField/_PreviewCard.cshtml` |
 
 **Alan ve seçici**
 
