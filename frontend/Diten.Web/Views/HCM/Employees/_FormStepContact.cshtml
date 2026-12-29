@@ -3,6 +3,9 @@
 @using Microsoft.AspNetCore.Mvc.Localization
 @model EmployeeFormViewModel
 @inject IHtmlLocalizer<EmployeeDraftCreate> Localizer
+@{
+    Func<string, string> text = key => Localizer[key].Value;
+}
 
 <div class="d-flex flex-column gap-4">
     <div class="card">
@@ -31,19 +34,7 @@
     </div>
     @if (Model.ShowPendingFields)
     {
-        <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model='new ClosedFieldGroup(Localizer["GroupAddress"].Value, Localizer["GroupAddressText"].Value, "bx-map", new ClosedField[]
-        {
-            new("country", Localizer["Country"].Value, ClosedFieldKind.Choice, "bx-globe"),
-            new("city", Localizer["City"].Value, ClosedFieldKind.Text, "bx-map"),
-            new("district", Localizer["District"].Value, ClosedFieldKind.Text, "bx-map"),
-            new("postalCode", Localizer["PostalCode"].Value, ClosedFieldKind.Text, "bx-hash"),
-            new("addressLine", Localizer["AddressLine"].Value, ClosedFieldKind.LongText, "bx-map", 12)
-        })' />
-        <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model='new ClosedFieldGroup(Localizer["GroupEmergency"].Value, Localizer["GroupEmergencyText"].Value, "bx-phone", new ClosedField[]
-        {
-            new("emergencyName", Localizer["FullName"].Value, ClosedFieldKind.Text, "bx-user", 4),
-            new("emergencyRelation", Localizer["Relation"].Value, ClosedFieldKind.Choice, "bx-group", 4),
-            new("emergencyPhone", Localizer["Telephone"].Value, ClosedFieldKind.Text, "bx-phone", 4)
-        })' />
+        <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model="EmployeeClosedGroups.Address(text)" />
+        <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model="EmployeeClosedGroups.Emergency(text)" />
     }
 </div>

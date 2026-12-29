@@ -2,11 +2,10 @@
 @using Diten.Web.Views.HCM.Employees
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<EmployeeDraftCreate> Localizer
+@{
+    Func<string, string> text = key => Localizer[key].Value;
+}
 
 <div class="d-flex flex-column gap-4">
-    <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model='new ClosedFieldGroup(Localizer["GroupDocuments"].Value, Localizer["GroupDocumentsText"].Value, "bx-paperclip", new ClosedField[]
-    {
-        new("documentType", Localizer["DocumentType"].Value, ClosedFieldKind.Choice, "bx-file"),
-        new("documentExpiry", Localizer["ValidUntil"].Value, ClosedFieldKind.Date, "bx-calendar")
-    }, Localizer["AddFile"].Value)' />
+    <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model="EmployeeClosedGroups.Documents(text)" />
 </div>

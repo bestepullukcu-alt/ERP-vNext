@@ -4,6 +4,9 @@
 @model EmployeeFormViewModel
 @inject IHtmlLocalizer<EmployeeDraftCreate> Localizer
 @inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@{
+    Func<string, string> text = key => Localizer[key].Value;
+}
 
 <div class="d-flex flex-column gap-4">
     <div class="card">
@@ -103,14 +106,6 @@
     </div>
     @if (Model.ShowPendingFields)
     {
-        <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model='new ClosedFieldGroup(Localizer["GroupJobExtra"].Value, Localizer["GroupJobExtraText"].Value, "bx-list-ul", new ClosedField[]
-        {
-            new("offerDate", Localizer["OfferDate"].Value, ClosedFieldKind.Date, "bx-calendar", 4),
-            new("noticeDays", Localizer["NoticeDays"].Value, ClosedFieldKind.Text, "bx-time", 4),
-            new("grade", Localizer["Grade"].Value, ClosedFieldKind.Choice, "bx-bar-chart", 4),
-            new("workplace", Localizer["Workplace"].Value, ClosedFieldKind.Choice, "bx-map", 4),
-            new("shift", Localizer["Shift"].Value, ClosedFieldKind.Choice, "bx-time", 4),
-            new("cardNumber", Localizer["CardNumber"].Value, ClosedFieldKind.Text, "bx-id-card", 4)
-        })' />
+        <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model="EmployeeClosedGroups.JobExtra(text)" />
     }
 </div>

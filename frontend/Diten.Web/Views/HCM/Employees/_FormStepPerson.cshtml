@@ -67,7 +67,7 @@
             <div class="row g-3">
                 @if (Model.ShowPendingFields)
                 {
-                    <partial name="~/Views/HCM/Employees/_FormClosedField.cshtml" model='new ClosedField("systemUser", Localizer["SystemUser"].Value, ClosedFieldKind.Choice, "bx-user-circle", 12)' />
+                    <partial name="~/Views/HCM/Employees/_FormClosedField.cshtml" model="EmployeeClosedGroups.SystemUser(key => Localizer[key].Value)" />
                 }
                 <div class="col-12 col-md-4" data-field="legalFirstName">
                     <label for="hcm-legalFirstName" class="form-label fw-medium">@Localizer["FirstName"] <span class="text-danger">*</span></label>
