@@ -459,8 +459,9 @@ public sealed class PreOrderCommandHandlers :
         }
 
         // the parties and the SKUs are read again: the snapshot is the one of the submission — and so are the rep's countries
-        // (MOD-0168-FU02 §4.3: an assignment that changed while the draft was open counts)
-        var (scope, scopeError) = await _parts.Reps.ScopeAsync<PreOrderDto>(tenantId, null, ct);
+        // (MOD-0168-FU02 §4.3: an assignment that changed while the draft was open counts). Platform down does not refuse the
+        // submission: the company's country is then the one stored on the order
+        var (scope, scopeError) = await _parts.Reps.ScopeAsync<PreOrderDto>(tenantId, null, ct, order.CountryCode);
         if (scopeError is not null)
         {
             return scopeError;

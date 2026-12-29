@@ -595,6 +595,9 @@
   <data name="CancelConfirm" xml:space="preserve">
     <value>取消订单</value>
   </data>
+  <data name="CancelOnlyConfirm" xml:space="preserve">
+    <value>无法新建订单。仅取消此订单吗？</value>
+  </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>预订单已取消。</value>
   </data>

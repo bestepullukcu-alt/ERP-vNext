@@ -595,6 +595,9 @@
   <data name="CancelConfirm" xml:space="preserve">
     <value>Cancel the order</value>
   </data>
+  <data name="CancelOnlyConfirm" xml:space="preserve">
+    <value>A new order cannot be opened. Cancel this order only?</value>
+  </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>The pre-order was cancelled.</value>
   </data>

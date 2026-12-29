@@ -11,7 +11,8 @@
  * pad (touch / pen / mouse); a change of lines or pharmacy after signing clears the signature (the CRM's rule). "Send" stays
  * closed with its reasons written under it; the CRM refuses on its own too (AC-FLOW-3). A submitted order is drawn locked:
  * the timeline, and "Cancel and open a new order" (approved / transmitted / failed — a reason is required, D5) or "Copy
- * and open a new order" (rejected / cancelled — D6).
+ * and open a new order" (rejected / cancelled — D6). A cancellation cannot be taken back, so the preview is asked first
+ * whether the new order could be opened at all (MOD-0168-FU02): refused → "only cancel?"; no answer → nothing is done.
  */
 'use strict';
 
@@ -92,16 +93,20 @@ const PreOrderForm = (function () {
         });
     };
 
+    // the search was not answered (available: false, or a failed call) → the picker says so, never "nothing found"
+    const answerPicker = (success, failure) => (r) => (r.ok && ((r.body || {}).data || {}).available !== false ? success(r.body) : failure());
+    const pickerWords = () => ({ inputTooShort: () => L().SearchHint || '', noResults: () => L().NoMatch || '', searching: () => L().Searching || '', errorLoading: () => L().Err_unavailable || '' });
+
     const skuPicker = (el) => {
         if (!$ || !$.fn.select2 || !el) return;
         $(el).select2({
             width: '100%',
             placeholder: L().ProductPlaceholder || '',
             minimumInputLength: 2,
-            language: { inputTooShort: () => L().SearchHint || '', noResults: () => L().NoMatch || '', searching: () => L().Searching || '' },
+            language: pickerWords(),
             ajax: {
                 delay: 250,
-                transport: (params, success, failure) => U.request('GET', endpoint + '/lookups/skus?q=' + encodeURIComponent((params.data && params.data.term) || '')).then((r) => (r.ok ? success(r.body) : failure())),
+                transport: (params, success, failure) => U.request('GET', endpoint + '/lookups/skus?q=' + encodeURIComponent((params.data && params.data.term) || '')).then(answerPicker(success, failure)),
                 processResults: (body) => ({ results: (((body || {}).data || {}).items || []).map((o) => ({ id: o.id, text: o.text, sub: o.sub })) })
             },
             templateResult: (o) => (o.sub ? $('<div></div>').append($('<div></div>').text(o.text)).append($('<small class="text-muted"></small>').text(o.sub)) : o.text)
@@ -268,10 +273,10 @@ const PreOrderForm = (function () {
             width: '100%',
             placeholder: el.getAttribute('data-placeholder') || '',
             minimumInputLength: 2,
-            language: { inputTooShort: () => L().SearchHint || '', noResults: () => L().NoMatch || '', searching: () => L().Searching || '' },
+            language: pickerWords(),
             ajax: {
                 delay: 250,
-                transport: (params, success, failure) => U.request('GET', endpoint + '/pickers/' + source + '?q=' + encodeURIComponent((params.data && params.data.term) || '')).then((r) => (r.ok ? success(r.body) : failure())),
+                transport: (params, success, failure) => U.request('GET', endpoint + '/pickers/' + source + '?q=' + encodeURIComponent((params.data && params.data.term) || '')).then(answerPicker(success, failure)),
                 processResults: (body) => ({ results: (((body || {}).data || {}).items || []).map((o) => ({ id: o.id, text: o.text + (o.sub ? ' · ' + o.sub : '') })) })
             }
         });
@@ -400,14 +405,36 @@ const PreOrderForm = (function () {
         });
     };
 
+    const cancelOrder = async (reason) => {
+        const c = await U.request('POST', endpoint + '/orders/' + encodeURIComponent(S.order.id) + '/cancel', { reason: reason, expectedVersion: S.order.version });
+        if (!c.ok) { alertBox(U.errorText(c)); }
+        return c.ok;
+    };
+
+    /**
+     * MOD-0168-FU02 — could the copy be opened? The preview's own check of the order's parties and products, nothing saved.
+     * No discount travels: the copy drops it where no price list is in force, so it must not refuse here. The depot is sent
+     * too; the preview checks it once it reads the field (AC-41, with DL-1).
+     */
+    const askNewOrder = () => U.request('POST', endpoint + '/preview', { pharmacyAccountId: (S.order.pharmacy || {}).accountId || null, depotAccountId: (S.order.depot || {}).accountId || null, lines: C.linesInput(S.lines, false) });
+
     const wayOut = async () => {
         const action = byId('po-lock-action').getAttribute('data-action');
         if (!S.order || !action) return;
         if (action === 'cancel-new') {
             const reason = await U.askReason(L().CancelTitle, L().CancelText, L().CancelConfirm);
             if (!reason) return;
-            const c = await U.request('POST', endpoint + '/orders/' + encodeURIComponent(S.order.id) + '/cancel', { reason: reason, expectedVersion: S.order.version });
-            if (!c.ok) { alertBox(U.errorText(c)); return; }
+            const p = await askNewOrder();
+            if (p.status === 400) {
+                U.confirm(L().CancelTitle, U.errorText(p) + ' ' + (L().CancelOnlyConfirm || ''), L().CancelConfirm, 'danger', async () => {
+                    if (!(await cancelOrder(reason))) return;
+                    U.flashToast(L().CancelledToast, 'success');
+                    window.location.href = '/Commercial/PreOrders/Details/' + encodeURIComponent(S.order.id);
+                });
+                return;
+            }
+            if (!p.ok) { alertBox(U.errorText(p)); return; }
+            if (!(await cancelOrder(reason))) return;
         }
         const r = await U.request('POST', endpoint + '/orders/' + encodeURIComponent(S.order.id) + '/copy', {});
         const copy = U.data(r);

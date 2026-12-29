@@ -54,7 +54,9 @@ public sealed class PreOrdersIndex
         // W6-FIX-d — screen C's six months as mockup C draws them (V-9): the effective discount trend, Month · Orders · Amount · Effective
         "ColAmount", "ColEffectiveShort", "HistoryTrend",
         // W6-FIX-e (G-15) — the cancellation says who the mail reached, or that a party had no e-mail to be told by
-        "CancelNotifiedDepot", "CancelNotifiedPharmacy", "CancelNoEmailDepot", "CancelNoEmailPharmacy"
+        "CancelNotifiedDepot", "CancelNotifiedPharmacy", "CancelNoEmailDepot", "CancelNoEmailPharmacy",
+        // MOD-0168-FU02 — the way out where no new order can be opened
+        "CancelOnlyConfirm"
     ];
 
     /// <summary>The strings the views themselves write (headings, labels, buttons) and the export's column headers.</summary>

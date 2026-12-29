@@ -294,6 +294,123 @@ globalThis.fetch = (url) => { urls.push(url); return Promise.resolve({ ok: true,
         Assert.Equal(["/Commercial/PreOrders/api/pickers/pharmacies?q=hay%20at", "/Commercial/PreOrders/api/pickers/depots?q=hay%20at"], JsonSerializer.Deserialize<string[]>(node)!);
     }
 
+    /// <summary>MOD-0168-FU02 (F-1) — "Cancel and open a new order" asks the preview BEFORE the cancellation, which cannot be taken back.</summary>
+    [Fact]
+    public void P5c_the_way_out_never_cancels_an_order_whose_copy_cannot_be_opened_without_asking()
+    {
+        foreach (var culture in new[] { "", "en", "tr", "fr", "es", "zh", "ar", "ru" })
+        {
+            Assert.False(string.IsNullOrWhiteSpace(Page(culture)["CancelOnlyConfirm"]), culture);
+        }
+
+        Assert.Contains("CancelOnlyConfirm", PreOrdersIndex.ScriptKeys);
+        if (RunNode("process.stdout.write('ok')") is null) return;
+
+        const string order = "{ id: 'o1', version: 7, status: 'approved', priceMode: 'priced', can: { cancel: true }, pharmacy: { accountId: 'ph', name: 'P' }, depot: { accountId: 'de', name: 'D' },"
+            + " lines: [{ skuId: 's1', quantity: 20, mf: { buy: 10, free: 2 }, discountPct: 5 }] }";
+        (string[] Urls, JsonElement Out) Run(int preview, bool yes, string reason = "'why'")
+        {
+            var node = RunNode(Ui() + FormDom("{ 'data-screen': 'edit', 'data-order-id': 'o1' }") + @"
+globalThis.L10n = { CancelOnlyConfirm: 'ONLY?', CancelTitle: 'T', CancelConfirm: 'B', Err_unavailable: 'DOWN', Err_generic: 'GENERIC', CancelledToast: 'GONE' };
+globalThis.location = { href: '' };
+const calls = [];
+globalThis.fetch = (url, o) => { calls.push({ url: url.replace('/Commercial/PreOrders/api', ''), body: o.body ? JSON.parse(o.body) : null });
+  const status = url.endsWith('/preview') ? " + preview + @" : 200;
+  const data = url.endsWith('/copy') ? { id: 'o2' } : (url.endsWith('/orders/o1') ? " + order + @" : { items: [] });
+  return Promise.resolve({ ok: status === 200, status: status, text: () => Promise.resolve(JSON.stringify({ data: status === 200 ? data : null })) }); };
+const asked = [];
+globalThis.showConfirm = (title, cb, o) => { asked.push({ text: o.subtext, before: calls.map((c) => c.url), type: o.type }); if (" + (yes ? "true" : "false") + @") { cb(); } };
+U.askReason = () => Promise.resolve(" + reason + @");
+require('" + Path.Combine(ScriptDir(), "form.js").Replace("\\", "/") + @"');
+(async () => {
+  await globalThis.ready();
+  await new Promise((r) => setTimeout(r, 20));
+  calls.length = 0;
+  await el('po-lock-action').listeners.click();
+  await new Promise((r) => setTimeout(r, 20));
+  process.stdout.write(JSON.stringify({ calls: calls, asked: asked, href: location.href, alert: el('po-alert').textContent }));
+})();")!;
+            var root = JsonDocument.Parse(node).RootElement;
+            return (root.GetProperty("calls").EnumerateArray().Select(c => c.GetProperty("url").GetString()!).ToArray(), root);
+        }
+
+        // it can be opened → cancelled, then copied; the question carries the pharmacy, the depot and the lines, never a discount
+        var (urls, ok) = Run(200, yes: false);
+        Assert.Equal(["/preview", "/orders/o1/cancel", "/orders/o1/copy"], urls);
+        Assert.Equal("/Commercial/PreOrders/Edit/o2", ok.GetProperty("href").GetString());
+        var question = ok.GetProperty("calls")[0].GetProperty("body");
+        Assert.Equal(("ph", "de"), (question.GetProperty("pharmacyAccountId").GetString(), question.GetProperty("depotAccountId").GetString()));
+        var line = Assert.Single(question.GetProperty("lines").EnumerateArray());
+        Assert.Equal(("s1", 20, JsonValueKind.Null), (line.GetProperty("skuId").GetString(), line.GetProperty("quantity").GetInt32(), line.GetProperty("discountPct").ValueKind));
+
+        // it cannot → asked before anything is cancelled; "no" leaves the order as it is
+        var (refused, no) = Run(400, yes: false);
+        Assert.Equal(["/preview"], refused);
+        var ask = Assert.Single(no.GetProperty("asked").EnumerateArray());
+        Assert.EndsWith("ONLY?", ask.GetProperty("text").GetString());
+        Assert.Equal("danger", ask.GetProperty("type").GetString());
+        Assert.Equal(string.Empty, no.GetProperty("href").GetString());
+
+        // "yes" only cancels: no copy is tried, the cancelled order opens
+        var (only, yes) = Run(400, yes: true);
+        Assert.Equal(["/preview", "/orders/o1/cancel"], only);
+        Assert.Equal("why", yes.GetProperty("calls")[1].GetProperty("body").GetProperty("reason").GetString());
+        Assert.Equal("/Commercial/PreOrders/Details/o1", yes.GetProperty("href").GetString());
+
+        // no answer (503), or another refusal: nothing is done and the error is shown
+        foreach (var (status, text) in new[] { (503, "DOWN"), (422, "GENERIC") })
+        {
+            var (none, down) = Run(status, yes: true);
+            Assert.Equal(["/preview"], none);
+            Assert.Empty(down.GetProperty("asked").EnumerateArray());
+            Assert.Equal((text, string.Empty), (down.GetProperty("alert").GetString(), down.GetProperty("href").GetString()));
+        }
+
+        Assert.Empty(Run(200, yes: true, reason: "null").Urls);                                         // no reason → nothing is asked or done
+    }
+
+    /// <summary>MOD-0168-FU02 (F-5) — a picker that got no answer says so; "nothing found" is only an answered empty list.</summary>
+    [Fact]
+    public void P5d_a_form_picker_without_an_answer_shows_the_error_and_not_nothing_found()
+    {
+        if (RunNode("process.stdout.write('ok')") is null) return;
+        var node = RunNode(Ui() + FormDom("{ 'data-screen': 'create', 'data-can-submit': 'true' }") + @"
+globalThis.L10n = { Err_unavailable: 'DOWN', NoMatch: 'NONE' };
+let answer = { data: { priceMode: 'quantity', items: [] } };
+globalThis.fetch = () => Promise.resolve({ ok: true, status: 200, text: () => Promise.resolve(JSON.stringify(answer)) });
+require('" + Path.Combine(ScriptDir(), "form.js").Replace("\\", "/") + @"');
+(async () => {
+  await globalThis.ready();
+  await new Promise((r) => setTimeout(r, 20));
+  const out = [];
+  for (const id of ['po-pharmacy', 'po-depot', 'po-sku-1']) {
+    for (const available of [false, true]) {
+      answer = { data: { available: available, items: [] } };
+      let said = '';
+      await searches[id].ajax.transport({ data: { term: 'hay' } }, () => { said = searches[id].language.noResults(); }, () => { said = searches[id].language.errorLoading(); });
+      out.push(id + ':' + available + ':' + said);
+    }
+  }
+  process.stdout.write(JSON.stringify(out));
+})();")!;
+        Assert.Equal(["po-pharmacy:false:DOWN", "po-pharmacy:true:NONE", "po-depot:false:DOWN", "po-depot:true:NONE", "po-sku-1:false:DOWN", "po-sku-1:true:NONE"],
+            JsonSerializer.Deserialize<string[]>(node)!);
+    }
+
+    /// <summary>The order form's page as far as its script needs one: the elements by id, one product select, select2's options kept in <c>searches</c>.</summary>
+    private static string FormDom(string rootAttributes) => @"
+const els = {};
+const el = (id) => els[id] || (els[id] = { id: id, attrs: id === 'po-root' ? " + rootAttributes + @" : {}, listeners: {}, innerHTML: '', textContent: '', value: '', disabled: false,
+  classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } }, getAttribute(n) { return this.attrs[n] || null; }, setAttribute(n, v) { this.attrs[n] = v; },
+  addEventListener(n, f) { this.listeners[n] = f; }, querySelectorAll: (q) => (id === 'po-lines' && q === 'select.po-sku' ? [el('po-sku-1')] : []), querySelector: () => null, closest: () => null, scrollIntoView() {} });
+globalThis.window = globalThis;
+globalThis.window.addEventListener = () => {};
+globalThis.document = { getElementById: el, addEventListener: (n, f) => { globalThis.ready = f; }, documentElement: { lang: 'en' } };
+globalThis.requestAnimationFrame = () => {};
+const searches = {};
+globalThis.jQuery = Object.assign((x) => ({ select2: (o) => { if (x && x.id && o && o.ajax) { searches[x.id] = o; } }, on() { return this; }, trigger() { return this; }, hasClass: () => false, append() { return this; }, text() { return this; } }), { fn: { select2: true } });
+";
+
     [Fact]
     public async Task P6_the_list_contract_becomes_the_crm_query_rows_pass_an_allow_list_and_the_refusals_ask_nothing()
     {

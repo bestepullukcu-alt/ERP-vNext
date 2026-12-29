@@ -595,6 +595,9 @@
   <data name="CancelConfirm" xml:space="preserve">
     <value>Annuler la commande</value>
   </data>
+  <data name="CancelOnlyConfirm" xml:space="preserve">
+    <value>Impossible d'ouvrir une nouvelle commande. Annuler seulement cette commande ?</value>
+  </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>La pré-commande est annulée.</value>
   </data>

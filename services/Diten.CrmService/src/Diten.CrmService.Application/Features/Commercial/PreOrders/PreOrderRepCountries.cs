@@ -44,6 +44,9 @@ public static class PreOrderCountryRule
 /// current territory assignments (the "my accounts" rule); an assignment whose model has no recognized country counts as the
 /// company's country, and so does having no assignment. Fail closed: an unreadable territory is 503 (never "unassigned"),
 /// an unrecognized company country 422. No permission key widens it. Held by <c>PreOrderParts</c>.
+/// THE ONE EXCEPTION is the submission (CT 2026-12-29: "Platform down never refuses the submission"): when the company's
+/// country is needed and the seller context cannot be read (503), the country stored on the order at its creation is used.
+/// An unreadable territory, or a stored country that is not recognized, stays 503; no seat stays 422.
 /// </summary>
 public sealed class PreOrderRepCountries
 {
@@ -64,8 +67,10 @@ public sealed class PreOrderRepCountries
     }
 
     /// <summary>The caller's scope. <paramref name="seller"/> = the caller's seller context when the handler already read it;
-    /// otherwise it is asked only when the company's country is needed.</summary>
-    public async Task<(PreOrderRepScope? Scope, Response<T>? Error)> ScopeAsync<T>(Guid tenantId, PreOrderSellerContext? seller, CancellationToken ct)
+    /// otherwise it is asked only when the company's country is needed. <paramref name="submittedCountry"/> = the order's stored
+    /// company country, given by the SUBMISSION only (the exception above); every other caller leaves it out and gets the 503.</summary>
+    public async Task<(PreOrderRepScope? Scope, Response<T>? Error)> ScopeAsync<T>(Guid tenantId, PreOrderSellerContext? seller, CancellationToken ct,
+        string? submittedCountry = null)
     {
         if (_c.Caller.CallerResourceId is not { Length: > 0 } rep)
         {
@@ -89,18 +94,19 @@ public sealed class PreOrderRepCountries
 
         if (countries.Count == 0 || countries.Contains(null))
         {
+            var companyCountry = seller?.LegalEntity.CountryCode;
             if (seller is null)
             {
                 var (own, error) = await _c.SellerAsync<T>(tenantId, ct);
-                if (error is not null)
+                if (error is not null && (error.StatusCode != 503 || CountryCodes.Normalize(submittedCountry) is null))
                 {
                     return (null, error);
                 }
 
-                seller = own;
+                companyCountry = error is null ? own!.LegalEntity.CountryCode : submittedCountry;
             }
 
-            if (CountryCodes.Normalize(seller!.LegalEntity.CountryCode) is not { } company)
+            if (CountryCodes.Normalize(companyCountry) is not { } company)
             {
                 return (null, PreOrderResults.Fail<T>(PreOrderErrors.NoSeat, "The seat's legal entity has no recognized country in MDM.", 422));
             }

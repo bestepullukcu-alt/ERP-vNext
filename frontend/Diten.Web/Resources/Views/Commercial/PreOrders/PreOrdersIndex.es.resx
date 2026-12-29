@@ -595,6 +595,9 @@
   <data name="CancelConfirm" xml:space="preserve">
     <value>Cancelar el pedido</value>
   </data>
+  <data name="CancelOnlyConfirm" xml:space="preserve">
+    <value>No se puede abrir un pedido nuevo. ¿Cancelar solo este pedido?</value>
+  </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>Se canceló el prepedido.</value>
   </data>

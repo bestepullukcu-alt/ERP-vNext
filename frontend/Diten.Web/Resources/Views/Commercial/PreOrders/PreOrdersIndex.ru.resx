@@ -595,6 +595,9 @@
   <data name="CancelConfirm" xml:space="preserve">
     <value>Отменить заказ</value>
   </data>
+  <data name="CancelOnlyConfirm" xml:space="preserve">
+    <value>Новый заказ открыть нельзя. Только отменить этот заказ?</value>
+  </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>Предзаказ отменён.</value>
   </data>

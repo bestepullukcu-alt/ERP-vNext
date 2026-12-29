@@ -31,6 +31,7 @@ public sealed class PreOrderFu02RepCountryTests : PreOrderTestBase
     private static readonly Guid AzPharmacy = Guid.Parse("e5000000-0000-4000-8000-0000000000b1");
     private static readonly Guid KgPharmacy = Guid.Parse("e5000000-0000-4000-8000-0000000000b2");
     private static readonly Guid AzDepot = Guid.Parse("e5000000-0000-4000-8000-0000000000b3");
+    private static readonly Guid KgDepot = Guid.Parse("e5000000-0000-4000-8000-0000000000b4");
     private readonly PickerStores _s;
 
     public PreOrderFu02RepCountryTests() : this(new PickerStores()) { }
@@ -197,6 +198,114 @@ public sealed class PreOrderFu02RepCountryTests : PreOrderTestBase
         Assert.Equal(down, Refusal(await Depots(PreOrderWorld.Pharmacy)));
         Assert.Empty(W.Orders.Store);
         Assert.Equal(201, (await Create(PreOrderWorld.Pharmacy2, PreOrderWorld.Depot)).StatusCode); // its country is known: the territory is not asked
+    }
+
+    [Fact]
+    public async Task C10_an_assignment_that_starts_later_gives_no_country_yet()
+    {
+        var assignment = Assign("AZ", AzPharmacy);
+        assignment.ValidFrom = W.Clock.Now.AddDays(1);
+
+        Assert.Equal(new[] { "TR" }, Ok(await Depots()).Countries);
+        Assert.Equal(MyTerritoryStatuses.Unassigned, Ok(await Pharmacies()).TerritoryStatus);
+        Assert.Equal((400, PreOrderErrors.PharmacyInvalid), Refusal(await Create(AzPharmacy, PreOrderWorld.Depot)));
+
+        assignment.ValidFrom = W.Clock.Now;                                           // from its first moment on it counts
+        Assert.Equal(new[] { "AZ" }, Ok(await Depots()).Countries);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task C11_a_company_that_cannot_be_read_is_503_and_never_no_seat(bool platform)
+    {
+        var draft = (await Draft()).Id;
+        W.Seats.Down = platform;
+        W.Mdm.Down = !platform;
+
+        var down = (503, PreOrderErrors.ContextUnavailable);
+        Assert.Equal(down, Refusal(await Pharmacies()));
+        Assert.Equal(down, Refusal(await Depots()));
+        Assert.Equal(down, Refusal(await Create(PreOrderWorld.Pharmacy, PreOrderWorld.Depot)));
+        Assert.Equal(down, Refusal(await Preview(PreOrderWorld.Pharmacy)));
+        Assert.Equal(down, Refusal(await Update(draft, PreOrderWorld.Pharmacy, PreOrderWorld.Depot)));
+        Assert.Single(W.Orders.Store);
+    }
+
+    [Fact]
+    public async Task C12_an_edit_measures_the_caller_s_company_now_not_the_order_s()
+    {
+        var draft = (await Draft()).Id;
+        W.Seats.Add(PreOrderWorld.Rep, PreOrderWorld.LeKg);                           // the rep moved to the KG company; the order stays TR's
+        Add(KgDepot, "Депо", "distributor", "KG");
+
+        Assert.Equal((400, PreOrderErrors.PharmacyInvalid), Refusal(await Update(draft, PreOrderWorld.Pharmacy, KgDepot)));
+        Assert.Equal((400, PreOrderErrors.DepotInvalid), Refusal(await Update(draft, KgPharmacy, PreOrderWorld.Depot)));
+        Assert.Equal(200, (await Update(draft, KgPharmacy, KgDepot)).StatusCode);
+        Assert.Equal(PreOrderWorld.LeTr, W.Stored(draft).Seller.LegalEntityId);
+    }
+
+    // ── the submission while the Platform is down (CT 2026-12-29) ────────────────────────────────────────────────
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task S1_a_submission_with_the_platform_down_falls_back_to_the_company_country_stored_on_the_order(bool assignedWithoutCountry)
+    {
+        var draft = await Signed();
+        if (assignedWithoutCountry)
+        {
+            Assign("AZE", PreOrderWorld.Pharmacy);
+        }
+
+        W.Seats.Down = true;
+        W.Managers.Down = true;
+
+        Country(PreOrderWorld.Pharmacy, "AZ");                                        // the country rule itself still runs
+        Assert.Equal((400, PreOrderErrors.PharmacyInvalid), Refusal(await Submit(draft)));
+        Country(PreOrderWorld.Pharmacy, "TR");
+        var sent = Ok(await Submit(draft));
+        Assert.Equal(PreOrderStatuses.PendingApproval, sent.Status);
+        Assert.Contains(sent.Events, e => e.Type == PreOrderEventTypes.ApproverUnresolved);
+    }
+
+    [Theory]
+    [InlineData("TUR")]
+    [InlineData("")]
+    public async Task S2_a_stored_country_that_is_not_recognized_leaves_the_submission_at_503(string stored)
+    {
+        var draft = await Signed();
+        W.Orders.Store.Single(o => o.Id == draft).CountryCode = stored;
+        W.Seats.Down = true;
+
+        Assert.Equal((503, PreOrderErrors.ContextUnavailable), Refusal(await Submit(draft)));
+        Assert.Equal(PreOrderStatuses.Draft, W.Stored(draft).Status);
+    }
+
+    [Fact]
+    public async Task S3_the_stored_country_replaces_neither_a_missing_seat_nor_an_unreadable_territory()
+    {
+        var draft = await Signed();
+        W.Seats.Remove(PreOrderWorld.Rep);
+        Assert.Equal((422, PreOrderErrors.NoSeat), Refusal(await Submit(draft)));
+
+        W.Seats.Down = true;
+        _s.TerritoryDown = true;
+        Assert.Equal((503, PreOrderErrors.ContextUnavailable), Refusal(await Submit(draft)));
+        Assert.Equal(PreOrderStatuses.Draft, W.Stored(draft).Status);
+    }
+
+    [Fact]
+    public async Task S4_a_submission_does_not_add_the_company_s_country_to_the_territory_s()
+    {
+        Assign("AZ", AzPharmacy);                                                     // a TR company's rep who sells in AZ
+        Email(AzDepot);
+        var draft = Ok(await Create(AzPharmacy, AzDepot)).Id;
+        await Sign(draft);
+        Country(AzDepot, "TR");
+
+        Assert.Equal((400, PreOrderErrors.DepotInvalid), Refusal(await Submit(draft)));
+        Assert.Equal(PreOrderStatuses.Draft, W.Stored(draft).Status);
     }
 
     // ── AC-11 / AC-25: the depot picker ──────────────────────────────────────────────────────────────────────────
