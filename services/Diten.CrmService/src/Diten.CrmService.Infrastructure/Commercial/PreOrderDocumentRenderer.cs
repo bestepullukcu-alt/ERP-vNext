@@ -11,7 +11,8 @@ namespace Diten.CrmService.Infrastructure.Commercial;
 /// WP-VW-W6 W6-BE-c2 — THE depot document template (MOD-0168 §4.7), PDFsharp-MigraDoc 6.1.1: one A4 page per copy, for the
 /// transmission PDF and the preview alike (two templates are forbidden). Everything it prints comes from
 /// <see cref="PreOrderDocumentModel"/>; every word from <c>Resources/PreOrderDocument.*.resx</c> (seven languages) in the
-/// model's language. A header value the model does not carry is not printed — no label, no "—". Arabic is right-aligned.
+/// model's language, or in English with a note when the font cannot draw it (<see cref="SupportedLanguages"/>). A header value
+/// the model does not carry is not printed — no label, no "—".
 /// <para>MOD-0168-FU02: the distributor and its depot sell, the pharmacy buys, our company supplies — a headed block each. An
 /// order without a distributor (from before FU02) keeps our letterhead.</para>
 /// <para>W6-FIX-c (mockup E): our company's name, address and tax id (V-13); the eight line columns, always there,
@@ -21,15 +22,16 @@ namespace Diten.CrmService.Infrastructure.Commercial;
 /// <para>Every printed string is also returned in reading order (<see cref="PreOrderRenderedDocument.Text"/>): PDFsharp
 /// writes glyph ids into the file, so this is what a test reads to see what the page says.</para>
 /// <para>Limits (reported, not hidden): the one embedded family (<see cref="CrmPdfFontResolver"/>) has no Arabic and no Chinese
-/// glyph, so those two languages come out as empty boxes; and PDFsharp 6.1 joins no Arabic letters and orders no bidi text.</para>
+/// glyph, so a name written in them still comes out as empty boxes; and PDFsharp 6.1 joins no Arabic letters and orders no bidi text.</para>
 /// </summary>
 public sealed class PreOrderDocumentRenderer : IPreOrderDocumentRenderer
 {
     private static readonly ResourceManager Words =
         new("Diten.CrmService.Infrastructure.Resources.PreOrderDocument", typeof(PreOrderDocumentRenderer).Assembly);
 
-    /// <summary>The seven tenant languages the template is written in.</summary>
-    public static readonly IReadOnlyList<string> SupportedLanguages = PreOrderDocumentRules.Languages;
+    /// <summary>The languages the embedded font can draw. A document in another of the seven (ar, zh) is printed in English and
+    /// says so (owner's decision, MOD-0168-FU02); its words stay in the resources, for the day the font has them.</summary>
+    public static readonly IReadOnlyList<string> SupportedLanguages = new[] { "en", "tr", "fr", "es", "ru" };
 
     /// <summary>The printed size of the signature image (the bytes are embedded as stored).</summary>
     private const string SignatureWidth = "5cm";
@@ -68,6 +70,10 @@ public sealed class PreOrderDocumentRenderer : IPreOrderDocumentRenderer
         section.PageSetup.LeftMargin = Unit.FromCentimeter(SideMarginCm);
         section.PageSetup.RightMargin = Unit.FromCentimeter(SideMarginCm);
         page.Title(section, title);
+        if (!page.InTheModelsLanguage)
+        {
+            page.Line(section, page.Word("EnglishOnly"));
+        }
 
         if (model.Distributor is null)
         {
@@ -233,10 +239,12 @@ public sealed class PreOrderDocumentRenderer : IPreOrderDocumentRenderer
 
         public Page(string language)
         {
-            Language = SupportedLanguages.Contains(language) ? language : "en";
-            Culture = CultureInfo.GetCultureInfo(Language);
+            InTheModelsLanguage = SupportedLanguages.Contains(language);
+            Language = InTheModelsLanguage ? language : "en";
+            Culture = CultureInfo.GetCultureInfo(InTheModelsLanguage ? language : "en-GB"); // day first, as the reader expects
         }
 
+        public bool InTheModelsLanguage { get; }
         public string Language { get; }
         public CultureInfo Culture { get; }
         public bool RightToLeft => Language == "ar";

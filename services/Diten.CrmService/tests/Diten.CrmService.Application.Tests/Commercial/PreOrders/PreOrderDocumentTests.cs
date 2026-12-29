@@ -104,7 +104,7 @@ public sealed class PreOrderDocumentTests : PreOrderTestBase
     [Theory]
     [InlineData("TR", "Ön sipariş — depo nüshası", "Bu bir ön sipariştir; faturayı depo düzenler.")]
     [InlineData("RO", "Pre-order — depot copy", "This is a pre-order; the depot issues the invoice.")]
-    [InlineData("AE", "طلب مسبق — نسخة المستودع", "هذا طلب مسبق؛ يُصدر المستودع الفاتورة.")]
+    [InlineData("AE", "Pre-order — depot copy", "This is a pre-order; the depot issues the invoice.")]            // Arabic: not printable yet, the note says so
     [InlineData("FR", "Pré-commande — exemplaire du dépositaire", "Ceci est une pré-commande ; le dépositaire établit la facture.")]
     [InlineData("RU", "Предзаказ — экземпляр дистрибьютора", "Это предварительный заказ; счёт выставляет дистрибьютор.")]
     [InlineData("ES", "Prepedido — copia del distribuidor", "Esto es un prepedido; el distribuidor emite la factura.")]
@@ -120,11 +120,12 @@ public sealed class PreOrderDocumentTests : PreOrderTestBase
 
         Assert.Equal(title, rendered.Text[0]);
         Assert.Contains(disclaimer, rendered.Text);
+        Assert.Equal(country == "AE", rendered.Text.Contains(PreOrderFu02DocumentTests.EnglishOnly));
         Assert.StartsWith("%PDF-", Encoding.ASCII.GetString(rendered.Pdf, 0, 5));
     }
 
     [Fact]
-    public async Task D4b_every_one_of_the_seven_languages_renders_a_pdf_with_its_own_words()
+    public async Task D4b_every_printable_language_renders_a_pdf_with_its_own_words()
     {
         var order = W.Stored((await Approved()).Id);
         var titles = new HashSet<string>();

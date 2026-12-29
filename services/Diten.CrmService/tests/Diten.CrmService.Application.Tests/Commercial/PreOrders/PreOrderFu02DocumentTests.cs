@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Globalization;
 using System.Resources;
+using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Diten.CrmService.Application.Features.Commercial.PreOrders;
 using Diten.CrmService.Application.Features.Commercial.PreOrders.Commands;
 using Diten.CrmService.Application.Features.VisitPlanning.MyAccounts;
@@ -11,6 +13,9 @@ using Diten.CrmService.Domain.Entities.Commercial;
 using Diten.CrmService.Infrastructure.Commercial;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using PdfSharp.Pdf;
+using PdfSharp.Pdf.Advanced;
+using PdfSharp.Pdf.IO;
 using Xunit;
 using AccountRow = Diten.CrmService.Domain.Entities.Account;
 
@@ -21,6 +26,7 @@ namespace Diten.CrmService.Application.Tests.Commercial.PreOrders;
 /// The Platform dispatch and MOD-0262 are doubles: no e-mail leaves. AC-35 is in <see cref="PreOrderFu02DistributorMongoTests"/>.</summary>
 public sealed class PreOrderFu02DocumentTests : PreOrderTestBase
 {
+    internal const string EnglishOnly = "This document cannot be printed in the recipient's language yet; it is issued in English.";
     private const string RepName = "Ayşe Temsilci";
     private const string DepotCopy = PreOrderDocumentCopies.Depot;
     private const string PharmacyCopy = PreOrderDocumentCopies.Pharmacy;
@@ -87,6 +93,26 @@ public sealed class PreOrderFu02DocumentTests : PreOrderTestBase
     private static IReadOnlyList<PlatformNotificationRequest> ExternalMails() => Platform.Requests.Where(r => r.To.Any(t => t.Email is not null)).ToList();
 
     private static List<string> From(IReadOnlyList<string> text, string heading, int count) => text.SkipWhile(t => t != heading).Take(count).ToList();
+
+    /// <summary>What the page of the PDF draws: how many characters, and how many of them are glyph 0 — the font's empty box. PDFsharp
+    /// writes a word of Windows-1252 characters as a plain string "(…)" and any other as glyph ids "&lt;…&gt;"; only the second shows a box.</summary>
+    private static (int Drawn, int Boxes) Glyphs(byte[] pdf)
+    {
+        using var document = PdfReader.Open(new MemoryStream(pdf), PdfDocumentOpenMode.Import);
+        var operators = string.Concat(document.Pages.Cast<PdfPage>().SelectMany(p => p.Contents.Elements.OfType<PdfReference>())
+            .Select(r => Encoding.Latin1.GetString(((PdfDictionary)r.Value).Stream!.UnfilteredValue)));
+        var ids = Regex.Matches(operators, "<([0-9A-Fa-f]+)>").SelectMany(m => m.Groups[1].Value.Chunk(4)).Select(c => new string(c)).ToList();
+        var plain = Regex.Matches(operators, @"\(((?:\\.|[^\\()])*)\)\s*Tj", RegexOptions.Singleline).Sum(m => Regex.Replace(m.Groups[1].Value, @"\\([0-7]{3}|.)", "x", RegexOptions.Singleline).Length);
+        return (ids.Count + plain, ids.Count(id => id == "0000"));
+    }
+
+    /// <summary>The characters of a text the font cannot draw, bold or regular: each is printed next to a Cyrillic letter, so as a glyph id.</summary>
+    private static string Undrawable(PreOrder order, IEnumerable<string> text)
+        => string.Concat(string.Concat(text).Distinct().Where(c => c != ' ').Where(c =>
+        {
+            order.Pharmacy.Name = order.Distributor!.Name = $"Ж{c}Ж";
+            return Glyphs(new PreOrderDocumentRenderer().Render(PreOrderDocumentRules.Build(order, PharmacyCopy, "en", null)).Pdf).Boxes > 0;
+        }));
 
     private static IReadOnlyList<string> Render(PreOrder order, string copy, string language)
         => new PreOrderDocumentRenderer().Render(PreOrderDocumentRules.Build(order, copy, language, null)).Text;
@@ -166,7 +192,8 @@ public sealed class PreOrderFu02DocumentTests : PreOrderTestBase
         Assert.Equal(("ru", "Europe/Moscow", TimeSpan.FromHours(3)), (ru.Language, ru.TimeZone, ru.SignedAt!.Value.Offset));
         Assert.Equal(("ar", "Asia/Dubai", TimeSpan.FromHours(4)), (ar.Language, ar.TimeZone, ar.SignedAt!.Value.Offset));
         Assert.Equal("Предзаказ — экземпляр склада отгрузки", Renderer.Text(DepotCopy)[0]);                  // the distributor is the seller, not the one this copy is for
-        Assert.Equal("طلب مسبق — نسخة الصيدلية", Renderer.Text(PharmacyCopy)[0]);
+        Assert.Equal(["Pre-order — pharmacy copy", EnglishOnly], Renderer.Text(PharmacyCopy).Take(2));        // AC-20: Arabic is written, not printed
+        Assert.DoesNotContain(EnglishOnly, Renderer.Text(DepotCopy));
         Assert.Equal(("ru", "ar"), (Mail(PreOrderNotificationEvents.TransmittedDepot).To.Single().Locale, Mail(PreOrderNotificationEvents.PharmacyCopy).To.Single().Locale));
 
         // the preview is the same document
@@ -332,11 +359,12 @@ public sealed class PreOrderFu02DocumentTests : PreOrderTestBase
         Dictionary<string, string?> Of(CultureInfo culture)
             => words.GetResourceSet(culture, createIfNotExists: true, tryParents: false)!.Cast<DictionaryEntry>().ToDictionary(e => (string)e.Key, e => (string?)e.Value);
         var english = Of(CultureInfo.InvariantCulture);
-        string[] added = ["Buyer", "Supplier", "DeliveringDepot", "DeliveringDepotEmail", "DisclaimerSeller", "QuantityModeSeller", "Title_depot_delivering"];
+        string[] added = ["EnglishOnly", "Buyer", "Supplier", "DeliveringDepot", "DeliveringDepotEmail", "DisclaimerSeller", "QuantityModeSeller", "Title_depot_delivering"];
 
-        Assert.Equal(["ar", "en", "es", "fr", "ru", "tr", "zh"], PreOrderDocumentRenderer.SupportedLanguages.Order(StringComparer.Ordinal));
+        Assert.Equal(["ar", "en", "es", "fr", "ru", "tr", "zh"], PreOrderDocumentRules.Languages.Order(StringComparer.Ordinal));
+        Assert.Equal(["en", "es", "fr", "ru", "tr"], PreOrderDocumentRenderer.SupportedLanguages.Order(StringComparer.Ordinal)); // the font draws these
         Assert.Subset(english.Keys.ToHashSet(), added.ToHashSet());
-        foreach (var language in PreOrderDocumentRenderer.SupportedLanguages.Where(l => l != "en"))
+        foreach (var language in PreOrderDocumentRules.Languages.Where(l => l != "en"))
         {
             var own = Of(CultureInfo.GetCultureInfo(language));
             Assert.True(english.Keys.Order().SequenceEqual(own.Keys.Order()), $"{language}: {string.Join(", ", english.Keys.Except(own.Keys).Concat(own.Keys.Except(english.Keys)))}");
@@ -355,6 +383,14 @@ public sealed class PreOrderFu02DocumentTests : PreOrderTestBase
     [InlineData("ru", "Продавец", "Покупатель (аптека)", "Поставщик", "Склад отгрузки: ", "Предзаказ — экземпляр склада отгрузки")]
     public async Task AC20_the_parties_are_named_in_the_language_of_the_copy(string language, string seller, string buyer, string supplier, string depot, string title)
     {
+        var words = new ResourceManager("Diten.CrmService.Infrastructure.Resources.PreOrderDocument", typeof(PreOrderDocumentRenderer).Assembly);
+        Assert.Equal([seller, buyer, supplier, depot, title], new[] { "Seller", "Buyer", "Supplier", "DeliveringDepot", "Title_depot_delivering" }
+            .Select(key => words.GetString(key, CultureInfo.GetCultureInfo(language)) + (key == "DeliveringDepot" ? ": " : "")));
+        if (!PreOrderDocumentRenderer.SupportedLanguages.Contains(language))
+        {
+            return; // written, not printed: AC20_a_recipient_of_a_language_the_font_cannot_draw…
+        }
+
         var order = W.Stored((await Pending(input: Input(AddAccount("Depo A", AddAccount("Distribütör B"))))).Id);
 
         foreach (var copy in PreOrderDocumentCopies.All)
@@ -368,6 +404,70 @@ public sealed class PreOrderFu02DocumentTests : PreOrderTestBase
 
         Assert.Equal(title, Render(order, DepotCopy, language)[0]);
         Assert.NotEqual(title, Render(order, PharmacyCopy, language)[0]);
+    }
+
+    [Theory]
+    [InlineData("AE", null, "ar", "Asia/Dubai")]
+    [InlineData("CN", null, "zh", "Asia/Shanghai")]
+    [InlineData("RO", "ar", "ar", "Europe/Bucharest")]                      // the deployment's fallback asks for it
+    [InlineData("RO", "zh", "zh", "Europe/Bucharest")]
+    public async Task AC20_a_language_the_font_cannot_draw_is_printed_in_english_with_a_note_and_mailed_as_it_is(string country, string? setting, string language, string zone)
+    {
+        _fallback = setting;
+        await Transmitted(Input(AddAccount("Depo A", AddAccount("Distribütör B"))), o => (o.Depot!.CountryCode, o.Pharmacy.CountryCode) = (country, country));
+
+        Assert.Equal(["Pre-order — delivering depot copy", EnglishOnly], Renderer.Text(DepotCopy).Take(2));
+        Assert.Equal(["Pre-order — pharmacy copy", EnglishOnly], Renderer.Text(PharmacyCopy).Take(2));
+        foreach (var copy in PreOrderDocumentCopies.All)
+        {
+            var text = Renderer.Text(copy);
+            Assert.Single(text, EnglishOnly);
+            Assert.Contains("Order date: 21/10/2026", text);                                                     // day first: not to be read as a month
+            Assert.Equal(["Seller", "Distribütör B"], From(text, "Seller", 2));
+            Assert.Contains("This is a pre-order; the selling distributor issues the invoice.", text);
+            Assert.DoesNotContain(text, t => t.Any(c => c is >= '\u0600' and <= '\u06FF' or >= '\u4E00' and <= '\u9FFF'));
+        }
+
+        Assert.All(Renderer.Calls, c => Assert.Equal((language, zone), (c.Language, c.TimeZone)));
+        Assert.Equal(2, ExternalMails().Count);
+        Assert.All(ExternalMails(), m => Assert.Equal(language, m.To.Single().Locale));                          // the mail has no font to miss
+    }
+
+    [Theory]
+    [InlineData("en")]
+    [InlineData("tr")]
+    [InlineData("fr")]
+    [InlineData("es")]
+    [InlineData("ru")]
+    [InlineData("zh")]
+    [InlineData("ar")]
+    public async Task AC20_no_copy_in_any_language_draws_an_empty_box(string language)
+    {
+        var order = W.Stored((await Transmitted(Input(AddAccount("Depo A", AddAccount("Distribütör B"))) with { RequestedDeliveryDate = W.Today.AddDays(3) })).Id);
+        var quantities = W.Stored((await Pending(PreOrderWorld.RepKg, Input(lines: Line("GLU", 40, (20, 3))))).Id);
+
+        var words = new ResourceManager("Diten.CrmService.Infrastructure.Resources.PreOrderDocument", typeof(PreOrderDocumentRenderer).Assembly);
+        var notes = PreOrderDocumentRules.Languages.Select(l => words.GetString("EnglishOnly", CultureInfo.GetCultureInfo(l))!).ToList();
+
+        foreach (var (o, copy) in new[] { order, quantities }.SelectMany(o => PreOrderDocumentCopies.All.Select(copy => (o, copy))))
+        {
+            var rendered = new PreOrderDocumentRenderer().Render(PreOrderDocumentRules.Build(o, copy, language, null, 1));
+            var (drawn, boxes) = Glyphs(rendered.Pdf);
+            Assert.True(drawn >= rendered.Text.Sum(t => t.Count(c => !char.IsWhiteSpace(c))), $"{language}/{copy}: only {drawn} glyphs read");
+            Assert.True(boxes == 0, $"{language}/{copy}: {boxes} empty boxes");
+            Assert.Equal("", Undrawable(W.Stored(o.Id), rendered.Text));
+            Assert.Equal(language is "ar" or "zh" ? [EnglishOnly] : [], rendered.Text.Intersect(notes));
+        }
+    }
+
+    [Fact]
+    public async Task AC20_a_name_in_a_script_the_font_lacks_is_still_boxes_the_known_limit()
+    {
+        var order = W.Stored((await Pending()).Id);
+        order.Pharmacy.Name = "صيدلية";
+
+        Assert.Equal(6, Glyphs(new PreOrderDocumentRenderer().Render(PreOrderDocumentRules.Build(order, PharmacyCopy, "ar", null)).Pdf).Boxes);
+        Assert.Equal("ص", Undrawable(order, ["Şifa ص"]));                                                       // so the measures above see one
     }
 
     // ── AC-27: no way into CRM from outside ──────────────────────────────────────────────────────────────────────

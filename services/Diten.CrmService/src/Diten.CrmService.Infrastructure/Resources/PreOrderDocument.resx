@@ -53,4 +53,5 @@
   <data name="DisclaimerSeller" xml:space="preserve"><value>This is a pre-order; the selling distributor issues the invoice.</value></data>
   <data name="QuantityModeSeller" xml:space="preserve"><value>Quantities only — the selling distributor applies the price.</value></data>
   <data name="Title_depot_delivering" xml:space="preserve"><value>Pre-order — delivering depot copy</value></data>
+  <data name="EnglishOnly" xml:space="preserve"><value>This document cannot be printed in the recipient's language yet; it is issued in English.</value></data>
 </root>

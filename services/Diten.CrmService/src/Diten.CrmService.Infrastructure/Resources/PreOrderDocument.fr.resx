@@ -53,4 +53,5 @@
   <data name="DisclaimerSeller" xml:space="preserve"><value>Ceci est une pré-commande ; le distributeur vendeur établit la facture.</value></data>
   <data name="QuantityModeSeller" xml:space="preserve"><value>Quantités seulement — le distributeur vendeur applique le prix.</value></data>
   <data name="Title_depot_delivering" xml:space="preserve"><value>Pré-commande — exemplaire du dépôt de livraison</value></data>
+  <data name="EnglishOnly" xml:space="preserve"><value>Ce document ne peut pas encore être imprimé dans la langue du destinataire ; il est établi en anglais.</value></data>
 </root>

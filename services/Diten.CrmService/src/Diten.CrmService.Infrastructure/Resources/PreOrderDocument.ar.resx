@@ -53,4 +53,5 @@
   <data name="DisclaimerSeller" xml:space="preserve"><value>هذا طلب مسبق؛ يُصدر الموزّع البائع الفاتورة.</value></data>
   <data name="QuantityModeSeller" xml:space="preserve"><value>كميات فقط — يطبّق الموزّع البائع السعر.</value></data>
   <data name="Title_depot_delivering" xml:space="preserve"><value>طلب مسبق — نسخة المستودع المسلِّم</value></data>
+  <data name="EnglishOnly" xml:space="preserve"><value>لا يمكن بعد طباعة هذا المستند بلغة المستلم؛ وهو صادر باللغة الإنجليزية.</value></data>
 </root>
