@@ -82,11 +82,6 @@ const PLAIN = `
   </form>`;
 
 describe("a form that declares no sections", () => {
-  // Written down from the tracker as it was before the sections were added.
-  const chip = (badge, required, error, errorHidden) => `<div class="d-flex align-items-center me-4" data-required-tracker="">`
-    + `<span id="unified-tracker-N" class="${badge}" style="opacity: 0.9; transition: all 0.3s ease; cursor: default;">`
-    + `<div class="required-part d-flex align-items-center"><i class="bx bx-check-shield me-1 lh-1"></i> <span class="required-text">${required}</span></div>`
-    + `<div class="${errorHidden}" style="border-color: rgba(0,0,0,0.1) !important;"><i class="bx bx-error-circle me-1 lh-1"></i> <span class="error-text">${error}</span></div></span></div>`;
   const wrapper = () => document.querySelector("#actions > [data-required-tracker]");
 
   const change = (id, apply) => {
@@ -98,6 +93,7 @@ describe("a form that declares no sections", () => {
 
   it("draws and recounts as before", async () => {
     boot(PLAIN);
+    // The drawings here were written down from the tracker as it was before the sections were added.
     // Six required fields, none filled. Errors: the old mark, the broken address, and the unticked required box.
     expect(drawn(wrapper())).toMatchInlineSnapshot(`"<div class="d-flex align-items-center me-4" data-required-tracker=""><span id="unified-tracker-N" class="badge bg-label-danger fs-6 px-3 py-2 d-flex align-items-center" style="opacity: 0.9; transition: all 0.3s ease; cursor: default;"><div class="required-part d-flex align-items-center"><i class="bx bx-check-shield me-1 lh-1"></i><span class="required-text">0 / 6</span></div><div class="error-part d-flex align-items-center ms-2 ps-2 border-start" style="border-color: rgba(0,0,0,0.1) !important;"><i class="bx bx-error-circle me-1 lh-1"></i><span class="error-text">Errors: 3</span></div></span></div>"`);
 
