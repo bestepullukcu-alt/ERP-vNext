@@ -68,8 +68,8 @@ window.HcmEmployeeDetail = (function () {
         fromService('legalEntity', detail.legalEntity, U.named(detail.legalEntity));
         dated('startDate', detail.startDate);
         coded('workerType', detail.workerType);
-        fromService('organizationUnit', detail.organizationUnit, U.named(detail.organizationUnit));
-        fromService('position', detail.position, U.named(detail.position));
+        fromService('organizationUnit', detail.organizationUnit, U.cardName(detail.organizationUnit));
+        fromService('position', detail.position, U.cardName(detail.position));
         fromService('manager', detail.manager, U.managerField(detail.manager, detail.position));
         coded('contractType', detail.contractType);
         dated('contractEndDate', detail.contractEndDate);
@@ -82,8 +82,8 @@ window.HcmEmployeeDetail = (function () {
 
         cell('summaryNumber', number(detail), !detail.employeeNumber, true);
         fromService('summaryLegalEntity', detail.legalEntity, U.named(detail.legalEntity));
-        fromService('summaryPosition', detail.position, U.named(detail.position));
-        fromService('summaryOrganizationUnit', detail.organizationUnit, U.named(detail.organizationUnit));
+        fromService('summaryPosition', detail.position, U.cardName(detail.position));
+        fromService('summaryOrganizationUnit', detail.organizationUnit, U.cardName(detail.organizationUnit));
         dated('summaryStartDate', detail.startDate);
         const badge = document.getElementById('hcm-detail-summaryStatus');
         if (badge) badge.textContent = U.statusText(detail.status);

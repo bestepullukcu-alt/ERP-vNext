@@ -396,6 +396,23 @@ describe("HCM request summary", () => {
     }
   });
 
+  it.each([
+    [{ state: "none" }, "L:NotEntered"],
+    [{ state: "forbidden" }, "L:NameForbidden"],
+    [{ state: "removed" }, "L:NameRemoved"],
+    [{ state: "unavailable" }, "L:NameUnavailable"]
+  ])("writes a unit and a position as not entered only when none was chosen (%j)", async (value, said) => {
+    const places = {
+      details: ["organizationUnit", "position", "summaryOrganizationUnit", "summaryPosition"],
+      request: ["organizationUnit", "position"]
+    };
+    for (const [screen, names] of Object.entries(places)) {
+      const answered = { ...(screen === "details" ? profile : summary), organizationUnit: value, position: value };
+      await mount(screen, (url) => (url.includes("/history") ? ok(historyPage) : ok(answered)));
+      expect([screen, ...names.map(field)]).toEqual([screen, ...names.map(() => said)]);
+    }
+  });
+
   /* The people card says why there is no manager, and says "there is none" only when that is known. */
   it.each([
     [{ state: "none" }, { state: "ok", name: "Uzman" }, "L:PeopleNoManager"],

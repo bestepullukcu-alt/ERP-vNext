@@ -162,8 +162,8 @@ window.HcmEmployeeRequest = (function () {
         sensitive(summary, 'dateOfBirth', summary.sensitive?.dateOfBirth, U.formatDate);
         cell('workEmail', U.entered(summary.workEmail), !summary.workEmail, true);
 
-        fromService('organizationUnit', summary.organizationUnit, U.named(summary.organizationUnit));
-        fromService('position', summary.position, U.named(summary.position));
+        fromService('organizationUnit', summary.organizationUnit, U.cardName(summary.organizationUnit));
+        fromService('position', summary.position, U.cardName(summary.position));
         fromService('manager', summary.manager, U.managerField(summary.manager, summary.position));
         cell('contractType', U.coded('contractType', summary.contractType), !summary.contractType);
         cell('contractEndDate', U.entered(U.formatDate(summary.contractEndDate)), !summary.contractEndDate);
