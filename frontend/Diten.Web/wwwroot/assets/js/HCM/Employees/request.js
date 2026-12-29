@@ -164,7 +164,7 @@ window.HcmEmployeeRequest = (function () {
 
         fromService('organizationUnit', summary.organizationUnit, U.named(summary.organizationUnit));
         fromService('position', summary.position, U.named(summary.position));
-        fromService('manager', summary.manager, U.managerName(summary.manager));
+        fromService('manager', summary.manager, U.managerField(summary.manager, summary.position));
         cell('contractType', U.coded('contractType', summary.contractType), !summary.contractType);
         cell('contractEndDate', U.entered(U.formatDate(summary.contractEndDate)), !summary.contractEndDate);
         // An end belongs to a fixed term; a date that was recorded is shown whatever the contract says.

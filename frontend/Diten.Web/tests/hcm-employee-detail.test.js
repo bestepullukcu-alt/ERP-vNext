@@ -385,6 +385,17 @@ describe("HCM request summary", () => {
     expect(visible("hcm-request-closed-note")).toBe(false);
   });
 
+  it.each([
+    [{ state: "none" }, "L:NotEntered"],
+    [{ state: "ok", name: "Uzman" }, "L:NoManager"]
+  ])("says in the manager field that there is none only where a position is chosen (position %j)", async (position, said) => {
+    for (const screen of ["details", "request"]) {
+      const answered = { ...(screen === "details" ? profile : summary), manager: { state: "none" }, position };
+      await mount(screen, (url) => (url.includes("/history") ? ok(historyPage) : ok(answered)));
+      expect([screen, field("manager")]).toEqual([screen, said]);
+    }
+  });
+
   /* The people card says why there is no manager, and says "there is none" only when that is known. */
   it.each([
     [{ state: "none" }, { state: "ok", name: "Uzman" }, "L:PeopleNoManager"],

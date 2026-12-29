@@ -440,6 +440,17 @@ describe("hiring form", () => {
     expect(document.getElementById("hcm-manager").textContent).not.toContain("Geç Gelen");
   });
 
+  // The review card of the form says the same two things: nothing entered without a position, no manager with one.
+  it.each([[null, "NotEntered"], [POSITION, "ManagerNone"]])(
+    "says on the review card that there is no manager only where a position is chosen (position %s)", async (positionId, word) => {
+      await mount(service({ draft: { ...FULL, positionId },
+        answers: (method, url) => (url.endsWith("/options") ? ok({ units: { state: "ok", items: [{ id: UNIT, name: "Üretim" }] },
+          positions: { state: "ok", items: [{ id: POSITION, name: "Uzman" }] }, manager: { state: "none" } }) : null) }), { draftId: ID });
+      await click("#hcm-step-review-trigger");
+      await until(() => document.getElementById("hcm-check-result").textContent !== "");
+      expect(document.getElementById("hcm-review-manager").textContent).toBe(words[word]);
+    });
+
   it("shows the manager of the position in the summary of the last step", async () => {
     await mount(service({ draft: { ...FULL } }), { draftId: ID });
     await click("#hcm-step-review-trigger");

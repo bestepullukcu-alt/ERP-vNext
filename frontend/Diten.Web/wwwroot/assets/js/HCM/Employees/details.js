@@ -70,7 +70,7 @@ window.HcmEmployeeDetail = (function () {
         coded('workerType', detail.workerType);
         fromService('organizationUnit', detail.organizationUnit, U.named(detail.organizationUnit));
         fromService('position', detail.position, U.named(detail.position));
-        fromService('manager', detail.manager, U.managerName(detail.manager));
+        fromService('manager', detail.manager, U.managerField(detail.manager, detail.position));
         coded('contractType', detail.contractType);
         dated('contractEndDate', detail.contractEndDate);
         // An end belongs to a fixed term; a date that was recorded is shown whatever the contract says.

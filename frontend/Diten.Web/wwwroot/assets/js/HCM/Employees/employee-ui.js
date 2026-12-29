@@ -92,6 +92,9 @@ window.HcmEmployeeUi = (function () {
 
     // With no position chosen there is nothing to say about a manager: like the unit and the position, a dash.
     const managerName = (value, position) => (value?.state === 'none' && position?.state !== 'none' ? L().NoManager || '' : named(value));
+    // A field of a read-only card: with no position chosen the manager is not entered yet, as the card's other empty fields.
+    const managerField = (value, position) => (value?.state === 'none' && position?.state === 'none'
+        ? L().NotEntered || '' : managerName(value, position));
     // The people card never stays empty. Only a manager that is known to be missing is said to be missing.
     const withoutManager = (manager, position) => (manager?.state === 'none'
         ? (position?.state === 'none' ? L().PeopleManagerLater : L().PeopleNoManager) || ''
@@ -247,5 +250,5 @@ window.HcmEmployeeUi = (function () {
         return { load, reload };
     };
 
-    return { errorText, parse, formatDate, dateFieldFormat, dateFieldPlaceholder, formatMoment, statusText, requestStatusText, decisionText, statusClass, requestStatusClass, paint, codeText, coded, named, managerName, withoutManager, entered, setText, fill, person, history, historyRow };
+    return { errorText, parse, formatDate, dateFieldFormat, dateFieldPlaceholder, formatMoment, statusText, requestStatusText, decisionText, statusClass, requestStatusClass, paint, codeText, coded, named, managerName, withoutManager, managerField, entered, setText, fill, person, history, historyRow };
 })();
