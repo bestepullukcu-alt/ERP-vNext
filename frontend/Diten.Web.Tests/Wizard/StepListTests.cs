@@ -74,20 +74,65 @@ public sealed class StepListTests : IClassFixture<WebApplicationFactory<Program>
         Assert.Contains("aria-selected=\"true\"", Part(html, "person"));
     }
 
-    [Fact]
-    public async Task Shows_below_lg_only_the_numbers_and_the_selected_steps_label()
+    // The summary below lg of one step: from its own mark to the next summary or the end of the part.
+    private static string Summary(string html, string key)
     {
-        var html = await Render(List(Step("person", active: true), Step("job")));
+        var parts = Regex.Split(html, "(?=<div class=\"d-lg-none px-3 pb-3)");
+        return System.Net.WebUtility.HtmlDecode(parts.Single(part => part.Contains($"data-step-summary=\"{key}\"", StringComparison.Ordinal)));
+    }
 
-        var chosen = Assert.Single(Classes(Part(html, "person"), "data-step-label"));
-        var other = Assert.Single(Classes(Part(html, "job"), "data-step-label"));
-        Assert.False(Hidden(chosen));
-        Assert.True(Hidden(other));
-        Assert.Contains("d-lg-grid", other.Split(' '));
+    [Fact]
+    public async Task Keeps_the_numbers_in_one_row_below_lg()
+    {
+        var html = await Render(List(Enumerable.Range(1, 7).Select(i => Step("s" + i, active: i == 1)).ToArray()));
 
-        // The other step keeps its name for a screen reader; the selected one does not say it twice.
-        Assert.False(Hidden(Assert.Single(Classes(Part(html, "job"), "data-step-narrow-text"))));
-        Assert.True(Hidden(Assert.Single(Classes(Part(html, "person"), "data-step-narrow-text"))));
+        var row = Regex.Match(html, "<div class=\"(bs-stepper-header[^\"]*)\"").Groups[1].Value.Split(' ');
+        Assert.Contains("flex-row", row);
+        Assert.Contains("flex-nowrap", row);
+        Assert.DoesNotContain("flex-wrap", row);
+        Assert.Contains("flex-lg-column", row);
+        // No label stands beside a number below lg, so every number has the same place: no padding above or below it.
+        Assert.All(Regex.Matches(html, "<span class=\"(bs-stepper-label[^\"]*)\"").Select(m => m.Groups[1].Value.Split(' ')), label =>
+        {
+            Assert.Contains("d-none", label);
+            Assert.Contains("d-lg-grid", label);
+        });
+        Assert.All(Regex.Matches(html, "<button[^>]*class=\"(step-trigger[^\"]*)\"").Select(m => m.Groups[1].Value.Split(' ')),
+            trigger => Assert.Contains("py-0", trigger));
+    }
+
+    [Fact]
+    public async Task Says_the_chosen_step_once_below_the_row()
+    {
+        var html = await Render(List(Step("person"), Step("job", active: true, status: "L:Decision"), Step("review")));
+
+        Assert.False(Hidden(Classes(html, "data-step-summary")[1]));
+        Assert.True(Hidden(Classes(html, "data-step-summary")[0]));
+        Assert.True(Hidden(Classes(html, "data-step-summary")[2]));
+        var chosen = Summary(html, "job");
+        Assert.Contains("2 / 3 · L:job", chosen);
+        Assert.Contains("data-required-section-badge=\"job\"", chosen);
+        Assert.Contains("L:Decision", chosen);
+        // A tab list holds tabs only: the summaries stand after it.
+        Assert.True(html.IndexOf("data-step-summary", StringComparison.Ordinal) > html.LastIndexOf("role=\"tab\"", StringComparison.Ordinal));
+        Assert.Matches("</button>\\s*</div>\\s*</div>\\s*<div class=\"d-lg-none px-3 pb-3", html);
+        // The tab keeps its name for a screen reader, the chosen one too.
+        Assert.All(new[] { "person", "job", "review" }, key => Assert.Contains($"<span class=\"visually-hidden d-lg-none\">L:{key}", Part(html, key)));
+    }
+
+    [Fact]
+    public async Task Says_the_place_the_way_the_page_gives_it()
+    {
+        var model = List(Step("person"), Step("job", active: true));
+        var other = new StepListViewModel
+        {
+            Id = model.Id, AriaLabel = model.AriaLabel, CompletedText = model.CompletedText, ErrorText = model.ErrorText,
+            PositionFormat = "L:Place-{0}-{1}-{2}", Steps = model.Steps
+        };
+
+        var html = await Render(other);
+
+        Assert.Contains("L:Place-2-2-L:job", Summary(html, "job"));
     }
 
     [Theory]
@@ -102,9 +147,10 @@ public sealed class StepListTests : IClassFixture<WebApplicationFactory<Program>
         var done = Classes(html, "data-required-section-done");
         var error = Classes(html, "data-required-section-error");
         var state = Classes(html, "data-step-status");
-        Assert.Equal(2, done.Count);
+        // On the label, for the screen reader and, for the tick and the second state, in the summary.
+        Assert.Equal(3, done.Count);
         Assert.Equal(2, error.Count);
-        Assert.Equal(2, state.Count);
+        Assert.Equal(3, state.Count);
         Assert.All(done, c => Assert.Equal(!completed, Hidden(c)));
         Assert.All(error, c => Assert.Equal(!hasError, Hidden(c)));
         Assert.All(state, c => Assert.Equal(!status, Hidden(c)));
@@ -120,7 +166,8 @@ public sealed class StepListTests : IClassFixture<WebApplicationFactory<Program>
         var html = await Render(List(Step("person", active: true, status: "L:Decision"), Step("job", completed: true, hasError: true)));
 
         var said = Regex.Replace(html, "<[^>]+>", " ").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-        Assert.All(said, word => Assert.True(word.StartsWith("L:", StringComparison.Ordinal) || int.TryParse(word, out _), word));
+        // The marks between the number, the count and the name are those of the format the page gave.
+        Assert.All(said, word => Assert.True(word.StartsWith("L:", StringComparison.Ordinal) || int.TryParse(word, out _) || word is "/" or "&#xB7;", word));
     }
 
     /// <summary>The counter's vitest reads this file as the list the view draws; a change of the view must change the file.</summary>

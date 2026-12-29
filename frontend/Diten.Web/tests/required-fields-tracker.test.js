@@ -185,7 +185,7 @@ describe("a form that names its step list", () => {
     expect([said("person"), said("job"), said("review")]).toEqual(["0 / 1", "0 / 1", ""]);
     expect(tone("person")).toBe("badge bg-label-danger");
     expect(total()).toBe("0 / 2");
-    expect([shown("done", "person"), shown("error", "person")]).toEqual([[false, false], [false, false]]);
+    expect([shown("done", "person"), shown("error", "person")]).toEqual([[false, false, false], [false, false]]);
     expect(badge("review").firstElementChild).toBeNull();
   });
 
@@ -193,8 +193,8 @@ describe("a form that names its step list", () => {
     type("f-first", "a");
     expect([said("person"), tone("person"), total()]).toEqual(["1 / 1", "badge bg-label-success", "1 / 2"]);
     // The tick is drawn and also said to a screen reader.
-    expect(shown("done", "person")).toEqual([true, true]);
-    expect(shown("done", "job")).toEqual([false, false]);
+    expect(shown("done", "person")).toEqual([true, true, true]);
+    expect(shown("done", "job")).toEqual([false, false, false]);
 
     // A field that appears is counted in its step and in the total.
     document.getElementById("f-until-row").classList.remove("d-none");
@@ -204,7 +204,15 @@ describe("a form that names its step list", () => {
     expect([said("job"), tone("job"), total()]).toEqual(["1 / 2", "badge bg-label-warning", "2 / 3"]);
     type("f-until", "v");
     expect([said("job"), total()]).toEqual(["2 / 2", "3 / 3"]);
-    expect(shown("done", "job")).toEqual([true, true]);
+    expect(shown("done", "job")).toEqual([true, true, true]);
+  });
+
+  it("writes a step's count on its summary below lg as on its label", async () => {
+    type("f-first", "a");
+    await settle();
+
+    expect(marks("badge", "person").map((place) => place.textContent)).toEqual(["1 / 1", "1 / 1"]);
+    expect(list().querySelector('[data-step-summary="person"] [data-required-section-badge]').textContent).toBe("1 / 1");
   });
 
   it("turns a step with a refused field into its error count, on the step and on the total", async () => {
@@ -213,23 +221,23 @@ describe("a form that names its step list", () => {
     // An optional, empty field the page refused: the theme's mark alone says so.
     await invalid("f-mail", true);
     expect([said("person"), tone("person")]).toEqual(["Errors: 1", "badge bg-label-danger"]);
-    expect([shown("done", "person"), shown("error", "person")]).toEqual([[false, false], [true, true]]);
+    expect([shown("done", "person"), shown("error", "person")]).toEqual([[false, false, false], [true, true]]);
     expect([total(), totalError()]).toEqual(["1 / 2", "Errors: 1"]);
     expect(shown("error", "job")).toEqual([false, false]);
 
     await invalid("f-mail", false);
     expect([said("person"), totalError()]).toEqual(["1 / 1", ""]);
-    expect([shown("done", "person"), shown("error", "person")]).toEqual([[true, true], [false, false]]);
+    expect([shown("done", "person"), shown("error", "person")]).toEqual([[true, true, true], [false, false]]);
   });
 
   it("gives a step with nothing required no tick and no count, and takes its own error marks back", async () => {
-    expect(shown("done", "review")).toEqual([false, false]);
+    expect(shown("done", "review")).toEqual([false, false, false]);
 
     await invalid("f-comment", true);
-    expect([said("review"), shown("done", "review"), shown("error", "review")]).toEqual(["Errors: 1", [false, false], [true, true]]);
+    expect([said("review"), shown("done", "review"), shown("error", "review")]).toEqual(["Errors: 1", [false, false, false], [true, true]]);
 
     await invalid("f-comment", false);
-    expect([said("review"), shown("done", "review"), shown("error", "review")]).toEqual(["", [false, false], [false, false]]);
+    expect([said("review"), shown("done", "review"), shown("error", "review")]).toEqual(["", [false, false, false], [false, false]]);
   });
 
   it("keeps a tick the page drew on a step it does not count", () => {
@@ -237,7 +245,7 @@ describe("a form that names its step list", () => {
 
     type("f-first", "a");
 
-    expect(shown("done", "review")).toEqual([true, true]);
+    expect(shown("done", "review")).toEqual([true, true, true]);
   });
 
   it("never writes a step's second state", async () => {
@@ -246,7 +254,7 @@ describe("a form that names its step list", () => {
     await invalid("f-unit", false);
 
     expect(said("job")).toBe("1 / 1");
-    expect(status()).toEqual(["L:Decision", "L:Decision"]);
+    expect(status()).toEqual(["L:Decision", "L:Decision", "L:Decision"]);
     expect(list().querySelector('[data-step-status="job"]').classList.contains("d-none")).toBe(false);
   });
 });

@@ -10,7 +10,7 @@ namespace Diten.Web.Models.Wizard;
 /// </summary>
 public sealed class StepListViewModel
 {
-    /// <summary>The list's element id.</summary>
+    /// <summary>The id of the element that holds the tab list and the summaries.</summary>
     public required string Id { get; init; }
 
     /// <summary>The list's accessible name.</summary>
@@ -21,6 +21,12 @@ public sealed class StepListViewModel
 
     /// <summary>What a screen reader is told where an error mark is shown.</summary>
     public required string ErrorText { get; init; }
+
+    /// <summary>
+    /// How the summary below lg says the chosen step: {0} is its number, {1} how many steps there are, {2} its name.
+    /// The default holds marks only; a page whose language writes the place with words gives its own.
+    /// </summary>
+    public string PositionFormat { get; init; } = "{0} / {1} · {2}";
 
     /// <summary>The steps, in order; the numbers come from this order.</summary>
     public IReadOnlyList<StepListItem> Steps { get; init; } = [];
