@@ -7,18 +7,18 @@
   <data name="FormCreateTitle" xml:space="preserve"><value>Yeni çalışan</value></data>
   <data name="FormEditTitle" xml:space="preserve"><value>Çalışan taslağını düzenle</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Çalışanlar</value></data>
-  <data name="SaveDraft" xml:space="preserve"><value>Taslağı kaydet</value></data>
+  <data name="SaveDraft" xml:space="preserve"><value>Taslağı Kaydet</value></data>
   <data name="Leave" xml:space="preserve"><value>Vazgeç</value></data>
-  <data name="CancelDraft" xml:space="preserve"><value>Taslağı iptal et</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>Taslağı İptal Et</value></data>
   <data name="CancelDraftTitle" xml:space="preserve"><value>Bu taslak iptal edilsin mi?</value></data>
   <data name="CancelDraftText" xml:space="preserve"><value>Kayıt geçmişte kalır. İptal edilen taslak düzenlenemez.</value></data>
   <data name="CancelReason" xml:space="preserve"><value>İptal nedeni</value></data>
   <data name="CancelReasonInvalid" xml:space="preserve"><value>3 ile 500 karakter arasında bir neden yazın.</value></data>
-  <data name="CancelDraftKeep" xml:space="preserve"><value>Taslak kalsın</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>Taslak Kalsın</value></data>
   <data name="UnsavedChangesTitle" xml:space="preserve"><value>Kaydedilmemiş değişiklikler</value></data>
   <data name="UnsavedChangesText" xml:space="preserve"><value>Son kayıttan sonra yazdıklarınız kaybolacak.</value></data>
-  <data name="UnsavedChangesConfirm" xml:space="preserve"><value>Değişiklikleri at</value></data>
-  <data name="UnsavedChangesStay" xml:space="preserve"><value>Formda kal</value></data>
+  <data name="UnsavedChangesConfirm" xml:space="preserve"><value>Değişiklikleri At</value></data>
+  <data name="UnsavedChangesStay" xml:space="preserve"><value>Formda Kal</value></data>
   <data name="StepIdentity" xml:space="preserve"><value>Şirket ve kişi</value></data>
   <data name="StepPlacement" xml:space="preserve"><value>İş ve sözleşme</value></data>
   <data name="StepContact" xml:space="preserve"><value>İletişim</value></data>
@@ -82,11 +82,11 @@
   <data name="SearchTemporary" xml:space="preserve"><value>Benzer kişi denetimi şu an yapılamadı. Taslağınız kayıtlı, biraz sonra yeniden deneyin.</value></data>
   <data name="SearchLimitExceeded" xml:space="preserve"><value>Rehberde bu adla {0}'den çok kayıt var, denetim tamamlanamadı. Taslağınız kayıtlı. Destek ekibine bildirildi; sınır yükseltilince yeniden denetleyin.</value></data>
   <data name="SearchLimitRecords" xml:space="preserve"><value>İK kayıtlarında bu bilgilerle eşleşen {0} kayıttan fazlası var, denetim tamamlanamadı. Taslağınız kayıtlı. Destek ekibine başvurun.</value></data>
-  <data name="SkipToReview" xml:space="preserve"><value>Kalanı sonra doldur, kontrole geç</value></data>
+  <data name="SkipToReview" xml:space="preserve"><value>Kalanı Sonra Doldur, Kontrole Geç</value></data>
   <data name="PersonSearchLimit" xml:space="preserve"><value>Eşleşen kayıt sayısı sınırı aştı; denetim tamamlanamadı, karar kaydedilmedi. Taslağınız kayıtlı. Destek ekibine başvurun.</value></data>
   <data name="CandidatesTitle" xml:space="preserve"><value>Bu kişilerden biri mi?</value></data>
   <data name="CandidateDifferent" xml:space="preserve"><value>Hayır, farklı bir kişi</value></data>
-  <data name="SaveDecision" xml:space="preserve"><value>Kararı kaydet</value></data>
+  <data name="SaveDecision" xml:space="preserve"><value>Kararı Kaydet</value></data>
   <data name="ChooseCandidate" xml:space="preserve"><value>Önce seçeneklerden birini seçin.</value></data>
   <data name="CandidateEmployee" xml:space="preserve"><value>Çalışan kaydı</value></data>
   <data name="CandidateRequest" xml:space="preserve"><value>Açık işe giriş isteği</value></data>
@@ -187,7 +187,7 @@
   <data name="GroupDocuments" xml:space="preserve"><value>Belgeler</value></data>
   <data name="GroupDocumentsText" xml:space="preserve"><value>İş sözleşmesi, kimlik, diploma ve benzeri dosyalar.</value></data>
   <data name="SystemUser" xml:space="preserve"><value>Sistem kullanıcısı</value></data>
-  <data name="SeeRecords" xml:space="preserve"><value>Kayıtlara bak</value></data>
+  <data name="SeeRecords" xml:space="preserve"><value>Kayıtlara Bak</value></data>
   <data name="FirstNameHint" xml:space="preserve"><value>Kimlikteki adı</value></data>
   <data name="MiddleNameHint" xml:space="preserve"><value>Varsa</value></data>
   <data name="LastNameHint" xml:space="preserve"><value>Kimlikteki soyadı</value></data>
@@ -195,7 +195,7 @@
   <data name="PersonalEmailHint" xml:space="preserve"><value>ad@ornek.com</value></data>
   <data name="MobilePhoneHint" xml:space="preserve"><value>+90 5XX XXX XX XX</value></data>
   <data name="BirthDateRulesHidden" xml:space="preserve"><value>Doğum tarihine bağlı kurallar gösterilmiyor.</value></data>
-  <data name="ManagerAfterPosition" xml:space="preserve"><value>Pozisyon seçilince kendiliğinden gelir</value></data>
+  <data name="ManagerAfterPosition" xml:space="preserve"><value>Yönetici, pozisyon seçilince kendiliğinden gelir.</value></data>
   <data name="ManagerFound" xml:space="preserve"><value>Yöneticisi: {0}. Seçtiğiniz pozisyondan geldi.</value></data>
   <data name="ManagerNone" xml:space="preserve"><value>Bu pozisyonun yöneticisi yok</value></data>
   <data name="OfferDate" xml:space="preserve"><value>Teklif tarihi</value></data>
@@ -230,26 +230,26 @@
   <data name="BankName" xml:space="preserve"><value>Banka adı</value></data>
   <data name="Iban" xml:space="preserve"><value>IBAN</value></data>
   <data name="CostCentre" xml:space="preserve"><value>Masraf merkezi</value></data>
-  <data name="AddPerson" xml:space="preserve"><value>Kişi ekle</value></data>
+  <data name="AddPerson" xml:space="preserve"><value>Kişi Ekle</value></data>
   <data name="Biography" xml:space="preserve"><value>Kısa özgeçmiş</value></data>
   <data name="School" xml:space="preserve"><value>Okul</value></data>
   <data name="FieldOfStudy" xml:space="preserve"><value>Bölüm</value></data>
   <data name="GraduationYear" xml:space="preserve"><value>Mezuniyet yılı</value></data>
-  <data name="AddSchool" xml:space="preserve"><value>Okul ekle</value></data>
+  <data name="AddSchool" xml:space="preserve"><value>Okul Ekle</value></data>
   <data name="StartedOn" xml:space="preserve"><value>Başlangıç</value></data>
   <data name="EndedOn" xml:space="preserve"><value>Bitiş</value></data>
-  <data name="AddJob" xml:space="preserve"><value>İş ekle</value></data>
+  <data name="AddJob" xml:space="preserve"><value>İş Ekle</value></data>
   <data name="Skill" xml:space="preserve"><value>Beceri</value></data>
   <data name="Level" xml:space="preserve"><value>Seviye</value></data>
-  <data name="AddSkill" xml:space="preserve"><value>Beceri ekle</value></data>
+  <data name="AddSkill" xml:space="preserve"><value>Beceri Ekle</value></data>
   <data name="Language" xml:space="preserve"><value>Dil</value></data>
-  <data name="AddLanguage" xml:space="preserve"><value>Dil ekle</value></data>
+  <data name="AddLanguage" xml:space="preserve"><value>Dil Ekle</value></data>
   <data name="CertificateName" xml:space="preserve"><value>Sertifika adı</value></data>
   <data name="CertificateIssuer" xml:space="preserve"><value>Veren kurum</value></data>
   <data name="ValidUntil" xml:space="preserve"><value>Geçerlilik bitişi</value></data>
-  <data name="AddCertificate" xml:space="preserve"><value>Sertifika ekle</value></data>
+  <data name="AddCertificate" xml:space="preserve"><value>Sertifika Ekle</value></data>
   <data name="DocumentType" xml:space="preserve"><value>Belge türü</value></data>
-  <data name="AddFile" xml:space="preserve"><value>Dosya ekle</value></data>
+  <data name="AddFile" xml:space="preserve"><value>Dosya Ekle</value></data>
   <data name="CandidatesText" xml:space="preserve"><value>Aynı kişiye iki kayıt açılmasın diye soruyoruz. Birini seçip kararı kaydedin.</value></data>
   <data name="DecisionAwaited" xml:space="preserve"><value>Benzer kişi kararı bekleniyor.</value></data>
   <data name="DecisionNeeded" xml:space="preserve"><value>Karar gerekli</value></data>

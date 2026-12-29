@@ -41,12 +41,12 @@
   <data name="ViewAwaitingMyApproval" xml:space="preserve"><value>Awaiting my approval</value></data>
   <data name="ViewFilter" xml:space="preserve"><value>Ready view</value></data>
   <data name="ViewMyDrafts" xml:space="preserve"><value>My drafts</value></data>
-  <data name="ViewProfile" xml:space="preserve"><value>Open profile</value></data>
-  <data name="ViewRequest" xml:space="preserve"><value>Open request summary</value></data>
+  <data name="ViewProfile" xml:space="preserve"><value>Open Profile</value></data>
+  <data name="ViewRequest" xml:space="preserve"><value>Open Request Summary</value></data>
   <data name="ViewStartingSoon" xml:space="preserve"><value>Starting soon</value></data>
   <data name="NoManager" xml:space="preserve"><value>No manager</value></data>
-  <data name="NewEmployee" xml:space="preserve"><value>New employee</value></data>
-  <data name="EditDraft" xml:space="preserve"><value>Edit draft</value></data>
+  <data name="NewEmployee" xml:space="preserve"><value>New Employee</value></data>
+  <data name="EditDraft" xml:space="preserve"><value>Edit Draft</value></data>
   <data name="LegalEntity" xml:space="preserve"><value>Company</value></data>
   <data name="Account" xml:space="preserve"><value>Account</value></data>
 </root>

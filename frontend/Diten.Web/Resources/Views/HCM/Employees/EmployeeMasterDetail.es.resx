@@ -29,7 +29,7 @@
   <data name="FirstName" xml:space="preserve"><value>Nombre</value></data>
   <data name="HiddenByPermission" xml:space="preserve"><value>Oculto: no tiene permiso</value></data>
   <data name="HistoryEmpty" xml:space="preserve"><value>Todavía no hay historial.</value></data>
-  <data name="HistoryMore" xml:space="preserve"><value>Mostrar más</value></data>
+  <data name="HistoryMore" xml:space="preserve"><value>Mostrar Más</value></data>
   <data name="LastName" xml:space="preserve"><value>Apellidos</value></data>
   <data name="LegalEntity" xml:space="preserve"><value>Empresa</value></data>
   <data name="Manager" xml:space="preserve"><value>Responsable</value></data>
@@ -76,12 +76,12 @@
   <data name="LinkedPerson" xml:space="preserve"><value>Persona vinculada</value></data>
   <data name="DecisionSamePerson" xml:space="preserve"><value>La misma persona</value></data>
   <data name="DecisionDifferentPerson" xml:space="preserve"><value>Persona distinta</value></data>
-  <data name="CancelDraft" xml:space="preserve"><value>Cancelar borrador</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>Cancelar Borrador</value></data>
   <data name="CancelDraftTitle" xml:space="preserve"><value>¿Cancelar este borrador?</value></data>
   <data name="CancelDraftText" xml:space="preserve"><value>La solicitud se cierra y no puede volver a modificarse. El registro y su historial se conservan.</value></data>
   <data name="CancelReason" xml:space="preserve"><value>Motivo</value></data>
   <data name="CancelReasonInvalid" xml:space="preserve"><value>Escriba un motivo de 3 a 500 caracteres.</value></data>
-  <data name="CancelDraftKeep" xml:space="preserve"><value>Conservar borrador</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>Conservar Borrador</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>El borrador se canceló.</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>La solicitud cambió mientras tanto. Vuelva a cargar la página e inténtelo de nuevo.</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Empleados</value></data>

@@ -29,7 +29,7 @@
   <data name="FirstName" xml:space="preserve"><value>Имя</value></data>
   <data name="HiddenByPermission" xml:space="preserve"><value>Скрыто: нет прав</value></data>
   <data name="HistoryEmpty" xml:space="preserve"><value>Истории пока нет.</value></data>
-  <data name="HistoryMore" xml:space="preserve"><value>Показать ещё</value></data>
+  <data name="HistoryMore" xml:space="preserve"><value>Показать Ещё</value></data>
   <data name="LastName" xml:space="preserve"><value>Фамилия</value></data>
   <data name="LegalEntity" xml:space="preserve"><value>Компания</value></data>
   <data name="Manager" xml:space="preserve"><value>Руководитель</value></data>
@@ -76,12 +76,12 @@
   <data name="LinkedPerson" xml:space="preserve"><value>Связанный человек</value></data>
   <data name="DecisionSamePerson" xml:space="preserve"><value>Тот же человек</value></data>
   <data name="DecisionDifferentPerson" xml:space="preserve"><value>Другой человек</value></data>
-  <data name="CancelDraft" xml:space="preserve"><value>Отменить черновик</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>Отменить Черновик</value></data>
   <data name="CancelDraftTitle" xml:space="preserve"><value>Отменить этот черновик?</value></data>
   <data name="CancelDraftText" xml:space="preserve"><value>Заявка будет закрыта, и её больше нельзя изменить. Запись и её история сохраняются.</value></data>
   <data name="CancelReason" xml:space="preserve"><value>Причина</value></data>
   <data name="CancelReasonInvalid" xml:space="preserve"><value>Укажите причину длиной от 3 до 500 символов.</value></data>
-  <data name="CancelDraftKeep" xml:space="preserve"><value>Оставить черновик</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>Оставить Черновик</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>Черновик отменён.</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>Заявка тем временем изменилась. Обновите страницу и повторите попытку.</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Сотрудники</value></data>

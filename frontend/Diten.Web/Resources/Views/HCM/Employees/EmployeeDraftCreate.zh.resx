@@ -195,7 +195,7 @@
   <data name="PersonalEmailHint" xml:space="preserve"><value>name@example.com</value></data>
   <data name="MobilePhoneHint" xml:space="preserve"><value>+90 5XX XXX XX XX</value></data>
   <data name="BirthDateRulesHidden" xml:space="preserve"><value>不显示与出生日期相关的规则。</value></data>
-  <data name="ManagerAfterPosition" xml:space="preserve"><value>选择职位后自动带出</value></data>
+  <data name="ManagerAfterPosition" xml:space="preserve"><value>选择职位后自动带出直属经理。</value></data>
   <data name="ManagerFound" xml:space="preserve"><value>直属经理：{0}。由所选职位带出。</value></data>
   <data name="ManagerNone" xml:space="preserve"><value>该职位没有直属经理</value></data>
   <data name="OfferDate" xml:space="preserve"><value>录用通知日期</value></data>

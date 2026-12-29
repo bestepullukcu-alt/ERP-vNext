@@ -41,12 +41,12 @@
   <data name="ViewAwaitingMyApproval" xml:space="preserve"><value>Onayımı bekleyen</value></data>
   <data name="ViewFilter" xml:space="preserve"><value>Hazır görünüm</value></data>
   <data name="ViewMyDrafts" xml:space="preserve"><value>Taslaklarım</value></data>
-  <data name="ViewProfile" xml:space="preserve"><value>Profili aç</value></data>
-  <data name="ViewRequest" xml:space="preserve"><value>İstek özetini aç</value></data>
+  <data name="ViewProfile" xml:space="preserve"><value>Profili Aç</value></data>
+  <data name="ViewRequest" xml:space="preserve"><value>İstek Özetini Aç</value></data>
   <data name="ViewStartingSoon" xml:space="preserve"><value>Yakında başlayan</value></data>
   <data name="NoManager" xml:space="preserve"><value>Yöneticisi yok</value></data>
-  <data name="NewEmployee" xml:space="preserve"><value>Yeni çalışan</value></data>
-  <data name="EditDraft" xml:space="preserve"><value>Taslağı düzenle</value></data>
+  <data name="NewEmployee" xml:space="preserve"><value>Yeni Çalışan</value></data>
+  <data name="EditDraft" xml:space="preserve"><value>Taslağı Düzenle</value></data>
   <data name="LegalEntity" xml:space="preserve"><value>Şirket</value></data>
   <data name="Account" xml:space="preserve"><value>Hesap</value></data>
 </root>

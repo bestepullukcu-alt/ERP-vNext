@@ -1246,7 +1246,11 @@ describe("hiring form", () => {
 
   it("writes no sentence of its own into the views or the script (AC-25)", () => {
     // The pages are drawn with every text replaced by its key, so anything that is not a key was written by hand.
-    const known = new Set([...Object.keys(words), ...Object.keys(sharedWords), "—", "*"]);
+    // The review cards say their line with the words of the same cards on the request summary.
+    const summaryLines = ["SummaryPersonText", "SummaryJobText", "SummaryContactText"];
+    const summary = read("Resources", "Views", "HCM", "Employees", "EmployeeMasterDetail.tr.resx");
+    for (const key of summaryLines) expect(summary).toContain(`<data name="${key}"`);
+    const known = new Set([...Object.keys(words), ...Object.keys(sharedWords), ...summaryLines, "—", "*"]);
     for (const open of [false, true]) {
       const holder = document.createElement("div");
       holder.innerHTML = markup("", open);
@@ -1982,6 +1986,11 @@ describe("hiring form: its steps, its warnings and its cancellation (DL-10)", ()
       expect(document.getElementById(names[0]).getAttribute("for"), name).toBe(`hcm-${name}`);
     }
     expect(words.ManagerAfterPosition).not.toBe(words.ManagerNone);
+    // The box says what will come into it, in every language.
+    const manager = { en: "manager", tr: "Yönetici", fr: "responsable", es: "responsable", zh: "经理", ar: "المدير", ru: "Руководитель" };
+    for (const [lang, word] of Object.entries(manager)) {
+      expect(resx(lang).ManagerAfterPosition, lang).toContain(word);
+    }
   });
 
   it("says the same after the save button and after a step change while a date stands refused", async () => {

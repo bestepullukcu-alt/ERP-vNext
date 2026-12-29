@@ -590,6 +590,36 @@ describe("HCM employee list", () => {
     expect(controller).not.toMatch(/\[HttpGet\("\{employeeId:guid\}"\)\]/);
   });
 
+  // localization-standard: what a button or an action says is in title case, in the languages that have letter cases.
+  // Short joining words stay small, as in the shared "Back to List".
+  it("writes every button and action of the employee screens in title case", () => {
+    const buttons = {
+      EmployeeDraftCreate: ["CancelDraft", "CancelDraftKeep", "Fix", "Leave", "Next", "Previous", "Reload", "SaveDecision", "SaveDraft",
+        "SeeRecords", "SkipToReview", "UnsavedChangesConfirm", "UnsavedChangesStay", "AddPerson", "AddSchool", "AddJob", "AddSkill",
+        "AddLanguage", "AddCertificate", "AddFile"],
+      EmployeeMasterDetail: ["CancelDraft", "CancelDraftKeep", "HistoryMore"],
+      EmployeeMasterIndex: ["NewEmployee", "EditDraft", "ViewRequest", "ViewProfile"]
+    };
+    const small = {
+      en: ["a", "and", "in", "of", "on", "the", "to"], tr: ["ve"], fr: ["de", "et", "la", "le", "les", "sur", "un", "une", "à"],
+      es: ["a", "de", "e", "el", "en", "la", "los"], ru: ["в", "и", "к"]
+    };
+    const lower = [];
+    for (const [resource, keys] of Object.entries(buttons)) {
+      for (const lang of Object.keys(small)) {
+        const xml = read("Resources", "Views", "HCM", "Employees", `${resource}.${lang}.resx`);
+        for (const key of keys) {
+          const value = new RegExp(`<data name="${key}"[^>]*>\\s*<value>([\\s\\S]*?)</value>`).exec(xml)[1];
+          value.split(/[\s,]+/).filter(Boolean).forEach((word, index) => {
+            const first = word[0];
+            if (first !== first.toLocaleUpperCase(lang) && (index === 0 || !small[lang].includes(word))) lower.push(`${lang} ${key}: ${word}`);
+          });
+        }
+      }
+    }
+    expect(lower).toEqual([]);
+  });
+
   it("has the same, filled keys in all seven languages and says kiracı in Turkish", () => {
     for (const resource of ["EmployeeMasterIndex", "EmployeeMasterDetail", "EmployeeDraftCreate"]) {
       const entries = (lang) => [...read("Resources", "Views", "HCM", "Employees", `${resource}.${lang}.resx`)

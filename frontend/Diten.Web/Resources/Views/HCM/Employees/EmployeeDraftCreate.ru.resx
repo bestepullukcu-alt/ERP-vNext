@@ -7,18 +7,18 @@
   <data name="FormCreateTitle" xml:space="preserve"><value>Новый сотрудник</value></data>
   <data name="FormEditTitle" xml:space="preserve"><value>Изменить черновик сотрудника</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Сотрудники</value></data>
-  <data name="SaveDraft" xml:space="preserve"><value>Сохранить черновик</value></data>
+  <data name="SaveDraft" xml:space="preserve"><value>Сохранить Черновик</value></data>
   <data name="Leave" xml:space="preserve"><value>Выйти</value></data>
-  <data name="CancelDraft" xml:space="preserve"><value>Отменить черновик</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>Отменить Черновик</value></data>
   <data name="CancelDraftTitle" xml:space="preserve"><value>Отменить этот черновик?</value></data>
   <data name="CancelDraftText" xml:space="preserve"><value>Запись останется в истории. Отменённый черновик нельзя изменить.</value></data>
   <data name="CancelReason" xml:space="preserve"><value>Причина отмены</value></data>
   <data name="CancelReasonInvalid" xml:space="preserve"><value>Укажите причину длиной от 3 до 500 символов.</value></data>
-  <data name="CancelDraftKeep" xml:space="preserve"><value>Оставить черновик</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>Оставить Черновик</value></data>
   <data name="UnsavedChangesTitle" xml:space="preserve"><value>Несохранённые изменения</value></data>
   <data name="UnsavedChangesText" xml:space="preserve"><value>Всё, что вы ввели после последнего сохранения, будет потеряно.</value></data>
-  <data name="UnsavedChangesConfirm" xml:space="preserve"><value>Не сохранять</value></data>
-  <data name="UnsavedChangesStay" xml:space="preserve"><value>Остаться в форме</value></data>
+  <data name="UnsavedChangesConfirm" xml:space="preserve"><value>Не Сохранять</value></data>
+  <data name="UnsavedChangesStay" xml:space="preserve"><value>Остаться в Форме</value></data>
   <data name="StepIdentity" xml:space="preserve"><value>Компания и человек</value></data>
   <data name="StepPlacement" xml:space="preserve"><value>Работа и договор</value></data>
   <data name="StepContact" xml:space="preserve"><value>Связь</value></data>
@@ -82,11 +82,11 @@
   <data name="SearchTemporary" xml:space="preserve"><value>Сейчас не удалось выполнить проверку похожих лиц. Ваш черновик сохранён, повторите попытку чуть позже.</value></data>
   <data name="SearchLimitExceeded" xml:space="preserve"><value>В справочнике более {0} записей с этим именем, поэтому проверка не завершена. Ваш черновик сохранён. Служба поддержки уведомлена; повторите проверку после повышения лимита.</value></data>
   <data name="SearchLimitRecords" xml:space="preserve"><value>Этим данным соответствуют более {0} кадровых записей, поэтому проверка не завершена. Ваш черновик сохранён. Обратитесь в службу поддержки.</value></data>
-  <data name="SkipToReview" xml:space="preserve"><value>Заполнить остальное позже и перейти к проверке</value></data>
+  <data name="SkipToReview" xml:space="preserve"><value>Заполнить Остальное Позже и Перейти к Проверке</value></data>
   <data name="PersonSearchLimit" xml:space="preserve"><value>Слишком много совпадающих записей: проверка не завершена, решение не сохранено. Ваш черновик сохранён. Обратитесь в службу поддержки.</value></data>
   <data name="CandidatesTitle" xml:space="preserve"><value>Это один из этих людей?</value></data>
   <data name="CandidateDifferent" xml:space="preserve"><value>Нет, это другой человек</value></data>
-  <data name="SaveDecision" xml:space="preserve"><value>Сохранить решение</value></data>
+  <data name="SaveDecision" xml:space="preserve"><value>Сохранить Решение</value></data>
   <data name="ChooseCandidate" xml:space="preserve"><value>Сначала выберите один из вариантов.</value></data>
   <data name="CandidateEmployee" xml:space="preserve"><value>Карточка сотрудника</value></data>
   <data name="CandidateRequest" xml:space="preserve"><value>Открытая заявка на выход на работу</value></data>
@@ -187,7 +187,7 @@
   <data name="GroupDocuments" xml:space="preserve"><value>Файлы</value></data>
   <data name="GroupDocumentsText" xml:space="preserve"><value>Трудовой договор, удостоверение личности, диплом и подобные файлы.</value></data>
   <data name="SystemUser" xml:space="preserve"><value>Пользователь системы</value></data>
-  <data name="SeeRecords" xml:space="preserve"><value>Посмотреть записи</value></data>
+  <data name="SeeRecords" xml:space="preserve"><value>Посмотреть Записи</value></data>
   <data name="FirstNameHint" xml:space="preserve"><value>Имя по удостоверению</value></data>
   <data name="MiddleNameHint" xml:space="preserve"><value>Если есть</value></data>
   <data name="LastNameHint" xml:space="preserve"><value>Фамилия по удостоверению</value></data>
@@ -195,7 +195,7 @@
   <data name="PersonalEmailHint" xml:space="preserve"><value>name@example.com</value></data>
   <data name="MobilePhoneHint" xml:space="preserve"><value>+90 5XX XXX XX XX</value></data>
   <data name="BirthDateRulesHidden" xml:space="preserve"><value>Правила, зависящие от даты рождения, не показываются.</value></data>
-  <data name="ManagerAfterPosition" xml:space="preserve"><value>Подставляется после выбора должности</value></data>
+  <data name="ManagerAfterPosition" xml:space="preserve"><value>Руководитель подставляется после выбора должности.</value></data>
   <data name="ManagerFound" xml:space="preserve"><value>Руководитель: {0}. Определён по выбранной должности.</value></data>
   <data name="ManagerNone" xml:space="preserve"><value>У этой должности нет руководителя</value></data>
   <data name="OfferDate" xml:space="preserve"><value>Дата предложения</value></data>
@@ -230,26 +230,26 @@
   <data name="BankName" xml:space="preserve"><value>Название банка</value></data>
   <data name="Iban" xml:space="preserve"><value>IBAN</value></data>
   <data name="CostCentre" xml:space="preserve"><value>Центр затрат</value></data>
-  <data name="AddPerson" xml:space="preserve"><value>Добавить человека</value></data>
+  <data name="AddPerson" xml:space="preserve"><value>Добавить Человека</value></data>
   <data name="Biography" xml:space="preserve"><value>Краткая биография</value></data>
   <data name="School" xml:space="preserve"><value>Учебное заведение</value></data>
   <data name="FieldOfStudy" xml:space="preserve"><value>Специальность</value></data>
   <data name="GraduationYear" xml:space="preserve"><value>Год окончания</value></data>
-  <data name="AddSchool" xml:space="preserve"><value>Добавить заведение</value></data>
+  <data name="AddSchool" xml:space="preserve"><value>Добавить Заведение</value></data>
   <data name="StartedOn" xml:space="preserve"><value>Начало</value></data>
   <data name="EndedOn" xml:space="preserve"><value>Окончание</value></data>
-  <data name="AddJob" xml:space="preserve"><value>Добавить место работы</value></data>
+  <data name="AddJob" xml:space="preserve"><value>Добавить Место Работы</value></data>
   <data name="Skill" xml:space="preserve"><value>Навык</value></data>
   <data name="Level" xml:space="preserve"><value>Уровень</value></data>
-  <data name="AddSkill" xml:space="preserve"><value>Добавить навык</value></data>
+  <data name="AddSkill" xml:space="preserve"><value>Добавить Навык</value></data>
   <data name="Language" xml:space="preserve"><value>Язык</value></data>
-  <data name="AddLanguage" xml:space="preserve"><value>Добавить язык</value></data>
+  <data name="AddLanguage" xml:space="preserve"><value>Добавить Язык</value></data>
   <data name="CertificateName" xml:space="preserve"><value>Название сертификата</value></data>
   <data name="CertificateIssuer" xml:space="preserve"><value>Кем выдан</value></data>
   <data name="ValidUntil" xml:space="preserve"><value>Действителен до</value></data>
-  <data name="AddCertificate" xml:space="preserve"><value>Добавить сертификат</value></data>
+  <data name="AddCertificate" xml:space="preserve"><value>Добавить Сертификат</value></data>
   <data name="DocumentType" xml:space="preserve"><value>Тип документа</value></data>
-  <data name="AddFile" xml:space="preserve"><value>Добавить файл</value></data>
+  <data name="AddFile" xml:space="preserve"><value>Добавить Файл</value></data>
   <data name="CandidatesText" xml:space="preserve"><value>Мы спрашиваем, чтобы не завести две записи на одного человека. Выберите вариант и сохраните решение.</value></data>
   <data name="DecisionAwaited" xml:space="preserve"><value>Ожидается решение о похожем человеке.</value></data>
   <data name="DecisionNeeded" xml:space="preserve"><value>Нужно решение</value></data>

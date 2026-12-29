@@ -29,7 +29,7 @@
   <data name="FirstName" xml:space="preserve"><value>Ad</value></data>
   <data name="HiddenByPermission" xml:space="preserve"><value>Gizli: görme yetkiniz yok</value></data>
   <data name="HistoryEmpty" xml:space="preserve"><value>Henüz geçmiş kaydı yok.</value></data>
-  <data name="HistoryMore" xml:space="preserve"><value>Daha fazla göster</value></data>
+  <data name="HistoryMore" xml:space="preserve"><value>Daha Fazla Göster</value></data>
   <data name="LastName" xml:space="preserve"><value>Soyad</value></data>
   <data name="LegalEntity" xml:space="preserve"><value>Şirket</value></data>
   <data name="Manager" xml:space="preserve"><value>Yöneticisi</value></data>
@@ -76,12 +76,12 @@
   <data name="LinkedPerson" xml:space="preserve"><value>Bağlanan kişi</value></data>
   <data name="DecisionSamePerson" xml:space="preserve"><value>Aynı kişi</value></data>
   <data name="DecisionDifferentPerson" xml:space="preserve"><value>Farklı kişi</value></data>
-  <data name="CancelDraft" xml:space="preserve"><value>Taslağı iptal et</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>Taslağı İptal Et</value></data>
   <data name="CancelDraftTitle" xml:space="preserve"><value>Bu taslak iptal edilsin mi?</value></data>
   <data name="CancelDraftText" xml:space="preserve"><value>İstek kapanır ve bir daha değiştirilemez. Kayıt ve geçmişi kalır.</value></data>
   <data name="CancelReason" xml:space="preserve"><value>Gerekçe</value></data>
   <data name="CancelReasonInvalid" xml:space="preserve"><value>3 ile 500 karakter arasında bir gerekçe yazın.</value></data>
-  <data name="CancelDraftKeep" xml:space="preserve"><value>Taslağı koru</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>Taslağı Koru</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>Taslak iptal edildi.</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>İstek bu arada değişti. Sayfayı yenileyip yeniden deneyin.</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Çalışanlar</value></data>

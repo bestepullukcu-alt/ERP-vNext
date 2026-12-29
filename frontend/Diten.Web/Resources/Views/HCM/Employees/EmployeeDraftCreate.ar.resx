@@ -195,7 +195,7 @@
   <data name="PersonalEmailHint" xml:space="preserve"><value>name@example.com</value></data>
   <data name="MobilePhoneHint" xml:space="preserve"><value>+90 5XX XXX XX XX</value></data>
   <data name="BirthDateRulesHidden" xml:space="preserve"><value>لا تُعرض القواعد المرتبطة بتاريخ الميلاد.</value></data>
-  <data name="ManagerAfterPosition" xml:space="preserve"><value>يظهر تلقائيًا بعد اختيار المنصب</value></data>
+  <data name="ManagerAfterPosition" xml:space="preserve"><value>يظهر المدير تلقائيًا بعد اختيار المنصب.</value></data>
   <data name="ManagerFound" xml:space="preserve"><value>المدير: {0}. جاء من المنصب الذي اخترته.</value></data>
   <data name="ManagerNone" xml:space="preserve"><value>ليس لهذا المنصب مدير</value></data>
   <data name="OfferDate" xml:space="preserve"><value>تاريخ العرض</value></data>

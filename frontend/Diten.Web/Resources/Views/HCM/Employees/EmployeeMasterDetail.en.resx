@@ -29,7 +29,7 @@
   <data name="FirstName" xml:space="preserve"><value>First name</value></data>
   <data name="HiddenByPermission" xml:space="preserve"><value>Hidden: you do not have permission</value></data>
   <data name="HistoryEmpty" xml:space="preserve"><value>No history yet.</value></data>
-  <data name="HistoryMore" xml:space="preserve"><value>Show more</value></data>
+  <data name="HistoryMore" xml:space="preserve"><value>Show More</value></data>
   <data name="LastName" xml:space="preserve"><value>Last name</value></data>
   <data name="LegalEntity" xml:space="preserve"><value>Company</value></data>
   <data name="Manager" xml:space="preserve"><value>Manager</value></data>
@@ -76,12 +76,12 @@
   <data name="LinkedPerson" xml:space="preserve"><value>Linked person</value></data>
   <data name="DecisionSamePerson" xml:space="preserve"><value>Same person</value></data>
   <data name="DecisionDifferentPerson" xml:space="preserve"><value>Different person</value></data>
-  <data name="CancelDraft" xml:space="preserve"><value>Cancel draft</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>Cancel Draft</value></data>
   <data name="CancelDraftTitle" xml:space="preserve"><value>Cancel this draft?</value></data>
   <data name="CancelDraftText" xml:space="preserve"><value>The request is closed and cannot be changed again. The record and its history stay.</value></data>
   <data name="CancelReason" xml:space="preserve"><value>Reason</value></data>
   <data name="CancelReasonInvalid" xml:space="preserve"><value>Write a reason of 3 to 500 characters.</value></data>
-  <data name="CancelDraftKeep" xml:space="preserve"><value>Keep draft</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>Keep Draft</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>The draft was cancelled.</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>The request changed in the meantime. Reload the page and try again.</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Employees</value></data>

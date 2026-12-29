@@ -41,12 +41,12 @@
   <data name="ViewAwaitingMyApproval" xml:space="preserve"><value>Ждут моего согласования</value></data>
   <data name="ViewFilter" xml:space="preserve"><value>Готовый вид</value></data>
   <data name="ViewMyDrafts" xml:space="preserve"><value>Мои черновики</value></data>
-  <data name="ViewProfile" xml:space="preserve"><value>Открыть профиль</value></data>
-  <data name="ViewRequest" xml:space="preserve"><value>Открыть сводку заявки</value></data>
+  <data name="ViewProfile" xml:space="preserve"><value>Открыть Профиль</value></data>
+  <data name="ViewRequest" xml:space="preserve"><value>Открыть Сводку Заявки</value></data>
   <data name="ViewStartingSoon" xml:space="preserve"><value>Скоро выходят</value></data>
   <data name="NoManager" xml:space="preserve"><value>Нет руководителя</value></data>
-  <data name="NewEmployee" xml:space="preserve"><value>Новый сотрудник</value></data>
-  <data name="EditDraft" xml:space="preserve"><value>Изменить черновик</value></data>
+  <data name="NewEmployee" xml:space="preserve"><value>Новый Сотрудник</value></data>
+  <data name="EditDraft" xml:space="preserve"><value>Изменить Черновик</value></data>
   <data name="LegalEntity" xml:space="preserve"><value>Компания</value></data>
   <data name="Account" xml:space="preserve"><value>Учётная запись</value></data>
 </root>
