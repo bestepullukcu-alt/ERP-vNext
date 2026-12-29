@@ -166,7 +166,7 @@ window.HcmEmployeeRegistry = (function () {
         { targets: at('legalEntity'), orderable: false, searchable: false, render: fromService('legalEntity') },
         { targets: at('organizationUnit'), orderable: false, render: fromService('organizationUnit') },
         { targets: at('position'), orderable: false, render: fromService('position') },
-        { targets: at('manager'), orderable: false, render: render((row) => escapeHtml(U.managerName(row.manager)), (row) => row.manager?.name) },
+        { targets: at('manager'), orderable: false, render: render((row) => escapeHtml(U.managerName(row.manager, row.position)), (row) => row.manager?.name) },
         { targets: at('startDate'), render: render((row) => escapeHtml(U.formatDate(row.startDate)), (row) => row.startDate) },
         // The account of an employee is read by a later delivery: it has its place and no value.
         ...(showAccount ? [{ targets: at('account'), orderable: false, searchable: false, render: () => '—' }] : []),

@@ -145,6 +145,16 @@ describe("HCM employee list", () => {
     expect([...document.querySelectorAll("#dt-employees tbody td .text-break")]).toHaveLength(0);
   });
 
+  it("says that there is no manager only for a row that has a position", async () => {
+    const none = { state: "none" };
+    await mount({ list: () => ok({ ...page, items: [{ ...ROWS[0], id: "d-2", position: none, manager: none }, { ...ROWS[0], manager: none }] }) });
+    await until(() => document.querySelectorAll("#dt-employees tbody tr").length === 2);
+
+    const cellsOf = (name) => [...document.querySelectorAll("#dt-employees tbody tr")].map((tr) => tr.querySelectorAll("td")[at(name)].textContent);
+    expect(cellsOf("position")).toEqual(["—", "<i>Poz</i>"]);
+    expect(cellsOf("manager")).toEqual(["—", "L:NoManager"]);
+  });
+
   it("says the status under the name on a phone, and not twice in the detail of a row", async () => {
     await mount({ canCreate: true });
     const { columnDefs, statusBadge } = window.HcmEmployeeRegistry._test;

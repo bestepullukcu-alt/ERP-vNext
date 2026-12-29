@@ -90,7 +90,8 @@ window.HcmEmployeeUi = (function () {
         }
     };
 
-    const managerName = (value) => (value?.state === 'none' ? L().NoManager || '' : named(value));
+    // With no position chosen there is nothing to say about a manager: like the unit and the position, a dash.
+    const managerName = (value, position) => (value?.state === 'none' && position?.state !== 'none' ? L().NoManager || '' : named(value));
     // The people card never stays empty. Only a manager that is known to be missing is said to be missing.
     const withoutManager = (manager, position) => (manager?.state === 'none'
         ? (position?.state === 'none' ? L().PeopleManagerLater : L().PeopleNoManager) || ''
