@@ -197,6 +197,8 @@ window.HcmEmployeeRegistry = (function () {
     };
 
     const listFailed = (xhr) => {
+        // The extra request came back with no list: the next one the reader asks for starts again.
+        askedAgain = false;
         showError(U.errorText(xhr?.status || 0, xhr?.responseJSON || U.parse(xhr?.responseText)));
         return false;
     };

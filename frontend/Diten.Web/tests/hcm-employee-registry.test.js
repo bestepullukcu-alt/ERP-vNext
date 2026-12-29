@@ -327,6 +327,38 @@ describe("HCM employee list", () => {
     }
   });
 
+  // The one extra request fails; the service is then without names once and well again: the filter must come back.
+  it("brings the company filter back after the extra request got no list", async () => {
+    viewByCompany();
+    let mode = "unnamed";
+    let dropped = false;
+    const unnamed = { ...page, legalEntityOptions: null };
+    const list = (url) => {
+      const carried = url.includes("legalEntityId");
+      if (mode === "unnamed") return ok(unnamed);
+      if (mode === "extra fails" && carried) return { status: 500, body: {} };
+      if (mode === "well again" && carried && !dropped) { dropped = true; return ok(unnamed); }
+      return ok(withCompany());
+    };
+    try {
+      const { ctx, requests, table } = await mount({ list });
+      await settled(requests);
+      mode = "extra fails";
+      table().ajax.reload();
+      await settled(requests);
+
+      mode = "well again";
+      table().ajax.reload();
+      await settled(requests);
+
+      expect(requests[requests.length - 1]).toContain("legalEntityId=c-1");
+      expect(boxed(ctx)).toEqual(["c-1"]);
+      expect(hidden()).toBe(false);
+    } finally {
+      delete window.personalizationClient;
+    }
+  });
+
   it("stops asking where companies are named only for a list that is not filtered by one", async () => {
     viewByCompany();
     try {
