@@ -451,7 +451,12 @@ public sealed class PreOrderCommandHandlers :
             return linesError;
         }
 
-        order.Pharmacy = pharmacy!;
+        if (order.Pharmacy.AccountId != pharmacy!.AccountId)
+        {
+            order.DestinationCountryCode = null; // MOD-0156-FU03 — the last submission's, of another pharmacy
+        }
+
+        order.Pharmacy = pharmacy;
         order.Depot = depot;
         order.Distributor = distributor;
         order.RequestedDeliveryDate = input.RequestedDeliveryDate;

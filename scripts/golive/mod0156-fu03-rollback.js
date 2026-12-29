@@ -1,6 +1,8 @@
 // MOD-0156-FU03 (iskonto kuralında varış ülkesi, distribütör ve maliyet) — GERİ DÖNÜŞ betiği. CRM'i FU03 öncesi sürüme
 // döndürmeden ÖNCE çalışır.
 //
+// HEDEF: FU03 öncesi sürüm. Yalnız DL-2'den DL-1'e dönmek için KULLANILMAZ: DL-1 kural alanlarını okur, bu betik onları da siler.
+//
 // NEDEN: CRM sınıf eşlemeleri katıdır; eski sürüm tanımadığı alanı taşıyan kuralı OKUYAMAZ (hata verir). Alan silinince de ülkeye
 //        ya da distribütöre özel kural HERKESE açılırdı; bu yüzden böyle bir kural taslak, onayda ya da etkinken betik durur.
 // HAZIRLIK (ayrı izinle): yazma kapısını kapat (Commercial:Pricing:ScopedRuleWritesEnabled = false, CRM'i yeniden başlat),

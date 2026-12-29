@@ -106,6 +106,24 @@ public sealed class PreOrderFu03DestinationTests : PreOrderTestBase
         Assert.Equal(expected, W.Stored(draft).DestinationCountryCode);
     }
 
+    /// <summary>A returned order carries the country of its last submission; it goes with the pharmacy it was read from.</summary>
+    [Theory]
+    [InlineData(false, "AZ")]
+    [InlineData(true, null)]
+    public async Task AC12_editing_a_returned_order_drops_the_country_only_when_the_pharmacy_changes(bool another, string? expected)
+    {
+        W.Settings.Store.Single().ApprovalMode = PreOrderApprovalModes.Always;
+        var draft = await Signed(AzPharmacy);
+        Ok(await Submit(draft));
+        Ok(await Decide(draft, PreOrderDecisions.RequestChanges, "adet"));
+        Country(AzPharmacy, "TR");                                                    // the same pharmacy that moved keeps the submission's country
+
+        var edited = Ok(await W.Send(new UpdatePreOrderCommand(draft, Input(AzDepot, another ? PreOrderWorld.Pharmacy : AzPharmacy)), PreOrderWorld.Rep));
+
+        Assert.Equal((PreOrderStatuses.Draft, expected), (edited.Status, edited.DestinationCountryCode));
+        Assert.Equal(expected, W.Stored(draft).DestinationCountryCode);
+    }
+
     // ── AC-13: an unknown country ────────────────────────────────────────────────────────────────────────────────
 
     [Theory]

@@ -33,7 +33,8 @@ public sealed class PreOrder : EntityBase
     public PreOrderDistributor? Distributor { get; set; }
 
     /// <summary>MOD-0156-FU03 §4.3 — the country the goods go to, as the rules were chosen for it: the pharmacy's country at the
-    /// submission, upper case; a later change of the pharmacy does not touch it. Null = not submitted yet, a pharmacy without a
+    /// last submission, upper case; a later change of the pharmacy's account does not touch it. A returned draft keeps it until the next
+    /// submission, unless another pharmacy is chosen. Null = not submitted yet, another pharmacy chosen since, a pharmacy without a
     /// recognized country, or an order from before FU03. <see cref="CountryCode"/> stays our company's country.</summary>
     public string? DestinationCountryCode { get; set; }
 
