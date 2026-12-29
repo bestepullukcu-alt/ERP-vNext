@@ -3,7 +3,8 @@
     own .bs-stepper next to the content panes. This file produces NO text of its own.
       - role=tablist / role=tab: bs-stepper keeps aria-selected on the chosen step.
       - Below lg the numbers stand in one row, and under it one summary says the chosen step: its place, name, line and
-        counts. The labels beside the numbers are for lg and up; each tab keeps its name for a screen reader. A page that
+        counts. The labels beside the numbers are for lg and up; each tab keeps its name for a screen reader, so the summary's
+        name line is not read a second time; its counts are read, being written nowhere else below lg. A page that
         moves between steps shows the summary of the chosen one (data-step-summary gets d-none when not chosen).
       - The counter fills data-required-section-badge and shows or hides data-required-section-done / -error.
         data-step-status is the page's own second state; the counter never writes it.
@@ -51,7 +52,7 @@
     <div class="d-lg-none px-3 pb-3@(ReferenceEquals(step, active) ? "" : " d-none")" data-step-summary="@step.Key">
         <div class="d-flex align-items-start justify-content-between gap-2">
             <div>
-                <span class="d-block fw-medium text-heading">@string.Format(Model.PositionFormat, index + 1, Model.Steps.Count, step.Title)</span>
+                <span class="d-block fw-medium text-heading" aria-hidden="true">@string.Format(Model.PositionFormat, index + 1, Model.Steps.Count, step.Title)</span>
                 @if (!string.IsNullOrWhiteSpace(step.Description))
                 {
                     <span class="d-block small text-body-secondary">@step.Description</span>

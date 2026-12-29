@@ -116,6 +116,11 @@ public sealed class StepListTests : IClassFixture<WebApplicationFactory<Program>
         // A tab list holds tabs only: the summaries stand after it.
         Assert.True(html.IndexOf("data-step-summary", StringComparison.Ordinal) > html.LastIndexOf("role=\"tab\"", StringComparison.Ordinal));
         Assert.Matches("</button>\\s*</div>\\s*</div>\\s*<div class=\"d-lg-none px-3 pb-3", html);
+        // The chosen step's name is not said twice: the tab says it, the summary's name line is kept from a screen reader.
+        Assert.Matches("<span class=\"d-block fw-medium text-heading\" aria-hidden=\"true\">2 / 3", chosen);
+        // The count stands nowhere else below lg, so it is read: nothing around it is hidden from a screen reader.
+        Assert.Single(Regex.Matches(chosen, "aria-hidden=\"true\">2 / 3"));
+        Assert.Contains("<span data-required-section-badge=\"job\"></span>", chosen);
         // The tab keeps its name for a screen reader, the chosen one too.
         Assert.All(new[] { "person", "job", "review" }, key => Assert.Contains($"<span class=\"visually-hidden d-lg-none\">L:{key}", Part(html, key)));
     }
