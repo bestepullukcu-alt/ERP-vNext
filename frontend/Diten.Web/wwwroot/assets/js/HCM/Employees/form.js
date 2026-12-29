@@ -1075,8 +1075,10 @@
         leave(base);
     };
 
+    const unsaved = () => Object.keys(changes()).length > 0 || unsavedDecision();
+
     const discard = async () => {
-        if (Object.keys(changes()).length === 0 && !unsavedDecision()) return true;
+        if (!unsaved()) return true;
         const asked = await confirmAsked(t('UnsavedChangesTitle'), {
             subtext: t('UnsavedChangesText'),
             type: 'warning',
@@ -1177,6 +1179,13 @@
         if (state.draftId) refreshOptions();
     });
 
+    // The menu, the back button and closing the tab: the browser asks its own question, only while work is unsaved.
+    window.addEventListener('beforeunload', (event) => {
+        if (state.leaving || !unsaved()) return;
+        event.preventDefault();
+        event.returnValue = '';
+    });
+
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
         // A click while an earlier one is still on its way is answered by that one.
@@ -1197,13 +1206,15 @@
     });
 
     root.addEventListener('click', async (event) => {
-        const target = event.target.closest('[data-step-move], [data-goto-field], [data-action], #hcm-form-leave, [id^="hcm-review-fix-"]');
+        const target = event.target.closest('[data-step-move], [data-goto-field], [data-action], #hcm-form-leave, [data-form-leave], [id^="hcm-review-fix-"]');
         if (!target || !root.contains(target)) return;
         const move = target.dataset.stepMove;
         if (move) goTo(move === 'review' ? 'review' : neighbour(move === 'next' ? 1 : -1));
         else if (target.id.startsWith('hcm-review-fix-')) goTo(target.id.slice('hcm-review-fix-'.length));
         else if (target.dataset.gotoField) focusField(target.dataset.gotoField);
-        else if (target.id === 'hcm-form-leave') {
+        else if (target.id === 'hcm-form-leave' || target.hasAttribute('data-form-leave')) {
+            // Opened in another tab or window, this page stays as it is.
+            if (event.ctrlKey || event.metaKey || event.shiftKey) return;
             event.preventDefault();
             if (await discard()) leave(base);
         } else if (target.dataset.action === 'decide') await decide();

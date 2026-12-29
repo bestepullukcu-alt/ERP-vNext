@@ -103,12 +103,15 @@ const service = (overrides = {}) => {
 };
 
 let listeners = [];
+let windowAdd;
 let navigated = [];
 const mount = async (server, { draftId = "", canReadCompanies = true, swal, language = "tr", open = false } = {}) => {
   listeners.forEach(([target, type, fn]) => target.removeEventListener(type, fn));
   listeners = [];
   const add = document.addEventListener.bind(document);
   document.addEventListener = (type, fn, opts) => { listeners.push([document, type, fn]); return add(type, fn, opts); };
+  windowAdd = windowAdd || window.addEventListener.bind(window);
+  window.addEventListener = (type, fn, opts) => { listeners.push([window, type, fn]); return windowAdd(type, fn, opts); };
   document.documentElement.setAttribute("lang", language);
   document.body.innerHTML = markup(draftId, open);
   if (!canReadCompanies) document.getElementById("hcm-employee-form-page").dataset.canReadCompanies = "false";
@@ -1172,6 +1175,32 @@ describe("hiring form", () => {
     await click("#hcm-form-leave");
     expect(window.Swal.fire).toHaveBeenCalledTimes(1);
     expect(navigated).toEqual([]);
+  });
+
+  /* The way up in the page's path leaves the same as the button does; the menu and the back button are the browser's. */
+  it("asks at the page path and lets the browser ask only while work is unsaved", async () => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID, swal: async () => ({ isConfirmed: false }) });
+    const crumb = ".breadcrumb [data-form-leave]";
+    const held = () => !window.dispatchEvent(new Event("beforeunload", { cancelable: true }));
+
+    expect(held()).toBe(false);
+    await click(crumb);
+    expect(navigated).toEqual(["/HCM/Employees"]);
+    expect(window.Swal.fire).not.toHaveBeenCalled();
+
+    await mount(server, { draftId: ID, swal: async () => ({ isConfirmed: false }) });
+    await type("legalLastName", "Başka");
+    expect(held()).toBe(true);
+    await click(crumb);
+    expect(window.Swal.fire).toHaveBeenCalledTimes(1);
+    expect(navigated).toEqual([]);
+
+    window.Swal.fire = vi.fn(async () => ({ isConfirmed: true }));
+    await click(crumb);
+    expect(navigated).toEqual(["/HCM/Employees"]);
+    // The reader has said yes: the browser does not ask a second time.
+    expect(held()).toBe(false);
   });
 
   it("draws one explanation for a draft that is not there", async () => {
