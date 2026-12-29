@@ -8,6 +8,8 @@ namespace Diten.CrmService.Application.Features.Commercial.Pricing.PriceLists;
 /// <summary>
 /// WP-VW-W6 W6-BE-b — EK-1: the items of a DRAFT list, added / changed / removed by hand, through the SAME checks an
 /// imported row passes (<see cref="PriceListItemValidator"/> + the SKU checks below). Every change goes to the change log.
+/// <para>MOD-0156-FU04 §4.1 — two steps: <see cref="PrepareAsync"/> runs every check and the MDM read and writes nothing; the
+/// caller then records the person on the list; only then <see cref="WriteAsync"/> touches an item.</para>
 /// </summary>
 public sealed class PriceListItemWriter
 {
@@ -22,15 +24,25 @@ public sealed class PriceListItemWriter
         _log = log;
     }
 
-    /// <summary>Applies the item changes to a draft list; null = done, else the refusal (nothing of the batch written).</summary>
-    public async Task<Response<PriceListDto>?> ApplyAsync(PriceList list, IReadOnlyList<PriceListItemInput>? upserts, IReadOnlyList<Guid>? removals,
-        string? actor, CancellationToken ct)
+    /// <summary>A checked batch, ready to write.</summary>
+    public sealed record Batch(IReadOnlyList<PriceListItemInput> Upserts, IReadOnlyList<Guid> Removals,
+        IReadOnlyDictionary<Guid, PriceListItem> Existing, IReadOnlyDictionary<Guid, PricingSku> Skus)
+    {
+        public static readonly Batch Empty = new(Array.Empty<PriceListItemInput>(), Array.Empty<Guid>(),
+            new Dictionary<Guid, PriceListItem>(), new Dictionary<Guid, PricingSku>());
+
+        public bool IsEmpty => Upserts.Count == 0 && Removals.Count == 0;
+    }
+
+    /// <summary>Checks the item changes of a draft list (MDM included); a refusal, else the batch. Nothing is written.</summary>
+    public async Task<(Response<PriceListDto>? Refusal, Batch Batch)> PrepareAsync(PriceList list, IReadOnlyList<PriceListItemInput>? upserts,
+        IReadOnlyList<Guid>? removals, CancellationToken ct)
     {
         upserts ??= Array.Empty<PriceListItemInput>();
         removals ??= Array.Empty<Guid>();
         if (upserts.Count == 0 && removals.Count == 0)
         {
-            return null;
+            return (null, Batch.Empty);
         }
 
         // 1) shape + prices — the shared item check (EK-1)
@@ -38,12 +50,18 @@ public sealed class PriceListItemWriter
         {
             if (input.ItemId is null && (input.SkuId is null || input.SkuId == Guid.Empty))
             {
-                return PricingCommon.Fail<PriceListDto>(PricingErrors.PriceListItemInvalid, "A new item needs its SKU.", 400);
+                return Refuse(PricingErrors.PriceListItemInvalid, "A new item needs its SKU.", 400);
             }
 
             if (PriceListItemValidator.CheckPrices(input.DepotPrice, input.PharmacistPurchasePrice, input.PublicPrice, input.VatRate) is { } problem)
             {
-                return PricingCommon.Fail<PriceListDto>(PricingErrors.PriceListItemInvalid, problem, 400);
+                return Refuse(PricingErrors.PriceListItemInvalid, problem, 400);
+            }
+
+            if (list.SellerAccountId is not null
+                && PriceListItemValidator.CheckSellerPrices(input.DepotPrice, input.PharmacistPurchasePrice, input.PublicPrice) is { } zero)
+            {
+                return Refuse(PricingErrors.PriceListItemInvalid, zero, 400);
             }
         }
 
@@ -54,21 +72,21 @@ public sealed class PriceListItemWriter
         {
             if (!byId.ContainsKey(id))
             {
-                return PricingCommon.NotFound<PriceListDto>();
+                return (PricingCommon.NotFound<PriceListDto>(), Batch.Empty);
             }
         }
 
         var newSkus = upserts.Where(u => u.ItemId is null).Select(u => u.SkuId!.Value).ToList();
         if (newSkus.Count != newSkus.Distinct().Count())
         {
-            return PricingCommon.Fail<PriceListDto>(PricingErrors.PriceListItemDuplicate, "The same SKU appears twice in the request.", 409);
+            return Refuse(PricingErrors.PriceListItemDuplicate, "The same SKU appears twice in the request.", 409);
         }
 
         var removed = removals.ToHashSet();
         var remainingSkus = existing.Where(i => !removed.Contains(i.Id)).Select(i => i.SkuId).ToHashSet();
         if (newSkus.FirstOrDefault(remainingSkus.Contains) is { } duplicate && duplicate != Guid.Empty)
         {
-            return PricingCommon.Fail<PriceListDto>(PricingErrors.PriceListItemDuplicate, $"The SKU {duplicate:D} is already in the list.", 409);
+            return Refuse(PricingErrors.PriceListItemDuplicate, $"The SKU {duplicate:D} is already in the list.", 409);
         }
 
         IReadOnlyDictionary<Guid, PricingSku> skus = new Dictionary<Guid, PricingSku>();
@@ -77,7 +95,7 @@ public sealed class PriceListItemWriter
             var read = await _skus.ReadAsync(newSkus, ct);
             if (read is null)
             {
-                return PricingCommon.MdmUnavailable<PriceListDto>();
+                return (PricingCommon.MdmUnavailable<PriceListDto>(), Batch.Empty);
             }
 
             skus = read;
@@ -85,17 +103,27 @@ public sealed class PriceListItemWriter
             {
                 if (!skus.TryGetValue(skuId, out var sku))
                 {
-                    return PricingCommon.Fail<PriceListDto>(PricingErrors.SkuInvalid, $"The SKU {skuId:D} does not exist.", 400);
+                    return Refuse(PricingErrors.SkuInvalid, $"The SKU {skuId:D} does not exist.", 400);
                 }
 
                 if (sku.IsRetired)
                 {
-                    return PricingCommon.Fail<PriceListDto>(PricingErrors.SkuRetired, $"The SKU {sku.Code} is Retired and cannot be priced.", 400);
+                    return Refuse(PricingErrors.SkuRetired, $"The SKU {sku.Code} is Retired and cannot be priced.", 400);
                 }
             }
         }
 
-        // 3) write — removals (soft), changes, additions; each with its change-log line
+        return (null, new Batch(upserts, removals, byId, skus));
+
+        static (Response<PriceListDto>?, Batch) Refuse(string code, string message, int status)
+            => (PricingCommon.Fail<PriceListDto>(code, message, status), Batch.Empty);
+    }
+
+    /// <summary>Writes a checked batch — removals (soft), changes, additions; each with its change-log line. Null = done, else the
+    /// refusal (an item was changed by someone else meanwhile).</summary>
+    public async Task<Response<PriceListDto>?> WriteAsync(PriceList list, Batch batch, string? actor, CancellationToken ct)
+    {
+        var (upserts, removals, byId, skus) = batch;
         var entries = new List<PricingChangeLog>();
         foreach (var id in removals)
         {

@@ -236,13 +236,13 @@
     <value>The product is retired and cannot be used.</value>
   </data>
   <data name="Rule.price_list_overlap" xml:space="preserve">
-    <value>Another published list of this company and country starts on the same day.</value>
+    <value>Another published list of the same owner starts on the same day. If the list is still in review, return it to draft.</value>
   </data>
   <data name="Rule.price_list_not_editable" xml:space="preserve">
     <value>Only a draft list can be changed; a published one gets a new version.</value>
   </data>
   <data name="Rule.price_list_item_invalid" xml:space="preserve">
-    <value>Check the item: a product, at least one price (0 or more, 4 decimals at most) and VAT 0–100.</value>
+    <value>Check the item: a product, at least one price (0 or more, above 0 on a distributor or depot list, 4 decimals at most) and VAT 0–100.</value>
   </data>
   <data name="Rule.price_list_item_duplicate" xml:space="preserve">
     <value>This product is already on the list.</value>
@@ -255,6 +255,24 @@
   </data>
   <data name="Rule.price_list_sod" xml:space="preserve">
     <value>You prepared this list: a second person must decide on it.</value>
+  </data>
+  <data name="Rule.price_list_seller_invalid" xml:space="preserve">
+    <value>The owner of the list must be a distributor or depot account whose distributor can be found. If the list is still in review, return it to draft.</value>
+  </data>
+  <data name="Rule.price_list_seller_country_missing" xml:space="preserve">
+    <value>The account of the distributor or depot has no valid country. Enter the country on the account card, then create the list.</value>
+  </data>
+  <data name="Rule.price_list_seller_changed" xml:space="preserve">
+    <value>The distributor of this account has changed since the list was saved. Save the draft again. If the list is still in review, return it to draft.</value>
+  </data>
+  <data name="Rule.price_list_items_changed" xml:space="preserve">
+    <value>The items changed after the list was sent for approval. Check them and send the list again. If the list is still in review, return it to draft.</value>
+  </data>
+  <data name="Rule.pricing_account_data_unavailable" xml:space="preserve">
+    <value>The account data cannot be read right now. Nothing was changed; try again shortly.</value>
+  </data>
+  <data name="Rule.price_list_approval_pending" xml:space="preserve">
+    <value>Your approval was recorded but has not been applied to the list yet. No need to approve again; reopen the list shortly to see the result.</value>
   </data>
   <data name="Rule.price_list_import_invalid" xml:space="preserve">
     <value>The file could not be read. Use xlsx or csv up to 5 MB with the named columns.</value>

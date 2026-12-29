@@ -236,13 +236,13 @@
     <value>El producto está retirado y no se puede usar.</value>
   </data>
   <data name="Rule.price_list_overlap" xml:space="preserve">
-    <value>Otra lista publicada de esta empresa y país empieza el mismo día.</value>
+    <value>Otra lista publicada del mismo titular empieza el mismo día. Si la lista sigue en aprobación, devuélvala a borrador.</value>
   </data>
   <data name="Rule.price_list_not_editable" xml:space="preserve">
     <value>Solo se puede cambiar una lista borrador; una publicada recibe una versión nueva.</value>
   </data>
   <data name="Rule.price_list_item_invalid" xml:space="preserve">
-    <value>Revise el artículo: un producto, al menos un precio (0 o más, 4 decimales como máximo) e IVA 0–100.</value>
+    <value>Revise el artículo: un producto, al menos un precio (0 o más, mayor que 0 en una lista de distribuidor o depósito, 4 decimales como máximo) e IVA 0–100.</value>
   </data>
   <data name="Rule.price_list_item_duplicate" xml:space="preserve">
     <value>Este producto ya está en la lista.</value>
@@ -255,6 +255,24 @@
   </data>
   <data name="Rule.price_list_sod" xml:space="preserve">
     <value>Usted preparó esta lista: debe decidir otra persona.</value>
+  </data>
+  <data name="Rule.price_list_seller_invalid" xml:space="preserve">
+    <value>El titular de la lista debe ser una cuenta de distribuidor o depósito cuyo distribuidor se pueda encontrar. Si la lista sigue en aprobación, devuélvala a borrador.</value>
+  </data>
+  <data name="Rule.price_list_seller_country_missing" xml:space="preserve">
+    <value>La cuenta del distribuidor o depósito no tiene un país válido. Indique el país en la ficha de la cuenta y después cree la lista.</value>
+  </data>
+  <data name="Rule.price_list_seller_changed" xml:space="preserve">
+    <value>El distribuidor de esta cuenta ha cambiado desde que se guardó la lista. Guarde de nuevo el borrador. Si la lista sigue en aprobación, devuélvala a borrador.</value>
+  </data>
+  <data name="Rule.price_list_items_changed" xml:space="preserve">
+    <value>Los artículos cambiaron después de enviar la lista a aprobación. Revíselos y envíe la lista de nuevo. Si la lista sigue en aprobación, devuélvala a borrador.</value>
+  </data>
+  <data name="Rule.pricing_account_data_unavailable" xml:space="preserve">
+    <value>Los datos de las cuentas no se pueden leer en este momento. No se ha cambiado nada; inténtelo de nuevo en breve.</value>
+  </data>
+  <data name="Rule.price_list_approval_pending" xml:space="preserve">
+    <value>Su aprobación se ha registrado, pero todavía no se ha aplicado a la lista. No es necesario aprobar de nuevo; vuelva a abrir la lista en breve para ver el resultado.</value>
   </data>
   <data name="Rule.price_list_import_invalid" xml:space="preserve">
     <value>No se pudo leer el archivo. Use xlsx o csv de hasta 5 MB con las columnas indicadas.</value>

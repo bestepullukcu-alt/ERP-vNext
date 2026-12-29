@@ -1470,7 +1470,17 @@ public static class DependencyInjection
             map.GetMemberMap(l => l.SourceImportId).SetSerializer(nullableStringGuid);
             map.GetMemberMap(l => l.ValidFrom).SetSerializer(dateOnlyString);
             map.GetMemberMap(l => l.ValidTo).SetSerializer(pricingDate);
+            // MOD-0156-FU04 — the owner members are written only when set: the maps are strict, so an older service version
+            // could not read a document that carries them (§4.5); the two Guids are strings like every other one.
+            map.GetMemberMap(l => l.SellerAccountId).SetSerializer(nullableStringGuid).SetIgnoreIfNull(true);
+            map.GetMemberMap(l => l.SellerAccountName).SetIgnoreIfNull(true);
+            map.GetMemberMap(l => l.SellerAccountCode).SetIgnoreIfNull(true);
+            map.GetMemberMap(l => l.DistributorAccountId).SetSerializer(nullableStringGuid).SetIgnoreIfNull(true);
+            map.GetMemberMap(l => l.EntryOrigin).SetIgnoreIfNull(true);
+            map.GetMemberMap(l => l.ContributorIds).SetIgnoreIfNull(true);
+            map.GetMemberMap(l => l.SubmittedItems).SetIgnoreIfNull(true);
         });
+        Map<Domain.Entities.Commercial.PriceListSubmittedItems>(_ => { });
         Map<Domain.Entities.Commercial.PriceListItem>(map =>
         {
             map.GetMemberMap(i => i.PriceListId).SetSerializer(stringGuid);
@@ -2519,6 +2529,49 @@ public static class DependencyInjection
         catch (MongoException)
         {
             // Index creation is best-effort at startup; a running Mongo is not required for DI wiring/build.
+        }
+
+        EnsurePriceListOwnerIndexes(database);
+    }
+
+    /// <summary>MOD-0156-FU04 §4.6 - an account's lists are read by their owner; one distributor publishes one list per owner and
+    /// first day (two approvals at the same moment: only the unique index stops the second). Our company's lists are outside it.
+    /// Each index stands alone: neither the block above nor the other one keeps it from being created, and a failure is reported.</summary>
+    private static void EnsurePriceListOwnerIndexes(IMongoDatabase database)
+    {
+        var priceLists = database.GetCollection<Domain.Entities.Commercial.PriceList>(Repositories.Commercial.PriceListRepository.CollectionName);
+        var keys = Builders<Domain.Entities.Commercial.PriceList>.IndexKeys;
+        var filter = Builders<Domain.Entities.Commercial.PriceList>.Filter;
+        Ensure(new CreateIndexModel<Domain.Entities.Commercial.PriceList>(
+            keys.Ascending(l => l.TenantId).Ascending(l => l.LegalEntityId)
+                .Ascending(l => l.SellerAccountId).Ascending(l => l.Status).Ascending(l => l.ValidFrom),
+            new CreateIndexOptions { Name = "ix_commercial_price_lists_tenant_le_seller_status_from" }));
+        Ensure(new CreateIndexModel<Domain.Entities.Commercial.PriceList>(
+            keys.Ascending(l => l.TenantId).Ascending(l => l.LegalEntityId)
+                .Ascending(l => l.SellerAccountId).Ascending(l => l.DistributorAccountId).Ascending(l => l.ValidFrom),
+            new CreateIndexOptions<Domain.Entities.Commercial.PriceList>
+            {
+                Name = "ux_commercial_price_lists_tenant_le_seller_distributor_from_published",
+                Unique = true,
+                PartialFilterExpression = filter.Type(l => l.SellerAccountId, BsonType.String)
+                                          & filter.Eq(l => l.Status, Domain.Entities.Commercial.PriceListStatuses.Published)
+                                          & filter.Eq(l => l.IsDeleted, false)
+            }));
+
+        void Ensure(CreateIndexModel<Domain.Entities.Commercial.PriceList> index)
+        {
+            try
+            {
+                priceLists.Indexes.CreateOne(index);
+            }
+            catch (MongoException ex)
+            {
+                // The code only: the server's message carries the duplicate key (tenant and account ids). Standard error, because
+                // this runs before the host is built and the CRM host registers no logging provider.
+                var reason = ex is MongoCommandException command ? $"{command.Code} {command.CodeName}" : ex.GetType().Name;
+                Console.Error.WriteLine($"[ERROR] crm.index.create_failed Index={index.Options.Name} Reason={reason}. Do not enter distributor "
+                    + "price lists until it exists: scripts/golive/mod0156-fu04-distributor-recompute.js, FU04_MODE=CHECK.");
+            }
         }
     }
 

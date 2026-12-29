@@ -51,8 +51,18 @@ public sealed class PriceListRepository : IPriceListRepository
     public Task InsertAsync(PriceList list, CancellationToken cancellationToken)
         => _collection.InsertOneAsync(list, cancellationToken: cancellationToken);
 
-    public Task<bool> ReplaceAsync(PriceList list, int expectedVersion, CancellationToken cancellationToken)
-        => PricingFilters.ReplaceAsync(_collection, list, expectedVersion, cancellationToken);
+    public async Task<bool> ReplaceAsync(PriceList list, int expectedVersion, CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await PricingFilters.ReplaceAsync(_collection, list, expectedVersion, cancellationToken);
+        }
+        catch (MongoWriteException ex) when (ex.WriteError?.Category == ServerErrorCategory.DuplicateKey)
+        {
+            list.Version = expectedVersion;
+            throw new PriceListAlreadyPublishedException(list.Id, ex);
+        }
+    }
 
     public async Task<PriceList?> GetByIdAsync(Guid tenantId, Guid id, CancellationToken cancellationToken)
         => await _collection.Find(PricingFilters.Live<PriceList>(tenantId) & Builders<PriceList>.Filter.Eq(x => x.Id, id))
@@ -69,19 +79,30 @@ public sealed class PriceListRepository : IPriceListRepository
         if (filter.Kind is { } kind) f &= b.Eq(x => x.Kind, kind);
         if (filter.Statuses is { Count: > 0 } statuses) f &= b.In(x => x.Status, statuses);
         if (filter.Search is { } search) f &= b.Regex(x => x.Name, PricingFilters.Contains(search));
+        if (filter.Owner is { } owner) f &= b.Eq(x => x.SellerAccountId, owner.SellerAccountId);
+        if (filter.FamilyId is { } family) f &= b.Eq(x => x.FamilyId, family);
         return PricingFilters.PageAsync(_collection, f, Builders<PriceList>.Sort.Descending(x => x.ValidFrom).Descending(x => x.CreatedAt), skip, take,
             cancellationToken);
     }
 
-    public async Task<IReadOnlyList<PriceList>> ListPublishedAsync(Guid tenantId, Guid legalEntityId, string countryCode, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<PriceList>> ListPublishedAsync(Guid tenantId, Guid legalEntityId, string countryCode, Guid? sellerAccountId,
+        CancellationToken cancellationToken)
         => await _collection.Find(PricingFilters.Live<PriceList>(tenantId)
-                                  & Builders<PriceList>.Filter.Eq(x => x.LegalEntityId, legalEntityId)
-                                  & Builders<PriceList>.Filter.Eq(x => x.CountryCode, countryCode)
-                                  & Builders<PriceList>.Filter.Eq(x => x.Status, PriceListStatuses.Published))
+                                  & Builders<PriceList>.Filter.Eq(x => x.Status, PriceListStatuses.Published)
+                                  & OwnedBy(legalEntityId, countryCode, sellerAccountId))
             .ToListAsync(cancellationToken);
 
-    public async Task<IReadOnlyList<PriceList>> ListPublishedForAsync(Guid tenantId, IReadOnlyCollection<(Guid LegalEntityId, string CountryCode)> keys,
-        CancellationToken cancellationToken)
+    /// <summary>MOD-0156-FU04 §4.3 — our company's lists: the owner is null (an older document has no such field and matches too),
+    /// in the country; an account's lists: by the owner, whatever the country.</summary>
+    private static FilterDefinition<PriceList> OwnedBy(Guid legalEntityId, string countryCode, Guid? sellerAccountId)
+    {
+        var b = Builders<PriceList>.Filter;
+        var owned = b.Eq(x => x.LegalEntityId, legalEntityId) & b.Eq(x => x.SellerAccountId, sellerAccountId);
+        return sellerAccountId is null ? owned & b.Eq(x => x.CountryCode, countryCode) : owned;
+    }
+
+    public async Task<IReadOnlyList<PriceList>> ListPublishedForAsync(Guid tenantId,
+        IReadOnlyCollection<(Guid LegalEntityId, string CountryCode, Guid? SellerAccountId)> keys, CancellationToken cancellationToken)
     {
         if (keys.Count == 0)
         {
@@ -89,7 +110,7 @@ public sealed class PriceListRepository : IPriceListRepository
         }
 
         var b = Builders<PriceList>.Filter;
-        var any = b.Or(keys.Select(k => b.Eq(x => x.LegalEntityId, k.LegalEntityId) & b.Eq(x => x.CountryCode, k.CountryCode)));
+        var any = b.Or(keys.Select(k => OwnedBy(k.LegalEntityId, k.CountryCode, k.SellerAccountId)));
         return await _collection.Find(PricingFilters.Live<PriceList>(tenantId) & b.Eq(x => x.Status, PriceListStatuses.Published) & any)
             .ToListAsync(cancellationToken);
     }

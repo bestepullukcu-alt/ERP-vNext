@@ -236,13 +236,13 @@
     <value>该产品已停用，不能使用。</value>
   </data>
   <data name="Rule.price_list_overlap" xml:space="preserve">
-    <value>该公司和国家的另一份已发布价目表在同一天生效。</value>
+    <value>同一所有者的另一份已发布价目表在同一天开始。如果该价目表仍在审批中，请将其退回草稿。</value>
   </data>
   <data name="Rule.price_list_not_editable" xml:space="preserve">
     <value>只有草稿价目表可以修改；已发布的需新建版本。</value>
   </data>
   <data name="Rule.price_list_item_invalid" xml:space="preserve">
-    <value>请检查该行：需有产品、至少一个价格（≥0，最多 4 位小数）且增值税为 0–100。</value>
+    <value>请检查该项目：一个产品、至少一个价格（0 或以上，经销商或仓库价目表须大于 0，最多 4 位小数）以及 0–100 的增值税。</value>
   </data>
   <data name="Rule.price_list_item_duplicate" xml:space="preserve">
     <value>该产品已在价目表中。</value>
@@ -255,6 +255,24 @@
   </data>
   <data name="Rule.price_list_sod" xml:space="preserve">
     <value>此价目表由您准备：须由另一人作出决定。</value>
+  </data>
+  <data name="Rule.price_list_seller_invalid" xml:space="preserve">
+    <value>价目表的所有者必须是经销商或仓库客户，并且能够找到其经销商。如果该价目表仍在审批中，请将其退回草稿。</value>
+  </data>
+  <data name="Rule.price_list_seller_country_missing" xml:space="preserve">
+    <value>该经销商或仓库客户没有有效的国家。请先在客户卡片中填写国家，然后再创建价目表。</value>
+  </data>
+  <data name="Rule.price_list_seller_changed" xml:space="preserve">
+    <value>保存价目表后，该客户的经销商已变更。请重新保存草稿。如果该价目表仍在审批中，请将其退回草稿。</value>
+  </data>
+  <data name="Rule.price_list_items_changed" xml:space="preserve">
+    <value>价目表提交审批后项目发生了变化。请检查项目并重新提交。如果该价目表仍在审批中，请将其退回草稿。</value>
+  </data>
+  <data name="Rule.pricing_account_data_unavailable" xml:space="preserve">
+    <value>目前无法读取客户数据。未做任何更改；请稍后重试。</value>
+  </data>
+  <data name="Rule.price_list_approval_pending" xml:space="preserve">
+    <value>您的批准已记录，但尚未应用到该价目表。无需再次批准；请稍后重新打开价目表查看结果。</value>
   </data>
   <data name="Rule.price_list_import_invalid" xml:space="preserve">
     <value>无法读取文件。请使用不超过 5 MB 且含指定列的 xlsx 或 csv。</value>

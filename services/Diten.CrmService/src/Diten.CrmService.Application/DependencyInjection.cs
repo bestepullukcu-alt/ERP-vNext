@@ -184,6 +184,8 @@ public static class DependencyInjection
         services.AddScoped<Features.Commercial.Pricing.Contracts.IPricingEvaluator, Features.Commercial.Pricing.Evaluation.PricingEvaluator>();
         services.AddScoped<Features.Commercial.Pricing.Contracts.IFxRateReader, Features.Commercial.Pricing.Evaluation.FxRateReader>();
         services.AddScoped<Features.Commercial.Pricing.PricingChangeLogWriter>();
+        services.AddScoped<Features.Commercial.Sellers.SellerResolver>(); // MOD-0156-FU04 §4.1.1 — shared by the commercial modules
+        services.AddScoped<Features.Commercial.Pricing.PriceLists.PriceListCurrencyDefault>();
         services.AddScoped<Features.Commercial.Pricing.PriceLists.PriceListItemWriter>();
         services.AddScoped<Features.Commercial.Pricing.PriceLists.Handlers.CommandHandlers.PriceListCommandContext>();
         services.AddScoped<Features.Commercial.Pricing.PricingRules.Handlers.PricingRuleContext>();
