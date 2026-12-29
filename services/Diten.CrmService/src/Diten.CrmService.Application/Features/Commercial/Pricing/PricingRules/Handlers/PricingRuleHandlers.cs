@@ -3,6 +3,7 @@ using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Common.ReferenceValidation;
 using Diten.CrmService.Application.Features.Approvals;
 using Diten.CrmService.Application.Features.Commercial.Pricing.Contracts;
+using Diten.CrmService.Application.Features.Commercial.Pricing.Evaluation;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PriceLists.Handlers.CommandHandlers;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PricingRules.Commands;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PricingRules.Queries;
@@ -532,7 +533,7 @@ public sealed class DecidePricingRuleHandler : IRequestHandler<DecidePricingRule
 public sealed class PricingRuleQueryHandlers :
     IRequestHandler<GetPricingRuleListQuery, Response<PricingRulePageDto>>,
     IRequestHandler<GetPricingRuleByIdQuery, Response<PricingRuleDetailDto>>,
-    IRequestHandler<EvaluatePricingTrialQuery, Response<EvaluationResult>>
+    IRequestHandler<EvaluatePricingTrialQuery, Response<PricingTrialDto>>
 {
     private readonly ITenantContext _tenant;
     private readonly IPricingRuleRepository _rules;
@@ -601,40 +602,40 @@ public sealed class PricingRuleQueryHandlers :
         return Response<PricingRuleDetailDto>.Success(new PricingRuleDetailDto(PricingRuleMapping.ToDto(rule), versions));
     }
 
-    public async Task<Response<EvaluationResult>> Handle(EvaluatePricingTrialQuery request, CancellationToken ct)
+    public async Task<Response<PricingTrialDto>> Handle(EvaluatePricingTrialQuery request, CancellationToken ct)
     {
         if (_tenant.TenantId is not { } tenantId)
         {
-            return PricingCommon.Invalid<EvaluationResult>("Tenant context is required.");
+            return PricingCommon.Invalid<PricingTrialDto>("Tenant context is required.");
         }
 
         var input = request.Input;
         if (input?.LegalEntityId is not { } legalEntityId || legalEntityId == Guid.Empty)
         {
-            return PricingCommon.Fail<EvaluationResult>(PricingErrors.LegalEntityInvalid, "The legal entity is required.", 400);
+            return PricingCommon.Fail<PricingTrialDto>(PricingErrors.LegalEntityInvalid, "The legal entity is required.", 400);
         }
 
         if (input.Lines is not { Count: > 0 } lines || lines.Count > 50
             || lines.Any(l => l.SkuId is null || l.SkuId == Guid.Empty || l.Quantity is null or < 0
                               || l.Mf is { Buy: < 1 } or { Free: < 0 } || l.DiscountPct is < 0m or > 100m))
         {
-            return PricingCommon.Invalid<EvaluationResult>("1–50 lines, each with a SKU, a quantity ≥ 0, an MF a ≥ 1 / b ≥ 0 and a discount 0–100.");
+            return PricingCommon.Invalid<PricingTrialDto>("1–50 lines, each with a SKU, a quantity ≥ 0, an MF a ≥ 1 / b ≥ 0 and a discount 0–100.");
         }
 
         var tier = PricingCommon.Clean(input.Tier)?.ToLowerInvariant() ?? PriceTiers.PharmacistPurchase;
         if (!PricingCommon.In(tier, PriceTiers.All))
         {
-            return PricingCommon.Invalid<EvaluationResult>("tier is depot, pharmacist-purchase or public.");
+            return PricingCommon.Invalid<PricingTrialDto>("tier is depot, pharmacist-purchase or public.");
         }
 
         var destination = AccountCountryCodes.Normalize(input.DestinationCountryCode);
         if (destination is null && PricingCommon.Clean(input.DestinationCountryCode) is not null)
         {
-            return PricingCommon.Invalid<EvaluationResult>("The destination country is a two-letter code.");
+            return PricingCommon.Invalid<PricingTrialDto>("The destination country is a two-letter code.");
         }
 
         if (input.DistributorAccountId is { } distributorId
-            && (await PricingRuleDistributor.CheckAsync<EvaluationResult>(_sellers, tenantId, distributorId, ct)).Refusal is { } distributorRefusal)
+            && (await PricingRuleDistributor.CheckAsync<PricingTrialDto>(_sellers, tenantId, distributorId, ct)).Refusal is { } distributorRefusal)
         {
             return distributorRefusal;
         }
@@ -645,23 +646,32 @@ public sealed class PricingRuleQueryHandlers :
             var lookup = await _legalEntities.GetAsync(legalEntityId, ct);
             if (lookup.Outcome == PricingLookupOutcome.Unavailable)
             {
-                return PricingCommon.MdmUnavailable<EvaluationResult>();
+                return PricingCommon.MdmUnavailable<PricingTrialDto>();
             }
 
             if (lookup.LegalEntity is not { } le)
             {
-                return PricingCommon.Fail<EvaluationResult>(PricingErrors.LegalEntityInvalid, "The legal entity does not exist in this tenant.", 400);
+                return PricingCommon.Fail<PricingTrialDto>(PricingErrors.LegalEntityInvalid, "The legal entity does not exist in this tenant.", 400);
             }
 
             country = le.CountryCode.Trim().ToUpperInvariant();
         }
 
-        var result = await _evaluator.EvaluateAsync(new EvaluationRequest(tenantId, legalEntityId, country, input.AsOf ?? PricingCommon.Today(_clock),
-            tier, PricingCommon.Clean(input.PharmacySegmentCode),
+        var (day, segment) = (input.AsOf ?? PricingCommon.Today(_clock), PricingCommon.Clean(input.PharmacySegmentCode));
+        var result = await _evaluator.EvaluateAsync(new EvaluationRequest(tenantId, legalEntityId, country, day, tier, segment,
             lines.Select((l, i) => new EvaluationLine(i + 1, l.SkuId!.Value, l.Quantity!.Value, l.Mf is null ? null : new MfInput(l.Mf.Buy, l.Mf.Free),
                 l.DiscountPct)).ToList(), destination, input.DistributorAccountId), ct);
-        return Response<EvaluationResult>.Success(result);
+        return Response<PricingTrialDto>.Success(PricingTrialDto.Of(result,
+            destination is null ? PricingTrialStates.NotSelected : PricingTrialStates.Selected,
+            input.DistributorAccountId is not null ? PricingTrialStates.Selected
+                : await DistributorRuleExistsAsync(tenantId, legalEntityId, lines.Select(l => l.SkuId!.Value).Distinct().ToList(), day, segment, destination, ct)
+                    ? PricingTrialStates.Required : PricingTrialStates.NotSelected));
     }
+
+    private async Task<bool> DistributorRuleExistsAsync(Guid tenantId, Guid legalEntityId, IReadOnlyCollection<Guid> skuIds, DateOnly day, string? segment,
+        string? destination, CancellationToken ct)
+        => RuleSpecificity.DistributorRuleCouldApply(
+            (await _rules.ListActiveAsync(tenantId, legalEntityId, skuIds, ct)).Where(r => r.TenantId == tenantId), day, segment, destination);
 
     private async Task<IReadOnlyList<PricingRule>> ReconcileAsync(Guid tenantId, IReadOnlyList<PricingRule> rules, CancellationToken ct)
     {

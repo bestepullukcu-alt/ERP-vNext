@@ -488,7 +488,7 @@
     <value>По настройке арендатора каждый заказ идёт руководителю.</value>
   </data>
   <data name="Need_soft" xml:space="preserve">
-    <value>Строка превышает мягкий лимит.</value>
+    <value>Строка превышает мягкий лимит или в ней не хватает данных.</value>
   </data>
   <data name="Approver_line" xml:space="preserve">
     <value>Согласующий: {0}</value>
@@ -707,7 +707,7 @@
     <value>Настройка арендатора: каждый предзаказ идёт руководителю.</value>
   </data>
   <data name="Why_me_soft" xml:space="preserve">
-    <value>Строка превышает мягкий лимит:</value>
+    <value>Строка превышает мягкий лимит или в ней не хватает данных:</value>
   </data>
   <data name="YouAreReportsTo" xml:space="preserve">
     <value>Вы на должности руководителя для {0} ({1}).</value>

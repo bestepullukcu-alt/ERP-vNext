@@ -16,6 +16,7 @@ namespace Diten.CrmService.Application.Features.Commercial.Pricing.Evaluation;
 /// <item>Mode: a list in force → <c>priced</c> (unit price of the requested tier); none → <c>quantity</c>.</item>
 /// <item>The rule of each line: the most specific active rule of (legal entity, SKU) on the day (<see cref="RuleSpecificity"/>).</item>
 /// <item>Findings (code + parameters, never a sentence): discount and combined only in priced mode; MF and quantity in both.</item>
+/// <item>MOD-0156-FU03: the destination is unknown and a country's rule could have won → a soft finding (a person decides).</item>
 /// <item>A line is its worst finding; the order is its worst line. No rule = no limit = <c>ok</c>.</item>
 /// </list>
 /// </summary>
@@ -66,7 +67,9 @@ public sealed class PricingEvaluator : IPricingEvaluator
                 usedRules.Add(rule.RuleKey.ToString("D") + ":" + rule.RuleVersion);
             }
 
-            evaluated.Add(EvaluateLine(line, rule, priced, list, bySku, tier, currency, retired.Contains(line.SkuId)));
+            var countryMissed = request.DestinationUnknown && skuRules is not null
+                && RuleSpecificity.CountryRuleCouldWin(skuRules, request.AsOf, request.PharmacySegmentCode, request.DistributorAccountId, rule);
+            evaluated.Add(EvaluateLine(line, rule, priced, list, bySku, tier, currency, retired.Contains(line.SkuId), countryMissed));
         }
 
         var outcome = evaluated.Select(l => l.Outcome).Aggregate(PricingOutcomes.Ok, PricingOutcomes.Worst);
@@ -76,7 +79,7 @@ public sealed class PricingEvaluator : IPricingEvaluator
     }
 
     private static EvaluatedLine EvaluateLine(EvaluationLine line, PricingRule? rule, bool priced, PriceList? list,
-        IReadOnlyDictionary<Guid, PriceListItem> items, string tier, string? currency, bool isRetired)
+        IReadOnlyDictionary<Guid, PriceListItem> items, string tier, string? currency, bool isRetired, bool countryMissed)
     {
         var findings = new List<PricingFinding>();
         var quantity = Math.Max(0, line.Quantity);
@@ -151,6 +154,11 @@ public sealed class PricingEvaluator : IPricingEvaluator
             {
                 findings.Add(Finding(PricingReasonCodes.QuantitySoftExceeded, PricingFindingSeverities.Soft, ("value", quantity), ("limit", softMax)));
             }
+        }
+
+        if (countryMissed)
+        {
+            findings.Add(Finding(PricingReasonCodes.DestinationUnknown, PricingFindingSeverities.Soft));
         }
 
         var outcome = findings.Select(f => f.Severity == PricingFindingSeverities.Hard ? PricingOutcomes.Hard : PricingOutcomes.Soft)

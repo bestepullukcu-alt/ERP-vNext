@@ -1547,6 +1547,7 @@ public static class DependencyInjection
             map.GetMemberMap(o => o.RequestedDeliveryDate).SetSerializer(pricingDate);
             map.GetMemberMap(o => o.Idempotency).SetIgnoreIfNull(true); // MOD-0168-FU01 — an order without a key is stored as before
             map.GetMemberMap(o => o.Distributor).SetIgnoreIfNull(true); // MOD-0168-FU02 — an order without a depot is stored as before
+            map.GetMemberMap(o => o.DestinationCountryCode).SetIgnoreIfNull(true); // MOD-0156-FU03 — so is one without a known destination
         });
         Map<Domain.Entities.Commercial.PreOrderIdempotency>(map => map.GetMemberMap(i => i.UserId).SetSerializer(stringGuid)); // MOD-0168-FU01
         Map<Domain.Entities.Commercial.PreOrderSeller>(map => map.GetMemberMap(s => s.LegalEntityId).SetSerializer(stringGuid));

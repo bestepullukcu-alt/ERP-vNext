@@ -12,9 +12,10 @@
 //   $env:FU03_APPLY = ''             # boş = KURU çalışma (hiçbir şey yazmaz); YES = yaz
 //   mongosh "<CRM veritabanı bağlantısı>" scripts/golive/mod0156-fu03-rollback.js
 //
-// Ne yapar: kurallardan yeni alanları siler. Silinen ölçüt ve maliyet bilgisi geri GELMEZ (yedekten okunur); sınırlar kalır.
+// Ne yapar: kurallardan ve ön siparişlerden yeni alanları siler. Silinen ölçüt, maliyet bilgisi ve siparişin varış ülkesi geri
+//   GELMEZ (yedekten okunur); kuralın sınırları, siparişin fiyatı ve bulguları kalır.
 //   Ölçütü olmayan ama maliyeti distribütörde olan etkin kuralları ayrıca listeler; bunlar betiği durdurmaz.
-//   Bugün yalnız DL-1 alanları vardır; DL-2 ve DL-3 siparişe yazdıkları alanları aşağıdaki FIELDS tablosuna ekler.
+//   Bugün DL-1 (kural) ve DL-2 (siparişin varış ülkesi) alanları vardır; DL-3 siparişe yazdığı alanı aşağıdaki FIELDS tablosuna ekler.
 // Eski sürüm hiçbir kiracının belgesini okuyamayacağı için betik BÜTÜN kiracılarda çalışır; kiracı parametresi yoktur.
 // Tekrar çalıştırmak güvenlidir.
 
@@ -23,7 +24,8 @@
   const APPLY = env.FU03_APPLY === 'YES';
   const RULES = 'commercial_pricing_rules';
   const FIELDS = {
-    [RULES]: ['DestinationCountryCode', 'DistributorAccountId', 'DistributorName', 'DistributorCode', 'CostBearer']
+    [RULES]: ['DestinationCountryCode', 'DistributorAccountId', 'DistributorName', 'DistributorCode', 'CostBearer'], // DL-1
+    commercial_pre_orders: ['DestinationCountryCode'] // DL-2
   };
   const CLOSED = ['superseded', 'retired', 'discarded'];
   const anyOf = fields => ({ $or: fields.map(f => ({ [f]: { $exists: true } })) });
