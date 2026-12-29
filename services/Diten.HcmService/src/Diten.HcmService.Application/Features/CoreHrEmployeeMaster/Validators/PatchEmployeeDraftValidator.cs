@@ -88,8 +88,8 @@ public sealed partial class PatchEmployeeDraftValidator : AbstractValidator<Patc
     private static string? Text(PatchField<string> sent)
         => sent.IsSet && !string.IsNullOrWhiteSpace(sent.Value) ? sent.Value.Trim() : null;
 
-    // No part between two dots is empty, on either side.
-    [GeneratedRegex(@"^[^@\s.]+(\.[^@\s.]+)*@[^@\s.]+(\.[^@\s.]+)*\z", RegexOptions.CultureInvariant)]
+    // No part between two dots is empty, on either side, and the domain has at least two parts.
+    [GeneratedRegex(@"^[^@\s.]+(\.[^@\s.]+)*@[^@\s.]+(\.[^@\s.]+)+\z", RegexOptions.CultureInvariant)]
     private static partial Regex EmailForm();
 
     [GeneratedRegex(@"^[0-9 +\-.()]+\z", RegexOptions.CultureInvariant)]

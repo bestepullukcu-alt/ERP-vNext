@@ -25,7 +25,7 @@ public sealed class DraftValueRuleTests(HcmReplicaSetFixture mongo)
         string[] names =
         [
             "O'Brien", "O\u2019Brien", "Al-Şahin", "Ayşe Nur", "J. R.", "Éloïse", "E\u0301loi\u0308se", "José-María", "Дмитрий", "李小龙",
-            "مُحَمَّد", "عبد الله", "می\u200Cخواهم", "क्\u200Dषमा", "Ł", new string('a', 100)
+            "مُحَمَّد", "عبد الله", "می\u200Cخواهم", "क्\u200Dषमा", "Ł", "Γιώργος", "משה", new string('a', 100)
         ];
         foreach (var name in names)
         {
@@ -40,6 +40,11 @@ public sealed class DraftValueRuleTests(HcmReplicaSetFixture mongo)
         // Spaces around are taken off, and a blank value empties the field as before.
         Assert.Equal("Ayşe", (await desk.SaveAsync("legalFirstName", "  Ayşe ")).GetProperty("legalFirstName").GetString());
         Assert.Null((await desk.SaveAsync("legalMiddleName", "   ")).GetProperty("legalMiddleName").GetString());
+        Assert.True((await desk.CheckAsync()).GetProperty("ready").GetBoolean());
+
+        // Three spaces are not taken as the name a request needs.
+        Assert.Null((await desk.SaveAsync("legalFirstName", "   ")).GetProperty("legalFirstName").GetString());
+        Assert.False((await desk.CheckAsync()).GetProperty("ready").GetBoolean());
     }
 
     [Fact]
@@ -78,6 +83,7 @@ public sealed class DraftValueRuleTests(HcmReplicaSetFixture mongo)
     [InlineData("mobilePhone", "123456789012345678901234567890123", false)]
     [InlineData("workEmail", "ad.soyad@example.test", true)]
     [InlineData("workEmail", "a@b..com", false)]
+    [InlineData("workEmail", "x@y", false)]
     [InlineData("workEmail", "a..b@example.test", false)]
     [InlineData("workEmail", "a@example.test.", false)]
     [InlineData("personalEmail", "a@b..com", false)]
