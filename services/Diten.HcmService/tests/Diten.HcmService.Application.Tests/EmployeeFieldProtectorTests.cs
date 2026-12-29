@@ -56,6 +56,26 @@ public sealed class EmployeeFieldProtectorTests
         Assert.Equal("1990-03-12", Encoding.UTF8.GetString(plain));
     }
 
+    /// <summary>The date a draft keeps besides its own: bound to its own name, without a digest, and kept when it is the only value.</summary>
+    [Fact]
+    public void The_kept_date_of_birth_is_sealed_under_its_own_name_and_has_no_digest()
+    {
+        var kept = EmployeeSensitiveValues.Empty with { EnteredDateOfBirth = new DateOnly(1991, 2, 3) };
+        var fields = _protector.Seal(_draft, kept)!;
+
+        Assert.Equal(kept, _protector.Open(_draft, fields));
+        Assert.Null(fields.DateOfBirth);
+        Assert.Null(fields.DateOfBirthDigest);
+        Assert.DoesNotContain("1991", System.Text.Json.JsonSerializer.Serialize(fields), StringComparison.Ordinal);
+
+        (fields.DateOfBirth, fields.EnteredDateOfBirth) = (fields.EnteredDateOfBirth, null);
+        AssertUnreadable(() => _protector.Open(_draft, fields));
+
+        fields = _protector.Seal(_draft, kept)!;
+        fields.EnteredDateOfBirth = "not ours";
+        Assert.Equal("entered-dob", Assert.Throws<EmployeeProtectedFieldUnreadableException>(() => _protector.Open(_draft, fields)).Field);
+    }
+
     [Fact]
     public void Same_value_is_never_stored_twice_the_same_way()
         => Assert.NotEqual(_protector.Seal(_draft, Values)!.DateOfBirth, _protector.Seal(_draft, Values)!.DateOfBirth);

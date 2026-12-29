@@ -34,6 +34,8 @@ public interface IEmployeeRepository
     /// </summary>
     IAsyncEnumerable<Employee> FindSimilarAsync(Guid tenantId, SimilarPersonCriteria criteria, CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<Employee>> ListByIdsAsync(Guid tenantId, IReadOnlyCollection<Guid> employeeIds, CancellationToken cancellationToken);
+
     Task<IReadOnlyList<Employee>> ListByPersonIdsAsync(Guid tenantId, IReadOnlyCollection<Guid> personIds, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<EmploymentRecord>> ListEmploymentsAsync(Guid tenantId, IReadOnlyCollection<Guid> employeeIds, CancellationToken cancellationToken);
@@ -52,6 +54,7 @@ public sealed record EmployeeRegistryCriteria(
     string? Search,
     IReadOnlyList<string> Statuses,
     IReadOnlyList<Guid> OrganizationUnitIds,
+    IReadOnlyList<Guid> LegalEntityIds,
     EmployeeRegistryView View,
     Guid UserId,
     int Start,
@@ -93,6 +96,7 @@ public sealed record EmployeeRegistryRow(
     Guid Id,
     string EmployeeNumber,
     string FullName,
+    Guid? LegalEntityId,
     Guid? OrganizationUnitId,
     Guid? PositionId,
     DateOnly? StartDate,
@@ -100,7 +104,12 @@ public sealed record EmployeeRegistryRow(
     int Version,
     bool IsOwnDraft = false);
 
-public sealed record EmployeeRegistryPage(IReadOnlyList<EmployeeRegistryRow> Items, long Total, long FilteredTotal);
+/// <param name="LegalEntityIds">The companies of the whole list, whatever is searched, filtered, viewed or paged.</param>
+public sealed record EmployeeRegistryPage(
+    IReadOnlyList<EmployeeRegistryRow> Items,
+    long Total,
+    long FilteredTotal,
+    IReadOnlyList<Guid> LegalEntityIds);
 
 public sealed record PositionHolder(Guid PositionId, Guid EmployeeId, string FullName, DateOnly StartDate);
 

@@ -155,7 +155,7 @@ public sealed class EmployeeRegistrySearchTests
         => new(tenant, repository, new NoDirectory(), HcmTestKeys.Protector());
 
     private static SearchEmployeesQuery Query()
-        => new(null, [], [], null, 0, 10, null, null);
+        => new(null, [], [], [], null, 0, 10, null, null, false);
 
     private static Employee Employee(Guid tenantId, string employeeNumber, string firstName, string lastName, bool isDeleted = false)
         => new()
@@ -188,6 +188,9 @@ public sealed class EmployeeRegistrySearchTests
     private sealed class InMemoryEmployeeRepository : IEmployeeRepository
     {
         public IAsyncEnumerable<Employee> FindSimilarAsync(Guid tenantId, SimilarPersonCriteria criteria, CancellationToken cancellationToken)
+            => throw new NotSupportedException();
+
+        public Task<IReadOnlyList<Employee>> ListByIdsAsync(Guid tenantId, IReadOnlyCollection<Guid> employeeIds, CancellationToken cancellationToken)
             => throw new NotSupportedException();
 
         public Task<IReadOnlyList<Employee>> ListByPersonIdsAsync(Guid tenantId, IReadOnlyCollection<Guid> personIds, CancellationToken cancellationToken)
@@ -235,11 +238,12 @@ public sealed class EmployeeRegistrySearchTests
                     null,
                     null,
                     null,
+                    null,
                     string.Empty,
                     1))
                 .ToArray();
 
-            return Task.FromResult(new EmployeeRegistryPage(rows, rows.Length, rows.Length));
+            return Task.FromResult(new EmployeeRegistryPage(rows, rows.Length, rows.Length, []));
         }
 
         public Task<IReadOnlyList<PositionHolder>> ListActiveHoldersAsync(
@@ -292,6 +296,9 @@ public sealed class EmployeeRegistrySearchTests
 
         public Task<DirectoryRead<PositionAssignmentEntry>> ReadPositionAssignmentsAsync(CancellationToken cancellationToken)
             => Task.FromResult(DirectoryRead<PositionAssignmentEntry>.Failed(NamedValue.Unavailable));
+
+        public Task<DirectoryRead<LegalEntityEntry>> ReadLegalEntitiesAsync(CancellationToken cancellationToken)
+            => Task.FromResult(DirectoryRead<LegalEntityEntry>.Failed(NamedValue.Unavailable));
 
         public Task<NamedValue> ReadLegalEntityNameAsync(Guid legalEntityId, CancellationToken cancellationToken)
             => Task.FromResult(new NamedValue(NamedValue.Unavailable));

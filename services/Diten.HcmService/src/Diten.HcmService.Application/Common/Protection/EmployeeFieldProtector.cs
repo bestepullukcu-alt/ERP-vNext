@@ -26,9 +26,10 @@ public sealed class EmployeeFieldProtector(IEmployeeProtectionKeyRing keyRing) :
         ArgumentNullException.ThrowIfNull(values);
 
         var dateOfBirth = values.DateOfBirth?.ToString(DateFormat, CultureInfo.InvariantCulture);
+        var enteredDateOfBirth = values.EnteredDateOfBirth?.ToString(DateFormat, CultureInfo.InvariantCulture);
         var personalEmail = NullIfEmpty(values.PersonalEmail);
         var mobilePhone = NullIfEmpty(values.MobilePhone);
-        if (dateOfBirth is null && personalEmail is null && mobilePhone is null)
+        if (dateOfBirth is null && personalEmail is null && mobilePhone is null && enteredDateOfBirth is null)
         {
             return null;
         }
@@ -39,6 +40,7 @@ public sealed class EmployeeFieldProtector(IEmployeeProtectionKeyRing keyRing) :
             DateOfBirth = SealField(record, EmployeeSensitiveFieldNames.DateOfBirth, dateOfBirth),
             PersonalEmail = SealField(record, EmployeeSensitiveFieldNames.PersonalEmail, personalEmail),
             MobilePhone = SealField(record, EmployeeSensitiveFieldNames.MobilePhone, mobilePhone),
+            EnteredDateOfBirth = SealField(record, EmployeeSensitiveFieldNames.EnteredDateOfBirth, enteredDateOfBirth),
             DateOfBirthDigest = dateOfBirth is null
                 ? null
                 : Digest(record.TenantId, EmployeeMatchKind.DateOfBirth, dateOfBirth, keys.CurrentDigestKeyVersion),
@@ -62,11 +64,13 @@ public sealed class EmployeeFieldProtector(IEmployeeProtectionKeyRing keyRing) :
         // Before any value is opened: a loss is told whatever the other values hold.
         RefuseIfLost(record, EmployeeSensitiveFieldNames.DateOfBirth, version, fields.DateOfBirth, fields.DateOfBirthDigest);
         RefuseIfLost(record, EmployeeSensitiveFieldNames.PersonalEmail, version, fields.PersonalEmail, fields.PersonalEmailDigest);
-        var dateOfBirth = OpenField(record, EmployeeSensitiveFieldNames.DateOfBirth, version, fields.DateOfBirth);
         return new EmployeeSensitiveValues(
-            dateOfBirth is null ? null : ParseDate(record, version, dateOfBirth),
+            OpenDate(record, EmployeeSensitiveFieldNames.DateOfBirth, version, fields.DateOfBirth),
             OpenField(record, EmployeeSensitiveFieldNames.PersonalEmail, version, fields.PersonalEmail),
-            OpenField(record, EmployeeSensitiveFieldNames.MobilePhone, version, fields.MobilePhone));
+            OpenField(record, EmployeeSensitiveFieldNames.MobilePhone, version, fields.MobilePhone))
+        {
+            EnteredDateOfBirth = OpenDate(record, EmployeeSensitiveFieldNames.EnteredDateOfBirth, version, fields.EnteredDateOfBirth)
+        };
     }
 
     public string SealHistoryValue(EmployeeProtectedRecord history, string field, EmployeeHistorySlot slot, string value)
@@ -193,10 +197,12 @@ public sealed class EmployeeFieldProtector(IEmployeeProtectionKeyRing keyRing) :
             _ => throw new ArgumentOutOfRangeException(nameof(slot))
         };
 
-    private static DateOnly ParseDate(EmployeeProtectedRecord record, string? keyVersion, string value)
-        => DateOnly.TryParseExact(value, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
+    private DateOnly? OpenDate(EmployeeProtectedRecord record, string field, string? keyVersion, string? sealedValue)
+        => OpenField(record, field, keyVersion, sealedValue) is not { } value
+            ? null
+            : DateOnly.TryParseExact(value, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
             ? date
-            : throw Unreadable(record, EmployeeSensitiveFieldNames.DateOfBirth, keyVersion, EmployeeProtectedFieldUnreadableException.MalformedValue);
+            : throw Unreadable(record, field, keyVersion, EmployeeProtectedFieldUnreadableException.MalformedValue);
 
     private static EmployeeProtectedFieldUnreadableException Unreadable(EmployeeProtectedRecord record, string field, string? keyVersion, string errorKind)
         => new(record, field, keyVersion, errorKind);

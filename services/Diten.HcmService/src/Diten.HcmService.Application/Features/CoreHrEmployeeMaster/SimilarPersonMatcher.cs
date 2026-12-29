@@ -21,6 +21,7 @@ public static class SimilarPersonReasons
 
 /// <param name="Key">The employee id, the draft id of an open request, or the person id of the directory.</param>
 /// <param name="Selectable">False when the person already has a current employment or an open request.</param>
+/// <param name="HasOpenEmployment">The person has a pending or an active employment; otherwise it is an open request that holds them.</param>
 /// <param name="EmployeeId">Set for an employee candidate.</param>
 /// <param name="PersonId">The person of the directory, when the candidate has one. It never leaves the service.</param>
 public sealed record SimilarCandidate(
@@ -32,6 +33,7 @@ public sealed record SimilarCandidate(
     string Status,
     IReadOnlyList<string> Reasons,
     bool Selectable,
+    bool HasOpenEmployment,
     Guid? EmployeeId,
     Guid? PersonId);
 
@@ -156,7 +158,15 @@ public sealed class SimilarPersonMatcher(
             found.Keys.ToArray(),
             found.Values.Select(employee => employee.PersonId).Concat(people.Select(person => person.Id)).Where(id => id != Guid.Empty).Distinct().ToArray(),
             cancellationToken);
-        var employments = await employees.ListEmploymentsAsync(tenantId, found.Keys.ToArray(), cancellationToken);
+        // Also of the employees that only a request here points to: who has both counts as employed.
+        var employments = await employees.ListEmploymentsAsync(
+            tenantId,
+            found.Keys.Concat(requests.Values.Select(request => request.LinkedEmployeeId).OfType<Guid>()).Distinct().ToArray(),
+            cancellationToken);
+        var employed = employments
+            .Where(record => EmploymentStatuses.IsCurrentlyOpen(record.IsOpen, record.EmploymentStatus))
+            .Select(record => record.EmployeeId)
+            .ToHashSet();
 
         var candidates = new List<SimilarCandidate>();
         foreach (var employee in found.Values)
@@ -187,6 +197,7 @@ public sealed class SimilarPersonMatcher(
                 EmployeeStates.OfEmployment(latest?.EmploymentStatus),
                 Ordered(reasons[employee.Id]),
                 current is null && own.Length == 0,
+                current is not null,
                 employee.Id,
                 employee.PersonId == Guid.Empty ? null : employee.PersonId));
         }
@@ -200,6 +211,7 @@ public sealed class SimilarPersonMatcher(
             request.RequestStatus.ToString(),
             Ordered(reasons[request.Id]),
             false,
+            request.LinkedEmployeeId is { } employee && employed.Contains(employee),
             null,
             request.LinkedPersonId)));
 
@@ -217,6 +229,7 @@ public sealed class SimilarPersonMatcher(
                 person.IsActive ? "Active" : "Inactive",
                 [SimilarPersonReasons.SameNameInDirectory],
                 linked.All(request => request.LinkedPersonId != person.Id),
+                false,
                 null,
                 person.Id));
         }

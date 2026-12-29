@@ -90,7 +90,7 @@ public sealed class ProtectedBindingTests(HcmReplicaSetFixture mongo)
     {
         var caller = Caller(service, _tenant);
         var (id, etag) = await caller.OpenAsync(key);
-        var saved = await caller.PatchAsync(id, etag, new { idempotencyKey = "s", dateOfBirth = "1990-03-12", personalEmail = Email, mobilePhone = "+90 555" });
+        var saved = await caller.PatchAsync(id, etag, new { idempotencyKey = "s", dateOfBirth = "1990-03-12", personalEmail = Email, mobilePhone = "+90 555 000 00 00" });
         Assert.True(saved.Status == HttpStatusCode.OK, saved.Body);
         return id;
     }

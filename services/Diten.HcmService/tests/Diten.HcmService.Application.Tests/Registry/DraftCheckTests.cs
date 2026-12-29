@@ -106,7 +106,7 @@ public sealed class DraftCheckTests(HcmReplicaSetFixture mongo)
     }
 
     [Theory]
-    [InlineData("Europe/Istanbul", "2026-01-31", "2027-12-31", "")]
+    [InlineData("Europe/Istanbul", "2026-01-31", "2027-12-31", "dateOfBirth:belowMinimumAge")]
     [InlineData("Europe/Istanbul", "2026-02-01", "2027-12-31", "dateOfBirth:notBeforeToday")]
     [InlineData("Europe/Istanbul", "1971-07-08", "2026-01-31", "contractEndDate:beforeToday")]
     [InlineData("Europe/Istanbul", "1971-07-08", "2026-02-01", "")]

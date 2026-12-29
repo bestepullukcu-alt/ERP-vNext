@@ -167,6 +167,8 @@ internal sealed class RegistryWorld : IAsyncDisposable
         };
         var sensitive = values ?? new EmployeeSensitiveValues(new DateOnly(1971, 7, 8), "taslak.gizli@example.test", "+90 555 444 55 66");
         draft.ReplaceSensitiveValues(sensitive, Protector.Seal(EmployeeProtectedRecord.Draft(draft.TenantId, draft.Id), sensitive));
+        // As the service leaves a draft whose owner wrote the date.
+        draft.DateOfBirthSource = DraftValueSource.User;
         await InUnitOfWorkAsync((services, token) => services.GetRequiredService<IEmployeeDraftSessionRepository>().AddAsync(draft, token));
         return draft;
     }

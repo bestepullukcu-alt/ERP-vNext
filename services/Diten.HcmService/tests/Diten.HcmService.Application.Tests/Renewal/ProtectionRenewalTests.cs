@@ -182,7 +182,7 @@ public sealed class ProtectionRenewalTests(HcmReplicaSetFixture mongo)
             {
                 if (record.RecordId == world.DraftId && Interlocked.Increment(ref edits) == 1)
                 {
-                    var saved = Task.Run(() => owner.PatchAsync(world.DraftId, $"\"{version}\"", new { idempotencyKey = "during", mobilePhone = "+90 777" })).GetAwaiter().GetResult();
+                    var saved = Task.Run(() => owner.PatchAsync(world.DraftId, $"\"{version}\"", new { idempotencyKey = "during", mobilePhone = "+90 777 000 00 00" })).GetAwaiter().GetResult();
                     Assert.True(saved.Status == HttpStatusCode.OK, saved.Body);
                 }
             })));
@@ -246,7 +246,7 @@ public sealed class ProtectionRenewalTests(HcmReplicaSetFixture mongo)
             {
                 if (record.RecordId == world.DraftId && Interlocked.Increment(ref edits) == 1)
                 {
-                    var saved = Task.Run(() => owner.PatchAsync(world.DraftId, $"\"{version}\"", new { idempotencyKey = "during", mobilePhone = "+90 777" })).GetAwaiter().GetResult();
+                    var saved = Task.Run(() => owner.PatchAsync(world.DraftId, $"\"{version}\"", new { idempotencyKey = "during", mobilePhone = "+90 777 000 00 00" })).GetAwaiter().GetResult();
                     Assert.True(saved.Status == HttpStatusCode.OK, saved.Body);
                 }
             })));
@@ -255,11 +255,91 @@ public sealed class ProtectionRenewalTests(HcmReplicaSetFixture mongo)
 
         var read = await owner.GetAsync(HcmDrafts.PathOf(world.DraftId));
         Assert.Equal(1, edits);
-        Assert.Equal("+90 777", read.Data.GetProperty("mobilePhone").GetString());
+        Assert.Equal("+90 777 000 00 00", read.Data.GetProperty("mobilePhone").GetString());
         var stored = await world.DraftAsync(world.DraftId);
         Assert.Equal(version + 1, stored["Version"].AsInt32);
         Assert.Equal("k2", stored["Protected"]["EncryptionKeyVersion"].AsString);
         Assert.Equal(0, await OutdatedDraftsAsync(world));
+    }
+
+    private static readonly DateOnly Kept = new(1966, 6, 7);
+
+    /// <summary>A draft that holds the date its owner had entered besides the record's.</summary>
+    private static async Task<Guid> AddDraftWithKeptDateAsync(RenewalWorld world, bool alone = false)
+        => (await world.AddDraftsAsync(1, draft =>
+        {
+            var values = (alone ? EmployeeSensitiveValues.Empty : RenewalWorld.Values) with { EnteredDateOfBirth = Kept };
+            draft.ReplaceSensitiveValues(values, RenewalWorld.Protector(world.OlderKeys).Seal(EmployeeProtectedRecord.Draft(draft.TenantId, draft.Id), values));
+        })).Single();
+
+    private static async Task<EmployeeSensitiveValues> OpenedAsync(RenewalWorld world, Guid draftId)
+    {
+        var stored = await world.DraftAsync(draftId);
+        Assert.Equal("k2", stored["Protected"]["EncryptionKeyVersion"].AsString);
+        return RenewalWorld.Protector(world.NewKeys).Open(EmployeeProtectedRecord.Draft(world.Tenant, draftId),
+            BsonSerializer.Deserialize<EmployeeProtectedFields>(stored["Protected"].AsBsonDocument));
+    }
+
+    /// <summary>MOD-0251 AC-111.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task The_kept_date_of_birth_is_renewed_with_the_others(bool alone)
+    {
+        var world = await new RenewalWorld(mongo, alone ? "hcm_renewal_kept_alone" : "hcm_renewal_kept").WriteOlderRecordsAsync();
+        var draft = await AddDraftWithKeptDateAsync(world, alone);
+
+        await world.RenewAsync();
+
+        Assert.Equal((alone ? EmployeeSensitiveValues.Empty : RenewalWorld.Values) with { EnteredDateOfBirth = Kept }, await OpenedAsync(world, draft));
+        Assert.Equal(0, await OutdatedDraftsAsync(world));
+    }
+
+    /// <summary>Only the kept date changes between the reading and the writing of the renewal, so only its own condition can notice it.</summary>
+    [Fact]
+    public async Task A_kept_date_that_changes_during_the_renewal_is_not_written_over()
+    {
+        var world = await new RenewalWorld(mongo, "hcm_renewal_kept_edit").WriteOlderRecordsAsync();
+        var draft = await AddDraftWithKeptDateAsync(world);
+        var changed = new DateOnly(1967, 7, 8);
+        var text = RenewalWorld.Protector(world.OlderKeys)
+            .Seal(EmployeeProtectedRecord.Draft(world.Tenant, draft), EmployeeSensitiveValues.Empty with { EnteredDateOfBirth = changed })!.EnteredDateOfBirth;
+        var edits = 0;
+        await using var renewing = world.Service(renew: true).WithServices(services => services.AddSingleton<IEmployeeFieldProtector>(provider =>
+            new HookedProtector(Original(provider), beforeSeal: record =>
+            {
+                if (record.RecordId == draft && Interlocked.Increment(ref edits) == 1)
+                {
+                    world.Db.GetCollection<BsonDocument>(HcmCollections.DraftSessions).UpdateOne(
+                        new BsonDocument("_id", draft.ToString("D")),
+                        new BsonDocument("$set", new BsonDocument("Protected.EnteredDateOfBirth", text)));
+                }
+            })));
+        Assert.Null(renewing.StartError());
+        await RenewalWorld.WaitForAsync(renewing.Logs, RenewalWorld.FinishLine);
+
+        Assert.True(edits > 1, "the draft was not read again");
+        Assert.Equal(changed, (await OpenedAsync(world, draft)).EnteredDateOfBirth);
+    }
+
+    [Theory]
+    [InlineData("text")]
+    [InlineData("number")]
+    public async Task A_draft_whose_kept_date_is_broken_is_left_as_it_is_and_named(string damage)
+    {
+        var world = await new RenewalWorld(mongo, $"hcm_renewal_kept_{damage}").WriteOlderRecordsAsync();
+        var draft = await AddDraftWithKeptDateAsync(world);
+        await world.Db.GetCollection<BsonDocument>(HcmCollections.DraftSessions).UpdateOneAsync(
+            new BsonDocument("_id", draft.ToString("D")),
+            new BsonDocument("$set", new BsonDocument("Protected.EnteredDateOfBirth", damage == "text" ? "bozuk" : new BsonInt32(5))));
+        var before = await world.DraftAsync(draft);
+
+        var logs = await world.RenewAsync();
+
+        Assert.Equal(before, await world.DraftAsync(draft));
+        var warning = Assert.Single(RenewalWorld.Lines(logs, LogLevel.Warning, "keeps its older key"));
+        Assert.Contains(draft.ToString("D"), warning.Message, StringComparison.Ordinal);
+        Assert.Contains("hcm_employee_draft_sessions: 1", Assert.Single(RenewalWorld.Lines(logs, LogLevel.Information, RenewalWorld.FinishLine)).Message, StringComparison.Ordinal);
     }
 
     [Fact]
