@@ -98,7 +98,8 @@ public sealed class RecallDashboardApiTests : IClassFixture<RecallApiFactory>
     [Fact]
     public async Task Lot_coverage_and_trace_gaps_count_the_lot_controlled_outbound_of_the_window_in_the_company()
     {
-        var w = await RecallTraceWorld.CreateAsync(_factory); // GOODS_ISSUE_PROD of Rm (lot) + GOODS_ISSUE_SALES of Fg (lot)
+        // GOODS_ISSUE_PROD of Rm (lot) + GOODS_ISSUE_SALES of Fg (lot), posted inside the 90-day window whatever day the suite runs
+        var w = await RecallTraceWorld.CreateAsync(_factory, LotLedgerScenario.Midnight(DateOnly.FromDateTime(DateTime.UtcNow).AddDays(-10)));
         var lotless = Guid.NewGuid().ToString("D");
         w.CloneTransaction(w.Shipment, d => { d["LotId"] = BsonNull.Value; d["SourceDocumentId"] = lotless; });                       // in window, no lot
         w.CloneTransaction(w.Shipment, d => { d["LotId"] = BsonNull.Value; d["SourceDocumentId"] = Guid.NewGuid().ToString("D");

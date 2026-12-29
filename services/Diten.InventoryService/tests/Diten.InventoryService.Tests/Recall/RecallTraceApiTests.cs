@@ -26,10 +26,12 @@ public sealed class RecallTraceWorld
     public string Shipment { get; private set; } = "";
     public string Order { get; private set; } = "";
     public LotLedgerScenario Lots => S.Lots;
+    private string? PostedOn { get; init; }
 
-    public static async Task<RecallTraceWorld> CreateAsync(RecallApiFactory factory)
+    /// <param name="postedOn">Posting date of this world's movements; a test that reads a window counted back from today passes a recent one.</param>
+    public static async Task<RecallTraceWorld> CreateAsync(RecallApiFactory factory, string? postedOn = null)
     {
-        var w = new RecallTraceWorld(new RecallScenario(factory));
+        var w = new RecallTraceWorld(new RecallScenario(factory)) { PostedOn = postedOn };
         w.Token = w.S.Mint(w.S.Qa1, TraceKeys);
         w.Rm = await w.S.LotAsync();
         w.Fg = await w.S.LotAsync();
@@ -46,7 +48,13 @@ public sealed class RecallTraceWorld
     {
         body["sourceModule"] = module;
         if (document is not null) body["sourceDocumentId"] = document;
-        return await Lots.PostOkAsync(body);
+        return await Lots.PostOkAsync(Dated(body));
+    }
+
+    private Dictionary<string, object?> Dated(Dictionary<string, object?> body)
+    {
+        if (PostedOn is not null) body["transactionDate"] = body["postingDate"] = PostedOn;
+        return body;
     }
 
     /// <summary>A GOODS_ISSUE_SALES of the lot on a new MVP-6 shipment; returns the shipment id. R3: <paramref name="expected"/> 422 = refused (exit block).</summary>
@@ -56,7 +64,7 @@ public sealed class RecallTraceWorld
         var body = Lots.Issue(quantity, lotId);
         body["sourceModule"] = "MOD-0183";
         body["sourceDocumentId"] = shipment;
-        await Lots.PostAsync(body, expected);
+        await Lots.PostAsync(Dated(body), expected);
         return shipment;
     }
 
