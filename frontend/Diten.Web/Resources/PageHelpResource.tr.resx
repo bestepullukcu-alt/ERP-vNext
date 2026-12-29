@@ -2096,7 +2096,7 @@
     <value>İstisnayı yönetin</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Purpose" xml:space="preserve">
-    <value>Başlatılan ziyaretlerin kanıt işaretlerini inceleyin: uzak ya da alınamayan konum, kısa ziyaret, okutulmayan ya da geçersiz QR kodu, istisnayla başlama. İşaret incelenecek bir ipucudur; tek başına kural ihlali anlamına gelmez.</value>
+    <value>Başlatılan ziyaretlerin kanıt işaretlerini inceleyin: uzak ya da alınamayan konum, kısa süre, okutulmayan ya da geçersiz QR kodu, istisnayla başlama. İşaret incelenecek bir ipucudur; tek başına kural ihlali anlamına gelmez.</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Audience" xml:space="preserve">
     <value>Bölge yöneticileri ve satış operasyon ekibi</value>
@@ -2351,16 +2351,16 @@
     <value>Ziyarete başlayın</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4" xml:space="preserve">
-    <value>Ziyaretten sonra “Raporu gönder”e tıklayın. Rapor için 48 saat vardır; süre dolunca kayıt kilitlenir.</value>
+    <value>Ziyaretten sonra “Raporu gönder”e tıklayın. Rapor için 48 saat vardır; süre dolunca kayıt kilitlenir. Gerçekleşmeyen ziyaret için “Yapılamadı” ya da “Ertele” seçip nedenini girin.</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4Title" xml:space="preserve">
-    <value>Raporlayın</value>
+    <value>Raporlayın ya da kapatın</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5" xml:space="preserve">
-    <value>Gerçekleşmeyen ziyaret için “Yapılamadı” ya da “Ertele” seçip nedenini girin. Bugün için plan dışı bir ziyareti “Plan dışı ziyaret” ile ekleyebilirsiniz.</value>
+    <value>Bugün için “Plan dışı ziyaret” ile ziyaret ekleyin. Kısa bir uğramada “Kısa ziyaret” seçili kalsın: sunum zorunlu değildir, kısa rapor yeter. Kısa ziyaret sıklık hedefine sayılmaz; son ziyaret tarihini günceller. Tam sunum ve tam rapor için seçimi kaldırın.</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5Title" xml:space="preserve">
-    <value>Yapılamayanı kapatın</value>
+    <value>Plan dışı ve kısa ziyaret</value>
   </data>
   <data name="Help.PREORDERS.Purpose" xml:space="preserve">
     <value>Görebildiğiniz eczane ön siparişlerini — kendinizin, ekibinizin ve onayınızı bekleyenleri — durumları ve depo cevabıyla listeler.</value>

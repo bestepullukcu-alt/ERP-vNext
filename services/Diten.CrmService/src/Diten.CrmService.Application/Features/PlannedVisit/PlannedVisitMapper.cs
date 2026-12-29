@@ -17,7 +17,8 @@ public static class PlannedVisitMapper
         p.PlanStatus, p.Source,
         p.Consent?.EligibilityStatus, p.Frequency?.FrequencyStatus,
         p.Version, p.CreatedAt, p.UpdatedAt,
-        ToContentItems(p.ContentItems));
+        ToContentItems(p.ContentItems),
+        VisitDepth: PlannedVisitDepths.Of(p));
 
     public static PlannedVisitDetailDto ToDetail(PlannedVisitEntity p) => new(
         p.Id, p.VisitCode, p.TargetType, p.TargetId, p.AccountId, p.ContactId, p.AccountContactLinkId,
@@ -37,7 +38,8 @@ public static class PlannedVisitMapper
         ToSelection(p.Selection),
         ToAvailability(p.Availability),
         p.Version, p.CreatedAt, p.CreatedBy, p.UpdatedAt, p.UpdatedBy,
-        ToContentItems(p.ContentItems));
+        ToContentItems(p.ContentItems),
+        VisitDepth: PlannedVisitDepths.Of(p));
 
     /// <summary>WP-VP-2 (B-8) — a list row with its read-time names.</summary>
     public static PlannedVisitListItemDto ToListItem(PlannedVisitEntity p, VisitTargetNames names)

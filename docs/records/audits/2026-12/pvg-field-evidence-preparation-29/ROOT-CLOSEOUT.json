@@ -1,0 +1,66 @@
+{
+  "observed_at_utc": "2026-12-28T10:10:33.596967+00:00",
+  "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "branch": "chore/ct/pvg-ct-01",
+  "status_porcelain": "",
+  "root_review_adoption": "UYGUN adopted on 2026-12-28 after Root read both frozen main drafts, author reports, full peer report and selected primary sources. No corrective findings or objections. Owner signatures, operational acceptance, runtime and human HIGH gates remain separate.",
+  "frozen_artifacts": [
+    {
+      "artifact": "field-author/PVG-MOD0230-FIELD-SECURITY-CONSUMPTION-DRAFT.md",
+      "sha256": "c8269704ce6ee9d9e4646e8430a36cfe4cbaa94664a3435e6d333f30387ded12",
+      "bytes": 7187
+    },
+    {
+      "artifact": "field-author/REPORT.md",
+      "sha256": "77aac4a6a6a6d5662b440c1f28bf175056ff3d076e2b0503a8b7a6758286d371",
+      "bytes": 3972
+    },
+    {
+      "artifact": "field-author/SOURCE-PINS.json",
+      "sha256": "8d22d40e11e35aadd293d9a1c6e6622bf9d5f4dbbd35301d9ba4a2618a24f10d",
+      "bytes": 33134
+    },
+    {
+      "artifact": "evidence-author/PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "sha256": "6321d8173bce4923a3aa21ce0ff932c9b221d7e9013b397311d39195bc5bcf34",
+      "bytes": 7454
+    },
+    {
+      "artifact": "evidence-author/REPORT.md",
+      "sha256": "de17c512c117ecfc27efe36dc9a600e0a499004193e7b6dd53cb56914af14a68",
+      "bytes": 5765
+    },
+    {
+      "artifact": "evidence-author/SOURCE-PINS.json",
+      "sha256": "86944d483e3025e4a22d80e29b8111a455083b16c09c8d5f8834c1ec7a257f53",
+      "bytes": 45023
+    },
+    {
+      "artifact": "review-01/REPORT.md",
+      "sha256": "3e268701d75eff3820025abd4b33d77bed9ee7caec899fdd11a93ab76cd23bcb",
+      "bytes": 6123
+    },
+    {
+      "artifact": "review-01/FINDINGS.json",
+      "sha256": "d740a7159f862f816fb51bccdd57a3d8027a9ebe16a36f0574ea7bab834ae62c",
+      "bytes": 4137
+    }
+  ],
+  "root_critical_sources_verified": 9,
+  "future_links_checked": 28,
+  "prior_future_map_entries_retained": 65,
+  "future_map_entries": 78,
+  "source_index_pack_queue_approval_changed": false,
+  "new_product_or_test_code": false,
+  "commit_push_merge_new_PR": false,
+  "new_worker_worktrees": 0,
+  "Beste_HIGH_and_DL5_freeze_unchanged": true,
+  "future_single_PR_condition": "Authorized work complete and PR568 merge separately observed; integrate and refresh actual source/diff/description/review/applicable gates before the one later PR.",
+  "future_PR_description_requires_refresh": true,
+  "review_objections": [],
+  "build_test_restore_gate_runtime": false,
+  "external_EMA_guidance_read_for_mobile_readiness_answer_on_2026_12_28": true,
+  "Git_or_service_network_mutation": false,
+  "snapshot_date": "2026-12-24",
+  "management_decision_date": "2026-12-28"
+}

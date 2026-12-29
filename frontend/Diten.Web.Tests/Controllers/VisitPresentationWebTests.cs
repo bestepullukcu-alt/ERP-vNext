@@ -473,7 +473,7 @@ public sealed class VisitPresentationWebTests
 
         // 3. the short-visit warning names the threshold as a duration ("2 dk"), never a clock ("02:00")
         Assert.Contains("fmt(L.ShortVisitWarning || '{0}', C.target(", js);
-        Assert.Equal("Ziyaret süresi {0} altında kaldı; süre tutarlılığı için işaretlendi.", Resx("tr")["ShortVisitWarning"]);
+        Assert.Equal("Kısa süre: ziyaret {0} altında kaldı; süre tutarlılığı için işaretlendi.", Resx("tr")["ShortVisitWarning"]);
 
         // 4. the page has no menu entry: it opens the CRM group at Visit Workspace
         var view = File.ReadAllText(Path.Combine(WebRoot(), "Views", "CRM", "VisitPresentation", "Index.cshtml"));

@@ -27,7 +27,7 @@ namespace Diten.Web.Tests.Controllers;
 /// with ALL the CRM endpoint's keys, the bodiless-204 trap and a refusal passed on by its status code. Node runs the
 /// production scripts; without Node the C# assertions stand alone.
 /// </summary>
-public sealed class VwW4FixEWebTests
+public sealed partial class VwW4FixEWebTests
 {
     private const string GatewayUrl = "http://gateway.test";
     private const string Id = "11111111-1111-1111-1111-111111111111";
@@ -129,7 +129,7 @@ public sealed class VwW4FixEWebTests
     {
         var js = Script("VisitWorkspace", "visit-workspace.js");
         Assert.Contains("get('/contacts/' + encodeURIComponent(contactId) + '/accounts')", js);
-        Assert.Contains("C.unplannedBody(target, todayYmd(), el('vw-unp-time').value || null, Date.now(), products)", js);
+        Assert.Contains("C.unplannedBody(target, todayYmd(), el('vw-unp-time').value || null, Date.now(), products, el('vw-unp-light').checked)", js); // WP-VW-W4-FIX-g — + the short-visit choice
         Assert.Contains("'/planned-visits/' + encodeURIComponent(id) + '/extra-products'", js);
         Assert.Contains("L.NoInstitution", js);                                                  // never a bare "—" for no institution
         Assert.DoesNotContain("F.bidi(v.accountDisplayName || '—')", js);

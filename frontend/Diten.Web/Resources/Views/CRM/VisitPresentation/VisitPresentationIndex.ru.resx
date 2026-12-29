@@ -68,7 +68,7 @@
   <data name="CoVisitorsPlaceholder" xml:space="preserve"><value>Выберите участников</value></data>
   <data name="CoVisitorsMax" xml:space="preserve"><value>Не более {0} человек.</value></data>
   <data name="NoPeople" xml:space="preserve"><value>Некого выбрать.</value></data>
-  <data name="DurationConsistency" xml:space="preserve"><value>Контроль длительности включён: время слайдов записывается; визит короче {0} помечается.</value></data>
+  <data name="DurationConsistency" xml:space="preserve"><value>Контроль длительности включён: время слайдов записывается; визит, который длился меньше {0}, помечается.</value></data>
   <data name="FinishVisit" xml:space="preserve"><value>Завершить визит</value></data>
   <data name="FinishConfirmTitle" xml:space="preserve"><value>Завершить визит?</value></data>
   <data name="FinishConfirmText" xml:space="preserve"><value>Время окончания берётся с сервера; после этого презентацию изменить нельзя.</value></data>
@@ -85,7 +85,7 @@
   <data name="RolePromo" xml:space="preserve"><value>промо</value></data>
   <data name="RoleReminder" xml:space="preserve"><value>напоминание</value></data>
   <data name="MinutesClock" xml:space="preserve"><value>{0} мин</value></data>
-  <data name="ShortVisitWarning" xml:space="preserve"><value>Визит был короче {0}; он помечен для контроля длительности.</value></data>
+  <data name="ShortVisitWarning" xml:space="preserve"><value>Короткая длительность: визит длился меньше {0}; он помечен для контроля длительности.</value></data>
   <data name="NotesHeading" xml:space="preserve"><value>Заметки</value></data>
   <data name="CoVisitorsLine" xml:space="preserve"><value>Совместный визит: {0}</value></data>
   <data name="SignatureTitleApproval" xml:space="preserve"><value>Подтверждение врача</value></data>
@@ -143,4 +143,6 @@
   <data name="AddProductHint" xml:space="preserve"><value>Добавленный продукт встаёт в конец списка и не продвигает маршрут контента. Во время визита его нельзя убрать.</value></data>
   <data name="AddProductSave" xml:space="preserve"><value>Добавить</value></data>
   <data name="ProductsAdded" xml:space="preserve"><value>Продукт добавлен.</value></data>
+  <data name="LightVisitText" xml:space="preserve"><value>Короткий визит — презентация не обязательна.</value></data>
+  <data name="OpenPresentation" xml:space="preserve"><value>Открыть презентацию</value></data>
 </root>

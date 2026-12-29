@@ -2,6 +2,7 @@ using ClosedXML.Excel;
 using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PriceLists.Queries;
+using Diten.CrmService.Application.Features.Commercial.Sellers;
 using Diten.CrmService.Domain.Entities;
 using Diten.CrmService.Domain.Entities.Commercial;
 using Diten.CrmService.Domain.Repositories.Commercial;
@@ -20,15 +21,17 @@ public sealed class PriceListQueryHandlers :
     private readonly ITenantContext _tenant;
     private readonly IPriceListRepository _lists;
     private readonly IPriceListItemRepository _items;
+    private readonly SellerResolver _sellers;
     private readonly PricingApprovalReconciler? _reconciler;
     private readonly TimeProvider _clock;
 
     public PriceListQueryHandlers(ITenantContext tenant, IPriceListRepository lists, IPriceListItemRepository items,
-        PricingApprovalReconciler? reconciler = null, TimeProvider? clock = null)
+        SellerResolver sellers, PricingApprovalReconciler? reconciler = null, TimeProvider? clock = null)
     {
         _tenant = tenant;
         _lists = lists;
         _items = items;
+        _sellers = sellers;
         _reconciler = reconciler;
         _clock = clock ?? TimeProvider.System;
     }
@@ -45,21 +48,31 @@ public sealed class PriceListQueryHandlers :
         var isPhase = PricingCommon.In(status, PriceListPhases.All);
         if (status is not null && !isPhase && !PricingCommon.In(status, PriceListStatuses.All))
         {
-            return PricingCommon.Invalid<PriceListPageDto>("status is a list status or a phase (planned / in-force / past).");
+            return PricingCommon.Invalid<PriceListPageDto>($"status is a list status or a phase ({string.Join(" / ", PriceListPhases.All)}).");
+        }
+
+        if (!TryOwner(request.Seller, out var owner))
+        {
+            return PricingCommon.Invalid<PriceListPageDto>(OwnerMessage);
         }
 
         var filter = new PriceListFilter(request.LegalEntityId, PricingCommon.Clean(request.CountryCode)?.ToUpperInvariant(),
             request.Currency is null ? null : PricingCommon.NormalizeCurrency(request.Currency), PricingCommon.Clean(request.Kind)?.ToLowerInvariant(),
-            status is null ? null : new[] { isPhase ? PriceListStatuses.Published : status }, PricingCommon.Clean(request.Search));
+            status is null ? null : new[] { isPhase ? PriceListStatuses.Published : status }, PricingCommon.Clean(request.Search), owner);
         var today = PricingCommon.Today(_clock);
 
         if (isPhase)
         {
-            // a phase is derived: read the published lists of the filter, keep the phase, page in memory (lists are few)
+            // a phase is derived: read the published lists of the filter, keep the phase, page in memory (lists are few). The
+            // distributors of ALL of them are found before the page is cut: the total counts them too.
             var (all, _) = await _lists.ListAsync(tenantId, filter, 0, int.MaxValue, ct);
-            var published = await PublishedOfAsync(tenantId, all, ct);
+            if (await PhaseReaderAsync(tenantId, all, today, ct) is not { } phases)
+            {
+                return PricingCommon.AccountsUnavailable<PriceListPageDto>();
+            }
+
             var rows = all.Where(l => l.TenantId == tenantId)
-                .Select(l => PriceListMapping.ToDto(l, SameKey(published, l), today))
+                .Select(phases)
                 .Where(d => d.Phase == status)
                 .ToList();
             return Response<PriceListPageDto>.Success(new PriceListPageDto(rows.Skip((page - 1) * size).Take(size).ToList(), rows.Count, page, size));
@@ -67,9 +80,10 @@ public sealed class PriceListQueryHandlers :
 
         var (items, total) = await _lists.ListAsync(tenantId, filter, (page - 1) * size, size, ct);
         items = await ReconcileAsync(tenantId, items, ct);
-        var keys = await PublishedOfAsync(tenantId, items, ct);
-        return Response<PriceListPageDto>.Success(new PriceListPageDto(
-            items.Where(l => l.TenantId == tenantId).Select(l => PriceListMapping.ToDto(l, SameKey(keys, l), today)).ToList(), total, page, size));
+        return await PhaseReaderAsync(tenantId, items, today, ct) is { } toDto
+            ? Response<PriceListPageDto>.Success(new PriceListPageDto(
+                items.Where(l => l.TenantId == tenantId).Select(toDto).ToList(), total, page, size))
+            : PricingCommon.AccountsUnavailable<PriceListPageDto>();
     }
 
     public async Task<Response<PriceListDto>> Handle(GetPriceListByIdQuery request, CancellationToken ct)
@@ -86,8 +100,9 @@ public sealed class PriceListQueryHandlers :
         }
 
         list = (await ReconcileAsync(tenantId, new[] { list }, ct)).Single();
-        var sameKey = await _lists.ListPublishedAsync(tenantId, list.LegalEntityId, list.CountryCode, ct);
-        return Response<PriceListDto>.Success(PriceListMapping.ToDto(list, sameKey, PricingCommon.Today(_clock)));
+        return await PhaseReaderAsync(tenantId, new[] { list }, PricingCommon.Today(_clock), ct) is { } toDto
+            ? Response<PriceListDto>.Success(toDto(list))
+            : PricingCommon.AccountsUnavailable<PriceListDto>();
     }
 
     public async Task<Response<PriceListItemPageDto>> Handle(GetPriceListItemsQuery request, CancellationToken ct)
@@ -174,13 +189,21 @@ public sealed class PriceListQueryHandlers :
         }
         else
         {
+            if (!TryOwner(request.Seller, out var owner))
+            {
+                return PricingCommon.Invalid<PriceListExportDto>(OwnerMessage);
+            }
+
             var status = PricingCommon.Clean(request.Status)?.ToLowerInvariant();
             var (lists, _) = await _lists.ListAsync(tenantId, new PriceListFilter(request.LegalEntityId,
                 PricingCommon.Clean(request.CountryCode)?.ToUpperInvariant(), request.Currency is null ? null : PricingCommon.NormalizeCurrency(request.Currency),
                 PricingCommon.Clean(request.Kind)?.ToLowerInvariant(),
-                status is null || PricingCommon.In(status, PriceListPhases.All) ? null : new[] { status }), 0, int.MaxValue, ct);
-            var published = await PublishedOfAsync(tenantId, lists, ct);
-            var today = PricingCommon.Today(_clock);
+                status is null || PricingCommon.In(status, PriceListPhases.All) ? null : new[] { status }, Owner: owner), 0, int.MaxValue, ct);
+            if (await PhaseReaderAsync(tenantId, lists, PricingCommon.Today(_clock), ct) is not { } toDto)
+            {
+                return PricingCommon.AccountsUnavailable<PriceListExportDto>();
+            }
+
             var sheet = workbook.AddWorksheet("price-lists");
             var header = new[] { "name", "legalEntity", "country", "currency", "kind", "validFrom", "validTo", "status", "items", "version" };
             for (var c = 0; c < header.Length; c++)
@@ -189,7 +212,7 @@ public sealed class PriceListQueryHandlers :
             }
 
             var row = 2;
-            foreach (var dto in lists.Where(l => l.TenantId == tenantId).Select(l => PriceListMapping.ToDto(l, SameKey(published, l), today))
+            foreach (var dto in lists.Where(l => l.TenantId == tenantId).Select(toDto)
                          .Where(d => status is null || !PricingCommon.In(status, PriceListPhases.All) || d.Phase == status))
             {
                 sheet.Cell(row, 1).Value = dto.Name;
@@ -217,14 +240,56 @@ public sealed class PriceListQueryHandlers :
     private async Task<PriceList?> GetAsync(Guid tenantId, Guid id, CancellationToken ct)
         => await _lists.GetByIdAsync(tenantId, id, ct) is { } list && list.TenantId == tenantId && !list.IsDeleted ? list : null;
 
-    private async Task<IReadOnlyList<PriceList>> PublishedOfAsync(Guid tenantId, IEnumerable<PriceList> lists, CancellationToken ct)
+    /// <summary>The rows of these lists with their phases: the published lists of their owners in one read, and the distributor of
+    /// every distinct owner account in one resolution. Null = the accounts cannot be read (503, no guessed phase).</summary>
+    private async Task<Func<PriceList, PriceListDto>?> PhaseReaderAsync(Guid tenantId, IReadOnlyCollection<PriceList> lists, DateOnly today,
+        CancellationToken ct)
     {
-        var keys = lists.Select(l => (l.LegalEntityId, l.CountryCode)).Distinct().ToList();
-        return keys.Count == 0 ? Array.Empty<PriceList>() : await _lists.ListPublishedForAsync(tenantId, keys, ct);
+        var keys = lists.Select(l => (l.LegalEntityId, CountryCode: l.SellerAccountId is null ? l.CountryCode : string.Empty, l.SellerAccountId))
+            .Distinct().ToList();
+        var published = keys.Count == 0 ? Array.Empty<PriceList>() : await _lists.ListPublishedForAsync(tenantId, keys, ct);
+        var owners = lists.Where(l => l.IsPublished() && l.SellerAccountId is not null).Select(l => l.SellerAccountId!.Value).Distinct().ToList();
+        IReadOnlyDictionary<Guid, SellerResolution> sellers = new Dictionary<Guid, SellerResolution>();
+        if (owners.Count > 0)
+        {
+            if (await _sellers.ResolveManyAsync(tenantId, owners, ct) is not { } found)
+            {
+                return null;
+            }
+
+            sellers = found;
+        }
+
+        return list => PriceListMapping.ToDto(list, published, today,
+            list.SellerAccountId is { } owner && sellers.TryGetValue(owner, out var seller) ? seller.DistributorAccountId : null);
     }
 
-    private static IReadOnlyCollection<PriceList> SameKey(IEnumerable<PriceList> published, PriceList list)
-        => published.Where(p => p.LegalEntityId == list.LegalEntityId && p.CountryCode == list.CountryCode).ToList();
+    private const string OwnerMessage = "seller is 'own', an account id or absent.";
+
+    /// <summary>MOD-0156-FU04 §12 — <c>seller</c>: absent = every list (no filter), <c>own</c> = our company's, an account id.</summary>
+    private static bool TryOwner(string? seller, out PriceListOwnerFilter? owner)
+    {
+        owner = null;
+        var value = PricingCommon.Clean(seller);
+        if (value is null)
+        {
+            return true;
+        }
+
+        if (string.Equals(value, "own", StringComparison.OrdinalIgnoreCase))
+        {
+            owner = new PriceListOwnerFilter(null);
+            return true;
+        }
+
+        if (!Guid.TryParse(value, out var accountId) || accountId == Guid.Empty)
+        {
+            return false;
+        }
+
+        owner = new PriceListOwnerFilter(accountId);
+        return true;
+    }
 
     private async Task<IReadOnlyList<PriceList>> ReconcileAsync(Guid tenantId, IReadOnlyList<PriceList> lists, CancellationToken ct)
     {

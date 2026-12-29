@@ -1,0 +1,52 @@
+{
+  "date_utc": "2026-12-28",
+  "preparation_snapshot_date": "2026-12-24",
+  "source_freshness_limit": "The pinned local source is preparation context; current remote production readiness was not re-measured. The user also explicitly states operational use is closed.",
+  "record_kind": "local CT management response; not an approval ledger row or implementation GO",
+  "source_context": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "shared_list_request": {
+    "requester_as_relayed_by_user": "Ali / CT · Destek",
+    "module": "MOD-0286-FU02",
+    "response_prefix": "Yanıt → CT · Destek",
+    "response": "Evet",
+    "scope": "PVG consumer consent only: createList no longer persists search text with a saved view; changing only search text does not display Save.",
+    "PVG_source_observation": "One createList call in the inspected PVG index.js; list displays intakeDraftId/status and actions. This is bounded source reading, not runtime privacy acceptance.",
+    "shared_module_pack_approval_or_implementation_acceptance": false,
+    "new_source_changes_or_push_merge_permission": false
+  },
+  "mobile_production_request": {
+    "module": "MOD-0230",
+    "response": "NO-GO now",
+    "basis": "Pack operational_runtime_gate is closed; revision23 approval is narrow ACL test-source scope. Current DenyAll substitutes, source-owner contracts and operational evidence remain separate gates.",
+    "requested_date": "30 Aralık",
+    "date_approved": false,
+    "deployment_authorized": false,
+    "create_only_is_not_operational_authority": true,
+    "patient_fields_absent_is_not_valid_case_or_privacy_acceptance": true,
+    "required_before_release": [
+      "Approved mobile intake operational scope and applicable source-owner contracts/evidence",
+      "Actual allowed and denied end-to-end permission/tenant/field-security/audit/workflow/evidence/trace/operational tests",
+      "QA/QPPV risk-based validation and acceptance; applicable jurisdiction and case-validation/follow-up requirements confirmed",
+      "Documented intake/triage/urgency/follow-up/outage process and role-based training",
+      "Named trained daily case follow-up owner and backup under the designated pharmacovigilance/QPPV governance"
+    ],
+    "named_case_followup_owner": "TBD; no person assigned by CT",
+    "named_backup": "TBD; no person assigned by CT",
+    "Beste_MOD0231_MOD0232_and_frozen_DL5_conditions_unchanged": true
+  },
+  "external_guidance_used_for_answer": [
+    {
+      "title": "EMA GVP Module I, sections I.B.7-I.B.8 and QPPV oversight",
+      "url": "https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-good-pharmacovigilance-practices-module-i-pharmacovigilance-systems-and-their-quality-systems_en.pdf",
+      "use": "Risk-based qualification/validation, staff training and documented responsibility/oversight; jurisdictional applicability to be confirmed by QA/QPPV."
+    },
+    {
+      "title": "EMA GVP Module VI Rev2, VI.B.2-VI.B.3",
+      "url": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/guideline-good-pharmacovigilance-practices-gvp-module-vi-collection-management-submission-reports-suspected-adverse-reactions-medicinal-products-rev-2_en.pdf",
+      "use": "Initial intake may be incomplete; valid ICSR criteria and documented follow-up are distinct from merely submitting the mobile form."
+    }
+  ],
+  "messages_sent_to_external_parties": false,
+  "source_pack_queue_approval_modified": false,
+  "commit_push_merge_new_PR": false
+}

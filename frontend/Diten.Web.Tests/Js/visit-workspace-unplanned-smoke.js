@@ -65,11 +65,14 @@ const creates_ = () => calls.filter(c => c.url === '/api/planned-visits/unplanne
   // G-4 — a doctor at 10:30
   el('vw-unp-search').value = 'Ay'; el('vw-unp-search').l.input(); await tick(300);
   out.doctorResults = el('vw-unp-results').innerHTML;
+  out.lightBeforePick = el('vw-unp-light').checked;
   out.saveDisabledBeforePick = el('vw-unp-save').disabled;
   pick('data-contact');
   el('vw-unp-time').value = '10:30';
   el('vw-unp-save').l.click(); await tick(); await tick();
   out.doctorBody = (creates_()[0] || {}).body || null;
+  // WP-VW-W4-FIX-g (K-g1) — the dialog opens with "short visit" on; the rep switches it off for the pharmacy below
+  out.lightOnOpen = el('vw-unp-light').checked;
   out.toasts = toasts.slice();
   if (pharmacies) {
     // G-3 — a pharmacy, no time
@@ -81,6 +84,8 @@ const creates_ = () => calls.filter(c => c.url === '/api/planned-visits/unplanne
     out.pharmacySearchUrl = (calls.filter(c => c.url.startsWith('/api/pharmacies/search')).pop() || {}).url || null;
     out.pharmacyResults = el('vw-unp-results').innerHTML;
     pick('data-pharmacy');
+    out.lightOnReopen = el('vw-unp-light').checked;
+    el('vw-unp-light').checked = false;
     el('vw-unp-save').l.click(); await tick(); await tick();
     out.pharmacyBody = (creates_()[1] || {}).body || null;
     // the same pharmacy again today → 409 duplicate → its text

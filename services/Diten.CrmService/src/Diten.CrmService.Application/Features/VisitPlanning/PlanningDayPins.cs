@@ -20,6 +20,9 @@ namespace Diten.CrmService.Application.Features.VisitPlanning;
 /// <item><b>Target</b> — not checked here: a pinned target that has no visit in the week is IGNORED by the engine and
 /// reported on the preview (<c>pin_target_not_in_week</c>).</item>
 /// </list>
+/// WP-VW-W4-FIX-l — a row equal to a stored pin of that week (target, scope, day, time) is kept as stored and its day and
+/// time are not checked again: the client sends the whole week, and a pin whose day has since passed, become a holiday or
+/// got shorter hours must not block the other rows.
 /// The request's pins REPLACE that week's (an empty list clears them); other weeks' pins are untouched. A second pin of
 /// the same target + scope keeps the last one.
 /// </summary>
@@ -100,8 +103,16 @@ public static class PlanningDayPins
                 }, 400), string.Empty, none);
             }
 
-            if (!DateOnly.TryParseExact((pin.Date ?? string.Empty).Trim(), PlanningWeekCalendar.DateFormat,
-                    CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
+            var dateRead = DateOnly.TryParseExact((pin.Date ?? string.Empty).Trim(), PlanningWeekCalendar.DateFormat,
+                CultureInfo.InvariantCulture, DateTimeStyles.None, out var date);
+            if (dateRead && FindUnchanged(session, span.WeekStart, targetType, pin.TargetId, scope, date, pin.StartTime) is { } stored)
+            {
+                pins.RemoveAll(p => p.TargetType == targetType && p.TargetId == pin.TargetId && p.Scope == scope);
+                pins.Add(stored);
+                continue;
+            }
+
+            if (!dateRead
                 || date < span.From || date > span.To || date < today
                 || kindOf(date) is not (PlanningDayKinds.Working or PlanningDayKinds.Half))
             {
@@ -156,6 +167,32 @@ public static class PlanningDayPins
         }
 
         return (null, span.WeekStart, pins);
+    }
+
+    /// <summary>WP-VW-W4-FIX-l — the week's stored pin the (normalized) row repeats, or null when the row is new or changed.
+    /// An unreadable time matches nothing, so it still gets its own refusal.</summary>
+    private static PlanningDayPin? FindUnchanged(
+        PlanningSession session, string weekStart, string targetType, Guid targetId, string scope, DateOnly date, string? startTime)
+    {
+        string? time = null;
+        if (!string.IsNullOrWhiteSpace(startTime))
+        {
+            if (DayTimePins.ParseGridTime(startTime) is not { } minute)
+            {
+                return null;
+            }
+
+            time = RouteTime.Format(minute);
+        }
+
+        var day = date.ToString(PlanningWeekCalendar.DateFormat, CultureInfo.InvariantCulture);
+        return session.DayPins.FirstOrDefault(p =>
+            p.WeekStart == weekStart
+            && p.TargetType == targetType
+            && p.TargetId == targetId
+            && p.Scope == scope
+            && p.Date == day
+            && p.StartTime == time);
     }
 
     /// <summary>The session's pins after the request: that week's replaced, the others kept.</summary>

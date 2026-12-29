@@ -44,7 +44,7 @@ public sealed class PreOrderFu01WithdrawTests : PreOrderTestBase
         var last = stored.Events.TakeLast(2).ToList();
         Assert.Equal(new[] { "withdrawn", "signature-cleared" }, last.Select(e => e.Type));
         Assert.All(last, e => Assert.Equal(PreOrderWorld.Rep.ToString("D"), e.ByUserId));
-        Assert.Equal(("rep", "1", 2), (last[0].Payload["channel"], last[0].Payload["submissionNo"], last[0].Payload.Count));
+        Assert.Equal(("rep", "1", 3), (last[0].Payload["channel"], last[0].Payload["submissionNo"], last[0].Payload.Count));
         Assert.Contains(signature.BinaryRef.ToString("D"), last[1].Payload.Values);
 
         Assert.Equal((task.TaskId, PreOrderWorld.Rep.ToString("D"), Reason, $"{PreOrderApprovalDefaults.ObjectType}:{pending.Id:D}:1:withdraw"),
@@ -413,8 +413,8 @@ public sealed class PreOrderFu01WithdrawTests : PreOrderTestBase
         Assert.Equal(Words("""
             Id Code Status Fulfilment PriceMode Seller CountryCode LocalCurrencyCode Currency Pharmacy Depot Rep VisitId RequestedDeliveryDate Note Lines
             Totals Fx Price Evaluation ApprovalRequirement Signature Approval Transmission Cancellation DepotResponse CopiedFromPreOrderId SubmissionNo
-            Events CreatedBy CreatedAt UpdatedAt Version Can
-            """), Properties(typeof(PreOrderDto)));
+            Events CreatedBy CreatedAt UpdatedAt Version Can Distributor
+            """), Properties(typeof(PreOrderDto)));                                    // MOD-0168-FU02: + Distributor
         Assert.Equal(Words("Edit Submit Decide Cancel Copy RecordDepotResponse RetryTransmission Withdraw"), Properties(typeof(PreOrderAbilities)));
         Assert.Equal(Words("draft pending_approval approved rejected transmitted transmission_failed cancelled"), Constants(typeof(PreOrderStatuses)));
         Assert.Equal(Words("""

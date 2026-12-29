@@ -532,6 +532,9 @@
   <data name="SignedNote" xml:space="preserve">
     <value>Fait partie du document de commande.</value>
   </data>
+  <data name="SignAgainDistributor" xml:space="preserve">
+    <value>La société qui vend par ce dépositaire a changé ; la signature a donc été supprimée. Faites signer à nouveau le pharmacien, puis envoyez.</value>
+  </data>
   <data name="Resign" xml:space="preserve">
     <value>Faire signer à nouveau</value>
   </data>
@@ -594,6 +597,15 @@
   </data>
   <data name="CancelConfirm" xml:space="preserve">
     <value>Annuler la commande</value>
+  </data>
+  <data name="CancelOnlyConfirm" xml:space="preserve">
+    <value>Impossible d'ouvrir une nouvelle commande. Annuler seulement cette commande ?</value>
+  </data>
+  <data name="OrderPharmacyGone" xml:space="preserve">
+    <value>La pharmacie de la commande n'est plus utilisable.</value>
+  </data>
+  <data name="OrderDepotGone" xml:space="preserve">
+    <value>Le dépositaire de la commande n'est plus utilisable.</value>
   </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>La pré-commande est annulée.</value>

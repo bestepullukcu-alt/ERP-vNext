@@ -13,6 +13,7 @@ using Diten.CrmService.Domain.Repositories;
 using Diten.CrmService.Domain.Repositories.Commercial;
 using Diten.CrmService.Application.Tests.CentralAudit;
 using Diten.CrmService.Infrastructure.Commercial;
+using Diten.CrmService.Application.Tests.Commercial.PreOrders;
 using Diten.CrmService.Application.Tests.Territory;
 using MediatR;
 using Microsoft.Extensions.Configuration;
@@ -51,10 +52,13 @@ internal sealed class PricingWorld : IDisposable
     public readonly SwitchActor Actor = new(Marketing);
     public readonly CountingUserNames Names = new();
     public readonly FakeCurrencies Currencies = new();
+    public readonly PickerAccounts Accounts = new();
+    public readonly PickerRelationships Relationships = new();
     public readonly TenantContext TenantContext = TenantFactory.Tenant(Tenant);
     private readonly ServiceProvider _provider;
 
-    public PricingWorld()
+    /// <param name="configure">MOD-0156-FU04 — replaces stores after the in-memory ones (the real Mongo stores).</param>
+    public PricingWorld(Action<IServiceCollection>? configure = null)
     {
         Decisions = new FakeDecisionClient(Workflow);
         LegalEntities.Add(LeTr, "GM-TR", "Grand Medical TR", "TR", "TRY");
@@ -85,6 +89,8 @@ internal sealed class PricingWorld : IDisposable
         services.AddSingleton<IPriceListImportRepository>(Imports);
         services.AddSingleton<IPricingRuleRepository>(Rules);
         services.AddSingleton<IFxRateRepository>(Fx);
+        services.AddSingleton<IAccountRepository>(Accounts);
+        services.AddSingleton<IAccountRelationshipRepository>(Relationships);
         services.AddSingleton<IPricingChangeLogRepository>(Log);
         services.AddSingleton<IPricingSkuDirectory>(Skus);
         services.AddSingleton<IPricingLegalEntityDirectory>(LegalEntities);
@@ -96,6 +102,7 @@ internal sealed class PricingWorld : IDisposable
         services.AddSingleton(Dummy<IObjectionResponseRepository>());
         services.AddSingleton(Dummy<IVisitEvidenceExceptionRepository>());
         services.AddSingleton(Dummy<IClaimRepository>());
+        configure?.Invoke(services);
         _provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
     }
 
@@ -215,17 +222,26 @@ internal sealed class FakeDecisionClient(FakeClaimWorkflowClient workflow) : IWo
 {
     public List<(Guid TaskId, bool Approve, string Actor, string? Comment)> Calls { get; } = new();
 
+    /// <summary>Runs once, after the handler's own checks and before MOD-0023 has the decision.</summary>
+    public Func<Task>? OnDecide { get; set; }
+
     public Task<IReadOnlyList<ClaimWorkflowTaskState>?> GetMyTasksAsync(CancellationToken ct)
         => Task.FromResult<IReadOnlyList<ClaimWorkflowTaskState>?>(workflow.Tasks.ToList());
 
-    public Task<WorkflowDecisionResult> DecideTaskAsync(Guid taskId, bool approve, string actorId, string reasonCode, string idempotencyKey,
+    public async Task<WorkflowDecisionResult> DecideTaskAsync(Guid taskId, bool approve, string actorId, string reasonCode, string idempotencyKey,
         string? comment, CancellationToken ct)
     {
         Calls.Add((taskId, approve, actorId, comment));
+        if (OnDecide is { } hook)
+        {
+            OnDecide = null;
+            await hook();
+        }
+
         var task = workflow.Tasks.Single(t => t.TaskId == taskId);
         workflow.Tasks.Remove(task);
         workflow.Complete(task.WorkflowInstanceId, approve ? ClaimReviewOutcomes.Approved : ClaimReviewOutcomes.Rejected);
-        return Task.FromResult(new WorkflowDecisionResult(ClaimWorkflowCallOutcome.Ok, null));
+        return new WorkflowDecisionResult(ClaimWorkflowCallOutcome.Ok, null);
     }
 
     public Task<IReadOnlyList<WorkflowHistoryEntry>?> GetInstanceHistoryAsync(Guid workflowInstanceId, CancellationToken ct)
@@ -241,8 +257,19 @@ internal sealed class FakeSkus : IPricingSkuDirectory
     public void Add(Guid id, string code, string name, bool retired = false, string? gtin = null)
         => _byId[id] = new PricingSku(id, "Lsku", code, name, retired ? "Retired" : "Active", gtin);
 
-    public Task<IReadOnlyDictionary<Guid, PricingSku>?> ReadAsync(IReadOnlyCollection<Guid> skuIds, CancellationToken cancellationToken)
-        => Task.FromResult<IReadOnlyDictionary<Guid, PricingSku>?>(Down ? null : skuIds.Where(_byId.ContainsKey).Distinct().ToDictionary(id => id, id => _byId[id]));
+    /// <summary>Runs once, while MDM is being read.</summary>
+    public Func<Task>? OnRead { get; set; }
+
+    public async Task<IReadOnlyDictionary<Guid, PricingSku>?> ReadAsync(IReadOnlyCollection<Guid> skuIds, CancellationToken cancellationToken)
+    {
+        if (OnRead is { } hook)
+        {
+            OnRead = null;
+            await hook();
+        }
+
+        return Down ? null : skuIds.Where(_byId.ContainsKey).Distinct().ToDictionary(id => id, id => _byId[id]);
+    }
 
     public Task<IReadOnlyDictionary<string, PricingSku>?> FindByCodesAsync(IReadOnlyCollection<string> codes, CancellationToken cancellationToken)
         => Task.FromResult<IReadOnlyDictionary<string, PricingSku>?>(Down ? null : codes
@@ -329,16 +356,20 @@ internal sealed class MemoryPriceLists : MemoryStore<PriceList>, IPriceListRepos
                                                          && (f.CountryCode is null || x.CountryCode == f.CountryCode)
                                                          && (f.Currency is null || x.Currency == f.Currency) && (f.Kind is null || x.Kind == f.Kind)
                                                          && (f.Statuses is null || f.Statuses.Contains(x.Status))
-                                                         && (f.Search is null || x.Name.Contains(f.Search, StringComparison.OrdinalIgnoreCase)))
+                                                         && (f.Search is null || x.Name.Contains(f.Search, StringComparison.OrdinalIgnoreCase))
+                                                         && (f.Owner is null || x.SellerAccountId == f.Owner.SellerAccountId)
+                                                         && (f.FamilyId is null || x.FamilyId == f.FamilyId))
             .OrderByDescending(x => x.ValidFrom), skip, take));
 
-    public Task<IReadOnlyList<PriceList>> ListPublishedAsync(Guid tenantId, Guid legalEntityId, string countryCode, CancellationToken cancellationToken)
-        => Task.FromResult<IReadOnlyList<PriceList>>(Live(tenantId).Where(x => x.LegalEntityId == legalEntityId && x.CountryCode == countryCode
-                                                                               && x.Status == PriceListStatuses.Published).ToList());
-
-    public Task<IReadOnlyList<PriceList>> ListPublishedForAsync(Guid tenantId, IReadOnlyCollection<(Guid LegalEntityId, string CountryCode)> keys,
+    public Task<IReadOnlyList<PriceList>> ListPublishedAsync(Guid tenantId, Guid legalEntityId, string countryCode, Guid? sellerAccountId,
         CancellationToken cancellationToken)
-        => Task.FromResult<IReadOnlyList<PriceList>>(Live(tenantId).Where(x => x.Status == PriceListStatuses.Published && keys.Contains((x.LegalEntityId, x.CountryCode))).ToList());
+        => ListPublishedForAsync(tenantId, [(legalEntityId, countryCode, sellerAccountId)], cancellationToken);
+
+    public Task<IReadOnlyList<PriceList>> ListPublishedForAsync(Guid tenantId,
+        IReadOnlyCollection<(Guid LegalEntityId, string CountryCode, Guid? SellerAccountId)> keys, CancellationToken cancellationToken)
+        => Task.FromResult<IReadOnlyList<PriceList>>(Live(tenantId).Where(x => x.Status == PriceListStatuses.Published
+            && keys.Any(k => k.LegalEntityId == x.LegalEntityId && k.SellerAccountId == x.SellerAccountId
+                             && (k.SellerAccountId is not null || k.CountryCode == x.CountryCode))).ToList());
 }
 
 internal sealed class MemoryPriceListItems : MemoryStore<PriceListItem>, IPriceListItemRepository
@@ -402,6 +433,8 @@ internal sealed class MemoryRules : MemoryStore<PricingRule>, IPricingRuleReposi
 
     public Task<(IReadOnlyList<PricingRule> Items, long Total)> ListAsync(Guid tenantId, PricingRuleFilter f, int skip, int take, CancellationToken cancellationToken)
         => Task.FromResult(Page(Live(tenantId).Where(x => (f.LegalEntityId is null || x.LegalEntityId == f.LegalEntityId) && (f.SkuId is null || x.SkuId == f.SkuId)
+                                                         && (f.DestinationCountryCode is null || x.DestinationCountryCode == f.DestinationCountryCode)
+                                                         && (f.DistributorAccountId is null || x.DistributorAccountId == f.DistributorAccountId)
                                                          && (f.Statuses is null || f.Statuses.Contains(x.Status))).OrderBy(x => x.SkuCode), skip, take));
 
     public Task<IReadOnlyList<PricingRule>> ListByRuleKeyAsync(Guid tenantId, Guid ruleKey, CancellationToken cancellationToken)

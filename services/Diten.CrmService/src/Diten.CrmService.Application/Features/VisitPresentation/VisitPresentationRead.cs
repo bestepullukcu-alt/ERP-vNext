@@ -17,7 +17,9 @@ public sealed record VisitPresentationDto(
     Guid PlannedVisitId,
     IReadOnlyList<VisitPresentationSlideDto> Slides,
     IReadOnlyList<VisitObjectionCategoryDto> ObjectionCategories,
-    IReadOnlyList<string> Warnings);
+    IReadOnlyList<string> Warnings,
+    // WP-VW-W4-FIX-g (additive, last) — full | light: on a quick visit the presentation is optional.
+    string VisitDepth = PlannedVisitDepths.Full);
 
 public sealed record VisitPresentationSlideDto(
     int Index,
@@ -249,7 +251,7 @@ public sealed class GetVisitPresentationHandler : IRequestHandler<GetVisitPresen
         }
 
         return Response<VisitPresentationDto>.Success(new VisitPresentationDto(
-            plan.Id, slides, categories, warnings.Distinct(StringComparer.Ordinal).ToList()));
+            plan.Id, slides, categories, warnings.Distinct(StringComparer.Ordinal).ToList(), PlannedVisitDepths.Of(plan)));
     }
 
     /// <summary>WP-VW-W3-FIX-2 — the card of a product without a frozen step: the product name (else its code), the role

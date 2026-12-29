@@ -41,7 +41,9 @@ public sealed record VisitReportV2PrefillDto(
     IReadOnlyList<ProductIndicationProfilesDto> IndicationRows,
     IReadOnlyList<VisitReportV2CompetitorOptionsDto> Competitors,
     bool CompetitorsUnavailable,
-    IReadOnlyDictionary<string, IReadOnlyList<VisitReportOptionDto>> OptionSets);
+    IReadOnlyDictionary<string, IReadOnlyList<VisitReportOptionDto>> OptionSets,
+    // WP-VW-W4-FIX-g (additive, last) — full | light: light draws the short report.
+    string VisitDepth = PlannedVisitDepths.Full);
 
 /// <summary>A draft / submit answer: on a refused submit (400 <c>report_incomplete</c>) <see cref="Missing"/> lists what
 /// is not given; <see cref="Warnings"/> are the side effects that could not run (the report itself is saved).</summary>
@@ -243,14 +245,16 @@ public sealed class VisitReportV2Service
             execution?.Signature is { Confirmed: true, Context: VisitSignatureContexts.Sample },
             body, previous, profile, potentials, indications, competitorOptions,
             competitorOptions.Count > 0 && competitorOptions.All(c => !c.Available),
-            await OptionSetsAsync(kind, ct));
+            await OptionSetsAsync(kind, ct),
+            PlannedVisitDepths.Of(plan));
     }
 
-    /// <summary>The doctor's last finalised v2 report by this rep before this visit (own history; never another rep's).</summary>
+    /// <summary>The doctor's last finalised v2 report by this rep before this visit (own history; never another rep's). A quick
+    /// visit's short report is passed over (WP-VW-W4-FIX-g): it asks none of these values, so it would hide the last ones.</summary>
     private async Task<VisitReportV2PreviousDto?> PreviousAsync(Guid tenantId, Domain.Entities.PlannedVisit plan, Guid contactId, CancellationToken ct)
     {
         var plans = (await _plans.ListByResourceAndContactsAsync(tenantId, plan.Resource.ResourceId, new[] { contactId }, ct))
-            .Where(p => p.Id != plan.Id && p.PlannedDate <= plan.PlannedDate)
+            .Where(p => p.Id != plan.Id && p.PlannedDate <= plan.PlannedDate && !PlannedVisitDepths.IsLight(p))
             .OrderByDescending(p => p.PlannedDate).Take(MaxPrevious).Select(p => p.Id).ToList();
         if (plans.Count == 0) return null;
         var last = (await _reports.ListByPlannedVisitIdsAsync(tenantId, plans, ct))
@@ -338,7 +342,8 @@ public sealed class VisitReportV2Service
 
         var pharmacyListed = pharmacyProduct is { } probe
                              && (await _competitors.LookupAsync(probe, null, market, null, ct)).Available;
-        return new VisitReportV2CheckContext(kind, planned, due, totalDue, listed, pharmacyListed, withIndications, pharmacyProduct, pharmacyUnavailable);
+        return new VisitReportV2CheckContext(kind, planned, due, totalDue, listed, pharmacyListed, withIndications, pharmacyProduct, pharmacyUnavailable,
+            PlannedVisitDepths.IsLight(plan));
     }
 
     /// <summary>Every code of the body is an active value of its BRD set (submit / amend). Null = all valid.</summary>
@@ -651,6 +656,7 @@ public sealed class VisitReportV2Handlers :
         if (VisitReportV2Rules.Shape(request.Body) is { } shape) return VisitReportV2Service.Fail<VisitReportV2SaveResultDto>(VisitReportV2Errors.Invalid, shape, 400);
 
         var body = await _s.NormalizeAsync(tenantId, plan, request.Body, ct);
+        if (PlannedVisitDepths.IsLight(plan)) VisitReportV2Rules.DropUnansweredSales(body);
         var context = await _s.CheckContextAsync(tenantId, plan, body, ct);
         var missing = VisitReportV2Rules.Missing(body, context);
         if (missing.Count > 0)
@@ -749,6 +755,7 @@ public sealed class VisitReportV2Handlers :
         if (VisitReportV2Rules.Shape(request.Body) is { } shape) return VisitReportV2Service.Fail<VisitReportV2SaveResultDto>(VisitReportV2Errors.Invalid, shape, 400);
 
         var body = await _s.NormalizeAsync(tenantId, plan, request.Body, ct);
+        if (PlannedVisitDepths.IsLight(plan)) VisitReportV2Rules.DropUnansweredSales(body);
         if (await _s.CodesAsync<VisitReportV2SaveResultDto>(body, ct) is { } badCode) return badCode;
 
         var warnings = await _s.ForwardProposalsAsync(body, report.Id,

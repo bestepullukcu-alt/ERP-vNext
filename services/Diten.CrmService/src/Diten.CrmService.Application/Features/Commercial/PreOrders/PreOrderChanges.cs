@@ -13,6 +13,7 @@ public static class PreOrderChanges
 {
     public const string Lines = "lines";
     public const string Depot = "depot";
+    public const string Distributor = "distributor";
     public const string Note = "note";
     public const string Date = "date";
     public const string Pharmacy = "pharmacy";
@@ -27,12 +28,14 @@ public static class PreOrderChanges
     /// <summary>The editable part of a draft as invariant text: what §21 names (Lines, Depot, Note, Date) and — CT decision
     /// K-3, 2026-11-13 — the pharmacy and the visit the update can also replace. Pharmacy, depot and visit are IDS only
     /// (no name, address or person data): a changed pharmacy clears the signature, so who changed it must be traceable.</summary>
-    public sealed record DraftSnapshot(string? Lines, string? Depot, string? Note, string? Date, string? Pharmacy, string? Visit)
+    public sealed record DraftSnapshot(string? Lines, string? Depot, string? Note, string? Date, string? Pharmacy, string? Visit,
+        string? Distributor = null)
     {
         public static DraftSnapshot Of(PreOrder order)
             => new(LinesText(order.Lines), order.Depot?.AccountId.ToString("D"), Empty(order.Note),
                 order.RequestedDeliveryDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-                order.Pharmacy.AccountId == Guid.Empty ? null : order.Pharmacy.AccountId.ToString("D"), order.VisitId?.ToString("D"));
+                order.Pharmacy.AccountId == Guid.Empty ? null : order.Pharmacy.AccountId.ToString("D"), order.VisitId?.ToString("D"),
+                order.Distributor?.AccountId.ToString("D"));
     }
 
     /// <summary>The <c>updated</c> event's payload: <c>{field}.old</c> / <c>{field}.new</c> for the fields whose value
@@ -42,6 +45,7 @@ public static class PreOrderChanges
         var payload = new Dictionary<string, string?>();
         Add(payload, Lines, before.Lines, after.Lines);
         Add(payload, Depot, before.Depot, after.Depot);
+        Add(payload, Distributor, before.Distributor, after.Distributor); // MOD-0168-FU02
         Add(payload, Note, before.Note, after.Note);
         Add(payload, Date, before.Date, after.Date);
         Add(payload, Pharmacy, before.Pharmacy, after.Pharmacy);
@@ -49,13 +53,15 @@ public static class PreOrderChanges
         return payload;
     }
 
-    /// <summary>The <c>created</c> event's payload (§21: After — Code, Pharmacy, Depot, Lines).</summary>
+    /// <summary>The <c>created</c> event's payload (§21: After — Code, Pharmacy, Depot, Lines; MOD-0168-FU02: the
+    /// selling distributor's account id).</summary>
     public static Dictionary<string, string?> CreatedPayload(PreOrder order)
         => new()
         {
             [Code] = order.Code,
             [Pharmacy] = order.Pharmacy.AccountId.ToString("D"),
             [Depot] = order.Depot?.AccountId.ToString("D"),
+            [Distributor] = order.Distributor?.AccountId.ToString("D"),
             [Lines] = LinesText(order.Lines)
         };
 

@@ -1,0 +1,1235 @@
+{
+  "schema": "pvg-evidence-preparation-source-pins-v1",
+  "task_date": "2026-12-24",
+  "measurement_utc": "2026-12-24T12:37:58.333558+00:00",
+  "mode": "DRAFT/NONDISPATCH; source inspection and document preparation only",
+  "source_root": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git",
+  "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "source_is_expected_head": false,
+  "requested_model_effort": "inherited Codex, no override",
+  "actual_model_effort": "unknown/unmeasured",
+  "begin_state": {
+    "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+    "branch": "chore/ct/pvg-ct-01",
+    "status_porcelain": "",
+    "unstaged_diff_stat": "",
+    "staged_diff_stat": "",
+    "measurement_basis": "Initial read-only tool output; full diff bodies were not separately captured at start. Clean status and empty diff stats observed."
+  },
+  "end_state": {
+    "head": {
+      "text": "6ff4349ca8d53f790b705c466da31b6621047316\n",
+      "bytes": 41,
+      "sha256": "0a5e1af64ba2b6ca9721bc79ec76b11f4819155f0f2daef5dd237807b4fe6513"
+    },
+    "branch": {
+      "text": "chore/ct/pvg-ct-01\n",
+      "bytes": 19,
+      "sha256": "917b1c6507dbafe681faeb48cc831ac806b6b9915749222fd6271279ecd12b44"
+    },
+    "status_porcelain": {
+      "text": "",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "unstaged_diff": {
+      "text": "",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "staged_diff": {
+      "text": "",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "unstaged_diff_stat": {
+      "text": "",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "staged_diff_stat": {
+      "text": "",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "staged_names": {
+      "text": "",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "source_preserved": true,
+  "source_preservation_basis": "same HEAD and branch, empty porcelain, full unstaged/staged diffs, stats and staged-name list at end; source-root writes prohibited and none performed",
+  "read_scope_warning": "Hashes measure complete file bytes, not full semantic audit. Broad search displays that were truncated are not credited beyond explicit later reads. No source network fetch/current-origin assertion. No Platform code was read in this task.",
+  "sources": [
+    {
+      "key": "AGENTS",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "AGENTS.md",
+      "git_blob": "afc8983d0b5df5b790852cda90a1bf381627e58f",
+      "git_raw": {
+        "sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d",
+        "bytes": 21989,
+        "logical_utf8_lines": 310,
+        "lf_bytes": 310,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "823e325166ad26c4695910288e51feffc3a23bf71cb847c074240f8f84a5f381",
+        "bytes": 22299,
+        "logical_utf8_lines": 310,
+        "lf_bytes": 310,
+        "cr_bytes": 310
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": "Full-file read requested; displayed output truncated. Core and rule map read in source and supplied instruction context; no claim of full reference-file audit.",
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "CTSKILL",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": ".agents/skills/control-tower/SKILL.md",
+      "git_blob": "76cc3d312a500fae72f0304e9a62c908508d0265",
+      "git_raw": {
+        "sha256": "f5985d8b36e05f9318a698a4994007cf1c78a68dd4fd79b7b3c14c1138e4e135",
+        "bytes": 8399,
+        "logical_utf8_lines": 103,
+        "lf_bytes": 103,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "3d70a339525e6c99e856a3c3fac59fd7c08369fe7dcdd11a88e93dfbd697b9ee",
+        "bytes": 8502,
+        "logical_utf8_lines": 103,
+        "lf_bytes": 103,
+        "cr_bytes": 103
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          103
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "MULTI",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": ".antigravity/rules/multi-tenancy.md",
+      "git_blob": "0375cd4722022e3c2226f8b3743b7a09fbf5aded",
+      "git_raw": {
+        "sha256": "4ba429f6729e4d6a073cc992044c4672675334e9021bb6708243fa6c1fe530f5",
+        "bytes": 4760,
+        "logical_utf8_lines": 65,
+        "lf_bytes": 65,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "026b3c612c4bc4402215a34b56e4459a924deb2e9e16840175811f10f296413e",
+        "bytes": 4825,
+        "logical_utf8_lines": 65,
+        "lf_bytes": 65,
+        "cr_bytes": 65
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": "Full displayed file",
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "SECURITY",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": ".antigravity/rules/security-jwt.md",
+      "git_blob": "8693b95babf4a9741f472878037e58fa7b9aa752",
+      "git_raw": {
+        "sha256": "1b99d7630fe883ff7babf1c6bdb9372215400d8c10580a12532698355a1996c5",
+        "bytes": 2882,
+        "logical_utf8_lines": 55,
+        "lf_bytes": 54,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "ac26349504eabae651c7f04ea8e81daaf188750ee00e5bda55ce3a4aed8e0aa0",
+        "bytes": 2936,
+        "logical_utf8_lines": 55,
+        "lf_bytes": 54,
+        "cr_bytes": 54
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          55
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "GIT",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": ".antigravity/rules/git-safety.md",
+      "git_blob": "52868ae1af8269657cebabdd8dc72cb2486d191d",
+      "git_raw": {
+        "sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+        "bytes": 5001,
+        "logical_utf8_lines": 87,
+        "lf_bytes": 87,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "91e467e3243ab5e8b32bc890854508a6af0bf53e30e66b189dbd1cfb969ae74a",
+        "bytes": 5088,
+        "logical_utf8_lines": 87,
+        "lf_bytes": 87,
+        "cr_bytes": 87
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": "Full displayed file",
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "STYLE",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": ".antigravity/rules/code-style.md",
+      "git_blob": "dd89464c42e4a093d2d6f0da303cf765985df87c",
+      "git_raw": {
+        "sha256": "1d22691f317acddaafe8b24dbefa131cf9987bdccfe0aa352a6bc1ed14f24f63",
+        "bytes": 7831,
+        "logical_utf8_lines": 238,
+        "lf_bytes": 238,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "92e72d40029336bbb69291604f96eacc142a1c6500678aa596d2e95a388d978e",
+        "bytes": 8069,
+        "logical_utf8_lines": 238,
+        "lf_bytes": 238,
+        "cr_bytes": 238
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": "Full displayed file",
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "DOCS",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": ".antigravity/rules/docs-organization.md",
+      "git_blob": "102f158077a0e27eb2dbf7255b37918fa476f905",
+      "git_raw": {
+        "sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+        "bytes": 8891,
+        "logical_utf8_lines": 159,
+        "lf_bytes": 159,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "c9d363f5eb7275e5c0ccf460abaa6d03fb16f862d6cbb7f4df9711bdbca0cacb",
+        "bytes": 9050,
+        "logical_utf8_lines": 159,
+        "lf_bytes": 159,
+        "cr_bytes": 159
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          159
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "XMC",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": ".antigravity/rules/cross-module-change-consent.md",
+      "git_blob": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01",
+      "git_raw": {
+        "sha256": "ac5c6012cc9af7b1de8631e9ee1208776e7acb2f1cc6754cdca1811368dece2a",
+        "bytes": 4057,
+        "logical_utf8_lines": 68,
+        "lf_bytes": 68,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "6e3d7675c3e3f2c3ac8ced1258a91908df9ce9332b4e8e4745c95cee11bd8802",
+        "bytes": 4125,
+        "logical_utf8_lines": 68,
+        "lf_bytes": 68,
+        "cr_bytes": 68
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          68
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "AUDIT",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": ".antigravity/rules/audit-trail-standard.md",
+      "git_blob": "52acbda8e02021874f49e76e6e1d3ee8140bbf9c",
+      "git_raw": {
+        "sha256": "d69dee79b5b0c440615bd88b08790b3d1c85a8d4e3687d0e77ac1d59fd0545d5",
+        "bytes": 35032,
+        "logical_utf8_lines": 383,
+        "lf_bytes": 383,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "fc15dc239e4a7f3191ce313e7b5faf5e186097c32c8ffc23e22b0d1158ab35a1",
+        "bytes": 35415,
+        "logical_utf8_lines": 383,
+        "lf_bytes": 383,
+        "cr_bytes": 383
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": {
+        "numbered_ranges": [
+          [
+            1,
+            40
+          ],
+          [
+            60,
+            190
+          ]
+        ],
+        "additional_display": "Initial whole-file display was truncated; the visible later K4/read-audit/delivery/limit passages informed context only. No credit for a complete semantic audit."
+      },
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "PIPELINE",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": ".antigravity/rules/pipeline-behaviors.md",
+      "git_blob": "c1faa7e5925be40726195f6f5dd4ebe7381b9eb5",
+      "git_raw": {
+        "sha256": "8b3a6ade05292631515a1e63f454676e203968c2f591bfd3135df48c6e6fdfab",
+        "bytes": 9020,
+        "logical_utf8_lines": 268,
+        "lf_bytes": 268,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "c328d43dbb2faa4eb1bd7130fb56b86bc410aa883f3be388b9d38f51ff03310c",
+        "bytes": 9288,
+        "logical_utf8_lines": 268,
+        "lf_bytes": 268,
+        "cr_bytes": 268
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          268
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "CARD",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "docs/guides/operations/control-tower-operating-card.md",
+      "git_blob": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+      "git_raw": {
+        "sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+        "bytes": 101350,
+        "logical_utf8_lines": 932,
+        "lf_bytes": 932,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "5fa81b64c681b955e7c48f9fa95a1fceb080e92cc7770ad8e935d630e0c6fcf0",
+        "bytes": 102282,
+        "logical_utf8_lines": 932,
+        "lf_bytes": 932,
+        "cr_bytes": 932
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          362,
+          566
+        ],
+        [
+          774,
+          913
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "SOP",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "docs/guides/operations/control-tower-sop.md",
+      "git_blob": "2cebb8e4eb32e4da2fd690e2fe8124e1ea48ebbe",
+      "git_raw": {
+        "sha256": "ded8fb4d85e921b20e651454ca547712c7cb4f391507a8a1935a9801598a51fe",
+        "bytes": 122665,
+        "logical_utf8_lines": 2832,
+        "lf_bytes": 2832,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "63be068c6d68048ea36f4a35d5395e3349c8aeb739777e9f00b38518a2443839",
+        "bytes": 125497,
+        "logical_utf8_lines": 2832,
+        "lf_bytes": 2832,
+        "cr_bytes": 2832
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          888,
+          968
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "PACK",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "git_blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385",
+      "git_raw": {
+        "sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+        "bytes": 526854,
+        "logical_utf8_lines": 3583,
+        "lf_bytes": 3583,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+        "bytes": 526854,
+        "logical_utf8_lines": 3583,
+        "lf_bytes": 3583,
+        "cr_bytes": 0
+      },
+      "disk_equals_git_raw": true,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          90
+        ],
+        [
+          1230,
+          1292
+        ],
+        [
+          1310,
+          1358
+        ],
+        [
+          1366,
+          1382
+        ],
+        [
+          2081,
+          2108
+        ],
+        [
+          2710,
+          2763
+        ],
+        [
+          2780,
+          2837
+        ],
+        [
+          3196,
+          3207
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "DOMAIN",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "execution/domains/pharmacovigilance/domain-config.md",
+      "git_blob": "d79d1431cda448137997c61a88072e83953d266e",
+      "git_raw": {
+        "sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+        "bytes": 51000,
+        "logical_utf8_lines": 409,
+        "lf_bytes": 409,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+        "bytes": 51000,
+        "logical_utf8_lines": 409,
+        "lf_bytes": 409,
+        "cr_bytes": 0
+      },
+      "disk_equals_git_raw": true,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          200
+        ],
+        [
+          349,
+          376
+        ],
+        [
+          391,
+          409
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "OWNER",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "git_blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+      "git_raw": {
+        "sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+        "bytes": 3867,
+        "logical_utf8_lines": 38,
+        "lf_bytes": 38,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+        "bytes": 3867,
+        "logical_utf8_lines": 38,
+        "lf_bytes": 38,
+        "cr_bytes": 0
+      },
+      "disk_equals_git_raw": true,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          38
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "M103",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "git_blob": "64c5325297402b9e9cd1991d68c3ce253af55368",
+      "git_raw": {
+        "sha256": "7d7ffc99ed765b897d2ee06120514a707d2bd91be4fd9f787ab16c1fd174705f",
+        "bytes": 13203,
+        "logical_utf8_lines": 31,
+        "lf_bytes": 31,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "7d7ffc99ed765b897d2ee06120514a707d2bd91be4fd9f787ab16c1fd174705f",
+        "bytes": 13203,
+        "logical_utf8_lines": 31,
+        "lf_bytes": 31,
+        "cr_bytes": 0
+      },
+      "disk_equals_git_raw": true,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          31
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "OLD_COMPARISON",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-EVIDENCE-SOURCE-COMPARISON.md",
+      "git_blob": "11a9853447085e6cc743ff9d5cd812776cdb7172",
+      "git_raw": {
+        "sha256": "b1298587c445fb3f9e9148d156495544accdd1cd07484e235387aa770865d68c",
+        "bytes": 11417,
+        "logical_utf8_lines": 60,
+        "lf_bytes": 60,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "b1298587c445fb3f9e9148d156495544accdd1cd07484e235387aa770865d68c",
+        "bytes": 11417,
+        "logical_utf8_lines": 60,
+        "lf_bytes": 60,
+        "cr_bytes": 0
+      },
+      "disk_equals_git_raw": true,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          56
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "REVIEWS",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "execution/approvals/reviews.tsv",
+      "git_blob": "365dc5359e3c3cb0291ed6089822cc17d966b68b",
+      "git_raw": {
+        "sha256": "469b6bb45db6ebf624993cedd33be6faf1a085827ecc44f3b187914bebde3100",
+        "bytes": 249689,
+        "logical_utf8_lines": 558,
+        "lf_bytes": 558,
+        "cr_bytes": 8
+      },
+      "disk_raw": {
+        "sha256": "469b6bb45db6ebf624993cedd33be6faf1a085827ecc44f3b187914bebde3100",
+        "bytes": 249689,
+        "logical_utf8_lines": 558,
+        "lf_bytes": 558,
+        "cr_bytes": 8
+      },
+      "disk_equals_git_raw": true,
+      "disk_crlf_normalized_equals_git_raw": false,
+      "semantic_read_extent": {
+        "semantic_ranges": [
+          [
+            1,
+            1
+          ],
+          [
+            552,
+            554
+          ]
+        ],
+        "search": "Exact pack-path matches counted (29), last three matching rows displayed; other matches not semantically reviewed."
+      },
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "APP",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "git_blob": "64bed02b54400f79c9eecb5cf653b0a2daf807bd",
+      "git_raw": {
+        "sha256": "92a8eb7af91624f50ce6952965e3d40fc28ee2cdce05e41a0588d44e8cb7228a",
+        "bytes": 36596,
+        "logical_utf8_lines": 875,
+        "lf_bytes": 875,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "c1b5ad4a9fdf6ff819be5a845a818079ae32211b9c9d694a4fb5b8d2a79f50b5",
+        "bytes": 37471,
+        "logical_utf8_lines": 875,
+        "lf_bytes": 875,
+        "cr_bytes": 875
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          655
+        ],
+        [
+          660,
+          875
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "REQUEST",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgEvidenceLinkRequest.cs",
+      "git_blob": "f6991ac0333c3073b5e8d86a5339a677adfbcaa8",
+      "git_raw": {
+        "sha256": "2a9810ec5d62a771b8f8a20d4980be88fc61744d868be10308895204d83dede8",
+        "bytes": 293,
+        "logical_utf8_lines": 11,
+        "lf_bytes": 11,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "ae5e0fd3b7c0a0681f211e62fd2b78684a5652cae3fe5bf61843d96c98e050c0",
+        "bytes": 304,
+        "logical_utf8_lines": 11,
+        "lf_bytes": 11,
+        "cr_bytes": 11
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          11
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "PORT",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgEvidenceLinkPort.cs",
+      "git_blob": "98b3f5f7aa25287e16bd79128794985e1389dd83",
+      "git_raw": {
+        "sha256": "830269f4197f40b9bed6e17060872fe3fe3b6856f30a6c69a785606217334bdb",
+        "bytes": 235,
+        "logical_utf8_lines": 8,
+        "lf_bytes": 8,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "180c61bf9d598be109c7b954c9db1a920c135fac97b5f22287e4ac326aba18eb",
+        "bytes": 243,
+        "logical_utf8_lines": 8,
+        "lf_bytes": 8,
+        "cr_bytes": 8
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          8
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "DECISION",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPortDecision.cs",
+      "git_blob": "f3532b3ec99b060c422160513cb6b5eff2874a85",
+      "git_raw": {
+        "sha256": "cbe49539bec8edc18cf779ee1540c217cdde99bdaba0cfbd9d835e60baa7778a",
+        "bytes": 675,
+        "logical_utf8_lines": 20,
+        "lf_bytes": 20,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "d61fec50d6d83bbd920da64bc0d292fa0d76fdc385c0e00b50cb844e29baa4a4",
+        "bytes": 695,
+        "logical_utf8_lines": 20,
+        "lf_bytes": 20,
+        "cr_bytes": 20
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          20
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "CREATE_REQUEST",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgCreateIntakeDraftRequest.cs",
+      "git_blob": "b8650a417b37e729531c48dfbfb7e44ad538e7ea",
+      "git_raw": {
+        "sha256": "8c96d6240a04d6c4c377be2b3811234051d2a68e6eea5deffab7dfdc485dce4f",
+        "bytes": 836,
+        "logical_utf8_lines": 25,
+        "lf_bytes": 25,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "1965c16b26c74c56647dd846167929fcacc89ad9acd046793cf3509fa91446c6",
+        "bytes": 861,
+        "logical_utf8_lines": 25,
+        "lf_bytes": 25,
+        "cr_bytes": 25
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          25
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "UPDATE_REQUEST",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgUpdateIntakeDraftRequest.cs",
+      "git_blob": "a41edde036f71a7e2e91f2da6949a005836327a5",
+      "git_raw": {
+        "sha256": "1b332602323e8dd673b642cb6b822e24079ce1621b190aa2df503330721123b3",
+        "bytes": 866,
+        "logical_utf8_lines": 26,
+        "lf_bytes": 26,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "264d697a7861e8cc274d4da9e759a85cc01050d18ca14e76cd1d26ca614c6057",
+        "bytes": 892,
+        "logical_utf8_lines": 26,
+        "lf_bytes": 26,
+        "cr_bytes": 26
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          26
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "VALIDATOR",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftValidator.cs",
+      "git_blob": "42e4e33955e8e0aac78f31e91bd1080855e5bb36",
+      "git_raw": {
+        "sha256": "a0fd788e0b5f33f28d2b390bfe4f88a9702e975f9d055719b8c1447e1a9cb405",
+        "bytes": 17512,
+        "logical_utf8_lines": 496,
+        "lf_bytes": 496,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "6c0f15368280ec26a423fceeb71e51588239c3b04ba802c1c4141d96b7c8951c",
+        "bytes": 18008,
+        "logical_utf8_lines": 496,
+        "lf_bytes": 496,
+        "cr_bytes": 496
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          100
+        ],
+        [
+          180,
+          255
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "DENY",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllEvidenceLinkPort.cs",
+      "git_blob": "de8847f264f1f2df7e3c04936edc66186f1b6867",
+      "git_raw": {
+        "sha256": "4cd1e95bc78740489ebdd1eaac2a02b95f106ad04ba43ff74d912d20db5cab37",
+        "bytes": 391,
+        "logical_utf8_lines": 11,
+        "lf_bytes": 11,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "7d78c9a3e5dcbfbaa7d78067b4b6710980025c36c7b8cd9c455235b7d7bcef07",
+        "bytes": 402,
+        "logical_utf8_lines": 11,
+        "lf_bytes": 11,
+        "cr_bytes": 11
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          11
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "INMEMORY",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/InMemoryPvgIntakeDraftRepository.cs",
+      "git_blob": "6964c5b7ff1d48de68e5c313aca4cfba91f89ad4",
+      "git_raw": {
+        "sha256": "baa6973cbdc7ec61ed1b16d042533f88fe4a908bc643f356f5d881efebb8ade4",
+        "bytes": 9169,
+        "logical_utf8_lines": 237,
+        "lf_bytes": 237,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "ec2132db0cf6851759cd89a1d0c30a48f11df35b7d916ba8a64346fdd239e620",
+        "bytes": 9406,
+        "logical_utf8_lines": 237,
+        "lf_bytes": 237,
+        "cr_bytes": 237
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          112
+        ],
+        [
+          178,
+          192
+        ],
+        [
+          212,
+          226
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "API",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "git_blob": "3a3b26246f7c68ae6caf5836cdbdd33299c17718",
+      "git_raw": {
+        "sha256": "2d942615a490be52d14885f583466320df1562d3f1ae0cd0a33088989e1cf91e",
+        "bytes": 25799,
+        "logical_utf8_lines": 694,
+        "lf_bytes": 694,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "d20062123ae383b6765b52847d492126a3f317022630d2620f4009a40c311d82",
+        "bytes": 26493,
+        "logical_utf8_lines": 694,
+        "lf_bytes": 694,
+        "cr_bytes": 694
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": {
+        "semantic_ranges": [
+          [
+            235,
+            301
+          ],
+          [
+            311,
+            378
+          ],
+          [
+            508,
+            570
+          ],
+          [
+            628,
+            684
+          ]
+        ],
+        "additional_search": "Bounded rg of mapping/method names and evidence/actor/tenant occurrences; route/method declarations displayed."
+      },
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "HOST",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "git_blob": "311177b4ca4522be0480650b09dee117e210e622",
+      "git_raw": {
+        "sha256": "ca040ac3cc017195337ffee24c73ea45befc64ad80c0f00a16efcebdcc8ed62a",
+        "bytes": 16006,
+        "logical_utf8_lines": 369,
+        "lf_bytes": 369,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "7c62a54337b30759ee9cba2cb83b4c5f46897223c378b0eb3b230fef6afae4b4",
+        "bytes": 16375,
+        "logical_utf8_lines": 369,
+        "lf_bytes": 369,
+        "cr_bytes": 369
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          108,
+          124
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "DOMAIN_INTAKE",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/SafetyCaseIntake.cs",
+      "git_blob": "b320dbad8fe226b416cf2a619a0f9f763a882d7a",
+      "git_raw": {
+        "sha256": "f92e278ad02e5e385d8aed934e12a0d85864168aa187b1d01bbfba3a8c825d80",
+        "bytes": 2943,
+        "logical_utf8_lines": 76,
+        "lf_bytes": 76,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "7f0e32b67b5c61efe8f0c0b9c950f6054791a7641db0adc030aa742c36833b4a",
+        "bytes": 3019,
+        "logical_utf8_lines": 76,
+        "lf_bytes": 76,
+        "cr_bytes": 76
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          60
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "MAPPER",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgIntakeDraftDocumentMapper.cs",
+      "git_blob": "c1f45bdfef05fe3a0faa1f67995e161ef8ab2af3",
+      "git_raw": {
+        "sha256": "75f3364a38f9469fe85666b9b37525d58593295b59e1a8041ecb21d82e1c765e",
+        "bytes": 6560,
+        "logical_utf8_lines": 142,
+        "lf_bytes": 142,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "bfd71918536aca2f53f507849174ae0dfc5a1ca209a19f1dc16fd378011ef1a6",
+        "bytes": 6702,
+        "logical_utf8_lines": 142,
+        "lf_bytes": 142,
+        "cr_bytes": 142
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          142
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    },
+    {
+      "key": "MONGO_STORE",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "git_path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgMongoIntakeDraftStore.cs",
+      "git_blob": "3360fe5d43edfef4d482fd729d0dbc0e9306d631",
+      "git_raw": {
+        "sha256": "3ef6fbc45a34d963b2d6c01247c0b4a292c4abac73a9a787b3cb71244238e3a0",
+        "bytes": 11199,
+        "logical_utf8_lines": 273,
+        "lf_bytes": 273,
+        "cr_bytes": 0
+      },
+      "disk_raw": {
+        "sha256": "0e458aba01407a55420b6747b9593e44b67482811184b4f455ff1c0ac8e734d6",
+        "bytes": 11472,
+        "logical_utf8_lines": 273,
+        "lf_bytes": 273,
+        "cr_bytes": 273
+      },
+      "disk_equals_git_raw": false,
+      "disk_crlf_normalized_equals_git_raw": true,
+      "semantic_read_extent": [
+        [
+          1,
+          240
+        ]
+      ],
+      "read_representation": "disk UTF-8; line-numbered selected ranges or explicit whole-file display, with Git-raw and disk hashes measured separately"
+    }
+  ],
+  "external_inputs": [
+    {
+      "kind": "host-skill-read-before-R-skill",
+      "absolute_path": "C:/Users/epenc/.codex/worktrees/pvg-vt-source-prep-03/ERP-vNext-git/.agents/skills/control-tower/SKILL.md",
+      "disk_raw": {
+        "sha256": "3d70a339525e6c99e856a3c3fac59fd7c08369fe7dcdd11a88e93dfbd697b9ee",
+        "bytes": 8502,
+        "logical_utf8_lines": 103,
+        "lf_bytes": 103,
+        "cr_bytes": 103
+      },
+      "read_extent": "full displayed SKILL.md",
+      "equals_R_skill_disk": true,
+      "not_an_S_source": true
+    },
+    {
+      "kind": "parent-task-and-steering",
+      "scope": "Explicit user-authorized independent document preparation; external #568/PR/HIGH/FU03 freeze constraints and Root future-target mapping",
+      "version": "conversation, not a Git source",
+      "independently_verified_external_state": false
+    }
+  ],
+  "nested_instruction_inventory": {
+    "method": "scoped rg --files -uuu -g AGENTS.md and scoped path inventory",
+    "root_instructions": "AGENTS.md",
+    "nested_AGENTS_found": [],
+    "scopes": [
+      "execution/domains/pharmacovigilance",
+      "services/Diten.PvgService",
+      "docs"
+    ]
+  },
+  "future_targets": [
+    {
+      "repo_path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "local_filename": "PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+      "exists_at_S": false,
+      "status": "proposed new target, not an S file; Root owns adoption"
+    },
+    {
+      "repo_path": "docs/records/audits/2026-12/pvg-field-evidence-preparation-29/evidence-author/REPORT.md",
+      "local_filename": "REPORT.md",
+      "exists_at_S": false,
+      "status": "proposed new target, not an S file; Root owns adoption"
+    },
+    {
+      "repo_path": "docs/records/audits/2026-12/pvg-field-evidence-preparation-29/evidence-author/SOURCE-PINS.json",
+      "local_filename": "SOURCE-PINS.json",
+      "exists_at_S": false,
+      "status": "proposed new target, not an S file; Root owns adoption"
+    }
+  ],
+  "markdown_link_check": {
+    "base": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/EVIDENCE-LINK-CONSUMPTION-DRAFT.md",
+    "all_resolved": true,
+    "links": [
+      {
+        "relative_target": "../../../../services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+        "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+        "exists_at_S": true,
+        "resolution": "existing S source"
+      },
+      {
+        "relative_target": "../../../../services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgEvidenceLinkRequest.cs",
+        "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgEvidenceLinkRequest.cs",
+        "exists_at_S": true,
+        "resolution": "existing S source"
+      },
+      {
+        "relative_target": "../../../../services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgEvidenceLinkPort.cs",
+        "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgEvidenceLinkPort.cs",
+        "exists_at_S": true,
+        "resolution": "existing S source"
+      },
+      {
+        "relative_target": "../../../../services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPortDecision.cs",
+        "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPortDecision.cs",
+        "exists_at_S": true,
+        "resolution": "existing S source"
+      },
+      {
+        "relative_target": "../../../../services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllEvidenceLinkPort.cs",
+        "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllEvidenceLinkPort.cs",
+        "exists_at_S": true,
+        "resolution": "existing S source"
+      },
+      {
+        "relative_target": "../../../../services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+        "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+        "exists_at_S": true,
+        "resolution": "existing S source"
+      },
+      {
+        "relative_target": "../../../../services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftValidator.cs",
+        "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftValidator.cs",
+        "exists_at_S": true,
+        "resolution": "existing S source"
+      },
+      {
+        "relative_target": "../../../../services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgIntakeDraftDocumentMapper.cs",
+        "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgIntakeDraftDocumentMapper.cs",
+        "exists_at_S": true,
+        "resolution": "existing S source"
+      },
+      {
+        "relative_target": "../../../../services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+        "resolved_repo_path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+        "exists_at_S": true,
+        "resolution": "existing S source"
+      },
+      {
+        "relative_target": "../../../../execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+        "resolved_repo_path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+        "exists_at_S": true,
+        "resolution": "existing S source"
+      },
+      {
+        "relative_target": "../../../../execution/domains/pharmacovigilance/domain-config.md",
+        "resolved_repo_path": "execution/domains/pharmacovigilance/domain-config.md",
+        "exists_at_S": true,
+        "resolution": "existing S source"
+      },
+      {
+        "relative_target": "../../../records/audits/2026-12/pvg-field-evidence-preparation-29/evidence-author/SOURCE-PINS.json",
+        "resolved_repo_path": "docs/records/audits/2026-12/pvg-field-evidence-preparation-29/evidence-author/SOURCE-PINS.json",
+        "exists_at_S": false,
+        "resolution": "proposed future target only; Root adoption required"
+      },
+      {
+        "relative_target": "../../../records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+        "resolved_repo_path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+        "exists_at_S": true,
+        "resolution": "existing S source"
+      },
+      {
+        "relative_target": "../pvg-next-preparation-2026-12-22/MOD-0231-EVIDENCE-SOURCE-COMPARISON.md",
+        "resolved_repo_path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-EVIDENCE-SOURCE-COMPARISON.md",
+        "exists_at_S": true,
+        "resolution": "existing S source"
+      }
+    ]
+  },
+  "document_checks": {
+    "main_words_whitespace": 742,
+    "main_max_words": 850,
+    "output_files": {
+      "PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md": {
+        "sha256": "6321d8173bce4923a3aa21ce0ff932c9b221d7e9013b397311d39195bc5bcf34",
+        "bytes": 7454,
+        "logical_utf8_lines": 40,
+        "lf_bytes": 40,
+        "cr_bytes": 0
+      },
+      "REPORT.md": {
+        "sha256": "de17c512c117ecfc27efe36dc9a600e0a499004193e7b6dd53cb56914af14a68",
+        "bytes": 5765,
+        "logical_utf8_lines": 28,
+        "lf_bytes": 28,
+        "cr_bytes": 0
+      }
+    },
+    "self_hash": "SOURCE-PINS.json SHA-256 supplied in handoff, not embedded to avoid circular self-hash"
+  },
+  "not_run": [
+    "API/network/fetch",
+    "GCM/credentials/login/install",
+    "discovery/preflight",
+    "gate/build/test/restore/runtime",
+    "mutants",
+    "Git mutation",
+    "source/pack/approval/queue writes",
+    "full Blueprint/696-reference audit",
+    "operational/clinical audit",
+    "sub-agents"
+  ],
+  "review_status": "author-prepared; independent peer review pending with Root"
+}

@@ -28,7 +28,7 @@ namespace Diten.CrmService.Application.Tests.PlannedVisit;
 /// account-contact-link target derives the institution; the extra-products command's state table (§0.7), plan products
 /// locked (§0.3), the in-progress append-only rule, tenant / owner 404, the permission and the audit declaration.
 /// </summary>
-public sealed class VwW4FixEExtraProductsTests
+public sealed partial class VwW4FixEExtraProductsTests
 {
     private static readonly Guid TenantA = VisitContentTestKit.Tenant;
     private static readonly Guid TenantB = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb");

@@ -190,6 +190,7 @@
   <data name="ErrReopenOwnWeek" xml:space="preserve"><value>لا يمكنك إعادة فتح أسبوعك أنت.</value></data>
   <data name="ErrPersonNotFound" xml:space="preserve"><value>لم يُعثر على هذا الشخص.</value></data>
   <data name="ErrTimerSwitchConcurrencyConflict" xml:space="preserve"><value>تغيّر إعداد المؤقت في هذه الأثناء. أعد التحميل وحاول مرة أخرى.</value></data>
+  <data name="ErrTimeZoneInvalid" xml:space="preserve"><value>هذه المنطقة الزمنية غير معروفة. اختر واحدة من القائمة.</value></data>
   <data name="ErrApprovalNotFound" xml:space="preserve"><value>لم يُعثر على هذا الاعتماد.</value></data>
   <data name="ErrCategoryNotFound" xml:space="preserve"><value>لم يُعثر على هذه الفئة.</value></data>
   <data name="ErrCategoryCodeInvalid" xml:space="preserve"><value>رمز الفئة غير صالح.</value></data>

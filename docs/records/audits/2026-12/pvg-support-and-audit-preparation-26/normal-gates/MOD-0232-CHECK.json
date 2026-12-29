@@ -1,0 +1,26 @@
+{
+  "started_at_utc": "2026-12-24T11:44:16.885957+00:00",
+  "completed_at_utc": "2026-12-24T11:46:08.261722+00:00",
+  "cwd": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "argv": [
+    "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "scripts/pack_approval.py",
+    "check",
+    "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md",
+    "--ref",
+    "6ff4349ca8d53f790b705c466da31b6621047316",
+    "--deferred"
+  ],
+  "actual_exit": 1,
+  "stdout_bytes": 276,
+  "stderr_bytes": 0,
+  "stdout_sha256": "a122686245cd6b04ec6e4738d797b16844595aed6c0a6c53bf6c9f68e985339e",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "child_uses_real_signed_gh": true,
+  "credential_serialized": false,
+  "approval_row_or_code_GO_written": false
+}

@@ -148,4 +148,6 @@
   <data name="Err_permission_denied" xml:space="preserve"><value>ليست لديك صلاحية لهذا الإجراء.</value></data>
   <data name="Err_unavailable" xml:space="preserve"><value>تعذّر الوصول إلى الخادم؛ إجاباتك محفوظة في هذه الشاشة.</value></data>
   <data name="Err_generic" xml:space="preserve"><value>تعذّر إكمال العملية.</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>زيارة قصيرة</value></data>
+  <data name="LightStockHint" xml:space="preserve"><value>اختياري: إذا أضفت منتجًا فاختر مستوى مخزونه أيضًا.</value></data>
 </root>
