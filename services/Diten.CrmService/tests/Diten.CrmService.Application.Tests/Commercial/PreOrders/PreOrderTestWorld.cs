@@ -8,6 +8,7 @@ using Diten.CrmService.Application.Features.Commercial.Pricing;
 using Diten.CrmService.Application.Features.ContentComposition.Claims;
 using Diten.CrmService.Application.Features.Knowledge.Path.Review;
 using Diten.CrmService.Application.Features.VisitEvidence;
+using Diten.CrmService.Application.Features.VisitPlanning.MyAccounts;
 using Diten.CrmService.Application.Tests.Commercial.Pricing;
 using Diten.CrmService.Application.Tests.PlannedVisit;
 using Diten.CrmService.Application.Tests.Territory;
@@ -80,6 +81,7 @@ internal sealed class PreOrderWorld : IDisposable
     public readonly FakeLineManagers Managers = new();
     public readonly FakeTeam Team = new();
     public readonly FakeAccountRepository Accounts = new();
+    public readonly PickerRelationships Relationships = new();
     public readonly FakeVisitEvidenceStore Evidence = new();
     public readonly FakeClaimWorkflowClient Workflow = new();
     public readonly FakeDecisionClient Decisions;
@@ -87,6 +89,8 @@ internal sealed class PreOrderWorld : IDisposable
     public readonly ScriptedTransmitter Transmitter = new();
     public readonly CapturedCentralAudit Audit = new();
     public readonly PreOrderCaller Caller = new();
+    public readonly FakeTerritoryModelRepo TerritoryModels = new();
+    public readonly FakeTerritoryResourceAssignmentRepo RepAssignments = new();
 
     private readonly ServiceProvider _provider;
 
@@ -115,6 +119,9 @@ internal sealed class PreOrderWorld : IDisposable
         Managers.Set(RepKg, Manager);
         Team.Caller = Caller;
         Team.Reps[Manager] = new HashSet<string> { Rep.ToString("D") };
+        // MOD-0168-FU02 (§4.3.3): the accounts are of TR; the AE / KG companies' reps sell in TR (their territory's country)
+        AssignCountry(RepAe, "TR");
+        AssignCountry(RepKg, "TR");
         AddAccount(Pharmacy, "Eczane Şifa", "pharmacy", "info@sifa.test");
         AddAccount(Pharmacy2, "Eczane Hayat", "pharmacy", null);
         AddAccount(Depot, "Selçuk Ecza Deposu", "distributor", "siparis@selcuk.test");
@@ -163,6 +170,11 @@ internal sealed class PreOrderWorld : IDisposable
         services.AddSingleton<IPreOrderLineManagerReader>(Managers);
         services.AddSingleton<IPreOrderTeamScope>(Team);
         services.AddSingleton<IAccountRepository>(Accounts);
+        services.AddSingleton<IAccountRelationshipRepository>(Relationships); // MOD-0168-FU02: the seller resolver reads it
+        services.AddSingleton<ITerritoryModelRepository>(TerritoryModels);
+        services.AddSingleton<ITerritoryResourceAssignmentRepository>(RepAssignments);
+        services.AddSingleton<ITerritoryNodeRepository>(new FakeTerritoryNodeRepo());
+        services.AddSingleton<IAccountTerritoryAssignmentRepository>(new FakeAccountTerritoryAssignmentRepo());
         services.AddSingleton<IVisitEvidenceStore>(Evidence);
         services.AddSingleton<IClaimWorkflowClient>(Workflow);
         services.AddSingleton<IWorkflowDecisionClient>(Decisions);
@@ -214,10 +226,22 @@ internal sealed class PreOrderWorld : IDisposable
 
     public void Dispose() => _provider.Dispose();
 
+    private void AssignCountry(Guid rep, string country)
+    {
+        var from = Clock.GetUtcNow().AddYears(-1);
+        var model = new TerritoryModel { TenantId = Tenant, ModelCode = "T-" + country, CountryScope = country, Status = "active", EffectiveFrom = from };
+        TerritoryModels.Items.Add(model);
+        RepAssignments.Items.Add(new TerritoryResourceAssignment
+        {
+            TenantId = Tenant, ModelId = model.Id, TerritoryId = Guid.NewGuid(), CoverageScope = TerritoryCoverageScopes.ExactTerritory, Status = "active",
+            Resource = new TerritoryResourceRef { ResourceId = rep.ToString("D"), ResourceType = "user" }, ValidFrom = from
+        });
+    }
+
     private void AddAccount(Guid id, string name, string type, string? email, Guid? tenant = null)
         => Accounts.Items.Add(new Account
         {
-            Id = id, TenantId = tenant ?? Tenant, AccountName = name, AccountCode = "ACC-" + id.ToString("N")[..6], AccountType = type, CityRef = "istanbul",
+            Id = id, TenantId = tenant ?? Tenant, AccountName = name, AccountCode = "ACC-" + id.ToString("N")[..6], AccountType = type, CityRef = "istanbul", CountryRef = "TR",
             AddressLine = "Bağdat Cad. 1", ResponsiblePersonEmail = email, Status = "active"
         });
 

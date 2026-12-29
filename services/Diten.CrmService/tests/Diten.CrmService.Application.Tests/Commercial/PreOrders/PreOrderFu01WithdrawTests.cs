@@ -413,8 +413,8 @@ public sealed class PreOrderFu01WithdrawTests : PreOrderTestBase
         Assert.Equal(Words("""
             Id Code Status Fulfilment PriceMode Seller CountryCode LocalCurrencyCode Currency Pharmacy Depot Rep VisitId RequestedDeliveryDate Note Lines
             Totals Fx Price Evaluation ApprovalRequirement Signature Approval Transmission Cancellation DepotResponse CopiedFromPreOrderId SubmissionNo
-            Events CreatedBy CreatedAt UpdatedAt Version Can
-            """), Properties(typeof(PreOrderDto)));
+            Events CreatedBy CreatedAt UpdatedAt Version Can Distributor
+            """), Properties(typeof(PreOrderDto)));                                    // MOD-0168-FU02: + Distributor
         Assert.Equal(Words("Edit Submit Decide Cancel Copy RecordDepotResponse RetryTransmission Withdraw"), Properties(typeof(PreOrderAbilities)));
         Assert.Equal(Words("draft pending_approval approved rejected transmitted transmission_failed cancelled"), Constants(typeof(PreOrderStatuses)));
         Assert.Equal(Words("""

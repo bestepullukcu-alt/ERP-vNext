@@ -1539,10 +1539,22 @@ public static class DependencyInjection
             map.GetMemberMap(o => o.CopiedFromPreOrderId).SetSerializer(nullableStringGuid);
             map.GetMemberMap(o => o.RequestedDeliveryDate).SetSerializer(pricingDate);
             map.GetMemberMap(o => o.Idempotency).SetIgnoreIfNull(true); // MOD-0168-FU01 — an order without a key is stored as before
+            map.GetMemberMap(o => o.Distributor).SetIgnoreIfNull(true); // MOD-0168-FU02 — an order without a depot is stored as before
         });
         Map<Domain.Entities.Commercial.PreOrderIdempotency>(map => map.GetMemberMap(i => i.UserId).SetSerializer(stringGuid)); // MOD-0168-FU01
         Map<Domain.Entities.Commercial.PreOrderSeller>(map => map.GetMemberMap(s => s.LegalEntityId).SetSerializer(stringGuid));
-        Map<Domain.Entities.Commercial.PreOrderParty>(map => map.GetMemberMap(p => p.AccountId).SetSerializer(stringGuid));
+        Map<Domain.Entities.Commercial.PreOrderParty>(map =>
+        {
+            map.GetMemberMap(p => p.AccountId).SetSerializer(stringGuid);
+            map.GetMemberMap(p => p.CountryCode).SetIgnoreIfNull(true); // MOD-0168-FU02
+        });
+        Map<Domain.Entities.Commercial.PreOrderDistributor>(map => // MOD-0168-FU02
+        {
+            map.GetMemberMap(d => d.AccountId).SetSerializer(stringGuid);
+            map.GetMemberMap(d => d.AccountCode).SetIgnoreIfNull(true);
+            map.GetMemberMap(d => d.Address).SetIgnoreIfNull(true);
+            map.GetMemberMap(d => d.CountryCode).SetIgnoreIfNull(true);
+        });
         Map<Domain.Entities.Commercial.PreOrderRep>(map =>
         {
             map.GetMemberMap(r => r.UserId).SetSerializer(stringGuid);
