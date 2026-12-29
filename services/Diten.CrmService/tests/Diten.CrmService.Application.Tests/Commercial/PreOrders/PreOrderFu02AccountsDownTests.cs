@@ -59,13 +59,14 @@ public sealed class PreOrderFu02AccountsDownTests : PreOrderTestBase
         void Unavailable<T>(Response<T> r) => Assert.Equal((503, PreOrderErrors.ContextUnavailable), (r.StatusCode, Code(r)));
         Unavailable(await W.Send(new GetPreOrderContextQuery(PreOrderWorld.Depot), PreOrderWorld.Rep));
         Unavailable(await W.Send(new PreviewPreOrderQuery(new PreOrderPreviewInput(PreOrderWorld.Pharmacy, [Line("TUT")], PreOrderWorld.Depot))));
+        Unavailable(await W.Send(new PreviewPreOrderQuery(new PreOrderPreviewInput(null, [Line("TUT")], PreOrderWorld.Depot))));
         Unavailable(await W.Send(new CreatePreOrderCommand(Input())));
         Unavailable(await W.Send(new UpdatePreOrderCommand(draft.Id, Input() with { Note = "Başka not" })));
         Unavailable(await Submit(draft.Id));
 
-        // N-4: each of the five leaves one warning with the failure and the account's id — no name, no body
+        // N-4: each of the six leaves one warning with the failure and the account's id — no name, no body
         var written = ((Lines)W.Get<ILogger<PreOrderParts>>()).Written;
-        Assert.Equal(new[] { PreOrderWorld.Depot, PreOrderWorld.Depot, PreOrderWorld.Pharmacy, PreOrderWorld.Pharmacy, PreOrderWorld.Pharmacy }
+        Assert.Equal(new[] { PreOrderWorld.Depot, PreOrderWorld.Pharmacy, PreOrderWorld.Depot, PreOrderWorld.Pharmacy, PreOrderWorld.Pharmacy, PreOrderWorld.Pharmacy }
             .Select(id => (LogLevel.Warning, $"commercial.pre_order.account_unavailable AccountId={id:D}")), written.Select(l => (l.Level, l.Text)));
         Assert.All(written, l => Assert.IsType<TimeoutException>(l.Error));
 

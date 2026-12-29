@@ -598,6 +598,15 @@
   <data name="CancelConfirm" xml:space="preserve">
     <value>Cancel the order</value>
   </data>
+  <data name="CancelOnlyConfirm" xml:space="preserve">
+    <value>A new order cannot be opened. Cancel this order only?</value>
+  </data>
+  <data name="OrderPharmacyGone" xml:space="preserve">
+    <value>The order's pharmacy can no longer be used.</value>
+  </data>
+  <data name="OrderDepotGone" xml:space="preserve">
+    <value>The order's depot can no longer be used.</value>
+  </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>The pre-order was cancelled.</value>
   </data>

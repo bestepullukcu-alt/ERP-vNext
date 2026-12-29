@@ -134,9 +134,13 @@ public sealed class PreOrderFu02DistributorMongoTests : PreOrderTestBase
     {
         var bare = await Document((await Draft(input: Input() with { DepotAccountId = null })).Id);
         Assert.False(bare.Contains("Distributor"));
-        Assert.False(bare["Pharmacy"].AsBsonDocument.Contains("CountryCode"));
 
-        var noCountry = await Document((await Draft()).Id);                            // the world's accounts carry no country
+        var saved = await Stored((await Draft(input: Input(await Account("Depo", await Account("Ülkesiz Distribütör", country: null))))).Id);
+        saved.Pharmacy.CountryCode = null;                                              // a party without a country, as the store writes it
+        saved.Depot!.CountryCode = null;
+        Assert.True(await new PreOrderRepository(_mongo.Db).ReplaceAsync(saved, saved.Version, default));
+        var noCountry = await Document(saved.Id);
+        Assert.False(noCountry["Pharmacy"].AsBsonDocument.Contains("CountryCode"));
         Assert.False(noCountry["Depot"].AsBsonDocument.Contains("CountryCode"));
         Assert.False(noCountry["Distributor"].AsBsonDocument.Contains("CountryCode"));
 

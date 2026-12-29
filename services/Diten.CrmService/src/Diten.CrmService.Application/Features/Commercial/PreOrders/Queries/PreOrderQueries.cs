@@ -21,13 +21,16 @@ public sealed record GetPreOrderByIdQuery(Guid Id) : IRequest<Response<PreOrderD
 public sealed record GetPreOrderContextQuery(Guid? DepotAccountId = null) : IRequest<Response<PreOrderContextDto>>;
 
 /// <summary>MOD-0168-FU01 (K-FC-8) — the pharmacies of the caller's current territory; without a current assignment every
-/// pharmacy of the tenant, marked <c>unassigned</c> (K-PO-2). A screen filter, not a gate: the creation rules decide.</summary>
+/// pharmacy of their company's country, marked <c>unassigned</c> (K-PO-2). MOD-0168-FU02 §4.3.1 (Y-6): only pharmacies of the
+/// caller's countries; the creation checks the same rule.</summary>
 public sealed record GetPreOrderPharmacyPickerQuery(string? Search = null, int? Page = null, int? PageSize = null)
     : IRequest<Response<PreOrderPharmacyPickerDto>>;
 
-/// <summary>MOD-0168-FU01 (K-PO-1) — the pharmacy's linked depots; without a link (or without a pharmacy) every depot of the
-/// tenant, marked <c>type</c>.</summary>
-public sealed record GetPreOrderDepotPickerQuery(Guid? PharmacyAccountId = null, string? Search = null, int? Page = null, int? PageSize = null)
+/// <summary>MOD-0168-FU01 (K-PO-1) — the pharmacy's linked depots; without a link (or without a pharmacy) every depot, marked
+/// <c>type</c>. MOD-0168-FU02 §4.3.2: only depots of the caller's countries; <paramref name="Scope"/> = <c>all</c> lists all
+/// of them with the linked ones marked, null keeps the rule above.</summary>
+public sealed record GetPreOrderDepotPickerQuery(Guid? PharmacyAccountId = null, string? Search = null, int? Page = null, int? PageSize = null,
+    string? Scope = null)
     : IRequest<Response<PreOrderDepotPickerDto>>;
 
 /// <summary>The same MOD-0156 evaluation as the submission, nothing written.</summary>

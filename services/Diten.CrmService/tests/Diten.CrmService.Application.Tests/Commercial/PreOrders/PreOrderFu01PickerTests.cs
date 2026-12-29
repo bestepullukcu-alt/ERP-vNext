@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Text.Json;
 using Diten.CrmService.Api.Controllers.Commercial;
 using Diten.CrmService.Application.Common.Models;
+using Diten.CrmService.Application.Features.Account.Visibility;
 using Diten.CrmService.Application.Features.Commercial.PreOrders;
 using Diten.CrmService.Application.Features.Commercial.PreOrders.Commands;
 using Diten.CrmService.Application.Features.Commercial.PreOrders.Queries;
@@ -238,7 +239,7 @@ public sealed class PreOrderFu01PickerTests : PreOrderTestBase
         => W.Accounts.Items.Add(new AccountRow
         {
             Id = id, TenantId = tenant ?? PreOrderWorld.Tenant, AccountName = name, AccountCode = "ACC-" + id.ToString("N")[..6], AccountType = type,
-            Status = "active", IsDeleted = deleted
+            CountryRef = "TR", Status = "active", IsDeleted = deleted
         });
 }
 
@@ -247,20 +248,19 @@ public sealed class PreOrderFu01PickerTests : PreOrderTestBase
 /// the endpoint key (AC-9), the query-string codes, and the tenant / soft-delete filters of the production queries (AC-3, AC-6).
 /// </summary>
 [Collection(nameof(Fu01ApiCollection))]
-public sealed class PreOrderFu01PickerApiTests : IClassFixture<Fu01ApiFactory>
+public sealed class PreOrderFu01PickerApiTests : IClassFixture<PreOrderPickerApiHost>
 {
     private const string Pharmacies = "/api/commercial/pre-orders/pickers/pharmacies";
     private const string Depots = "/api/commercial/pre-orders/pickers/depots";
 
-    private readonly Fu01ApiFactory _factory;
+    private readonly PreOrderPickerApiHost _factory;
     private readonly IMongoDatabase _db;
     private readonly Guid _tenant = Guid.NewGuid();
 
-    public PreOrderFu01PickerApiTests(Fu01ApiFactory factory)
+    public PreOrderFu01PickerApiTests(PreOrderPickerApiHost factory)
     {
         _factory = factory;
-        _db = factory.Services.CreateScope().ServiceProvider.GetRequiredService<IMongoDatabase>();
-        _factory.Accounts = new AccountRepository(_db);
+        _db = factory.Database;
     }
 
     [Theory]
@@ -338,7 +338,7 @@ public sealed class PreOrderFu01PickerApiTests : IClassFixture<Fu01ApiFactory>
 
     private async Task<Guid> Account(Guid tenant, string name, string type, bool deleted = false)
     {
-        var account = new AccountRow { TenantId = tenant, AccountName = name, AccountCode = "ACC-" + Guid.NewGuid().ToString("N")[..8], AccountType = type, Status = "active", IsDeleted = deleted };
+        var account = new AccountRow { TenantId = tenant, AccountName = name, AccountCode = "ACC-" + Guid.NewGuid().ToString("N")[..8], AccountType = type, CountryRef = "TR", Status = "active", IsDeleted = deleted };
         await new AccountRepository(_db).InsertAsync(account, default);
         return account.Id;
     }
@@ -364,14 +364,47 @@ internal sealed class PickerStores
     public FakeAccountTerritoryAssignmentRepo AccountAssignments { get; } = new();
     public bool TerritoryDown { get; set; }
 
+    /// <summary>MOD-0168-FU02 — the accounts of a territory cannot be read (the rep's assignment can).</summary>
+    public bool CoverageDown { get; set; }
+
     public void Register(IServiceCollection services)
     {
         services.AddSingleton<IAccountRepository>(Accounts);
         services.AddSingleton<IAccountRelationshipRepository>(Relationships);
         services.AddSingleton<ITerritoryModelRepository>(Models);
         services.AddSingleton<ITerritoryNodeRepository>(Nodes);
-        services.AddSingleton<IAccountTerritoryAssignmentRepository>(AccountAssignments);
+        services.AddTransient<IAccountTerritoryAssignmentRepository>(_ => CoverageDown
+            ? DispatchProxy.Create<IAccountTerritoryAssignmentRepository, Pricing.ThrowingProxy>() : AccountAssignments);
         services.AddTransient<ITerritoryResourceAssignmentRepository>(_ => TerritoryDown ? new DownResourceAssignments() : ResourceAssignments);
+    }
+
+    /// <summary>MOD-0168-FU02 — another territory, of a model with this country (null / unrecognized as given).</summary>
+    public (Guid Model, Guid Node) Territory(string? country)
+    {
+        var from = new DateTimeOffset(2020, 1, 1, 0, 0, 0, TimeSpan.Zero);
+        var model = new TerritoryModel { TenantId = PreOrderWorld.Tenant, ModelCode = "M-" + country, CountryScope = country, Status = "active", EffectiveFrom = from };
+        var node = new TerritoryNode { TenantId = PreOrderWorld.Tenant, ModelId = model.Id, TerritoryCode = "N-" + country, Name = "N", Status = "active", EffectiveFrom = from };
+        Models.Items.Add(model);
+        Nodes.Items.Add(node);
+        return (model.Id, node.Id);
+    }
+
+    /// <summary>MOD-0168-FU02 — the rep on this territory now, and these accounts in it.</summary>
+    public TerritoryResourceAssignment AssignRep(Guid rep, (Guid Model, Guid Node) territory, DateTimeOffset around, params Guid[] accounts)
+    {
+        var assignment = new TerritoryResourceAssignment
+        {
+            TenantId = PreOrderWorld.Tenant, ModelId = territory.Model, TerritoryId = territory.Node,
+            Resource = new TerritoryResourceRef { ResourceId = rep.ToString("D"), ResourceType = "user" },
+            CoverageScope = TerritoryCoverageScopes.ExactTerritory, Status = "active", ValidFrom = around.AddMonths(-6), ValidTo = around.AddMonths(6)
+        };
+        ResourceAssignments.Items.Add(assignment);
+        AccountAssignments.Items.AddRange(accounts.Select(a => new AccountTerritoryAssignment
+        {
+            TenantId = PreOrderWorld.Tenant, AccountId = a, TerritoryModelId = territory.Model, TerritoryNodeId = territory.Node, AssignmentStatus = "active",
+            EffectiveFrom = around.AddMonths(-6)
+        }));
+        return assignment;
     }
 
     /// <summary>The rep on the one territory for a year around <paramref name="around"/>.</summary>
@@ -462,12 +495,26 @@ internal sealed class PickerAccounts : IAccountRepository
     public Task<(IReadOnlyList<AccountRow> Items, long Total, long UnfilteredTotal)> ListAsync(
         Guid tenantId, string? search, int page, int pageSize, string? sortBy, string? sortDir, IReadOnlyCollection<string>? statuses,
         IReadOnlyCollection<string>? accountTypes, IReadOnlyCollection<Guid>? accountIdScope, CancellationToken ct)
+        => List(Live(tenantId), search, page, pageSize, accountTypes, accountIdScope);
+
+    /// <summary>MOD-0168-FU02 — the row filter's branches as the Mongo query reads them (its own rules are measured on Mongo).</summary>
+    public Task<(IReadOnlyList<AccountRow> Items, long Total, long UnfilteredTotal)> ListAsync(
+        Guid tenantId, string? search, int page, int pageSize, string? sortBy, string? sortDir, IReadOnlyCollection<string>? statuses,
+        IReadOnlyCollection<string>? accountTypes, IReadOnlyCollection<Guid>? accountIdScope, IReadOnlyCollection<Guid>? excludedAccountIds,
+        AccountRowFilter rowFilter, CancellationToken ct)
+        => List(Live(tenantId).Where(a => rowFilter.Ids.Contains(a.Id) || (a.CountryRef is { } c && rowFilter.CountryVariants.Contains(c))
+                                          || (rowFilter.IncludeUnrecognized && !CountryCodes.IsCanonicalStored(a.CountryRef))),
+            search, page, pageSize, accountTypes, accountIdScope);
+
+    private static Task<(IReadOnlyList<AccountRow> Items, long Total, long UnfilteredTotal)> List(IEnumerable<AccountRow> live, string? search, int page,
+        int pageSize, IReadOnlyCollection<string>? accountTypes, IReadOnlyCollection<Guid>? accountIdScope)
     {
-        var rows = Live(tenantId).Where(a => (accountIdScope is null || accountIdScope.Contains(a.Id))
+        var visible = live.ToList();
+        var rows = visible.Where(a => (accountIdScope is null || accountIdScope.Contains(a.Id))
                                              && (search is null || a.AccountName.Contains(search, StringComparison.OrdinalIgnoreCase))
                                              && (accountTypes is null || accountTypes.Contains(a.AccountType)))
             .OrderBy(a => a.AccountName, StringComparer.Ordinal).ToList();
-        return Task.FromResult<(IReadOnlyList<AccountRow>, long, long)>((rows.Skip((page - 1) * pageSize).Take(pageSize).ToList(), rows.Count, Live(tenantId).Count()));
+        return Task.FromResult<(IReadOnlyList<AccountRow>, long, long)>((rows.Skip((page - 1) * pageSize).Take(pageSize).ToList(), rows.Count, visible.Count));
     }
 
     public Task<AccountRow?> GetByCodeAsync(Guid tenantId, string accountCode, CancellationToken ct) => throw new NotSupportedException();

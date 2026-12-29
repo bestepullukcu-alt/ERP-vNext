@@ -598,6 +598,15 @@
   <data name="CancelConfirm" xml:space="preserve">
     <value>Siparişi iptal et</value>
   </data>
+  <data name="CancelOnlyConfirm" xml:space="preserve">
+    <value>Yeni sipariş açılamaz. Bu sipariş yalnız iptal edilsin mi?</value>
+  </data>
+  <data name="OrderPharmacyGone" xml:space="preserve">
+    <value>Siparişteki eczane artık kullanılamıyor.</value>
+  </data>
+  <data name="OrderDepotGone" xml:space="preserve">
+    <value>Siparişteki depo artık kullanılamıyor.</value>
+  </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>Ön sipariş iptal edildi.</value>
   </data>

@@ -410,7 +410,7 @@ internal static class MongoScript
         return new BsonArray();
     }
 
-    private static string RepositoryRoot()
+    internal static string RepositoryRoot()
     {
         var folder = new DirectoryInfo(CrmSourceTree.ApplicationRoot());
         while (folder is not null && !Directory.Exists(Path.Combine(folder.FullName, "scripts", "golive")))

@@ -93,14 +93,12 @@ public sealed class PreOrderFu02DistributorTests : PreOrderTestBase
         var order = await Draft(input: Input(depot.Id));
         Assert.Equal(("tr", "TR", "AZ"), (order.Pharmacy.CountryCode, order.Depot!.CountryCode, order.Distributor!.CountryCode));
 
-        Of(PreOrderWorld.Pharmacy).CountryRef = " ";
-        depot.CountryRef = null;
-        seller.CountryRef = "";
+        seller.CountryRef = "";                                                       // a blank one is no country (a pharmacy's: U1; a depot always has one, S-CC)
         order = await Draft(input: Input(depot.Id));
-        Assert.Equal((null, null, null), (order.Pharmacy.CountryCode, order.Depot!.CountryCode, order.Distributor!.CountryCode));
+        Assert.Equal(("tr", "TR", null), (order.Pharmacy.CountryCode, order.Depot!.CountryCode, order.Distributor!.CountryCode));
         await Sign(order.Id);
-        depot.CountryRef = "TR";
-        Assert.Equal("TR", Ok(await Submit(order.Id)).Depot!.CountryCode);           // the snapshot of the submission
+        depot.CountryRef = "tr";
+        Assert.Equal("tr", Ok(await Submit(order.Id)).Depot!.CountryCode);           // the snapshot of the submission
     }
 
     [Fact]

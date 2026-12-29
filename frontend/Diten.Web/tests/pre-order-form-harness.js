@@ -36,7 +36,7 @@ function element(id) {
     };
 }
 
-function open(saved) {
+function open(saved, attributes) {
     const els = {};
     const byId = (id) => els[id] || (els[id] = element(id));
     const picks = {};
@@ -49,7 +49,9 @@ function open(saved) {
         }, saved),
         /** Who sells through each depot today. */
         sellers: { d1: 'v1', d2: 'v1', d3: 'v2' },
-        previewFails: false, readFails: false, submitError: null
+        previewFails: false, readFails: false, submitError: null,
+        /** The preview's own answer ({ status, body }), the reason the user writes and the answer to the page's question. */
+        preview: null, reason: null, confirms: true
     };
     const answer = (status, body) => ({ ok: status < 300, status, text: () => Promise.resolve(JSON.stringify(body)) });
     const fail = (status, code) => answer(status, { errors: [code] });
@@ -60,6 +62,7 @@ function open(saved) {
         const stale = body && body.expectedVersion != null && body.expectedVersion !== o.version;
         if (url.endsWith('/context')) return answer(200, { data: { priceMode: 'quantity', legalEntityName: 'GM' } });
         if (url.includes('/list?')) return answer(200, { data: { items: [] } });
+        if (url.endsWith('/preview') && crm.preview) return answer(crm.preview.status, crm.preview.body);
         if (url.endsWith('/preview')) return crm.previewFails ? fail(503, 'pre_order_context_unavailable') : answer(200, { data: { mode: 'quantity', outcome: 'ok', lines: [] } });
         if (options.method === 'GET' && crm.readFails) return fail(503, 'pre_order_context_unavailable');
         if (stale) return fail(409, 'pre_order_stale_version');
@@ -98,15 +101,16 @@ function open(saved) {
     };
     jQuery.fn = { select2: true };
     let ready = null;
+    const asked = [];
     const window = {
         jQuery, fetch, setTimeout, clearTimeout, console, URLSearchParams, location: { href: '' }, history: { replaceState() {} }, addEventListener() {},
-        showConfirm: (title, yes) => yes(), requestAnimationFrame: (f) => f(), getComputedStyle: () => ({ color: 'black' }), showToast() {}, sessionStorage: { setItem() {} },
-        L10n: { SignAgainDistributor: REASON, Err_generic: 'generic', Err_unavailable: 'unavailable', Err_conflict: 'conflict' },
+        showConfirm: (title, yes, o) => { asked.push((o || {}).subtext); if (crm.confirms) return yes(); }, requestAnimationFrame: (f) => f(), getComputedStyle: () => ({ color: 'black' }), showToast() {}, sessionStorage: { setItem() {} },
+        L10n: { SignAgainDistributor: REASON, Err_generic: 'generic', Err_unavailable: 'unavailable', Err_conflict: 'conflict', OrderDepotGone: 'DEPOT GONE', CancelOnlyConfirm: 'ONLY CANCEL?' },
         document: { getElementById: byId, addEventListener: (n, f) => { ready = f; }, documentElement: { lang: 'en' } }
     };
     window.window = window;
     const root = byId('po-root');
-    root.attrs = { 'data-screen': 'edit', 'data-order-id': 'o1', 'data-can-submit': 'true' };
+    root.attrs = { 'data-screen': 'edit', 'data-order-id': 'o1', 'data-can-submit': 'true', ...attributes };
     // the lines are drawn as HTML: their product inputs and remove buttons are found in it
     const keys = () => Array.from(byId('po-lines').innerHTML.matchAll(/class="po-line" data-key="([^"]+)"/g), (m) => m[1]);
     byId('po-lines').querySelectorAll = () => keys().map((key) => ({ getAttribute: () => key }));
@@ -114,8 +118,10 @@ function open(saved) {
     ['commercial-rules.js', 'PreOrders/preorders-core.js', 'PreOrders/preorders-ui.js', 'PreOrders/form.js']
         .forEach((f) => vm.runInContext(fs.readFileSync(path.join(scripts, f), 'utf8'), window, { filename: f }));
 
+    window.PreOrdersUi.askReason = () => Promise.resolve(crm.reason);
+
     const page = {
-        crm, calls, REASON,
+        crm, calls, asked, REASON,
         visible: (id) => !byId(id).classList.contains('d-none'),
         el: byId,
         count: (method, end) => calls.filter((c) => c.method === method && c.url.endsWith(end)).length,

@@ -80,8 +80,10 @@ public static class PreOrderDepotPickerSources
 {
     /// <summary>The pharmacy's own depots (active <c>served-by</c> links).</summary>
     public const string Linked = "linked";
-    /// <summary>No link: every depot of the tenant.</summary>
+    /// <summary>No link: every depot of the caller's countries.</summary>
     public const string Type = "type";
+    /// <summary>MOD-0168-FU02 — <c>scope=all</c>: every depot of the caller's countries, the linked ones marked.</summary>
+    public const string All = "all";
 }
 
 public sealed record PreOrderPharmacyPickerItemDto(Guid AccountId, string Name, string AccountCode, string? CityRef, string? DistrictRef);
@@ -90,10 +92,14 @@ public sealed record PreOrderPharmacyPickerItemDto(Guid AccountId, string Name, 
 public sealed record PreOrderPharmacyPickerDto(string TerritoryStatus, IReadOnlyList<PreOrderPharmacyPickerItemDto> Items, long TotalCount, int Page,
     int PageSize);
 
-public sealed record PreOrderDepotPickerItemDto(Guid AccountId, string Name, string AccountCode, string AccountType, string? CityRef);
+/// <summary>MOD-0168-FU02 §4.3.2 — <see cref="Linked"/>: an active <c>served-by</c> link of the asked pharmacy.</summary>
+public sealed record PreOrderDepotPickerItemDto(Guid AccountId, string Name, string AccountCode, string AccountType, string? CityRef, bool Linked,
+    string? CountryCode);
 
-/// <summary><see cref="Source"/>: <see cref="PreOrderDepotPickerSources"/>.</summary>
-public sealed record PreOrderDepotPickerDto(string Source, IReadOnlyList<PreOrderDepotPickerItemDto> Items, long TotalCount, int Page, int PageSize);
+/// <summary><see cref="Source"/>: <see cref="PreOrderDepotPickerSources"/>; <see cref="Countries"/>: the caller's countries the
+/// list was narrowed to (MOD-0168-FU02).</summary>
+public sealed record PreOrderDepotPickerDto(string Source, IReadOnlyList<PreOrderDepotPickerItemDto> Items, long TotalCount, int Page, int PageSize,
+    IReadOnlyList<string> Countries);
 
 public sealed record PreOrderFindingDto(string Code, string Severity, IReadOnlyDictionary<string, string?> Params);
 

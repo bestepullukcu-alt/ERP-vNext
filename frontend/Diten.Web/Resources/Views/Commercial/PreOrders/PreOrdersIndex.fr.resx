@@ -598,6 +598,15 @@
   <data name="CancelConfirm" xml:space="preserve">
     <value>Annuler la commande</value>
   </data>
+  <data name="CancelOnlyConfirm" xml:space="preserve">
+    <value>Impossible d'ouvrir une nouvelle commande. Annuler seulement cette commande ?</value>
+  </data>
+  <data name="OrderPharmacyGone" xml:space="preserve">
+    <value>La pharmacie de la commande n'est plus utilisable.</value>
+  </data>
+  <data name="OrderDepotGone" xml:space="preserve">
+    <value>Le dépositaire de la commande n'est plus utilisable.</value>
+  </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>La pré-commande est annulée.</value>
   </data>
