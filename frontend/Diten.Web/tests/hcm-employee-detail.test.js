@@ -2,13 +2,13 @@ const fs = require("fs");
 const path = require("path");
 const { loadScript } = require("./load-script");
 
-/* MOD-0251 DL-2 — the profile and the request summary with their real markup and scripts; only fetch is fake. */
+/* MOD-0251 DL-2 and DL-10 — the profile and the request summary as the application draws them, run by their real scripts;
+   only fetch is fake. */
 const webRoot = path.resolve(__dirname, "..");
 const read = (...p) => fs.readFileSync(path.join(webRoot, ...p), "utf8");
-const razor = (name) => read("Views", "HCM", "Employees", name)
-  .replace(/@\*[\s\S]*?\*@/g, "")
-  .replace(/^@(using|inject|model)[^\n]*\n/gm, "")
-  .replace(/@(?:Shared)?Localizer\["(\w+)"\]/g, "$1");
+// The pages as the application draws them (kept in step by EmployeeReadMarkupTests); every text there is its key.
+const drawn = (name) => fs.readFileSync(path.join(webRoot, "..", "Diten.Web.Tests", "HCM", "Fixtures", `${name}.html`), "utf8")
+  .replace(/<partial [^>]*\/>/g, "");
 const until = async (predicate, ms = 5000) => {
   const end = Date.now() + ms;
   while (Date.now() < end) { if (predicate()) return; await new Promise((r) => setTimeout(r, 5)); }
@@ -48,30 +48,18 @@ const ok = (data) => ({ status: 200, body: { data, errors: [] } });
 const failed = (status, errors, data = null) => ({ status, body: { data, errors, message: "HCM draft dependency unavailable." } });
 
 let listeners = [];
-const mount = async (screen, answers, { canCancel = false } = {}) => {
+const mount = async (screen, answers, { canCancel = false, pending = false } = {}) => {
   listeners.forEach(([type, fn]) => document.removeEventListener(type, fn));
   listeners = [];
   const add = document.addEventListener.bind(document);
   document.addEventListener = (type, fn, opts) => { listeners.push([type, fn]); return add(type, fn, opts); };
   document.documentElement.setAttribute("lang", "tr");
-  const history = razor("_DetailHistory.cshtml");
   if (screen === "details") {
-    document.body.innerHTML = '<div id="hcm-employee-detail-page" data-employee-id="e-1"><div id="hcm-detail-error" class="d-none"></div>'
-      + '<div id="hcm-detail-loading"></div><div id="hcm-detail-content" class="d-none">' + razor("_DetailHeader.cshtml")
-      + razor("_DetailLegalProfile.cshtml") + razor("_DetailEmploymentRecords.cshtml") + razor("_DetailContact.cshtml")
-      + `<section id="hcm-tab-history">${history}</section></div></div>`;
+    document.body.innerHTML = drawn(pending ? "employee-profile-open" : "employee-profile-closed")
+      .replace(/data-employee-id="[^"]*"/, 'data-employee-id="e-1"');
   } else {
-    // The summary's own markup, without its Razor head and gate.
-    const source = read("Views", "HCM", "Employees", "Request.cshtml");
-    const body = source.slice(source.indexOf('<div id="hcm-employee-request-page"'), source.indexOf("@section Scripts"))
-      .replace(/@\*[\s\S]*?\*@/g, "")
-      .replace(/@if \(canViewHistory\)\s*\{([\s\S]*?<\/section>)\s*\}/, "$1")
-      .replace(/<partial name="~\/Views\/HCM\/Employees\/_DetailHistory\.cshtml" \/>/, history)
-      .replace(/@if \(canCancel\)\s*\{([\s\S]*?<\/button>\s*<\/div>)\s*\}/, canCancel ? "$1" : "")
-      .replace("@Html.AntiForgeryToken()", '<input type="hidden" name="__RequestVerificationToken" value="token-1">')
-      .replace("@draftSessionId", "d-1")
-      .replace(/@(?:Shared)?Localizer\["(\w+)"\]/g, "$1");
-    document.body.innerHTML = body;
+    document.body.innerHTML = drawn("employee-request").replace(/data-draft-id="[^"]*"/, 'data-draft-id="d-1"');
+    if (!canCancel) document.getElementById("hcm-request-actions").remove();
   }
   window.L10n = words;
   window.showToast = vi.fn();
@@ -81,13 +69,22 @@ const mount = async (screen, answers, { canCancel = false } = {}) => {
     const answer = answers(String(url), init);
     return { ok: answer.status === 200, status: answer.status, text: async () => JSON.stringify(answer.body) };
   };
+  loadScript("wwwroot/assets/js/diten-tabs.js");
+  // The page was loaded before this test started, so the tab card is bound here.
+  window.DitenTabs.init();
   loadScript("wwwroot/assets/js/HCM/Employees/employee-ui.js");
   loadScript(`wwwroot/assets/js/HCM/Employees/${screen}.js`);
   await (screen === "details" ? window.HcmEmployeeDetail : window.HcmEmployeeRequest).load();
   return asked;
 };
 
-const field = (name) => document.querySelector(`[data-field="${name}"]`).textContent;
+// A value of the page: the head names it by data-field, a card by the id of its field.
+const element = (name) => document.querySelector(`[data-field="${name}"]`)
+  || document.getElementById(`hcm-detail-${name}`) || document.getElementById(`hcm-request-${name}`);
+const field = (name) => element(name).textContent;
+const people = () => [...document.querySelectorAll("[data-people] li")].map((li) => li.textContent);
+const note = () => document.querySelector("[data-people-note]").textContent;
+const rows = () => [...document.querySelectorAll("[data-history-list] li")];
 const visible = (id) => !document.getElementById(id).classList.contains("d-none");
 
 afterEach(() => {
@@ -118,11 +115,62 @@ describe("HCM employee profile", () => {
     expect(field("contractType")).toBe("L:ContractFixedTerm");
     expect(field("workMode")).toBe("L:WorkPartTime");
     expect(field("middleName")).toBe("L:NotEntered");
-    expect(field("position")).toBe("L:NameForbidden (platform.positions.read)");
+    expect(field("position")).toBe("L:NameForbidden");
     expect(field("manager")).toBe("L:NoManager");
     expect(field("dateOfBirth")).toBe("05.12.1990");
     expect(field("personalEmail")).toBe("L:NotEntered");
     expect(field("mobilePhone")).toBe("+90 555 000 00 00");
+    // The side of the page: the summary of the record and the people of it.
+    expect(field("summaryNumber")).toBe("E-1");
+    expect(field("summaryLegalEntity")).toBe("Deneme A.Ş.");
+    expect(field("summaryStatus")).toBe("L:StatusActive");
+    expect(people()).toEqual([]);
+    expect(note()).toBe("L:NoManager");
+  });
+
+  it("names the manager among the people, and keeps left to right what is read left to right", async () => {
+    await mount("details", (url) => (url.includes("/history") ? ok(historyPage) : ok({ ...profile, manager: named("<b>Amir</b> Kişi"), workEmail: "is@example.test" })));
+
+    expect(people()).toHaveLength(1);
+    expect(people()[0]).toContain("<b>Amir</b> Kişi");
+    expect(people()[0]).toContain("L:ManagerFromPosition");
+    expect(document.querySelector("[data-people] b")).toBeNull();
+    for (const name of ["workEmail", "mobilePhone", "summaryNumber"]) expect([name, element(name).getAttribute("dir")]).toEqual([name, "ltr"]);
+  });
+
+  it("shows a leaving, the leave and the things in hand for an employee at work only", async () => {
+    const answered = (status) => (url) => (url.includes("/history") ? ok(historyPage) : ok({ ...profile, status }));
+    await mount("details", answered("Active"), { pending: true });
+    expect(document.querySelector("[data-active-only]")).not.toBeNull();
+    expect(document.querySelector('[data-tab-key="leave"]')).not.toBeNull();
+
+    await mount("details", answered("PendingStart"), { pending: true });
+    expect(document.querySelector("[data-active-only]")).toBeNull();
+    expect(document.querySelector('[data-tab-key="leave"]')).toBeNull();
+    expect(document.getElementById("hcm-tab-leave")).toBeNull();
+    for (const name of ["x-noticeDate", "x-leaveBalance", "x-item"]) expect(element(name)).toBeNull();
+    expect(element("x-grade")).not.toBeNull();
+  });
+
+  it("writes above the cards the name of the tab that is opened, on a phone only and once", async () => {
+    await mount("details", answers, { pending: true });
+    const shown = () => [...document.querySelectorAll(".tab-pane.active [data-section-name]")];
+    const tabs = [...document.querySelectorAll("[data-tab-key]")];
+    expect(tabs.map((tab) => tab.getAttribute("data-tab-key"))).toEqual(["personal", "job", "background", "documents", "leave", "history"]);
+
+    for (const tab of tabs) {
+      tab.click();
+      const pane = document.getElementById(tab.getAttribute("aria-controls"));
+      expect([...document.querySelectorAll(".tab-pane.active")]).toEqual([pane]);
+      if (tab.getAttribute("data-tab-key") === "history") {
+        // The card of the history carries the name itself.
+        expect(shown()).toEqual([]);
+        expect([...pane.querySelectorAll(".card-section-title")].map((title) => title.textContent.trim())).toEqual(["TabHistory"]);
+      } else {
+        expect(shown().map((heading) => heading.textContent)).toEqual([tab.getAttribute("title")]);
+        expect(shown()[0].classList.contains("d-md-none")).toBe(true);
+      }
+    }
   });
 
   it("says hidden, not empty, when the reader may not see the sensitive values", async () => {
@@ -209,11 +257,12 @@ describe("HCM employee profile", () => {
     expect(document.querySelector("[data-history-list]").textContent).not.toContain("old-word");
   });
 
-  it("ties every tab to its section", () => {
-    const view = read("Views", "HCM", "Employees", "Details.cshtml");
-    for (const tab of ["general", "employment", "contact", "history"]) {
-      expect(view).toContain(`id="hcm-tab-${tab}-button" data-bs-target="#hcm-tab-${tab}" aria-controls="hcm-tab-${tab}"`);
-      expect(view).toMatch(new RegExp(`id="hcm-tab-${tab}" role="tabpanel" aria-labelledby="hcm-tab-${tab}-button"`));
+  it.each([false, true])("ties every tab to its section (not yet working fields shown: %s)", async (pending) => {
+    await mount("details", answers, { pending });
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    expect(tabs.length).toBe(document.querySelectorAll('[role="tabpanel"]').length);
+    for (const tab of tabs) {
+      expect(document.getElementById(tab.getAttribute("aria-controls")).getAttribute("aria-labelledby")).toBe(tab.id);
     }
   });
 
@@ -227,13 +276,9 @@ describe("HCM employee profile", () => {
     expect(document.body.textContent).not.toContain("Server sentence.");
   });
 
-  it("holds four sections in the page itself and no technical value anywhere", () => {
-    const view = read("Views", "HCM", "Employees", "Details.cshtml");
-    expect(view.match(/<section /g)).toHaveLength(4);
-    expect(view).toMatch(/@if \(canViewSensitive\)[\s\S]*?hcm-tab-contact/);
-    expect(view).toMatch(/@if \(canViewHistory\)[\s\S]*?hcm-tab-history/);
-    for (const file of ["_DetailHeader.cshtml", "_DetailLegalProfile.cshtml", "_DetailEmploymentRecords.cshtml", "_DetailContact.cshtml"]) {
-      expect(read("Views", "HCM", "Employees", file)).not.toMatch(/personId|version|etag|sensitivityLevel|<section/i);
+  it("puts no technical value anywhere", () => {
+    for (const page of ["employee-profile-open", "employee-profile-closed", "employee-request"]) {
+      expect(drawn(page)).not.toMatch(/personId|rowversion|etag|sensitivityLevel/i);
     }
     expect(read("wwwroot", "assets", "js", "HCM", "Employees", "details.js")).not.toMatch(/personId|version|etag/i);
   });
@@ -247,8 +292,19 @@ describe("HCM request summary", () => {
     expect(asked[0]).toBe("/HCM/Employees/requests/api/d-1/summary");
     expect(asked[1]).toBe("/HCM/Employees/requests/api/d-1/history?start=0&length=20");
     expect(field("requestStatus")).toBe("L:StatusPendingApproval");
-    expect(field("owner")).toBe("Taslak Sahibi");
+    expect(field("fullName")).toBe("Yapay İstek");
+    expect(field("legalEntity")).toBe("Deneme A.Ş.");
+    expect(people()).toHaveLength(1);
+    expect(people()[0]).toContain("Taslak Sahibi");
+    expect(people()[0]).toContain("L:EnteredBy");
+    expect(note()).toBe("L:NameUnavailable");
     expect(field("manager")).toBe("L:NameUnavailable");
+    expect(field("summaryStatus")).toBe("L:StatusPendingApproval");
+    expect(field("summaryNumber")).toBe("L:NumberAfterApproval");
+    expect(field("summarySubmitted")).not.toBe("L:NotSubmitted");
+    expect(field("summaryDecision")).toBe("L:NoDecision");
+    // An end belongs to a fixed term only.
+    expect(element("contractEndDate").closest(".backbone-preview-field").parentElement.classList.contains("d-none")).toBe(true);
     expect(field("startDate")).toBe("L:NotEntered");
     // An old word this screen does not know is blank; it is not "not entered", and it is not shown as it is stored.
     expect(field("workerType")).toBe("");
@@ -262,6 +318,68 @@ describe("HCM request summary", () => {
 
     expect(field("fullName")).toBe("L:UnnamedDraft");
     expect(field("manager")).toBe("L:NoManager");
+    expect(note()).toBe("L:NoManager");
+    expect(field("summarySubmitted")).not.toBe("");
+  });
+
+  it("says in the place of a value that it may not be seen, and names no permission", async () => {
+    const forbidden = { state: "forbidden" };
+    await mount("request", (url) => (url.includes("/history") ? ok(historyPage)
+      : ok({ ...summary, legalEntity: forbidden, organizationUnit: forbidden, position: forbidden, manager: forbidden, owner: forbidden })));
+
+    for (const name of ["legalEntity", "organizationUnit", "position", "manager"]) expect([name, field(name)]).toEqual([name, "L:NameForbidden"]);
+    expect(people()).toEqual([]);
+    expect(note()).toContain("L:NameForbidden");
+    for (const file of ["details.js", "request.js", "index.js", "employee-ui.js"]) {
+      expect(read("wwwroot", "assets", "js", "HCM", "Employees", file)).not.toMatch(/\b(mod0251|mdm|platform)\.[a-z]/);
+    }
+  });
+
+  it.each([["SamePersonAlreadyEmployed", "L:DecisionSamePersonEmployed"], ["SamePersonOpenRequest", "L:DecisionSamePersonRequest"]])(
+    "writes the decision %s by its name in the history", async (decision, word) => {
+      const item = { ...historyPage.items[0], event: "hcm.employee-draft.similar-person-decided",
+        changes: [{ field: "SimilarPersonDecision", hidden: false, reference: false, oldValue: "DifferentPerson", newValue: decision }] };
+      await mount("request", (url) => (url.includes("/history") ? ok({ items: [item], total: 1 }) : ok(summary)));
+      await until(() => rows().length === 1);
+
+      expect(rows()[0].textContent).toContain(`L:SimilarPersonDecision: L:DecisionDifferentPerson → ${word}`);
+      expect(rows()[0].textContent).not.toContain("L:ValueUnknown");
+    });
+
+  /* AC-109: the decision is written with the records that were looked at, and nothing about why they looked alike. */
+  it.each([
+    ["DifferentPerson", "L:DecisionDifferentPerson", "L:LookedRecords"],
+    ["SamePerson", "L:DecisionSamePerson", "L:ChosenRecord"],
+    ["SamePersonAlreadyEmployed", "L:DecisionSamePersonEmployed", "L:ChosenRecord"],
+    ["SamePersonOpenRequest", "L:DecisionSamePersonRequest", "L:ChosenRecord"],
+    ["SomethingElse", "L:ValueUnknown", "L:ChosenRecord"]
+  ])("writes the decision %s and lists the records of it, one that cannot be read among them", async (decision, word, lead) => {
+    const records = [
+      { readable: true, fullName: "<i>Eski</i> Kayıt", employeeNumber: "E-9", status: "Active", matchReason: "SameIdentityNumber" },
+      { readable: false, fullName: null, employeeNumber: null, status: null },
+      { readable: true, fullName: "Açık İstek", employeeNumber: null, status: "Draft" }
+    ];
+    await mount("request", (url) => (url.includes("/history") ? ok(historyPage) : ok({ ...summary, similarPerson: { decision, records } })));
+
+    const lines = [...element("summaryDecision").querySelectorAll("span")].map((span) => span.textContent);
+    expect(element("summaryDecision").firstChild.textContent).toBe(word);
+    expect(lines).toEqual([lead, "<i>Eski</i> Kayıt · E-9 · L:StatusActive", "L:NameUnavailable", "Açık İstek · L:StatusDraft"]);
+    expect(element("summaryDecision").querySelector("i")).toBeNull();
+    // Without the words of this screen, none of the service's own codes is left on it.
+    expect(document.body.textContent.replace(/L:\w+/g, "")).not.toMatch(/SameIdentityNumber|SamePerson|DifferentPerson|SomethingElse/);
+  });
+
+  it("writes the reason of a cancellation above the record, only from the history", async () => {
+    const reason = { ...historyPage.items[0], event: "hcm.employee-draft.cancelled", reason: "<b>Vazgeçildi</b>", changes: [] };
+    const answers = (status) => (url) => (url.includes("/history") ? ok({ items: [reason], total: 1 }) : ok({ ...summary, requestStatus: status }));
+    await mount("request", answers("Cancelled"));
+    await until(() => visible("hcm-request-closed-note"));
+    expect(document.querySelector("#hcm-request-closed-note [data-reason]").textContent).toBe("<b>Vazgeçildi</b>");
+    expect(field("summaryNumber")).toBe("—");
+
+    await mount("request", answers("PendingApproval"));
+    await until(() => rows().length === 1);
+    expect(visible("hcm-request-closed-note")).toBe(false);
   });
 
   it.each([
@@ -500,7 +618,7 @@ describe("HCM request summary: cancelling by the process owner (AC-24, Ek-10)", 
     expect(keys[2]).not.toBe(keys[0]);
   });
 
-  it("says that the request changed, in its own words, when the version is old", async () => {
+  it("says that the request changed, on the page and not as a notification, when the version is old", async () => {
     window.Swal = global.Swal = { fire: vi.fn(async () => ({ isConfirmed: true, value: "Vazgeçildi" })) };
     loadSharedConfirm();
     await start((url) => (url.endsWith("/cancel-any")
@@ -508,10 +626,60 @@ describe("HCM request summary: cancelling by the process owner (AC-24, Ek-10)", 
       : ok(summary("Draft"))), { canCancel: true });
     button().click();
     await until(() => document.getElementById("hcm-request-error").textContent === "L:CancelConflict");
-    expect(window.showToast).toHaveBeenCalledWith("L:CancelConflict", "error");
+    expect(window.showToast).not.toHaveBeenCalled();
     expect(document.body.textContent).not.toContain("Server sentence");
     expect(offered()).toBe(true);
     expect(button().disabled).toBe(false);
+  });
+
+  it.each([[503, [["L:DraftCancelFailed", "error"]]], [500, [["L:DraftCancelFailed", "error"]]], [403, []], [401, []], [400, []]])(
+    "says a failed cancellation (%i) on the page, and as a notification only when the connection or the service failed", async (status, toasts) => {
+      window.Swal = global.Swal = { fire: vi.fn(async () => ({ isConfirmed: true, value: "Vazgeçildi" })) };
+      loadSharedConfirm();
+      await start((url) => (url.endsWith("/cancel-any") ? failed(status, ["Server sentence."]) : ok(summary("Draft"))), { canCancel: true });
+      button().click();
+      await until(() => visible("hcm-request-error") && !button().disabled);
+      expect(window.showToast.mock.calls).toEqual(toasts);
+      expect(document.body.textContent).not.toContain("Server sentence");
+    });
+
+  it("says a cancellation that got no answer on the page and as a notification", async () => {
+    window.Swal = global.Swal = { fire: vi.fn(async () => ({ isConfirmed: true, value: "Vazgeçildi" })) };
+    loadSharedConfirm();
+    await start(() => ok(summary("Draft")), { canCancel: true });
+    window.fetch = global.fetch = async () => { throw new TypeError("Failed to fetch"); };
+    button().click();
+    await until(() => visible("hcm-request-error") && !button().disabled);
+    expect(window.showToast.mock.calls).toEqual([["L:DraftCancelFailed", "error"]]);
+  });
+
+  it("has the reason that was not taken in the box again, and an empty box after it was taken", async () => {
+    let answer = 503;
+    const boxes = [];
+    window.Swal = global.Swal = { fire: vi.fn(async (given) => {
+      const popup = document.createElement("div");
+      popup.appendChild(document.createElement("textarea"));
+      given.didOpen?.(popup);
+      boxes.push(popup.querySelector("textarea").value);
+      return { isConfirmed: true, value: boxes.length === 1 ? "Vazgeçildi" : popup.querySelector("textarea").value };
+    }) };
+    loadSharedConfirm();
+    await start((url) => {
+      if (url.endsWith("/cancel-any")) return answer === 200 ? ok({ requestStatus: "Cancelled" }) : failed(answer);
+      return url.includes("/history") ? ok(historyPage) : ok(summary("Draft"));
+    }, { canCancel: true });
+    button().click();
+    // The first answer is awaited before the service is let succeed.
+    await until(() => visible("hcm-request-error") && !button().disabled);
+    answer = 200;
+    button().click();
+    await until(() => window.showToast.mock.calls.some(([, kind]) => kind === "success"));
+    await until(() => offered());
+    // The service of this test still calls the request a draft; the button is let be pressed once more.
+    button().disabled = false;
+    button().click();
+    await until(() => boxes.length === 3);
+    expect(boxes).toEqual(["", "Vazgeçildi", ""]);
   });
 
   it("still offers the cancellation of a record that cannot be read, with the version of the refusal", async () => {
@@ -558,10 +726,9 @@ describe("one colour for one status, and one word for the hiring request", () =>
   });
 
   it("writes the tabs as the resource writes them, not with every word capitalised", () => {
-    const tabs = [...razor("Details.cshtml").matchAll(/<button type="button" class="(nav-link[^"]*)"/g)].map((m) => m[1].split(" "));
-    expect(tabs).toHaveLength(4);
-    for (const classes of tabs) expect(classes).toContain("text-none");
-    expect(read("wwwroot", "assets", "vendor", "css", "core.css")).toMatch(/\.text-none \{\s*text-transform: none !important;/);
+    const tabs = drawn("employee-profile-open");
+    expect(tabs).toContain("wcn-tabcard diten-tabcard");
+    expect(read("wwwroot", "assets", "css", "backbone-custom.css")).toMatch(/\.diten-tabcard \.wcn-tabs \.nav-link \{ text-transform: none; \}/);
   });
 
   it("calls the hiring request by one word in every language", () => {
@@ -608,15 +775,20 @@ describe("the two read screens: title, surface and tabs", () => {
     expect(view("Request.cshtml")).toContain('class="hcm-employee-request"');
     expect(view("Details.cshtml")).toContain('<div class="card backbone-preview-section mb-4">');
     const sections = [...view("Request.cshtml").matchAll(/<section class="([^"]*)"/g)].map((m) => m[1]);
-    expect(sections).toHaveLength(3);
+    // The actions and the history; every other card is a shared part.
+    expect(sections).toHaveLength(2);
     for (const classes of sections) expect(classes).toContain("card backbone-preview-section");
+    for (const file of fs.readdirSync(path.join(webRoot, "Views", "HCM", "Employees")).filter((name) => name.endsWith(".cshtml"))) {
+      expect(view(file), file).not.toContain("<dl");
+      expect(view(file), file).not.toContain("backbone-preview-field");
+    }
   });
 
-  it("draws the tab buttons and their glyphs as the details standard does", () => {
-    const source = view("Details.cshtml");
-    const tabs = [...source.matchAll(/<button type="button" class="(nav-link[^"]*)"/g)].map((m) => m[1].split(" "));
-    for (const classes of tabs) expect(classes).toEqual(expect.arrayContaining(["small", "border", "shadow-none", "wc-tab-compact"]));
-    expect([...source.matchAll(/<i class="bx bx-[a-z]+ wc-tab-icon" aria-hidden="true">/g)]).toHaveLength(4);
+  it("draws the tabs as the shared tab card, each with its own glyph", () => {
+    expect(view("Details.cshtml")).toContain('<partial name="~/Views/Shared/Components/Tabs/_TabCard.cshtml" model="tabs" />');
+    expect(view("Details.cshtml")).not.toContain("nav-link");
+    const glyphs = [...drawn("employee-profile-open").matchAll(/<i class="bx (bx-[a-z-]+) wc-tab-icon me-md-1" aria-hidden="true">/g)].map((m) => m[1]);
+    expect(glyphs).toEqual(["bx-user", "bx-briefcase", "bx-book", "bx-file", "bx-calendar", "bx-history"]);
   });
 
   it("shows a skeleton, with its sentence kept for a screen reader, while it loads", () => {

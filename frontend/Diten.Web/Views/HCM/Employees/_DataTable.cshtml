@@ -5,22 +5,28 @@
 @inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
 @{
     // The service pages, searches, sorts and filters. No selection column: employees are not changed or deleted in bulk.
+    var columns = new List<DataTableColumnViewModel>
+    {
+        new() { Header = Localizer["EmployeeNumber"].Value },
+        new() { Header = Localizer["FullName"].Value, CssClass = "all" },
+        new() { Header = Localizer["LegalEntity"].Value },
+        new() { Header = Localizer["OrganizationUnit"].Value },
+        new() { Header = Localizer["Position"].Value },
+        new() { Header = Localizer["Manager"].Value },
+        new() { Header = Localizer["StartDate"].Value }
+    };
+    if ((ViewData["ShowPendingFields"] as bool?) == true)
+    {
+        columns.Add(new DataTableColumnViewModel { Header = Localizer["Account"].Value });
+    }
+    columns.Add(new DataTableColumnViewModel { Header = SharedLocalizer["Status"].Value });
     var listShell = new DataTableListShellViewModel
     {
         TableId = "dt-employees",
         DataMode = "server",
         Slug = "employees",
         HasSelection = false,
-        Columns =
-        [
-            new DataTableColumnViewModel { Header = Localizer["EmployeeNumber"].Value },
-            new DataTableColumnViewModel { Header = Localizer["FullName"].Value, CssClass = "all" },
-            new DataTableColumnViewModel { Header = Localizer["OrganizationUnit"].Value },
-            new DataTableColumnViewModel { Header = Localizer["Position"].Value },
-            new DataTableColumnViewModel { Header = Localizer["Manager"].Value },
-            new DataTableColumnViewModel { Header = Localizer["StartDate"].Value },
-            new DataTableColumnViewModel { Header = SharedLocalizer["Status"].Value }
-        ],
+        Columns = columns,
         ActionsHeader = Localizer["Actions"].Value
     };
 }

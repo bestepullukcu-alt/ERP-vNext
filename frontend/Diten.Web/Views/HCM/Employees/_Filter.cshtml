@@ -27,6 +27,14 @@
                             <option value="Cancelled">@Localizer["StatusCancelled"]</option>
                         </select>
                     </div>
+                    @* The companies arrive with the list; a reader who may not see them gets no filter. *@
+                    @if (Diten.Web.Security.PermissionClaims.HasPermission(User, "mdm.legal-entities.read"))
+                    {
+                        <div class="filter-chip filter-company d-none">
+                            <select id="filterCompany" class="form-select form-select-sm select2" multiple data-placeholder="@Localizer["LegalEntity"]"
+                                    aria-label="@Localizer["LegalEntity"]"></select>
+                        </div>
+                    }
                     <div class="filter-chip filter-unit">
                         <select id="filterUnit" class="form-select form-select-sm select2" multiple data-placeholder="@Localizer["OrganizationUnit"]"
                                 aria-label="@Localizer["OrganizationUnit"]"></select>

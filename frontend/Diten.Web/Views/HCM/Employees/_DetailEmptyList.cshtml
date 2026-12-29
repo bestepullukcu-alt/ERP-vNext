@@ -1,0 +1,16 @@
+@using Diten.Web.Models.HCM.Employees
+@model PlainCard
+
+@* A list of rows that another delivery fills: it has its place and no row yet. *@
+<section class="card backbone-preview-section mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+            <div>
+                <h6 class="card-section-title mb-1"><i class="bx @Model.Icon" aria-hidden="true"></i>@Model.Title</h6>
+                <div class="card-section-desc">@Model.Description</div>
+            </div>
+            <span class="badge bg-label-secondary">0</span>
+        </div>
+        <p class="text-body-secondary mb-0">@Model.Text</p>
+    </div>
+</section>

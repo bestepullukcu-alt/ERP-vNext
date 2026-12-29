@@ -35,10 +35,9 @@
   <data name="Manager" xml:space="preserve"><value>Manager</value></data>
   <data name="MiddleName" xml:space="preserve"><value>Middle name</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>Mobile phone</value></data>
-  <data name="NameForbidden" xml:space="preserve"><value>No permission to read the name</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>Not found</value></data>
   <data name="NameRemoved" xml:space="preserve"><value>Removed</value></data>
-  <data name="NameUnavailable" xml:space="preserve"><value>Name could not be read</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>Could not be read</value></data>
   <data name="NotEntered" xml:space="preserve"><value>Not entered</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Unit</value></data>
   <data name="Owner" xml:space="preserve"><value>Request owner</value></data>
@@ -56,9 +55,7 @@
   <data name="StatusPendingApproval" xml:space="preserve"><value>Awaiting approval</value></data>
   <data name="StatusPendingStart" xml:space="preserve"><value>Pending start</value></data>
   <data name="SubmittedDate" xml:space="preserve"><value>Submitted on</value></data>
-  <data name="TabContact" xml:space="preserve"><value>Contact</value></data>
   <data name="TabEmployment" xml:space="preserve"><value>Job and contract</value></data>
-  <data name="TabGeneral" xml:space="preserve"><value>General</value></data>
   <data name="TabHistory" xml:space="preserve"><value>History</value></data>
   <data name="ValueChanged" xml:space="preserve"><value>changed</value></data>
   <data name="ValueHidden" xml:space="preserve"><value>hidden</value></data>
@@ -88,4 +85,60 @@
   <data name="DraftCancelled" xml:space="preserve"><value>The draft was cancelled.</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>The request changed in the meantime. Reload the page and try again.</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Employees</value></data>
+  <data name="TabPersonal" xml:space="preserve"><value>Personal</value></data>
+  <data name="TabBackground" xml:space="preserve"><value>Education and experience</value></data>
+  <data name="TabDocuments" xml:space="preserve"><value>Documents</value></data>
+  <data name="TabLeave" xml:space="preserve"><value>Leave and items</value></data>
+  <data name="ProfileSections" xml:space="preserve"><value>Profile sections</value></data>
+  <data name="RecordSummary" xml:space="preserve"><value>Record summary</value></data>
+  <data name="RecordSummaryText" xml:space="preserve"><value>Its number, role and status.</value></data>
+  <data name="People" xml:space="preserve"><value>People</value></data>
+  <data name="PeopleManagerText" xml:space="preserve"><value>The manager.</value></data>
+  <data name="ManagerFromPosition" xml:space="preserve"><value>From the position</value></data>
+  <data name="NumberNotGiven" xml:space="preserve"><value>No employee number was given</value></data>
+  <data name="HistoryText" xml:space="preserve"><value>Who did what, and when. Newest first.</value></data>
+  <data name="NoRecord" xml:space="preserve"><value>No record</value></data>
+  <data name="NoRecordsYet" xml:space="preserve"><value>No record yet.</value></data>
+  <data name="NoFilesYet" xml:space="preserve"><value>No file yet.</value></data>
+  <data name="GroupDeparture" xml:space="preserve"><value>Departure</value></data>
+  <data name="GroupDepartureText" xml:space="preserve"><value>The day and the reason of leaving.</value></data>
+  <data name="NoticeDate" xml:space="preserve"><value>Notice date</value></data>
+  <data name="LastWorkingDay" xml:space="preserve"><value>Last working day</value></data>
+  <data name="DepartureReason" xml:space="preserve"><value>Reason for leaving</value></data>
+  <data name="Rehire" xml:space="preserve"><value>May be hired again?</value></data>
+  <data name="GroupExitInterview" xml:space="preserve"><value>Exit interview</value></data>
+  <data name="GroupExitInterviewText" xml:space="preserve"><value>The talk held on leaving.</value></data>
+  <data name="InterviewDate" xml:space="preserve"><value>Interview date</value></data>
+  <data name="NewWorkplace" xml:space="preserve"><value>New workplace</value></data>
+  <data name="LeavePaid" xml:space="preserve"><value>Was the remaining leave paid?</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Feedback</value></data>
+  <data name="GroupLeave" xml:space="preserve"><value>Leave</value></data>
+  <data name="GroupLeaveText" xml:space="preserve"><value>Comes from the leave module; it is only shown here.</value></data>
+  <data name="LeaveBalance" xml:space="preserve"><value>Remaining annual leave</value></data>
+  <data name="LeaveApprover" xml:space="preserve"><value>Leave approver</value></data>
+  <data name="HolidayCalendar" xml:space="preserve"><value>Public holiday calendar</value></data>
+  <data name="GroupItems" xml:space="preserve"><value>Items in hand</value></data>
+  <data name="GroupItemsText" xml:space="preserve"><value>Computer, telephone and similar items given to the employee.</value></data>
+  <data name="Item" xml:space="preserve"><value>Item</value></data>
+  <data name="SerialNumber" xml:space="preserve"><value>Serial number</value></data>
+  <data name="IssuedOn" xml:space="preserve"><value>Given on</value></data>
+  <data name="ReturnedOn" xml:space="preserve"><value>Returned on</value></data>
+  <data name="FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="DraftCancelFailed" xml:space="preserve"><value>The draft could not be cancelled. Try again.</value></data>
+  <data name="SummaryPersonText" xml:space="preserve"><value>Company, person and work e-mail.</value></data>
+  <data name="SummaryJobText" xml:space="preserve"><value>The job, the manager and the contract.</value></data>
+  <data name="SummaryContactText" xml:space="preserve"><value>Personal e-mail and telephone.</value></data>
+  <data name="RecordSummaryRequestText" xml:space="preserve"><value>Its number, submission and status.</value></data>
+  <data name="RequestActions" xml:space="preserve"><value>Actions</value></data>
+  <data name="RequestActionsText" xml:space="preserve"><value>Someone else opened this draft; you can only cancel it.</value></data>
+  <data name="PeopleText" xml:space="preserve"><value>The manager and the person who entered the record.</value></data>
+  <data name="EnteredBy" xml:space="preserve"><value>Entered by</value></data>
+  <data name="NumberAfterApproval" xml:space="preserve"><value>Shown once approved</value></data>
+  <data name="NotSubmitted" xml:space="preserve"><value>Not sent</value></data>
+  <data name="NoDecision" xml:space="preserve"><value>No decision recorded</value></data>
+  <data name="LookedRecords" xml:space="preserve"><value>Records looked at:</value></data>
+  <data name="ChosenRecord" xml:space="preserve"><value>Chosen record:</value></data>
+  <data name="CancelledReason" xml:space="preserve"><value>Reason for cancelling</value></data>
+  <data name="DecisionSamePersonEmployed" xml:space="preserve"><value>Same person, already employed</value></data>
+  <data name="DecisionSamePersonRequest" xml:space="preserve"><value>Same person, with an open request</value></data>
 </root>

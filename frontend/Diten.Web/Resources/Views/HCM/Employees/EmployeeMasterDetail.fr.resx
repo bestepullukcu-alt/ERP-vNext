@@ -35,10 +35,9 @@
   <data name="Manager" xml:space="preserve"><value>Responsable</value></data>
   <data name="MiddleName" xml:space="preserve"><value>Deuxième prénom</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>Téléphone mobile</value></data>
-  <data name="NameForbidden" xml:space="preserve"><value>Pas d’autorisation de lire le nom</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>Introuvable</value></data>
   <data name="NameRemoved" xml:space="preserve"><value>Supprimé</value></data>
-  <data name="NameUnavailable" xml:space="preserve"><value>Nom illisible</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>Lecture impossible</value></data>
   <data name="NotEntered" xml:space="preserve"><value>Non saisi</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Unité</value></data>
   <data name="Owner" xml:space="preserve"><value>Auteur de la demande</value></data>
@@ -56,9 +55,7 @@
   <data name="StatusPendingApproval" xml:space="preserve"><value>En attente d’approbation</value></data>
   <data name="StatusPendingStart" xml:space="preserve"><value>Arrivée prévue</value></data>
   <data name="SubmittedDate" xml:space="preserve"><value>Envoyée le</value></data>
-  <data name="TabContact" xml:space="preserve"><value>Coordonnées</value></data>
   <data name="TabEmployment" xml:space="preserve"><value>Emploi et contrat</value></data>
-  <data name="TabGeneral" xml:space="preserve"><value>Général</value></data>
   <data name="TabHistory" xml:space="preserve"><value>Historique</value></data>
   <data name="ValueChanged" xml:space="preserve"><value>modifié</value></data>
   <data name="ValueHidden" xml:space="preserve"><value>masqué</value></data>
@@ -88,4 +85,60 @@
   <data name="DraftCancelled" xml:space="preserve"><value>Le brouillon a été annulé.</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>La demande a changé entre-temps. Rechargez la page et réessayez.</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Employés</value></data>
+  <data name="TabPersonal" xml:space="preserve"><value>Personnel</value></data>
+  <data name="TabBackground" xml:space="preserve"><value>Formation et expérience</value></data>
+  <data name="TabDocuments" xml:space="preserve"><value>Documents</value></data>
+  <data name="TabLeave" xml:space="preserve"><value>Congés et matériel</value></data>
+  <data name="ProfileSections" xml:space="preserve"><value>Sections du profil</value></data>
+  <data name="RecordSummary" xml:space="preserve"><value>Résumé de la fiche</value></data>
+  <data name="RecordSummaryText" xml:space="preserve"><value>Son numéro, son poste et son statut.</value></data>
+  <data name="People" xml:space="preserve"><value>Personnes</value></data>
+  <data name="PeopleManagerText" xml:space="preserve"><value>Le responsable.</value></data>
+  <data name="ManagerFromPosition" xml:space="preserve"><value>Vient du poste</value></data>
+  <data name="NumberNotGiven" xml:space="preserve"><value>Aucun numéro d’employé attribué</value></data>
+  <data name="HistoryText" xml:space="preserve"><value>Qui a fait quoi, et quand. Le plus récent en premier.</value></data>
+  <data name="NoRecord" xml:space="preserve"><value>Aucune donnée</value></data>
+  <data name="NoRecordsYet" xml:space="preserve"><value>Aucune donnée pour le moment.</value></data>
+  <data name="NoFilesYet" xml:space="preserve"><value>Aucun fichier pour le moment.</value></data>
+  <data name="GroupDeparture" xml:space="preserve"><value>Départ</value></data>
+  <data name="GroupDepartureText" xml:space="preserve"><value>Le jour et le motif du départ.</value></data>
+  <data name="NoticeDate" xml:space="preserve"><value>Date de notification</value></data>
+  <data name="LastWorkingDay" xml:space="preserve"><value>Dernier jour travaillé</value></data>
+  <data name="DepartureReason" xml:space="preserve"><value>Motif du départ</value></data>
+  <data name="Rehire" xml:space="preserve"><value>Réembauche possible ?</value></data>
+  <data name="GroupExitInterview" xml:space="preserve"><value>Entretien de départ</value></data>
+  <data name="GroupExitInterviewText" xml:space="preserve"><value>L’échange tenu au moment du départ.</value></data>
+  <data name="InterviewDate" xml:space="preserve"><value>Date de l’entretien</value></data>
+  <data name="NewWorkplace" xml:space="preserve"><value>Nouvel employeur</value></data>
+  <data name="LeavePaid" xml:space="preserve"><value>Le solde de congés a-t-il été payé ?</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Retour</value></data>
+  <data name="GroupLeave" xml:space="preserve"><value>Congés</value></data>
+  <data name="GroupLeaveText" xml:space="preserve"><value>Vient du module des congés ; affiché ici seulement.</value></data>
+  <data name="LeaveBalance" xml:space="preserve"><value>Solde de congés annuels</value></data>
+  <data name="LeaveApprover" xml:space="preserve"><value>Valide les congés</value></data>
+  <data name="HolidayCalendar" xml:space="preserve"><value>Calendrier des jours fériés</value></data>
+  <data name="GroupItems" xml:space="preserve"><value>Matériel confié</value></data>
+  <data name="GroupItemsText" xml:space="preserve"><value>Ordinateur, téléphone et autre matériel remis à l’employé.</value></data>
+  <data name="Item" xml:space="preserve"><value>Objet</value></data>
+  <data name="SerialNumber" xml:space="preserve"><value>Numéro de série</value></data>
+  <data name="IssuedOn" xml:space="preserve"><value>Remis le</value></data>
+  <data name="ReturnedOn" xml:space="preserve"><value>Rendu le</value></data>
+  <data name="FullName" xml:space="preserve"><value>Nom complet</value></data>
+  <data name="DraftCancelFailed" xml:space="preserve"><value>Le brouillon n’a pas pu être annulé. Réessayez.</value></data>
+  <data name="SummaryPersonText" xml:space="preserve"><value>Société, personne et e-mail professionnel.</value></data>
+  <data name="SummaryJobText" xml:space="preserve"><value>Le poste, le responsable et le contrat.</value></data>
+  <data name="SummaryContactText" xml:space="preserve"><value>E-mail personnel et téléphone.</value></data>
+  <data name="RecordSummaryRequestText" xml:space="preserve"><value>Son numéro, son envoi et son statut.</value></data>
+  <data name="RequestActions" xml:space="preserve"><value>Actions</value></data>
+  <data name="RequestActionsText" xml:space="preserve"><value>Quelqu’un d’autre a ouvert ce brouillon ; vous pouvez seulement l’annuler.</value></data>
+  <data name="PeopleText" xml:space="preserve"><value>Le responsable et la personne qui a saisi la fiche.</value></data>
+  <data name="EnteredBy" xml:space="preserve"><value>Saisi par</value></data>
+  <data name="NumberAfterApproval" xml:space="preserve"><value>Visible après approbation</value></data>
+  <data name="NotSubmitted" xml:space="preserve"><value>Non envoyée</value></data>
+  <data name="NoDecision" xml:space="preserve"><value>Aucune décision enregistrée</value></data>
+  <data name="LookedRecords" xml:space="preserve"><value>Fiches examinées :</value></data>
+  <data name="ChosenRecord" xml:space="preserve"><value>Fiche choisie :</value></data>
+  <data name="CancelledReason" xml:space="preserve"><value>Motif de l’annulation</value></data>
+  <data name="DecisionSamePersonEmployed" xml:space="preserve"><value>Même personne, déjà employée</value></data>
+  <data name="DecisionSamePersonRequest" xml:space="preserve"><value>Même personne, avec une demande ouverte</value></data>
 </root>

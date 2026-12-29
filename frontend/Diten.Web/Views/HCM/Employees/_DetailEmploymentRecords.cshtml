@@ -1,16 +1,32 @@
+@using Diten.Web.Models.HCM.Employees
 @using Diten.Web.Views.HCM.Employees
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<EmployeeMasterDetail> Localizer
+@inject IHtmlLocalizer<EmployeeDraftCreate> FormText
+@{
+    var showPending = (ViewData["ShowPendingFields"] as bool?) == true;
+    var empty = Localizer["NotEntered"].Value;
+    var company = EmployeeProfileCards.Working("hcm-detail-", FormText["GroupCompany"].Value, FormText["GroupCompanyText"].Value, "bx-buildings", empty, null,
+        ("legalEntity", "bx-buildings", Localizer["LegalEntity"].Value), ("startDate", "bx-calendar", Localizer["StartDate"].Value),
+        ("workerType", "bx-id-card", Localizer["WorkerType"].Value));
+    var role = EmployeeProfileCards.Working("hcm-detail-", FormText["GroupRole"].Value, FormText["GroupRoleText"].Value, "bx-briefcase", empty, null,
+        ("organizationUnit", "bx-sitemap", Localizer["OrganizationUnit"].Value), ("position", "bx-briefcase", Localizer["Position"].Value),
+        ("manager", "bx-user-check", Localizer["Manager"].Value));
+    var contract = EmployeeProfileCards.Working("hcm-detail-", FormText["GroupContract"].Value, FormText["GroupContractText"].Value, "bx-file", empty, null,
+        ("contractType", "bx-file", Localizer["ContractType"].Value), ("contractEndDate", "bx-calendar", Localizer["ContractEndDate"].Value),
+        ("workMode", "bx-time", Localizer["WorkMode"].Value), ("probationEndDate", "bx-calendar", Localizer["ProbationEndDate"].Value),
+        ("firstHireDate", "bx-calendar", Localizer["FirstHireDate"].Value));
+}
 
-<dl class="row mb-0">
-    <dt class="col-sm-4 text-muted">@Localizer["ContractType"]</dt>
-    <dd class="col-sm-8" data-field="contractType"></dd>
-    <dt class="col-sm-4 text-muted">@Localizer["ContractEndDate"]</dt>
-    <dd class="col-sm-8" data-field="contractEndDate"></dd>
-    <dt class="col-sm-4 text-muted">@Localizer["WorkMode"]</dt>
-    <dd class="col-sm-8" data-field="workMode"></dd>
-    <dt class="col-sm-4 text-muted">@Localizer["ProbationEndDate"]</dt>
-    <dd class="col-sm-8" data-field="probationEndDate"></dd>
-    <dt class="col-sm-4 text-muted">@Localizer["FirstHireDate"]</dt>
-    <dd class="col-sm-8" data-field="firstHireDate"></dd>
-</dl>
+<partial name="~/Views/Shared/Components/PreviewField/_PreviewCard.cshtml" model="company" />
+<partial name="~/Views/Shared/Components/PreviewField/_PreviewCard.cshtml" model="role" />
+<partial name="~/Views/Shared/Components/PreviewField/_PreviewCard.cshtml" model="contract" />
+@if (showPending)
+{
+    <partial name="~/Views/Shared/Components/PreviewField/_PreviewCard.cshtml" model='EmployeeProfileCards.Closed("hcm-detail-", EmployeeClosedGroups.JobExtra(key => FormText[key].Value), empty)' />
+    @* Only an employee at work has these; the page takes them away from everyone else. *@
+    <div data-active-only>
+        <partial name="~/Views/Shared/Components/PreviewField/_PreviewCard.cshtml" model='EmployeeProfileCards.Closed("hcm-detail-", EmployeeClosedGroups.Departure(key => Localizer[key].Value), Localizer["NoRecord"].Value)' />
+        <partial name="~/Views/Shared/Components/PreviewField/_PreviewCard.cshtml" model='EmployeeProfileCards.Closed("hcm-detail-", EmployeeClosedGroups.ExitInterview(key => Localizer[key].Value), Localizer["NoRecord"].Value)' />
+    </div>
+}

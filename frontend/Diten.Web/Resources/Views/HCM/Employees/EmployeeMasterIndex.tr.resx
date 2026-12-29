@@ -18,13 +18,12 @@
   <data name="ErrorServer" xml:space="preserve"><value>Bir şeyler ters gitti. Yeniden deneyin.</value></data>
   <data name="ErrorUnauthorized" xml:space="preserve"><value>Oturumunuz sona erdi. Yeniden giriş yapın.</value></data>
   <data name="ErrorUnavailable" xml:space="preserve"><value>Hizmete şu anda ulaşılamıyor. Daha sonra yeniden deneyin.</value></data>
-  <data name="FilteredEmptyState" xml:space="preserve"><value>Arama veya filtrelerle eşleşen kayıt yok.</value></data>
+  <data name="FilteredEmptyState" xml:space="preserve"><value>Sonuç bulunamadı</value></data>
   <data name="FullName" xml:space="preserve"><value>Ad soyad</value></data>
   <data name="Manager" xml:space="preserve"><value>Yöneticisi</value></data>
-  <data name="NameForbidden" xml:space="preserve"><value>Adı görme izniniz yok</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>Bulunamadı</value></data>
   <data name="NameRemoved" xml:space="preserve"><value>Kaldırılmış</value></data>
-  <data name="NameUnavailable" xml:space="preserve"><value>Ad okunamadı</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>Okunamadı</value></data>
   <data name="NumberOnApproval" xml:space="preserve"><value>onayla verilir</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Birim</value></data>
   <data name="PageDescription" xml:space="preserve"><value>Çalışanlar ve açık işe giriş istekleri</value></data>
@@ -36,7 +35,6 @@
   <data name="StatusDraft" xml:space="preserve"><value>Taslak</value></data>
   <data name="StatusPendingApproval" xml:space="preserve"><value>Onay bekliyor</value></data>
   <data name="StatusPendingStart" xml:space="preserve"><value>Başlangıcı bekliyor</value></data>
-  <data name="UnitFilterForbidden" xml:space="preserve"><value>Birime göre süzmek için şu izin gerekli: platform.organization-units.read</value></data>
   <data name="UnitFilterUnavailable" xml:space="preserve"><value>Birim listesi okunamadı.</value></data>
   <data name="UnnamedDraft" xml:space="preserve"><value>Adsız taslak</value></data>
   <data name="ViewAll" xml:space="preserve"><value>Hepsi</value></data>
@@ -49,4 +47,6 @@
   <data name="NoManager" xml:space="preserve"><value>Yöneticisi yok</value></data>
   <data name="NewEmployee" xml:space="preserve"><value>Yeni çalışan</value></data>
   <data name="EditDraft" xml:space="preserve"><value>Taslağı düzenle</value></data>
+  <data name="LegalEntity" xml:space="preserve"><value>Şirket</value></data>
+  <data name="Account" xml:space="preserve"><value>Hesap</value></data>
 </root>

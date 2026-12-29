@@ -73,6 +73,7 @@ window.HcmEmployeeUi = (function () {
         if (className) badge.classList.add(className);
     };
 
+    const decisionText = (value) => word(DECISIONS, value);
     const statusText = (value) => word(STATUS, value);
     const requestStatusText = (value) => word(REQUEST_STATUS, value);
     const codeText = (kind, value) => word(CODES[kind], value);
@@ -89,10 +90,7 @@ window.HcmEmployeeUi = (function () {
         }
     };
 
-    const PERMISSIONS = { organizationUnit: 'platform.organization-units.read', position: 'platform.positions.read' };
-    // A unit or a position that may not be read says which permission is missing.
-    const directoryName = (kind, value) => (value?.state === 'forbidden' ? `${named(value)} (${PERMISSIONS[kind]})` : named(value));
-    const managerName = (value) => (value?.state === 'none' ? L().NoManager || '' : directoryName('position', value));
+    const managerName = (value) => (value?.state === 'none' ? L().NoManager || '' : named(value));
     // A code of the record: nothing recorded says so, a word this screen does not know is left blank.
     const coded = (kind, value) => (value ? codeText(kind, value) : L().NotEntered || '');
 
@@ -101,6 +99,29 @@ window.HcmEmployeeUi = (function () {
     const setText = (root, name, value) => {
         const element = root.querySelector(`[data-field="${name}"]`);
         if (element) element.textContent = value;
+    };
+
+    // A value of a read-only card: the element carries the field's id, and an empty one is drawn quietly. A number or an
+    // address keeps its order on a page that is read from the right.
+    const fill = (id, value, empty, leftToRight) => {
+        const element = document.getElementById(id);
+        if (!element) return;
+        element.textContent = value;
+        element.closest('.backbone-preview-field')?.classList.toggle('backbone-preview-field-muted', !!empty);
+        if (leftToRight && !empty) element.setAttribute('dir', 'ltr');
+        else element.removeAttribute('dir');
+    };
+
+    // One person of the record: the initials, the name, where the name comes from and what the person is to the record.
+    const person = (list, name, source, role) => {
+        const row = line(list, 'li', 'd-flex align-items-center gap-3', '');
+        const avatar = line(row, 'span', 'avatar avatar-sm flex-shrink-0', '');
+        const initials = name.split(' ').filter(Boolean).slice(0, 2).map((part) => Array.from(part)[0].toLocaleUpperCase(language())).join('');
+        line(avatar, 'span', 'avatar-initial rounded-circle bg-label-primary', initials).setAttribute('aria-hidden', 'true');
+        const words = line(row, 'span', 'flex-grow-1 min-w-0', '');
+        line(words, 'span', 'd-block fw-medium text-heading text-break', name);
+        line(words, 'span', 'd-block small text-body-secondary', source);
+        line(row, 'span', 'badge bg-label-secondary flex-shrink-0', role);
     };
 
     const FIELDS = {
@@ -115,7 +136,7 @@ window.HcmEmployeeUi = (function () {
         'hcm.employee-draft.created': 'EventCreated', 'hcm.employee-draft.updated': 'EventUpdated', 'hcm.employee-draft.submission-requested': 'EventSubmitted',
         'hcm.employee-draft.similar-person-decided': 'EventSimilarPersonDecided', 'hcm.employee-draft.cancelled': 'EventCancelled'
     };
-    const DECISIONS = { SamePerson: 'DecisionSamePerson', DifferentPerson: 'DecisionDifferentPerson' };
+    const DECISIONS = { SamePerson: 'DecisionSamePerson', DifferentPerson: 'DecisionDifferentPerson', SamePersonAlreadyEmployed: 'DecisionSamePersonEmployed', SamePersonOpenRequest: 'DecisionSamePersonRequest' };
     const DATE_FIELDS = ['PlannedStartDate', 'ContractEndDate', 'ProbationEndDate', 'FirstHireDate', 'DateOfBirth'];
 
     const historyValue = (field, value) => {
@@ -162,8 +183,8 @@ window.HcmEmployeeUi = (function () {
         return row;
     };
 
-    // The history list under `root`, read a page at a time.
-    const history = (root, url, headers) => {
+    // The history list under `root`, read a page at a time; `newest` is told the rows of the first page.
+    const history = (root, url, headers, newest) => {
         const find = (name) => root.querySelector(`[data-history-${name}]`);
         const toggle = (name, visible) => find(name)?.classList.toggle('d-none', !visible);
         let start = 0;
@@ -188,6 +209,7 @@ window.HcmEmployeeUi = (function () {
 
                 const items = payload.data.items || [];
                 items.forEach((item) => find('list').appendChild(historyRow(item)));
+                if (start === 0) newest?.(items);
                 start += items.length;
                 toggle('empty', start === 0);
                 toggle('more', items.length > 0 && start < payload.data.total);
@@ -220,5 +242,5 @@ window.HcmEmployeeUi = (function () {
         return { load, reload };
     };
 
-    return { errorText, parse, formatDate, dateFieldFormat, dateFieldPlaceholder, formatMoment, statusText, requestStatusText, statusClass, requestStatusClass, paint, codeText, coded, named, directoryName, managerName, entered, setText, history, historyRow, PERMISSIONS };
+    return { errorText, parse, formatDate, dateFieldFormat, dateFieldPlaceholder, formatMoment, statusText, requestStatusText, decisionText, statusClass, requestStatusClass, paint, codeText, coded, named, managerName, entered, setText, fill, person, history, historyRow };
 })();

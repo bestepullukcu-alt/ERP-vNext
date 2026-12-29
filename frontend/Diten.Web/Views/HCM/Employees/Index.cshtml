@@ -5,6 +5,8 @@
     ViewData["Title"] = Localizer["EmployeeMasterTitle"].Value;
     Layout = "_LayoutTenantShell";
     var canView = (ViewData["CanViewEmployees"] as bool?) == true;
+    var canReadCompanies = Diten.Web.Security.PermissionClaims.HasPermission(User, "mdm.legal-entities.read");
+    var showAccount = (ViewData["ShowPendingFields"] as bool?) == true;
     var canCreate = Diten.Web.Security.PermissionClaims.HasPermission(User, "mod0251.employee.create_draft")
         && Diten.Web.Security.PermissionClaims.HasPermission(User, "mod0251.employee.read-tenant-wide");
 }
@@ -20,14 +22,14 @@
 @* Contract marker: <partial name="_Filter" /> *@
 <partial name="~/Views/HCM/Employees/_Filter.cshtml" />
 
-<div id="hcm-employee-registry-page" data-can-view="@canView.ToString().ToLowerInvariant()" data-can-create="@canCreate.ToString().ToLowerInvariant()">
+<div id="hcm-employee-registry-page" data-can-view="@canView.ToString().ToLowerInvariant()" data-can-create="@canCreate.ToString().ToLowerInvariant()"
+     data-can-read-companies="@canReadCompanies.ToString().ToLowerInvariant()" data-show-account="@showAccount.ToString().ToLowerInvariant()">
     <div class="mb-3">
         <h5 class="mb-0">@Localizer["EmployeeMasterTitle"]</h5>
         <p class="mb-0 text-muted">@Localizer["PageDescription"]</p>
     </div>
 
     <div id="hcm-registry-error" class="alert alert-danger d-none" role="alert"></div>
-    <div id="hcm-directory-message" class="alert alert-warning d-none" role="status"></div>
 
     @* Contract markers are rendered by _DataTable.cshtml: <partial name="_TableSkeleton" /> (id="skeleton-loader"), <table id="dt-employees" data-dt-standard="v2"> *@
     <partial name="~/Views/HCM/Employees/_DataTable.cshtml" />

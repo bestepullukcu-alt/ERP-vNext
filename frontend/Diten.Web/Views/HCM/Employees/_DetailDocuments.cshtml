@@ -1,0 +1,10 @@
+@using Diten.Web.Models.HCM.Employees
+@using Diten.Web.Views.HCM.Employees
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<EmployeeMasterDetail> Localizer
+@inject IHtmlLocalizer<EmployeeDraftCreate> FormText
+@{
+    var documents = EmployeeClosedGroups.Documents(key => FormText[key].Value);
+}
+
+<partial name="~/Views/HCM/Employees/_DetailEmptyList.cshtml" model='new PlainCard(documents.Title, documents.Description, documents.Icon, Localizer["NoFilesYet"].Value)' />

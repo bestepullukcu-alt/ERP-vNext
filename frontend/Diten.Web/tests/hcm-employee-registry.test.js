@@ -39,16 +39,22 @@ const unmount = () => {
   pageListeners = [];
 };
 
-const mount = async ({ list = () => ok(page), units = UNITS, canView = true, canCreate = false } = {}) => {
+// The list and its filter as the application draws them (kept in step by EmployeeReadMarkupTests); every text is its key.
+const drawn = (name) => fs.readFileSync(path.join(webRoot, "..", "Diten.Web.Tests", "HCM", "Fixtures", `${name}.html`), "utf8")
+  .replace(/<partial [^>]*\/>/g, "");
+const COMPANIES = [{ id: "c-1", name: "Birinci Şirket" }, { id: "c-2", name: "<b>İkinci</b>" }];
+
+const mount = async ({ list = () => ok(page), units = UNITS, canView = true, canCreate = false, account = false, companies = true } = {}) => {
   unmount();
   const addListener = document.addEventListener.bind(document);
   document.addEventListener = (type, fn, opts) => { pageListeners.push([type, fn, opts]); return addListener(type, fn, opts); };
   document.documentElement.setAttribute("lang", "tr");
-  const headings = ["", "EmployeeNumber", "FullName", "OrganizationUnit", "Position", "Manager", "StartDate", "Status", "Actions"];
-  document.body.innerHTML = razor("_Filter.cshtml")
-    + `<div id="hcm-employee-registry-page" data-can-view="${canView}" data-can-create="${canCreate}"><div id="hcm-registry-error" class="d-none"></div><div id="hcm-directory-message" class="d-none"></div>`
-    + '<div class="card"><div class="card-datatable"><table id="dt-employees" data-dt-standard="v2" data-dt-data-mode="server" class="datatables-employees table border-top"><thead><tr>'
-    + headings.map((h) => `<th>${h}</th>`).join("") + "</tr></thead></table></div></div></div>";
+  const host = new DOMParser().parseFromString(drawn(account ? "employee-list-open" : "employee-list-closed"), "text/html");
+  const registry = host.getElementById("hcm-employee-registry-page");
+  registry.setAttribute("data-can-view", String(canView));
+  registry.setAttribute("data-can-create", String(canCreate));
+  if (!companies) { registry.setAttribute("data-can-read-companies", "false"); host.getElementById("filterCompany")?.closest(".filter-chip").remove(); }
+  document.body.innerHTML = host.body.innerHTML;
 
   class Modal { show() {} hide() {} static getInstance() { return null; } static getOrCreateInstance() { return new Modal(); } }
   class Tooltip { dispose() {} hide() {} static getInstance() { return null; } static getOrCreateInstance() { return new Tooltip(); } }
@@ -122,6 +128,8 @@ afterEach(() => {
 
 const cells = () => [...document.querySelectorAll("#dt-employees tbody tr")].map((tr) => [...tr.querySelectorAll("td")].map((td) => td.textContent.trim()));
 const errorBox = () => document.getElementById("hcm-registry-error");
+// The cell of a column, told by the column's name: the row starts with the row control.
+const at = (name) => window.HcmEmployeeRegistry._test.columns.findIndex((column) => column.name === name);
 
 describe("HCM employee list", () => {
   it("keeps only the name and the actions on a narrow screen, as the reference list does, and breaks no word", async () => {
@@ -131,7 +139,7 @@ describe("HCM employee list", () => {
     expect(columns[2].name).toBe("fullName");
     expect(always).toEqual([2, -1]);
     // The status goes under the row only after the other columns have.
-    expect(columnDefs.find((def) => def.targets === 7).responsivePriority).toBe(3);
+    expect(columnDefs.find((def) => def.targets === at("status")).responsivePriority).toBe(3);
     const header = read("Views", "HCM", "Employees", "_DataTable.cshtml");
     expect([...header.matchAll(/Localizer\["(\w+)"\]\.Value, CssClass = "all"/g)].map((m) => m[1])).toEqual(["FullName"]);
     expect([...document.querySelectorAll("#dt-employees tbody td .text-break")]).toHaveLength(0);
@@ -152,20 +160,20 @@ describe("HCM employee list", () => {
 
     expect(document.querySelectorAll("#dt-employees tbody img, #dt-employees tbody b, #dt-employees tbody i:not(.bx):not(.icon-base), #dt-employees tbody u")).toHaveLength(0);
     const [first, second, third] = cells();
-    expect(first[2]).toBe("<img src=x onerror=alert(1)>");
-    expect(first[3]).toBe("<b>Birim</b>");
-    expect(first[4]).toBe("<i>Poz</i>");
-    expect(first[5]).toBe("<u>Yön</u>");
-    expect(first[6]).toBe("01.03.2026");
-    expect(first[7]).toBe("L:StatusActive");
-    expect(second[1]).toBe("L:NumberOnApproval");
-    expect(second[2]).toBe("L:UnnamedDraft");
-    expect(second[3]).toBe("L:NameForbidden");
-    expect(second[4]).toBe("L:NameUnavailable");
-    expect(third[3]).toBe("L:NameNotFound");
-    expect(third[4]).toBe("L:NameRemoved");
-    expect(third[7]).toBe("");
-    expect(second[5]).toBe("L:NoManager");
+    expect(first[at("fullName")]).toBe("<img src=x onerror=alert(1)>");
+    expect(first[at("organizationUnit")]).toBe("<b>Birim</b>");
+    expect(first[at("position")]).toBe("<i>Poz</i>");
+    expect(first[at("manager")]).toBe("<u>Yön</u>");
+    expect(first[at("startDate")]).toBe("01.03.2026");
+    expect(first[at("status")]).toBe("L:StatusActive");
+    expect(second[at("employeeNumber")]).toBe("L:NumberOnApproval");
+    expect(second[at("fullName")]).toBe("L:UnnamedDraft");
+    expect(second[at("organizationUnit")]).toBe("L:NameForbidden");
+    expect(second[at("position")]).toBe("L:NameUnavailable");
+    expect(third[at("organizationUnit")]).toBe("L:NameNotFound");
+    expect(third[at("position")]).toBe("L:NameRemoved");
+    expect(third[at("status")]).toBe("");
+    expect(second[at("manager")]).toBe("L:NoManager");
     // The name opens what the row's action opens.
     expect([...document.querySelectorAll("#dt-employees tbody td a[href^=\"/HCM/\"]")].map((a) => a.getAttribute("href")))
       .toEqual(["/HCM/Employees/Details/e-1", "/HCM/Employees/Requests/d-1", "/HCM/Employees/Details/e-2"]);
@@ -181,16 +189,140 @@ describe("HCM employee list", () => {
   });
 
   it.each([
-    [{ organizationUnits: "ok", positions: "forbidden" }, "L:NameForbidden: platform.positions.read"],
-    [{ organizationUnits: "forbidden", positions: "forbidden" }, "L:NameForbidden: platform.organization-units.read, platform.positions.read"],
-    [{ organizationUnits: "unavailable", positions: "ok" }, ""]
-  ])("names the permission that is missing for %j", async (directory, message) => {
+    [{ organizationUnits: "ok", positions: "forbidden" }],
+    [{ organizationUnits: "forbidden", positions: "forbidden" }]
+  ])("says a missing permission in the cell only and names none for %j", async (directory) => {
     await mount({ list: () => ok({ ...page, directory }) });
     await until(() => cells().length === 3);
 
-    const box = document.getElementById("hcm-directory-message");
-    expect(box.textContent).toBe(message);
-    expect(box.classList.contains("d-none")).toBe(message === "");
+    expect(document.getElementById("hcm-directory-message")).toBeNull();
+    expect(cells()[1][at("organizationUnit")]).toBe("L:NameForbidden");
+    expect(document.body.textContent).not.toMatch(/(platform|mdm|mod0251)\.[a-z]/);
+  });
+
+  const withCompany = () => ({
+    ...page,
+    legalEntityOptions: COMPANIES,
+    items: [{ ...ROWS[0], legalEntity: name("Birinci Şirket") }, { ...ROWS[1], legalEntity: { state: "unavailable" } }, { ...ROWS[2], legalEntity: { state: "forbidden" } }]
+  });
+
+  it("writes the company of a row and offers the companies the service answers", async () => {
+    await mount({ list: () => ok(withCompany()) });
+    await until(() => cells().length === 3);
+
+    expect(cells().map((row) => row[at("legalEntity")])).toEqual(["Birinci Şirket", "L:NameUnavailable", "L:NameForbidden"]);
+    const options = [...document.querySelectorAll("#filterCompany option")];
+    expect(options.map((o) => [o.value, o.textContent])).toEqual([["c-1", "Birinci Şirket"], ["c-2", "<b>İkinci</b>"]]);
+    expect(document.querySelector("#filterCompany").closest(".filter-chip").classList.contains("d-none")).toBe(false);
+  });
+
+  it("filters by company at the service, a multiple one repeated, and keeps every offer", async () => {
+    const { ctx, requests } = await mount({ list: () => ok(withCompany()) });
+    await until(() => cells().length === 3);
+
+    ctx.jQuery("#filterCompany").val(["c-1", "c-2"]);
+    document.getElementById("btnFilterApply").click();
+    await until(() => requests.length > 1);
+
+    expect(requests[requests.length - 1]).toContain("legalEntityId=c-1&legalEntityId=c-2");
+    await until(() => cells().length === 3);
+    expect(document.querySelectorAll("#filterCompany option")).toHaveLength(2);
+    expect([...document.querySelectorAll("#filterCompany option:checked")].map((o) => o.value)).toEqual(["c-1", "c-2"]);
+  });
+
+  it("asks again without the company when the service can no longer name the companies", async () => {
+    let readable = true;
+    const { ctx, requests } = await mount({ list: () => ok(readable ? withCompany() : { ...page, legalEntityOptions: null }) });
+    await until(() => cells().length === 3);
+
+    readable = false;
+    const before = requests.length;
+    ctx.jQuery("#filterCompany").val(["c-1"]);
+    document.getElementById("btnFilterApply").click();
+    await until(() => requests.length > before + 1);
+
+    expect(requests[before]).toContain("legalEntityId=c-1");
+    expect(requests[requests.length - 1]).not.toContain("legalEntityId");
+  });
+
+  it("offers no company filter when the service answers none, and drops one that was carried along", async () => {
+    const { screen, requests } = await mount({ list: () => ok({ ...page, legalEntityOptions: null }) });
+    await until(() => cells().length === 3);
+
+    expect(document.querySelector("#filterCompany").closest(".filter-chip").classList.contains("d-none")).toBe(true);
+    const settings = { url: "/HCM/Employees/api?start=0&legalEntityId=c-1&legalEntityId=c-2&status=Draft" };
+    screen._test.prepareRequest(null, settings);
+    expect(settings.url).toBe("/HCM/Employees/api?start=0&status=Draft");
+    expect(requests[0]).not.toContain("legalEntityId");
+  });
+
+  it("opens the list without a company filter for a reader who may not see companies, the column saying so", async () => {
+    const list = () => ok({ ...page, legalEntityOptions: null, items: [{ ...ROWS[0], legalEntity: { state: "forbidden" } }] });
+    await mount({ list, companies: false });
+    await until(() => cells().length === 1);
+
+    expect(document.getElementById("filterCompany")).toBeNull();
+    expect(cells()[0][at("legalEntity")]).toBe("L:NameForbidden");
+  });
+
+  it("has the account column only with the setting on, with nothing in it yet", async () => {
+    const without = await mount();
+    await until(() => cells().length === 3);
+    expect(at("account")).toBe(-1);
+    expect(without.table().columns().count()).toBe(10);
+
+    const { table } = await mount({ account: true });
+    await until(() => cells().length === 3);
+    expect(at("account")).toBe(at("status") - 1);
+    expect(table().columns().count()).toBe(11);
+    // It is there to be chosen; it is not shown before there is something to show.
+    expect(table().column("account:name").visible()).toBe(false);
+  });
+
+  it("writes a dash for the number of a request that was closed before it got one", async () => {
+    await mount({ list: () => ok({ ...page, items: [{ ...ROWS[1], status: "Cancelled" }] }) });
+    await until(() => cells().length === 1);
+
+    expect(cells()[0][at("employeeNumber")]).toBe("—");
+  });
+
+  it("lets the employee number be moved, and neither the first nor the last column", async () => {
+    const { table } = await mount();
+    await until(() => cells().length === 3);
+
+    // What the column order works on, read from the built table.
+    const movable = table().columns(table().settings()[0]._colReorder.c.columns).indexes().toArray();
+    expect(movable).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(at("employeeNumber")).toBe(1);
+    expect(at("action")).toBe(9);
+  });
+
+  it("opens with a saved view that filters by company for a reader who may not see companies, and does not send it", async () => {
+    window.personalizationClient = {
+      getViews: async () => [{ id: "v-1", isDefault: true, viewDefinition: { filters: { legalEntityId: ["c-1"], status: ["Draft"] } } }]
+    };
+    try {
+      const { requests } = await mount({ companies: false, list: () => ok({ ...page, legalEntityOptions: null }) });
+      await until(() => cells().length === 3);
+
+      // The view itself was taken: its other filter is in the request.
+      expect(requests[0]).toContain("status=Draft");
+      expect(requests.every((url) => !url.includes("legalEntityId"))).toBe(true);
+      expect(errorBox().textContent).toBe("");
+    } finally {
+      delete window.personalizationClient;
+    }
+  });
+
+  it.each([
+    [() => ok({ ...page, items: [], total: 0, filteredTotal: 0 }), "L:DtEmptyTable"],
+    [() => ok({ ...page, items: [], total: 5, filteredTotal: 0 }), "L:DtZeroRecords"]
+  ])("writes the page's own sentence in an empty list", async (list, sentence) => {
+    await mount({ list });
+    await until(() => document.querySelector("#dt-employees tbody td")?.textContent.trim() === sentence);
+    const bridge = read("Views", "HCM", "Employees", "_IndexL10n.cshtml");
+    expect(bridge).toContain('DtEmptyTable = Localizer["EmptyState"].Value,');
+    expect(bridge).toContain('DtZeroRecords = Localizer["FilteredEmptyState"].Value,');
   });
 
   it("opens the profile of an employee and the summary of a request", async () => {
@@ -241,7 +373,7 @@ describe("HCM employee list", () => {
     expect(fetched[0].headers).toBeDefined();
   });
 
-  it.each([[403, "L:UnitFilterForbidden"], [503, "L:UnitFilterUnavailable"], [500, "L:UnitFilterUnavailable"]])(
+  it.each([[403, "L:NameForbidden. L:AskManagerForPermission"], [503, "L:UnitFilterUnavailable"], [500, "L:UnitFilterUnavailable"]])(
     "says why the units cannot be offered on %i instead of an empty list", async (status, sentence) => {
       await mount({ units: failed(status, ["Forbidden"]) });
       const message = document.getElementById("hcm-unit-filter-message");
@@ -358,7 +490,7 @@ describe("HCM employee list", () => {
   it("says a shared word the same way on the form, the list and the profile, in all seven languages", () => {
     // Left apart on purpose: the form's word for an unread name stands for a unit and a company too, and the two cancel
     // windows are two windows.
-    const apart = ["NameUnavailable", "CancelDraftKeep", "CancelDraftText", "CancelReason", "CancelReasonInvalid"];
+    const apart = ["CancelDraftKeep", "CancelDraftText", "CancelReason", "CancelReasonInvalid"];
     const entries = (resource, lang) => new Map([...read("Resources", "Views", "HCM", "Employees", `${resource}.${lang}.resx`)
       .matchAll(/<data name="([\w.]+)"[^>]*>\s*<value>([\s\S]*?)<\/value>/g)].map((m) => [m[1], m[2]]));
     const differing = new Map();

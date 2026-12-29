@@ -79,17 +79,22 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
         Assert.Contains("__RequestVerificationToken", owner, StringComparison.Ordinal);
     }
 
+    /// <summary>MOD-0251 DL-10: contact is a card of the personal tab now, no longer a tab; its permission is the same.</summary>
     [Fact]
-    public async Task The_contact_and_history_tabs_are_drawn_only_with_their_keys_and_the_old_address_is_gone()
+    public async Task The_contact_card_and_the_history_tab_are_drawn_only_with_their_keys_and_the_old_address_is_gone()
     {
         using var app = App(new Gateway());
 
         var plain = await Client(app, View, Wide).GetStringAsync("/HCM/Employees/Details/" + Id);
         var full = await Client(app, View, Wide, Sensitive, History).GetStringAsync("/HCM/Employees/Details/" + Id);
 
-        Assert.DoesNotContain("hcm-tab-contact", plain, StringComparison.Ordinal);
+        foreach (var contact in new[] { "hcm-detail-personalEmail", "hcm-detail-mobilePhone" })
+        {
+            Assert.DoesNotContain(contact, plain, StringComparison.Ordinal);
+            Assert.Contains(contact, full, StringComparison.Ordinal);
+        }
+
         Assert.DoesNotContain("hcm-tab-history", plain, StringComparison.Ordinal);
-        Assert.Contains("hcm-tab-contact", full, StringComparison.Ordinal);
         Assert.Contains("hcm-tab-history", full, StringComparison.Ordinal);
         Assert.Equal(HttpStatusCode.NotFound, (await Client(app, View, Wide).GetAsync("/HCM/Employees/" + Id)).StatusCode);
     }

@@ -20,35 +20,79 @@ window.HcmEmployeeDetail = (function () {
     };
 
     // Not entered, hidden by permission and unreadable are three different things; the last one fails the whole read.
-    const sensitive = (detail, value, format) => {
-        if (detail.sensitiveHidden || !detail.sensitive) return L().HiddenByPermission || '';
-        return U.entered(format ? format(value) : value);
+    const cell = (name, value, empty, leftToRight) => U.fill(`hcm-detail-${name}`, value, empty, leftToRight);
+    const plain = (name, value, leftToRight) => cell(name, U.entered(value), !value, leftToRight);
+    const dated = (name, value) => cell(name, U.entered(U.formatDate(value)), !value);
+    const coded = (name, value) => cell(name, U.coded(name, value), !value);
+    const fromService = (name, value, text) => cell(name, text, value?.state !== 'ok');
+    const sensitive = (detail, name, value, format, leftToRight) => {
+        const hidden = detail.sensitiveHidden || !detail.sensitive;
+        cell(name, hidden ? L().HiddenByPermission || '' : U.entered(format ? format(value) : value), hidden || !value, !hidden && leftToRight);
+    };
+
+    // A number is given on approval; a request that was closed before has none.
+    const number = (detail) => detail.employeeNumber || L().NumberNotGiven || '';
+
+    const people = (manager) => {
+        const list = page.querySelector('[data-people]');
+        const note = page.querySelector('[data-people-note]');
+        if (!list || !note) return;
+        list.textContent = '';
+        const known = manager?.state === 'ok' && !!manager.name;
+        note.textContent = known ? '' : U.managerName(manager);
+        note.classList.toggle('d-none', known);
+        if (known) U.person(list, manager.name, L().ManagerFromPosition || '', L().Manager || '');
+    };
+
+    // A leaving, its interview, the leave and the things in hand belong to an employee at work only.
+    const onlyAtWork = (status) => {
+        if (status === 'Active') return;
+        page.querySelectorAll('[data-active-only]').forEach((element) => element.remove());
+        document.getElementById('hcm-tab-leave-button')?.closest('li')?.remove();
+        document.getElementById('hcm-tab-leave')?.remove();
     };
 
     const render = (detail) => {
         const set = (name, value) => U.setText(page, name, value);
         set('fullName', detail.fullName || '');
-        set('employeeNumber', detail.employeeNumber || '');
+        set('employeeNumber', number(detail));
         set('status', U.statusText(detail.status));
         U.paint(page.querySelector('[data-field="status"]'), U.statusClass(detail.status));
-        set('legalEntity', U.named(detail.legalEntity));
-        set('startDate', U.entered(U.formatDate(detail.startDate)));
-        set('workerType', U.coded('workerType', detail.workerType));
-        set('firstName', U.entered(detail.firstName));
-        set('middleName', U.entered(detail.middleName));
-        set('lastName', U.entered(detail.lastName));
-        set('dateOfBirth', sensitive(detail, detail.sensitive?.dateOfBirth, U.formatDate));
-        set('workEmail', U.entered(detail.workEmail));
-        set('organizationUnit', U.directoryName('organizationUnit', detail.organizationUnit));
-        set('position', U.directoryName('position', detail.position));
-        set('manager', U.managerName(detail.manager));
-        set('contractType', U.coded('contractType', detail.contractType));
-        set('contractEndDate', U.entered(U.formatDate(detail.contractEndDate)));
-        set('workMode', U.coded('workMode', detail.workMode));
-        set('probationEndDate', U.entered(U.formatDate(detail.probationEndDate)));
-        set('firstHireDate', U.entered(U.formatDate(detail.firstHireDate)));
-        set('personalEmail', sensitive(detail, detail.sensitive?.personalEmail));
-        set('mobilePhone', sensitive(detail, detail.sensitive?.mobilePhone));
+
+        cell('firstName', U.entered(detail.firstName), !detail.firstName);
+        plain('middleName', detail.middleName);
+        plain('lastName', detail.lastName);
+        sensitive(detail, 'dateOfBirth', detail.sensitive?.dateOfBirth, U.formatDate);
+        plain('workEmail', detail.workEmail, true);
+        sensitive(detail, 'personalEmail', detail.sensitive?.personalEmail, null, true);
+        sensitive(detail, 'mobilePhone', detail.sensitive?.mobilePhone, null, true);
+
+        fromService('legalEntity', detail.legalEntity, U.named(detail.legalEntity));
+        dated('startDate', detail.startDate);
+        coded('workerType', detail.workerType);
+        fromService('organizationUnit', detail.organizationUnit, U.named(detail.organizationUnit));
+        fromService('position', detail.position, U.named(detail.position));
+        fromService('manager', detail.manager, U.managerName(detail.manager));
+        coded('contractType', detail.contractType);
+        dated('contractEndDate', detail.contractEndDate);
+        // An end belongs to a fixed term; a date that was recorded is shown whatever the contract says.
+        document.getElementById('hcm-detail-contractEndDate')?.closest('.backbone-preview-field')?.parentElement
+            .classList.toggle('d-none', detail.contractType !== 'fixed-term' && !detail.contractEndDate);
+        coded('workMode', detail.workMode);
+        dated('probationEndDate', detail.probationEndDate);
+        dated('firstHireDate', detail.firstHireDate);
+
+        cell('summaryNumber', number(detail), !detail.employeeNumber, true);
+        fromService('summaryLegalEntity', detail.legalEntity, U.named(detail.legalEntity));
+        fromService('summaryPosition', detail.position, U.named(detail.position));
+        fromService('summaryOrganizationUnit', detail.organizationUnit, U.named(detail.organizationUnit));
+        dated('summaryStartDate', detail.startDate);
+        const badge = document.getElementById('hcm-detail-summaryStatus');
+        if (badge) badge.textContent = U.statusText(detail.status);
+        U.paint(badge, U.statusClass(detail.status));
+
+        people(detail.manager);
+        onlyAtWork(detail.status);
     };
 
     const load = async () => {

@@ -1,6 +1,9 @@
+@using Diten.Web.Models.HCM.Employees
+@using Diten.Web.Models.PreviewField
 @using Diten.Web.Views.HCM.Employees
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<EmployeeMasterDetail> Localizer
+@inject IHtmlLocalizer<EmployeeDraftCreate> FormText
 @inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
 @{
     ViewData["Title"] = Localizer["RequestSummaryTitle"].Value;
@@ -9,6 +12,30 @@
     var canViewHistory = (ViewData["CanViewHistory"] as bool?) == true;
     var canCancel = Diten.Web.Security.PermissionClaims.HasPermission(User, "mod0251.employee.cancel-any-draft")
         && Diten.Web.Security.PermissionClaims.HasPermission(User, "mod0251.employee.read-tenant-wide");
+
+    var empty = Localizer["NotEntered"].Value;
+    var person = EmployeeProfileCards.Working("hcm-request-", FormText["StepIdentity"].Value, Localizer["SummaryPersonText"].Value, "bx-buildings", empty, null,
+        ("legalEntity", "bx-buildings", Localizer["LegalEntity"].Value), ("startDate", "bx-calendar", Localizer["StartDate"].Value),
+        ("workerType", "bx-id-card", Localizer["WorkerType"].Value), ("fullName", "bx-user", Localizer["FullName"].Value),
+        ("dateOfBirth", "bx-cake", Localizer["DateOfBirth"].Value), ("workEmail", "bx-envelope", Localizer["WorkEmail"].Value));
+    var job = EmployeeProfileCards.Working("hcm-request-", FormText["StepPlacement"].Value, Localizer["SummaryJobText"].Value, "bx-briefcase", empty, null,
+        ("organizationUnit", "bx-sitemap", Localizer["OrganizationUnit"].Value), ("position", "bx-briefcase", Localizer["Position"].Value),
+        ("manager", "bx-user-check", Localizer["Manager"].Value), ("contractType", "bx-file", Localizer["ContractType"].Value),
+        ("contractEndDate", "bx-calendar", Localizer["ContractEndDate"].Value), ("workMode", "bx-time", Localizer["WorkMode"].Value));
+    var contact = EmployeeProfileCards.Working("hcm-request-", FormText["StepContact"].Value, Localizer["SummaryContactText"].Value, "bx-envelope", empty, null,
+        ("personalEmail", "bx-envelope", Localizer["PersonalEmail"].Value), ("mobilePhone", "bx-phone", Localizer["MobilePhone"].Value));
+    var summary = new PreviewCardViewModel
+    {
+        Title = Localizer["RecordSummary"].Value,
+        Description = Localizer["RecordSummaryRequestText"].Value,
+        Icon = "bx-id-card",
+        Corner = new PreviewCardCorner { Id = "hcm-request-summaryStatus", Text = string.Empty, Tone = PreviewCardTone.Secondary },
+        Fields = new (string Name, string Icon, string Label)[]
+        {
+            ("summaryNumber", "bx-hash", Localizer["EmployeeNumber"].Value), ("summarySubmitted", "bx-send", Localizer["SubmittedDate"].Value),
+            ("summaryDecision", "bx-group", Localizer["SimilarPersonDecision"].Value)
+        }.Select(field => new PreviewFieldViewModel { Id = "hcm-request-" + field.Name, Icon = field.Icon, Label = field.Label, EmptyText = empty }).ToList()
+    };
 }
 
 @* UAS-001 — the keys are the controller's; nothing of the request is drawn without them. *@
@@ -34,14 +61,10 @@
     </div>
 
     <div id="hcm-request-error" class="alert alert-danger d-none" role="alert"></div>
-    @if (canCancel)
-    {
-        @* The owner cancels from the form; this is the cancellation of the process owner, shown for a draft only. *@
-        <div class="d-flex justify-content-end mb-3 d-none" id="hcm-request-actions">
-            @Html.AntiForgeryToken()
-            <button type="button" class="btn btn-label-danger" id="hcm-request-cancel">@Localizer["CancelDraft"]</button>
-        </div>
-    }
+    <div id="hcm-request-closed-note" class="alert alert-secondary dt-inline-alert align-items-center d-none" role="status">
+        <i class="bx bx-info-circle mt-0" aria-hidden="true"></i>
+        <span class="text-heading">@Localizer["CancelledReason"]: <span data-reason></span></span>
+    </div>
     <div id="hcm-request-loading" class="card p-4 mb-4" role="status">
         <span class="visually-hidden">@SharedLocalizer["Loading"]</span>
         <div class="shimmer skeleton-row w-50" aria-hidden="true"></div>
@@ -50,69 +73,49 @@
         <div class="shimmer skeleton-row w-75" aria-hidden="true"></div>
     </div>
 
-    <div id="hcm-request-content" class="d-none">
-        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
-            <div>
-                <h5 class="mb-0 text-break" data-field="fullName"></h5>
-            </div>
-            <span class="badge" data-field="requestStatus"></span>
+    <div id="hcm-request-head" class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4 d-none">
+        <div class="min-w-0">
+            <h5 class="mb-0 text-break" data-field="fullName"></h5>
         </div>
+        <span class="badge" data-field="requestStatus"></span>
+    </div>
 
-        <section class="card backbone-preview-section mb-4">
-            <div class="card-header"><h6 class="mb-0">@Localizer["TabGeneral"]</h6></div>
-            <div class="card-body">
-                <dl class="row mb-0">
-                    <dt class="col-sm-4 text-muted">@Localizer["LegalEntity"]</dt>
-                    <dd class="col-sm-8 text-break" data-field="legalEntity"></dd>
-                    <dt class="col-sm-4 text-muted">@Localizer["StartDate"]</dt>
-                    <dd class="col-sm-8" data-field="startDate"></dd>
-                    <dt class="col-sm-4 text-muted">@Localizer["WorkerType"]</dt>
-                    <dd class="col-sm-8" data-field="workerType"></dd>
-                    <dt class="col-sm-4 text-muted">@Localizer["DateOfBirth"]</dt>
-                    <dd class="col-sm-8" data-field="dateOfBirth"></dd>
-                    <dt class="col-sm-4 text-muted">@Localizer["PersonalEmail"]</dt>
-                    <dd class="col-sm-8 text-break" data-field="personalEmail"></dd>
-                    <dt class="col-sm-4 text-muted">@Localizer["MobilePhone"]</dt>
-                    <dd class="col-sm-8 text-break" data-field="mobilePhone"></dd>
-                    <dt class="col-sm-4 text-muted">@Localizer["WorkEmail"]</dt>
-                    <dd class="col-sm-8 text-break" data-field="workEmail"></dd>
-                    <dt class="col-sm-4 text-muted">@Localizer["OrganizationUnit"]</dt>
-                    <dd class="col-sm-8 text-break" data-field="organizationUnit"></dd>
-                    <dt class="col-sm-4 text-muted">@Localizer["Position"]</dt>
-                    <dd class="col-sm-8 text-break" data-field="position"></dd>
-                    <dt class="col-sm-4 text-muted">@Localizer["Manager"]</dt>
-                    <dd class="col-sm-8 text-break" data-field="manager"></dd>
-                </dl>
+    <div class="row g-4">
+        <div class="col-12 col-lg-4 order-lg-last">
+            @if (canCancel)
+            {
+                @* The owner cancels from the form; this is the cancellation of the process owner, shown for a draft only. *@
+                <section class="card backbone-preview-section mb-4 d-none" id="hcm-request-actions">
+                    <div class="card-body p-4">
+                        <h6 class="card-section-title mb-1"><i class="bx bx-pointer" aria-hidden="true"></i>@Localizer["RequestActions"]</h6>
+                        <div class="card-section-desc mb-4">@Localizer["RequestActionsText"]</div>
+                        @Html.AntiForgeryToken()
+                        <div class="d-grid"><button type="button" class="btn btn-label-danger" id="hcm-request-cancel"><i class="bx bx-x-circle me-2" aria-hidden="true"></i>@Localizer["CancelDraft"]</button></div>
+                    </div>
+                </section>
+            }
+            <div id="hcm-request-side" class="d-none">
+                <partial name="~/Views/Shared/Components/PreviewField/_PreviewCard.cshtml" model="summary" />
+                <partial name="~/Views/HCM/Employees/_DetailPeople.cshtml" model='new PlainCard(Localizer["People"].Value, Localizer["PeopleText"].Value, "bx-group")' />
             </div>
-        </section>
-
-        <section class="card backbone-preview-section mb-4">
-            <div class="card-header"><h6 class="mb-0">@Localizer["TabEmployment"]</h6></div>
-            <div class="card-body">
-                <dl class="row mb-0">
-                    <dt class="col-sm-4 text-muted">@Localizer["ContractType"]</dt>
-                    <dd class="col-sm-8" data-field="contractType"></dd>
-                    <dt class="col-sm-4 text-muted">@Localizer["ContractEndDate"]</dt>
-                    <dd class="col-sm-8" data-field="contractEndDate"></dd>
-                    <dt class="col-sm-4 text-muted">@Localizer["WorkMode"]</dt>
-                    <dd class="col-sm-8" data-field="workMode"></dd>
-                    <dt class="col-sm-4 text-muted">@Localizer["Owner"]</dt>
-                    <dd class="col-sm-8 text-break" data-field="owner"></dd>
-                    <dt class="col-sm-4 text-muted">@Localizer["SubmittedDate"]</dt>
-                    <dd class="col-sm-8" data-field="submittedAtUtc"></dd>
-                </dl>
+        </div>
+        <div class="col-12 col-lg-8">
+            <div id="hcm-request-content" class="d-none">
+                <partial name="~/Views/Shared/Components/PreviewField/_PreviewCard.cshtml" model="person" />
+                <partial name="~/Views/Shared/Components/PreviewField/_PreviewCard.cshtml" model="job" />
+                <partial name="~/Views/Shared/Components/PreviewField/_PreviewCard.cshtml" model="contact" />
+                @if (canViewHistory)
+                {
+                    <section class="card backbone-preview-section mb-4" id="hcm-request-history">
+                        <div class="card-body p-4">
+                            <h6 class="card-section-title mb-1"><i class="bx bx-history" aria-hidden="true"></i>@Localizer["TabHistory"]</h6>
+                            <div class="card-section-desc mb-4">@Localizer["HistoryText"]</div>
+                            <partial name="~/Views/HCM/Employees/_DetailHistory.cshtml" />
+                        </div>
+                    </section>
+                }
             </div>
-        </section>
-
-        @if (canViewHistory)
-        {
-            <section class="card backbone-preview-section mb-4" id="hcm-request-history">
-                <div class="card-header"><h6 class="mb-0">@Localizer["TabHistory"]</h6></div>
-                <div class="card-body">
-                    <partial name="~/Views/HCM/Employees/_DetailHistory.cshtml" />
-                </div>
-            </section>
-        }
+        </div>
     </div>
 </div>
 

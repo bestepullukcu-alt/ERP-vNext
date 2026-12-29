@@ -1,3 +1,6 @@
+@using Diten.Web.Models.HCM.Employees
+@using Diten.Web.Models.PreviewField
+@using Diten.Web.Models.Tabs
 @using Diten.Web.Views.HCM.Employees
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<EmployeeMasterDetail> Localizer
@@ -8,6 +11,50 @@
     var employeeId = ViewData["EmployeeId"] as string ?? string.Empty;
     var canViewSensitive = (ViewData["CanViewSensitive"] as bool?) == true;
     var canViewHistory = (ViewData["CanViewHistory"] as bool?) == true;
+    var showPending = (ViewData["ShowPendingFields"] as bool?) == true;
+
+    // A section with nothing that works yet is drawn only with the setting on.
+    var sections = new List<(string Key, string Icon, string Title)>
+    {
+        ("personal", "bx-user", Localizer["TabPersonal"].Value),
+        ("job", "bx-briefcase", Localizer["TabEmployment"].Value)
+    };
+    if (showPending)
+    {
+        sections.Add(("background", "bx-book", Localizer["TabBackground"].Value));
+        sections.Add(("documents", "bx-file", Localizer["TabDocuments"].Value));
+        sections.Add(("leave", "bx-calendar", Localizer["TabLeave"].Value));
+    }
+    if (canViewHistory)
+    {
+        sections.Add(("history", "bx-history", Localizer["TabHistory"].Value));
+    }
+    var tabs = new TabCardViewModel
+    {
+        AriaLabel = Localizer["ProfileSections"].Value,
+        Tabs = sections.Select((section, index) => new TabCardItem
+        {
+            Key = section.Key,
+            Id = "hcm-tab-" + section.Key + "-button",
+            Icon = section.Icon,
+            Text = section.Title,
+            Controls = "hcm-tab-" + section.Key,
+            Active = index == 0
+        }).ToList()
+    };
+    var summary = new PreviewCardViewModel
+    {
+        Title = Localizer["RecordSummary"].Value,
+        Description = Localizer["RecordSummaryText"].Value,
+        Icon = "bx-id-card",
+        Corner = new PreviewCardCorner { Id = "hcm-detail-summaryStatus", Text = string.Empty, Tone = PreviewCardTone.Secondary },
+        Fields = new (string Name, string Icon, string Label)[]
+        {
+            ("summaryNumber", "bx-hash", Localizer["EmployeeNumber"].Value), ("summaryLegalEntity", "bx-buildings", Localizer["LegalEntity"].Value),
+            ("summaryPosition", "bx-briefcase", Localizer["Position"].Value), ("summaryOrganizationUnit", "bx-sitemap", Localizer["OrganizationUnit"].Value),
+            ("summaryStartDate", "bx-calendar", Localizer["StartDate"].Value)
+        }.Select(field => new PreviewFieldViewModel { Id = "hcm-detail-" + field.Name, Icon = field.Icon, Label = field.Label, EmptyText = Localizer["NotEntered"].Value }).ToList()
+    };
 }
 
 @* UAS-001 — the keys are the controller's; nothing of the profile is drawn without them. *@
@@ -43,66 +90,61 @@
 
     <div id="hcm-detail-content" class="d-none">
         <partial name="~/Views/HCM/Employees/_DetailHeader.cshtml" />
+        <partial name="~/Views/Shared/Components/Tabs/_TabCard.cshtml" model="tabs" />
 
-        <div class="card backbone-preview-section mb-4">
-            <div class="card-header p-3">
-                <ul class="nav nav-pills d-inline-flex gap-2 flex-wrap" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button type="button" class="nav-link small border shadow-none wc-tab-compact text-none active" data-bs-toggle="tab" id="hcm-tab-general-button" data-bs-target="#hcm-tab-general" aria-controls="hcm-tab-general"
-                                role="tab" aria-selected="true" aria-label="@Localizer["TabGeneral"]">
-                            <i class="bx bx-user wc-tab-icon" aria-hidden="true"></i><span class="d-none d-sm-inline ms-1">@Localizer["TabGeneral"]</span>
-                        </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button type="button" class="nav-link small border shadow-none wc-tab-compact text-none" data-bs-toggle="tab" id="hcm-tab-employment-button" data-bs-target="#hcm-tab-employment" aria-controls="hcm-tab-employment"
-                                role="tab" aria-selected="false" aria-label="@Localizer["TabEmployment"]">
-                            <i class="bx bx-briefcase wc-tab-icon" aria-hidden="true"></i><span class="d-none d-sm-inline ms-1">@Localizer["TabEmployment"]</span>
-                        </button>
-                    </li>
-                    @if (canViewSensitive)
+        <div class="row g-4">
+            <div class="col-12 col-lg-8">
+                @* A phone shows only the glyphs of the tabs, so the opened section writes its name above its cards. *@
+                <div class="tab-content p-0 bg-transparent shadow-none">
+                    <section class="tab-pane fade show active" id="hcm-tab-personal" role="tabpanel" aria-labelledby="hcm-tab-personal-button">
+                        <h6 class="card-section-title d-md-none" data-section-name>@Localizer["TabPersonal"]</h6>
+                        <partial name="~/Views/HCM/Employees/_DetailLegalProfile.cshtml" />
+                        @if (canViewSensitive)
+                        {
+                            <partial name="~/Views/HCM/Employees/_DetailContact.cshtml" />
+                        }
+                        @if (showPending)
+                        {
+                            <partial name="~/Views/HCM/Employees/_DetailPersonalPending.cshtml" />
+                        }
+                    </section>
+                    <section class="tab-pane fade" id="hcm-tab-job" role="tabpanel" aria-labelledby="hcm-tab-job-button">
+                        <h6 class="card-section-title d-md-none" data-section-name>@Localizer["TabEmployment"]</h6>
+                        <partial name="~/Views/HCM/Employees/_DetailEmploymentRecords.cshtml" />
+                    </section>
+                    @if (showPending)
                     {
-                        <li class="nav-item" role="presentation">
-                            <button type="button" class="nav-link small border shadow-none wc-tab-compact text-none" data-bs-toggle="tab" id="hcm-tab-contact-button" data-bs-target="#hcm-tab-contact" aria-controls="hcm-tab-contact"
-                                    role="tab" aria-selected="false" aria-label="@Localizer["TabContact"]">
-                                <i class="bx bx-envelope wc-tab-icon" aria-hidden="true"></i><span class="d-none d-sm-inline ms-1">@Localizer["TabContact"]</span>
-                            </button>
-                        </li>
+                        <section class="tab-pane fade" id="hcm-tab-background" role="tabpanel" aria-labelledby="hcm-tab-background-button">
+                            <h6 class="card-section-title d-md-none" data-section-name>@Localizer["TabBackground"]</h6>
+                            <partial name="~/Views/HCM/Employees/_DetailBackground.cshtml" />
+                        </section>
+                        <section class="tab-pane fade" id="hcm-tab-documents" role="tabpanel" aria-labelledby="hcm-tab-documents-button">
+                            <h6 class="card-section-title d-md-none" data-section-name>@Localizer["TabDocuments"]</h6>
+                            <partial name="~/Views/HCM/Employees/_DetailDocuments.cshtml" />
+                        </section>
+                        <section class="tab-pane fade" id="hcm-tab-leave" role="tabpanel" aria-labelledby="hcm-tab-leave-button">
+                            <h6 class="card-section-title d-md-none" data-section-name>@Localizer["TabLeave"]</h6>
+                            <partial name="~/Views/HCM/Employees/_DetailLeave.cshtml" />
+                        </section>
                     }
                     @if (canViewHistory)
                     {
-                        <li class="nav-item" role="presentation">
-                            <button type="button" class="nav-link small border shadow-none wc-tab-compact text-none" data-bs-toggle="tab" id="hcm-tab-history-button" data-bs-target="#hcm-tab-history" aria-controls="hcm-tab-history"
-                                    role="tab" aria-selected="false" aria-label="@Localizer["TabHistory"]">
-                                <i class="bx bx-history wc-tab-icon" aria-hidden="true"></i><span class="d-none d-sm-inline ms-1">@Localizer["TabHistory"]</span>
-                            </button>
-                        </li>
+                        @* Its card already carries the tab's name, so the section writes none above it. *@
+                        <section class="tab-pane fade" id="hcm-tab-history" role="tabpanel" aria-labelledby="hcm-tab-history-button">
+                            <div class="card backbone-preview-section mb-4">
+                                <div class="card-body p-4">
+                                    <h6 class="card-section-title mb-1"><i class="bx bx-history" aria-hidden="true"></i>@Localizer["TabHistory"]</h6>
+                                    <div class="card-section-desc mb-4">@Localizer["HistoryText"]</div>
+                                    <partial name="~/Views/HCM/Employees/_DetailHistory.cshtml" />
+                                </div>
+                            </div>
+                        </section>
                     }
-                </ul>
+                </div>
             </div>
-
-            <div class="card-body tab-content">
-                <section class="tab-pane fade show active" id="hcm-tab-general" role="tabpanel" aria-labelledby="hcm-tab-general-button">
-                    <h6 class="mb-3">@Localizer["TabGeneral"]</h6>
-                    <partial name="~/Views/HCM/Employees/_DetailLegalProfile.cshtml" />
-                </section>
-                <section class="tab-pane fade" id="hcm-tab-employment" role="tabpanel" aria-labelledby="hcm-tab-employment-button">
-                    <h6 class="mb-3">@Localizer["TabEmployment"]</h6>
-                    <partial name="~/Views/HCM/Employees/_DetailEmploymentRecords.cshtml" />
-                </section>
-                @if (canViewSensitive)
-                {
-                    <section class="tab-pane fade" id="hcm-tab-contact" role="tabpanel" aria-labelledby="hcm-tab-contact-button">
-                        <h6 class="mb-3">@Localizer["TabContact"]</h6>
-                        <partial name="~/Views/HCM/Employees/_DetailContact.cshtml" />
-                    </section>
-                }
-                @if (canViewHistory)
-                {
-                    <section class="tab-pane fade" id="hcm-tab-history" role="tabpanel" aria-labelledby="hcm-tab-history-button">
-                        <h6 class="mb-3">@Localizer["TabHistory"]</h6>
-                        <partial name="~/Views/HCM/Employees/_DetailHistory.cshtml" />
-                    </section>
-                }
+            <div class="col-12 col-lg-4">
+                <partial name="~/Views/Shared/Components/PreviewField/_PreviewCard.cshtml" model="summary" />
+                <partial name="~/Views/HCM/Employees/_DetailPeople.cshtml" model='new PlainCard(Localizer["People"].Value, Localizer["PeopleManagerText"].Value, "bx-group")' />
             </div>
         </div>
     </div>
@@ -111,6 +153,7 @@
 @section Scripts {
     <partial name="~/Views/HCM/Employees/_DetailL10n.cshtml" />
     <script src="~/assets/js/HCM/Employees/details.l10n.js" asp-append-version="true"></script>
+    <script src="~/assets/js/diten-tabs.js" asp-append-version="true"></script>
     <script src="~/assets/js/HCM/Employees/employee-ui.js" asp-append-version="true"></script>
     <script src="~/assets/js/HCM/Employees/details.js" asp-append-version="true"></script>
 }

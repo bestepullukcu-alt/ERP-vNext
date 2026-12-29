@@ -172,7 +172,7 @@ public sealed class EmployeeFormMarkupTests : IClassFixture<WebApplicationFactor
         return string.Join('\n', lines) + "\n";
     }
 
-    private static string Element(string html, string opening)
+    internal static string Element(string html, string opening)
     {
         var start = html.IndexOf(opening, StringComparison.Ordinal);
         Assert.True(start >= 0, "The form is not on the page.");
@@ -189,7 +189,7 @@ public sealed class EmployeeFormMarkupTests : IClassFixture<WebApplicationFactor
         throw new InvalidOperationException("The form is not closed.");
     }
 
-    private static string Fixtures()
+    internal static string Fixtures()
     {
         var folder = new DirectoryInfo(AppContext.BaseDirectory);
         while (folder is not null && !File.Exists(Path.Combine(folder.FullName, "Diten.Web.Tests.csproj")))
@@ -202,7 +202,7 @@ public sealed class EmployeeFormMarkupTests : IClassFixture<WebApplicationFactor
     }
 
     /// <summary>Every text is the name of its key.</summary>
-    private sealed class Keys : IStringLocalizerFactory, IStringLocalizer
+    internal sealed class Keys : IStringLocalizerFactory, IStringLocalizer
     {
         public LocalizedString this[string name] => new(name, name);
 

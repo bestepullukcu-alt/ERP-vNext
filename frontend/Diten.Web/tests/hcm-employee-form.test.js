@@ -1091,7 +1091,7 @@ describe("hiring form", () => {
       .map(([block]) => /<h[1-6][^>]*>\s*(?:<i [^>]*><\/i>)?\s*@Localizer\["(\w+)"\]\s*<\/h[1-6]>/.exec(block)?.[1]);
     expect(headings("_Form.cshtml")).toEqual(["StepIdentity", "StepPlacement", "StepContactAddress", "StepPersonal",
       "StepBackground", "StepDocuments", "StepReview"]);
-    expect(headings("Details.cshtml")).toEqual(["TabGeneral", "TabEmployment", "TabContact", "TabHistory"]);
+    expect(headings("Details.cshtml")).toEqual(["TabPersonal", "TabEmployment", "TabBackground", "TabDocuments", "TabLeave", "TabHistory"]);
     for (const [open, expected] of [
       [false, ["StepIdentity", "StepPlacement", "StepContact", "StepReview"]],
       [true, ["StepIdentity", "StepPlacement", "StepContactAddress", "StepPersonal", "StepBackground", "StepDocuments", "StepReview"]]

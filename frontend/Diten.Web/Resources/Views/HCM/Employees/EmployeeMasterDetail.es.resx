@@ -35,10 +35,9 @@
   <data name="Manager" xml:space="preserve"><value>Responsable</value></data>
   <data name="MiddleName" xml:space="preserve"><value>Segundo nombre</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>Teléfono móvil</value></data>
-  <data name="NameForbidden" xml:space="preserve"><value>Sin permiso para ver el nombre</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>No encontrado</value></data>
   <data name="NameRemoved" xml:space="preserve"><value>Eliminado</value></data>
-  <data name="NameUnavailable" xml:space="preserve"><value>No se pudo leer el nombre</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>No se pudo leer</value></data>
   <data name="NotEntered" xml:space="preserve"><value>Sin indicar</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Unidad</value></data>
   <data name="Owner" xml:space="preserve"><value>Responsable de la solicitud</value></data>
@@ -56,9 +55,7 @@
   <data name="StatusPendingApproval" xml:space="preserve"><value>Pendiente de aprobación</value></data>
   <data name="StatusPendingStart" xml:space="preserve"><value>Pendiente de inicio</value></data>
   <data name="SubmittedDate" xml:space="preserve"><value>Enviada el</value></data>
-  <data name="TabContact" xml:space="preserve"><value>Contacto</value></data>
   <data name="TabEmployment" xml:space="preserve"><value>Trabajo y contrato</value></data>
-  <data name="TabGeneral" xml:space="preserve"><value>General</value></data>
   <data name="TabHistory" xml:space="preserve"><value>Historial</value></data>
   <data name="ValueChanged" xml:space="preserve"><value>modificado</value></data>
   <data name="ValueHidden" xml:space="preserve"><value>oculto</value></data>
@@ -88,4 +85,60 @@
   <data name="DraftCancelled" xml:space="preserve"><value>El borrador se canceló.</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>La solicitud cambió mientras tanto. Vuelva a cargar la página e inténtelo de nuevo.</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Empleados</value></data>
+  <data name="TabPersonal" xml:space="preserve"><value>Personal</value></data>
+  <data name="TabBackground" xml:space="preserve"><value>Formación y experiencia</value></data>
+  <data name="TabDocuments" xml:space="preserve"><value>Documentos</value></data>
+  <data name="TabLeave" xml:space="preserve"><value>Permisos y equipos</value></data>
+  <data name="ProfileSections" xml:space="preserve"><value>Secciones del perfil</value></data>
+  <data name="RecordSummary" xml:space="preserve"><value>Resumen del registro</value></data>
+  <data name="RecordSummaryText" xml:space="preserve"><value>Su número, su puesto y su estado.</value></data>
+  <data name="People" xml:space="preserve"><value>Personas</value></data>
+  <data name="PeopleManagerText" xml:space="preserve"><value>El responsable.</value></data>
+  <data name="ManagerFromPosition" xml:space="preserve"><value>Viene del puesto</value></data>
+  <data name="NumberNotGiven" xml:space="preserve"><value>No se asignó número de empleado</value></data>
+  <data name="HistoryText" xml:space="preserve"><value>Quién hizo qué y cuándo. Lo más reciente primero.</value></data>
+  <data name="NoRecord" xml:space="preserve"><value>Sin registro</value></data>
+  <data name="NoRecordsYet" xml:space="preserve"><value>Todavía no hay registros.</value></data>
+  <data name="NoFilesYet" xml:space="preserve"><value>Todavía no hay archivos.</value></data>
+  <data name="GroupDeparture" xml:space="preserve"><value>Salida</value></data>
+  <data name="GroupDepartureText" xml:space="preserve"><value>El día y el motivo de la salida.</value></data>
+  <data name="NoticeDate" xml:space="preserve"><value>Fecha de aviso</value></data>
+  <data name="LastWorkingDay" xml:space="preserve"><value>Último día de trabajo</value></data>
+  <data name="DepartureReason" xml:space="preserve"><value>Motivo de la salida</value></data>
+  <data name="Rehire" xml:space="preserve"><value>¿Se puede volver a contratar?</value></data>
+  <data name="GroupExitInterview" xml:space="preserve"><value>Entrevista de salida</value></data>
+  <data name="GroupExitInterviewText" xml:space="preserve"><value>La conversación mantenida al salir.</value></data>
+  <data name="InterviewDate" xml:space="preserve"><value>Fecha de la entrevista</value></data>
+  <data name="NewWorkplace" xml:space="preserve"><value>Nuevo lugar de trabajo</value></data>
+  <data name="LeavePaid" xml:space="preserve"><value>¿Se pagaron los días de permiso pendientes?</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Comentarios</value></data>
+  <data name="GroupLeave" xml:space="preserve"><value>Permisos</value></data>
+  <data name="GroupLeaveText" xml:space="preserve"><value>Viene del módulo de permisos; aquí solo se muestra.</value></data>
+  <data name="LeaveBalance" xml:space="preserve"><value>Vacaciones anuales pendientes</value></data>
+  <data name="LeaveApprover" xml:space="preserve"><value>Aprueba los permisos</value></data>
+  <data name="HolidayCalendar" xml:space="preserve"><value>Calendario de festivos</value></data>
+  <data name="GroupItems" xml:space="preserve"><value>Equipos entregados</value></data>
+  <data name="GroupItemsText" xml:space="preserve"><value>Ordenador, teléfono y otros equipos entregados al empleado.</value></data>
+  <data name="Item" xml:space="preserve"><value>Artículo</value></data>
+  <data name="SerialNumber" xml:space="preserve"><value>Número de serie</value></data>
+  <data name="IssuedOn" xml:space="preserve"><value>Fecha de entrega</value></data>
+  <data name="ReturnedOn" xml:space="preserve"><value>Fecha de devolución</value></data>
+  <data name="FullName" xml:space="preserve"><value>Nombre completo</value></data>
+  <data name="DraftCancelFailed" xml:space="preserve"><value>No se pudo cancelar el borrador. Inténtelo de nuevo.</value></data>
+  <data name="SummaryPersonText" xml:space="preserve"><value>Empresa, persona y correo de trabajo.</value></data>
+  <data name="SummaryJobText" xml:space="preserve"><value>El puesto, el responsable y el contrato.</value></data>
+  <data name="SummaryContactText" xml:space="preserve"><value>Correo personal y teléfono.</value></data>
+  <data name="RecordSummaryRequestText" xml:space="preserve"><value>Su número, su envío y su estado.</value></data>
+  <data name="RequestActions" xml:space="preserve"><value>Acciones</value></data>
+  <data name="RequestActionsText" xml:space="preserve"><value>Otra persona abrió este borrador; usted solo puede cancelarlo.</value></data>
+  <data name="PeopleText" xml:space="preserve"><value>El responsable y quien introdujo el registro.</value></data>
+  <data name="EnteredBy" xml:space="preserve"><value>Introducido por</value></data>
+  <data name="NumberAfterApproval" xml:space="preserve"><value>Se muestra tras la aprobación</value></data>
+  <data name="NotSubmitted" xml:space="preserve"><value>Sin enviar</value></data>
+  <data name="NoDecision" xml:space="preserve"><value>Sin decisión registrada</value></data>
+  <data name="LookedRecords" xml:space="preserve"><value>Registros revisados:</value></data>
+  <data name="ChosenRecord" xml:space="preserve"><value>Registro elegido:</value></data>
+  <data name="CancelledReason" xml:space="preserve"><value>Motivo de la cancelación</value></data>
+  <data name="DecisionSamePersonEmployed" xml:space="preserve"><value>La misma persona, ya contratada</value></data>
+  <data name="DecisionSamePersonRequest" xml:space="preserve"><value>La misma persona, con una solicitud abierta</value></data>
 </root>

@@ -11,13 +11,18 @@ window.HcmEmployeeRequest = (function () {
     const api = () => `/HCM/Employees/requests/api/${encodeURIComponent(page.getAttribute('data-draft-id') || '')}`;
     const show = (id, visible) => document.getElementById(id)?.classList.toggle('d-none', !visible);
 
-    const sensitive = (summary, value, format) => {
-        if (summary.sensitiveHidden || !summary.sensitive) return L().HiddenByPermission || '';
-        return U.entered(format ? format(value) : value);
+    const cell = (name, value, empty, leftToRight) => U.fill(`hcm-request-${name}`, value, empty, leftToRight);
+    const fromService = (name, value, text) => cell(name, text, value?.state !== 'ok');
+    const sensitive = (summary, name, value, format, leftToRight) => {
+        const hidden = summary.sensitiveHidden || !summary.sensitive;
+        cell(name, hidden ? L().HiddenByPermission || '' : U.entered(format ? format(value) : value), hidden || !value, !hidden && leftToRight);
     };
+    // What the answer says is shown in one place: the head, the cards and the side.
+    const showContent = (visible) => ['hcm-request-head', 'hcm-request-content', 'hcm-request-side'].forEach((id) => show(id, visible));
 
     const draftId = () => encodeURIComponent(page.getAttribute('data-draft-id') || '');
-    const state = { eTag: '', attempt: null, history: null };
+    // The reason of a cancellation that failed is kept in this page's memory only.
+    const state = { eTag: '', attempt: null, history: null, cancelReason: '', requestStatus: '' };
 
     // The button is drawn by the server only for a holder of the key; it is shown only for a draft.
     const offerCancel = (requestStatus, eTag) => {
@@ -26,8 +31,12 @@ window.HcmEmployeeRequest = (function () {
     };
 
     const paintStatus = (requestStatus) => {
+        state.requestStatus = requestStatus;
         U.setText(page, 'requestStatus', U.requestStatusText(requestStatus));
-        U.paint(page.querySelector('[data-field="requestStatus"]'), U.requestStatusClass(requestStatus));
+        const summaryBadge = document.getElementById('hcm-request-summaryStatus');
+        if (summaryBadge) summaryBadge.textContent = U.requestStatusText(requestStatus);
+        [page.querySelector('[data-field="requestStatus"]'), summaryBadge]
+            .forEach((badge) => U.paint(badge, U.requestStatusClass(requestStatus)));
     };
 
     const say = (id, message) => {
@@ -56,9 +65,15 @@ window.HcmEmployeeRequest = (function () {
             inputAttributes: { maxlength: '500', autocomplete: 'off' },
             inputValidator: (reason) => (usable(reason) ? undefined : L().CancelReasonInvalid),
             confirmButtonText: L().CancelDraft,
-            cancelButtonText: L().CancelDraftKeep
+            cancelButtonText: L().CancelDraftKeep,
+            // A reason that was not taken the last time is in the box again.
+            didOpen: (popup) => {
+                const box = popup?.querySelector('textarea');
+                if (box && state.cancelReason) box.value = state.cancelReason;
+            }
         });
         if (!asked?.isConfirmed || !usable(asked.value)) return;
+        state.cancelReason = asked.value;
         const reason = oneLine(asked.value);
         // The same reason sent again after a lost answer is the same request.
         if (state.attempt?.reason !== reason) state.attempt = { reason, key: window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}` };
@@ -80,15 +95,15 @@ window.HcmEmployeeRequest = (function () {
             payload = U.parse(await response.text());
             if (!response.ok) throw new Error('cancel');
         } catch (error) {
-            const text = status === 409 ? L().CancelConflict : U.errorText(status, payload);
-            say('hcm-request-error', text);
-            // A missing permission is not a notification.
-            if (status !== 401 && status !== 403) window.showToast?.(text, 'error');
+            say('hcm-request-error', status === 409 ? L().CancelConflict : U.errorText(status, payload));
+            // What can be put right stays on the page; only a failure of the connection or the service is a notification.
+            if (!status || status >= 500) window.showToast?.(L().DraftCancelFailed, 'error');
             button.disabled = false;
             return;
         }
 
         state.attempt = null;
+        state.cancelReason = '';
         say('hcm-request-error', '');
         window.showToast?.(L().DraftCancelled, 'success');
         offerCancel('Cancelled', '');
@@ -97,26 +112,85 @@ window.HcmEmployeeRequest = (function () {
         await load();
     };
 
+    const span = (parent, className, text) => {
+        const element = document.createElement('span');
+        element.className = className;
+        element.textContent = text;
+        parent.appendChild(element);
+    };
+
+    // The decision, and the records that were looked at or chosen for it. Why they looked alike is not told.
+    const decision = (similar) => {
+        const word = similar ? U.decisionText(similar.decision) || L().ValueUnknown || '' : L().NoDecision || '';
+        cell('summaryDecision', word, !similar);
+        const element = document.getElementById('hcm-request-summaryDecision');
+        const records = similar?.records || [];
+        if (!element || !records.length) return;
+        span(element, 'd-block small fw-normal text-body-secondary mt-1', similar.decision === 'DifferentPerson' ? L().LookedRecords || '' : L().ChosenRecord || '');
+        records.forEach((record) => {
+            // A record that can no longer be read is listed all the same.
+            const known = record.status ? U.statusText(record.status) || U.requestStatusText(record.status) || L().ValueUnknown || '' : '';
+            span(element, 'd-block small fw-normal', record.readable
+                ? [record.fullName, record.employeeNumber, known].filter(Boolean).join(' · ')
+                : L().NameUnavailable || '');
+        });
+    };
+
+    const people = (manager, owner) => {
+        const list = page.querySelector('[data-people]');
+        const note = page.querySelector('[data-people-note]');
+        if (!list || !note) return;
+        list.textContent = '';
+        const notes = [];
+        if (manager?.state === 'ok' && manager.name) U.person(list, manager.name, L().ManagerFromPosition || '', L().Manager || '');
+        else notes.push(U.managerName(manager));
+        if (owner?.state === 'ok' && owner.name) U.person(list, owner.name, L().Owner || '', L().EnteredBy || '');
+        else notes.push(`${L().EnteredBy || ''}: ${U.named(owner)}`);
+        note.textContent = notes.join(' · ');
+        note.classList.toggle('d-none', !notes.length);
+    };
+
     // The version tag of the answer is for a later command; it is not drawn.
     const render = (summary) => {
-        const set = (name, value) => U.setText(page, name, value);
-        set('fullName', summary.fullName || L().UnnamedDraft || '');
+        const name = summary.fullName || L().UnnamedDraft || '';
+        U.setText(page, 'fullName', name);
         paintStatus(summary.requestStatus);
-        set('legalEntity', U.named(summary.legalEntity));
-        set('startDate', U.entered(U.formatDate(summary.startDate)));
-        set('workerType', U.coded('workerType', summary.workerType));
-        set('dateOfBirth', sensitive(summary, summary.sensitive?.dateOfBirth, U.formatDate));
-        set('personalEmail', sensitive(summary, summary.sensitive?.personalEmail));
-        set('mobilePhone', sensitive(summary, summary.sensitive?.mobilePhone));
-        set('workEmail', U.entered(summary.workEmail));
-        set('organizationUnit', U.directoryName('organizationUnit', summary.organizationUnit));
-        set('position', U.directoryName('position', summary.position));
-        set('manager', U.managerName(summary.manager));
-        set('contractType', U.coded('contractType', summary.contractType));
-        set('contractEndDate', U.entered(U.formatDate(summary.contractEndDate)));
-        set('workMode', U.coded('workMode', summary.workMode));
-        set('owner', U.named(summary.owner));
-        set('submittedAtUtc', U.entered(U.formatMoment(summary.submittedAtUtc)));
+
+        fromService('legalEntity', summary.legalEntity, U.named(summary.legalEntity));
+        cell('startDate', U.entered(U.formatDate(summary.startDate)), !summary.startDate);
+        cell('workerType', U.coded('workerType', summary.workerType), !summary.workerType);
+        cell('fullName', name, !summary.fullName);
+        sensitive(summary, 'dateOfBirth', summary.sensitive?.dateOfBirth, U.formatDate);
+        cell('workEmail', U.entered(summary.workEmail), !summary.workEmail, true);
+
+        fromService('organizationUnit', summary.organizationUnit, U.named(summary.organizationUnit));
+        fromService('position', summary.position, U.named(summary.position));
+        fromService('manager', summary.manager, U.managerName(summary.manager));
+        cell('contractType', U.coded('contractType', summary.contractType), !summary.contractType);
+        cell('contractEndDate', U.entered(U.formatDate(summary.contractEndDate)), !summary.contractEndDate);
+        // An end belongs to a fixed term; a date that was recorded is shown whatever the contract says.
+        document.getElementById('hcm-request-contractEndDate')?.closest('.backbone-preview-field')?.parentElement
+            .classList.toggle('d-none', summary.contractType !== 'fixed-term' && !summary.contractEndDate);
+        cell('workMode', U.coded('workMode', summary.workMode), !summary.workMode);
+
+        sensitive(summary, 'personalEmail', summary.sensitive?.personalEmail, null, true);
+        sensitive(summary, 'mobilePhone', summary.sensitive?.mobilePhone, null, true);
+
+        // A number is given on approval; a request that was closed before has none.
+        cell('summaryNumber', summary.requestStatus === 'Cancelled' ? '—' : L().NumberAfterApproval || '', true);
+        cell('summarySubmitted', U.formatMoment(summary.submittedAtUtc) || L().NotSubmitted || '', !summary.submittedAtUtc);
+        decision(summary.similarPerson);
+        people(summary.manager, summary.owner);
+    };
+
+    // The reason of a cancellation is history: it stands above the record only for a reader of the history.
+    const cancelNote = (items) => {
+        const reason = state.requestStatus === 'Cancelled'
+            ? (items || []).find((item) => item.event === 'hcm.employee-draft.cancelled')?.reason
+            : '';
+        const text = document.querySelector('#hcm-request-closed-note [data-reason]');
+        if (text) text.textContent = reason || '';
+        show('hcm-request-closed-note', !!reason);
     };
 
     const load = async () => {
@@ -141,12 +215,12 @@ window.HcmEmployeeRequest = (function () {
         render(payload.data);
         offerCancel(payload.data.requestStatus, payload.data.eTag);
         show('hcm-request-loading', false);
-        show('hcm-request-content', true);
+        showContent(true);
 
         const historyRoot = document.querySelector('#hcm-request-history [data-history]');
         if (historyRoot) {
             // One list for the page: a second reading of the summary reads the history again into the same one.
-            state.history = state.history || U.history(historyRoot, `${api()}/history`, getAuthHeaders);
+            state.history = state.history || U.history(historyRoot, `${api()}/history`, getAuthHeaders, cancelNote);
             state.history.reload();
         }
     };

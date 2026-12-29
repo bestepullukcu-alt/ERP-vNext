@@ -1,0 +1,277 @@
+<div id="hcm-employee-request-page" class="hcm-employee-request" data-draft-id="33333333-4444-5555-6666-777777777777">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div>
+            <h5 class="mb-0">RequestSummaryTitle</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="/HCM/Employees">EmployeesCrumb</a></li>
+                    <li class="breadcrumb-item active text-primary">RequestSummaryTitle</li>
+                </ol>
+            </nav>
+        </div>
+        <a class="btn btn-label-secondary" href="/HCM/Employees">BackToList</a>
+    </div>
+    <div id="hcm-request-error" class="alert alert-danger d-none" role="alert"></div>
+    <div id="hcm-request-closed-note" class="alert alert-secondary dt-inline-alert align-items-center d-none" role="status">
+        <i class="bx bx-info-circle mt-0" aria-hidden="true"></i>
+        <span class="text-heading">CancelledReason: <span data-reason></span></span>
+    </div>
+    <div id="hcm-request-loading" class="card p-4 mb-4" role="status">
+        <span class="visually-hidden">Loading</span>
+        <div class="shimmer skeleton-row w-50" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row w-75" aria-hidden="true"></div>
+    </div>
+    <div id="hcm-request-head" class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4 d-none">
+        <div class="min-w-0">
+            <h5 class="mb-0 text-break" data-field="fullName"></h5>
+        </div>
+        <span class="badge" data-field="requestStatus"></span>
+    </div>
+    <div class="row g-4">
+        <div class="col-12 col-lg-4 order-lg-last">
+                <section class="card backbone-preview-section mb-4 d-none" id="hcm-request-actions">
+                    <div class="card-body p-4">
+                        <h6 class="card-section-title mb-1"><i class="bx bx-pointer" aria-hidden="true"></i>RequestActions</h6>
+                        <div class="card-section-desc mb-4">RequestActionsText</div>
+                        <input name="__RequestVerificationToken" type="hidden" value="token-1" />
+                        <div class="d-grid"><button type="button" class="btn btn-label-danger" id="hcm-request-cancel"><i class="bx bx-x-circle me-2" aria-hidden="true"></i>CancelDraft</button></div>
+                    </div>
+                </section>
+            <div id="hcm-request-side" class="d-none">
+                    <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-id-card" aria-hidden="true"></i>RecordSummary</h6>
+                        <div class="card-section-desc">RecordSummaryRequestText</div>
+                </div>
+                        <span class="badge bg-label-secondary" id="hcm-request-summaryStatus"></span>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-request-summaryNumber">
+    <i class="bx bx-hash" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">EmployeeNumber</div>
+        <div class="backbone-preview-value"><span id="hcm-request-summaryNumber">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-request-summarySubmitted">
+    <i class="bx bx-send" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">SubmittedDate</div>
+        <div class="backbone-preview-value"><span id="hcm-request-summarySubmitted">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-request-summaryDecision">
+    <i class="bx bx-group" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">SimilarPersonDecision</div>
+        <div class="backbone-preview-value"><span id="hcm-request-summaryDecision">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+<section class="card backbone-preview-section mb-4">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx bx-group" aria-hidden="true"></i>People</h6>
+        <div class="card-section-desc mb-4">PeopleText</div>
+        <p class="text-body-secondary mb-3 d-none" data-people-note></p>
+        <ul class="list-unstyled d-flex flex-column gap-3 mb-0" data-people></ul>
+    </div>
+</section>
+            </div>
+        </div>
+        <div class="col-12 col-lg-8">
+            <div id="hcm-request-content" class="d-none">
+                    <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-buildings" aria-hidden="true"></i>StepIdentity</h6>
+                        <div class="card-section-desc">SummaryPersonText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-request-legalEntity">
+    <i class="bx bx-buildings" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">LegalEntity</div>
+        <div class="backbone-preview-value"><span id="hcm-request-legalEntity">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-request-startDate">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">StartDate</div>
+        <div class="backbone-preview-value"><span id="hcm-request-startDate">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-request-workerType">
+    <i class="bx bx-id-card" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">WorkerType</div>
+        <div class="backbone-preview-value"><span id="hcm-request-workerType">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-request-fullName">
+    <i class="bx bx-user" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">FullName</div>
+        <div class="backbone-preview-value"><span id="hcm-request-fullName">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-request-dateOfBirth">
+    <i class="bx bx-cake" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">DateOfBirth</div>
+        <div class="backbone-preview-value"><span id="hcm-request-dateOfBirth">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-request-workEmail">
+    <i class="bx bx-envelope" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">WorkEmail</div>
+        <div class="backbone-preview-value"><span id="hcm-request-workEmail">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+                    <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-briefcase" aria-hidden="true"></i>StepPlacement</h6>
+                        <div class="card-section-desc">SummaryJobText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-request-organizationUnit">
+    <i class="bx bx-sitemap" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">OrganizationUnit</div>
+        <div class="backbone-preview-value"><span id="hcm-request-organizationUnit">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-request-position">
+    <i class="bx bx-briefcase" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Position</div>
+        <div class="backbone-preview-value"><span id="hcm-request-position">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-request-manager">
+    <i class="bx bx-user-check" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Manager</div>
+        <div class="backbone-preview-value"><span id="hcm-request-manager">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-request-contractType">
+    <i class="bx bx-file" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">ContractType</div>
+        <div class="backbone-preview-value"><span id="hcm-request-contractType">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-request-contractEndDate">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">ContractEndDate</div>
+        <div class="backbone-preview-value"><span id="hcm-request-contractEndDate">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-request-workMode">
+    <i class="bx bx-time" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">WorkMode</div>
+        <div class="backbone-preview-value"><span id="hcm-request-workMode">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+                    <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-envelope" aria-hidden="true"></i>StepContact</h6>
+                        <div class="card-section-desc">SummaryContactText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-request-personalEmail">
+    <i class="bx bx-envelope" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">PersonalEmail</div>
+        <div class="backbone-preview-value"><span id="hcm-request-personalEmail">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-request-mobilePhone">
+    <i class="bx bx-phone" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">MobilePhone</div>
+        <div class="backbone-preview-value"><span id="hcm-request-mobilePhone">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+                    <section class="card backbone-preview-section mb-4" id="hcm-request-history">
+                        <div class="card-body p-4">
+                            <h6 class="card-section-title mb-1"><i class="bx bx-history" aria-hidden="true"></i>TabHistory</h6>
+                            <div class="card-section-desc mb-4">HistoryText</div>
+<div data-history>
+    <div class="alert alert-danger d-none" data-history-error role="alert"></div>
+    <div class="d-none" data-history-loading role="status">
+        <span class="visually-hidden">Loading</span>
+        <div class="shimmer skeleton-row w-50" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row w-75" aria-hidden="true"></div>
+    </div>
+    <div class="text-muted d-none" data-history-empty>HistoryEmpty</div>
+    <ul class="list-unstyled mb-0" data-history-list></ul>
+    <button type="button" class="btn btn-sm btn-label-secondary d-none" data-history-more>HistoryMore</button>
+</div>
+                        </div>
+                    </section>
+            </div>
+        </div>
+    </div>
+</div>

@@ -18,13 +18,12 @@
   <data name="ErrorServer" xml:space="preserve"><value>Algo salió mal. Inténtelo de nuevo.</value></data>
   <data name="ErrorUnauthorized" xml:space="preserve"><value>Su sesión ha terminado. Vuelva a iniciar sesión.</value></data>
   <data name="ErrorUnavailable" xml:space="preserve"><value>El servicio no está disponible en este momento. Inténtelo más tarde.</value></data>
-  <data name="FilteredEmptyState" xml:space="preserve"><value>Ningún registro coincide con la búsqueda o los filtros.</value></data>
+  <data name="FilteredEmptyState" xml:space="preserve"><value>No se encontraron resultados</value></data>
   <data name="FullName" xml:space="preserve"><value>Nombre completo</value></data>
   <data name="Manager" xml:space="preserve"><value>Responsable</value></data>
-  <data name="NameForbidden" xml:space="preserve"><value>Sin permiso para ver el nombre</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>No encontrado</value></data>
   <data name="NameRemoved" xml:space="preserve"><value>Eliminado</value></data>
-  <data name="NameUnavailable" xml:space="preserve"><value>No se pudo leer el nombre</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>No se pudo leer</value></data>
   <data name="NumberOnApproval" xml:space="preserve"><value>Se asigna al aprobar</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Unidad</value></data>
   <data name="PageDescription" xml:space="preserve"><value>Empleados y solicitudes de incorporación abiertas</value></data>
@@ -36,7 +35,6 @@
   <data name="StatusDraft" xml:space="preserve"><value>Borrador</value></data>
   <data name="StatusPendingApproval" xml:space="preserve"><value>Pendiente de aprobación</value></data>
   <data name="StatusPendingStart" xml:space="preserve"><value>Pendiente de inicio</value></data>
-  <data name="UnitFilterForbidden" xml:space="preserve"><value>Para filtrar por unidad se necesita este permiso: platform.organization-units.read</value></data>
   <data name="UnitFilterUnavailable" xml:space="preserve"><value>No se pudo leer la lista de unidades.</value></data>
   <data name="UnnamedDraft" xml:space="preserve"><value>Borrador sin nombre</value></data>
   <data name="ViewAll" xml:space="preserve"><value>Todos</value></data>
@@ -49,4 +47,6 @@
   <data name="NoManager" xml:space="preserve"><value>Sin responsable</value></data>
   <data name="NewEmployee" xml:space="preserve"><value>Nuevo empleado</value></data>
   <data name="EditDraft" xml:space="preserve"><value>Editar borrador</value></data>
+  <data name="LegalEntity" xml:space="preserve"><value>Empresa</value></data>
+  <data name="Account" xml:space="preserve"><value>Cuenta</value></data>
 </root>
