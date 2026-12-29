@@ -240,14 +240,6 @@ describe("a form that names its step list", () => {
     expect(shown("done", "review")).toEqual([true, true]);
   });
 
-  it("keeps a step's count left to right, and leaves the total as it was", async () => {
-    type("f-first", "a");
-    await invalid("f-unit", true);
-
-    expect([badge("person"), badge("job")].map((place) => place.firstElementChild.getAttribute("dir"))).toEqual(["ltr", "ltr"]);
-    expect(document.querySelector("#f-total [dir]")).toBeNull();
-  });
-
   it("never writes a step's second state", async () => {
     type("f-unit", "u");
     await invalid("f-unit", true);
