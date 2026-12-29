@@ -292,7 +292,13 @@
     const toast = (key, kind) => window.showToast?.(t(key), kind);
 
     // The code first, then the status. A 409 alone does not say the draft changed: that depends on what was being done.
+    // A read is not a request of the reader's own: a general failure of it is said with the shared sentence.
     const errorKey = (result, context) => {
+        const key = keyOfRefusal(result, context);
+        return context === 'load' && key === 'RequestFailed' ? 'ErrorOccurred' : key;
+    };
+
+    const keyOfRefusal = (result, context) => {
         const conflict = () => {
             if (context === 'save') return 'DraftChangedReload';
             if (context === 'decision' && Array.isArray(result.data?.candidates)) return 'SimilarPersonListChanged';

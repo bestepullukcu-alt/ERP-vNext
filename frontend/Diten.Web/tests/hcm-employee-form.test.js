@@ -33,7 +33,7 @@ const resx = (language) => {
 const words = resx("tr");
 /* The words the page takes from the shared resource. */
 const sharedWords = Object.fromEntries([...read("Resources", "SharedResource.tr.resx")
-  .matchAll(/<data name="(BackToList|Loading|SelectPlaceholder|NoViewPermission|AskManagerForPermission)"[^>]*>\s*<value>([\s\S]*?)<\/value>/g)]
+  .matchAll(/<data name="(BackToList|Loading|SelectPlaceholder|NoViewPermission|AskManagerForPermission|ErrorOccurred)"[^>]*>\s*<value>([\s\S]*?)<\/value>/g)]
   .map(([, key, text]) => [key, text]));
 
 const until = async (predicate, ms = 4000) => {
@@ -116,7 +116,8 @@ const mount = async (server, { draftId = "", canReadCompanies = true, swal, lang
   window.L10n = {
     ...words, Select: sharedWords.SelectPlaceholder, BackToList: sharedWords.BackToList, Loading: sharedWords.Loading,
     RequiredProgressText: "{0} / {1}", ValidationErrorsText: "{0}",
-    NoViewPermission: sharedWords.NoViewPermission, AskManagerForPermission: sharedWords.AskManagerForPermission
+    NoViewPermission: sharedWords.NoViewPermission, AskManagerForPermission: sharedWords.AskManagerForPermission,
+    ErrorOccurred: sharedWords.ErrorOccurred
   };
   window.showToast = vi.fn();
   window.BackboneShell = { handOverToast: vi.fn() };
@@ -754,6 +755,17 @@ describe("hiring form", () => {
     expect(shownBox("plannedStartDate").disabled).toBe(false);
     // A phone would otherwise put its own date input in the field's place, with its own writing.
     expect(control("dateOfBirth")._flatpickr.config.disableMobile).toBe(true);
+  });
+
+  /* A failed reading is not a request the reader made: the shared sentence says it. */
+  it.each([[`/drafts/api/${ID}`], [`/drafts/api/${ID}/check`]])("says the shared sentence when reading %s fails", async (address) => {
+    const server = service({ draft: { ...FULL }, answers: (method, url) => (url.endsWith(address) ? failed(500, "HCM_UNEXPECTED") : null) });
+    await mount(server, { draftId: ID });
+    if (address.endsWith("/check")) await stepTo("review");
+
+    await until(() => messageKey() === "ErrorOccurred");
+    expect(document.querySelector("#hcm-form-message [data-message]").textContent).toBe(sharedWords.ErrorOccurred);
+    expect(read("Views", "HCM", "Employees", "_FormL10n.cshtml")).toContain('ErrorOccurred = SharedLocalizer["ErrorOccurred"].Value');
   });
 
   it("answers a reply that cannot be read with a message and nothing else", async () => {
@@ -2145,7 +2157,7 @@ describe("hiring form: its steps, its warnings and its cancellation (DL-10)", ()
   it("has the two permission sentences in all seven languages and gives the page every text picked by state", () => {
     for (const language of languages) {
       const shared = read("Resources", `SharedResource.${language}.resx`);
-      for (const key of ["NoViewPermission", "AskManagerForPermission"]) {
+      for (const key of ["NoViewPermission", "AskManagerForPermission", "ErrorOccurred"]) {
         expect([language, new RegExp(`<data name="${key}"[^>]*>\\s*<value>[^<]+</value>`).test(shared)]).toEqual([language, true]);
       }
     }
