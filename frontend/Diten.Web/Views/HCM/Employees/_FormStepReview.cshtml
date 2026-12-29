@@ -61,7 +61,9 @@
 
     <div class="card mb-4 d-none" data-review="status">
         <div class="card-body p-4">
-            <div class="alert d-none" id="hcm-check-result" role="status" aria-live="polite"></div>
+            <div class="alert mb-2 d-none" id="hcm-check-result" role="status" aria-live="polite"></div>
+            @* Stands while sending for approval is not built: DL-4 removes this line and its key. *@
+            <p class="small text-body-secondary mb-3" data-review="send-later">@Localizer["SendForApprovalLater"]</p>
             <div class="alert alert-warning d-none" data-review="decision">@Localizer["DecisionAwaited"]</div>
             <div class="alert alert-warning d-none" data-review="search" aria-live="polite"></div>
             <p class="small text-body-secondary mb-3 d-none" data-review="birth-rules">@Localizer["BirthDateRulesHidden"]</p>

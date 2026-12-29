@@ -307,6 +307,21 @@ describe("hiring form", () => {
     expect(shown('#hcm-form-actions [data-action="cancel-draft"]')).toBe(true);
   });
 
+  it.each([[true, "ReviewReady"], [false, "ReviewNotReady"]])(
+    "says under the result (ready: %s) that the draft can be saved and sending for approval comes later", async (isReady, result) => {
+      await mount(service({ draft: { ...FULL }, answers: (method, url) => (url.endsWith("/check") ? ok({ ...ready, ready: isReady }) : null) }),
+        { draftId: ID });
+      await click("#hcm-step-review-trigger");
+      await until(() => document.getElementById("hcm-check-result").textContent === words[result]);
+
+      const line = document.querySelector('[data-review="status"] #hcm-check-result + [data-review="send-later"]');
+      expect(line.textContent.trim()).toBe("SendForApprovalLater");
+      for (let at = line; at && at.id !== "hcm-employee-form-page"; at = at.parentElement) {
+        expect([at.classList.contains("d-none"), at.hidden]).toEqual([false, false]);
+      }
+      for (const language of languages) expect(resx(language).SendForApprovalLater, language).toMatch(/\S/);
+    });
+
   it("saves before the last step only when something changed, and keeps the check result apart from the save message", async () => {
     const server = service({ draft: { ...FULL } });
     await mount(server, { draftId: ID });
@@ -1223,6 +1238,10 @@ describe("hiring form", () => {
     await mount(server, { draftId: ID, swal: async () => ({ isConfirmed: true, value: "Okunamıyor" }) });
     expect(shown("#hcm-form-unreadable")).toBe(true);
     expect(shown("#hcmEmployeeForm")).toBe(false);
+    // Nothing of the review is offered either: the line about saving stands only inside the form that is put away.
+    const sendLater = [...document.querySelectorAll('[data-review="send-later"]')];
+    expect(sendLater).toHaveLength(1);
+    expect(sendLater[0].closest("#hcmEmployeeForm")).not.toBeNull();
     await click('#hcm-form-unreadable [data-action="cancel-draft"]');
     await until(() => navigated.length === 1);
     expect(sent.headers["If-Match"]).toBe("\"7\"");
