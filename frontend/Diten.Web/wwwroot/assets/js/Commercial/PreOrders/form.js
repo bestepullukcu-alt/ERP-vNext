@@ -27,7 +27,7 @@ const PreOrderForm = (function () {
     const endpoint = '/Commercial/PreOrders/api';
     const flag = (name) => !!root && root.getAttribute('data-' + name) === 'true';
 
-    const S = { order: null, context: null, preview: null, lines: [], pharmacy: null, depot: null, dirty: false, busy: false, seq: 0, previewToken: 0, previewTimer: null, signReason: '' };
+    const S = { order: null, context: null, preview: null, lines: [], pharmacy: null, depot: null, dirty: false, busy: false, seq: 0, previewToken: 0, previewTimer: null, wasSigned: false, signReason: '', reread: false };
 
     const isPriced = () => {
         if (S.order && S.order.status !== 'draft') return S.order.priceMode === 'priced';
@@ -331,6 +331,7 @@ const PreOrderForm = (function () {
 
     const fill = (order) => {
         S.order = order;
+        S.wasSigned = !!order.signature;
         S.pharmacy = order.pharmacy && order.pharmacy.accountId ? { id: order.pharmacy.accountId, text: order.pharmacy.name } : null;
         S.depot = order.depot && order.depot.accountId ? { id: order.depot.accountId, text: order.depot.name } : null;
         S.lines = (order.lines || []).map((l) => ({ key: newKey(), skuId: l.skuId, skuText: (l.sku || {}).name || (l.sku || {}).code || l.skuId, sku: l.sku || null, quantity: l.quantity, mf: C.mfText(l.mf), discount: l.discountPct == null ? '' : String(l.discountPct) }));
@@ -347,17 +348,42 @@ const PreOrderForm = (function () {
         }
     };
 
+    const sellerOf = (order) => (order && order.distributor && order.distributor.accountId) || null;
+
+    /**
+     * The draft the CRM changed under this page, read before anything else goes to the CRM (nothing to read: true). When it cannot
+     * be read the page stays unsigned and the next save or signature asks again. What was typed or drawn since stays: the CRM's own
+     * change is one version, and only that one is taken over unseen — anything more is the usual conflict at the save.
+     */
+    const readAgain = async () => {
+        if (!S.reread) return true;
+        const r = await U.request('GET', endpoint + '/orders/' + encodeURIComponent(S.order.id));
+        const order = U.data(r);
+        if (!order) { alertBox((S.signReason + ' ' + U.errorText(r)).trim()); return false; }
+        S.reread = false;
+        alertBox('');
+        if (!S.dirty) { fill(order); } else if (order.version === S.order.version + 1) { S.order = order; }
+        return true;
+    };
+
     const save = async (quiet) => {
         const problem = C.inputProblem(S.lines, isPriced());
         if (problem) { alertBox(L()[problem] || ''); return false; }
         S.busy = true; drawSend();
+        if (!(await readAgain())) { S.busy = false; drawSend(); return false; }
+        const sellerBefore = sellerOf(S.order);
         const r = S.order
             ? await U.request('PUT', endpoint + '/orders/' + encodeURIComponent(S.order.id), input())
             : await U.request('POST', endpoint + '/orders', input());
         S.busy = false;
         if (!r.ok) { alertBox(U.errorText(r)); drawSend(); return false; }
+        // MOD-0168-FU02: another distributor sells now. Whatever was signed or drawn was given for the one before, so it goes in every
+        // case — also a drawing not saved yet, which the CRM cannot see. A draft nobody signed or drew on only gets its new seller.
+        const resold = sellerBefore !== null && sellerBefore !== sellerOf(U.data(r));
+        if (resold && (S.wasSigned || !pad.empty || signerName())) { S.signReason = L().SignAgainDistributor || ''; }
         alertBox('');
         fill(U.data(r));
+        if (resold) { voidSignature(); }
         if (!quiet) { U.toast(L().DraftSaved, 'success'); }
         schedulePreview();
         return true;
@@ -384,8 +410,12 @@ const PreOrderForm = (function () {
     const signerName = () => byId('po-signer').value.trim();
     const sign = async () => {
         if (S.busy || pad.empty || !signerName()) return;
+        S.busy = true; syncPad();
+        const read = await readAgain();
+        S.busy = false; syncPad();
+        if (!read) return;
         if ((!S.order || S.dirty) && !(await save(true))) return;
-        if (pad.empty || !signerName()) return; // changed again while the draft was being saved
+        if (pad.empty || !signerName()) return; // cleared while the draft was being saved: another distributor, or the rep changed something
         S.busy = true; syncPad();
         const image = byId('po-sign-canvas').toDataURL('image/png');
         const r = await U.request('POST', endpoint + '/orders/' + encodeURIComponent(S.order.id) + '/signature', { signerName: signerName(), imageBase64: image, mediaType: 'image/png', expectedVersion: S.order.version });
@@ -400,18 +430,15 @@ const PreOrderForm = (function () {
 
     /**
      * MOD-0168-FU02 (AC-42) — the depot's distributor changed after the pharmacist signed: the CRM took the signature off the
-     * draft and saved it, so this page's version is old. The draft is read again, the pad opens empty and the reason stays
-     * until a new signature is saved.
+     * draft and saved it, so this page's version is old. The pad opens empty at once, the draft is read again and the reason
+     * stays until a new signature is saved.
      */
     const signAgain = async () => {
-        const r = await U.request('GET', endpoint + '/orders/' + encodeURIComponent(S.order.id));
-        const order = U.data(r);
-        if (!order) { alertBox(U.errorText(r)); return; }
         S.signReason = L().SignAgainDistributor || '';
-        fill(order);
-        byId('po-signer').value = '';
-        pad.clear();
+        S.reread = true;
+        voidSignature();
         alertBox('');
+        await readAgain();
         schedulePreview();
     };
 
@@ -434,6 +461,7 @@ const PreOrderForm = (function () {
     const discard = () => {
         if (!S.order) return;
         U.confirm(L().DiscardDraft, L().DiscardConfirm, L().DiscardDraft, 'danger', async () => {
+            if (!(await readAgain())) return;
             const r = await U.request('POST', endpoint + '/orders/' + encodeURIComponent(S.order.id) + '/discard', { expectedVersion: S.order.version });
             if (!r.ok) { alertBox(U.errorText(r)); return; }
             window.location.href = '/Commercial/PreOrders';

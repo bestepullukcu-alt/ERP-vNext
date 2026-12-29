@@ -171,7 +171,16 @@ public sealed class PreOrderFu02DistributorMongoTests : PreOrderTestBase
         var before = await Raw.Find(new BsonDocument()).Sort("{_id:1}").ToListAsync();
         Assert.True(before.Single(d => d["_id"] == pending.Id.ToString("D")).Contains("Distributor"));
 
-        Assert.Contains("KURU", Rollback(apply: false));
+        var dry = Rollback(apply: false);
+        Assert.Contains("KURU", dry);
+        Assert.Contains($"veritabanı: {_mongo.Db.DatabaseNamespace.DatabaseName} · toplam ön sipariş: 3", dry);
+        foreach (var wrong in new[] { "yes", "1", "YES " })
+        {
+            var (exit, _, error) = MongoScript.Run(_mongo.Db, "mod0168-fu02-rollback.js", ("FU02_APPLY", wrong));
+            Assert.True(exit != 0, wrong);
+            Assert.Contains("FU02_APPLY", error);
+        }
+
         Assert.Equal(before, await Raw.Find(new BsonDocument()).Sort("{_id:1}").ToListAsync());
 
         var output = Rollback(apply: true);
@@ -191,5 +200,18 @@ public sealed class PreOrderFu02DistributorMongoTests : PreOrderTestBase
         Assert.Equal(before, after);
         Assert.Contains("kalan yeni alan: 0", Rollback(apply: true));                 // a second run changes nothing
         Assert.Equal(PreOrderStatuses.PendingApproval, (await Stored(pending.Id)).Status);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("YES")]
+    public void AC35_the_rollback_script_stops_in_a_database_without_orders_and_names_it(string apply)
+    {
+        var (exit, output, error) = MongoScript.Run(_mongo.Db, "mod0168-fu02-rollback.js", ("FU02_APPLY", apply));
+
+        Assert.True(exit != 0, output);
+        Assert.Contains($"veritabanı: {_mongo.Db.DatabaseNamespace.DatabaseName} · toplam ön sipariş: 0", output);
+        Assert.Contains("DUR", error);
+        Assert.DoesNotContain("kalan yeni alan", output);
     }
 }

@@ -25,7 +25,7 @@ public sealed class PreOrderFormSignatureWebTests
         Assert.Equal((Reason, "", "drawing:", 7), (Text(after, "alert"), Text(after, "signer"), Text(after, "drawing"), after.GetProperty("version").GetInt32()));
         Assert.Equal((true, true, false, false, false), (Flag(after, "alertVisible"), Flag(after, "padOpen"), Flag(after, "signedShown"), Flag(after, "saveOpen"), Flag(after, "sendOpen")));
 
-        Assert.True(r.GetProperty("previews").GetInt32() > 0);                                          // F-30: the preview answered and the reason is still there
+        Assert.Equal(new[] { "POST /orders/o1/submit", "GET /orders/o1", "POST /preview" }, Texts(r, "calls")); // F-30: the preview is asked again and the reason is still there
         Assert.Equal((Reason, true), (Text(r.GetProperty("later"), "alert"), Flag(r, "later", "alertVisible")));
         Assert.False(Flag(r, "emptySaved"));                                                            // no empty drawing is ever sent
 
@@ -48,6 +48,8 @@ public sealed class PreOrderFormSignatureWebTests
     [Theory]
     [InlineData("depot")]
     [InlineData("line")]
+    [InlineData("pharmacy")]
+    [InlineData("product")]
     public void F3_on_a_signed_draft_a_change_drops_the_old_drawing_at_once_and_a_new_signature_is_saved_in_one_go(string what)
     {
         var r = Run($"changed('{what}')");
@@ -74,6 +76,95 @@ public sealed class PreOrderFormSignatureWebTests
         var drawing = r.GetProperty("drawing");
         Assert.Equal(("Signer", "drawing:4", true), (Text(drawing, "signer"), Text(drawing, "drawing"), Flag(drawing, "saveOpen")));
     }
+
+    [Fact]
+    public void F5_a_removed_line_drops_the_old_drawing_too()
+    {
+        var after = Run("removed()");
+
+        Assert.Equal(("", "drawing:"), (Text(after, "signer"), Text(after, "drawing")));
+        Assert.Equal((true, false, false), (Flag(after, "padOpen"), Flag(after, "saveOpen"), Flag(after, "sendOpen")));
+    }
+
+    [Theory]
+    [InlineData("note")]
+    [InlineData("sign")]
+    [InlineData("draft")]
+    [InlineData("depot")]
+    public void F6_a_save_that_finds_another_distributor_drops_the_drawing_signs_nothing_and_says_why_until_a_new_signature(string how)
+    {
+        var r = Run($"resold('{how}')");
+
+        Assert.True(Flag(r, "before", "saveOpen"));                                                     // a drawing and a name are on the page
+        var after = r.GetProperty("after");
+        Assert.Equal((Reason, "", "drawing:", 7), (Text(after, "alert"), Text(after, "signer"), Text(after, "drawing"), after.GetProperty("version").GetInt32()));
+        Assert.Equal((true, false, false, false), (Flag(after, "padOpen"), Flag(after, "signedShown"), Flag(after, "saveOpen"), Flag(after, "sendOpen")));
+        Assert.Equal((0, null), (r.GetProperty("sentEarly").GetInt32(), Text(after, "signedBy")));
+        Assert.Equal((false, "Second Signer", true), (Flag(r, "end", "alertVisible"), Text(r.GetProperty("end"), "signedBy"), Flag(r, "end", "sendOpen")));
+        Assert.Equal("pending_approval", Text(r, "status"));
+    }
+
+    [Fact]
+    public void F7_under_the_same_distributor_a_drawing_made_after_the_change_survives_the_save_and_an_unsigned_draft_shows_no_reason()
+    {
+        var r = Run("kept()");
+
+        var saved = r.GetProperty("saved");
+        Assert.Equal(("New Signer", "drawing:9", 6), (Text(saved, "signer"), Text(saved, "drawing"), saved.GetProperty("version").GetInt32()));
+        Assert.Equal((false, true, true), (Flag(saved, "alertVisible"), Flag(saved, "padOpen"), Flag(saved, "saveOpen")));
+        Assert.Equal("New Signer", Text(r.GetProperty("end"), "signedBy"));
+        Assert.Equal((false, 6), (Flag(r, "unsigned", "alertVisible"), r.GetProperty("unsigned").GetProperty("version").GetInt32()));
+    }
+
+    [Fact]
+    public void F8_sign_again_opens_an_empty_pad()
+    {
+        var after = Run("resign()");
+
+        Assert.Equal((true, "drawing:", false), (Flag(after, "padOpen"), Text(after, "drawing"), Flag(after, "saveOpen")));
+    }
+
+    [Fact]
+    public void F9_another_422_keeps_the_signature_and_is_told_in_its_own_words()
+    {
+        var r = Run("otherError()");
+
+        var after = r.GetProperty("after");
+        Assert.Equal(("generic", true, true), (Text(after, "alert"), Flag(after, "signedShown"), Flag(after, "sendOpen")));
+        Assert.Equal(1, r.GetProperty("reads").GetInt32());
+    }
+
+    [Theory]
+    [InlineData("sign")]
+    [InlineData("typed")]
+    [InlineData("overtaken")]
+    public void F10_a_draft_that_cannot_be_read_after_the_refusal_is_unsigned_and_closed_and_the_next_attempt_reads_first(string how)
+    {
+        var r = Run($"unread('{how}')");
+
+        var after = r.GetProperty("after");
+        Assert.Equal((Reason + " unavailable", "", "drawing:"), (Text(after, "alert"), Text(after, "signer"), Text(after, "drawing")));
+        Assert.Equal((true, false, false), (Flag(after, "padOpen"), Flag(after, "signedShown"), Flag(after, "sendOpen")));
+        Assert.Equal(Reason, Text(r.GetProperty("later"), "alert"));
+
+        Assert.Equal(new[] { "GET /orders/o1" }, Texts(r, "again"));                                    // nothing is written with the old version
+        var still = r.GetProperty("stillUnread");
+        Assert.Equal((Reason + " unavailable", "Second Signer", "drawing:7", false), (Text(still, "alert"), Text(still, "signer"), Text(still, "drawing"), Flag(still, "sendOpen")));
+
+        if (how == "overtaken")                                                                         // somebody else's save is not written over
+        {
+            Assert.Equal(("generic", 8), (Text(r.GetProperty("saved"), "alert"), r.GetProperty("saved").GetProperty("version").GetInt32()));
+            Assert.Equal(("Somebody else", "Typed meanwhile"), (Text(r, "note"), Text(r, "typed")));
+            return;
+        }
+
+        Assert.Equal(how == "sign" ? ["GET /orders/o1", "POST /orders/o1/signature"] : new[] { "GET /orders/o1", "PUT /orders/o1", "POST /orders/o1/signature" }, Texts(r, "signedBy"));
+        Assert.Equal(("Second Signer", "drawing:7"), (Text(r.GetProperty("signature"), "signerName"), Text(r.GetProperty("signature"), "imageBase64")));
+        Assert.Equal((false, "Second Signer", true), (Flag(r, "end", "alertVisible"), Text(r.GetProperty("end"), "signedBy"), Flag(r, "end", "sendOpen")));
+        Assert.Equal((how == "sign" ? null : "Typed meanwhile", "pending_approval"), (Text(r, "note"), Text(r, "status")));
+    }
+
+    private static string?[] Texts(JsonElement e, string name) => e.GetProperty(name).EnumerateArray().Select(x => x.GetString()).ToArray();
 
     private static string? Text(JsonElement e, string name) => e.GetProperty(name).GetString();
 

@@ -10,7 +10,7 @@ describe('pre-order form: the signature after a change', () => {
         expect(r.start).toMatchObject({ sendOpen: true, signedBy: 'First Signer', version: 6 });
         expect(r.reads).toBe(2);                                    // the page's first read and the one after the refusal
         expect(r.after).toMatchObject({ alert: REASON, alertVisible: true, padOpen: true, signedShown: false, signer: '', drawing: 'drawing:', saveOpen: false, sendOpen: false, version: 7 });
-        expect(r.previews).toBeGreaterThan(0);
+        expect(r.calls).toEqual(['POST /orders/o1/submit', 'GET /orders/o1', 'POST /preview']);
         expect(r.later.alert).toBe(REASON);
         expect(r.emptySaved).toBe(false);
         expect(r.signed).toBe(true);
@@ -28,7 +28,7 @@ describe('pre-order form: the signature after a change', () => {
         expect(r.after.alert).toBe(REASON);
     });
 
-    test.each(['depot', 'line'])('signed draft, the %s changes: the old drawing is gone at once and the new one is saved in one go', async (what) => {
+    test.each(['depot', 'line', 'pharmacy', 'product'])('signed draft, the %s changes: the old drawing is gone at once and the new one is saved in one go', async (what) => {
         const r = await scenarios.changed(what);
         expect(r.start).toMatchObject({ padOpen: false, signedShown: true });
         expect(r.after).toMatchObject({ padOpen: true, signedShown: false, signer: '', drawing: 'drawing:', saveOpen: false });
@@ -36,6 +36,54 @@ describe('pre-order form: the signature after a change', () => {
         expect(r.saves).toBe(1);
         expect(r.signature).toMatchObject({ signerName: 'New Signer', imageBase64: 'drawing:9', expectedVersion: 6 });
         expect(r.end).toMatchObject({ signedBy: 'New Signer', version: 7, sendOpen: true });
+        expect(r.status).toBe('pending_approval');
+    });
+
+    test('a removed line drops the old drawing too', async () => {
+        expect(await scenarios.removed()).toMatchObject({ padOpen: true, signer: '', drawing: 'drawing:', saveOpen: false, sendOpen: false });
+    });
+
+    test.each(['note', 'sign', 'draft', 'depot'])('a save that finds another distributor (%s): the drawing is gone, nothing is signed, the reason stays until a new signature', async (how) => {
+        const r = await scenarios.resold(how);
+        expect(r.before.saveOpen).toBe(true);
+        expect(r.after).toMatchObject({ alert: REASON, padOpen: true, signedShown: false, signer: '', drawing: 'drawing:', saveOpen: false, sendOpen: false, version: 7, signedBy: null });
+        expect(r.sentEarly).toBe(0);
+        expect(r.end).toMatchObject({ alertVisible: false, signedBy: 'Second Signer', sendOpen: true });
+        expect(r.status).toBe('pending_approval');
+    });
+
+    test('the same distributor: a drawing made after the change survives "save draft"; an unsigned draft shows no reason', async () => {
+        const r = await scenarios.kept();
+        expect(r.saved).toMatchObject({ alertVisible: false, padOpen: true, signer: 'New Signer', drawing: 'drawing:9', saveOpen: true, version: 6 });
+        expect(r.end).toMatchObject({ signedBy: 'New Signer', version: 7 });
+        expect(r.unsigned).toMatchObject({ alertVisible: false, version: 6 });
+    });
+
+    test('"sign again" opens an empty pad', async () => {
+        expect(await scenarios.resign()).toMatchObject({ padOpen: true, drawing: 'drawing:', saveOpen: false });
+    });
+
+    test('another 422 keeps the signature and is told in its own words', async () => {
+        const r = await scenarios.otherError();
+        expect(r.after).toMatchObject({ alert: 'generic', signedShown: true, sendOpen: true });
+        expect(r.reads).toBe(1);
+    });
+
+    test.each(['sign', 'typed', 'overtaken'])('the draft cannot be read after the 422 (%s): unsigned, the reason, closed; the next attempt reads first', async (how) => {
+        const r = await scenarios.unread(how);
+        expect(r.after).toMatchObject({ alert: REASON + ' unavailable', padOpen: true, signedShown: false, signer: '', drawing: 'drawing:', sendOpen: false });
+        expect(r.later.alert).toBe(REASON);
+        expect(r.again).toEqual(['GET /orders/o1']);
+        expect(r.stillUnread).toMatchObject({ alert: REASON + ' unavailable', signer: 'Second Signer', drawing: 'drawing:7', sendOpen: false });
+        if (how === 'overtaken') {
+            expect(r.saved).toMatchObject({ alert: 'generic', version: 8 });
+            expect([r.note, r.typed]).toEqual(['Somebody else', 'Typed meanwhile']);
+            return;
+        }
+        expect(r.signedBy).toEqual(how === 'sign' ? ['GET /orders/o1', 'POST /orders/o1/signature'] : ['GET /orders/o1', 'PUT /orders/o1', 'POST /orders/o1/signature']);
+        expect(r.signature).toMatchObject({ signerName: 'Second Signer', imageBase64: 'drawing:7' });
+        expect(r.end).toMatchObject({ alertVisible: false, signedBy: 'Second Signer', sendOpen: true });
+        expect(r.note).toBe(how === 'sign' ? null : 'Typed meanwhile');
         expect(r.status).toBe('pending_approval');
     });
 

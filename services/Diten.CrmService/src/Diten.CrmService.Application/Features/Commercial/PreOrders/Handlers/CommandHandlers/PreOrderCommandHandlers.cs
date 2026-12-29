@@ -34,10 +34,28 @@ public sealed class PreOrderParts
         _references = references;
     }
 
-    /// <summary>The pharmacy (tenant's account of type pharmacy) as a snapshot; 400 otherwise.</summary>
+    /// <summary>One account of the order; a store that does not answer is 503, never an exception and never "no such account".</summary>
+    private async Task<(Domain.Entities.Account? Account, Response<T>? Error)> AccountAsync<T>(Guid tenantId, Guid accountId, CancellationToken ct)
+    {
+        try
+        {
+            return (await _accounts.GetByIdAsync(tenantId, accountId, ct), null);
+        }
+        catch (Exception) when (!ct.IsCancellationRequested)
+        {
+            return (null, PreOrderResults.ContextUnavailable<T>("The account"));
+        }
+    }
+
+    /// <summary>The pharmacy (tenant's account of type pharmacy) as a snapshot; 400 otherwise, 503 when it cannot be read.</summary>
     public async Task<(PreOrderParty? Party, Response<T>? Error)> PharmacyAsync<T>(Guid tenantId, Guid accountId, CancellationToken ct)
     {
-        var account = await _accounts.GetByIdAsync(tenantId, accountId, ct);
+        var (account, unread) = await AccountAsync<T>(tenantId, accountId, ct);
+        if (unread is not null)
+        {
+            return (null, unread);
+        }
+
         return account is null || account.TenantId != tenantId || account.IsDeleted || !PreOrderAccountTypes.IsPharmacy(account.AccountType)
             ? (null, PreOrderResults.Fail<T>(PreOrderErrors.PharmacyInvalid, "The pharmacy is not a pharmacy account of this tenant.", 400))
             : (Party(account, await CityNameAsync(account.CityRef, ct)), null);
@@ -65,10 +83,15 @@ public sealed class PreOrderParts
         }
     }
 
-    /// <summary>The depot (a distributor / wholesaler account, K-W13) as a snapshot; 400 otherwise.</summary>
+    /// <summary>The depot (a distributor / wholesaler account, K-W13) as a snapshot; 400 otherwise, 503 when it cannot be read.</summary>
     public async Task<(PreOrderParty? Party, Response<T>? Error)> DepotAsync<T>(Guid tenantId, Guid accountId, CancellationToken ct)
     {
-        var account = await _accounts.GetByIdAsync(tenantId, accountId, ct);
+        var (account, unread) = await AccountAsync<T>(tenantId, accountId, ct);
+        if (unread is not null)
+        {
+            return (null, unread);
+        }
+
         return account is null || account.TenantId != tenantId || account.IsDeleted || !PreOrderAccountTypes.IsDepot(account.AccountType)
             ? (null, PreOrderResults.Fail<T>(PreOrderErrors.DepotInvalid, "The depot is not a distributor / wholesaler account of this tenant.", 400))
             : (Party(account), null);
@@ -418,10 +441,22 @@ public sealed class PreOrderCommandHandlers :
             return PreOrderResults.Fail<PreOrderDto>(problem.Code, problem.Message, 400);
         }
 
+        // MOD-0168-FU02: a draft from before FU02 gets its distributor with the signature — without it a later change of the seller
+        // could not be seen at the submission. Asked before the image is stored: an unread distributor is 503 and nothing is kept
+        PreOrderDistributor? filled = null;
+        if (order!.Depot is { } depot && order.Distributor is null)
+        {
+            (filled, var distributorError) = await _parts.DistributorAsync<PreOrderDto>(order.TenantId, depot.AccountId, ct);
+            if (distributorError is not null)
+            {
+                return distributorError;
+            }
+        }
+
         ContentArtifactStoreResult stored;
         try
         {
-            stored = await _evidence.StoreAsync(new VisitEvidenceStoreRequest(order!.Id, Guid.NewGuid(),
+            stored = await _evidence.StoreAsync(new VisitEvidenceStoreRequest(order.Id, Guid.NewGuid(),
                 mediaType == "image/png" ? "pre-order-signature.png" : "pre-order-signature.jpg", mediaType, image), ct);
         }
         catch (ContentArtifactStoreException ex)
@@ -431,6 +466,14 @@ public sealed class PreOrderCommandHandlers :
         }
 
         var expected = order.Version;
+        if (filled is not null)
+        {
+            var draftBefore = PreOrderChanges.DraftSnapshot.Of(order);
+            order.Distributor = filled;
+            PreOrderStateMachine.Append(order, PreOrderEventTypes.Updated, _c.CallerText, _c.Now,
+                PreOrderChanges.UpdatedPayload(draftBefore, PreOrderChanges.DraftSnapshot.Of(order)));
+        }
+
         order.Signature = new PreOrderSignature
         {
             BinaryRef = stored.ContentId, SignerName = PreOrderResults.Clean(request.Input!.SignerName)!, SignedAt = _c.Now, CapturedByUserId = _c.CallerId!.Value

@@ -414,6 +414,59 @@ public sealed class PreOrderFu02DistributorTests : PreOrderTestBase
     }
 
     [Fact]
+    public async Task AC34_a_draft_from_before_the_change_gets_its_distributor_with_the_signature_and_a_later_seller_is_seen()
+    {
+        var first = Account("Birinci");
+        var second = Account("İkinci");
+        var depot = Account("Depo", first.Id);
+        var draft = await Draft(input: Input(depot.Id));
+        W.Orders.Store.Single(o => o.Id == draft.Id).Distributor = null;               // a draft from before FU02, not signed yet
+        var sign = new CapturePreOrderSignatureCommand(draft.Id, new PreOrderSignatureInput("Ecz. Ali Veli", Png, "image/png", draft.Version));
+
+        W.Relationships.Down = true;
+        var unread = await W.Send(sign);
+        Assert.Equal((503, PreOrderErrors.ContextUnavailable), (unread.StatusCode, Code(unread)));
+        Assert.Equal((null, null, draft.Version), (W.Stored(draft.Id).Signature, W.Stored(draft.Id).Distributor, W.Stored(draft.Id).Version));
+        Assert.Empty(W.Evidence.Stored);                                               // the image is not kept either
+        W.Relationships.Down = false;
+
+        var signed = Ok(await W.Send(sign));
+        Assert.Equal((first.Id, "Birinci"), (signed.Distributor!.AccountId, signed.Distributor.Name));
+        var filled = signed.Events.Single(e => e.Type == PreOrderEventTypes.Updated).Payload;
+        Assert.Equal((2, null, first.Id.ToString("D")), (filled.Count, filled["distributor.old"], filled["distributor.new"]));
+
+        depot.ParentAccountId = second.Id;
+        var refused = await Submit(draft.Id);
+        Assert.Equal((422, PreOrderErrors.SignatureRequired), (refused.StatusCode, Code(refused)));
+        Assert.Equal((null, second.Id), (W.Stored(draft.Id).Signature, W.Stored(draft.Id).Distributor!.AccountId));
+    }
+
+    [Fact]
+    public async Task AC34_a_signature_without_a_depot_or_with_a_known_distributor_asks_nobody_who_sells()
+    {
+        var none = await Draft(input: Input() with { DepotAccountId = null });
+        var known = await Draft(input: Input(Account("Depo", Account("Ana").Id).Id));
+        W.Relationships.Down = true;
+
+        Assert.Null((await Sign(none.Id)).Distributor);
+        Assert.DoesNotContain((await Sign(known.Id)).Events, e => e.Type == PreOrderEventTypes.Updated);
+    }
+
+    [Fact]
+    public async Task AC3_the_submission_keeps_the_distributor_s_name_address_and_country_of_that_day()
+    {
+        var distributor = Account("Eski Unvan");
+        var signed = await Signed(Account("Depo", distributor.Id).Id);
+        (distributor.AccountName, distributor.AddressLine, distributor.CountryRef) = ("Yeni Unvan", "Yeni Cad. 9", "AZ");
+
+        var sent = Ok(await Submit(signed.Id));
+
+        Assert.Equal((distributor.Id, "Yeni Unvan", "Yeni Cad. 9", "AZ"),
+            (sent.Distributor!.AccountId, sent.Distributor.Name, sent.Distributor.Address, sent.Distributor.CountryCode));
+        Assert.Equal(Json(sent.Distributor), Json(W.Stored(signed.Id).Distributor));
+    }
+
+    [Fact]
     public async Task AC34_a_draft_somebody_saved_meanwhile_is_a_conflict_and_keeps_what_they_saved()
     {
         var depot = Account("Depo", Account("Birinci").Id);
