@@ -162,6 +162,17 @@ public sealed class PreOrderParts
             }, null);
     }
 
+    /// <summary>MOD-0156-FU03 §4.2 (S-X) — the main distributor of who sells (null = none): its rules are candidates after the seller's own.
+    /// Unreadable accounts or links are 503, never "no main distributor".</summary>
+    public async Task<(Guid? MainDistributorAccountId, Response<T>? Error)> MainDistributorAsync<T>(Guid tenantId, Guid distributorAccountId,
+        CancellationToken ct)
+    {
+        var resolution = await _sellers.ResolveCandidatesAsync(tenantId, distributorAccountId, ct);
+        return resolution.Seller.Outcome == SellerResolutionOutcome.Unavailable
+            ? (null, PreOrderResults.ContextUnavailable<T>("The distributor's main distributor"))
+            : (SellerCandidate.MainDistributorOf(resolution.Candidates), null);
+    }
+
     /// <summary>The same for a depot nobody checked in this request (context, preview, the signature of a draft from before FU02):
     /// the order's own depot check first — the rep's countries included (AC-41) — then its distributor.</summary>
     public async Task<(PreOrderDistributor? Distributor, Response<T>? Error)> DistributorOfDepotAsync<T>(Guid tenantId, Guid depotAccountId, PreOrderRepScope scope,
@@ -630,11 +641,18 @@ public sealed class PreOrderCommandHandlers :
             return linesError;
         }
 
+        var (mainDistributorId, mainError) = await _parts.MainDistributorAsync<PreOrderDto>(tenantId, distributor!.AccountId, ct);
+        if (mainError is not null)
+        {
+            return mainError;
+        }
+
         var settings = await _c.SettingsAsync(tenantId, ct);
         var tier = PreOrderContext.TierFor(settings, order.CountryCode);
         var today = _c.Today;
         var destination = PreOrderDestination.Of(pharmacy!.CountryCode);
-        var result = await _pricing.EvaluateAsync(tenantId, order.Seller.LegalEntityId, order.CountryCode, today, tier, fresh!, destination, ct);
+        var result = await _pricing.EvaluateAsync(tenantId, order.Seller.LegalEntityId, order.CountryCode, today, tier, fresh!, destination,
+            distributor.AccountId, mainDistributorId, ct);
         if (result.Mode != PricingModes.Priced && fresh!.Any(l => l.DiscountPct is not null))
         {
             return PreOrderResults.Fail<PreOrderDto>(PreOrderErrors.DiscountNotAllowed, "No price list is in force: remove the discounts.", 400);
@@ -674,7 +692,7 @@ public sealed class PreOrderCommandHandlers :
             new Dictionary<string, string?>
             {
                 ["outcome"] = result.Outcome, ["submission"] = order.SubmissionNo.ToString(),
-                [PreOrderChanges.Distributor] = distributor!.AccountId.ToString("D") // MOD-0168-FU02 §21
+                [PreOrderChanges.Distributor] = distributor.AccountId.ToString("D") // MOD-0168-FU02 §21
             });
 
         // D1: always → the manager; auto-within-limits → only a soft finding needs the manager

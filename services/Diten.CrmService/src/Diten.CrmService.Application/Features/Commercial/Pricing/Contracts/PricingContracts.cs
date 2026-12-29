@@ -50,7 +50,13 @@ public sealed record PriceListRef(Guid Id, int Version, string Name, string Kind
 /// <summary>MOD-0156-FU04 §4.3 — an account whose price list an order may use; built by <see cref="Sellers.SellerResolver"/>.</summary>
 /// <param name="DistributorAccountId">Who sells through the account TODAY: a list published for another distributor is not used.</param>
 /// <param name="Fallback">The main distributor: asked only when no other candidate ever had a started list.</param>
-public sealed record SellerCandidate(Guid AccountId, Guid DistributorAccountId, bool Fallback = false);
+public sealed record SellerCandidate(Guid AccountId, Guid DistributorAccountId, bool Fallback = false)
+{
+    /// <summary>MOD-0156-FU03 §4.2 — the main distributor whose rules come after the seller's own, as a rule names it: who sells through
+    /// the linked account. Null = none. No candidates mean nothing when the accounts could not be read: the caller looks at the outcome
+    /// first.</summary>
+    public static Guid? MainDistributorOf(IEnumerable<SellerCandidate> candidates) => candidates.FirstOrDefault(c => c.Fallback)?.DistributorAccountId;
+}
 
 public sealed record ResolvedPriceItem(Guid SkuId, decimal? UnitPrice, decimal? VatRate, bool Found);
 
@@ -76,10 +82,12 @@ public sealed record EvaluationLine(int LineNo, Guid SkuId, int Quantity, MfInpu
 /// because a country is merely missing from the request (a preview without a pharmacy, a trial without a country).</param>
 /// <param name="SellerCandidates">MOD-0156-FU04 — the accounts whose lists may price the order, in order. Null = our company's list;
 /// empty = no distributor list (quantity mode), never our company's.</param>
+/// <param name="MainDistributorAccountId">MOD-0156-FU03 §4.2 — the main distributor of a selling sub-distributor: its rules come after
+/// the seller's own and before the rules without a distributor. Null = none.</param>
 public sealed record EvaluationRequest(
     Guid TenantId, Guid LegalEntityId, string CountryCode, DateOnly AsOf, string Tier, string? PharmacySegmentCode,
     IReadOnlyList<EvaluationLine> Lines, string? DestinationCountryCode = null, Guid? DistributorAccountId = null,
-    bool DestinationUnknown = false, IReadOnlyList<SellerCandidate>? SellerCandidates = null);
+    bool DestinationUnknown = false, IReadOnlyList<SellerCandidate>? SellerCandidates = null, Guid? MainDistributorAccountId = null);
 
 /// <summary>A reason CODE with its parameters (§4.6.3) — never a sentence: the client words it in seven languages.</summary>
 public sealed record PricingFinding(string Code, string Severity, IReadOnlyDictionary<string, object?> Params);
@@ -115,11 +123,25 @@ public sealed record EvaluationResult(
     string Mode, string? Currency, PriceListRef? PriceList, string Outcome, IReadOnlyList<EvaluatedLine> Lines,
     EvaluationTotals? Totals, string RuleSetFingerprint);
 
+/// <summary>MOD-0156-FU03 §4.3.1 — whether the rules a preview chose are the ones the submission will choose, or what is still to be
+/// selected. A code; the client words it and reads one it does not know as "not final".</summary>
+public static class PreviewRuleStates
+{
+    public const string Final = "final";
+    public const string PharmacyRequired = "pharmacy-required";
+    public const string DepotRequired = "depot-required";
+}
+
 /// <summary>Prices, VAT, free boxes, MF ratio, combined discount and the guardrail findings of an order's lines — the ONE
 /// place this arithmetic lives (AC-EVAL-3). Deterministic: same input + same published data → same result and fingerprint.</summary>
 public interface IPricingEvaluator
 {
     Task<EvaluationResult> EvaluateAsync(EvaluationRequest request, CancellationToken cancellationToken = default);
+
+    /// <summary>MOD-0156-FU03 §4.3.1 — an order always has a pharmacy and a depot; for a preview without one of them, does a rule in force
+    /// depend on it (<see cref="PreviewRuleStates"/>)? A missing pharmacy is named before a missing depot.</summary>
+    Task<string> PreviewRuleStateAsync(Guid tenantId, Guid legalEntityId, DateOnly asOf, string? pharmacySegmentCode, IReadOnlyCollection<Guid> skuIds,
+        bool hasPharmacy, bool hasDepot, CancellationToken cancellationToken = default);
 }
 
 public sealed record FxRateSnapshot(decimal Rate, DateOnly RateDate, string Source);

@@ -82,11 +82,67 @@ public sealed class PreOrderFu03DestinationMongoTests : PreOrderTestBase
             var (exit, output, error) = Rollback(apply: true);
             Assert.True(exit == 0, output + error);
             Assert.Contains("kalan yeni alan: 0", output);
-            before.ForEach(d => d.Remove(Field));
+            before.ForEach(d => WithoutNewFields(d));
             Assert.Equal(before, await All(Orders));
         }
 
         Assert.Equal(PreOrderStatuses.PendingApproval, Ok(await W.Send(new GetPreOrderByIdQuery(ours.Id), PreOrderWorld.Rep)).Status);
+    }
+
+    // ── DL-3: who bears the cost, on the lines ───────────────────────────────────────────────────────────────────
+
+    private const string Bearer = "CostBearer";
+
+    private static BsonDocument WithoutNewFields(BsonDocument order)
+    {
+        order.Remove(Field);
+        foreach (var rule in order["Lines"].AsBsonArray.Select(l => l["RuleRef"]).OfType<BsonDocument>())
+        {
+            rule.Remove(Bearer);
+        }
+
+        return order;
+    }
+
+    private static List<BsonValue> RuleRefs(BsonDocument order) => order["Lines"].AsBsonArray.Select(l => l["RuleRef"]).ToList();
+
+    /// <summary>Two lines with a rule and one without.</summary>
+    private Task<PreOrderDto> ThreeLines() => Pending(input: Input(null, null, Line("TUT", 20, (10, 2), 5m), Line("ALM", 20), Line("GLU", 20)));
+
+    [Fact]
+    public async Task AC30_AC34_the_choice_is_written_on_the_lines_with_a_rule_and_a_line_without_one_or_an_order_from_before_is_as_before()
+    {
+        W.Rules.Store.Single(r => r.LegalEntityId == PreOrderWorld.LeTr && r.SkuCode == "LS-TUT").CostBearer = PricingCostBearers.Distributor;
+        var pending = await ThreeLines();
+        var refs = RuleRefs(await Document(pending.Id));
+        Assert.Equal((PricingCostBearers.Distributor, PricingCostBearers.OwnCompany, true), (refs[0][Bearer].AsString, refs[1][Bearer].AsString, refs[2].IsBsonNull));
+
+        await Orders.UpdateOneAsync(new BsonDocument("_id", pending.Id.ToString("D")), new BsonDocument("$unset", new BsonDocument("Lines.$[].RuleRef." + Bearer, "")));
+        var old = (await new PreOrderRepository(_mongo.Db).GetByIdAsync(PreOrderWorld.Tenant, pending.Id, default))!;
+        Assert.Equal((null, null), (old.Lines[0].RuleRef!.CostBearer, old.Lines[1].RuleRef!.CostBearer));   // not recorded, never guessed
+        Assert.Equal(PreOrderStatuses.Transmitted, Ok(await Decide(pending.Id, PreOrderDecisions.Approve)).Status);
+        Assert.Equal(["RuleKey", "RuleVersion"], RuleRefs(await Document(pending.Id))[0].AsBsonDocument.Names);
+    }
+
+    [Fact]
+    public async Task AC34_the_rollback_takes_the_choice_off_every_line_of_every_order_even_of_one_with_no_other_new_field()
+    {
+        var (whole, lineOnly, draft) = (await ThreeLines(), await ThreeLines(), await Draft());
+        await Orders.UpdateOneAsync(new BsonDocument("_id", lineOnly.Id.ToString("D")), new BsonDocument("$unset", new BsonDocument(Field, "")));
+        var before = await All(Orders);
+        Assert.Equal(2, before.Count(d => RuleRefs(d).OfType<BsonDocument>().Count(r => r.Contains(Bearer)) == 2));
+
+        var dry = Rollback(apply: false);
+        Assert.True(dry.Exit == 0, dry.Output + dry.Error);
+        Assert.Contains("commercial_pre_orders = 2", dry.Output);
+        Assert.Equal(before, await All(Orders));
+
+        var (exit, output, error) = Rollback(apply: true);
+        Assert.True(exit == 0, output + error);
+        Assert.Contains("kalan yeni alan: 0", output);
+        Assert.Equal(before.Select(WithoutNewFields), await All(Orders));
+        Assert.Equal(PreOrderStatuses.Draft, Ok(await W.Send(new GetPreOrderByIdQuery(draft.Id), PreOrderWorld.Rep)).Status);
+        Assert.Equal(PreOrderStatuses.PendingApproval, Ok(await W.Send(new GetPreOrderByIdQuery(whole.Id), PreOrderWorld.Rep)).Status);
     }
 
     [Theory]

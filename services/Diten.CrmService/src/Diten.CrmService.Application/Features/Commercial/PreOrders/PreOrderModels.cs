@@ -47,10 +47,18 @@ public sealed record PreOrderSettingsInput(
 public sealed record PreOrderAbilities(bool Edit, bool Submit, bool Decide, bool Cancel, bool Copy, bool RecordDepotResponse, bool RetryTransmission,
     bool Withdraw);
 
+/// <summary>MOD-0156-FU03 §4.2.1 — an order's line as it is sent out: the stored line without who bears its cost.</summary>
+public sealed record PreOrderLineDto(
+    int LineNo, Guid SkuId, string SkuLevel, PreOrderSkuSnapshot Sku, int Quantity, PreOrderMf? Mf, int FreeQuantity, decimal? DiscountPct,
+    decimal? UnitPrice, decimal? VatRate, decimal? NetAmount, decimal? VatAmount, decimal? MfRatioPct, decimal? CombinedDiscountPct, string Outcome,
+    IReadOnlyList<PreOrderFinding> Findings, PreOrderRuleRefDto? RuleRef);
+
+public sealed record PreOrderRuleRefDto(Guid RuleKey, int RuleVersion);
+
 public sealed record PreOrderDto(
     Guid Id, string Code, string Status, string Fulfilment, string PriceMode, PreOrderSeller Seller, string CountryCode, string LocalCurrencyCode,
     string? Currency, PreOrderParty Pharmacy, PreOrderParty? Depot, PreOrderRep Rep, Guid? VisitId, DateOnly? RequestedDeliveryDate,
-    string? Note, IReadOnlyList<PreOrderLine> Lines, PreOrderTotals? Totals, PreOrderFxSnapshot? Fx, PreOrderPriceSnapshot? Price,
+    string? Note, IReadOnlyList<PreOrderLineDto> Lines, PreOrderTotals? Totals, PreOrderFxSnapshot? Fx, PreOrderPriceSnapshot? Price,
     PreOrderEvaluationSnapshot? Evaluation, PreOrderApprovalRequirement? ApprovalRequirement, PreOrderSignature? Signature,
     PreOrderApproval? Approval, PreOrderTransmissionDto? Transmission, PreOrderCancellation? Cancellation, PreOrderDepotResponse? DepotResponse,
     Guid? CopiedFromPreOrderId, int SubmissionNo, IReadOnlyList<PreOrderEvent> Events, string? CreatedBy, DateTimeOffset CreatedAt,
@@ -115,7 +123,7 @@ public sealed record PreOrderPreviewLineDto(
 public sealed record PreOrderPreviewDto(
     string Mode, string? Currency, PriceListRef? PriceList, string Tier, string Outcome, IReadOnlyList<PreOrderPreviewLineDto> Lines,
     EvaluationTotals? Totals, PreOrderFxSnapshot? Fx, bool ApprovalRequired, IReadOnlyList<string> ApprovalReasons, string RuleSetFingerprint,
-    PreOrderDistributor? Distributor = null);
+    PreOrderDistributor? Distributor = null, string RuleState = PreviewRuleStates.Final);
 
 public sealed record PreOrderSettingsDto(
     string ApprovalMode, int ApprovalLinkTtlHours, IReadOnlyList<PreOrderCountryTier> PriceTierByCountry, int TransmissionRetryMax,
@@ -227,9 +235,13 @@ public static class PreOrderMapping
 {
     public static PreOrderDto ToDto(PreOrder o, PreOrderAbilities can)
         => new(o.Id, o.Code, o.Status, o.Fulfilment, o.PriceMode, o.Seller, o.CountryCode, o.LocalCurrencyCode, o.Currency, o.Pharmacy, o.Depot,
-            o.Rep, o.VisitId, o.RequestedDeliveryDate, o.Note, o.Lines, PreOrderTotalsReading.Of(o), o.Fx, o.Price, o.Evaluation, o.ApprovalRequirement, o.Signature,
-            o.Approval, ToDto(o.Transmission), o.Cancellation, o.DepotResponse, o.CopiedFromPreOrderId, o.SubmissionNo, o.Events, o.CreatedBy,
+            o.Rep, o.VisitId, o.RequestedDeliveryDate, o.Note, o.Lines.Select(ToDto).ToList(), PreOrderTotalsReading.Of(o), o.Fx, o.Price, o.Evaluation,
+            o.ApprovalRequirement, o.Signature, o.Approval, ToDto(o.Transmission), o.Cancellation, o.DepotResponse, o.CopiedFromPreOrderId, o.SubmissionNo, o.Events, o.CreatedBy,
             o.CreatedAt, o.UpdatedAt, o.Version, can, o.Distributor, o.DestinationCountryCode);
+
+    private static PreOrderLineDto ToDto(PreOrderLine l)
+        => new(l.LineNo, l.SkuId, l.SkuLevel, l.Sku, l.Quantity, l.Mf, l.FreeQuantity, l.DiscountPct, l.UnitPrice, l.VatRate, l.NetAmount, l.VatAmount,
+            l.MfRatioPct, l.CombinedDiscountPct, l.Outcome, l.Findings, l.RuleRef is { } rule ? new PreOrderRuleRefDto(rule.RuleKey, rule.RuleVersion) : null);
 
     private static PreOrderTransmissionDto? ToDto(PreOrderTransmission? t)
         => t is null ? null : new(t.Attempts, t.LastStatus, t.TransmittedAt, t.DepotDocumentRef, t.PharmacyCopyRef, t.NextAttemptAtTicks);

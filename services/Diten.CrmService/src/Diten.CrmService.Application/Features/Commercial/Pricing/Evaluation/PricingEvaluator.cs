@@ -45,10 +45,7 @@ public sealed class PricingEvaluator : IPricingEvaluator
 
         var (list, items) = await _prices.ReadAsync(request.TenantId, request.LegalEntityId, request.CountryCode, request.AsOf, skuIds,
             request.SellerCandidates, cancellationToken);
-        IReadOnlyList<PricingRule> rules = skuIds.Count == 0
-            ? Array.Empty<PricingRule>()
-            : (await _rules.ListActiveAsync(request.TenantId, request.LegalEntityId, skuIds, cancellationToken))
-                .Where(r => r.TenantId == request.TenantId && r.LegalEntityId == request.LegalEntityId).ToList();
+        var rules = await ActiveRulesAsync(request.TenantId, request.LegalEntityId, skuIds, cancellationToken);
         var retired = await RetiredAsync(skuIds, cancellationToken);
 
         var priced = list is not null;
@@ -61,7 +58,8 @@ public sealed class PricingEvaluator : IPricingEvaluator
         foreach (var line in lines.OrderBy(l => l.LineNo))
         {
             var rule = rulesBySku.TryGetValue(line.SkuId, out var skuRules)
-                ? RuleSpecificity.Pick(skuRules, request.AsOf, request.PharmacySegmentCode, request.DestinationCountryCode, request.DistributorAccountId)
+                ? RuleSpecificity.Pick(skuRules, request.AsOf, request.PharmacySegmentCode, request.DestinationCountryCode, request.DistributorAccountId,
+                    request.MainDistributorAccountId)
                 : null;
             if (rule is not null)
             {
@@ -69,7 +67,8 @@ public sealed class PricingEvaluator : IPricingEvaluator
             }
 
             var countryMissed = request.DestinationUnknown && skuRules is not null
-                && RuleSpecificity.CountryRuleCouldWin(skuRules, request.AsOf, request.PharmacySegmentCode, request.DistributorAccountId, rule);
+                && RuleSpecificity.CountryRuleCouldWin(skuRules, request.AsOf, request.PharmacySegmentCode, request.DistributorAccountId, rule,
+                    request.MainDistributorAccountId);
             evaluated.Add(EvaluateLine(line, rule, priced, list, bySku, tier, currency, retired.Contains(line.SkuId), countryMissed));
         }
 
@@ -78,6 +77,25 @@ public sealed class PricingEvaluator : IPricingEvaluator
         return new EvaluationResult(priced ? PricingModes.Priced : PricingModes.Quantity, currency,
             list is null ? null : PriceResolver.Ref(list, request.AsOf), outcome, evaluated, totals, Fingerprint(list, usedRules));
     }
+
+    public async Task<string> PreviewRuleStateAsync(Guid tenantId, Guid legalEntityId, DateOnly asOf, string? pharmacySegmentCode,
+        IReadOnlyCollection<Guid> skuIds, bool hasPharmacy, bool hasDepot, CancellationToken cancellationToken = default)
+    {
+        if (hasPharmacy && hasDepot)
+        {
+            return PreviewRuleStates.Final;
+        }
+
+        var rules = await ActiveRulesAsync(tenantId, legalEntityId, skuIds, cancellationToken);
+        return !hasPharmacy && RuleSpecificity.AnyCountryRule(rules, asOf, pharmacySegmentCode) ? PreviewRuleStates.PharmacyRequired
+            : !hasDepot && RuleSpecificity.AnyDistributorRule(rules, asOf, pharmacySegmentCode) ? PreviewRuleStates.DepotRequired
+            : PreviewRuleStates.Final;
+    }
+
+    private async Task<IReadOnlyList<PricingRule>> ActiveRulesAsync(Guid tenantId, Guid legalEntityId, IReadOnlyCollection<Guid> skuIds, CancellationToken ct)
+        => skuIds.Count == 0
+            ? Array.Empty<PricingRule>()
+            : (await _rules.ListActiveAsync(tenantId, legalEntityId, skuIds, ct)).Where(r => r.TenantId == tenantId && r.LegalEntityId == legalEntityId).ToList();
 
     private static EvaluatedLine EvaluateLine(EvaluationLine line, PricingRule? rule, bool priced, PriceList? list,
         IReadOnlyDictionary<Guid, PriceListItem> items, string tier, string? currency, bool isRetired, bool countryMissed)

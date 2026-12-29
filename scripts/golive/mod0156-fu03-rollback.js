@@ -1,7 +1,8 @@
 // MOD-0156-FU03 (iskonto kuralında varış ülkesi, distribütör ve maliyet) — GERİ DÖNÜŞ betiği. CRM'i FU03 öncesi sürüme
 // döndürmeden ÖNCE çalışır.
 //
-// HEDEF: FU03 öncesi sürüm. Yalnız DL-2'den DL-1'e dönmek için KULLANILMAZ: DL-1 kural alanlarını okur, bu betik onları da siler.
+// HEDEF: FU03 öncesi sürüm. Yalnız DL-3'ten DL-2'ye ya da DL-2'den DL-1'e dönmek için KULLANILMAZ: DL-1 ve DL-2 kural
+//        alanlarını okur, bu betik onları da siler.
 //
 // NEDEN: CRM sınıf eşlemeleri katıdır; eski sürüm tanımadığı alanı taşıyan kuralı OKUYAMAZ (hata verir). Alan silinince de ülkeye
 //        ya da distribütöre özel kural HERKESE açılırdı; bu yüzden böyle bir kural taslak, onayda ya da etkinken betik durur.
@@ -14,10 +15,10 @@
 //   $env:FU03_APPLY = ''             # boş = KURU çalışma (hiçbir şey yazmaz); YES = yaz
 //   mongosh "<CRM veritabanı bağlantısı>" scripts/golive/mod0156-fu03-rollback.js
 //
-// Ne yapar: kurallardan ve ön siparişlerden yeni alanları siler. Silinen ölçüt, maliyet bilgisi ve siparişin varış ülkesi geri
-//   GELMEZ (yedekten okunur); kuralın sınırları, siparişin fiyatı ve bulguları kalır.
+// Ne yapar: kurallardan ve ön siparişlerden yeni alanları siler. Silinen ölçüt, maliyet bilgisi (kuralda ve sipariş
+//   satırında) ve siparişin varış ülkesi geri GELMEZ (yedekten okunur); kuralın sınırları, siparişin fiyatı ve bulguları kalır.
 //   Ölçütü olmayan ama maliyeti distribütörde olan etkin kuralları ayrıca listeler; bunlar betiği durdurmaz.
-//   Bugün DL-1 (kural) ve DL-2 (siparişin varış ülkesi) alanları vardır; DL-3 siparişe yazdığı alanı aşağıdaki FIELDS tablosuna ekler.
+//   DL-1 (kural), DL-2 (siparişin varış ülkesi) ve DL-3 (sipariş satırında maliyeti üstlenen) alanları aşağıdaki FIELDS tablosundadır.
 // Eski sürüm hiçbir kiracının belgesini okuyamayacağı için betik BÜTÜN kiracılarda çalışır; kiracı parametresi yoktur.
 // Tekrar çalıştırmak güvenlidir.
 
@@ -27,8 +28,10 @@
   const RULES = 'commercial_pricing_rules';
   const FIELDS = {
     [RULES]: ['DestinationCountryCode', 'DistributorAccountId', 'DistributorName', 'DistributorCode', 'CostBearer'], // DL-1
-    commercial_pre_orders: ['DestinationCountryCode'] // DL-2
+    commercial_pre_orders: ['DestinationCountryCode', // DL-2
+      'Lines.RuleRef.CostBearer'] // DL-3
   };
+  const unsetPath = f => f.replace('Lines.', 'Lines.$[].'); // on every line of the order
   const CLOSED = ['superseded', 'retired', 'discarded'];
   const anyOf = fields => ({ $or: fields.map(f => ({ [f]: { $exists: true } })) });
 
@@ -58,7 +61,8 @@
     const count = db.getCollection(name).countDocuments(anyOf(fields));
     print((APPLY ? 'alanları siliniyor' : 'alanları silinecek') + ': ' + name + ' = ' + count);
     if (APPLY && count > 0) {
-      db.getCollection(name).updateMany(anyOf(fields), { $unset: Object.fromEntries(fields.map(f => [f, ''])) });
+      // one field at a time: a record that has the field has the array it lies in
+      fields.forEach(f => db.getCollection(name).updateMany({ [f]: { $exists: true } }, { $unset: { [unsetPath(f)]: '' } }));
     }
 
     left += db.getCollection(name).countDocuments(anyOf(fields));
