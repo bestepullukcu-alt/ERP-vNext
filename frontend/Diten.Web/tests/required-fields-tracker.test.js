@@ -55,7 +55,12 @@ beforeAll(() => {
 });
 
 beforeEach(() => {
-  global.$ = () => ({ hasClass: () => false, on() { return this; } });
+  // Stand-in for select2's jQuery: a select drawn by it carries the class, and its value is a list when it takes several.
+  global.$ = (element) => ({
+    hasClass: (name) => element.classList.contains(name),
+    val: () => (element.multiple ? Array.from(element.selectedOptions, (option) => option.value) : element.value),
+    on() { return this; }
+  });
   window.RequiredProgressText = "{0} / {1}";
   window.ValidationErrorsText = "Errors: {0}";
 });
@@ -65,6 +70,11 @@ const PLAIN = `
   <form id="plain">
     <label for="name">Name <span class="text-danger">*</span></label><input id="name" />
     <input id="code" required />
+    <select id="kind" required><option value="">-</option><option value="a">A</option></select>
+    <select id="one" class="select2-hidden-accessible" required><option value="">-</option><option value="a">A</option></select>
+    <select id="many" class="select2-hidden-accessible" multiple required><option value="a">A</option><option value="b">B</option></select>
+    <input id="agree" type="checkbox" required />
+    <input id="mail" type="email" value="broken" />
     <input id="note" class="is-invalid" />
     <input id="old" class="input-validation-error" />
     <div id="extra" class="d-none"><input id="hidden-required" required /></div>
@@ -79,19 +89,43 @@ describe("a form that declares no sections", () => {
     + `<div class="${errorHidden}" style="border-color: rgba(0,0,0,0.1) !important;"><i class="bx bx-error-circle me-1 lh-1"></i> <span class="error-text">${error}</span></div></span></div>`;
   const wrapper = () => document.querySelector("#actions > [data-required-tracker]");
 
+  const change = (id, apply) => {
+    const element = document.getElementById(id);
+    apply(element);
+    element.dispatchEvent(new window.Event("change"));
+  };
+  const counted = () => [wrapper().querySelector(".required-text").textContent, wrapper().querySelector(".error-text").textContent];
+
   it("draws and recounts as before", async () => {
     boot(PLAIN);
-    expect(drawn(wrapper())).toMatchInlineSnapshot(`"<div class="d-flex align-items-center me-4" data-required-tracker=""><span id="unified-tracker-N" class="badge bg-label-danger fs-6 px-3 py-2 d-flex align-items-center" style="opacity: 0.9; transition: all 0.3s ease; cursor: default;"><div class="required-part d-flex align-items-center"><i class="bx bx-check-shield me-1 lh-1"></i><span class="required-text">0 / 2</span></div><div class="error-part d-flex align-items-center ms-2 ps-2 border-start" style="border-color: rgba(0,0,0,0.1) !important;"><i class="bx bx-error-circle me-1 lh-1"></i><span class="error-text">Errors: 1</span></div></span></div>"`);
+    // Six required fields, none filled. Errors: the old mark, the broken address, and the unticked required box.
+    expect(drawn(wrapper())).toMatchInlineSnapshot(`"<div class="d-flex align-items-center me-4" data-required-tracker=""><span id="unified-tracker-N" class="badge bg-label-danger fs-6 px-3 py-2 d-flex align-items-center" style="opacity: 0.9; transition: all 0.3s ease; cursor: default;"><div class="required-part d-flex align-items-center"><i class="bx bx-check-shield me-1 lh-1"></i><span class="required-text">0 / 6</span></div><div class="error-part d-flex align-items-center ms-2 ps-2 border-start" style="border-color: rgba(0,0,0,0.1) !important;"><i class="bx bx-error-circle me-1 lh-1"></i><span class="error-text">Errors: 3</span></div></span></div>"`);
 
     type("name", "a");
     type("code", "b");
-    expect(drawn(wrapper())).toMatchInlineSnapshot(`"<div class="d-flex align-items-center me-4" data-required-tracker=""><span id="unified-tracker-N" class="badge fs-6 px-3 py-2 d-flex align-items-center bg-label-warning" style="opacity: 0.9; transition: all 0.3s ease; cursor: default;"><div class="required-part d-flex align-items-center"><i class="bx bx-check-shield me-1 lh-1"></i><span class="required-text">2 / 2</span></div><div class="error-part d-flex align-items-center ms-2 ps-2 border-start" style="border-color: rgba(0,0,0,0.1) !important;"><i class="bx bx-error-circle me-1 lh-1"></i><span class="error-text">Errors: 1</span></div></span></div>"`);
+    expect(counted()[0]).toMatchInlineSnapshot(`"2 / 6"`);
+    change("kind", (select) => { select.value = "a"; });
+    expect(counted()[0]).toMatchInlineSnapshot(`"3 / 6"`);
+    change("one", (select) => { select.value = "a"; });
+    expect(counted()[0]).toMatchInlineSnapshot(`"4 / 6"`);
+    change("many", (select) => { select.options[1].selected = true; });
+    expect(counted()[0]).toMatchInlineSnapshot(`"5 / 6"`);
+    change("agree", (box) => { box.checked = true; });
+    expect(drawn(wrapper())).toMatchInlineSnapshot(`"<div class="d-flex align-items-center me-4" data-required-tracker=""><span id="unified-tracker-N" class="badge fs-6 px-3 py-2 d-flex align-items-center bg-label-warning" style="opacity: 0.9; transition: all 0.3s ease; cursor: default;"><div class="required-part d-flex align-items-center"><i class="bx bx-check-shield me-1 lh-1"></i><span class="required-text">6 / 6</span></div><div class="error-part d-flex align-items-center ms-2 ps-2 border-start" style="border-color: rgba(0,0,0,0.1) !important;"><i class="bx bx-error-circle me-1 lh-1"></i><span class="error-text">Errors: 2</span></div></span></div>"`);
 
     // The newer invalid mark is not counted by a form without sections.
     document.getElementById("name").classList.add("is-invalid");
     document.getElementById("extra").classList.remove("d-none");
     await settle();
-    expect(drawn(wrapper())).toMatchInlineSnapshot(`"<div class="d-flex align-items-center me-4" data-required-tracker=""><span id="unified-tracker-N" class="badge fs-6 px-3 py-2 d-flex align-items-center bg-label-danger" style="opacity: 0.9; transition: all 0.3s ease; cursor: default;"><div class="required-part d-flex align-items-center"><i class="bx bx-check-shield me-1 lh-1"></i><span class="required-text">2 / 3</span></div><div class="error-part d-flex align-items-center ms-2 ps-2 border-start" style="border-color: rgba(0,0,0,0.1) !important;"><i class="bx bx-error-circle me-1 lh-1"></i><span class="error-text">Errors: 1</span></div></span></div>"`);
+    expect(drawn(wrapper())).toMatchInlineSnapshot(`"<div class="d-flex align-items-center me-4" data-required-tracker=""><span id="unified-tracker-N" class="badge fs-6 px-3 py-2 d-flex align-items-center bg-label-danger" style="opacity: 0.9; transition: all 0.3s ease; cursor: default;"><div class="required-part d-flex align-items-center"><i class="bx bx-check-shield me-1 lh-1"></i><span class="required-text">6 / 7</span></div><div class="error-part d-flex align-items-center ms-2 ps-2 border-start" style="border-color: rgba(0,0,0,0.1) !important;"><i class="bx bx-error-circle me-1 lh-1"></i><span class="error-text">Errors: 2</span></div></span></div>"`);
+
+    change("mail", (input) => { input.value = "a@example.org"; });
+    expect(counted()).toMatchInlineSnapshot(`
+      [
+        "6 / 7",
+        "Errors: 1",
+      ]
+    `);
     expect(document.querySelectorAll("[data-required-tracker]")).toHaveLength(1);
   });
 
