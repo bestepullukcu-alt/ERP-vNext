@@ -109,12 +109,19 @@ window.HcmEmployeeRegistry = (function () {
             : `<span>${name}</span>`;
     };
 
-    const unitMessage = (message) => {
+    // Each sentence on its own line: the shared ones are not written with a full stop.
+    const unitMessage = (...sentences) => {
         const box = document.getElementById('hcm-unit-filter-message');
         const chip = document.getElementById('filterUnit')?.closest('.filter-chip');
         chip?.classList.add('d-none');
         if (!box) return;
-        box.textContent = message || '';
+        box.textContent = '';
+        sentences.forEach((sentence) => {
+            const line = document.createElement('span');
+            line.className = 'd-block';
+            line.textContent = sentence || '';
+            box.appendChild(line);
+        });
         box.classList.remove('d-none');
     };
 
@@ -128,7 +135,8 @@ window.HcmEmployeeRegistry = (function () {
             if (!response.ok || !Array.isArray(payload?.data)) throw new Error('units');
             fillSelect(document.getElementById('filterUnit'), payload.data.map((unit) => ({ value: unit.id, text: unit.name })));
         } catch (error) {
-            unitMessage(status === 403 ? `${L().NameForbidden || ''}. ${L().AskManagerForPermission || ''}` : L().UnitFilterUnavailable);
+            if (status === 403) unitMessage(L().NameForbidden, L().AskManagerForPermission);
+            else unitMessage(L().UnitFilterUnavailable);
         }
     };
 

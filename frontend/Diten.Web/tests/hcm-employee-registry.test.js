@@ -459,13 +459,15 @@ describe("HCM employee list", () => {
     expect(fetched[0].headers).toBeDefined();
   });
 
-  it.each([[403, "L:NameForbidden. L:AskManagerForPermission"], [503, "L:UnitFilterUnavailable"], [500, "L:UnitFilterUnavailable"]])(
-    "says why the units cannot be offered on %i instead of an empty list", async (status, sentence) => {
+  it.each([[403, ["L:NameForbidden", "L:AskManagerForPermission"]], [503, ["L:UnitFilterUnavailable"]], [500, ["L:UnitFilterUnavailable"]]])(
+    "says why the units cannot be offered on %i instead of an empty list", async (status, sentences) => {
       await mount({ units: failed(status, ["Forbidden"]) });
       const message = document.getElementById("hcm-unit-filter-message");
       await until(() => message.textContent !== "");
 
-      expect(message.textContent).toBe(sentence);
+      // One sentence under the other, none glued to the next.
+      expect([...message.querySelectorAll(":scope > .d-block")].map((line) => line.textContent)).toEqual(sentences);
+      expect(message.textContent).toBe(sentences.join(""));
       expect(message.classList.contains("d-none")).toBe(false);
       expect(document.querySelector("#filterUnit").closest(".filter-chip").classList.contains("d-none")).toBe(true);
     });
