@@ -1514,14 +1514,16 @@ public sealed class VisitPlanningEngine
     }
 
     /// <summary>WP-VP-3C (K-7e) — the rep's visits to the doctor already in the period before <paramref name="before"/>
-    /// (stored, not cancelled / archived): the n of the next visit is this + 1.</summary>
+    /// (stored, not cancelled / archived): the n of the next visit is this + 1. WP-VW-W4-FIX-g (F-5, owner 2026-12-29): a
+    /// quick visit is not counted, so it never moves the rep's product order on.</summary>
     private static int PriorVisitsInPeriod(
         IReadOnlyList<PlannedVisitEntity> allPlans, PlanningSession session, Guid contactId, DateOnly periodStart,
         DateOnly before)
         => allPlans.Count(p => p.ContactId == contactId
                                && string.Equals(p.Resource.ResourceId, session.ResourceId, StringComparison.OrdinalIgnoreCase)
                                && p.PlannedDate >= periodStart && p.PlannedDate < before
-                               && !p.IsCancelled() && !p.IsArchived());
+                               && !p.IsCancelled() && !p.IsArchived()
+                               && PlannedVisitDepths.CountsTowardFrequency(p));
 
     /// <summary>WP-SB-3b — the doctor's stored plans before <paramref name="before"/> (not cancelled / archived) that tell
     /// a product, counted per (product, journey).</summary>

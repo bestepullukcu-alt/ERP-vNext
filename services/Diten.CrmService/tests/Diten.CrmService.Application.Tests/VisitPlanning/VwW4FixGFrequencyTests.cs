@@ -35,4 +35,42 @@ public sealed partial class VisitPlanningTests
         Assert.Equal(stillPlanned, preview.Scheduled.Count(s => s.ContactId == env.DoctorA));
         Assert.Equal(5, preview.Scheduled.Count(s => s.ContactId == env.DoctorB));
     }
+
+    /// <summary>F-5 (owner, 2026-12-29) — the rep picked three products, so visit n starts with product n: a quick visit
+    /// before (1 Sep) or inside (8 Sep) the planned weeks leaves that order as it was; a full unplanned one moves it on.</summary>
+    [Theory]
+    [InlineData(1, PlannedVisitDepths.Light, true)]
+    [InlineData(8, PlannedVisitDepths.Light, true)]
+    [InlineData(1, PlannedVisitDepths.Full, false)]
+    [InlineData(8, null, false)]
+    public async Task FixG_F5_a_quick_visit_does_not_move_the_product_order_on(int day, string? depth, bool sameOrder)
+    {
+        var picks = new[] { (Guid.NewGuid(), "P1", (string?)null), (Guid.NewGuid(), "P2", null), (Guid.NewGuid(), "P3", null) };
+
+        async Task<List<string>> FirstProducts(bool withUnplanned)
+        {
+            var env = WeeklyEnv();
+            Pick(env, env.DoctorA, picks);
+            if (withUnplanned)
+            {
+                env.PlannedVisits.Seeded.Add(new PlannedVisitEntity
+                {
+                    Id = Guid.NewGuid(), TenantId = Tenant, VisitCode = "UNP-2", TargetType = PlannedVisitTargetType.Contact,
+                    TargetId = env.DoctorA, ContactId = env.DoctorA, AccountId = env.AccountA, PlannedDate = new DateOnly(2026, 9, day),
+                    PlanStatus = PlannedVisitStatus.Planned, Source = PlannedVisitSource.Unplanned, VisitDepth = depth,
+                    Resource = new PlannedVisitResourceRef { ResourceId = "rep-1", ResourceType = "person" }
+                });
+            }
+
+            var preview = (await env.Engine.PreviewAsync(env.Session, env.Options(Wed2Sep), default)).Preview!;
+            return preview.Scheduled.Where(s => s.ContactId == env.DoctorA).OrderBy(s => s.WeekStart, StringComparer.Ordinal)
+                .Select(s => s.ContentItems!.OrderBy(i => i.Order).First().ProductCode!).ToList();
+        }
+
+        var before = await FirstProducts(withUnplanned: false);
+        var after = await FirstProducts(withUnplanned: true);
+
+        Assert.True(before.Distinct().Count() > 1, "the order must rotate, or the test measures nothing");
+        Assert.Equal(sameOrder, before.SequenceEqual(after));
+    }
 }
