@@ -276,5 +276,5 @@
   <data name="RefusedEmail" xml:space="preserve"><value>عنوان البريد الإلكتروني غير صالح.</value></data>
   <data name="RefusedPhone" xml:space="preserve"><value>يُسمح فقط بالأرقام والمسافات و + - . ( )، ويلزم 7 أرقام على الأقل.</value></data>
   <data name="RefusedDate" xml:space="preserve"><value>يجب أن يكون التاريخ بين عامي 1900 و2100.</value></data>
-  <data name="SendForApprovalLater" xml:space="preserve"><value>يمكنك حفظ المسودة. سيُتاح الإرسال للموافقة لاحقًا.</value></data>
+  <data name="SendForApprovalClosed" xml:space="preserve"><value>يمكنك حفظ المسودة. الإرسال للموافقة مغلق حاليًا.</value></data>
 </root>

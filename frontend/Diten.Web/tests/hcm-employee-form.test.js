@@ -308,18 +308,24 @@ describe("hiring form", () => {
   });
 
   it.each([[true, "ReviewReady"], [false, "ReviewNotReady"]])(
-    "says under the result (ready: %s) that the draft can be saved and sending for approval comes later", async (isReady, result) => {
+    "says under the result (ready: %s) that the draft can be saved and sending for approval is closed", async (isReady, result) => {
       await mount(service({ draft: { ...FULL }, answers: (method, url) => (url.endsWith("/check") ? ok({ ...ready, ready: isReady }) : null) }),
         { draftId: ID });
       await click("#hcm-step-review-trigger");
       await until(() => document.getElementById("hcm-check-result").textContent === words[result]);
 
-      const line = document.querySelector('[data-review="status"] #hcm-check-result + [data-review="send-later"]');
-      expect(line.textContent.trim()).toBe("SendForApprovalLater");
+      const line = document.querySelector('[data-review="status"] #hcm-check-result + [data-review="send-closed"]');
+      expect(line.textContent.trim()).toBe("SendForApprovalClosed");
       for (let at = line; at && at.id !== "hcm-employee-form-page"; at = at.parentElement) {
         expect([at.classList.contains("d-none"), at.hidden]).toEqual([false, false]);
       }
-      for (const language of languages) expect(resx(language).SendForApprovalLater, language).toMatch(/\S/);
+      // The screen says what is so now and promises nothing: no word for "later" or "soon".
+      const promise = { tr: /sonra|yakında/i, en: /later|soon/i, fr: /plus tard|bientôt/i, es: /más adelante|más tarde|pronto|luego/i,
+        zh: /以后|稍后|即将/, ar: /لاحق|قريب/, ru: /позже|скоро/i };
+      for (const language of languages) {
+        expect(resx(language).SendForApprovalClosed, language).toMatch(/\S/);
+        expect(resx(language).SendForApprovalClosed, language).not.toMatch(promise[language]);
+      }
     });
 
   it("saves before the last step only when something changed, and keeps the check result apart from the save message", async () => {
@@ -1239,7 +1245,7 @@ describe("hiring form", () => {
     expect(shown("#hcm-form-unreadable")).toBe(true);
     expect(shown("#hcmEmployeeForm")).toBe(false);
     // Nothing of the review is offered either: the line about saving stands only inside the form that is put away.
-    const sendLater = [...document.querySelectorAll('[data-review="send-later"]')];
+    const sendLater = [...document.querySelectorAll('[data-review="send-closed"]')];
     expect(sendLater).toHaveLength(1);
     expect(sendLater[0].closest("#hcmEmployeeForm")).not.toBeNull();
     await click('#hcm-form-unreadable [data-action="cancel-draft"]');

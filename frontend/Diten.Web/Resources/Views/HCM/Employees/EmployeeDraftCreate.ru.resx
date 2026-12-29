@@ -276,5 +276,5 @@
   <data name="RefusedEmail" xml:space="preserve"><value>Недопустимый адрес электронной почты.</value></data>
   <data name="RefusedPhone" xml:space="preserve"><value>Допускаются только цифры, пробелы и знаки + - . ( ); нужно не менее 7 цифр.</value></data>
   <data name="RefusedDate" xml:space="preserve"><value>Дата должна быть в пределах от 1900 до 2100 года.</value></data>
-  <data name="SendForApprovalLater" xml:space="preserve"><value>Вы можете сохранить черновик. Отправка на согласование станет доступна позже.</value></data>
+  <data name="SendForApprovalClosed" xml:space="preserve"><value>Вы можете сохранить черновик. Отправка на согласование сейчас закрыта.</value></data>
 </root>
