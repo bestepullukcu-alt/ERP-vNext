@@ -922,6 +922,11 @@
         const answer = await request('GET', `${base}/drafts/api/${state.draftId}/check`);
         if (sequence !== state.checkSequence) return null;
         if (answer.ok && answer.data) renderCheck(answer.data);
+        else {
+            // What an earlier reading said may no longer hold: it leaves the first step, and the next save reads again.
+            state.checkStale = true;
+            show(find('[data-similar-warning]'), false);
+        }
         return answer;
     };
 

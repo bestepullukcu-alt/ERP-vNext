@@ -2010,6 +2010,25 @@ describe("hiring form: its steps, its warnings and its cancellation (DL-10)", ()
     expect(inSight(warning())).toBe(false);
   });
 
+  it("takes the old warning off the first step when the check cannot be read, and reads it again", async () => {
+    let failing = false;
+    const asking = { ...ready, ready: false, candidates: [candidate("c1", true)], decision: { state: "required" } };
+    const server = service({ draft: { ...FULL }, answers: (m, url) => (url.endsWith("/check") ? (failing ? failed(503) : ok(asking)) : null) });
+    await mount(server, { draftId: ID });
+    expect(inSight(warning())).toBe(true);
+    failing = true;
+    await type("workEmail", "baska@example.test");
+    await click("#hcm-form-save");
+    await until(() => checks(server) === 2);
+    await settle();
+    expect(inSight(warning())).toBe(false);
+
+    failing = false;
+    await click("#hcm-form-save");
+    await until(() => checks(server) === 3);
+    await until(() => inSight(warning()));
+  });
+
   it("reads the check again after the work e-mail is saved (AC-107)", async () => {
     const server = service({ draft: { ...FULL } });
     await mount(server, { draftId: ID });
