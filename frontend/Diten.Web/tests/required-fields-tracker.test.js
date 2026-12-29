@@ -10,7 +10,31 @@ const { loadScript } = require("./load-script");
 // Diten.Web.Tests/Wizard keeps the file and the view the same.
 const STEP_LIST = fs.readFileSync(path.resolve(__dirname, "../../Diten.Web.Tests/Wizard/Fixtures/step-list.html"), "utf8");
 
-const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+// Every observer the tracker makes is guarded, in every test here: a counter that answers its own writing never lets a
+// timer run, so after 50 turns without one the observers are cut, the test goes on, and it then fails with that reason.
+const Real = window.MutationObserver;
+const observers = [];
+const turns = { all: 0, since: 0, looped: false };
+
+class Watched extends Real {
+  constructor(callback) {
+    super((records, observer) => {
+      turns.all += 1;
+      turns.since += 1;
+      if (turns.since <= 50) return callback(records, observer);
+      turns.looped = true;
+      observers.forEach((each) => each.disconnect());
+    });
+    observers.push(this);
+  }
+}
+
+beforeAll(() => { global.MutationObserver = Watched; });
+afterAll(() => { global.MutationObserver = Real; });
+beforeEach(() => { turns.since = 0; turns.looped = false; });
+afterEach(() => { expect(turns.looped, "the counter answered its own writing").toBe(false); });
+
+const settle = () => new Promise((resolve) => setTimeout(resolve, 0)).then(() => { turns.since = 0; });
 
 // The markup without the running number of the badge and without layout white space.
 const drawn = (element) => element.outerHTML.replace(/unified-tracker-\d+/g, "unified-tracker-N").replace(/>\s+</g, "><").replace(/\s+/g, " ").trim();
@@ -198,48 +222,30 @@ describe("a form that names its step list", () => {
 });
 
 describe("the counter's own writing", () => {
-  const Real = window.MutationObserver;
-  const observers = [];
-  let calls = 0;
   let runs = 0;
 
-  // A counter that answers its own writing never lets a timer run; after 50 turns the observers are cut so the test ends.
-  class Watched extends Real {
-    constructor(callback) {
-      super((records, observer) => {
-        calls += 1;
-        if (calls > 50) observers.forEach((each) => each.disconnect());
-        else callback(records, observer);
-      });
-      observers.push(this);
-    }
-  }
-
   beforeEach(() => {
-    calls = 0;
     runs = 0;
-    global.MutationObserver = Watched;
     delete window.RequiredProgressText;
     // Read once on every count.
     Object.defineProperty(window, "RequiredProgressText", { configurable: true, get: () => { runs += 1; return "{0} / {1}"; } });
   });
 
-  afterEach(() => {
-    global.MutationObserver = Real;
-    delete window.RequiredProgressText;
-  });
+  afterEach(() => { delete window.RequiredProgressText; });
 
   it("does not set the counter off again, with two forms on the page", async () => {
+    turns.all = 0;
     boot(stepped("f", "steps") + stepped("g", "more-steps"));
     await settle();
-    expect(calls, "the counter answered its own writing").toBeLessThan(10);
+    expect(turns.all, "turns after the first drawing").toBeLessThan(10);
 
     runs = 0;
+    turns.all = 0;
     type("f-first", "a");
     await settle();
 
     expect(runs, "one typed value is one count, of one form").toBe(1);
-    expect(calls, "the counter answered its own writing").toBeLessThan(20);
+    expect(turns.all, "turns after one typed value").toBeLessThan(10);
     expect(document.querySelector('#more-steps [data-required-section-badge="person"]').textContent).toBe("0 / 1");
   });
 });
