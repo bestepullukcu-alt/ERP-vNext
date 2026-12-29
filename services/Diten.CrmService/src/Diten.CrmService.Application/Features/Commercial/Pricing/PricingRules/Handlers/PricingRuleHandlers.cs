@@ -649,6 +649,11 @@ public sealed class PricingRuleQueryHandlers :
                 return PricingCommon.AccountsUnavailable<PricingTrialDto>();
             }
 
+            if (!sellers.Seller.IsFound)
+            {
+                return PricingRuleDistributor.Invalid<PricingTrialDto>(); // gone since the check above: never "no main distributor"
+            }
+
             mainDistributorId = SellerCandidate.MainDistributorOf(sellers.Candidates);
         }
 

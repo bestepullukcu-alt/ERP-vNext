@@ -154,7 +154,7 @@ public sealed class PreOrderParts
         }
 
         return resolution.Distributor is not { } account
-            ? (null, PreOrderResults.Fail<T>(PreOrderErrors.DepotInvalid, "No distributor can be found above the depot: check its parent accounts.", 400))
+            ? (null, NoDistributor<T>())
             : (new PreOrderDistributor
             {
                 AccountId = account.Id, Name = account.AccountName, AccountCode = account.AccountCode, Address = account.AddressLine,
@@ -163,15 +163,21 @@ public sealed class PreOrderParts
     }
 
     /// <summary>MOD-0156-FU03 §4.2 (S-X) — the main distributor of who sells (null = none): its rules are candidates after the seller's own.
-    /// Unreadable accounts or links are 503, never "no main distributor".</summary>
+    /// Unreadable accounts or links are 503 and a distributor that is no longer found is 400, never "no main distributor".</summary>
     public async Task<(Guid? MainDistributorAccountId, Response<T>? Error)> MainDistributorAsync<T>(Guid tenantId, Guid distributorAccountId,
         CancellationToken ct)
     {
         var resolution = await _sellers.ResolveCandidatesAsync(tenantId, distributorAccountId, ct);
-        return resolution.Seller.Outcome == SellerResolutionOutcome.Unavailable
-            ? (null, PreOrderResults.ContextUnavailable<T>("The distributor's main distributor"))
-            : (SellerCandidate.MainDistributorOf(resolution.Candidates), null);
+        return resolution.Seller.Outcome switch
+        {
+            SellerResolutionOutcome.Unavailable => (null, PreOrderResults.ContextUnavailable<T>("The distributor's main distributor")),
+            SellerResolutionOutcome.Found => (SellerCandidate.MainDistributorOf(resolution.Candidates), null),
+            _ => (null, NoDistributor<T>())
+        };
     }
+
+    private static Response<T> NoDistributor<T>()
+        => PreOrderResults.Fail<T>(PreOrderErrors.DepotInvalid, "No distributor can be found above the depot: check its parent accounts.", 400);
 
     /// <summary>The same for a depot nobody checked in this request (context, preview, the signature of a draft from before FU02):
     /// the order's own depot check first — the rep's countries included (AC-41) — then its distributor.</summary>

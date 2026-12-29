@@ -1,3 +1,4 @@
+using System.Reflection;
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Features.Commercial.Pricing;
 using Diten.CrmService.Application.Features.Commercial.Pricing.Contracts;
@@ -5,10 +6,47 @@ using Diten.CrmService.Application.Features.Commercial.Pricing.Evaluation;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PricingRules;
 using Diten.CrmService.Application.Features.Commercial.Pricing.PricingRules.Queries;
 using Diten.CrmService.Domain.Entities.Commercial;
+using Diten.CrmService.Domain.Repositories;
+using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 using static Diten.CrmService.Application.Tests.Commercial.Pricing.RuleScopeWorld;
 
 namespace Diten.CrmService.Application.Tests.Commercial.Pricing;
+
+/// <summary>The world's accounts, one of which is no longer there after a number of bulk reads that asked for it.</summary>
+public class VanishingAccounts : DispatchProxy
+{
+    private Control _control = null!;
+
+    internal sealed class Control
+    {
+        public IAccountRepository Inner { get; private set; } = null!;
+        public Guid Account { get; private set; }
+        public int Left { get; set; } = int.MaxValue;
+
+        public void VanishAfter(Guid account, int reads) => (Account, Left) = (account, reads);
+
+        /// <summary>In front of the account store the world has registered.</summary>
+        public void Register(IServiceCollection services)
+        {
+            Inner = (IAccountRepository)services.Last(d => d.ServiceType == typeof(IAccountRepository)).ImplementationInstance!;
+            var proxy = Create<IAccountRepository, VanishingAccounts>();
+            ((VanishingAccounts)(object)proxy)._control = this;
+            services.AddSingleton(proxy);
+        }
+    }
+
+    protected override object? Invoke(MethodInfo? targetMethod, object?[]? args)
+    {
+        if (targetMethod!.Name == nameof(IAccountRepository.ListByIdsAsync) && args![1] is IReadOnlyCollection<Guid> ids && ids.Contains(_control.Account)
+            && _control.Left-- <= 0)
+        {
+            args = [args[0], ids.Where(id => id != _control.Account).ToList(), args[2]];
+        }
+
+        return targetMethod.Invoke(_control.Inner, args);
+    }
+}
 
 /// <summary>
 /// MOD-0156-FU03 DL-3 — the rules of a sub-distributor's main distributor (§4.2, S-X): the seller's rule, then the main's, then the
@@ -122,6 +160,32 @@ public sealed class PricingRuleScopeMainDistributorTests : IDisposable
 
         Assert.Equal((PricingErrors.AccountDataUnavailable, 503), Answer(await Trial(null, _sub)));
         Assert.Equal(General, KeyOf(Ok(await Trial(null, null)).Lines[0].Rule!.RuleKey));  // no distributor asked: nobody is read
+    }
+
+    /// <summary>The account is gone after any number of reads: the trial is the one before that or the refusal, never "no main".</summary>
+    [Fact]
+    public async Task AC37_a_distributor_that_vanishes_while_the_trial_reads_is_refused_and_never_without_its_main()
+    {
+        var accounts = new VanishingAccounts.Control();
+        using var w = new RuleScopeWorld(configure: accounts.Register);
+        w.SeedPrices();
+        var (main, sub) = (w.Account(), w.Account());
+        w.Link(sub, main);
+        w.Seed(General, 50);
+        w.Seed(Main, 40, distributor: main);
+
+        var answers = new List<string>();
+        for (var reads = 0; answers.Count == 0 || answers[^1] != "3"; reads++)
+        {
+            Assert.InRange(reads, 0, 20);
+            accounts.VanishAfter(sub, reads);
+            var trial = await w.P.Send(new EvaluatePricingTrialQuery(new PricingTrialInput(PricingWorld.LeTr, "TR", null, null, null,
+                [new PricingTrialLineInput(PricingWorld.Sku("TUT"), 20, null, 5m)], null, sub)));
+            answers.Add(trial.IsSuccessful ? $"{KeyOf(trial.Data!.Lines[0].Rule?.RuleKey)}" : $"{trial.StatusCode} {trial.Errors![0]}");
+        }
+
+        Assert.True(answers.Count >= 3, string.Join(", ", answers));                  // the check's read and the main's read are both passed
+        Assert.All(answers.SkipLast(1), a => Assert.Equal($"400 {PricingErrors.DistributorInvalid}", a));
     }
 
     // ── the unknown country (§4.3) with a main distributor ───────────────────────────────────────────────────────

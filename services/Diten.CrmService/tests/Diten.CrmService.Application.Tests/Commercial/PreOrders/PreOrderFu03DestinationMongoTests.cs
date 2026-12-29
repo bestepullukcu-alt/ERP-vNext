@@ -6,6 +6,8 @@ using Diten.CrmService.Domain.Repositories.Commercial;
 using Diten.CrmService.Persistence.Repositories.Commercial;
 using Microsoft.Extensions.DependencyInjection;
 using MongoDB.Bson;
+using MongoDB.Bson.IO;
+using MongoDB.Bson.Serialization;
 using MongoDB.Driver;
 using Xunit;
 
@@ -35,7 +37,8 @@ public sealed class PreOrderFu03DestinationMongoTests : PreOrderTestBase
 
     private Task<List<BsonDocument>> All(IMongoCollection<BsonDocument> collection) => collection.Find(new BsonDocument()).Sort("{_id:1}").ToListAsync();
 
-    private (int Exit, string Output, string Error) Rollback(bool apply) => MongoScript.Run(_mongo.Db, "mod0156-fu03-rollback.js", ("FU03_APPLY", apply ? "YES" : ""));
+    private (int Exit, string Output, string Error) Rollback(bool apply, string target = "")
+        => MongoScript.Run(_mongo.Db, "mod0156-fu03-rollback.js", ("FU03_APPLY", apply ? "YES" : ""), ("FU03_TARGET", target));
 
     [Fact]
     public async Task AC12_AC34_the_destination_is_written_with_the_submission_only_and_an_unknown_one_is_not_written()
@@ -143,6 +146,102 @@ public sealed class PreOrderFu03DestinationMongoTests : PreOrderTestBase
         Assert.Equal(before.Select(WithoutNewFields), await All(Orders));
         Assert.Equal(PreOrderStatuses.Draft, Ok(await W.Send(new GetPreOrderByIdQuery(draft.Id), PreOrderWorld.Rep)).Status);
         Assert.Equal(PreOrderStatuses.PendingApproval, Ok(await W.Send(new GetPreOrderByIdQuery(whole.Id), PreOrderWorld.Rep)).Status);
+    }
+
+    // ── the rollback of DL-3 alone (FU03_TARGET=DL2) ─────────────────────────────────────────────────────────────
+
+    /// <summary>The line's rule read as DL-2 maps it: the registered strict map without the one member DL-3 added (the only change of
+    /// the stored order between the two).</summary>
+    private static PreOrderRuleRef ReadAsDl2(BsonValue ruleRef)
+    {
+        var today = BsonClassMap.LookupClassMap(typeof(PreOrderRuleRef));
+        Assert.False(today.IgnoreExtraElements);
+        var before = new BsonClassMap<PreOrderRuleRef>();
+        foreach (var member in today.DeclaredMemberMaps.Where(m => m.MemberName != Bearer))
+        {
+            before.MapMember(member.MemberInfo).SetElementName(member.ElementName).SetSerializer(member.GetSerializer());
+        }
+
+        before.SetIgnoreExtraElements(today.IgnoreExtraElements);
+        before.Freeze();
+        using var reader = new BsonDocumentReader(ruleRef.AsBsonDocument);
+        return new BsonClassMapSerializer<PreOrderRuleRef>(before).Deserialize(BsonDeserializationContext.CreateRoot(reader));
+    }
+
+    private Task Rule(int key, string? country, Guid? distributor, string status = PricingRuleStatuses.Active)
+        => new PricingRuleRepository(_mongo.Db).InsertAsync(RuleScopeWorld.Entity(key, 10, country, distributor, bearer: PricingCostBearers.Distributor, status: status), default);
+
+    [Fact]
+    public async Task AC34_the_rollback_to_DL2_takes_only_the_line_field_and_DL2_reads_the_line_again()
+    {
+        await ThreeLines();
+        await ThreeLines();
+        await Rule(1, "AZ", null);                                                   // DL-2 knows and applies a country's rule
+        await Rule(2, null, Guid.NewGuid(), PricingRuleStatuses.Retired);            // a closed distributor's rule stops nothing
+        var (orders, rules) = (await All(Orders), await All(Rules));
+        Assert.Throws<FormatException>(() => ReadAsDl2(RuleRefs(orders[0])[0]));
+
+        var dry = Rollback(apply: false, "DL2");
+        Assert.True(dry.Exit == 0, dry.Output + dry.Error);
+        Assert.Contains("commercial_pre_orders = 2", dry.Output);
+        Assert.DoesNotContain("commercial_pricing_rules", dry.Output);
+        Assert.Equal(orders, await All(Orders));
+
+        for (var run = 0; run < 2; run++)                                             // a second run changes nothing
+        {
+            var (exit, output, error) = Rollback(apply: true, "DL2");
+            Assert.True(exit == 0, output + error);
+            Assert.Contains("kalan yeni alan: 0", output);
+            Assert.Equal(rules, await All(Rules));
+        }
+
+        var after = await All(Orders);
+        var lines = after.SelectMany(RuleRefs).OfType<BsonDocument>().ToList();
+        Assert.Equal(4, lines.Count);
+        Assert.All(lines, r => Assert.Equal(["RuleKey", "RuleVersion"], r.Names));
+        Assert.All(lines, r => Assert.Equal((r["RuleKey"].AsString, r["RuleVersion"].AsInt32), (ReadAsDl2(r).RuleKey.ToString("D"), ReadAsDl2(r).RuleVersion)));
+        Assert.All(after, d => Assert.Equal("TR", d[Field].AsString));               // DL-2's own field stays
+        orders.SelectMany(RuleRefs).OfType<BsonDocument>().ToList().ForEach(r => r.Remove(Bearer));
+        Assert.Equal(orders, after);
+        Rules.DeleteMany(new BsonDocument());
+    }
+
+    [Theory]
+    [InlineData(PricingRuleStatuses.Draft, null)]
+    [InlineData(PricingRuleStatuses.InReview, null)]
+    [InlineData(PricingRuleStatuses.Active, null)]
+    [InlineData(PricingRuleStatuses.Active, "AZ")]
+    public async Task AC34_an_open_distributor_s_rule_stops_the_rollback_to_DL2_before_any_order_is_written(string status, string? country)
+    {
+        await Pending();
+        await Rule(1, country, Guid.NewGuid(), status);
+        var before = (await All(Orders), await All(Rules));
+
+        var (exit, _, error) = Rollback(apply: true, "DL2");
+
+        Assert.NotEqual(0, exit);
+        Assert.Contains("DUR", error);
+        Assert.Equal(before.Item1, await All(Orders));
+        Assert.Equal(before.Item2, await All(Rules));
+        Rules.DeleteMany(new BsonDocument());
+    }
+
+    [Theory]
+    [InlineData("DL1")]
+    [InlineData("dl2")]
+    [InlineData("DL3")]
+    [InlineData(" ")]
+    public async Task AC34_an_unknown_target_stops_the_rollback_and_nothing_is_written(string target)
+    {
+        await Pending();
+        var before = await All(Orders);
+
+        var (exit, _, error) = Rollback(apply: true, target);
+
+        Assert.NotEqual(0, exit);
+        Assert.Contains("DUR", error);
+        Assert.Contains("FU03_TARGET", error);
+        Assert.Equal(before, await All(Orders));
     }
 
     [Theory]

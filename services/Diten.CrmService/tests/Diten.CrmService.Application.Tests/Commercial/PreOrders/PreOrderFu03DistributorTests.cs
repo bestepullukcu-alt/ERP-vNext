@@ -31,18 +31,22 @@ public sealed class PreOrderFu03DistributorTests : PreOrderTestBase
     private readonly Guid _main, _sub, _depot;
     private int _code;
 
-    public PreOrderFu03DistributorTests() : this(new(), new()) { }
+    private readonly VanishingAccounts.Control _vanishing;
 
-    private PreOrderFu03DistributorTests(PreOrderMailTests.DedupingPlatform platform, PreOrderDocumentTests.RecordingRenderer renderer)
+    public PreOrderFu03DistributorTests() : this(new(), new(), new()) { }
+
+    private PreOrderFu03DistributorTests(PreOrderMailTests.DedupingPlatform platform, PreOrderDocumentTests.RecordingRenderer renderer,
+        VanishingAccounts.Control vanishing)
         : base(services =>
         {
+            vanishing.Register(services);
             PreOrderMailTests.Wire(platform, null)(services);
             services.AddSingleton<IPreOrderDocumentRenderer>(renderer);
             services.AddSingleton<IPreOrderDocumentStore>(new PreOrderDocumentTests.FakeDocumentStore());
             services.AddScoped<IPreOrderDocumentProducer, PreOrderDocumentProducer>();
         })
     {
-        (_platform, _renderer) = (platform, renderer);
+        (_platform, _renderer, _vanishing) = (platform, renderer, vanishing);
         W.Rules.Store.Clear();
         W.Settings.Store.Single().ApprovalMode = PreOrderApprovalModes.AutoWithinLimits;
         _main = Account("Ana");
@@ -135,6 +139,40 @@ public sealed class PreOrderFu03DistributorTests : PreOrderTestBase
 
         W.Relationships.Down = false;
         Ok(await Submit(draft));
+    }
+
+    /// <summary>The distributor is gone after any number of reads: the main's rule or the depot's refusal, never the general rule.</summary>
+    [Fact]
+    public async Task AC37_a_distributor_that_vanishes_while_the_order_reads_is_refused_and_never_without_its_main()
+    {
+        Seed(General, 50);
+        Seed(OfMain, 40, distributor: _main);
+        foreach (var submission in new[] { false, true })
+        {
+            var draft = submission ? await Signed(_sub) : Guid.Empty;
+            var before = submission ? JsonSerializer.Serialize(W.Stored(draft)) : null;
+            var answers = new List<string>();
+            for (var reads = 0; answers.Count == 0 || answers[^1] != "3"; reads++)
+            {
+                Assert.InRange(reads, 0, 20);
+                _vanishing.VanishAfter(_sub, reads);
+                if (submission)
+                {
+                    var sent = await Submit(draft);
+                    answers.Add(sent.IsSuccessful ? $"{KeyOf(W.Stored(draft).Lines[0].RuleRef?.RuleKey)}" : $"{sent.StatusCode} {Code(sent)}");
+                    Assert.True(sent.IsSuccessful || before == JsonSerializer.Serialize(W.Stored(draft)));
+                }
+                else
+                {
+                    var preview = await Preview(_sub);
+                    answers.Add(preview.IsSuccessful ? $"{KeyOf(preview.Data!.Lines[0].RuleKey)}" : $"{preview.StatusCode} {Code(preview)}");
+                }
+            }
+
+            _vanishing.VanishAfter(Guid.Empty, int.MaxValue);
+            Assert.True(answers.Count >= 3, string.Join(", ", answers));              // the depot's read and the main's read are both passed
+            Assert.All(answers.SkipLast(1), a => Assert.Equal($"400 {PreOrderErrors.DepotInvalid}", a));
+        }
     }
 
     // ── AC-24: what the preview still needs ──────────────────────────────────────────────────────────────────────
