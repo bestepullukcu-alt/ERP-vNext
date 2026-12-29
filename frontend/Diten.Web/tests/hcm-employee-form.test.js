@@ -1259,6 +1259,11 @@ describe("hiring form", () => {
     expect(messageKey()).toBe("DraftNotEditable");
     expect(control("legalLastName").disabled).toBe(true);
     expect(shown("#hcm-form-save")).toBe(false);
+    // The review still reads the check of the request, and says nothing about saving a draft there.
+    await click("#hcm-step-review-trigger");
+    await until(() => document.getElementById("hcm-check-result").textContent !== "");
+    expect(shown('[data-review="status"]')).toBe(true);
+    expect(shown('[data-review="send-closed"]')).toBe(false);
     expect(writes(server)).toHaveLength(0);
   });
 

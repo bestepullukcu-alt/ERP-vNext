@@ -736,6 +736,8 @@
         const box = find('#hcm-check-result');
         box.classList.remove('d-none', 'alert-success', 'alert-warning');
         show(card, !!state.check);
+        // A request that is no longer a draft cannot be saved: the line about saving it is not said.
+        show(find('[data-review="send-closed"]'), !state.draft || state.draft.requestStatus === 'Draft');
         if (!state.check) {
             box.classList.add('d-none');
             box.textContent = '';
