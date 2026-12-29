@@ -1909,6 +1909,28 @@ describe("hiring form: its steps, its warnings and its cancellation (DL-10)", ()
     expect(writes(server)).toHaveLength(1);
   });
 
+  it("stays put when the first of quick step changes cannot be saved, and asks only once", async () => {
+    let release;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method) => (method === "PATCH" && !release
+        ? new Promise((resolve) => { release = () => resolve(failed(500, "HCM_UNEXPECTED")); })
+        : null)
+    });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Hızlı");
+    for (let i = 0; i < 3; i += 1) document.querySelector('[data-step-move="next"]').click();
+    await until(() => !!release);
+    release();
+    await until(() => messageKey() === "RequestFailed");
+    await settle();
+    await settle();
+
+    // The clicks behind it would have been answered with a saved draft; they are dropped with the one that failed.
+    expect(writes(server)).toHaveLength(1);
+    expect(atStep()).toBe("person");
+  });
+
   it("makes all six choice boxes the same widget and says the two manager sentences apart (AC-103)", async () => {
     await mount(service());
     for (const name of ["legalEntityId", "workerType", "organizationUnitId", "positionId", "contractType", "workMode"]) {
