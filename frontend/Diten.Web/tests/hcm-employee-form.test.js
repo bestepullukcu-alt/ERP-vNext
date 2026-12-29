@@ -36,9 +36,12 @@ const sharedWords = Object.fromEntries([...read("Resources", "SharedResource.tr.
   .matchAll(/<data name="(BackToList|Loading|SelectPlaceholder|NoViewPermission|AskManagerForPermission|ErrorOccurred)"[^>]*>\s*<value>([\s\S]*?)<\/value>/g)]
   .map(([, key, text]) => [key, text]));
 
+// The wait is measured on a clock that only goes forward (the wall clock of a machine can jump), and the condition is
+// looked at once more before giving up.
 const until = async (predicate, ms = 4000) => {
-  const end = Date.now() + ms;
-  while (Date.now() < end) { if (predicate()) return; await new Promise((r) => setTimeout(r, 5)); }
+  const end = performance.now() + ms;
+  while (performance.now() < end) { if (predicate()) return; await new Promise((r) => setTimeout(r, 5)); }
+  if (predicate()) return;
   throw new Error("timed out");
 };
 const settle = () => new Promise((r) => setTimeout(r, 40));
