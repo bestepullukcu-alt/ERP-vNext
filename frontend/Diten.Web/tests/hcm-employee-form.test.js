@@ -162,7 +162,9 @@ const click = async (selector) => { document.querySelector(selector).click(); aw
 const stepTo = (key) => click(`#hcm-step-${key}-trigger`);
 const atStep = () => window.HcmEmployeeForm.step();
 const reviewValue = (name) => document.getElementById(`hcm-review-${name}`).textContent;
-const noPermission = () => `${sharedWords.NoViewPermission} ${sharedWords.AskManagerForPermission}`;
+const noPermission = () => [sharedWords.NoViewPermission, sharedWords.AskManagerForPermission];
+// The lines the reader sees one under the other.
+const lines = (node) => [...node.querySelectorAll(":scope > .d-block")].map((line) => line.textContent);
 const checks = (server) => server.asked.filter((r) => r.url.endsWith("/check")).length;
 const mistype = async (name, text) => {
   const node = shownBox(name);
@@ -355,7 +357,7 @@ describe("hiring form", () => {
       await mount(server, { draftId: ID });
       const wrapper = document.querySelector(`[data-field="${field}"]`);
       await until(() => wrapper.querySelector("[data-note]").textContent !== "");
-      expect(wrapper.querySelector("[data-note]").textContent).toBe(noPermission());
+      expect(lines(wrapper.querySelector("[data-note]"))).toEqual(noPermission());
       expect(document.body.textContent).not.toContain(permission);
       expect(wrapper.querySelector("[data-control]").classList.contains("d-none")).toBe(true);
     }
@@ -365,7 +367,7 @@ describe("hiring form", () => {
       await mount(server, held ? { draftId: ID } : { canReadCompanies: false });
       const wrapper = document.querySelector('[data-field="legalEntityId"]');
       await until(() => wrapper.querySelector("[data-note]").textContent !== "");
-      expect(wrapper.querySelector("[data-note]").textContent).toBe(noPermission());
+      expect(lines(wrapper.querySelector("[data-note]"))).toEqual(noPermission());
       expect(document.body.textContent).not.toContain("mdm.legal-entities.read");
       expect(wrapper.querySelector("[data-control]").classList.contains("d-none")).toBe(true);
     }
@@ -894,7 +896,8 @@ describe("hiring form", () => {
     expect(document.querySelector('[data-review="dependencies"]').textContent).toContain(`${words.Dependency_timeZone}: ${words.CheckUnreachable}`);
     // An unread check is not the reader's own mistake, and it is said so: not as an error answer is.
     expect(document.querySelector('[data-review="dependencies"]').textContent).not.toContain(words.DependencyUnavailable);
-    expect(document.querySelector('[data-review="dependencies"]').textContent).toContain(noPermission());
+    expect(lines(document.querySelector('[data-review="dependencies"] li:last-child'))).toEqual(
+      [`${words.Dependency_positions}: ${sharedWords.NoViewPermission}`, sharedWords.AskManagerForPermission]);
     expect(document.body.textContent).not.toContain("platform.positions.read");
   });
 

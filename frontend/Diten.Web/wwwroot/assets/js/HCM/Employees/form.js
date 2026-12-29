@@ -92,7 +92,13 @@
     // What the reader can put right. Anything else keeps them where they are.
     const correctable = (status) => [400, 409, 422].includes(status);
     const general = (status) => status === 0 || status >= 500;
-    const noPermission = () => `${t('NoViewPermission')} ${t('AskManagerForPermission')}`;
+    // Two shared sentences, neither written with a full stop: they are drawn as two lines.
+    const noPermission = () => [t('NoViewPermission'), t('AskManagerForPermission')];
+    const say = (node, text) => {
+        if (!Array.isArray(text)) { node.textContent = text || ''; return; }
+        node.textContent = '';
+        text.forEach((line) => node.appendChild(element('span', 'd-block', line)));
+    };
 
     // Text the date field would not take: the field was emptied for it and stays marked until a date is chosen.
     const refusedText = (name) => {
@@ -452,7 +458,7 @@
     // ---- company, unit, position, manager --------------------------------------------------------------------------------
     const note = (name, text) => {
         const target = wrapper(name)?.querySelector('[data-note]');
-        if (target) target.textContent = text || '';
+        if (target) say(target, text);
     };
 
     const offerControl = (name, visible) => show(wrapper(name)?.querySelector('[data-control]'), visible);
@@ -565,7 +571,7 @@
         box.classList.remove('alert-primary', 'alert-warning', 'alert-secondary');
         box.classList.add(`alert-${view.tone}`);
         box.querySelector('i').className = `bx ${view.icon} mt-0`;
-        find('#hcm-manager').textContent = view.text;
+        say(find('#hcm-manager'), view.text);
     };
 
     const unread = () => ({ state: 'unavailable', items: [] });
@@ -669,7 +675,7 @@
     const writeReview = (name, text) => {
         const target = find(`#hcm-review-${name}`);
         if (!target) return;
-        target.textContent = text || t('NotEntered');
+        say(target, text || t('NotEntered'));
         target.closest('.backbone-preview-field')?.classList.toggle('backbone-preview-field-muted', !text);
     };
 
@@ -756,7 +762,7 @@
         head.appendChild(element('span', 'fw-medium text-heading', lines[0]));
         if (badge) head.appendChild(element('span', 'badge bg-label-danger', badge));
         body.appendChild(head);
-        lines.slice(1).filter(Boolean).forEach((line) => body.appendChild(element('span', 'd-block small text-body-secondary', line)));
+        lines.slice(1).flat().filter(Boolean).forEach((line) => body.appendChild(element('span', 'd-block small text-body-secondary', line)));
         label.appendChild(body);
         return label;
     };
@@ -885,8 +891,12 @@
         section('missing', (data.missing || []).map((item) => fieldLink(item.field, labelOf(item.field))));
         section('errors', (data.errors || []).map(reasoned));
         section('warnings', (data.warnings || []).map(reasoned));
-        section('dependencies', (data.dependencies || []).map((item) => element('li', '',
-            `${t(`Dependency_${item.name}`)}: ${item.state === 'forbidden' ? noPermission() : t('CheckUnreachable')}`)));
+        section('dependencies', (data.dependencies || []).map((item) => {
+            const [first, ...rest] = item.state === 'forbidden' ? noPermission() : [t('CheckUnreachable')];
+            const row = element('li');
+            say(row, [`${t(`Dependency_${item.name}`)}: ${first}`, ...rest]);
+            return row;
+        }));
         const search = data.search || { state: 'ok' };
         const notice = find('[data-review="search"]');
         notice.textContent = search.state === 'temporary' ? t('SearchTemporary')
