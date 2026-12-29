@@ -598,6 +598,12 @@
   <data name="CancelOnlyConfirm" xml:space="preserve">
     <value>لا يمكن فتح طلب جديد. هل تريد إلغاء هذا الطلب فقط؟</value>
   </data>
+  <data name="OrderPharmacyGone" xml:space="preserve">
+    <value>لم يعد من الممكن استخدام صيدلية الطلب.</value>
+  </data>
+  <data name="OrderDepotGone" xml:space="preserve">
+    <value>لم يعد من الممكن استخدام مستودع الطلب.</value>
+  </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>أُلغي الطلب المسبق.</value>
   </data>

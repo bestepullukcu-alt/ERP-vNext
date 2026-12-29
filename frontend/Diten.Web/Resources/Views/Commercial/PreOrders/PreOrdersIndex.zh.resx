@@ -598,6 +598,12 @@
   <data name="CancelOnlyConfirm" xml:space="preserve">
     <value>无法新建订单。仅取消此订单吗？</value>
   </data>
+  <data name="OrderPharmacyGone" xml:space="preserve">
+    <value>订单中的药店已无法使用。</value>
+  </data>
+  <data name="OrderDepotGone" xml:space="preserve">
+    <value>订单中的经销商已无法使用。</value>
+  </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>预订单已取消。</value>
   </data>

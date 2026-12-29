@@ -56,7 +56,7 @@ public sealed class PreOrdersIndex
         // W6-FIX-e (G-15) — the cancellation says who the mail reached, or that a party had no e-mail to be told by
         "CancelNotifiedDepot", "CancelNotifiedPharmacy", "CancelNoEmailDepot", "CancelNoEmailPharmacy",
         // MOD-0168-FU02 — the way out where no new order can be opened
-        "CancelOnlyConfirm"
+        "CancelOnlyConfirm", "OrderPharmacyGone", "OrderDepotGone"
     ];
 
     /// <summary>The strings the views themselves write (headings, labels, buttons) and the export's column headers.</summary>

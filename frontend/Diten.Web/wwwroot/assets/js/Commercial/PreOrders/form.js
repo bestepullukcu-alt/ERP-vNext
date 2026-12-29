@@ -418,6 +418,10 @@ const PreOrderForm = (function () {
      */
     const askNewOrder = () => U.request('POST', endpoint + '/preview', { pharmacyAccountId: (S.order.pharmacy || {}).accountId || null, depotAccountId: (S.order.depot || {}).accountId || null, lines: C.linesInput(S.lines, false) });
 
+    // why no new order can be opened: the rule's words for a party tell the form's user to choose one — here there is nothing to choose
+    const GONE = { pre_order_pharmacy_invalid: 'OrderPharmacyGone', pre_order_depot_invalid: 'OrderDepotGone' };
+    const whyNoNewOrder = (r) => L()[GONE[C.errorCode(r.body)]] || U.errorText(r);
+
     const wayOut = async () => {
         const action = byId('po-lock-action').getAttribute('data-action');
         if (!S.order || !action) return;
@@ -426,7 +430,7 @@ const PreOrderForm = (function () {
             if (!reason) return;
             const p = await askNewOrder();
             if (p.status === 400) {
-                U.confirm(L().CancelTitle, U.errorText(p) + ' ' + (L().CancelOnlyConfirm || ''), L().CancelConfirm, 'danger', async () => {
+                U.confirm(L().CancelTitle, whyNoNewOrder(p) + ' ' + (L().CancelOnlyConfirm || ''), L().CancelConfirm, 'danger', async () => {
                     if (!(await cancelOrder(reason))) return;
                     U.flashToast(L().CancelledToast, 'success');
                     window.location.href = '/Commercial/PreOrders/Details/' + encodeURIComponent(S.order.id);

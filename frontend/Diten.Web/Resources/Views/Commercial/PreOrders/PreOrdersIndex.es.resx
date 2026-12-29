@@ -598,6 +598,12 @@
   <data name="CancelOnlyConfirm" xml:space="preserve">
     <value>No se puede abrir un pedido nuevo. ¿Cancelar solo este pedido?</value>
   </data>
+  <data name="OrderPharmacyGone" xml:space="preserve">
+    <value>La farmacia del pedido ya no se puede usar.</value>
+  </data>
+  <data name="OrderDepotGone" xml:space="preserve">
+    <value>El distribuidor del pedido ya no se puede usar.</value>
+  </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>Se canceló el prepedido.</value>
   </data>

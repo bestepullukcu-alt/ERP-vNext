@@ -598,6 +598,12 @@
   <data name="CancelOnlyConfirm" xml:space="preserve">
     <value>Новый заказ открыть нельзя. Только отменить этот заказ?</value>
   </data>
+  <data name="OrderPharmacyGone" xml:space="preserve">
+    <value>Аптека этого заказа больше недоступна.</value>
+  </data>
+  <data name="OrderDepotGone" xml:space="preserve">
+    <value>Дистрибьютор этого заказа больше недоступен.</value>
+  </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>Предзаказ отменён.</value>
   </data>

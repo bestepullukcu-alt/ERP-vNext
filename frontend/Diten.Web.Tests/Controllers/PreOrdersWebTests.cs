@@ -300,24 +300,28 @@ globalThis.fetch = (url) => { urls.push(url); return Promise.resolve({ ok: true,
     {
         foreach (var culture in new[] { "", "en", "tr", "fr", "es", "zh", "ar", "ru" })
         {
-            Assert.False(string.IsNullOrWhiteSpace(Page(culture)["CancelOnlyConfirm"]), culture);
+            Assert.All(new[] { "CancelOnlyConfirm", "OrderPharmacyGone", "OrderDepotGone" }, k => Assert.False(string.IsNullOrWhiteSpace(Page(culture)[k]), culture + " " + k));
         }
 
-        Assert.Contains("CancelOnlyConfirm", PreOrdersIndex.ScriptKeys);
+        Assert.All(new[] { "CancelOnlyConfirm", "OrderPharmacyGone", "OrderDepotGone" }, k => Assert.Contains(k, PreOrdersIndex.ScriptKeys));
         if (RunNode("process.stdout.write('ok')") is null) return;
 
         const string order = "{ id: 'o1', version: 7, status: 'approved', priceMode: 'priced', can: { cancel: true }, pharmacy: { accountId: 'ph', name: 'P' }, depot: { accountId: 'de', name: 'D' },"
             + " lines: [{ skuId: 's1', quantity: 20, mf: { buy: 10, free: 2 }, discountPct: 5 }] }";
-        (string[] Urls, JsonElement Out) Run(int preview, bool yes, string reason = "'why'")
+        (string[] Urls, JsonElement Out) Run(int preview, bool yes, string reason = "'why'", int cancel = 200, string code = "")
         {
             var node = RunNode(Ui() + FormDom("{ 'data-screen': 'edit', 'data-order-id': 'o1' }") + @"
-globalThis.L10n = { CancelOnlyConfirm: 'ONLY?', CancelTitle: 'T', CancelConfirm: 'B', Err_unavailable: 'DOWN', Err_generic: 'GENERIC', CancelledToast: 'GONE' };
+globalThis.L10n = { CancelOnlyConfirm: 'ONLY?', CancelTitle: 'T', CancelConfirm: 'B', Err_unavailable: 'DOWN', Err_generic: 'GENERIC', CancelledToast: 'CANCELLED', OrderPharmacyGone: 'PHARMACY GONE', OrderDepotGone: 'DEPOT GONE',
+  'Rule.pre_order_pharmacy_invalid': 'Choose a pharmacy', 'Rule.pre_order_depot_invalid': 'Choose a depot', 'Rule.pre_order_sku_retired': 'A product is retired' };
 globalThis.location = { href: '' };
+const said = [];
+globalThis.sessionStorage = { setItem: (k, v) => { said.push(v); }, getItem: () => null, removeItem() {} };
+U.toast = (text) => { said.push(text); };
 const calls = [];
 globalThis.fetch = (url, o) => { calls.push({ url: url.replace('/Commercial/PreOrders/api', ''), body: o.body ? JSON.parse(o.body) : null });
-  const status = url.endsWith('/preview') ? " + preview + @" : 200;
+  const status = url.endsWith('/preview') ? " + preview + @" : (url.endsWith('/cancel') ? " + cancel + @" : 200);
   const data = url.endsWith('/copy') ? { id: 'o2' } : (url.endsWith('/orders/o1') ? " + order + @" : { items: [] });
-  return Promise.resolve({ ok: status === 200, status: status, text: () => Promise.resolve(JSON.stringify({ data: status === 200 ? data : null })) }); };
+  return Promise.resolve({ ok: status === 200, status: status, text: () => Promise.resolve(JSON.stringify(status === 200 ? { data: data } : { data: null, errors: ['" + code + @"'] })) }); };
 const asked = [];
 globalThis.showConfirm = (title, cb, o) => { asked.push({ text: o.subtext, before: calls.map((c) => c.url), type: o.type }); if (" + (yes ? "true" : "false") + @") { cb(); } };
 U.askReason = () => Promise.resolve(" + reason + @");
@@ -328,7 +332,7 @@ require('" + Path.Combine(ScriptDir(), "form.js").Replace("\\", "/") + @"');
   calls.length = 0;
   await el('po-lock-action').listeners.click();
   await new Promise((r) => setTimeout(r, 20));
-  process.stdout.write(JSON.stringify({ calls: calls, asked: asked, href: location.href, alert: el('po-alert').textContent }));
+  process.stdout.write(JSON.stringify({ calls: calls, asked: asked, href: location.href, alert: el('po-alert').textContent, said: said }));
 })();")!;
             var root = JsonDocument.Parse(node).RootElement;
             return (root.GetProperty("calls").EnumerateArray().Select(c => c.GetProperty("url").GetString()!).ToArray(), root);
@@ -356,6 +360,22 @@ require('" + Path.Combine(ScriptDir(), "form.js").Replace("\\", "/") + @"');
         Assert.Equal(["/preview", "/orders/o1/cancel"], only);
         Assert.Equal("why", yes.GetProperty("calls")[1].GetProperty("body").GetProperty("reason").GetString());
         Assert.Equal("/Commercial/PreOrders/Details/o1", yes.GetProperty("href").GetString());
+        Assert.Contains("CANCELLED", Assert.Single(yes.GetProperty("said").EnumerateArray()).GetString());
+
+        // the cancellation itself is refused (409: the order changed meanwhile), on both ways: the error, no copy, no "cancelled", no move
+        foreach (var preview in new[] { 200, 400 })
+        {
+            var (tried, failed) = Run(preview, yes: true, cancel: 409);
+            Assert.Equal(["/preview", "/orders/o1/cancel"], tried);
+            Assert.Equal(("GENERIC", string.Empty), (failed.GetProperty("alert").GetString(), failed.GetProperty("href").GetString()));
+            Assert.Empty(failed.GetProperty("said").EnumerateArray());
+        }
+
+        // the question names what the order lost — never the form's "choose a pharmacy"; a product's own rule text already does
+        foreach (var (code, why) in new[] { ("pre_order_pharmacy_invalid", "PHARMACY GONE"), ("pre_order_depot_invalid", "DEPOT GONE"), ("pre_order_sku_retired", "A product is retired") })
+        {
+            Assert.Equal(why + " ONLY?", Assert.Single(Run(400, yes: false, code: code).Out.GetProperty("asked").EnumerateArray()).GetProperty("text").GetString());
+        }
 
         // no answer (503), or another refusal: nothing is done and the error is shown
         foreach (var (status, text) in new[] { (503, "DOWN"), (422, "GENERIC") })
