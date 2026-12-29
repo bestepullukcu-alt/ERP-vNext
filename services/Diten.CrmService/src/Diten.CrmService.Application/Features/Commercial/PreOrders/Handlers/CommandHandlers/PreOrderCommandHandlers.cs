@@ -11,6 +11,8 @@ using Diten.CrmService.Domain.Entities.Commercial;
 using Diten.CrmService.Domain.Repositories;
 using Diten.CrmService.Domain.Repositories.Commercial;
 using MediatR;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Diten.CrmService.Application.Features.Commercial.PreOrders.Handlers.CommandHandlers;
 
@@ -25,13 +27,16 @@ public sealed class PreOrderParts
     private readonly IPreOrderMdmDirectory _mdm;
     private readonly SellerResolver _sellers;
     private readonly IReferenceDataCatalogReader? _references;
+    private readonly ILogger<PreOrderParts> _logger;
 
-    public PreOrderParts(IAccountRepository accounts, IPreOrderMdmDirectory mdm, SellerResolver sellers, IReferenceDataCatalogReader? references = null)
+    public PreOrderParts(IAccountRepository accounts, IPreOrderMdmDirectory mdm, SellerResolver sellers, IReferenceDataCatalogReader? references = null,
+        ILogger<PreOrderParts>? logger = null)
     {
         _accounts = accounts;
         _mdm = mdm;
         _sellers = sellers;
         _references = references;
+        _logger = logger ?? NullLogger<PreOrderParts>.Instance;
     }
 
     /// <summary>One account of the order; a store that does not answer is 503, never an exception and never "no such account".</summary>
@@ -41,8 +46,9 @@ public sealed class PreOrderParts
         {
             return (await _accounts.GetByIdAsync(tenantId, accountId, ct), null);
         }
-        catch (Exception) when (!ct.IsCancellationRequested)
+        catch (Exception ex) when (!ct.IsCancellationRequested)
         {
+            _logger.LogWarning(ex, "commercial.pre_order.account_unavailable AccountId={AccountId}", accountId);
             return (null, PreOrderResults.ContextUnavailable<T>("The account"));
         }
     }

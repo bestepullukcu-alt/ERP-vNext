@@ -2,9 +2,11 @@ using System.Reflection;
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Features.Commercial.PreOrders;
 using Diten.CrmService.Application.Features.Commercial.PreOrders.Commands;
+using Diten.CrmService.Application.Features.Commercial.PreOrders.Handlers.CommandHandlers;
 using Diten.CrmService.Application.Features.Commercial.PreOrders.Queries;
 using Diten.CrmService.Domain.Repositories;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Xunit;
 
 namespace Diten.CrmService.Application.Tests.Commercial.PreOrders;
@@ -18,6 +20,7 @@ public sealed class PreOrderFu02AccountsDownTests : PreOrderTestBase
         var accounts = DispatchProxy.Create<IAccountRepository, DownAccounts>();
         ((DownAccounts)(object)accounts).Inner = (IAccountRepository)services.Last(s => s.ServiceType == typeof(IAccountRepository)).ImplementationInstance!;
         services.AddSingleton(accounts);
+        services.AddSingleton<ILogger<PreOrderParts>>(new Lines());
     })
     {
     }
@@ -30,6 +33,19 @@ public sealed class PreOrderFu02AccountsDownTests : PreOrderTestBase
 
         protected override object? Invoke(MethodInfo? method, object?[]? args)
             => Down ? throw new TimeoutException("The account store does not answer.") : method!.Invoke(Inner, args);
+    }
+
+    /// <summary>What the order's reads wrote to the log.</summary>
+    private sealed class Lines : ILogger<PreOrderParts>
+    {
+        public readonly List<(LogLevel Level, string Text, Exception? Error)> Written = new();
+
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+
+        public bool IsEnabled(LogLevel logLevel) => true;
+
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
+            => Written.Add((logLevel, formatter(state, exception), exception));
     }
 
     [Fact]
@@ -46,6 +62,12 @@ public sealed class PreOrderFu02AccountsDownTests : PreOrderTestBase
         Unavailable(await W.Send(new CreatePreOrderCommand(Input())));
         Unavailable(await W.Send(new UpdatePreOrderCommand(draft.Id, Input() with { Note = "Başka not" })));
         Unavailable(await Submit(draft.Id));
+
+        // N-4: each of the five leaves one warning with the failure and the account's id — no name, no body
+        var written = ((Lines)W.Get<ILogger<PreOrderParts>>()).Written;
+        Assert.Equal(new[] { PreOrderWorld.Depot, PreOrderWorld.Depot, PreOrderWorld.Pharmacy, PreOrderWorld.Pharmacy, PreOrderWorld.Pharmacy }
+            .Select(id => (LogLevel.Warning, $"commercial.pre_order.account_unavailable AccountId={id:D}")), written.Select(l => (l.Level, l.Text)));
+        Assert.All(written, l => Assert.IsType<TimeoutException>(l.Error));
 
         Assert.Equal(version, Assert.Single(W.Orders.Store).Version);
         Assert.NotNull(W.Stored(draft.Id).Signature);

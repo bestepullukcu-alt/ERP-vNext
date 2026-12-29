@@ -27,7 +27,7 @@ const PreOrderForm = (function () {
     const endpoint = '/Commercial/PreOrders/api';
     const flag = (name) => !!root && root.getAttribute('data-' + name) === 'true';
 
-    const S = { order: null, context: null, preview: null, lines: [], pharmacy: null, depot: null, dirty: false, busy: false, seq: 0, previewToken: 0, previewTimer: null, wasSigned: false, signReason: '', reread: false };
+    const S = { order: null, context: null, preview: null, lines: [], pharmacy: null, depot: null, dirty: false, busy: false, seq: 0, previewToken: 0, previewTimer: null, wasSigned: false, signReason: '', reread: false, resigning: false };
 
     const isPriced = () => {
         if (S.order && S.order.status !== 'draft') return S.order.priceMode === 'priced';
@@ -194,8 +194,8 @@ const PreOrderForm = (function () {
         const sig = S.order && S.order.signature;
         const isLocked = locked();
         byId('po-signed').classList.toggle('d-none', !sig);
-        byId('po-sign-pad').classList.toggle('d-none', !!sig || isLocked);
-        byId('po-resign').classList.toggle('d-none', !sig || isLocked);
+        byId('po-sign-pad').classList.toggle('d-none', (!!sig && !S.resigning) || isLocked);
+        byId('po-resign').classList.toggle('d-none', !sig || S.resigning || isLocked);
         if (sig) { byId('po-signed').innerHTML = '<div class="po-signed text-heading"><i class="bx bx-check-shield text-success me-1"></i>' + U.Th('SignedBy', sig.signerName, U.moment(sig.signedAt)) + '</div><small class="text-muted">' + U.esc(L().SignedNote) + '</small>'; }
         if (!sig && isLocked) { byId('po-signed').classList.remove('d-none'); byId('po-signed').innerHTML = '<small class="text-muted">' + U.esc(L().SignatureNone) + '</small>'; }
     };
@@ -332,6 +332,7 @@ const PreOrderForm = (function () {
     const fill = (order) => {
         S.order = order;
         S.wasSigned = !!order.signature;
+        S.resigning = false;
         S.pharmacy = order.pharmacy && order.pharmacy.accountId ? { id: order.pharmacy.accountId, text: order.pharmacy.name } : null;
         S.depot = order.depot && order.depot.accountId ? { id: order.depot.accountId, text: order.depot.name } : null;
         S.lines = (order.lines || []).map((l) => ({ key: newKey(), skuId: l.skuId, skuText: (l.sku || {}).name || (l.sku || {}).code || l.skuId, sku: l.sku || null, quantity: l.quantity, mf: C.mfText(l.mf), discount: l.discountPct == null ? '' : String(l.discountPct) }));
@@ -350,10 +351,19 @@ const PreOrderForm = (function () {
 
     const sellerOf = (order) => (order && order.distributor && order.distributor.accountId) || null;
 
+    /** What the pharmacist sees and signs: the pharmacy, the depot, the lines. */
+    const signedPart = (order) => JSON.stringify([(order.pharmacy || {}).accountId || null, (order.depot || {}).accountId || null,
+        (order.lines || []).map((l) => [l.skuId, l.quantity, l.mf ? [l.mf.buy, l.mf.free] : null, l.discountPct == null ? null : l.discountPct])]);
+
+    /** The refused submission changed one thing in one version: who sells. Anything else is somebody else's change. */
+    const onlyResold = (before, now) => now.version === before.version + 1 && signedPart(now) === signedPart(before) && sellerOf(now) !== sellerOf(before);
+
     /**
-     * The draft the CRM changed under this page, read before anything else goes to the CRM (nothing to read: true). When it cannot
-     * be read the page stays unsigned and the next save or signature asks again. What was typed or drawn since stays: the CRM's own
-     * change is one version, and only that one is taken over unseen — anything more is the usual conflict at the save.
+     * The draft the CRM changed under this page, read before anything else goes to the CRM. True = go on (also when there is nothing
+     * to read). When it cannot be read the page stays unsigned and the next attempt asks again. What was typed or drawn since the
+     * refusal stays only when the draft is the one it was typed and drawn for. Somebody else changed it: with something typed the
+     * page keeps its old version, so the save is the usual conflict; without, the new draft is shown, an unsaved drawing goes and
+     * the attempt stops there — the pharmacist never signs what was not on the screen.
      */
     const readAgain = async () => {
         if (!S.reread) return true;
@@ -362,8 +372,15 @@ const PreOrderForm = (function () {
         if (!order) { alertBox((S.signReason + ' ' + U.errorText(r)).trim()); return false; }
         S.reread = false;
         alertBox('');
-        if (!S.dirty) { fill(order); } else if (order.version === S.order.version + 1) { S.order = order; }
-        return true;
+        const expected = onlyResold(S.order, order);
+        if (S.dirty) { if (expected) { S.order = order; } return true; }
+        fill(order);
+        if (expected) return true;
+        if (order.signature) { S.signReason = ''; alertBox(''); }   // signed elsewhere meanwhile: nothing to sign again
+        byId('po-signer').value = '';
+        pad.clear();
+        schedulePreview();
+        return false;
     };
 
     const save = async (quiet) => {
@@ -514,7 +531,7 @@ const PreOrderForm = (function () {
         byId('po-discard').addEventListener('click', discard);
         byId('po-send').addEventListener('click', send);
         byId('po-sign-save').addEventListener('click', sign);
-        byId('po-resign').addEventListener('click', () => { byId('po-sign-pad').classList.remove('d-none'); byId('po-resign').classList.add('d-none'); pad.clear(); });
+        byId('po-resign').addEventListener('click', () => { S.resigning = true; drawSignature(); pad.clear(); });
         byId('po-lock-action').addEventListener('click', wayOut);
         initPad();
 

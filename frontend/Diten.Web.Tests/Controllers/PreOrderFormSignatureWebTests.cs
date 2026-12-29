@@ -86,6 +86,8 @@ public sealed class PreOrderFormSignatureWebTests
         Assert.Equal((true, false, false), (Flag(after, "padOpen"), Flag(after, "saveOpen"), Flag(after, "sendOpen")));
     }
 
+    // "depot" asks again on purpose (CT, F-33's first way): the drawing was made before the save told the page who sells now, so the
+    // form stops, says why and wants a new drawing
     [Theory]
     [InlineData("note")]
     [InlineData("sign")]
@@ -104,6 +106,21 @@ public sealed class PreOrderFormSignatureWebTests
         Assert.Equal("pending_approval", Text(r, "status"));
     }
 
+    [Theory]
+    [InlineData("opened", "", "drawing:", "First Signer")]
+    [InlineData("drawn", "", "drawing:2", null)]
+    [InlineData("named", "First Signer", "drawing:", null)]
+    public void F6b_a_saved_signature_a_drawing_or_a_name_alone_is_enough_to_say_why(string how, string signer, string drawing, string? signedBy)
+    {
+        var r = Run($"resold('{how}')");
+
+        var before = r.GetProperty("before");
+        Assert.Equal(("", signer, drawing, signedBy), (Text(before, "alert"), Text(before, "signer"), Text(before, "drawing"), Text(before, "signedBy")));
+        var after = r.GetProperty("after");
+        Assert.Equal((Reason, "", "drawing:", null), (Text(after, "alert"), Text(after, "signer"), Text(after, "drawing"), Text(after, "signedBy")));
+        Assert.Equal((true, false), (Flag(after, "padOpen"), Flag(after, "sendOpen")));
+    }
+
     [Fact]
     public void F7_under_the_same_distributor_a_drawing_made_after_the_change_survives_the_save_and_an_unsigned_draft_shows_no_reason()
     {
@@ -114,14 +131,61 @@ public sealed class PreOrderFormSignatureWebTests
         Assert.Equal((false, true, true), (Flag(saved, "alertVisible"), Flag(saved, "padOpen"), Flag(saved, "saveOpen")));
         Assert.Equal("New Signer", Text(r.GetProperty("end"), "signedBy"));
         Assert.Equal((false, 6), (Flag(r, "unsigned", "alertVisible"), r.GetProperty("unsigned").GetProperty("version").GetInt32()));
+
+        var old = r.GetProperty("old");                                                                 // a draft from before FU02 gets its first distributor: no change
+        Assert.Equal((false, "First Signer", 6), (Flag(old, "alertVisible"), Text(old, "signedBy"), old.GetProperty("version").GetInt32()));
+        Assert.Equal((true, "New Signer", "drawing:6"), (Flag(old, "signedShown"), Text(old, "signer"), Text(old, "drawing")));
     }
 
     [Fact]
-    public void F8_sign_again_opens_an_empty_pad()
+    public void F8_sign_again_opens_an_empty_pad_that_stays_open_until_the_signature_is_saved_and_never_on_a_sent_order()
     {
-        var after = Run("resign()");
+        var r = Run("resign()");
 
-        Assert.Equal((true, "drawing:", false), (Flag(after, "padOpen"), Text(after, "drawing"), Flag(after, "saveOpen")));
+        var opened = r.GetProperty("opened");
+        Assert.Equal((true, "drawing:", false), (Flag(opened, "padOpen"), Text(opened, "drawing"), Flag(opened, "saveOpen")));
+        var later = r.GetProperty("later");                                                             // a note was typed and the preview answered
+        Assert.Equal((true, "Second Signer", "drawing:4", true), (Flag(later, "padOpen"), Text(later, "signer"), Text(later, "drawing"), Flag(later, "saveOpen")));
+        Assert.False(Flag(r, "button"));
+        Assert.Equal((false, "Second Signer", true), (Flag(r, "end", "padOpen"), Text(r.GetProperty("end"), "signedBy"), Flag(r, "buttonBack")));
+        Assert.False(Flag(r, "locked", "padOpen"));
+    }
+
+    [Theory]
+    [InlineData("lines")]
+    [InlineData("quantity")]
+    [InlineData("depot")]
+    [InlineData("pharmacy")]
+    [InlineData("seller")]
+    [InlineData("signed")]
+    public void F11_a_drawing_is_never_sent_for_a_draft_that_was_not_on_the_screen(string what)
+    {
+        var r = Run($"changedElsewhere('{what}')");
+
+        Assert.Equal(new[] { "GET /orders/o1", "POST /preview" }, Texts(r, "calls"));                    // no signature request; the new content is previewed
+        var after = r.GetProperty("after");
+        Assert.Equal(("", "drawing:", false), (Text(after, "signer"), Text(after, "drawing"), Flag(after, "saveOpen")));
+        Assert.Equal(what is "lines" or "quantity" ? "500" : "10", Text(r, "quantity"));
+        if (what == "signed")                                                                           // signed elsewhere: nothing to sign again
+        {
+            Assert.Equal((false, false, "Elsewhere", true), (Flag(after, "alertVisible"), Flag(after, "padOpen"), Text(after, "signedBy"), Flag(after, "sendOpen")));
+            return;
+        }
+
+        Assert.Equal((Reason, true, null, false), (Text(after, "alert"), Flag(after, "padOpen"), Text(after, "signedBy"), Flag(after, "sendOpen")));
+        Assert.Equal("Third Signer", Text(r.GetProperty("end"), "signedBy"));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void F12_a_discard_after_an_unread_refusal_reads_first_and_discards_only_the_draft_on_the_screen(bool changedElsewhere)
+    {
+        var r = Run($"discarded({(changedElsewhere ? "true" : "false")})");
+
+        Assert.Equal(new[] { "GET /orders/o1" }, Texts(r, "unread"));
+        Assert.Equal(changedElsewhere ? ["GET /orders/o1"] : new[] { "GET /orders/o1", "POST /orders/o1/discard" }, Texts(r, "read"));
+        Assert.Equal(changedElsewhere ? "draft" : "discarded", Text(r, "status"));
     }
 
     [Fact]

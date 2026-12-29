@@ -71,10 +71,12 @@ function open(saved) {
                 version: o.version + 1, lines, note: body.note, depot: { accountId: body.depotAccountId, name: body.depotAccountId },
                 pharmacy: { accountId: body.pharmacyAccountId, name: 'Pharmacy' }, distributor: { accountId: seller },
                 signature: same && o.depot.accountId === body.depotAccountId && o.pharmacy.accountId === body.pharmacyAccountId
-                    && o.distributor.accountId === seller ? o.signature : null
+                    && (!o.distributor || o.distributor.accountId === seller) ? o.signature : null // the first distributor of an old draft is no change
             });
         } else if (url.endsWith('/signature')) {
             crm.order = Object.assign({}, o, { version: o.version + 1, signature: { signerName: body.signerName, signedAt: '2026-12-28T10:00:00Z', image: body.imageBase64 } });
+        } else if (url.endsWith('/discard')) {
+            crm.order = Object.assign({}, o, { version: o.version + 1, status: 'discarded' });
         } else if (url.endsWith('/submit')) {
             if (crm.submitError) return fail(422, crm.submitError);
             const seller = crm.sellers[o.depot.accountId];
@@ -98,7 +100,7 @@ function open(saved) {
     let ready = null;
     const window = {
         jQuery, fetch, setTimeout, clearTimeout, console, URLSearchParams, location: { href: '' }, history: { replaceState() {} }, addEventListener() {},
-        requestAnimationFrame: (f) => f(), getComputedStyle: () => ({ color: 'black' }), showToast() {}, sessionStorage: { setItem() {} },
+        showConfirm: (title, yes) => yes(), requestAnimationFrame: (f) => f(), getComputedStyle: () => ({ color: 'black' }), showToast() {}, sessionStorage: { setItem() {} },
         L10n: { SignAgainDistributor: REASON, Err_generic: 'generic', Err_unavailable: 'unavailable', Err_conflict: 'conflict' },
         document: { getElementById: byId, addEventListener: (n, f) => { ready = f; }, documentElement: { lang: 'en' } }
     };
@@ -224,9 +226,21 @@ const scenarios = {
      * The seller above the depot changes and the rep only SAVES (the CRM drops the signature with a 200). `how`: note = signed on this
      * page, then a note; sign = "sign again" was pressed, a new drawing is on the pad, "save signature" saves the draft first; draft =
      * the same with "save draft"; depot = the rep picks a depot of the other distributor and the pharmacist draws before the save.
+     * The last one is meant to ask again (CT, F-33's first way): the form learns the new seller only from the save, so what was
+     * drawn before it was not drawn for that seller — it stops, says why and wants a new drawing.
+     * opened = signed before this page was opened, nothing on the pad; drawn / named = never signed, only a drawing or only a name.
      */
     resold: async (how) => {
-        const page = await open({ signature: null });
+        const page = await open(how === 'opened' ? {} : { signature: null });
+        if (['drawn', 'named', 'opened'].includes(how)) {
+            page.moveSeller();
+            await page.note('Other note');
+            if (how !== 'opened') { await page.draw(2, how === 'named' ? 'First Signer' : ''); }
+            if (how === 'named') { await page.click('po-sign-clear'); }
+            const before = look(page);
+            await page.click('po-save');
+            return { before, after: look(page) };
+        }
         await page.draw(2, 'First Signer');
         await page.click('po-sign-save');
         if (how === 'depot') { page.pickDepot('d3'); } else { page.moveSeller(); await page.note('Other note'); }
@@ -259,15 +273,33 @@ const scenarios = {
         await plain.note('Other note');
         await plain.click('po-save');
         out.unsigned = look(plain);
+        const old = await open({ distributor: null });               // from before FU02: signed, no distributor yet
+        await old.note('Other note');
+        await old.click('po-resign');
+        await old.draw(6, 'New Signer');
+        await old.click('po-save');
+        out.old = look(old);
         return out;
     },
-    /** "Sign again" opens an empty pad. */
+    /** "Sign again" opens an empty pad; it stays open while the rep writes and the preview answers, until the page has a new draft. */
     resign: async () => {
         const page = await open({ signature: null });
         await page.draw(2, 'First Signer');
         await page.click('po-sign-save');
         await page.click('po-resign');
-        return look(page);
+        const out = { opened: look(page) };
+        await page.draw(4, 'Second Signer');
+        await page.note('Other note');
+        await page.settle();
+        out.later = look(page);
+        out.button = page.visible('po-resign');
+        await page.click('po-sign-save');
+        out.end = look(page);
+        out.buttonBack = page.visible('po-resign');
+        const sent = await open({ status: 'pending_approval' });
+        await sent.el('po-resign').fire('click');                    // the button is hidden on a sent order; even so nothing opens
+        out.locked = look(sent);
+        return out;
     },
     /** Another 422 is not about the signature. */
     otherError: async () => {
@@ -307,6 +339,52 @@ const scenarios = {
         out.note = page.crm.order.note || null;
         out.typed = page.el('po-note').value;
         await page.click('po-send');
+        out.status = page.crm.order.status;
+        return out;
+    },
+    /**
+     * The same refusal, nothing typed, the pharmacist drew again — and the draft that is read at last is not the one the refusal
+     * left: `lines` = another device saved other lines; the others are the CRM's own single version with one thing different in it
+     * (`depot`, `pharmacy`, `quantity`, `seller` = the old seller again); `signed` = signed and saved elsewhere.
+     */
+    changedElsewhere: async (what) => {
+        const page = await open({ signature: null });
+        await page.draw(2, 'First Signer');
+        await page.click('po-sign-save');
+        await page.settle();
+        page.moveSeller();
+        page.crm.readFails = true;
+        await page.click('po-send');
+        await page.draw(7, 'Second Signer');
+        await page.settle();                                        // no preview is waiting any more
+        const o = page.crm.order;
+        const more = [{ skuId: 's1', sku: { name: 'SKU 1' }, quantity: 500 }];
+        page.crm.order = Object.assign({}, o, {
+            lines: { version: o.version + 1, lines: more }, quantity: { lines: more }, depot: { depot: { accountId: 'd2', name: 'Depot 2' } },
+            pharmacy: { pharmacy: { accountId: 'p2', name: 'Pharmacy 2' } }, seller: { distributor: { accountId: 'v1' } },
+            signed: { version: o.version + 1, signature: { signerName: 'Elsewhere', signedAt: '2026-12-28T11:00:00Z' } }
+        }[what]);
+        page.crm.readFails = false;
+        const from = page.calls.length;
+        await page.click('po-sign-save');
+        await page.settle();
+        const out = { after: look(page), calls: page.calls.slice(from).map((c) => c.method + ' ' + c.url), quantity: /class="form-control po-qty"[^>]*value="(\d+)"/.exec(page.el('po-lines').innerHTML)[1] };
+        await page.draw(8, 'Third Signer');
+        await page.click('po-sign-save');
+        out.end = look(page);
+        return out;
+    },
+    /** The draft is discarded after a refusal whose draft could not be read: read first, and only the draft on the screen goes. */
+    discarded: async (elsewhere) => {
+        const page = await open();
+        page.moveSeller();
+        page.crm.readFails = true;
+        await page.click('po-send');
+        const ask = async () => { const from = page.calls.length; await page.click('po-discard'); return page.calls.slice(from).map((c) => c.method + ' ' + c.url); };
+        const out = { unread: await ask() };
+        page.crm.readFails = false;
+        if (elsewhere) { page.crm.order = Object.assign({}, page.crm.order, { version: page.crm.order.version + 1, note: 'Somebody else' }); }
+        out.read = await ask();
         out.status = page.crm.order.status;
         return out;
     },

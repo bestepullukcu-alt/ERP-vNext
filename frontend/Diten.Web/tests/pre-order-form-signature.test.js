@@ -43,6 +43,7 @@ describe('pre-order form: the signature after a change', () => {
         expect(await scenarios.removed()).toMatchObject({ padOpen: true, signer: '', drawing: 'drawing:', saveOpen: false, sendOpen: false });
     });
 
+    // 'depot' asks again on purpose (CT, F-33's first way): the drawing was made before the save told the page who sells now
     test.each(['note', 'sign', 'draft', 'depot'])('a save that finds another distributor (%s): the drawing is gone, nothing is signed, the reason stays until a new signature', async (how) => {
         const r = await scenarios.resold(how);
         expect(r.before.saveOpen).toBe(true);
@@ -52,15 +53,45 @@ describe('pre-order form: the signature after a change', () => {
         expect(r.status).toBe('pending_approval');
     });
 
+    test.each([['opened', '', 'drawing:', 'First Signer'], ['drawn', '', 'drawing:2', null], ['named', 'First Signer', 'drawing:', null]])(
+        'another distributor (%s): a signature, a drawing or a name alone is enough to say why', async (how, signer, drawing, signedBy) => {
+            const r = await scenarios.resold(how);
+            expect(r.before).toMatchObject({ alert: '', signer, drawing, signedBy });
+            expect(r.after).toMatchObject({ alert: REASON, padOpen: true, signer: '', drawing: 'drawing:', sendOpen: false, signedBy: null });
+        });
+
     test('the same distributor: a drawing made after the change survives "save draft"; an unsigned draft shows no reason', async () => {
         const r = await scenarios.kept();
         expect(r.saved).toMatchObject({ alertVisible: false, padOpen: true, signer: 'New Signer', drawing: 'drawing:9', saveOpen: true, version: 6 });
         expect(r.end).toMatchObject({ signedBy: 'New Signer', version: 7 });
         expect(r.unsigned).toMatchObject({ alertVisible: false, version: 6 });
+        expect(r.old).toMatchObject({ alertVisible: false, signedShown: true, signedBy: 'First Signer', signer: 'New Signer', drawing: 'drawing:6', version: 6 });
     });
 
-    test('"sign again" opens an empty pad', async () => {
-        expect(await scenarios.resign()).toMatchObject({ padOpen: true, drawing: 'drawing:', saveOpen: false });
+    test('"sign again" opens an empty pad that stays open until the new signature is saved; never on a sent order', async () => {
+        const r = await scenarios.resign();
+        expect(r.opened).toMatchObject({ padOpen: true, drawing: 'drawing:', saveOpen: false });
+        expect(r.later).toMatchObject({ padOpen: true, signer: 'Second Signer', drawing: 'drawing:4', saveOpen: true });
+        expect(r.button).toBe(false);
+        expect(r.end).toMatchObject({ padOpen: false, signedBy: 'Second Signer' });
+        expect(r.buttonBack).toBe(true);
+        expect(r.locked.padOpen).toBe(false);
+    });
+
+    test.each(['lines', 'quantity', 'depot', 'pharmacy', 'seller', 'signed'])('the draft read at last is not the one that was drawn for (%s): nothing is signed', async (what) => {
+        const r = await scenarios.changedElsewhere(what);
+        expect(r.calls).toEqual(['GET /orders/o1', 'POST /preview']);
+        expect(r.after).toMatchObject({ signer: '', drawing: 'drawing:', saveOpen: false });
+        expect(r.after).toMatchObject(what === 'signed' ? { alertVisible: false, padOpen: false, signedBy: 'Elsewhere', sendOpen: true } : { alert: REASON, padOpen: true, signedBy: null, sendOpen: false });
+        expect(r.quantity).toBe(what === 'lines' || what === 'quantity' ? '500' : '10');
+        expect(r.end).toMatchObject(what === 'signed' ? {} : { signedBy: 'Third Signer' });
+    });
+
+    test('discarding after an unread refusal reads first and never discards a draft that was not on the screen', async () => {
+        const own = await scenarios.discarded(false);
+        expect([own.unread, own.read, own.status]).toEqual([['GET /orders/o1'], ['GET /orders/o1', 'POST /orders/o1/discard'], 'discarded']);
+        const other = await scenarios.discarded(true);
+        expect([other.unread, other.read, other.status]).toEqual([['GET /orders/o1'], ['GET /orders/o1'], 'draft']);
     });
 
     test('another 422 keeps the signature and is told in its own words', async () => {
