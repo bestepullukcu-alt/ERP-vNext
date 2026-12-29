@@ -157,8 +157,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     const complete = errors === 0 && filled === needed.length;
                     const tone = complete ? "success" : (errors === 0 && filled > 0 ? "warning" : "danger");
                     chip.className = `badge bg-label-${tone}`;
-                    // "1 / 2" must not turn round in a right-to-left page.
-                    chip.setAttribute("dir", "ltr");
                     chip.textContent = errors > 0 ? errTemplate.replace("{0}", errors) : `${filled} / ${needed.length}`;
                 });
 
