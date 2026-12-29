@@ -1,0 +1,43 @@
+@*
+    THE STEP LIST — the header of a stepped form (theme bs-stepper classes; no style of its own). The page wraps it in its
+    own .bs-stepper next to the content panes. This file produces NO text of its own.
+      - role=tablist / role=tab: bs-stepper keeps aria-selected on the chosen step.
+      - Below lg only the numbers show, with the chosen step's name and counts. The other labels carry d-none; their names
+        stay readable through the narrow copy. A page that moves between steps moves both marks with it
+        (data-step-label gets d-none when not chosen, data-step-narrow-text gets d-none when chosen).
+      - The counter fills data-required-section-badge and shows or hides data-required-section-done / -error.
+        data-step-status is the page's own second state; the counter never writes it.
+*@
+@model Diten.Web.Models.Wizard.StepListViewModel
+@{
+    var active = Model.ActiveStep;
+}
+<div class="bs-stepper-header flex-row flex-wrap flex-lg-column align-items-center align-items-lg-stretch gap-2 gap-lg-3 border-0 m-0 w-100" id="@Model.Id" role="tablist" aria-label="@Model.AriaLabel">
+    @for (var index = 0; index < Model.Steps.Count; index++)
+    {
+        var step = Model.Steps[index];
+        var isActive = ReferenceEquals(step, active);
+        var hasStatus = !string.IsNullOrWhiteSpace(step.StatusText);
+        var tone = "bg-label-" + step.StatusTone.ToString().ToLowerInvariant();
+        <div class="step@(isActive ? " active" : "")" data-target="#@step.TargetId" data-step-key="@step.Key">
+            <button type="button" class="step-trigger justify-content-start text-start text-wrap" id="@(step.TargetId)-trigger" role="tab" aria-selected="@(isActive ? "true" : "false")" aria-controls="@step.TargetId">
+                <span class="bs-stepper-circle position-relative">@(index + 1)<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none@(step.HasError ? "" : " d-none")" aria-hidden="true" data-required-section-error="@step.Key"></i></span>
+                <span class="bs-stepper-label text-wrap d-lg-grid@(isActive ? "" : " d-none")" data-step-label>
+                    <span class="bs-stepper-title text-wrap">@step.Title</span>
+                    @if (!string.IsNullOrWhiteSpace(step.Description))
+                    {
+                        <span class="bs-stepper-subtitle text-wrap">@step.Description</span>
+                    }
+                    <span class="d-flex flex-wrap align-items-center gap-1">
+                        <span data-required-section-badge="@step.Key"></span>
+                        <i class="bx bx-check-circle text-success@(step.Completed ? "" : " d-none")" aria-hidden="true" data-required-section-done="@step.Key"></i>
+                        <span class="badge @tone@(hasStatus ? "" : " d-none")" data-step-status="@step.Key">@step.StatusText</span>
+                    </span>
+                </span>
+                <span class="visually-hidden d-lg-none@(isActive ? " d-none" : "")" data-step-narrow-text>@step.Title <span class="@(hasStatus ? "" : "d-none")" data-step-status="@step.Key">@step.StatusText</span></span>
+                <span class="visually-hidden@(step.Completed ? "" : " d-none")" data-required-section-done="@step.Key">@Model.CompletedText</span>
+                <span class="visually-hidden@(step.HasError ? "" : " d-none")" data-required-section-error="@step.Key">@Model.ErrorText</span>
+            </button>
+        </div>
+    }
+</div>
