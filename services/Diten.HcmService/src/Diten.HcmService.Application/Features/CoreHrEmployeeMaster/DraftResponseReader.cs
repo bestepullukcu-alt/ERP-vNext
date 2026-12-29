@@ -45,8 +45,10 @@ public sealed class DraftResponseReader(IEmployeeChangeHistoryRepository history
         return last?.EventCode == HcmAuditEventNames.DraftSimilarPersonDecided;
     }
 
+    /// <summary>A digest without its text means a date that was lost: it is still the record's, so the lock stays.</summary>
     private async Task<bool> HasBirthDateAsync(Guid tenantId, Guid employeeId, CancellationToken cancellationToken)
-        => (await employees.GetDetailAsync(tenantId, employeeId, cancellationToken))?.Employee.Protected?.DateOfBirth is not null;
+        => (await employees.GetDetailAsync(tenantId, employeeId, cancellationToken))?.Employee.Protected
+            is { DateOfBirth: not null } or { DateOfBirthDigest: not null };
 
     private static bool IsBirthDate(EmployeeFieldChange change) => change.Field == EmployeeSensitiveFieldNames.DateOfBirth;
 }

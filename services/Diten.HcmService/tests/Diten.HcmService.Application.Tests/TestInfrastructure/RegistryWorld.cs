@@ -143,7 +143,8 @@ internal sealed class RegistryWorld : IAsyncDisposable
         Guid? position = null,
         Guid[]? candidates = null,
         Guid? legalEntity = null,
-        DateOnly? start = null)
+        DateOnly? start = null,
+        EmployeeSensitiveValues? values = null)
     {
         var draft = new EmployeeDraftSession
         {
@@ -164,8 +165,8 @@ internal sealed class RegistryWorld : IAsyncDisposable
             WorkEmail = "is.adresi@example.test",
             CandidateUserIds = candidates?.ToList()
         };
-        var values = new EmployeeSensitiveValues(new DateOnly(1971, 7, 8), "taslak.gizli@example.test", "+90 555 444 55 66");
-        draft.ReplaceSensitiveValues(values, Protector.Seal(EmployeeProtectedRecord.Draft(draft.TenantId, draft.Id), values));
+        var sensitive = values ?? new EmployeeSensitiveValues(new DateOnly(1971, 7, 8), "taslak.gizli@example.test", "+90 555 444 55 66");
+        draft.ReplaceSensitiveValues(sensitive, Protector.Seal(EmployeeProtectedRecord.Draft(draft.TenantId, draft.Id), sensitive));
         await InUnitOfWorkAsync((services, token) => services.GetRequiredService<IEmployeeDraftSessionRepository>().AddAsync(draft, token));
         return draft;
     }

@@ -59,6 +59,9 @@ public sealed class EmployeeFieldProtector(IEmployeeProtectionKeyRing keyRing) :
         }
 
         var version = fields.EncryptionKeyVersion;
+        // Before any value is opened: a loss is told whatever the other values hold.
+        RefuseIfLost(record, EmployeeSensitiveFieldNames.DateOfBirth, version, fields.DateOfBirth, fields.DateOfBirthDigest);
+        RefuseIfLost(record, EmployeeSensitiveFieldNames.PersonalEmail, version, fields.PersonalEmail, fields.PersonalEmailDigest);
         var dateOfBirth = OpenField(record, EmployeeSensitiveFieldNames.DateOfBirth, version, fields.DateOfBirth);
         return new EmployeeSensitiveValues(
             dateOfBirth is null ? null : ParseDate(record, version, dateOfBirth),
@@ -83,6 +86,15 @@ public sealed class EmployeeFieldProtector(IEmployeeProtectionKeyRing keyRing) :
         => keyRing.Keys.DigestKeyVersions
             .Select(version => Digest(tenantId, kind, value, version))
             .ToArray();
+
+    /// <summary>A digest is only written together with its text. The phone has none, so a lost phone cannot be told from an empty one.</summary>
+    private static void RefuseIfLost(EmployeeProtectedRecord record, string field, string? keyVersion, string? sealedValue, string? digest)
+    {
+        if (sealedValue is null && digest is not null)
+        {
+            throw Unreadable(record, field, keyVersion, EmployeeProtectedFieldUnreadableException.MissingValue);
+        }
+    }
 
     private string? SealField(EmployeeProtectedRecord record, string field, string? value)
         => value is null ? null : Encrypt(record, field, value);

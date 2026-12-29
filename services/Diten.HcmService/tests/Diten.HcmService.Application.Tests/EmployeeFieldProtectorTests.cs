@@ -105,6 +105,38 @@ public sealed class EmployeeFieldProtectorTests
         Assert.Equal(EmployeeProtectedFieldUnreadableException.MalformedValue, AssertUnreadable(() => _protector.Open(_draft, plain)).ErrorKind);
     }
 
+    /// <summary>A digest without its text is a lost value. It is found before any value is opened, whatever the others hold.</summary>
+    [Theory]
+    [InlineData("DateOfBirth")]
+    [InlineData("PersonalEmail")]
+    public void A_text_that_is_gone_while_its_digest_is_there_does_not_open_as_empty(string lost)
+    {
+        var fields = _protector.Seal(_draft, Values)!;
+        fields.DateOfBirth = lost == "DateOfBirth" ? null : "not ours";
+        fields.PersonalEmail = lost == "PersonalEmail" ? null : "not ours";
+        fields.MobilePhone = "not ours";
+
+        var error = AssertUnreadable(() => _protector.Open(_draft, fields));
+
+        Assert.Equal((lost, "k1", EmployeeProtectedFieldUnreadableException.MissingValue), (error.Field, error.KeyVersion, error.ErrorKind));
+    }
+
+    [Fact]
+    public void A_field_without_text_and_digest_is_empty_and_an_empty_text_is_not()
+    {
+        var fields = _protector.Seal(_draft, Values)!;
+        (fields.DateOfBirth, fields.DateOfBirthDigest, fields.PersonalEmail, fields.PersonalEmailDigest) = (null, null, null, null);
+        Assert.Equal(new EmployeeSensitiveValues(null, null, Values.MobilePhone), _protector.Open(_draft, fields));
+
+        // The phone has no digest, so nothing tells whether it was there.
+        fields.MobilePhone = null;
+        Assert.Equal(EmployeeSensitiveValues.Empty, _protector.Open(_draft, fields));
+
+        fields = _protector.Seal(_draft, Values)!;
+        fields.PersonalEmail = string.Empty;
+        Assert.Equal(EmployeeProtectedFieldUnreadableException.MalformedValue, AssertUnreadable(() => _protector.Open(_draft, fields)).ErrorKind);
+    }
+
     /// <summary>The same value gives the same digest in one tenant only, and the digest key makes it, not the encryption key.</summary>
     [Fact]
     public void Digest_is_the_documented_text_under_the_digest_key()
