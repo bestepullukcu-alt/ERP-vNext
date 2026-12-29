@@ -2096,7 +2096,7 @@
     <value>أدِر الاستثناء</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Purpose" xml:space="preserve">
-    <value>راجِع إشارات الأدلة للزيارات التي بدأت: موقع بعيد أو غير متاح، زيارة قصيرة، رمز QR لم يُمسح أو غير صالح، بدء باستثناء. الإشارة مؤشر يستحق المراجعة، ولا تعني وحدها مخالفة قاعدة.</value>
+    <value>راجِع إشارات الأدلة للزيارات التي بدأت: موقع بعيد أو غير متاح، مدة قصيرة، رمز QR لم يُمسح أو غير صالح، بدء باستثناء. الإشارة مؤشر يستحق المراجعة، ولا تعني وحدها مخالفة قاعدة.</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Audience" xml:space="preserve">
     <value>مديرو المناطق وفريق عمليات المبيعات</value>
@@ -2351,16 +2351,16 @@
     <value>ابدأ الزيارة</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4" xml:space="preserve">
-    <value>بعد الزيارة انقر «إرسال التقرير». لديك 48 ساعة للتقرير؛ وبعدها يُقفل السجل.</value>
+    <value>بعد الزيارة انقر «إرسال التقرير». لديك 48 ساعة للتقرير؛ وبعدها يُقفل السجل. للزيارة التي لم تتم اختر «لم تتم» أو «تأجيل» واذكر السبب.</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4Title" xml:space="preserve">
-    <value>أبلِغ</value>
+    <value>أرسل التقرير أو أغلق الزيارة</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5" xml:space="preserve">
-    <value>للزيارة التي لم تتم اختر «لم تتم» أو «تأجيل» واذكر السبب. يمكنك إضافة زيارة غير مخططة لليوم عبر «زيارة غير مخطط لها».</value>
+    <value>أضف زيارة لليوم عبر «زيارة غير مخطط لها». للمرور السريع أبقِ «زيارة قصيرة» محددة: العرض التقديمي غير إلزامي ويكفي تقرير قصير. لا تُحتسب الزيارة القصيرة ضمن هدف التكرار، لكنها تحدّث تاريخ آخر زيارة. ألغِ التحديد للعرض والتقرير الكاملين.</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5Title" xml:space="preserve">
-    <value>أغلِق ما لم يتم</value>
+    <value>الزيارات غير المخططة والقصيرة</value>
   </data>
   <data name="Help.PREORDERS.Purpose" xml:space="preserve">
     <value>يعرض الطلبات المسبقة للصيدليات التي يمكنك رؤيتها — طلباتك وطلبات فريقك وتلك التي تنتظر موافقتك — مع حالتها ورد المستودع.</value>

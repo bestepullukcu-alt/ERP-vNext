@@ -64,7 +64,7 @@ public static class PageHelpCatalog
             ["CRMDOCTORINSIGHTTHRESHOLDS"] = ["bx-table", "bx-edit-alt", "bx-check-circle", "bx-plus-circle", "bx-history"],
             ["OBJECTIONRESPONSES"] = ["bx-filter-alt", "bx-plus-circle", "bx-send", "bx-check-shield", "bx-archive"],
             ["COMPETITORPRODUCTS"] = ["bx-filter-alt", "bx-plus-circle", "bx-user-voice", "bx-task", "bx-git-merge"],
-            ["VISITWORKSPACE"] = ["bx-calendar-week", "bx-check-double", "bx-play-circle", "bx-send", "bx-calendar-x"],
+            ["VISITWORKSPACE"] = ["bx-calendar-week", "bx-check-double", "bx-play-circle", "bx-send", "bx-run"],
             // WP-MVP1-FU-CLEAN2 (UXH-001): the MVP-1 pages — one icon per step, the same count as Help.{CODE}.Step{n}
             ["STOCKLEDGER"] = ["bx-filter-alt", "bx-bar-chart-alt-2", "bx-table", "bx-history", "bx-plus-circle"],
             ["STOCKLEDGERCREATE"] = ["bx-shuffle", "bx-cube", "bx-map-pin", "bx-calculator", "bx-check-circle"],

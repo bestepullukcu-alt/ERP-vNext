@@ -225,6 +225,16 @@
         };
     };
 
+    /**
+     * WP-VW-W4-FIX-g — the page opens in the SHORT mode: the visit is light and nothing was presented yet (a reopened page
+     * whose execution already carries presented seconds, marks or own notes continues the presentation).
+     */
+    const isShort = (presentation, execution) => {
+        if (!presentation || presentation.visitDepth !== 'light') { return false; }
+        const e = execution || {};
+        return !(e.productTimings || []).some(p => p.seconds > 0) && !(e.marks || []).length && !(e.personalNotes || []).length;
+    };
+
     // ── WP-VW-W4-FIX-e — extra products during the visit (§0.7: in progress → add only) ─────────────────────
     /** "+ add product": an approved or unplanned visit (never a draft week, cancelled or archived) while its execution runs. */
     const canAddProduct = (visit, execution) => {
@@ -375,7 +385,7 @@
         deviceOf, deck, productOrder, step, skipProduct, swipeStep,
         slideKey, timers, tick, slideSeconds, productSeconds, totalSeconds, clock, sinceStart, target, slideBar,
         emptyMark, marks, setInterest, toggleFlag, setObjection, markCount,
-        isProductCard, captureBody, signatureCard, signatureContext,
+        isProductCard, isShort, captureBody, signatureCard, signatureContext,
         digest, pinInitial, pin,
         summaryRows, briefLines, errorText, fmt,
         canAddProduct, indexAfterAdd

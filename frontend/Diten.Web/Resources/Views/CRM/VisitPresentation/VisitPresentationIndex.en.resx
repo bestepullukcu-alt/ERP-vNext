@@ -68,7 +68,7 @@
   <data name="CoVisitorsPlaceholder" xml:space="preserve"><value>Choose the co-visitors</value></data>
   <data name="CoVisitorsMax" xml:space="preserve"><value>At most {0} people.</value></data>
   <data name="NoPeople" xml:space="preserve"><value>No one to choose.</value></data>
-  <data name="DurationConsistency" xml:space="preserve"><value>Duration consistency is on: slide times are recorded; a visit shorter than {0} is flagged.</value></data>
+  <data name="DurationConsistency" xml:space="preserve"><value>Duration consistency is on: slide times are recorded; a visit that lasts less than {0} is flagged.</value></data>
   <data name="FinishVisit" xml:space="preserve"><value>Finish the visit</value></data>
   <data name="FinishConfirmTitle" xml:space="preserve"><value>Finish the visit?</value></data>
   <data name="FinishConfirmText" xml:space="preserve"><value>The end time is taken from the server; the presentation can no longer change.</value></data>
@@ -85,7 +85,7 @@
   <data name="RolePromo" xml:space="preserve"><value>promotion</value></data>
   <data name="RoleReminder" xml:space="preserve"><value>reminder</value></data>
   <data name="MinutesClock" xml:space="preserve"><value>{0} min</value></data>
-  <data name="ShortVisitWarning" xml:space="preserve"><value>The visit was shorter than {0}; it is flagged for duration consistency.</value></data>
+  <data name="ShortVisitWarning" xml:space="preserve"><value>Short duration: the visit lasted less than {0}; it is flagged for duration consistency.</value></data>
   <data name="NotesHeading" xml:space="preserve"><value>Notes</value></data>
   <data name="CoVisitorsLine" xml:space="preserve"><value>Joint visit: {0}</value></data>
   <data name="SignatureTitleApproval" xml:space="preserve"><value>Doctor's confirmation</value></data>
@@ -143,4 +143,6 @@
   <data name="AddProductHint" xml:space="preserve"><value>An added product goes to the end of the list and does not advance the content journey. It cannot be removed while the visit is in progress.</value></data>
   <data name="AddProductSave" xml:space="preserve"><value>Add</value></data>
   <data name="ProductsAdded" xml:space="preserve"><value>Product added.</value></data>
+  <data name="LightVisitText" xml:space="preserve"><value>Short visit — no presentation is required.</value></data>
+  <data name="OpenPresentation" xml:space="preserve"><value>Open the presentation</value></data>
 </root>

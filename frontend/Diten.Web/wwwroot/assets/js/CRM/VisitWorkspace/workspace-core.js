@@ -212,7 +212,8 @@
         // WP-VW-W4-FIX-e — the products of an unplanned visit and the extra products (the detail panel)
         'planned_visit_products_too_many', 'planned_visit_extra_products_draft', 'planned_visit_extra_products_closed',
         'planned_visit_extra_products_locked_in_progress', 'planned_visit_extra_products_in_plan',
-        'planned_visit_extra_products_too_many', 'planned_visit_extra_products_duplicate', 'planned_visit_concurrency_conflict'
+        'planned_visit_extra_products_too_many', 'planned_visit_extra_products_duplicate', 'planned_visit_concurrency_conflict',
+        'planned_visit_depth_invalid', 'planned_visit_depth_unplanned_only' // WP-VW-W4-FIX-g — the short visit
     ];
 
     /** The first known code in an envelope's errors (the CRM puts the code next to the message). */
@@ -358,9 +359,10 @@
      * WP-VW-W4-FIX-e — a doctor with an institution link ({ type: 'contact', id, linkId }) is sent as the
      * 'account-contact-link' target (the CRM derives the institution; no account id from here); the doctor's optional
      * products ([{ productId, role }], in order, at most 5) go as `products`. A pharmacy body is unchanged.
+     * WP-VW-W4-FIX-g — a short visit (doctor or pharmacy) adds visitDepth: 'light'; otherwise the field is not sent (= full).
      */
     const UNPLANNED_MAX_PRODUCTS = 5;
-    const unplannedBody = (target, today, time, nowMs, products) => {
+    const unplannedBody = (target, today, time, nowMs, products, light) => {
         const t = target && typeof target === 'object' ? target : { type: 'contact', id: target };
         const start = time && endTimeOf(time) ? time : null;
         const pharmacy = t.type === 'pharmacy';
@@ -381,6 +383,7 @@
         if (picked.length) {
             body.products = picked.map(p => ({ productId: p.productId, role: String(p.role || '').toLowerCase() === 'promo' ? 'promo' : 'non-promo' }));
         }
+        if (light) { body.visitDepth = 'light'; }
         return body;
     };
 
@@ -488,6 +491,9 @@
      * ctx = { nowMs, narrow, visits } — visits: the read's visits (a rescheduled visit's new date is its successor's).
      * bottom = { key, args } in the user's language, or null.
      */
+    /** WP-VW-W4-FIX-g — a short visit (the CRM's visitDepth; a visit without the field is full). */
+    const isLight = v => !!v && v.visitDepth === 'light';
+
     const cardModel = (v, ctx) => {
         const c = ctx || {};
         const st = statusStyle(v && v.workStatus);
@@ -513,6 +519,7 @@
             chips: ((v && v.plannedContent) || []).map((x, i) => ({ name: productLabel(x), promo: isPromo(x, i) })),
             pinned: !!(v && v.isPinned),
             unplanned: !!(v && v.source === 'unplanned'),
+            light: isLight(v),
             rescheduledFrom: !!(v && v.rescheduledFromPlannedVisitId),
             live: st.live,
             bottom: bottom,
@@ -820,7 +827,7 @@
         STATUSES, statusStyle, countdown, showsCountdown, layoutFor, PHONE_MAX, actionsFor, noteState, canSave,
         saveNotDone, ERROR_CODES, errorKey, errorText, productLabel, contentRoles, noContentReason, journeyBadge, filterVisits, loadFilters,
         saveFilters, FILTER_KEY, addDays, mondayOf, weekWindow, isWeekend, weekRange, monthGrid, showWeekend, capacity, reopenOk, REOPEN_MIN, lastReportOf, visitKey,
-        eventOf, unplannedBody, endTimeOf, UNPLANNED_MINUTES, UNPLANNED_MAX_PRODUCTS,
+        eventOf, unplannedBody, isLight, endTimeOf, UNPLANNED_MINUTES, UNPLANNED_MAX_PRODUCTS,
         canPlanWeek, PIN_STEP, roundToStep, pinFromDrop, pinsWith, PIN_CODES, pinKey, pinText, pinMoveCode,
         dragItem, parseDragItem, accountOptions, unplacedRows, sessionVersionOf, weekStateOfSession,
         compactCard, tinyCard, cardModel, stepMinutes, estimate, monthCell, DIALOG_TABS, dialogTabs, dayHead, LEGEND, productDistribution, alertFor, isPromo,

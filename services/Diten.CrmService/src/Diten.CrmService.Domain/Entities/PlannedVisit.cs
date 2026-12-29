@@ -144,6 +144,11 @@ public sealed class PlannedVisit : EntityBase
     /// first promo item for the existing (mobile) contract. No play / campaign id is carried here (ARCH GATE S3-9).</summary>
     public List<PlannedVisitContentItem> ContentItems { get; set; } = new();
 
+    /// <summary>WP-VW-W4-FIX-g — <see cref="PlannedVisitDepths"/>: <c>light</c> is a quick unplanned visit (no presentation
+    /// needed, the short report); null (every plan written before it) or <c>full</c> is the full visit. Chosen when the
+    /// unplanned visit is created, never changed afterwards (K-g3). Read it through <see cref="PlannedVisitDepths.Of"/>.</summary>
+    public string? VisitDepth { get; set; }
+
     // ── Lifecycle helpers ────────────────────────────────────────────────────────────────────────────────────────────
 
     public bool IsDraft() => string.Equals(PlanStatus, PlannedVisitStatus.Draft, StringComparison.Ordinal);
@@ -442,6 +447,32 @@ public static class PlannedVisitStatus
         => value is not null && All.Contains(value.Trim().ToLowerInvariant(), StringComparer.Ordinal);
 
     public static string Normalize(string? value) => (value ?? string.Empty).Trim().ToLowerInvariant();
+}
+
+/// <summary>WP-VW-W4-FIX-g (K-g9) — how deep a visit is. The one place that reads <see cref="PlannedVisit.VisitDepth"/>:
+/// the reads, the report rules and the frequency counts all ask here.</summary>
+public static class PlannedVisitDepths
+{
+    public const string Full = "full";
+
+    /// <summary>A quick UNPLANNED visit: no presentation needed, the short report.</summary>
+    public const string Light = "light";
+
+    public static readonly IReadOnlyList<string> All = new[] { Full, Light };
+
+    public static bool IsKnown(string? value)
+        => value is not null && All.Contains(value.Trim().ToLowerInvariant(), StringComparer.Ordinal);
+
+    public static string Normalize(string? value) => (value ?? string.Empty).Trim().ToLowerInvariant();
+
+    /// <summary>The visit's depth as every read says it: always <c>full</c> or <c>light</c> (null reads <c>full</c>).</summary>
+    public static string Of(PlannedVisit plan) => IsLight(plan) ? Light : Full;
+
+    public static bool IsLight(PlannedVisit plan) => string.Equals(plan.VisitDepth, Light, StringComparison.Ordinal);
+
+    /// <summary>K-g8 — a quick visit never counts toward the frequency / coverage target (it does count as the last visit).
+    /// A full visit counts, planned or not.</summary>
+    public static bool CountsTowardFrequency(PlannedVisit plan) => !IsLight(plan);
 }
 
 /// <summary>How a plan was born. FU01 writes only <c>manual</c>; the rest are reserved for FU03 / F-IMPORT / F-MIG.</summary>

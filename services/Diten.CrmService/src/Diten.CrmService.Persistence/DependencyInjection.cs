@@ -1042,6 +1042,9 @@ public static class DependencyInjection
             map.GetMemberMap(v => v.PlannedDate).SetSerializer(dateOnlyString);
             // WP-VW-W2 — the reschedule back link (string Guid, the CRM class-map rule).
             map.GetMemberMap(v => v.RescheduledFromPlannedVisitId).SetSerializer(new NullableSerializer<Guid>(stringGuid));
+            // WP-VW-W4-FIX-g (F-1) — only a short visit carries the field, so a rollback touches the short visits alone
+            // (the maps are strict: an older version cannot read a document with a field it does not know).
+            map.GetMemberMap(v => v.VisitDepth).SetIgnoreIfNull(true);
         });
         if (!BsonClassMap.IsClassMapRegistered(typeof(PlannedVisitResourceRef)))
         {
@@ -1300,7 +1303,11 @@ public static class DependencyInjection
         var nullableStringGuidV2 = new NullableSerializer<Guid>(stringGuid);
         var nullableDateOnlyV2 = new NullableSerializer<DateOnly>(dateOnlyString);
         Map<VisitReportGeneral>(map => map.GetMemberMap(g => g.MetContactId).SetSerializer(nullableStringGuidV2));
-        Map<VisitReportProductSection>(map => map.GetMemberMap(p => p.ProductId).SetSerializer(stringGuid));
+        Map<VisitReportProductSection>(map =>
+        {
+            map.GetMemberMap(p => p.ProductId).SetSerializer(stringGuid);
+            map.GetMemberMap(p => p.Presented).SetIgnoreIfNull(true); // WP-VW-W4-FIX-g (F-1) — a full report never carries it
+        });
         Map<VisitReportPresentedStep>(map => map.GetMemberMap(s => s.StepId).SetSerializer(stringGuid));
         Map<VisitReportPotential>(_ => { });
         Map<VisitReportPotentialRow>(map =>

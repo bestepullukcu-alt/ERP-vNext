@@ -42,7 +42,9 @@ public sealed class VisitWorkspaceIndex
         // WP-VW-W4-FIX-e — the unplanned visit's institution + products, "edit products", the extra-product refusals
         "NoInstitution", "UnpAccountPick", "UnpAccountNone", "XpHintFull", "XpHintAppend", "XpSaved", "Err_planned_visit_products_too_many",
         "XpSearch", "XpNone", "XpExtra", "XpRole", "XpRemove", "XpLocked", "XpLockedExtra", "XpMax", "XpDuplicate", "XpNoMatches", "XpSearchFailed", "XpNoContent", "XpSeveralJourneys",
-        "Err_planned_visit_extra_products_draft", "Err_planned_visit_extra_products_closed", "Err_planned_visit_extra_products_locked_in_progress", "Err_planned_visit_extra_products_in_plan", "Err_planned_visit_extra_products_too_many", "Err_planned_visit_extra_products_duplicate", "Err_planned_visit_concurrency_conflict"
+        "Err_planned_visit_extra_products_draft", "Err_planned_visit_extra_products_closed", "Err_planned_visit_extra_products_locked_in_progress", "Err_planned_visit_extra_products_in_plan", "Err_planned_visit_extra_products_too_many", "Err_planned_visit_extra_products_duplicate", "Err_planned_visit_concurrency_conflict",
+        // WP-VW-W4-FIX-g — the short visit: the badge (card + detail) and the two depth refusals
+        "LightBadge", "Err_planned_visit_depth_invalid", "Err_planned_visit_depth_unplanned_only"
     ];
 
     /// <summary>The strings the view itself writes (headings, buttons, labels).</summary>
@@ -62,6 +64,8 @@ public sealed class VisitWorkspaceIndex
         // WP-VW-W3E (W3E-WEB-a) — the QR section / camera and the web device line the view writes itself
         "QrCap", "QrFrame", "QrCancel", "QrFullTitle", "DeviceUnverified",
         // WP-VW-W4-FIX-e
-        "UnpAccountLabel", "UnpProductsLabel", "EditProducts", "XpEditTitle"
+        "UnpAccountLabel", "UnpProductsLabel", "EditProducts", "XpEditTitle",
+        // WP-VW-W4-FIX-g — the "short visit" choice of the unplanned dialog
+        "UnpLightVisit", "UnpLightHint"
     ];
 }

@@ -372,4 +372,9 @@
   <data name="UnpProductsLabel" xml:space="preserve"><value>Продукты (необязательно)</value></data>
   <data name="EditProducts" xml:space="preserve"><value>Изменить продукты</value></data>
   <data name="XpEditTitle" xml:space="preserve"><value>Продукты визита</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>Короткий визит</value></data>
+  <data name="UnpLightVisit" xml:space="preserve"><value>Короткий визит</value></data>
+  <data name="UnpLightHint" xml:space="preserve"><value>Презентация не обязательна; заполняется короткий отчёт.</value></data>
+  <data name="Err_planned_visit_depth_invalid" xml:space="preserve"><value>Вид визита не распознан; обновите страницу и повторите попытку.</value></data>
+  <data name="Err_planned_visit_depth_unplanned_only" xml:space="preserve"><value>Короткий визит можно выбрать только для внепланового визита.</value></data>
 </root>

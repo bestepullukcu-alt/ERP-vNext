@@ -6,7 +6,8 @@ namespace Diten.CrmService.Application.Features.VisitPlanning.TargetStatus;
 /// <summary>
 /// One doctor's state in the rep's period (B-6). Counts are over the REP's own plans only (ownership).
 /// <list type="bullet">
-/// <item><c>Done</c> — plans dated in the period, not cancelled / archived, whose report outcome is <c>completed</c>.</item>
+/// <item><c>Done</c> — plans dated in the period, not cancelled / archived, whose report outcome is <c>completed</c>
+/// (WP-VW-W4-FIX-g: a quick, <c>light</c> visit never counts in Done / Planned; it is still the last visit).</item>
 /// <item><c>Planned</c> — plans dated today..period end, not cancelled / archived, with no report at all.</item>
 /// <item><c>Remaining</c> — max(0, required − done − planned); null when the frequency is not resolved.</item>
 /// <item><c>LastVisitDate</c> — the latest <c>completed</c> report's <c>ExecutedAt</c> (any date); null ⇒ never.</item>

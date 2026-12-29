@@ -289,4 +289,13 @@
   <data name="ExtraTag" xml:space="preserve"><value>extra product</value></data>
   <data name="AddUnplannedSearch" xml:space="preserve"><value>Search products (at least 2 letters)</value></data>
   <data name="AddUnplannedNoMatch" xml:space="preserve"><value>No matching product.</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>Short visit</value></data>
+  <data name="StepProducts" xml:space="preserve"><value>Products</value></data>
+  <data name="PresentedQuestion" xml:space="preserve"><value>Was it presented?</value></data>
+  <data name="PresentedYes" xml:space="preserve"><value>Presented</value></data>
+  <data name="PresentedNo" xml:space="preserve"><value>Not presented</value></data>
+  <data name="LightProductsHint" xml:space="preserve"><value>For each product, only mark whether it was presented.</value></data>
+  <data name="LightNoProducts" xml:space="preserve"><value>This visit has no product; add one if you presented it.</value></data>
+  <data name="LightProductAdded" xml:space="preserve"><value>{0} was added as a presented product.</value></data>
+  <data name="Field_presented" xml:space="preserve"><value>was it presented</value></data>
 </root>
