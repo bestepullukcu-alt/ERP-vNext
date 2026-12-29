@@ -18,7 +18,7 @@ slice: "İki dilim. DL-1: ortak sayfa başlığı parçası (`Views/Shared/Compo
 
 # MOD-0286-FU04 - Shared Page Header and Golden Reference Fixes (ortak sayfa başlığı ve Golden düzeltmeleri)
 
-> **Geliştirmeye hazır (ready-for-dev), rev 02.8, 2026-12-29. Onaylı değil; sahip kararları alındı (2026-12-28).** Yazar: module-pack-author · model Opus 5.5 ·
+> **Geliştirmeye hazır (ready-for-dev), rev 02.9, 2026-12-29. Onaylı değil; sahip kararları alındı (2026-12-28).** Yazar: module-pack-author · model Opus 5.5 ·
 > effort high. rev 02.7, Zaman alanının iki liste sayfasını DL-2a etkisinde adıyla gösterir, `time-entry-t2b-admin.test.js`'i DL-2'nin
 > izlenen testlerine ve T-A11'i T-A tablosuna ekler, Zaman durum rozeti işini `diten-datatable.js` yazar sırasına FU04 DL-2'den sonra
 > koyar (kaynak: "Zaman kulesinin ölçümü, CT · 4Modul aracılığıyla, CT · Destek aktarımı, 2026-12-28") ve rev 02.6 bağımsız kontrolünün
@@ -56,6 +56,11 @@ slice: "İki dilim. DL-1: ortak sayfa başlığı parçası (`Views/Shared/Compo
 > Tutarlılık: dört modülün ortak parça listesi `docs/roadmap/plans/four-modules-shared-parts.md` sayfa başlığının yerini
 > `Components/PageHeader/_PageHeader.cshtml`, yazanını MOD-0286-FU04 olarak planlar (`e5fbd4c3d:…:18`, `:40`; aynı dosya
 > `chore/ct/mg-ct-03` ucunda `21c74fab5:…:18`, `:21`, `:22`, `:46`). Dosya main'de yok (`git merge-base --is-ancestor e5fbd4c3d origin/main` -> değil).
+
+## Değişiklik notu (rev 02.9)
+
+rev 02.9 — inceleme bulguları F-1…F-3: Ready-for-dev listesi kanıtla işaretlendi; :1080 tarihçeye çevrildi. rev 02.8 notu, Ready-for-dev
+listesindeki künye maddesinin işaretlendiğini söylemiyordu; bu satırla tamamlanır. İçerik, AC, dilim ve sayı değişmedi.
 
 ## Değişiklik notu (rev 02.8)
 
@@ -1070,22 +1075,22 @@ Uygulanmaz: yeni sayfa yok; Golden sayfalarının yardım metinleri değişmez. 
 
 ## Ready-for-dev Checklist
 
-- [ ] Golden Compact ve Golden Slim gerçek kodu okundu (Owned Objects ve Golden etki tablosu satır atıflarıyla)
+- [x] Golden Compact ve Golden Slim gerçek kodu okundu (Owned Objects ve Golden etki tablosu satır atıflarıyla) (Golden etki tablosu; rev 02.9 örnek denetimi `fd4b684f0`'da: iki `Index.cshtml:33-36` başlık bloğu, Compact `_Form.cshtml:46`, `:89`, `:103`, `:139` kart başlıkları, `index.js:151-155` / `:218-222` satır menüsü tutuyor; rev 02.7 incelemesi a655ab49 UYGUN)
 - [x] Künye zorunlu alanları dolu; `shell`, `golden_reference`, `entity_base` gerekçeli
-- [ ] Layout & Shell Contract'ta `_LayoutTenantShell` açıkça yazılı ve AC-5'te test edilir
-- [ ] Backend File Convention: servis yok, yazılı
-- [ ] Frontend File Contract: Golden dosya setleri değişmez, yeni parça yazılı, BL-440 dokunma protokolü yazılı
-- [ ] Validation Rules ve Failure Path (eksik, yinelenen, yetkisiz, eşzamanlılık) yazılı
-- [ ] Authorization, Gateway, lookup, Audited Events, Page Help "uygulanmaz" gerekçesiyle yazılı
-- [ ] Acceptance Criteria `AC-n (zorunlu|isteğe bağlı)` biçiminde; `scripts/acceptance_record.py` `parse_pack` okuyor (yalnız `status: draft` sorunu kalır)
-- [ ] Test Expectations: derleme, vitest, .NET render testi, doğrulayıcı, RESX, tarayıcı, sabotaj
-- [ ] DCP-002 ön kontrolü OK (künye); O-1 kapandı (sahip, "Okey, eklensin."): kayıt satırı ayrı commit'te eklendi (planned); onaydan önce satırın registry'de durduğu görülür
-- [ ] XMC-001 satırları X-1…X-7 kayda geçti: izin, 2026-12-28, sahip ("sahip, 2026-12-28, CT · 4Modul aktarımı"); X-2 ve X-7 etkin; X-5 yalnız `backbone-custom.css:482`
-- [ ] Açık sahip kararı yok: O-1, O-2, O-4…O-9 sahip kararıyla kapandı ("Sahip kararları (2026-12-28)", sahibin sözü ve kaynağıyla); O-3, O-10 ve O-11 CT kararıyla kapalı ("Kapanan kararlar")
-- [ ] O-7 A (sahip, 2026-12-28); Toplantı zemininin kaynağı kayıtlı: Toplantı kulesinin taslak çizimi, üründe yok (kule beyanı; CT · 4Modul yanıtı, CT · Destek aracılığıyla, 2026-12-27; Owned Objects 6); Toplantı ayrıntısı bugün bu satır simgelerini kullanmıyor; DL-2 tabanında `.backbone-preview-field` simgesinde zemin olmadığı yeniden ölçüldü
-- [ ] Bu baytların bağımsız incelemesi UYGUN, açık ENGEL yok; onay satırı aynı baytlara bağlı (yazar hesabı ortak hesap ise onay satırını ikinci onaylayan yazar)
-- [ ] Sıra (Dependencies, CT kararı O-10; Zaman durum rozeti rev 02.7 eki) DL-2 dağıtımından önce uygulandı: FU36 DL-1 birleşti ya da 2026-12-30'a kadar FU36 onay satırı gelmedi; aynı anda tek yazar kuralı korunur (FU36 onay satırı geldi ve FU36 DL-1 birleşmediyse DL-2 bekler). **CT'nin adımı:** FU36 DL-1, MOD-0286-FU02 DL-1, Toplantı açılış süzgeci ve Zaman durum rozetinin durumunu CT ölçer (kaynaklar yerel dallarda; Implementation Notes "Ölçüm yöntemi", F-6). **Uygulayıcının adımı:** `diten-datatable.js`, `backbone-custom.css` ve `_Form.cshtml` satır numaraları işin tabanında yeniden ölçüldü
-- [ ] Teslim adımı yazılı: sahibin göz kontrolü (AC-24) her iki dilimin kabul kaydında, birleştirmeden önce
+- [x] Layout & Shell Contract'ta `_LayoutTenantShell` açıkça yazılı ve AC-5'te test edilir (Layout & Shell Contract; AC-5 (zorunlu); beş Golden sayfasında `Layout = "_LayoutTenantShell";` `fd4b684f0`'da yerinde)
+- [x] Backend File Convention: servis yok, yazılı (Backend File Convention: "Yok: servis kodu değişmez.")
+- [x] Frontend File Contract: Golden dosya setleri değişmez, yeni parça yazılı, BL-440 dokunma protokolü yazılı (Frontend File Contract dört maddesi; AC-4)
+- [x] Validation Rules ve Failure Path (eksik, yinelenen, yetkisiz, eşzamanlılık) yazılı (Validation Rules; Failure Path "Eksik", "Yinelenen", "Yetkisiz", "Eşzamanlılık" maddeleri)
+- [x] Authorization, Gateway, lookup, Audited Events, Page Help "uygulanmaz" gerekçesiyle yazılı (Authorization Convention, Gateway / API Routing Decision, Frontend File Contract "Lookup: yok", Audited Events, Page Help (UXH-001))
+- [x] Acceptance Criteria `AC-n (zorunlu|isteğe bağlı)` biçiminde; `scripts/acceptance_record.py` `parse_pack` okuyor (rev 02.7'de yalnız status: draft sorunu kalmıştı; rev 02.8'de kapandı) (rev 02.9 ölçümü: `parse_pack` 24 AC, 24'ü zorunlu, sorun listesi boş)
+- [x] Test Expectations: derleme, vitest, .NET render testi, doğrulayıcı, RESX, tarayıcı, sabotaj (Test Expectations: `dotnet build` / `dotnet test`, `npx vitest run`, `PageHeaderWebTests`, AC-4, RESX AC-12…AC-14, tarayıcı AC-18 / AC-21 / AC-23, Sabotaj tablosu)
+- [x] DCP-002 ön kontrolü OK (künye); O-1 kapandı (sahip, "Okey, eklensin."): kayıt satırı ayrı commit'te eklendi (planned); onaydan önce satırın registry'de durduğu görülür (rev 02.9 ölçümü `fd4b684f0`'da: `verify_module_id.py --check-id MOD-0286-FU04 … --parent MOD-0286` -> OK, çıkış 0; `MOD-0286-FU04` satırı `module-id-registry.md:193`, `planned`)
+- [x] XMC-001 satırları X-1…X-7 kayda geçti: izin, 2026-12-28, sahip ("sahip, 2026-12-28, CT · 4Modul aktarımı"); X-2 ve X-7 etkin; X-5 yalnız `backbone-custom.css:482` (Açık sahip kararları altındaki XMC-001 tablosu: yedi satırın "Karar" hücresi "İzin verildi (sahip, 2026-12-28 …)")
+- [x] Açık sahip kararı yok: O-1, O-2, O-4…O-9 sahip kararıyla kapandı ("Sahip kararları (2026-12-28)", sahibin sözü ve kaynağıyla); O-3, O-10 ve O-11 CT kararıyla kapalı ("Kapanan kararlar") ("Açık sahip kararları" tablosu: "Açık karar yok (2026-12-28)"; "Sahip kararları (2026-12-28)" tablosunda O-1, O-2, O-4…O-9 "Kapandı"; CT tablosunda O-3, O-10, O-11)
+- [ ] O-7 A (sahip, 2026-12-28); Toplantı zemininin kaynağı kayıtlı: Toplantı kulesinin taslak çizimi, üründe yok (kule beyanı; CT · 4Modul yanıtı, CT · Destek aracılığıyla, 2026-12-27; Owned Objects 6); Toplantı ayrıntısı bugün bu satır simgelerini kullanmıyor; DL-2 tabanında `.backbone-preview-field` simgesinde zemin olmadığı yeniden ölçüldü — açık kalır: son koşul DL-2 tabanında ölçülür, o taban henüz yok. Öteki kısımlar yazılı (O-7, Owned Objects 6); rev 02.9 ölçümü `fd4b684f0`'da: `backbone-custom.css:481-486` zeminsiz, `Views/Meetings` bu sınıfı kullanmıyor
+- [ ] Bu baytların bağımsız incelemesi UYGUN, açık ENGEL yok; onay satırı aynı baytlara bağlı (yazar hesabı ortak hesap ise onay satırını ikinci onaylayan yazar) — ready-for-dev sonrası kapanır: onay kapısı S-49 onay satırını ready-for-dev künyeli sürüme yazdırır
+- [ ] Sıra (Dependencies, CT kararı O-10; Zaman durum rozeti rev 02.7 eki) DL-2 dağıtımından önce uygulandı: FU36 DL-1 birleşti ya da 2026-12-30'a kadar FU36 onay satırı gelmedi; aynı anda tek yazar kuralı korunur (FU36 onay satırı geldi ve FU36 DL-1 birleşmediyse DL-2 bekler). **CT'nin adımı:** FU36 DL-1, MOD-0286-FU02 DL-1, Toplantı açılış süzgeci ve Zaman durum rozetinin durumunu CT ölçer (kaynaklar yerel dallarda; Implementation Notes "Ölçüm yöntemi", F-6). **Uygulayıcının adımı:** `diten-datatable.js`, `backbone-custom.css` ve `_Form.cshtml` satır numaraları işin tabanında yeniden ölçüldü — dağıtım anının koşulu
+- [x] Teslim adımı yazılı: sahibin göz kontrolü (AC-24) her iki dilimin kabul kaydında, birleştirmeden önce (AC-24 (zorunlu); "Teslim kontrol listesi" üçüncü maddesi)
 
 **Teslim kontrol listesi (Definition of Done), her dilim için ayrı ayrı (DL-1 ve DL-2):**
 
