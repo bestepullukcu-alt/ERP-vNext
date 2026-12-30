@@ -1,4 +1,5 @@
 using Diten.CrmService.Application.Features.Commercial.PreOrders;
+using Diten.CrmService.Application.Features.Commercial.Pricing.Contracts;
 using Diten.CrmService.Domain.Repositories;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -32,6 +33,11 @@ public sealed record SellerResolution(SellerResolutionOutcome Outcome, AccountEn
     /// <summary>The distributor's account id; null unless found.</summary>
     public Guid? DistributorAccountId => Distributor?.Id;
 }
+
+/// <summary>MOD-0156-FU04 §4.3 — the accounts whose price lists an order through the asked account may use, in order: the account, its
+/// distributor when it is a depot, the main distributor as a fallback. Empty unless <see cref="Seller"/> is found: the caller refuses
+/// the account then, it does not evaluate with no candidate.</summary>
+public sealed record SellerCandidateResolution(SellerResolution Seller, IReadOnlyList<SellerCandidate> Candidates);
 
 /// <summary>
 /// MOD-0156-FU04 §4.1.1 — the ONE answer to "who sells through this account" (price lists, pricing rules, pre-orders, the
@@ -81,6 +87,54 @@ public sealed class SellerResolver
             _logger.LogWarning(ex, "commercial.seller.unavailable Accounts={Count}", accountIds.Count);
             return null;
         }
+    }
+
+    /// <summary>Who sells through the account, and the price list candidates of an order through it.</summary>
+    public async Task<SellerCandidateResolution> ResolveCandidatesAsync(Guid tenantId, Guid accountId, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var seller = (await ClimbAsync(tenantId, new[] { accountId }, cancellationToken))[accountId];
+            if (seller is not { Account: { } account, Distributor: { } distributor })
+            {
+                return new SellerCandidateResolution(seller, Array.Empty<SellerCandidate>());
+            }
+
+            var candidates = new List<SellerCandidate> { new(account.Id, distributor.Id) };
+            if (account.Id != distributor.Id)
+            {
+                candidates.Add(new SellerCandidate(distributor.Id, distributor.Id));
+            }
+
+            if (await MainDistributorAsync(tenantId, distributor.Id, cancellationToken) is { Account: { } main, Distributor: { } sellsForMain })
+            {
+                candidates.Add(new SellerCandidate(main.Id, sellsForMain.Id, Fallback: true));
+            }
+
+            return new SellerCandidateResolution(seller, candidates);
+        }
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+        {
+            _logger.LogWarning(ex, "commercial.seller.unavailable Accounts={Count}", 1);
+            return new SellerCandidateResolution(SellerResolution.Unavailable, Array.Empty<SellerCandidate>());
+        }
+    }
+
+    /// <summary>The one live distributor / wholesaler the account's active links name (one step, never the main of the main), with who
+    /// sells through it. Null = none, or more than one: then none of them is used.</summary>
+    private async Task<SellerResolution?> MainDistributorAsync(Guid tenantId, Guid distributorId, CancellationToken ct)
+    {
+        var targets = (await ActiveLinksAsync(tenantId, new[] { distributorId }, ct))
+            .Where(l => l.SourceAccountId == distributorId)
+            .Select(l => l.TargetAccountId).Distinct().ToList();
+        var mains = (await ClimbAsync(tenantId, targets, ct)).Values.Where(r => r.IsFound).ToList();
+        if (mains.Count > 1)
+        {
+            _logger.LogWarning("commercial.seller.many_main_distributors AccountId={AccountId} Count={Count}", distributorId, mains.Count);
+            return null;
+        }
+
+        return mains.FirstOrDefault();
     }
 
     private async Task<IReadOnlyDictionary<Guid, SellerResolution>> ClimbAsync(Guid tenantId, IReadOnlyList<Guid> ids, CancellationToken ct)
@@ -146,18 +200,21 @@ public sealed class SellerResolver
 
     /// <summary>The accounts among these that have an active sub-distributor link today.</summary>
     private async Task<HashSet<Guid>> LinkedAsync(Guid tenantId, IReadOnlyCollection<Guid> ids, CancellationToken ct)
+        => (await ActiveLinksAsync(tenantId, ids, ct)).Select(r => r.SourceAccountId).ToHashSet();
+
+    /// <summary>The sub-distributor links active today that name one of these accounts on either side.</summary>
+    private async Task<IReadOnlyList<RelationshipEntity>> ActiveLinksAsync(Guid tenantId, IReadOnlyCollection<Guid> ids, CancellationToken ct)
     {
         if (ids.Count == 0)
         {
-            return new HashSet<Guid>();
+            return Array.Empty<RelationshipEntity>();
         }
 
         var now = _clock.GetUtcNow();
         return (await _relationships.ListByAccountIdsAsync(tenantId, ids, ct))
             .Where(r => r.TenantId == tenantId && !r.IsDeleted && IsActive(r, now)
                         && string.Equals(r.RelationshipType?.Trim(), SubDistributorRelationship, StringComparison.OrdinalIgnoreCase))
-            .Select(r => r.SourceAccountId)
-            .ToHashSet();
+            .ToList();
     }
 
     private static bool IsActive(RelationshipEntity link, DateTimeOffset now)

@@ -84,6 +84,7 @@
   <data name="ActionVerb_Publish" xml:space="preserve"><value>Публикация</value></data>
   <data name="ActionVerb_Submit" xml:space="preserve"><value>Отправка</value></data>
   <data name="ActionVerb_Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="ActionVerb_CancelAnyDraft" xml:space="preserve"><value>Отмена любого черновика</value></data>
   <data name="ActionVerb_Validate" xml:space="preserve"><value>Проверка</value></data>
   <data name="ActionVerb_Run" xml:space="preserve"><value>Запуск</value></data>
   <data name="ActionVerb_Execute" xml:space="preserve"><value>Выполнение</value></data>
@@ -130,6 +131,7 @@
   <data name="ActionVerb_Invalidate" xml:space="preserve"><value>Аннулирование</value></data>
   <data name="ActionVerb_Investigate" xml:space="preserve"><value>Расследование</value></data>
   <data name="ActionVerb_Link" xml:space="preserve"><value>Связывание</value></data>
+  <data name="ActionVerb_LinkAccount" xml:space="preserve"><value>Связывание учётной записи</value></data>
   <data name="ActionVerb_Lookup" xml:space="preserve"><value>Справочный поиск</value></data>
   <data name="ActionVerb_LookupValidation" xml:space="preserve"><value>Проверка ссылки</value></data>
   <data name="ActionVerb_Migrate" xml:space="preserve"><value>Миграция</value></data>

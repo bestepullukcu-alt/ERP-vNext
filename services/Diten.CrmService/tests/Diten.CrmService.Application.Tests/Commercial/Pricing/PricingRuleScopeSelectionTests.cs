@@ -58,9 +58,11 @@ public sealed class PricingRuleScopeSelectionTests : IDisposable
         Assert.Equal("067F7892EB9F16F9", Digest(result));
     }
 
-    /// <summary>The result as it was serialized before the cost bearer joined the applied rule.</summary>
+    /// <summary>The result as it was serialized before the cost bearer joined the applied rule and (MOD-0156-FU04 DL-2) the owner and
+    /// the end joined the list; only their "our company, open, not expired" values are taken out.</summary>
     private static string Digest(EvaluationResult result)
-        => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(result).Replace(",\"CostBearer\":\"own-company\"", string.Empty))))[..16];
+        => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(result).Replace(",\"CostBearer\":\"own-company\"", string.Empty)
+            .Replace(",\"SellerAccountId\":null,\"SellerAccountName\":null,\"ValidTo\":null,\"Expired\":false", string.Empty))))[..16];
 
     // ── AC-2 … AC-4, AC-19 … AC-21: the winner ───────────────────────────────────────────────────────────────────
 

@@ -84,6 +84,7 @@
   <data name="ActionVerb_Publish" xml:space="preserve"><value>Yayınla</value></data>
   <data name="ActionVerb_Submit" xml:space="preserve"><value>Gönder</value></data>
   <data name="ActionVerb_Cancel" xml:space="preserve"><value>İptal Et</value></data>
+  <data name="ActionVerb_CancelAnyDraft" xml:space="preserve"><value>Herhangi Bir Taslağı İptal Et</value></data>
   <data name="ActionVerb_Validate" xml:space="preserve"><value>Doğrula</value></data>
   <data name="ActionVerb_Run" xml:space="preserve"><value>Çalıştır</value></data>
   <data name="ActionVerb_Execute" xml:space="preserve"><value>Yürüt</value></data>
@@ -130,6 +131,7 @@
   <data name="ActionVerb_Invalidate" xml:space="preserve"><value>Geçersiz Kıl</value></data>
   <data name="ActionVerb_Investigate" xml:space="preserve"><value>Araştır</value></data>
   <data name="ActionVerb_Link" xml:space="preserve"><value>Bağla</value></data>
+  <data name="ActionVerb_LinkAccount" xml:space="preserve"><value>Hesap Bağla</value></data>
   <data name="ActionVerb_Lookup" xml:space="preserve"><value>Sorgula</value></data>
   <data name="ActionVerb_LookupValidation" xml:space="preserve"><value>Referansı Doğrula</value></data>
   <data name="ActionVerb_Migrate" xml:space="preserve"><value>Veri Geçişi Yap</value></data>
