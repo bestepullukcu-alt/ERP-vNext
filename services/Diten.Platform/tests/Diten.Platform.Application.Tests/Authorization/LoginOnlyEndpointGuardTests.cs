@@ -63,6 +63,8 @@ public sealed class LoginOnlyEndpointGuardTests
         "WorkItemsController.GetMine",
         // MOD-0024-FU01 — the same reader and the same board as GetMine, one page of it; no subject parameter.
         "WorkItemsController.GetMinePage",
+        // MOD-0024-FU01 — the same reader and the same board as GetMine, counted; no subject parameter.
+        "WorkItemsController.GetMineSummary",
         "WorkItemsController.GetTeamAvailability"
     };
 

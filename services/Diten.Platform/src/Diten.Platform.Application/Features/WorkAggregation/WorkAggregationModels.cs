@@ -119,6 +119,21 @@ public sealed record WorkItemPageDto(
     int PageSize,
     IReadOnlyList<WorkItemUnavailableSourceDto> UnavailableSources);
 
+/// <summary>
+/// MOD-0024-FU01 §4.4 — the board, counted. Every dictionary carries every key of its vocabulary, zero included, and no
+/// other. All of them count the items the reader has not snoozed; <c>Snoozed</c> is the rest.
+///
+/// <para>With <c>UnavailableSources</c> not empty these are the counts of the sources that answered, not of all the
+/// caller's work.</para>
+/// </summary>
+public sealed record WorkItemSummaryDto(
+    IReadOnlyDictionary<string, int> Tabs,
+    IReadOnlyDictionary<string, int> Segments,
+    IReadOnlyDictionary<string, int> NormalizedStatuses,
+    IReadOnlyDictionary<string, int> SlaStates,
+    int Snoozed,
+    IReadOnlyList<WorkItemUnavailableSourceDto> UnavailableSources);
+
 // Mirror of the executable contract's enumerations (fixture-contract.js). Used by the projection AND by the
 // tests as the conformance oracle so the C# projection cannot drift from the JS contract silently.
 public static class WorkItemContract
@@ -181,6 +196,8 @@ public static class WorkItemContract
     public const string SlaDueSoon = "due-soon";
     public const string SlaOnTrack = "on-track";
     public const string SlaNoSla = "no-sla";
+
+    public static readonly string[] SlaStates = [SlaOverdue, SlaDueSoon, SlaOnTrack, SlaNoSla];
 
     // action source
     public const string ActionSourceProvider = "provider";

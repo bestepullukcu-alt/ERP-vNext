@@ -137,6 +137,24 @@ public sealed class WorkItemsController : CustomBaseController
     }
 
     /// <summary>
+    /// MOD-0024-FU01 — the same list, COUNTED: per tab, segment, status and SLA state, and how many the reader snoozed.
+    /// Login-only for the list's reason; it answers about the caller's own board only.
+    /// </summary>
+    [HttpGet("mine/summary")]
+    [LoginOnly("Counts of the caller's own work items; the caller cannot name another subject.")]
+    public async Task<IActionResult> GetMineSummary(
+        CancellationToken ct,
+        [FromQuery] WorkItemScope scope = WorkItemScope.Self)
+    {
+        var isPlatformActor = IsPlatformActor(User);
+
+        var response = await _mediator.Send(
+            new GetMyWorkItemSummaryQuery(isPlatformActor, GrantedActionPermissions(isPlatformActor), CorrelationId, scope),
+            ct);
+        return CreateActionResultInstance(response);
+    }
+
+    /// <summary>
     /// BL-023 — whether the caller has anybody reporting to them, so the scope control can be DISABLED with a
     /// reason instead of offering a view that will always be empty. Login-only for the same reason as the list:
     /// who your team is comes from the org chart, so no key could widen or narrow it.

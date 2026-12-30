@@ -62,7 +62,15 @@ public sealed class WorkItemReadCostTests(ITestOutputHelper output)
             Assert.Equal(total > WorkItemPageFilter.MaxPageSize, first.Data.NextCursor is not null);
         });
 
+        var summary = await MeasureAsync(services, "mine/summary", async mediator =>
+        {
+            var counts = await mediator.Send(new GetMyWorkItemSummaryQuery(false, new HashSet<string>(), "cost"));
+            Assert.Empty(counts.Data!.UnavailableSources);
+            Assert.Equal(total, counts.Data.Tabs.Values.Sum());
+        });
+
         AssertWithinBudget(page, mine);
+        AssertWithinBudget(summary, mine);
     }
 
     /// <summary>

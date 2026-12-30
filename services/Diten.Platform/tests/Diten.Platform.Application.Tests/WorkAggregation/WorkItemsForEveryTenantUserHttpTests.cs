@@ -219,6 +219,7 @@ public sealed class WorkItemsForEveryTenantUserHttpTests
     [Theory]
     [InlineData("/api/v1/work-items/mine")]
     [InlineData("/api/v1/work-items/mine/page")]
+    [InlineData("/api/v1/work-items/mine/summary")]
     public async Task A_scope_nobody_defined_is_answered_the_same_way_everywhere(string path)
     {
         // Pins what the list has always done: the framework refuses the value; it is never read as somebody's team.
@@ -227,6 +228,26 @@ public sealed class WorkItemsForEveryTenantUserHttpTests
         var (status, _) = await host.GetAsync($"{path}?scope=everyone", host.Token(Boss));
 
         Assert.Equal(HttpStatusCode.BadRequest, status);
+    }
+
+    // ── GET mine/summary — how many are where (MOD-0024-FU01) ────────────────────────────────────────────────
+
+    [Fact]
+    public async Task A_tenant_user_with_zero_permission_claims_counts_only_their_own_work()
+    {
+        using var host = new Host();
+
+        var (status, body) = await host.GetAsync("/api/v1/work-items/mine/summary", host.Token(Loner));
+        var (teamStatus, teamBody) = await host.GetAsync(
+            "/api/v1/work-items/mine/summary?scope=team", host.Token(Boss));
+
+        Assert.Equal((HttpStatusCode.OK, HttpStatusCode.OK), (status, teamStatus));
+        using var document = JsonDocument.Parse(body);
+        Assert.Equal(
+            """{"tabs":{"inbox":1,"islerim":0,"havuz":0,"baslattiklarim":0,"history":0},"segments":{"aktif":0,"bekleyen":0,"planli":0},"normalizedStatuses":{"Pending":1,"InProgress":0,"Waiting":0,"Done":0,"Cancelled":0},"slaStates":{"overdue":0,"due-soon":0,"on-track":0,"no-sla":1},"snoozed":0,"unavailableSources":[]}""",
+            document.RootElement.GetProperty("data").GetRawText());
+        using var team = JsonDocument.Parse(teamBody);
+        Assert.Equal(2, team.RootElement.GetProperty("data").GetProperty("tabs").GetProperty("inbox").GetInt32());
     }
 
     // ── POST actions — opening the inbox authorizes nothing ──────────────────────────────────────────────────
@@ -384,7 +405,7 @@ public sealed class WorkItemsForEveryTenantUserHttpTests
         foreach (var path in new[]
                  {
                      "/api/v1/work-items/mine", "/api/v1/work-items/mine?scope=team",
-                     "/api/v1/work-items/mine/page",
+                     "/api/v1/work-items/mine/page", "/api/v1/work-items/mine/summary",
                      "/api/v1/work-items/team-availability", $"/api/v1/work-items/{host.LonerTask.Id}"
                  })
         {
@@ -768,6 +789,7 @@ public sealed class WorkItemsForEveryTenantUserHttpTests
                 GetMyWorkItemPageQuery query => await new ValidationBehavior<GetMyWorkItemPageQuery, Response<WorkItemPageDto>>(
                         [new GetMyWorkItemPageValidator()])
                     .Handle(query, () => new GetMyWorkItemPageHandler(Collector()).Handle(query, ct), ct),
+                GetMyWorkItemSummaryQuery query => await new GetMyWorkItemSummaryHandler(Collector()).Handle(query, ct),
                 GetMyTeamAvailabilityQuery query => await new GetMyTeamAvailabilityHandler(
                     services.GetRequiredService<ITaskTeamResolver>()).Handle(query, ct),
                 GetTaskWorkItemByIdQuery query => await new GetTaskWorkItemByIdHandler(
