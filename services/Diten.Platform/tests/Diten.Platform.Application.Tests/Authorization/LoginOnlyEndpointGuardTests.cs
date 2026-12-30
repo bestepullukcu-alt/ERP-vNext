@@ -61,6 +61,8 @@ public sealed class LoginOnlyEndpointGuardTests
         // the same posture as WorkItemsController.GetMine (CT review item).
         "WorkCalendarController.GetCalendar",
         "WorkItemsController.GetMine",
+        // MOD-0024-FU01 — the same reader and the same board as GetMine, one page of it; no subject parameter.
+        "WorkItemsController.GetMinePage",
         "WorkItemsController.GetTeamAvailability"
     };
 

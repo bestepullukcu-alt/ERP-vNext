@@ -103,6 +103,40 @@ public sealed class WorkItemsController : CustomBaseController
     }
 
     /// <summary>
+    /// MOD-0024-FU01 — ONE PAGE of the same list, filtered: <c>tab</c>, <c>status</c>, <c>segment</c>,
+    /// <c>slaRiskOnly</c>, <c>dueBefore</c>, up to 25 items, and an opaque <c>cursor</c> for the next page.
+    ///
+    /// <para>The filters are bound as TEXT on purpose. Bound as typed values, a malformed one would be answered by the
+    /// framework before the query exists, without a reason code; <c>GetMyWorkItemPageValidator</c> reads them and names
+    /// what it refuses. <c>scope</c> stays bound as it is on the list, so both answer an unknown value alike.</para>
+    ///
+    /// <para><b>Login-only</b> for the list's reason: it is the caller's own board, and nothing in the query string can
+    /// name anybody else's.</para>
+    /// </summary>
+    [HttpGet("mine/page")]
+    [LoginOnly("One page of the caller's own work items; the filters narrow the caller's list and cannot name another subject.")]
+    public async Task<IActionResult> GetMinePage(
+        CancellationToken ct,
+        [FromQuery] WorkItemScope scope = WorkItemScope.Self,
+        [FromQuery] string? tab = null,
+        [FromQuery] string? status = null,
+        [FromQuery] string? segment = null,
+        [FromQuery] string? slaRiskOnly = null,
+        [FromQuery] string? dueBefore = null,
+        [FromQuery] string? pageSize = null,
+        [FromQuery] string? cursor = null)
+    {
+        var isPlatformActor = IsPlatformActor(User);
+
+        var response = await _mediator.Send(
+            new GetMyWorkItemPageQuery(
+                isPlatformActor, GrantedActionPermissions(isPlatformActor), CorrelationId, scope,
+                tab, status, segment, slaRiskOnly, dueBefore, pageSize, cursor),
+            ct);
+        return CreateActionResultInstance(response);
+    }
+
+    /// <summary>
     /// BL-023 — whether the caller has anybody reporting to them, so the scope control can be DISABLED with a
     /// reason instead of offering a view that will always be empty. Login-only for the same reason as the list:
     /// who your team is comes from the org chart, so no key could widen or narrow it.

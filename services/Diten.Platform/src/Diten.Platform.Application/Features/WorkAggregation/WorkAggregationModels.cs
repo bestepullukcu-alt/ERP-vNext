@@ -39,6 +39,16 @@ public static class WorkAggregationReasonCodes
     /// <summary>WP-WORKFLOW-APPROVAL-STATUS-01 (B2) — the reader STARTED this approval; MOD-0023 refuses a starter's
     /// approve, so the button is shown closed with its reason rather than offered and then refused.</summary>
     public const string SelfApprovalNotAllowed = "SELF_APPROVAL_NOT_ALLOWED";
+
+    /// <summary>MOD-0024-FU01 §12 — a page filter carries a value outside its vocabulary, or a segment without its
+    /// tab. Refused rather than ignored: an ignored filter answers a wider question than the one asked.</summary>
+    public const string FilterInvalid = "WORK_ITEM_FILTER_INVALID";
+
+    /// <summary>MOD-0024-FU01 §12 — <c>pageSize</c> is not a whole number from 1 to 25.</summary>
+    public const string PageSizeInvalid = "WORK_ITEM_PAGE_SIZE_INVALID";
+
+    /// <summary>MOD-0024-FU01 §12 — the cursor cannot be read, or was returned for another set of filters.</summary>
+    public const string CursorInvalid = "WORK_ITEM_CURSOR_INVALID";
 }
 
 // WC-D3 (DCP-004 §2 D3) — WHY a source is missing from the board.
@@ -93,6 +103,20 @@ public sealed record WorkItemUnavailableSourceDto(string ProviderCode, string Re
 /// </summary>
 public sealed record WorkItemBoardDto(
     IReadOnlyList<WorkItemProjectionDto> Items,
+    IReadOnlyList<WorkItemUnavailableSourceDto> UnavailableSources);
+
+/// <summary>
+/// MOD-0024-FU01 §3.2 — one page of the board. <c>NextCursor</c> is absent on the last page.
+///
+/// <para><c>UnavailableSources</c> travels on EVERY page and speaks for that page's own read: a source that was down for
+/// page 1 and back for page 2 has rows this walk never showed. A consumer that needs the whole list starts again, without
+/// a cursor, when any page of the walk named one.</para>
+/// </summary>
+public sealed record WorkItemPageDto(
+    IReadOnlyList<WorkItemProjectionDto> Items,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    string? NextCursor,
+    int PageSize,
     IReadOnlyList<WorkItemUnavailableSourceDto> UnavailableSources);
 
 // Mirror of the executable contract's enumerations (fixture-contract.js). Used by the projection AND by the
@@ -182,6 +206,22 @@ public static class WorkItemContract
 
     public static readonly string[] NormalizedStatuses =
         [StatusPending, StatusInProgress, StatusWaiting, StatusDone, StatusCancelled];
+
+    // tab and segment (MOD-0024-FU01) — the screen's own codes, spelled as the screen spells them (app.js), so the
+    // server's answer and the browser's are comparable value for value.
+    public const string TabInbox = "inbox";
+    public const string TabMine = "islerim";
+    public const string TabPool = "havuz";
+    public const string TabInitiated = "baslattiklarim";
+    public const string TabHistory = "history";
+
+    public const string SegmentActive = "aktif";
+    public const string SegmentWaiting = "bekleyen";
+    public const string SegmentPlanned = "planli";
+
+    public static readonly string[] Tabs = [TabInbox, TabMine, TabPool, TabInitiated, TabHistory];
+
+    public static readonly string[] Segments = [SegmentActive, SegmentWaiting, SegmentPlanned];
 }
 
 /// <summary>
@@ -226,8 +266,8 @@ public sealed record WorkItemLabelDto(
 /// <para>Shape matches what the fixtures already carry (<c>{ id, displayName }</c>) because mock and real items go
 /// through the SAME client mapper; a different shape there would render blank or drop the item.</para>
 ///
-/// <para><c>DisplayName</c> is nullable and omitted when null: Platform has no user-directory seam, so it cannot
-/// resolve an AuthService user's name yet (see the pack — it lands with the person-picker work). Until then
+/// <para><c>DisplayName</c> is nullable and omitted when null: providers resolve it through
+/// <c>IUserDisplayNameResolver</c>, and a name that cannot be resolved is left out, never replaced by the id.
 /// <c>IsCurrentUser</c> lets the client say "Me" without the server holding localized text, and without shipping
 /// the caller's user id to the browser just to compare it.</para>
 /// </summary>
@@ -792,7 +832,24 @@ public sealed record WorkItemProjectionDto(
     /// optional and omitted when null, like every field after the core — a provider with no requests says nothing.
     /// </summary>
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    WorkItemOfferDto? Offer = null);
+    WorkItemOfferDto? Offer = null,
+    /// <summary>
+    /// MOD-0024-FU01 — the Task Center tab this item belongs in (<see cref="WorkItemContract.Tabs"/>), decided by
+    /// <c>WorkItemTabClassifier</c> for every item on the board. A provider leaves it null; a value it does send is
+    /// replaced. Absent on the single read, which is not a list.
+    /// </summary>
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    string? Tab = null,
+    /// <summary>The segment inside <c>islerim</c> (<see cref="WorkItemContract.Segments"/>); absent in every other
+    /// tab. Decided where <see cref="Tab"/> is, and replaced the same way.</summary>
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    string? Segment = null,
+    /// <summary>
+    /// MOD-0024-FU01 §4.5 — when the source RECORD was last written; when it was created, if it never has been since. A
+    /// comment or a link added beside the record does not move it. Absent from a provider that does not say.
+    /// </summary>
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    DateTimeOffset? UpdatedAt = null);
 
 /// <summary>
 /// BL-509 — where an unaccepted request stands. Present only while nobody holds the work; once it is accepted the

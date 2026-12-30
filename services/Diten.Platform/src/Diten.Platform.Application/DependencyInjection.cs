@@ -395,6 +395,12 @@ public static class DependencyInjection
         // rewrite. In WC-1 exactly one provider is bound (MOD-0023 approvals). No AuthService/seed touched.
         services.AddScoped<Features.WorkAggregation.Services.IWorkItemProjectionService,
             Features.WorkAggregation.Services.WorkItemProjectionService>();
+        // MOD-0024-FU01 — the one place the bound providers are asked; every reader of the board goes through it.
+        services.AddScoped(sp => new Features.WorkAggregation.Services.WorkItemBoardCollector(
+            sp.GetRequiredService<IEnumerable<Features.WorkAggregation.Providers.IWorkItemProvider>>(),
+            sp.GetRequiredService<Contracts.ICurrentUserContext>(),
+            sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<Features.WorkAggregation.Services.WorkAggregationResilienceOptions>>(),
+            sp.GetRequiredService<Microsoft.Extensions.Logging.ILogger<Features.WorkAggregation.Services.WorkItemBoardCollector>>()));
         services.AddScoped<Features.WorkAggregation.Providers.IWorkItemProvider,
             Features.WorkAggregation.Providers.WorkflowApprovalWorkItemProvider>();
         // BL-437 — source owners that say what an approval is about (title, requester, link). Collected by the
