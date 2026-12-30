@@ -13,6 +13,9 @@ public interface IDirectoryClient
     /// <summary>Who sits on which position, as the caller may read it.</summary>
     Task<DirectoryRead<PositionAssignmentEntry>> ReadPositionAssignmentsAsync(CancellationToken cancellationToken);
 
+    /// <summary>The names of all legal entities of the tenant, whatever their state; nothing else of the records is taken.</summary>
+    Task<DirectoryRead<LegalEntityEntry>> ReadLegalEntitiesAsync(CancellationToken cancellationToken);
+
     /// <summary>The name of one legal entity; nothing else of the record is taken.</summary>
     Task<NamedValue> ReadLegalEntityNameAsync(Guid legalEntityId, CancellationToken cancellationToken);
 }
@@ -24,6 +27,8 @@ public sealed record DirectoryRead<T>(string State, IReadOnlyDictionary<Guid, T>
 
     public static DirectoryRead<T> Read(IReadOnlyDictionary<Guid, T> entries) => new(NamedValue.Ok, entries);
 }
+
+public sealed record LegalEntityEntry(string Name);
 
 public sealed record OrganizationUnitEntry(
     string Name,

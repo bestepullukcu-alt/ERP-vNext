@@ -20,6 +20,7 @@ public sealed record EmployeeRegistryRowResponse(
     Guid Id,
     string EmployeeNumber,
     string FullName,
+    NamedValue LegalEntity,
     NamedValue OrganizationUnit,
     NamedValue Position,
     NamedValue Manager,
@@ -32,11 +33,18 @@ public sealed record EmployeeRegistryRowResponse(
     public const string RequestKind = "request";
 }
 
+/// <param name="LegalEntityOptions">
+/// The choices of the company filter: the companies of every row the list can show, whatever is searched, filtered, viewed or
+/// paged. Nothing when their names cannot be read, and then the filter is not drawn.
+/// </param>
 public sealed record EmployeeRegistrySearchResponse(
     IReadOnlyList<EmployeeRegistryRowResponse> Items,
     long Total,
     long FilteredTotal,
-    DirectoryStates Directory);
+    DirectoryStates Directory,
+    IReadOnlyList<LegalEntityChoice>? LegalEntityOptions = null);
+
+public sealed record LegalEntityChoice(Guid Id, string Name);
 
 /// <summary>Whether the two directories behind the names answered.</summary>
 public sealed record DirectoryStates(string OrganizationUnits, string Positions);
@@ -84,9 +92,20 @@ public sealed record EmployeeDraftSummaryResponse(
     string? WorkMode,
     string? WorkEmail,
     DateTimeOffset? SubmittedAtUtc,
+    SimilarPersonSummaryResponse? SimilarPerson,
     string ETag,
     bool SensitiveHidden,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] EmployeeSensitiveResponse? Sensitive);
+
+/// <summary>The decision about the similar people and the records that were looked at for it; nothing without a decision.</summary>
+/// <param name="Decision">The same words as the decision of the draft.</param>
+public sealed record SimilarPersonSummaryResponse(string Decision, IReadOnlyList<SeenRecordResponse> Records);
+
+/// <summary>
+/// A record that was looked at. Why it was a candidate is not said, nor any date or contact value. One that cannot be read
+/// any more is still listed, with <paramref name="Readable"/> false and no other value.
+/// </summary>
+public sealed record SeenRecordResponse(bool Readable, string? FullName = null, string? EmployeeNumber = null, string? Status = null);
 
 /// <summary>One changed field. A hidden or a technical value has no old and no new value in the answer at all.</summary>
 public sealed record EmployeeHistoryChangeResponse(

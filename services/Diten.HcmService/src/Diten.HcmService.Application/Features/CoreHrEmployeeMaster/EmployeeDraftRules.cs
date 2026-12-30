@@ -18,6 +18,14 @@ public static class DraftRuleReasons
     public const string NotReferenceable = "notReferenceable";
     public const string NotOpen = "notOpen";
     public const string Occupied = "occupied";
+    public const string BelowMinimumAge = "belowMinimumAge";
+    public const string NotAfterStart = "notAfterStart";
+    public const string AfterContractEnd = "afterContractEnd";
+    public const string NotAfterBirth = "notAfterBirth";
+
+    // Warnings: they stop neither the saving nor the sending.
+    public const string OverOneYearAgo = "overOneYearAgo";
+    public const string OverSixMonths = "overSixMonths";
 }
 
 /// <summary>
@@ -46,6 +54,9 @@ public static class EmployeeDraftRules
 
     public const string FixedTerm = "fixed-term";
 
+    public const int MinimumAge = 15;
+    public const int LongestUsualProbationMonths = 6;
+
     public static IReadOnlyList<DraftMissingField> Missing(EmployeeDraftSession draft)
     {
         ArgumentNullException.ThrowIfNull(draft);
@@ -60,17 +71,26 @@ public static class EmployeeDraftRules
 
     /// <summary>
     /// The relations between the values. <paramref name="today"/> is the day in the time zone of the chosen company; without
-    /// it the two rules that look at today are not judged, and the caller must not call the request ready.
+    /// it the rules that look at today are not judged, and the caller must not call the request ready.
     /// </summary>
-    public static IReadOnlyList<DraftRuleError> Errors(EmployeeDraftSession draft, DateOnly? today)
+    /// <param name="withDateOfBirth">
+    /// False for a caller who may not see the date of birth: the rules that look at it are then left out, broken or not.
+    /// </param>
+    public static IReadOnlyList<DraftRuleError> Errors(EmployeeDraftSession draft, DateOnly? today, bool withDateOfBirth = true)
     {
         ArgumentNullException.ThrowIfNull(draft);
         var errors = new List<DraftRuleError>();
         var start = draft.PlannedStartDate;
 
-        if (today is { } now && draft.DateOfBirth is { } born && born >= now)
+        var born = withDateOfBirth ? draft.DateOfBirth : null;
+
+        if (today is { } now && born >= now)
         {
             errors.Add(new("dateOfBirth", 1, DraftRuleReasons.NotBeforeToday));
+        }
+        else if (born is { } birth && start is { } firstDay && AgeOn(firstDay, birth) < MinimumAge)
+        {
+            errors.Add(new("dateOfBirth", 1, DraftRuleReasons.BelowMinimumAge));
         }
 
         if (string.Equals(draft.ContractType, FixedTerm, StringComparison.Ordinal))
@@ -80,6 +100,10 @@ public static class EmployeeDraftRules
                 if (start is { } first && end < first)
                 {
                     errors.Add(new("contractEndDate", 2, DraftRuleReasons.BeforeStart));
+                }
+                else if (end == start)
+                {
+                    errors.Add(new("contractEndDate", 2, DraftRuleReasons.NotAfterStart));
                 }
                 else if (today is { } current && end < current)
                 {
@@ -96,14 +120,47 @@ public static class EmployeeDraftRules
         {
             errors.Add(new("probationEndDate", 2, DraftRuleReasons.BeforeStart));
         }
+        else if (string.Equals(draft.ContractType, FixedTerm, StringComparison.Ordinal) && draft.ProbationEndDate > draft.ContractEndDate)
+        {
+            errors.Add(new("probationEndDate", 2, DraftRuleReasons.AfterContractEnd));
+        }
 
         if (start is { } beginning && draft.FirstHireDate is { } firstHire && firstHire > beginning)
         {
             errors.Add(new("firstHireDate", 2, DraftRuleReasons.AfterStart));
         }
 
+        if (draft.FirstHireDate <= born)
+        {
+            errors.Add(new("firstHireDate", 2, DraftRuleReasons.NotAfterBirth));
+        }
+
         return errors;
     }
+
+    /// <summary>What is unusual but allowed. It says nothing about whether the request is ready.</summary>
+    public static IReadOnlyList<DraftRuleError> Warnings(EmployeeDraftSession draft, DateOnly? today)
+    {
+        ArgumentNullException.ThrowIfNull(draft);
+        var warnings = new List<DraftRuleError>();
+        if (draft.PlannedStartDate < today?.AddYears(-1))
+        {
+            warnings.Add(new("plannedStartDate", 1, DraftRuleReasons.OverOneYearAgo));
+        }
+
+        // An older draft can hold a day at the end of the calendar, from which no month can be added.
+        if (draft.PlannedStartDate is { } start && start < DateOnly.MaxValue.AddMonths(-LongestUsualProbationMonths)
+            && draft.ProbationEndDate > start.AddMonths(LongestUsualProbationMonths))
+        {
+            warnings.Add(new("probationEndDate", 2, DraftRuleReasons.OverSixMonths));
+        }
+
+        return warnings;
+    }
+
+    /// <summary>The completed years. Someone born on 29 February completes one on 1 March of a year without that day.</summary>
+    private static int AgeOn(DateOnly day, DateOnly born)
+        => day.Year - born.Year - ((day.Month, day.Day).CompareTo((born.Month, born.Day)) < 0 ? 1 : 0);
 
     private static bool IsEmpty(EmployeeDraftSession draft, string field)
         => field switch

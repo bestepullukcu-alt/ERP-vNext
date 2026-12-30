@@ -38,6 +38,8 @@ public sealed class GetEmployeeDraftSummaryHandler(
             sensitive = new EmployeeSensitiveResponse(draft.DateOfBirth, draft.PersonalEmail, draft.MobilePhone);
         }
 
+        var similarPerson = await SeenRecordReader.ReadAsync(draft, employees, drafts, cancellationToken);
+
         // All at once: an outage is waited for once.
         var unitsRead = directory.ReadOrganizationUnitsAsync(cancellationToken);
         var positionsRead = directory.ReadPositionsAsync(cancellationToken);
@@ -76,6 +78,7 @@ public sealed class GetEmployeeDraftSummaryHandler(
             draft.WorkMode,
             draft.WorkEmail,
             draft.SubmittedAtUtc,
+            similarPerson,
             draft.ETag,
             SensitiveHidden: !request.CanViewSensitive,
             sensitive));

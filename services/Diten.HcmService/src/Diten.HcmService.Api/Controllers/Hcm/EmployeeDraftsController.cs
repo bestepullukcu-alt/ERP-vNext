@@ -72,7 +72,9 @@ public sealed class EmployeeDraftsController : CustomBaseController
     [HasPermission(DraftPermission)]
     public async Task<IActionResult> Check(Guid draftSessionId, CancellationToken cancellationToken)
     {
-        var response = await _mediator.Send(new CheckEmployeeDraftQuery(draftSessionId), cancellationToken);
+        var response = await _mediator.Send(
+            new CheckEmployeeDraftQuery(draftSessionId, PermissionClaims.Has(User, SensitivePermission)),
+            cancellationToken);
         return CreateActionResultInstance(response);
     }
 

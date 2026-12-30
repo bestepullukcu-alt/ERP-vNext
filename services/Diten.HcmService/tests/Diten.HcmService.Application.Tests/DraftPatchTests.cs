@@ -61,7 +61,7 @@ public sealed class DraftPatchTests(HcmReplicaSetFixture mongo) : IAsyncLifetime
     {
         var caller = Caller(_service);
         var (id, etag) = await caller.OpenAsync();
-        var first = await caller.PatchAsync(id, etag, new { idempotencyKey = "1", legalFirstName = "Yapay", legalLastName = "Kişi", dateOfBirth = "1990-03-12", mobilePhone = "+90 555" });
+        var first = await caller.PatchAsync(id, etag, new { idempotencyKey = "1", legalFirstName = "Yapay", legalLastName = "Kişi", dateOfBirth = "1990-03-12", mobilePhone = "+90 555 000 00 00" });
 
         var second = await caller.PatchAsync(id, Tag(first), """{"idempotencyKey":"2","legalLastName":null,"mobilePhone":"   ","dateOfBirth":null}""");
 
@@ -191,6 +191,9 @@ public sealed class DraftPatchTests(HcmReplicaSetFixture mongo) : IAsyncLifetime
     private sealed class MeetingRepository(IEmployeeDraftSessionRepository repository, Action afterRead) : IEmployeeDraftSessionRepository
     {
         public IAsyncEnumerable<EmployeeDraftSession> FindOpenSimilarAsync(Guid tenantId, Guid exceptDraftId, SimilarPersonCriteria criteria, CancellationToken cancellationToken)
+            => throw new NotSupportedException();
+
+        public Task<IReadOnlyList<EmployeeDraftSession>> ListByIdsAsync(Guid tenantId, IReadOnlyCollection<Guid> draftSessionIds, CancellationToken cancellationToken)
             => throw new NotSupportedException();
 
         public Task<IReadOnlyList<EmployeeDraftSession>> ListOpenLinkedAsync(Guid tenantId, Guid exceptDraftId, IReadOnlyCollection<Guid> employeeIds, IReadOnlyCollection<Guid> personIds, CancellationToken cancellationToken)

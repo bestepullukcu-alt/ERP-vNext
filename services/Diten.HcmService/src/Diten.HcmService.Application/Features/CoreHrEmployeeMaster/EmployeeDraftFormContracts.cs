@@ -37,10 +37,17 @@ public static class FormPermissions
 }
 
 /// <summary>Whether a request could be sent as it is saved now, and what stands in the way. Codes only; the screen has the words.</summary>
+/// <param name="Warnings">What is unusual but allowed; it does not change <paramref name="Ready"/>.</param>
+/// <param name="BirthDateRulesHidden">
+/// The date of birth is a record's and the caller may not see it: the rules that look at it are not judged for this caller.
+/// It says nothing about whether they are kept.
+/// </param>
 public sealed record EmployeeDraftCheckResponse(
     bool Ready,
     IReadOnlyList<DraftMissingField> Missing,
     IReadOnlyList<DraftRuleError> Errors,
+    IReadOnlyList<DraftRuleError> Warnings,
+    bool BirthDateRulesHidden,
     IReadOnlyList<CandidateChoice> Candidates,
     DecisionView Decision,
     SearchView Search,
@@ -52,6 +59,10 @@ public sealed record EmployeeDraftCheckResponse(
 /// </summary>
 /// <param name="Key">The employee id, the draft id of an open request, or the person id of the directory.</param>
 /// <param name="Type"><c>employee</c>, <c>request</c> or <c>directory</c>.</param>
+/// <param name="Selectable">
+/// Whether the draft can be linked to the candidate. Another one can still be decided on as the same person: the draft is then
+/// not linked, and the decision says that the person is employed or has an open request.
+/// </param>
 public sealed record CandidateChoice(
     Guid Key,
     string Type,
@@ -62,7 +73,10 @@ public sealed record CandidateChoice(
     IReadOnlyList<string> Reasons,
     bool Selectable);
 
-/// <param name="State"><c>none</c>, <c>required</c>, <c>samePerson</c>, <c>samePersonUnavailable</c> or <c>differentPerson</c>.</param>
+/// <param name="State">
+/// <c>none</c>, <c>required</c>, <c>samePerson</c>, <c>samePersonUnavailable</c>, <c>samePersonAlreadyEmployed</c>,
+/// <c>samePersonOpenRequest</c> or <c>differentPerson</c>.
+/// </param>
 public sealed record DecisionView(string State, Guid? CandidateKey = null);
 
 /// <param name="State"><c>ok</c>, <c>temporary</c> or <c>limitExceeded</c>.</param>
@@ -77,6 +91,8 @@ public static class DecisionStates
     public const string Required = "required";
     public const string SamePerson = "samePerson";
     public const string SamePersonUnavailable = "samePersonUnavailable";
+    public const string SamePersonAlreadyEmployed = "samePersonAlreadyEmployed";
+    public const string SamePersonOpenRequest = "samePersonOpenRequest";
     public const string DifferentPerson = "differentPerson";
 }
 

@@ -40,12 +40,19 @@ public sealed class SearchEmployeesHandler(
             return EmployeeDraftHandlerHelpers.MissingCaller<EmployeeRegistrySearchResponse>();
         }
 
+        // Refused, not left out: a list that ignores the filter would look like its answer.
+        if (request.LegalEntityIds.Count > 0 && !request.CanReadLegalEntities)
+        {
+            return LegalEntitiesForbidden();
+        }
+
         var page = await repository.SearchRegistryAsync(
             tenantId,
             new EmployeeRegistryCriteria(
                 string.IsNullOrWhiteSpace(request.Search) ? null : request.Search.Trim(),
                 request.Statuses,
                 request.OrganizationUnitIds,
+                request.LegalEntityIds,
                 string.IsNullOrEmpty(request.View) ? EmployeeRegistryView.All : Views[request.View],
                 userId,
                 request.Start,
@@ -57,9 +64,18 @@ public sealed class SearchEmployeesHandler(
         // At most one read of each directory for the whole page, both at once: an outage is waited for once.
         var unitsRead = directory.ReadOrganizationUnitsAsync(cancellationToken);
         var positionsRead = directory.ReadPositionsAsync(cancellationToken);
-        await Task.WhenAll(unitsRead, positionsRead);
+        var companiesRead = request.CanReadLegalEntities
+            ? directory.ReadLegalEntitiesAsync(cancellationToken)
+            : Task.FromResult(DirectoryRead<LegalEntityEntry>.Failed(NamedValue.Forbidden));
+        await Task.WhenAll(unitsRead, positionsRead, companiesRead);
         var units = await unitsRead;
         var positions = await positionsRead;
+        var companies = await companiesRead;
+        if (request.LegalEntityIds.Count > 0 && companies.State == NamedValue.Forbidden)
+        {
+            return LegalEntitiesForbidden();
+        }
+
         var managers = await EmployeeManagerResolver.ResolveAsync(
             tenantId,
             page.Items.Select(row => new EmployeeManagerResolver.Subject(row.Id, row.PositionId, row.IsRequest ? null : row.Id)).ToArray(),
@@ -73,6 +89,7 @@ public sealed class SearchEmployeesHandler(
                 row.Id,
                 row.EmployeeNumber,
                 row.FullName,
+                EmployeeDirectoryNames.OfLegalEntity(companies, row.LegalEntityId),
                 EmployeeDirectoryNames.OfUnit(units, row.OrganizationUnitId),
                 EmployeeDirectoryNames.OfPosition(positions, row.PositionId),
                 managers[row.Id],
@@ -86,6 +103,20 @@ public sealed class SearchEmployeesHandler(
             rows,
             page.Total,
             page.FilteredTotal,
-            new DirectoryStates(units.State, positions.State)));
+            new DirectoryStates(units.State, positions.State),
+            companies.State == NamedValue.Ok ? Choices(page.LegalEntityIds, companies) : null));
     }
+
+    /// <summary>A company whose name is not there any more cannot be offered as a choice.</summary>
+    private static LegalEntityChoice[] Choices(IReadOnlyList<Guid> ids, DirectoryRead<LegalEntityEntry> companies)
+        => ids
+            .Select(id => (Id: id, Company: EmployeeDirectoryNames.OfLegalEntity(companies, id)))
+            .Where(item => item.Company.State == NamedValue.Ok)
+            .Select(item => new LegalEntityChoice(item.Id, item.Company.Name!))
+            .OrderBy(choice => choice.Name, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(choice => choice.Id)
+            .ToArray();
+
+    private static Response<EmployeeRegistrySearchResponse> LegalEntitiesForbidden()
+        => Response<EmployeeRegistrySearchResponse>.Fail("The company filter is not allowed.", 403);
 }

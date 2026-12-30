@@ -19,7 +19,7 @@ internal sealed class RenewalWorld(HcmReplicaSetFixture mongo, string databaseNa
     public const string FinishLine = "The renewal of the field protection is finished";
     public const string ForgottenLine = "the renewal is off";
 
-    public static readonly EmployeeSensitiveValues Values = new(new DateOnly(1987, 11, 23), "yapay@example.test", "+90 555");
+    public static readonly EmployeeSensitiveValues Values = new(new DateOnly(1987, 11, 23), "yapay@example.test", "+90 555 000 00 07");
 
     public Dictionary<string, string?> OlderKeys { get; } = HcmTestKeys.Settings();
 

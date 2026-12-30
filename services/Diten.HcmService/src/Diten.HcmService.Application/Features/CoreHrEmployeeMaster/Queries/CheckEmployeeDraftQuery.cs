@@ -3,4 +3,4 @@ using MediatR;
 
 namespace Diten.HcmService.Application.Features.CoreHrEmployeeMaster.Queries;
 
-public sealed record CheckEmployeeDraftQuery(Guid DraftSessionId) : IRequest<Response<EmployeeDraftCheckResponse>>;
+public sealed record CheckEmployeeDraftQuery(Guid DraftSessionId, bool CanViewSensitive = false) : IRequest<Response<EmployeeDraftCheckResponse>>;

@@ -34,7 +34,7 @@ public interface IEmployeeProtectionRenewalRepository
         string digestKeyVersion,
         CancellationToken cancellationToken);
 
-    /// <summary>The stored values of a draft or an employee and their two key versions, without the digests; nothing when it holds none.</summary>
+    /// <summary>The stored values of a draft or an employee, their digests and their two key versions; nothing when it holds none.</summary>
     Task<EmployeeProtectedFields?> ReadFieldsAsync(EmployeeProtectedCollection collection, EmployeeProtectedRecordReference record, CancellationToken cancellationToken);
 
     /// <summary>Stores the renewed values if the record still holds exactly the ones that were read. Needs a unit of work.</summary>

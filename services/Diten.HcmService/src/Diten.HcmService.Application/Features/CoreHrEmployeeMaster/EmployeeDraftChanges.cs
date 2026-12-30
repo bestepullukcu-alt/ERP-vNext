@@ -39,7 +39,20 @@ internal static class EmployeeDraftChanges
             Next(changes, EmployeeSensitiveFieldNames.DateOfBirth, draft.DateOfBirth, request.DateOfBirth),
             // Kept as it was written; only its digest is made from the normalized form.
             Next(changes, EmployeeSensitiveFieldNames.PersonalEmail, draft.PersonalEmail, EmptyIfBlank(request.PersonalEmail)),
-            Next(changes, EmployeeSensitiveFieldNames.MobilePhone, draft.MobilePhone, Trimmed(request.MobilePhone)));
+            Next(changes, EmployeeSensitiveFieldNames.MobilePhone, draft.MobilePhone, Trimmed(request.MobilePhone)))
+        {
+            // Not of this request, but sealed with the others: left out here it would be lost.
+            EnteredDateOfBirth = draft.EnteredDateOfBirth
+        };
+        if (changes.Any(change => change.Field == EmployeeSensitiveFieldNames.DateOfBirth))
+        {
+            // The new date is what the owner entered now, so an older one that was kept is not given back over it.
+            draft.DateOfBirthSource = DraftValueSource.User;
+            draft.HasEnteredDateOfBirth = false;
+            draft.EnteredDateOfBirthSource = null;
+            sensitive = sensitive with { EnteredDateOfBirth = null };
+        }
+
         if (changes.Count > openChanges)
         {
             draft.ReplaceSensitiveValues(sensitive, protector.Seal(EmployeeProtectedRecord.Draft(draft.TenantId, draft.Id), sensitive));

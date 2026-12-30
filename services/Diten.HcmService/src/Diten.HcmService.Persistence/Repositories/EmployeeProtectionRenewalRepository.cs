@@ -91,12 +91,15 @@ public sealed class EmployeeProtectionRenewalRepository(IMongoDatabase database,
             ? EmployeeProtectedRecord.Employee(record.TenantId, record.RecordId)
             : EmployeeProtectedRecord.Draft(record.TenantId, record.RecordId);
         var version = VersionIn(stored);
-        // The digests are not read: the renewal makes them again from the values.
+        // The renewal makes the digests again from the values. They are read because a digest without its text is a lost value.
         return new EmployeeProtectedFields
         {
             DateOfBirth = TextIn(stored, nameof(EmployeeProtectedFields.DateOfBirth), place, version),
             PersonalEmail = TextIn(stored, nameof(EmployeeProtectedFields.PersonalEmail), place, version),
             MobilePhone = TextIn(stored, nameof(EmployeeProtectedFields.MobilePhone), place, version),
+            EnteredDateOfBirth = TextIn(stored, nameof(EmployeeProtectedFields.EnteredDateOfBirth), place, version, EmployeeSensitiveFieldNames.EnteredDateOfBirth),
+            DateOfBirthDigest = TextIn(stored, nameof(EmployeeProtectedFields.DateOfBirthDigest), place, version, nameof(EmployeeProtectedFields.DateOfBirth)),
+            PersonalEmailDigest = TextIn(stored, nameof(EmployeeProtectedFields.PersonalEmailDigest), place, version, nameof(EmployeeProtectedFields.PersonalEmail)),
             EncryptionKeyVersion = version,
             DigestKeyVersion = VersionIn(stored, nameof(EmployeeProtectedFields.DigestKeyVersion))
         };
@@ -181,6 +184,7 @@ public sealed class EmployeeProtectionRenewalRepository(IMongoDatabase database,
         yield return (nameof(fields.DateOfBirth), fields.DateOfBirth);
         yield return (nameof(fields.PersonalEmail), fields.PersonalEmail);
         yield return (nameof(fields.MobilePhone), fields.MobilePhone);
+        yield return (nameof(fields.EnteredDateOfBirth), fields.EnteredDateOfBirth);
     }
 
     private static BsonDocument Outdated(EmployeeProtectedCollection collection, string encryptionKeyVersion, string digestKeyVersion)

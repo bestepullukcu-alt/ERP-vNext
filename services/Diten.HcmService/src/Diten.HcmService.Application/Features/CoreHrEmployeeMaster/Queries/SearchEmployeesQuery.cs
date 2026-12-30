@@ -7,8 +7,10 @@ public sealed record SearchEmployeesQuery(
     string? Search,
     IReadOnlyList<string> Statuses,
     IReadOnlyList<Guid> OrganizationUnitIds,
+    IReadOnlyList<Guid> LegalEntityIds,
     string? View,
     int Start,
     int Length,
     string? OrderBy,
-    string? OrderDir) : IRequest<Response<EmployeeRegistrySearchResponse>>;
+    string? OrderDir,
+    bool CanReadLegalEntities) : IRequest<Response<EmployeeRegistrySearchResponse>>;
