@@ -12,6 +12,7 @@ const RAZOR = fs.readFileSync(web("Views", "Tasks", "Details.cshtml"), "utf8");
 const PAGE = fs.readFileSync(web("wwwroot", "assets", "js", "Tasks", "details-page.js"), "utf8");
 const GOLDEN = fs.readFileSync(
   web("Views", "DevEnablement", "GoldenReferenceCompact", "Details.cshtml"), "utf8");
+const PAGE_HEADER = fs.readFileSync(web("Views", "Shared", "Components", "PageHeader", "_PageHeader.cshtml"), "utf8");
 const LANGS = ["en", "tr", "fr", "es", "zh", "ar", "ru"];
 const resx = (lang) => fs.readFileSync(
   web("Resources", "Views", "WorkCenterNext", `WorkCenterNextIndex.${lang}.resx`), "utf8");
@@ -78,7 +79,7 @@ describe("② the source record page wears the product's own pattern", () => {
     expect(RAZOR, "the button says Save on a read-only page again").not.toContain('actionSave');
 
     // The golden reference is the source of the shape — if IT loses the pattern, this test is measuring nothing.
-    expect(GOLDEN).toContain('aria-label="breadcrumb"');
+    expect(GOLDEN + PAGE_HEADER).toContain('aria-label="breadcrumb"');
     expect(GOLDEN).toContain('SharedLocalizer["Back"]');
   });
 

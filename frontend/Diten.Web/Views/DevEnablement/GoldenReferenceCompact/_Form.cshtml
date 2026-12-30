@@ -1,5 +1,6 @@
 @model Diten.Web.Models.GoldenReferenceCompact.GoldenReferenceCompactEditViewModel
 @using Diten.Web.Views.DevEnablement.GoldenReferenceCompact
+@using Diten.Web.Models.PageHeader
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<GoldenReferenceCompactIndex> Localizer
 @inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
@@ -7,29 +8,23 @@
     var isEdit = string.Equals(ViewData["FormMode"]?.ToString(), "edit", StringComparison.OrdinalIgnoreCase);
     var title = isEdit ? Localizer["FormTitleEdit"].Value : Localizer["FormTitleCreate"].Value;
     var action = isEdit ? "Edit" : "Create";
+    var pageHeader = new PageHeaderViewModel
+    {
+        Title = title,
+        Breadcrumbs =
+        [
+            new PageHeaderCrumb { Text = Localizer["GoldenReferenceCompactTitle"].Value, Href = "/GoldenReferenceCompact" },
+            new PageHeaderCrumb { Text = title }
+        ],
+        Actions =
+        [
+            new PageHeaderAction { Text = SharedLocalizer["Cancel"].Value, CssClass = "btn btn-label-secondary", Href = "/GoldenReferenceCompact" },
+            new PageHeaderAction { Text = SharedLocalizer["Save"].Value, CssClass = "btn btn-primary", SubmitFormId = "goldenReferenceForm" }
+        ]
+    };
 }
 
-<div class="d-flex align-items-center justify-content-between mb-3">
-    <div>
-        <h5 class="mb-0">@title</h5>
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb mb-0">
-                <li class="breadcrumb-item">
-                    <a href="/GoldenReferenceCompact">@Localizer["GoldenReferenceCompactTitle"]</a>
-                </li>
-                <li class="breadcrumb-item active text-primary">@title</li>
-            </ol>
-        </nav>
-    </div>
-    <div class="d-flex align-items-center gap-2">
-        <a href="/GoldenReferenceCompact" class="btn btn-label-secondary">
-            @SharedLocalizer["Cancel"]
-        </a>
-        <button type="submit" form="goldenReferenceForm" class="btn btn-primary">
-            @SharedLocalizer["Save"]
-        </button>
-    </div>
-</div>
+<partial name="~/Views/Shared/Components/PageHeader/_PageHeader.cshtml" model="pageHeader" />
 
 <form id="goldenReferenceForm" asp-controller="GoldenReferenceCompact" asp-action="@action" asp-route-id="@Model.Id" method="post"
     class="needs-validation" novalidate>

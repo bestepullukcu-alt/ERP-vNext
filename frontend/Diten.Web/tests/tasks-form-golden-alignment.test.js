@@ -23,6 +23,7 @@ const TASK_FORM = web("Views", "Tasks", "_Form.cshtml");
 const TASK_CREATE = web("Views", "Tasks", "Create.cshtml");
 const TASK_EDIT = web("Views", "Tasks", "Edit.cshtml");
 const GOLDEN_FORM = web("Views", "DevEnablement", "GoldenReferenceCompact", "_Form.cshtml");
+const PAGE_HEADER = web("Views", "Shared", "Components", "PageHeader", "_PageHeader.cshtml");
 const TASK_FORM_JS = web("wwwroot", "assets", "js", "Tasks", "form.js");
 const TASK_FORM_PAGE_JS = web("wwwroot", "assets", "js", "Tasks", "form-page.js");
 
@@ -67,7 +68,7 @@ describe("the task form follows the golden reference structure", () => {
   test("the page header is a title plus a breadcrumb, not a description sentence", () => {
     // In the reference the header lives in the shared _Form partial, so Create and Edit carry one identical
     // header instead of two that drift.
-    expect(read(GOLDEN_FORM)).toMatch(/<nav aria-label="breadcrumb">/);
+    expect(read(GOLDEN_FORM) + read(PAGE_HEADER)).toMatch(/<nav aria-label="breadcrumb">/);
 
     const form = read(TASK_FORM);
     expect(form, "_Form.cshtml has no breadcrumb").toMatch(/<nav aria-label="breadcrumb">/);
@@ -86,7 +87,7 @@ describe("the task form follows the golden reference structure", () => {
     const source = read(TASK_FORM);
 
     // The reference puts them in the header row and points the submit at the form by id.
-    expect(read(GOLDEN_FORM)).toMatch(/<button type="submit" form="[^"]+"/);
+    expect(read(GOLDEN_FORM) + read(PAGE_HEADER)).toMatch(/<button type="submit" form="[^"]+"/);
     expect(source).toMatch(/<button type="submit" form="taskForm"/);
 
     // Exactly one save and one cancel in the whole form — two of the same action asks the user which one is real.
