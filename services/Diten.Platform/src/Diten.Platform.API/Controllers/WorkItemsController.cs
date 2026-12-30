@@ -79,7 +79,8 @@ public sealed class WorkItemsController : CustomBaseController
     /// BL-023 — <c>?scope=team</c> lists the caller's SUBORDINATES' own work instead of their own.
     ///
     /// <para>A query parameter rather than a second endpoint, because it is the same question about a different
-    /// owner. An unrecognised value binds to <see cref="WorkItemScope.Self"/>, which is the fail-safe direction.</para>
+    /// owner. Left out, it is <see cref="WorkItemScope.Self"/>. An unrecognised value is not read as either: model binding
+    /// refuses it with 400 before the query is sent.</para>
     ///
     /// <para><b>Login-only (DCP-004 "Decision amendment 2026-09-15", BL-410).</b> Every signed-in tenant user has a
     /// personal inbox; the tenant-route actor check (BL-413, <c>TenantResolutionMiddleware</c>) is what makes the
