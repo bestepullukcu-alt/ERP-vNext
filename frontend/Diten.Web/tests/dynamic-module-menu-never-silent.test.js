@@ -105,19 +105,28 @@ describe("hand-written nav links cannot disguise themselves as catalogue links",
     });
   });
 
-  it("records the two that CANNOT be moved, and why the block was marked rather than deleted", () => {
-    // /DocumentManagementReconciliation has no nav-visible catalogue page; HCM has no module row at all. Deleting
-    // the block today would leave the tenant with no sidebar while the menu is still returning 401.
+  it("records the one that CANNOT be moved, and why the block was marked rather than deleted", () => {
+    // /DocumentManagementReconciliation has no nav-visible catalogue page: deleting its link would hide the page.
     const layout = read(LAYOUT);
 
-    expect(layout).toContain("/DocumentManagementReconciliation");
-    expect(layout).toMatch(/HCM has NO module row/i);
+    expect(layout).toContain('href="/DocumentManagementReconciliation"');
+  });
+
+  it("has no hand-written employee link: the catalogue serves the only one", () => {
+    /*
+     * The employee list is a catalogue page with its own key. A second link typed by hand here would show the module
+     * twice, and to people the catalogue hides it from.
+     */
+    const layout = read(LAYOUT);
+
+    expect(layout).not.toMatch(/\/HCM\/Employees\/Create/i);
+    expect(layout).not.toContain("canAccessHcmEmployeeDraft");
   });
 
   it("keeps every hand-written link inside the fence", () => {
     /*
-     * Non-vacuity for the marker: it is worth nothing if a seventh hand-written link is added outside it. The
-     * fence must contain every one of the six routes that are not catalogue-driven.
+     * Non-vacuity for the marker: it is worth nothing if a hand-written link is added outside it. The
+     * fence must hold the one link that is still typed by hand, and the record of the four that were deleted.
      */
     const layout = read(LAYOUT);
     // The END fence is searched AFTER the header, because the header's own prose names it ("...to the
@@ -133,8 +142,7 @@ describe("hand-written nav links cannot disguise themselves as catalogue links",
       "/DocumentManagementTemplateMasters",
       "/DocumentManagementTemplateVariants",
       "/DocumentManagementAccessMatrix",
-      "/DocumentManagementReconciliation",
-      "/HCM/Employees/Create"
+      'href="/DocumentManagementReconciliation"'
     ].forEach((route) => {
       expect(fenced, `${route} is a hand-written link outside the LEGACY-NAV fence`).toContain(route);
     });
