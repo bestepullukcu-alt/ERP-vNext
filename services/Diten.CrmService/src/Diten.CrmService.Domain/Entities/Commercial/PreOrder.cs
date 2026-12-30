@@ -27,6 +27,10 @@ public sealed class PreOrder : EntityBase
 
     public PreOrderParty Pharmacy { get; set; } = new();
     public PreOrderParty? Depot { get; set; }
+
+    /// <summary>MOD-0168-FU02 — who sells to the pharmacy: the distributor the <see cref="Depot"/> belongs to (the depot itself
+    /// when it has no distributor above it), fixed at the submission. Null = no depot yet, or an order from before FU02.</summary>
+    public PreOrderDistributor? Distributor { get; set; }
     public PreOrderRep Rep { get; set; } = new();
     public Guid? VisitId { get; set; }
     public DateOnly? RequestedDeliveryDate { get; set; }
@@ -118,6 +122,22 @@ public sealed class PreOrderParty
     public string? Email { get; set; }
 
     public string? SegmentCode { get; set; }
+
+    /// <summary>MOD-0168-FU02 — the account's country as MOD-0149 carries it at the snapshot (not normalized); null when it has
+    /// none, or on an order from before FU02.</summary>
+    public string? CountryCode { get; set; }
+}
+
+/// <summary>MOD-0168-FU02 §4.1 — the selling distributor (MOD-0149 Account) as the order keeps it.</summary>
+public sealed class PreOrderDistributor
+{
+    public Guid AccountId { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public string? AccountCode { get; set; }
+    public string? Address { get; set; }
+
+    /// <summary>The account's country as MOD-0149 carries it (not normalized); null when it has none.</summary>
+    public string? CountryCode { get; set; }
 }
 
 public sealed class PreOrderRep
@@ -279,6 +299,10 @@ public sealed class PreOrderTransmission
     public Guid? DepotDocumentRef { get; set; }
     public Guid? PharmacyCopyRef { get; set; }
 
+    /// <summary>MOD-0168-FU02 (K-DS-3) — what the file of <see cref="PharmacyCopyRef"/> may be used for
+    /// (<see cref="PreOrderPharmacyCopyFormats"/>); null = written before FU02, with the rep's name on it: never sent again.</summary>
+    public string? PharmacyCopyFormat { get; set; }
+
     /// <summary>WP-VW-W6 W6-BE-c1 — when the scheduler tries a failed transmission again (UTC ticks: one plain number, the
     /// CRM parallel-array trap); null = no automatic retry is due (sent, or the tenant's retry budget is spent — sales
     /// operations can still retry by hand).</summary>
@@ -394,6 +418,11 @@ public static class PreOrderDepotResponseStatuses
     public const string Partial = "partial";
 
     public static readonly IReadOnlyList<string> All = new[] { Delivered, Partial };
+}
+
+public static class PreOrderPharmacyCopyFormats
+{
+    public const string WithoutRepName = "without-rep-name";
 }
 
 public static class PreOrderTransmissionStatuses

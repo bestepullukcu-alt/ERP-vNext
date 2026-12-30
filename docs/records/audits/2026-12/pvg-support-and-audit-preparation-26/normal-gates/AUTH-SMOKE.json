@@ -1,0 +1,22 @@
+{
+  "started_at_utc": "2026-12-24T11:42:28.528588+00:00",
+  "completed_at_utc": "2026-12-24T11:42:29.226411+00:00",
+  "normal_cli_sha256": "0f91a3524706cd8dd4842ba269d972952683e5380dbf73c86330195e7a6e8cab",
+  "resolved_real_gh": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-support-and-audit-preparation-20261224-26\\cli-tool\\gh-2.108.0-windows-amd64\\bin\\gh.EXE",
+  "argv": [
+    "gh",
+    "api",
+    "--hostname",
+    "github.com",
+    "user",
+    "--jq",
+    ".login"
+  ],
+  "exit": 0,
+  "stdout_bytes": 10,
+  "stderr_bytes": 0,
+  "authenticated_login": "ElikPenco",
+  "credential_source": "existing normal Git credential helper; GH_TOKEN only in child RAM, never serialized",
+  "persistent_auth_login_or_PATH_change": false,
+  "API_write": false
+}

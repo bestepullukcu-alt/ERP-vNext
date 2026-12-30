@@ -13,7 +13,8 @@ namespace Diten.CrmService.Application.Features.Commercial.Pricing.Evaluation;
 /// read and one rule read for the SKU set; the same input on the same published data gives the same result and the same
 /// <see cref="EvaluationResult.RuleSetFingerprint"/> (the list version + the rule versions used), which the order keeps.
 /// <list type="number">
-/// <item>Mode: a list in force → <c>priced</c> (unit price of the requested tier); none → <c>quantity</c>.</item>
+/// <item>Mode: a list in force (or a usable list of the seller candidates, <see cref="PriceResolver"/>) → <c>priced</c> (unit price of
+/// the requested tier); none → <c>quantity</c>.</item>
 /// <item>The rule of each line: the most specific active rule of (legal entity, SKU) on the day (<see cref="RuleSpecificity"/>).</item>
 /// <item>Findings (code + parameters, never a sentence): discount and combined only in priced mode; MF and quantity in both.</item>
 /// <item>A line is its worst finding; the order is its worst line. No rule = no limit = <c>ok</c>.</item>
@@ -42,7 +43,7 @@ public sealed class PricingEvaluator : IPricingEvaluator
         var tier = PriceTiers.All.Contains(request.Tier, StringComparer.Ordinal) ? request.Tier : PriceTiers.PharmacistPurchase;
 
         var (list, items) = await _prices.ReadAsync(request.TenantId, request.LegalEntityId, request.CountryCode, request.AsOf, skuIds,
-            cancellationToken);
+            request.SellerCandidates, cancellationToken);
         IReadOnlyList<PricingRule> rules = skuIds.Count == 0
             ? Array.Empty<PricingRule>()
             : (await _rules.ListActiveAsync(request.TenantId, request.LegalEntityId, skuIds, cancellationToken))
@@ -59,7 +60,7 @@ public sealed class PricingEvaluator : IPricingEvaluator
         foreach (var line in lines.OrderBy(l => l.LineNo))
         {
             var rule = rulesBySku.TryGetValue(line.SkuId, out var skuRules)
-                ? RuleSpecificity.Pick(skuRules, request.AsOf, request.PharmacySegmentCode)
+                ? RuleSpecificity.Pick(skuRules, request.AsOf, request.PharmacySegmentCode, request.DestinationCountryCode, request.DistributorAccountId)
                 : null;
             if (rule is not null)
             {
@@ -72,7 +73,7 @@ public sealed class PricingEvaluator : IPricingEvaluator
         var outcome = evaluated.Select(l => l.Outcome).Aggregate(PricingOutcomes.Ok, PricingOutcomes.Worst);
         var totals = priced ? Totals(evaluated, lines, currency) : null;
         return new EvaluationResult(priced ? PricingModes.Priced : PricingModes.Quantity, currency,
-            list is null ? null : PriceResolver.Ref(list), outcome, evaluated, totals, Fingerprint(list, usedRules));
+            list is null ? null : PriceResolver.Ref(list, request.AsOf), outcome, evaluated, totals, Fingerprint(list, usedRules));
     }
 
     private static EvaluatedLine EvaluateLine(EvaluationLine line, PricingRule? rule, bool priced, PriceList? list,
@@ -157,7 +158,7 @@ public sealed class PricingEvaluator : IPricingEvaluator
             .Aggregate(PricingOutcomes.Ok, PricingOutcomes.Worst);
         return new EvaluatedLine(line.LineNo, line.SkuId, outcome, unitPrice, vatRate, net, vat, free,
             mfRatio is { } r2 ? PricingMath.Pct(r2) : null, combinedPct, findings,
-            rule is null ? null : new AppliedRuleRef(rule.RuleKey, rule.RuleVersion, RuleSpecificity.Of(rule)));
+            rule is null ? null : new AppliedRuleRef(rule.RuleKey, rule.RuleVersion, RuleSpecificity.Of(rule), rule.CostBearerOrDefault()));
     }
 
     // discount / combined: > hard → hard; else > soft → soft

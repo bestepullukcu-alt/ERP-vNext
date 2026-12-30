@@ -1,0 +1,51 @@
+{
+  "observed_at_utc": "2026-12-28T11:12:19.705273+00:00",
+  "source_map": "pvg-field-evidence-preparation-20261224-29/DEFERRED-FILE-MAP.json",
+  "candidate_files": 78,
+  "immutable_source_hashes_match": true,
+  "existing_main_targets": [
+    {
+      "target": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0231-DL1-PROMPT-DRAFT.md",
+      "same_bytes": false,
+      "record_path": false
+    },
+    {
+      "target": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "same_bytes": false,
+      "record_path": false
+    },
+    {
+      "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-NEXT-DECISIONS.md",
+      "same_bytes": false,
+      "record_path": false
+    },
+    {
+      "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-PREPARATION-DOR.md",
+      "same_bytes": false,
+      "record_path": false
+    },
+    {
+      "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+      "same_bytes": false,
+      "record_path": false
+    },
+    {
+      "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/ENTRY-DECISION-SHEET.md",
+      "same_bytes": false,
+      "record_path": false
+    },
+    {
+      "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+      "same_bytes": false,
+      "record_path": false
+    }
+  ],
+  "markdown_files": 35,
+  "markdown_links_checked": 96,
+  "unresolved_relative_links": [],
+  "absolute_local_links": [],
+  "sensitive_pattern_flags": [],
+  "record_overwrite_conflicts": [],
+  "source_or_index_write": false,
+  "push_merge": false
+}

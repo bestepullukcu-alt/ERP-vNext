@@ -354,7 +354,7 @@ public sealed class VisitReportNotifier : IVisitReportNotifier
             {
                 var vars = new Dictionary<string, string>(common, StringComparer.Ordinal)
                 {
-                    ["products"] = products,
+                    ["products"] = Products(plan, report, presentedOnly: true),
                     ["note"] = report.General?.GeneralNote?.Trim() ?? string.Empty,
                     ["adverseEvent"] = Bool(report.Safety?.AdverseEvent),
                     ["offLabelRequest"] = Bool(report.Safety?.OffLabelRequest),
@@ -444,12 +444,15 @@ public sealed class VisitReportNotifier : IVisitReportNotifier
         => !string.IsNullOrWhiteSpace(c.DisplayName) ? c.DisplayName.Trim()
             : string.Join(" ", new[] { c.ProfessionalTitle, c.FirstName, c.LastName }.Where(x => !string.IsNullOrWhiteSpace(x))).Trim();
 
-    /// <summary>The report's products by their code (the plan's content items carry it), comma-separated.</summary>
-    private static string Products(PlannedVisitEntity plan, VisitReportEntity report)
+    /// <summary>The report's products by their code (the plan's content items carry it), comma-separated. WP-VW-W4-FIX-g (F-4) —
+    /// the manager's summary leaves out a product the short report says was NOT presented; a full report has no such answer.
+    /// The safety mails (PV / MSL) keep every product of the visit.</summary>
+    private static string Products(PlannedVisitEntity plan, VisitReportEntity report, bool presentedOnly = false)
     {
         var codes = (plan.ContentItems ?? []).Where(i => !string.IsNullOrWhiteSpace(i.ProductCode))
             .GroupBy(i => i.ProductId).ToDictionary(g => g.Key, g => g.First().ProductCode!.Trim());
-        return string.Join(", ", report.ProductSections.Select(s => codes.TryGetValue(s.ProductId, out var code) ? code : s.ProductId.ToString("D")).Distinct());
+        return string.Join(", ", report.ProductSections.Where(s => !presentedOnly || s.Presented != false)
+            .Select(s => codes.TryGetValue(s.ProductId, out var code) ? code : s.ProductId.ToString("D")).Distinct());
     }
 
     private static string Bool(bool? value) => value == true ? "true" : "false";

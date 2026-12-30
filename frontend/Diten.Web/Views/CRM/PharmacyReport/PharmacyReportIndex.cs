@@ -45,13 +45,16 @@ public sealed class PharmacyReportIndex
         "Err_visit_report_not_finalised", "Err_visit_report_plan_cancelled", "Err_visit_report_deadline_passed",
         "Err_visit_not_yet_due", "Err_visit_photo_invalid", "Err_shelf_photo_pharmacy_only", "Err_shelf_photo_report_submitted",
         "Err_shelf_photo_not_found", "Err_visit_evidence_store_unavailable", "Err_dependency_unavailable",
-        "Err_conflict", "Err_permission_denied", "Err_unavailable", "Err_generic"
+        "Err_conflict", "Err_permission_denied", "Err_unavailable", "Err_generic",
+        // WP-VW-W4-FIX-g — the short report
+        "LightStockHint"
     ];
 
     /// <summary>The strings the view itself writes (headings, buttons, labels).</summary>
     public static readonly string[] ViewKeys =
     [
         "PageTitle", "BackButton", "ReadOnly", "SentTitle", "Unlock", "FixTitle", "FixText", "FixPlaceholder", "StepsLabel",
-        "Step_general", "Step_safety", "Step_summary", "ShelfPhoto", "PrevButton", "SaveDraft"
+        "Step_general", "Step_safety", "Step_summary", "ShelfPhoto", "PrevButton", "SaveDraft",
+        "LightBadge" // WP-VW-W4-FIX-g
     ];
 }

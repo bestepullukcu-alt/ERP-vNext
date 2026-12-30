@@ -35,8 +35,9 @@ public sealed class PriceListsController : CustomBaseController
     [HasPermission(PricingPermissions.PriceListsRead)]
     public async Task<IActionResult> List([FromQuery] Guid? legalEntityId, [FromQuery] string? countryCode, [FromQuery] string? currency,
         [FromQuery] string? kind, [FromQuery] string? status, [FromQuery] string? search, [FromQuery] int? page, [FromQuery] int? pageSize,
-        CancellationToken ct)
-        => CreateActionResultInstance(await _mediator.Send(new GetPriceListListQuery(legalEntityId, countryCode, currency, kind, status, search, page, pageSize), ct));
+        [FromQuery] string? seller, CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(
+            new GetPriceListListQuery(legalEntityId, countryCode, currency, kind, status, search, page, pageSize, seller), ct));
 
     [HttpPost(Base)]
     [HasPermission(PricingPermissions.PriceListsCreate)]
@@ -46,9 +47,9 @@ public sealed class PriceListsController : CustomBaseController
     [HttpGet(Base + "/export")]
     [HasPermission(PricingPermissions.PriceListsExport)]
     public async Task<IActionResult> Export([FromQuery] Guid? priceListId, [FromQuery] Guid? legalEntityId, [FromQuery] string? countryCode,
-        [FromQuery] string? currency, [FromQuery] string? kind, [FromQuery] string? status, CancellationToken ct)
+        [FromQuery] string? currency, [FromQuery] string? kind, [FromQuery] string? status, [FromQuery] string? seller, CancellationToken ct)
     {
-        var response = await _mediator.Send(new GetPriceListExportQuery(priceListId, legalEntityId, countryCode, currency, kind, status), ct);
+        var response = await _mediator.Send(new GetPriceListExportQuery(priceListId, legalEntityId, countryCode, currency, kind, status, seller), ct);
         return response.IsSuccessful && response.Data is { } file
             ? File(file.Content, file.ContentType, file.FileName)
             : CreateActionResultInstance(response);
@@ -168,8 +169,10 @@ public sealed class PricingRulesController : CustomBaseController
     [HttpGet(Base)]
     [HasPermission(PricingPermissions.PricingRulesRead)]
     public async Task<IActionResult> List([FromQuery] Guid? legalEntityId, [FromQuery] Guid? skuId, [FromQuery] string? segmentCode,
-        [FromQuery] string? status, [FromQuery] string? search, [FromQuery] int? page, [FromQuery] int? pageSize, CancellationToken ct)
-        => CreateActionResultInstance(await _mediator.Send(new GetPricingRuleListQuery(legalEntityId, skuId, segmentCode, status, search, page, pageSize), ct));
+        [FromQuery] string? status, [FromQuery] string? search, [FromQuery] string? destinationCountryCode, [FromQuery] Guid? distributorAccountId,
+        [FromQuery] int? page, [FromQuery] int? pageSize, CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(new GetPricingRuleListQuery(legalEntityId, skuId, segmentCode, status, search, page, pageSize,
+            destinationCountryCode, distributorAccountId), ct));
 
     [HttpPost(Base)]
     [HasPermission(PricingPermissions.PricingRulesCreate)]
@@ -292,10 +295,11 @@ public sealed class PricingHistoryController : CustomBaseController
             : CreateActionResultInstance(await _mediator.Send(new GetPricingChangeLogQuery(types, entityType, entityId, parentId, byUserId, from, to, page, pageSize), ct));
     }
 
+    /// <summary>The dictionary; with an account (MOD-0156-FU04 §4.2) also the currency its new list opens with.</summary>
     [HttpGet("api/commercial/pricing-contract")]
-    public async Task<IActionResult> Contract(CancellationToken ct)
+    public async Task<IActionResult> Contract([FromQuery] Guid? legalEntityId, [FromQuery] Guid? sellerAccountId, CancellationToken ct)
         => PermissionClaims.HasPermission(User, PricingPermissions.PriceListsRead) || PermissionClaims.HasPermission(User, PricingPermissions.PricingRulesRead)
-            ? CreateActionResultInstance(await _mediator.Send(new GetPricingContractQuery(), ct))
+            ? CreateActionResultInstance(await _mediator.Send(new GetPricingContractQuery(legalEntityId, sellerAccountId), ct))
             : Forbidden("Reading the pricing dictionary needs commercial.price-lists.read or commercial.pricing-rules.read.");
 
     private IActionResult Forbidden(string message) => CreateActionResultInstance(Response<object>.Fail(new[] { message, "permission_denied" }, 403));

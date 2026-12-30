@@ -145,11 +145,14 @@ mod0251.data_quality.resolve,0
 mod0251.data_quality.view,0
 mod0251.employee.approve,0
 mod0251.employee.attach_evidence,0
+mod0251.employee.cancel-any-draft,0
 mod0251.employee.change_status,0
 mod0251.employee.create_draft,0
 mod0251.employee.edit_employment,0
 mod0251.employee.edit_legal,0
 mod0251.employee.export,0
+mod0251.employee.link-account,0
+mod0251.employee.read-tenant-wide,0
 mod0251.employee.search,0
 mod0251.employee.submit,0
 mod0251.employee.view,0

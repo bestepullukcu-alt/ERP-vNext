@@ -35,6 +35,10 @@ public static class PlannedVisitErrorCodes
     public const string Overlap = "planned_visit_overlap";
     public const string DuplicateSameDayType = "planned_visit_duplicate_same_day_type";
 
+    // WP-VW-W4-FIX-g — the visit depth (full | light); light only on an unplanned visit.
+    public const string DepthInvalid = "planned_visit_depth_invalid";
+    public const string DepthUnplannedOnly = "planned_visit_depth_unplanned_only";
+
     // Consent guard (§12.3)
     public const string BlockedByConsent = "plan_blocked_by_consent";
     public const string ConsentUnknown = "plan_consent_unknown";
@@ -48,7 +52,7 @@ public static class PlannedVisitErrorCodes
         DateRequired, DateInPast, TimeWindowInvalid, DurationInvalid,
         JourneyNotPublished, StageNotInJourney, TerritoryNodeNotFound, CampaignNotFound,
         InvalidTransition, Archived, CancellationReasonRequired, ConcurrencyConflict,
-        Overlap, DuplicateSameDayType,
+        Overlap, DuplicateSameDayType, DepthInvalid, DepthUnplannedOnly,
         BlockedByConsent, ConsentUnknown, ConsentFilterNotApplied, ConsentEvaluationError
     };
 }

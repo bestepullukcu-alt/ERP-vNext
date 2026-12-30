@@ -206,3 +206,10 @@
 .vp-add-card .vw-content-badge-several { background: var(--vp-inb); color: var(--vp-in); }
 .vp-add-card .vxp-chip .form-select { width: auto; }
 .vp-add-error { color: var(--vp-da); font-size: 13px; }
+/* WP-VW-W4-FIX-g — a short visit: no doctor's screen; the rep's side fills the page on every device */
+.vp-short .vp-doc { display: none; }
+.vp-short .vp-rep { width: 100%; }
+.vp-short .vp-split { height: auto; min-height: 420px; }
+.vp-tablet.vp-short .vp-split { position: relative; inset: auto; z-index: auto; background: transparent; }
+.vp-tablet.vp-short .vp-rep { display: flex; position: static; border-radius: 10px; }
+.vp-short-note { display: grid; gap: 12px; justify-items: center; }

@@ -7,22 +7,41 @@ namespace Diten.CrmService.Domain.Repositories.Commercial;
 
 public sealed record PriceListFilter(
     Guid? LegalEntityId = null, string? CountryCode = null, string? Currency = null, string? Kind = null,
-    IReadOnlyCollection<string>? Statuses = null, string? Search = null);
+    IReadOnlyCollection<string>? Statuses = null, string? Search = null, PriceListOwnerFilter? Owner = null, Guid? FamilyId = null);
+
+/// <summary>MOD-0156-FU04 §12 — the lists of one owner: <paramref name="SellerAccountId"/> null = our company's lists. (No owner
+/// filter at all = every list.)</summary>
+public sealed record PriceListOwnerFilter(Guid? SellerAccountId);
+
+/// <summary>MOD-0156-FU04 §4.6 — the unique index refused a second published list of the same (legal entity, owner,
+/// distributor, first day).</summary>
+public sealed class PriceListAlreadyPublishedException : Exception
+{
+    public PriceListAlreadyPublishedException(Guid priceListId, Exception inner)
+        : base($"Another published list of the same owner begins on the same day as {priceListId:D}.", inner)
+    {
+    }
+}
 
 public interface IPriceListRepository
 {
     Task InsertAsync(PriceList list, CancellationToken cancellationToken);
+
+    /// <summary>False when the list was changed meanwhile. <see cref="PriceListAlreadyPublishedException"/> when the unique
+    /// index refuses it.</summary>
     Task<bool> ReplaceAsync(PriceList list, int expectedVersion, CancellationToken cancellationToken);
     Task<PriceList?> GetByIdAsync(Guid tenantId, Guid id, CancellationToken cancellationToken);
     Task<(IReadOnlyList<PriceList> Items, long Total)> ListAsync(Guid tenantId, PriceListFilter filter, int skip, int take,
         CancellationToken cancellationToken);
 
-    /// <summary>The published lists of one (legal entity, country) — the phase and the price resolution read them.</summary>
-    Task<IReadOnlyList<PriceList>> ListPublishedAsync(Guid tenantId, Guid legalEntityId, string countryCode, CancellationToken cancellationToken);
-
-    /// <summary>The published lists of these (legal entity, country) pairs — the list page derives every row's phase in one read.</summary>
-    Task<IReadOnlyList<PriceList>> ListPublishedForAsync(Guid tenantId, IReadOnlyCollection<(Guid LegalEntityId, string CountryCode)> keys,
+    /// <summary>The published lists of one owner. <paramref name="sellerAccountId"/> null = our company's lists of the (legal
+    /// entity, country); an account's lists are read WITHOUT the country (§4.3) and may name more than one distributor.</summary>
+    Task<IReadOnlyList<PriceList>> ListPublishedAsync(Guid tenantId, Guid legalEntityId, string countryCode, Guid? sellerAccountId,
         CancellationToken cancellationToken);
+
+    /// <summary>The same for many owners — the list page derives every row's phase in one read.</summary>
+    Task<IReadOnlyList<PriceList>> ListPublishedForAsync(Guid tenantId,
+        IReadOnlyCollection<(Guid LegalEntityId, string CountryCode, Guid? SellerAccountId)> keys, CancellationToken cancellationToken);
 }
 
 public interface IPriceListItemRepository
@@ -54,7 +73,7 @@ public interface IPriceListImportRepository
 
 public sealed record PricingRuleFilter(
     Guid? LegalEntityId = null, Guid? SkuId = null, string? SegmentCode = null, IReadOnlyCollection<string>? Statuses = null,
-    string? Search = null);
+    string? Search = null, string? DestinationCountryCode = null, Guid? DistributorAccountId = null);
 
 public interface IPricingRuleRepository
 {

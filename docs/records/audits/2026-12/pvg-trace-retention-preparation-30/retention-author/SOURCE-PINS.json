@@ -1,0 +1,1077 @@
+{
+  "format": "pvg-source-boundary-pins-v1",
+  "date": "2026-12-28",
+  "task": "M103-RETENTION source and boundary preparation; non-dispatch",
+  "author": "/root/pvg_retention_prep_30",
+  "requested_model_effort": "inherited Codex; no override",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "repositories": {
+    "R": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git",
+    "W": "C:/Users/epenc/.codex/worktrees/pvg-vt-source-prep-03/ERP-vNext-git"
+  },
+  "consumer_S": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "provider_M": "202dde1d25d780e048ba95cc58358e9917341587",
+  "M_provenance": "Root supplied immutable current-main object after its fetch; author did not fetch or independently verify remote",
+  "joint_run_or_ExpectedHEAD": false,
+  "raw_hash_method": "SHA-256 over subprocess git show raw bytes; Git blob object separately resolved; no newline conversion",
+  "line_count_method": "UTF-8-sig decode and splitlines; numbered reads are 1-based inclusive",
+  "read_extent_limit": "Selected numbered ranges only; whole raw object hashing and path existence do not assert whole-file semantic review. Some broad initial outputs were truncated; narrow decision-relevant sections were reread.",
+  "sources": [
+    {
+      "key": "AGENTS",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "AGENTS.md",
+      "blob": "afc8983d0b5df5b790852cda90a1bf381627e58f",
+      "raw_git_sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d",
+      "raw_git_bytes": 21989,
+      "utf8_line_count": 310,
+      "read_extent": [
+        [
+          1,
+          310
+        ]
+      ],
+      "kind": "governance",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "afc8983d0b5df5b790852cda90a1bf381627e58f"
+      }
+    },
+    {
+      "key": "REFERENCE",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": ".antigravity/AGENTS-REFERENCE.md",
+      "blob": "1a87abcf28765134c6c588fd08bc87dd99b3aa70",
+      "raw_git_sha256": "3100b83faa63f166c84595c92243e41edc8a5f1a54941f1548c2f20e8014379b",
+      "raw_git_bytes": 20714,
+      "utf8_line_count": 236,
+      "read_extent": [
+        [
+          1,
+          65
+        ]
+      ],
+      "kind": "historical-reference-partial-output",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "1a87abcf28765134c6c588fd08bc87dd99b3aa70"
+      }
+    },
+    {
+      "key": "MULTI",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": ".antigravity/rules/multi-tenancy.md",
+      "blob": "0375cd4722022e3c2226f8b3743b7a09fbf5aded",
+      "raw_git_sha256": "4ba429f6729e4d6a073cc992044c4672675334e9021bb6708243fa6c1fe530f5",
+      "raw_git_bytes": 4760,
+      "utf8_line_count": 65,
+      "read_extent": [
+        [
+          1,
+          65
+        ]
+      ],
+      "kind": "rule",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "0375cd4722022e3c2226f8b3743b7a09fbf5aded"
+      }
+    },
+    {
+      "key": "SECURITY",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": ".antigravity/rules/security-jwt.md",
+      "blob": "8693b95babf4a9741f472878037e58fa7b9aa752",
+      "raw_git_sha256": "1b99d7630fe883ff7babf1c6bdb9372215400d8c10580a12532698355a1996c5",
+      "raw_git_bytes": 2882,
+      "utf8_line_count": 55,
+      "read_extent": [
+        [
+          1,
+          55
+        ]
+      ],
+      "kind": "rule",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "8693b95babf4a9741f472878037e58fa7b9aa752"
+      }
+    },
+    {
+      "key": "GIT",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": ".antigravity/rules/git-safety.md",
+      "blob": "52868ae1af8269657cebabdd8dc72cb2486d191d",
+      "raw_git_sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+      "raw_git_bytes": 5001,
+      "utf8_line_count": 87,
+      "read_extent": [
+        [
+          1,
+          87
+        ]
+      ],
+      "kind": "rule",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "52868ae1af8269657cebabdd8dc72cb2486d191d"
+      }
+    },
+    {
+      "key": "STYLE",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": ".antigravity/rules/code-style.md",
+      "blob": "dd89464c42e4a093d2d6f0da303cf765985df87c",
+      "raw_git_sha256": "1d22691f317acddaafe8b24dbefa131cf9987bdccfe0aa352a6bc1ed14f24f63",
+      "raw_git_bytes": 7831,
+      "utf8_line_count": 238,
+      "read_extent": [
+        [
+          1,
+          238
+        ]
+      ],
+      "kind": "rule",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "dd89464c42e4a093d2d6f0da303cf765985df87c"
+      }
+    },
+    {
+      "key": "DOCS",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": ".antigravity/rules/docs-organization.md",
+      "blob": "102f158077a0e27eb2dbf7255b37918fa476f905",
+      "raw_git_sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+      "raw_git_bytes": 8891,
+      "utf8_line_count": 159,
+      "read_extent": [
+        [
+          1,
+          159
+        ]
+      ],
+      "kind": "rule",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "102f158077a0e27eb2dbf7255b37918fa476f905"
+      }
+    },
+    {
+      "key": "XMC",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": ".antigravity/rules/cross-module-change-consent.md",
+      "blob": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01",
+      "raw_git_sha256": "ac5c6012cc9af7b1de8631e9ee1208776e7acb2f1cc6754cdca1811368dece2a",
+      "raw_git_bytes": 4057,
+      "utf8_line_count": 68,
+      "read_extent": [
+        [
+          1,
+          68
+        ]
+      ],
+      "kind": "rule",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01"
+      }
+    },
+    {
+      "key": "AUD001",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": ".antigravity/rules/audit-trail-standard.md",
+      "blob": "52acbda8e02021874f49e76e6e1d3ee8140bbf9c",
+      "raw_git_sha256": "d69dee79b5b0c440615bd88b08790b3d1c85a8d4e3687d0e77ac1d59fd0545d5",
+      "raw_git_bytes": 35032,
+      "utf8_line_count": 383,
+      "read_extent": [
+        [
+          28,
+          132
+        ],
+        [
+          153,
+          183
+        ],
+        [
+          243,
+          271
+        ]
+      ],
+      "kind": "rule-with-dated-observations",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "52acbda8e02021874f49e76e6e1d3ee8140bbf9c"
+      }
+    },
+    {
+      "key": "DATASCOPE",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": ".antigravity/rules/data-scope-enforcement.md",
+      "blob": "789ce9b609f97113127a450dc5359debfe6364f9",
+      "raw_git_sha256": "2a778e63e208ebd98192a61ed31209d00e15053ddb4ca4162d83a66a6c01b018",
+      "raw_git_bytes": 12827,
+      "utf8_line_count": 189,
+      "read_extent": [
+        [
+          1,
+          65
+        ],
+        [
+          145,
+          158
+        ],
+        [
+          176,
+          189
+        ]
+      ],
+      "kind": "rule",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "789ce9b609f97113127a450dc5359debfe6364f9"
+      }
+    },
+    {
+      "key": "ENTITY",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": ".antigravity/rules/entity-base-template.md",
+      "blob": "1ae2c0042fd3f9332b9ff9491571004407db5e94",
+      "raw_git_sha256": "703f5d81331b407cf635ea4434b7da341f756ce2def03f9a5b2fc688b5107919",
+      "raw_git_bytes": 8356,
+      "utf8_line_count": 168,
+      "read_extent": [
+        [
+          1,
+          168
+        ]
+      ],
+      "kind": "rule",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "1ae2c0042fd3f9332b9ff9491571004407db5e94"
+      }
+    },
+    {
+      "key": "CARD",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "docs/guides/operations/control-tower-operating-card.md",
+      "blob": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+      "raw_git_sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+      "raw_git_bytes": 101350,
+      "utf8_line_count": 932,
+      "read_extent": [
+        [
+          362,
+          547
+        ],
+        [
+          774,
+          811
+        ]
+      ],
+      "kind": "governance-selected-sections",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "5616fd71405563a3b964d52c6a6bb0de4c981941"
+      }
+    },
+    {
+      "key": "SOP",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "docs/guides/operations/control-tower-sop.md",
+      "blob": "2cebb8e4eb32e4da2fd690e2fe8124e1ea48ebbe",
+      "raw_git_sha256": "ded8fb4d85e921b20e651454ca547712c7cb4f391507a8a1935a9801598a51fe",
+      "raw_git_bytes": 122665,
+      "utf8_line_count": 2832,
+      "read_extent": [
+        [
+          888,
+          956
+        ]
+      ],
+      "kind": "governance-metadata-and-model",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "2cebb8e4eb32e4da2fd690e2fe8124e1ea48ebbe"
+      }
+    },
+    {
+      "key": "DOMAIN",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "blob": "d79d1431cda448137997c61a88072e83953d266e",
+      "raw_git_sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "raw_git_bytes": 51000,
+      "utf8_line_count": 409,
+      "read_extent": [
+        [
+          1,
+          35
+        ],
+        [
+          352,
+          376
+        ],
+        [
+          390,
+          409
+        ]
+      ],
+      "kind": "domain-selected-sections",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "d79d1431cda448137997c61a88072e83953d266e"
+      }
+    },
+    {
+      "key": "P230",
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385",
+      "raw_git_sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "raw_git_bytes": 526854,
+      "utf8_line_count": 3583,
+      "read_extent": [
+        [
+          1,
+          39
+        ],
+        [
+          654,
+          702
+        ],
+        [
+          864,
+          866
+        ],
+        [
+          1257,
+          1259
+        ],
+        [
+          1334,
+          1341
+        ],
+        [
+          1357,
+          1361
+        ],
+        [
+          1451,
+          1469
+        ],
+        [
+          2747,
+          2759
+        ],
+        [
+          2829,
+          2833
+        ],
+        [
+          3051,
+          3052
+        ],
+        [
+          3234,
+          3238
+        ]
+      ],
+      "kind": "consumer-pack-selected-sections-and-retention-search",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385"
+      }
+    },
+    {
+      "key": "DOCM103",
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "blob": "64c5325297402b9e9cd1991d68c3ce253af55368",
+      "raw_git_sha256": "7d7ffc99ed765b897d2ee06120514a707d2bd91be4fd9f787ab16c1fd174705f",
+      "raw_git_bytes": 13203,
+      "utf8_line_count": 31,
+      "read_extent": [
+        [
+          1,
+          31
+        ]
+      ],
+      "kind": "historical-proposal",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "64c5325297402b9e9cd1991d68c3ce253af55368"
+      }
+    },
+    {
+      "key": "DEC21",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+      "raw_git_sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "raw_git_bytes": 3867,
+      "utf8_line_count": 38,
+      "read_extent": [
+        [
+          1,
+          38
+        ]
+      ],
+      "kind": "accepted-proposals-not-implementation",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f"
+      }
+    },
+    {
+      "key": "DRAFT02",
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-mod0230-audit-event-v1-2026-12-08/DRAFT-02.md",
+      "blob": "c1b9b0ea00216048e6c9fa4e5e53401ed72d8977",
+      "raw_git_sha256": "a9916993e640fafa78292e4bb789e7c7f25c5ff5dae37459a661e03a31470f9e",
+      "raw_git_bytes": 24987,
+      "utf8_line_count": 88,
+      "read_extent": [
+        [
+          78,
+          86
+        ]
+      ],
+      "kind": "dated-qppv-and-starting-dependency-record",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "c1b9b0ea00216048e6c9fa4e5e53401ed72d8977"
+      }
+    },
+    {
+      "key": "FU03",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "execution/domains/platform-shared-services/module-packs/MOD-0021-FU03-central-audit-forwarder-extensions.md",
+      "blob": "22ed3926ba6d336f1c3f12e9ae91a50aeb77ce44",
+      "raw_git_sha256": "bac14a08e4f271cf7740e53c422c8d683a0a1451a19587961a135b322fbd54e6",
+      "raw_git_bytes": 123350,
+      "utf8_line_count": 881,
+      "read_extent": [
+        [
+          1,
+          29
+        ],
+        [
+          594,
+          624
+        ],
+        [
+          643,
+          655
+        ],
+        [
+          723,
+          745
+        ],
+        [
+          852,
+          881
+        ]
+      ],
+      "kind": "provider-pack-selected-sections",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "22ed3926ba6d336f1c3f12e9ae91a50aeb77ce44"
+      }
+    },
+    {
+      "key": "RESOLVER",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "services/Diten.Platform/src/Diten.Platform.Application/Features/Audit/AuditRetentionPolicyResolver.cs",
+      "blob": "80a22927c6fc9af98c8ed83abd0d749d7e9b5c9b",
+      "raw_git_sha256": "c357831a591e4bafb1acb99ed1ddb864e9f89f0d5e29d107e79b4d88de291c93",
+      "raw_git_bytes": 3492,
+      "utf8_line_count": 83,
+      "read_extent": [
+        [
+          1,
+          83
+        ]
+      ],
+      "kind": "provider-source",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "80a22927c6fc9af98c8ed83abd0d749d7e9b5c9b"
+      }
+    },
+    {
+      "key": "POLICY",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "services/Diten.Platform/src/Diten.Platform.Domain/Entities/Audit/AuditEventRetentionPolicy.cs",
+      "blob": "11166f385e69535cc787afe8ab189d7e80ee5db4",
+      "raw_git_sha256": "871ea72254d24cfd13d5e6dd3e64c55136caa7fe7f6574ee9dedbe352570d6b5",
+      "raw_git_bytes": 2138,
+      "utf8_line_count": 57,
+      "read_extent": [
+        [
+          1,
+          57
+        ]
+      ],
+      "kind": "provider-source",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "11166f385e69535cc787afe8ab189d7e80ee5db4"
+      }
+    },
+    {
+      "key": "SEED",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "services/Diten.Platform/src/Diten.Platform.Infrastructure/Persistence/Configurations/AuditRetentionPolicySeed.cs",
+      "blob": "ad695db0f72b2e1ff7711f5ad1858fad1f07064a",
+      "raw_git_sha256": "eb224fc6284c319d89a42a265081e52b02d58b57e3f5c50eeb20ecf267edbee1",
+      "raw_git_bytes": 2369,
+      "utf8_line_count": 56,
+      "read_extent": [
+        [
+          1,
+          56
+        ]
+      ],
+      "kind": "provider-source",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "ad695db0f72b2e1ff7711f5ad1858fad1f07064a"
+      }
+    },
+    {
+      "key": "QUEUE",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "execution/domains/platform-shared-services/work-packs/audit/CT-QUEUE.tsv",
+      "blob": "f73d8391ac2f4faf958daee8b6761fe53dad83bd",
+      "raw_git_sha256": "1891f6198073ec5c271a7f4a7da68e15ac9685e05be3623c727da7c62bb7d42e",
+      "raw_git_bytes": 1637,
+      "utf8_line_count": 3,
+      "read_extent": [
+        [
+          1,
+          3
+        ]
+      ],
+      "kind": "provider-queue-record-only",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "f73d8391ac2f4faf958daee8b6761fe53dad83bd"
+      }
+    },
+    {
+      "key": "PVGDOC",
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgIntakeDraftDocument.cs",
+      "blob": "76f90e7c28028b7878dbc20ad8fb3ea8afcd6d78",
+      "raw_git_sha256": "b64772594119d41f9bfee7366c4292b18124d68f3559a16143a375b854727d28",
+      "raw_git_bytes": 3874,
+      "utf8_line_count": 112,
+      "read_extent": [
+        [
+          1,
+          112
+        ]
+      ],
+      "kind": "consumer-source",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "76f90e7c28028b7878dbc20ad8fb3ea8afcd6d78"
+      }
+    },
+    {
+      "key": "STATUS",
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeStatus.cs",
+      "blob": "a7307ac4b524a57c326bf51f42b6a7118975809d",
+      "raw_git_sha256": "03cf598ac848434c74fc89641f6bac74519a3ac22a110c7f34bb1bd6e618daa2",
+      "raw_git_bytes": 216,
+      "utf8_line_count": 12,
+      "read_extent": [
+        [
+          1,
+          12
+        ]
+      ],
+      "kind": "consumer-source",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "a7307ac4b524a57c326bf51f42b6a7118975809d"
+      }
+    },
+    {
+      "key": "STORE",
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgIntakeDraftStore.cs",
+      "blob": "766900bb2156aa2d19938024bd6cfdec98eacfbd",
+      "raw_git_sha256": "af080238b64291547f770761372d00964cd257a605b51d3e7b5d10a260caf5cd",
+      "raw_git_bytes": 2238,
+      "utf8_line_count": 67,
+      "read_extent": [
+        [
+          1,
+          67
+        ]
+      ],
+      "kind": "consumer-source",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "766900bb2156aa2d19938024bd6cfdec98eacfbd"
+      }
+    },
+    {
+      "key": "AUDITINTENT",
+      "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgAuditIntent.cs",
+      "blob": "114a2226cec12d9b988ebeabe80ae923de9a8911",
+      "raw_git_sha256": "cf9a0ae7dd91d2e9625c19faf0e5a1b6a810ff88c4a8660c183b43400ba9a664",
+      "raw_git_bytes": 354,
+      "utf8_line_count": 12,
+      "read_extent": [
+        [
+          1,
+          12
+        ]
+      ],
+      "kind": "consumer-source",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "114a2226cec12d9b988ebeabe80ae923de9a8911"
+      }
+    },
+    {
+      "key": "DEPENDENCY05",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "docs/records/audits/2026-12/pvg-dl5-fu03-main-dependency-05/REPORT.md",
+      "blob": "87f82b7759af4c6cb26559b240bb936df9ca7956",
+      "raw_git_sha256": "dea5f7350fb939b75881f93fddebdcce7f04bc560170c580fca918829035c54b",
+      "raw_git_bytes": 4335,
+      "utf8_line_count": 23,
+      "read_extent": [
+        [
+          1,
+          23
+        ]
+      ],
+      "kind": "historical-dependency-not-current-completion",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": true,
+        "raw_equal": true,
+        "blob": "87f82b7759af4c6cb26559b240bb936df9ca7956"
+      }
+    },
+    {
+      "key": "DL1AC2",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "docs/records/audits/2026-12/mod-0021-fu03-dl1/kabul-02/KABUL.md",
+      "blob": "75f3442b1d399e18517ffb06696f1eeb523387b8",
+      "raw_git_sha256": "79e1752cecb73029d99efed3a801d6096b02a281ff0d542adf7ee032dd095c4b",
+      "raw_git_bytes": 3285,
+      "utf8_line_count": 45,
+      "read_extent": [
+        [
+          1,
+          32
+        ]
+      ],
+      "kind": "provider-acceptance-record-not-rerun",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": false,
+        "raw_equal": false,
+        "blob": null
+      }
+    },
+    {
+      "key": "DL2AC2",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-02/KABUL.md",
+      "blob": "966c4e03a04b7e6e018f0ef606d6bc1d0ab05f0b",
+      "raw_git_sha256": "cf47b14c35f3097301f59a71c5f70e78b3dad10c47d7640a49020c486bcacea7",
+      "raw_git_bytes": 3720,
+      "utf8_line_count": 48,
+      "read_extent": [
+        [
+          1,
+          32
+        ]
+      ],
+      "kind": "provider-acceptance-record-not-rerun",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": false,
+        "raw_equal": false,
+        "blob": null
+      }
+    },
+    {
+      "key": "DL3AC1",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "docs/records/audits/2026-12/mod-0021-fu03-dl3/kabul-01/KABUL.md",
+      "blob": "d499bc493521add6515e2b41732556c652f6818a",
+      "raw_git_sha256": "3cbd3d1e5be2016dae664c774d801b204baa0a16bc8636e38350a01ac75a1252",
+      "raw_git_bytes": 7167,
+      "utf8_line_count": 80,
+      "read_extent": [
+        [
+          1,
+          70
+        ]
+      ],
+      "kind": "superseded-provider-acceptance-record-not-rerun",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": false,
+        "raw_equal": false,
+        "blob": null
+      }
+    },
+    {
+      "key": "DL3AC2",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "docs/records/audits/2026-12/mod-0021-fu03-dl3/kabul-02/KABUL.md",
+      "blob": "3937fa2bfdc36d3756bbdd5c9ed2f0f08323f96e",
+      "raw_git_sha256": "97f9fa89f1fc4223f49188f76573af8461c05b0390705d2d4d3caf62ea79c011",
+      "raw_git_bytes": 8858,
+      "utf8_line_count": 93,
+      "read_extent": [
+        [
+          1,
+          32
+        ]
+      ],
+      "kind": "provider-acceptance-record-not-rerun",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": false,
+        "raw_equal": false,
+        "blob": null
+      }
+    },
+    {
+      "key": "DL4AC1",
+      "commit": "202dde1d25d780e048ba95cc58358e9917341587",
+      "path": "docs/records/audits/2026-12/mod-0021-fu03-dl4/kabul-01/KABUL.md",
+      "blob": "ddfd60b54cb104e33a710fa386e3f42d67771b77",
+      "raw_git_sha256": "f22181860d9fa8b50fb85eb932201d3ede13be6330b28314a908a8c96f5b89d8",
+      "raw_git_bytes": 6924,
+      "utf8_line_count": 78,
+      "read_extent": [
+        [
+          1,
+          70
+        ]
+      ],
+      "kind": "provider-acceptance-record-not-rerun",
+      "disk_read": false,
+      "disk_sha256": null,
+      "other_pin_comparison": {
+        "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+        "exists": false,
+        "raw_equal": false,
+        "blob": null
+      }
+    }
+  ],
+  "disk_sources": [
+    {
+      "path": "C:/Users/epenc/.codex/worktrees/pvg-vt-source-prep-03/ERP-vNext-git/.agents/skills/control-tower/SKILL.md",
+      "sha256": "3d70a339525e6c99e856a3c3fac59fd7c08369fe7dcdd11a88e93dfbd697b9ee",
+      "bytes": 8502,
+      "utf8_line_count": 103,
+      "read_extent": "full generated skill",
+      "relation_to_git_blob": "disk hash recorded separately; no equality to canonical source claimed"
+    }
+  ],
+  "external_context": [
+    {
+      "type": "parent-task/chat",
+      "content": "Read-only author scope, date, frozen S/M, output paths, no mutation or runtime, actual model/effort unknown. No chat hash invented."
+    },
+    {
+      "type": "parent-chat-observation",
+      "content": "Root reported PR568 merged at 2026-12-24T12:51:17Z, merge commit 745a0c861a41bed7cca4755973bd530911150626. Author did not independently call GitHub and did not use this as retention authority.",
+      "sha256": null
+    }
+  ],
+  "source_inventory": {
+    "nested_AGENTS_or_CLAUDE_under_execution_docs_services_at_M": [],
+    "FU03_KABUL_paths_at_M": [
+      "docs/records/audits/2026-12/mod-0021-fu03-dl1/kabul-01/KABUL.md",
+      "docs/records/audits/2026-12/mod-0021-fu03-dl1/kabul-02/KABUL.md",
+      "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-01/KABUL.md",
+      "docs/records/audits/2026-12/mod-0021-fu03-dl2/kabul-02/KABUL.md",
+      "docs/records/audits/2026-12/mod-0021-fu03-dl3/kabul-01/KABUL.md",
+      "docs/records/audits/2026-12/mod-0021-fu03-dl3/kabul-02/KABUL.md",
+      "docs/records/audits/2026-12/mod-0021-fu03-dl4/kabul-01/KABUL.md"
+    ],
+    "scope": "bounded paths only; no all-ref or full acceptance/approval-ledger discovery",
+    "DL5_DL6_KABUL_paths_found": []
+  },
+  "future_main_target": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/RETENTION-BOUNDARY-DRAFT.md",
+  "future_pin_target": "docs/records/audits/2026-12/pvg-trace-retention-preparation-30/retention-author/SOURCE-PINS.json",
+  "future_targets_present_at_S_or_M": false,
+  "future_link_validation": [
+    {
+      "markdown_target": "../../../records/audits/2026-12/pvg-trace-retention-preparation-30/retention-author/SOURCE-PINS.json",
+      "resolved_from_future_main_target": "docs/records/audits/2026-12/pvg-trace-retention-preparation-30/retention-author/SOURCE-PINS.json",
+      "type": "proposed-new-pin-target",
+      "exists_at": {
+        "6ff4349ca8d53f790b705c466da31b6621047316": false,
+        "202dde1d25d780e048ba95cc58358e9917341587": false
+      }
+    },
+    {
+      "markdown_target": "../pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "resolved_from_future_main_target": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "type": "existing-source-target",
+      "exists_at": {
+        "6ff4349ca8d53f790b705c466da31b6621047316": true,
+        "202dde1d25d780e048ba95cc58358e9917341587": true
+      }
+    },
+    {
+      "markdown_target": "../../../records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "resolved_from_future_main_target": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "type": "existing-source-target",
+      "exists_at": {
+        "6ff4349ca8d53f790b705c466da31b6621047316": true,
+        "202dde1d25d780e048ba95cc58358e9917341587": true
+      }
+    },
+    {
+      "markdown_target": "../../../../execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "resolved_from_future_main_target": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "type": "existing-source-target",
+      "exists_at": {
+        "6ff4349ca8d53f790b705c466da31b6621047316": true,
+        "202dde1d25d780e048ba95cc58358e9917341587": true
+      }
+    },
+    {
+      "markdown_target": "../../../../execution/domains/platform-shared-services/module-packs/MOD-0021-FU03-central-audit-forwarder-extensions.md",
+      "resolved_from_future_main_target": "execution/domains/platform-shared-services/module-packs/MOD-0021-FU03-central-audit-forwarder-extensions.md",
+      "type": "existing-source-target",
+      "exists_at": {
+        "6ff4349ca8d53f790b705c466da31b6621047316": true,
+        "202dde1d25d780e048ba95cc58358e9917341587": true
+      }
+    },
+    {
+      "markdown_target": "../../../../services/Diten.Platform/src/Diten.Platform.Application/Features/Audit/AuditRetentionPolicyResolver.cs",
+      "resolved_from_future_main_target": "services/Diten.Platform/src/Diten.Platform.Application/Features/Audit/AuditRetentionPolicyResolver.cs",
+      "type": "existing-source-target",
+      "exists_at": {
+        "6ff4349ca8d53f790b705c466da31b6621047316": true,
+        "202dde1d25d780e048ba95cc58358e9917341587": true
+      }
+    },
+    {
+      "markdown_target": "../../../../services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgIntakeDraftDocument.cs",
+      "resolved_from_future_main_target": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgIntakeDraftDocument.cs",
+      "type": "existing-source-target",
+      "exists_at": {
+        "6ff4349ca8d53f790b705c466da31b6621047316": true,
+        "202dde1d25d780e048ba95cc58358e9917341587": true
+      }
+    },
+    {
+      "markdown_target": "../../../../services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgIntakeDraftStore.cs",
+      "resolved_from_future_main_target": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgIntakeDraftStore.cs",
+      "type": "existing-source-target",
+      "exists_at": {
+        "6ff4349ca8d53f790b705c466da31b6621047316": true,
+        "202dde1d25d780e048ba95cc58358e9917341587": true
+      }
+    },
+    {
+      "markdown_target": "../../../../services/Diten.Platform/src/Diten.Platform.Infrastructure/Persistence/Configurations/AuditRetentionPolicySeed.cs",
+      "resolved_from_future_main_target": "services/Diten.Platform/src/Diten.Platform.Infrastructure/Persistence/Configurations/AuditRetentionPolicySeed.cs",
+      "type": "existing-source-target",
+      "exists_at": {
+        "6ff4349ca8d53f790b705c466da31b6621047316": true,
+        "202dde1d25d780e048ba95cc58358e9917341587": true
+      }
+    },
+    {
+      "markdown_target": "../../../../services/Diten.Platform/src/Diten.Platform.Domain/Entities/Audit/AuditEventRetentionPolicy.cs",
+      "resolved_from_future_main_target": "services/Diten.Platform/src/Diten.Platform.Domain/Entities/Audit/AuditEventRetentionPolicy.cs",
+      "type": "existing-source-target",
+      "exists_at": {
+        "6ff4349ca8d53f790b705c466da31b6621047316": true,
+        "202dde1d25d780e048ba95cc58358e9917341587": true
+      }
+    },
+    {
+      "markdown_target": "../pvg-mod0230-audit-event-v1-2026-12-08/DRAFT-02.md",
+      "resolved_from_future_main_target": "docs/roadmap/plans/pvg-mod0230-audit-event-v1-2026-12-08/DRAFT-02.md",
+      "type": "existing-source-target",
+      "exists_at": {
+        "6ff4349ca8d53f790b705c466da31b6621047316": true,
+        "202dde1d25d780e048ba95cc58358e9917341587": true
+      }
+    }
+  ],
+  "snapshots_before_output_write": {
+    "R": {
+      "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "branch": "chore/ct/pvg-ct-01",
+      "status": "",
+      "diff": "",
+      "staged": ""
+    },
+    "W": {
+      "head": "e00dda8a25fdf066d043d51cfbe0d04b2b378009",
+      "branch": "feature/pvg/mod-0230-vstest-source-prep-03",
+      "status": "",
+      "diff": "",
+      "staged": ""
+    }
+  },
+  "limits": [
+    "No full Blueprint, all-ref/discovery, Platform or runtime audit",
+    "No build/test/gate/restore/runtime/mutant or fresh acceptance check",
+    "No legal interpretation, external-law research or selected retention duration",
+    "No API/network/fetch/GCM/credential/GitHub-auth-CLI/login/install or Git mutation",
+    "No source code, pack, queue, approval or other-domain write; no child agent"
+  ],
+  "snapshots_after_output_write": {
+    "R": {
+      "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "branch": "chore/ct/pvg-ct-01",
+      "status": "",
+      "diff": "",
+      "staged": ""
+    },
+    "W": {
+      "head": "e00dda8a25fdf066d043d51cfbe0d04b2b378009",
+      "branch": "feature/pvg/mod-0230-vstest-source-prep-03",
+      "status": "",
+      "diff": "",
+      "staged": ""
+    }
+  },
+  "repository_snapshot_equality": true
+}

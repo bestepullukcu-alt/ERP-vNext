@@ -87,7 +87,7 @@ public sealed class PricingStructureAndMongoTests
         };
 
         var h = await controller.History(null, null, null, null, null, null, null, null, default);
-        var c = await controller.Contract(default);
+        var c = await controller.Contract(null, null, default);
 
         Assert.Equal(history, Status(h));
         Assert.Equal(contract, Status(c));
@@ -155,8 +155,8 @@ public sealed class PricingStructureAndMongoTests
             var back = await lists.GetByIdAsync(tenant, list.Id, default);
             Assert.Equal((list.FamilyId, (DateOnly?)new DateOnly(2026, 11, 30)), (back!.FamilyId, back.ValidTo));
             Assert.Null(await lists.GetByIdAsync(PricingWorld.OtherTenant, list.Id, default));
-            Assert.Single(await lists.ListPublishedAsync(tenant, PricingWorld.LeTr, "TR", default));
-            Assert.Empty(await lists.ListPublishedAsync(PricingWorld.OtherTenant, PricingWorld.LeTr, "TR", default));
+            Assert.Single(await lists.ListPublishedAsync(tenant, PricingWorld.LeTr, "TR", null, default));
+            Assert.Empty(await lists.ListPublishedAsync(PricingWorld.OtherTenant, PricingWorld.LeTr, "TR", null, default));
 
             // one row per (list, SKU)
             PriceListItem Item() => new() { TenantId = tenant, PriceListId = list.Id, SkuId = PricingWorld.Sku("TUT"), PharmacistPurchasePrice = 412.60m, VatRate = 10m };

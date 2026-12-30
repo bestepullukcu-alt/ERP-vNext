@@ -1,0 +1,44 @@
+{
+  "observed_at_utc": "2026-12-28T11:19:59.863599+00:00",
+  "consumer": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "provider": "202dde1d25d780e048ba95cc58358e9917341587",
+  "frozen_artifacts": {
+    "trace-author/PVG-MOD0230-TRACE-BUNDLE-CONSUMPTION-DRAFT.md": {
+      "sha256": "79fe6139d39f6f6ac345173a1f91717c7e683461b0e1c902cadc44676f04c851",
+      "bytes": 7103
+    },
+    "trace-author/REPORT.md": {
+      "sha256": "f7a720800e33c3fbb75e49eef3f56ec2e0db8d555caa4e97ef6be4a8c0d16674",
+      "bytes": 4577
+    },
+    "trace-author/SOURCE-PINS.json": {
+      "sha256": "7fad06069287adf95147f9829a1d62c00fc0056964114b361d1c9255a989b896",
+      "bytes": 53486
+    },
+    "retention-author/PVG-MOD0230-RETENTION-BOUNDARY-DRAFT.md": {
+      "sha256": "6cdc7ef96a0c20ca903e9a618f155cfdd652a5b1cba7b1e1ea81a45c8adba7c4",
+      "bytes": 6221
+    },
+    "retention-author/REPORT.md": {
+      "sha256": "39e36f2547f801e2fa8c4fb6fd83380278bf2a4aa5ef31385f51c0f5a5b110fb",
+      "bytes": 4741
+    },
+    "retention-author/SOURCE-PINS.json": {
+      "sha256": "cd1ed5f456cca44b4e34f595682cbcc89467d166da5eb3d6fa59e460bc3921be",
+      "bytes": 35883
+    },
+    "review-01/REPORT.md": {
+      "sha256": "65d7b5917f732445c86abebcf4437824c7759a1ebdda6a424bdc8b34df229e47",
+      "bytes": 6568
+    },
+    "review-01/FINDINGS.json": {
+      "sha256": "ce69d72785b933c698744704aa7c10b27f3b67172a2793ad869fa24c10a5bf7d",
+      "bytes": 53433
+    }
+  },
+  "root_review_adoption": "UYGUN adopted after Root read both main drafts, both author reports and full peer report. No corrective findings or objections. No law/year decision or operational/code permission created.",
+  "peer_raw_source_entries": 80,
+  "peer_future_links": 20,
+  "root_prepublication_prior_78_candidate_checks": "See dated PUBLICATION-PREFLIGHT-01.json; raw hashes matched, no broken relative/local-absolute links, no sensitive patterns, no record overwrite conflicts.",
+  "source_branch_unchanged_at_preparation_close": true
+}

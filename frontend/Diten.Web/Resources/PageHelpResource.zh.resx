@@ -2096,7 +2096,7 @@
     <value>管理例外</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Purpose" xml:space="preserve">
-    <value>查看已开始拜访的证据标记：位置过远或缺失、拜访过短、二维码未扫描或无效、在例外下开始。标记是需要查看的线索，本身并不表示违反了规则。</value>
+    <value>查看已开始拜访的证据标记：位置过远或缺失、时长过短、二维码未扫描或无效、在例外下开始。标记是需要查看的线索，本身并不表示违反了规则。</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Audience" xml:space="preserve">
     <value>区域经理和销售运营团队</value>
@@ -2351,16 +2351,16 @@
     <value>开始拜访</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4" xml:space="preserve">
-    <value>拜访后点击“提交报告”。报告有 48 小时时限；超时后记录会被锁定。</value>
+    <value>拜访后点击“提交报告”。报告有 48 小时时限；超时后记录会被锁定。对于未进行的拜访，选择“未完成”或“改期”并填写原因。</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4Title" xml:space="preserve">
-    <value>报告</value>
+    <value>提交报告或关闭</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5" xml:space="preserve">
-    <value>对于未进行的拜访，选择“未完成”或“改期”并填写原因。可用“计划外拜访”为今天添加一个计划外拜访。</value>
+    <value>用“计划外拜访”为今天添加拜访。短暂到访时保持勾选“短拜访”：无需演示，填写简短报告即可。短拜访不计入频率目标，但会更新最近拜访日期。如需完整演示和报告，请取消勾选。</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5Title" xml:space="preserve">
-    <value>关闭未完成的拜访</value>
+    <value>计划外拜访和短拜访</value>
   </data>
   <data name="Help.PREORDERS.Purpose" xml:space="preserve">
     <value>列出您可查看的药店预订单——您自己的、团队的以及等待您审批的——及其状态和经销商答复。</value>

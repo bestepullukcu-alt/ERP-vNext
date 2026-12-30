@@ -44,25 +44,28 @@ public sealed class PreOrdersController : CustomBaseController
     public async Task<IActionResult> Create([FromBody] PreOrderInput input, CancellationToken ct)
         => Idempotent(await _idempotency.CreateAsync(IdempotencyKey(), input, ct));
 
+    /// <summary>MOD-0168-FU02 — with <paramref name="depotAccountId"/> also the distributor that sells through that depot.</summary>
     [HttpGet(Base + "/context")]
     [HasPermission(PreOrderPermissions.Create)]
-    public async Task<IActionResult> Context(CancellationToken ct)
-        => CreateActionResultInstance(await _mediator.Send(new GetPreOrderContextQuery(), ct));
+    public async Task<IActionResult> Context([FromQuery] string? depotAccountId, CancellationToken ct)
+        => CreateActionResultInstance(await _mediator.Send(new GetPreOrderContextQuery(
+            string.IsNullOrWhiteSpace(depotAccountId) ? null : Guid.TryParse(depotAccountId, out var depot) ? depot : Guid.Empty), ct));
 
-    /// <summary>MOD-0168-FU01 — the caller's pharmacies (their territory; <c>unassigned</c> = every pharmacy).</summary>
+    /// <summary>MOD-0168-FU01 — the caller's pharmacies (their territory; <c>unassigned</c> = every pharmacy of their country).</summary>
     [HttpGet(Base + "/pickers/pharmacies")]
     [HasPermission(PreOrderPermissions.Create)]
     public async Task<IActionResult> PharmacyPicker([FromQuery] string? search, [FromQuery] string? page, [FromQuery] string? pageSize, CancellationToken ct)
         => CreateActionResultInstance(await _mediator.Send(new GetPreOrderPharmacyPickerQuery(search, PickerNumber(page), PickerNumber(pageSize)), ct));
 
-    /// <summary>MOD-0168-FU01 — the pharmacy's linked depots (<c>linked</c>), else every depot (<c>type</c>).</summary>
+    /// <summary>MOD-0168-FU01 — the pharmacy's linked depots (<c>linked</c>), else every depot (<c>type</c>);
+    /// MOD-0168-FU02 — of the caller's countries, <c>scope=all</c> = all of them with <c>linked</c> per row.</summary>
     [HttpGet(Base + "/pickers/depots")]
     [HasPermission(PreOrderPermissions.Create)]
     public async Task<IActionResult> DepotPicker([FromQuery] string? pharmacyAccountId, [FromQuery] string? search, [FromQuery] string? page,
-        [FromQuery] string? pageSize, CancellationToken ct)
+        [FromQuery] string? pageSize, [FromQuery] string? scope, CancellationToken ct)
         => CreateActionResultInstance(await _mediator.Send(new GetPreOrderDepotPickerQuery(
             string.IsNullOrWhiteSpace(pharmacyAccountId) ? null : Guid.TryParse(pharmacyAccountId, out var pharmacy) ? pharmacy : Guid.Empty,
-            search, PickerNumber(page), PickerNumber(pageSize)), ct));
+            search, PickerNumber(page), PickerNumber(pageSize), scope), ct));
 
     /// <summary>A value that is not a number reaches the handler as 0, so it is refused with the picker's own code (not the
     /// framework's 400).</summary>

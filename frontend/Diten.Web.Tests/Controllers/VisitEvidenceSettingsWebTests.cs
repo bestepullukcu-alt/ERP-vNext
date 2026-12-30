@@ -216,7 +216,7 @@ public sealed class VisitEvidenceSettingsWebTests
         Assert.Equal(JsonValueKind.Null, o.GetProperty("createError").ValueKind);
         Assert.Equal("Tüm alanlar dolu · 148 temsilci", S("nodeMeta"));
         Assert.Contains("Konum kontrolü", S("groups"));
-        Assert.Contains("Kısa ziyaret eşiği", S("groups"));
+        Assert.Contains("Kısa süre eşiği", S("groups")); // WP-VW-W4-FIX-g (K-g7) — the flag's display name
         Assert.False(o.GetProperty("saveBarHidden").GetBoolean());
         Assert.Contains("kuruma ⁨300⁩ m'den yakın", WebUtility.HtmlDecode(S("pvLines")));
 

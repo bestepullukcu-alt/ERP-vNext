@@ -1,0 +1,107 @@
+{
+  "schema": "pvg-field-evidence-independent-review-v1",
+  "review_date": "2026-12-28",
+  "input_snapshot_date": "2026-12-24",
+  "verdict": "UYGUN",
+  "verdict_scope": "Frozen document preparation only; bounded static source-semantic and pin/link review",
+  "findings": [],
+  "finding_count": 0,
+  "reviewer": {
+    "role": "independent child reviewer; separate from both document authors",
+    "requested_profile": "inherited Codex; no override",
+    "actual_model_effort": "unknown/unmeasured",
+    "subagents_spawned": false
+  },
+  "source": {
+    "root": "C:/Users/epenc/.codex/worktrees/pvg-ct-handoff/ERP-vNext-git",
+    "commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+    "branch": "chore/ct/pvg-ct-01",
+    "begin_status_porcelain_v1": "",
+    "end_status_porcelain_v1": "",
+    "end_unstaged_diff_stat": "",
+    "end_staged_diff_stat": "",
+    "end_staged_names": "",
+    "current_remote_or_runtime_claim": false
+  },
+  "frozen_inputs": {
+    "field-author/PVG-MOD0230-FIELD-SECURITY-CONSUMPTION-DRAFT.md": "c8269704ce6ee9d9e4646e8430a36cfe4cbaa94664a3435e6d333f30387ded12",
+    "field-author/REPORT.md": "77aac4a6a6a6d5662b440c1f28bf175056ff3d076e2b0503a8b7a6758286d371",
+    "field-author/SOURCE-PINS.json": "8d22d40e11e35aadd293d9a1c6e6622bf9d5f4dbbd35301d9ba4a2618a24f10d",
+    "evidence-author/PVG-MOD0230-EVIDENCE-LINK-CONSUMPTION-DRAFT.md": "6321d8173bce4923a3aa21ce0ff932c9b221d7e9013b397311d39195bc5bcf34",
+    "evidence-author/REPORT.md": "de17c512c117ecfc27efe36dc9a600e0a499004193e7b6dd53cb56914af14a68",
+    "evidence-author/SOURCE-PINS.json": "86944d483e3025e4a22d80e29b8111a455083b16c09c8d5f8834c1ec7a257f53"
+  },
+  "checks": {
+    "frozen_input_hashes": {
+      "checked": 6,
+      "matched": 6
+    },
+    "field_source_pins": {
+      "checked": 37,
+      "mismatches": 0
+    },
+    "evidence_source_pins": {
+      "checked": 32,
+      "mismatches": 0
+    },
+    "pin_dimensions": [
+      "git blob",
+      "git raw SHA-256",
+      "git raw bytes",
+      "git logical UTF-8 lines",
+      "disk raw SHA-256",
+      "disk raw bytes",
+      "disk logical UTF-8 lines"
+    ],
+    "markdown_future_links": {
+      "checked": 28,
+      "unresolved": 0,
+      "future_sidecars_are_proposed_not_S_sources": true
+    },
+    "field_definition_counts": {
+      "total": 34,
+      "public_metadata": 7,
+      "controlled": 27,
+      "helper_call_sites": 6,
+      "potential_field_counts": [
+        27,
+        27,
+        2,
+        1,
+        27,
+        27
+      ],
+      "runtime_calls_not_measured": true
+    },
+    "main_word_counts_whitespace_split": {
+      "field": 592,
+      "evidence": 742
+    },
+    "external_bootstrap_file": {
+      "path": "C:/Users/epenc/.codex/worktrees/pvg-vt-source-prep-03/ERP-vNext-git/.agents/skills/control-tower/SKILL.md",
+      "sha256": "3d70a339525e6c99e856a3c3fac59fd7c08369fe7dcdd11a88e93dfbd697b9ee",
+      "bytes": 8502,
+      "logical_utf8_lines": 103
+    },
+    "conversation_byte_hash": "unavailable; not fabricated"
+  },
+  "preserved_boundaries": [
+    "DRAFT/NONDISPATCH",
+    "revision23 narrow ACL scope only",
+    "operational_runtime_gate closed",
+    "M103 acceptance is not source-owner signature, adapter delivery or E5",
+    "person/delegate names TBD",
+    "no new mobile scope or operational permission",
+    "Root-relayed #568-before-push/merge and eventual single-PR boundary retained; external status not remeasured"
+  ],
+  "limitations": [
+    "Partial targeted semantic read, not full repo/Blueprint/696-reference/Platform/clinical audit",
+    "Pin metadata verification does not imply full semantic reading",
+    "Initial combined authority output truncated; critical referenced passages reread narrowly",
+    "No current remote/runtime/task/gate claims",
+    "No tests/build/gates/discovery/runtime/mutants/network/API/Git mutation",
+    "No source, module pack, queue or approval writes",
+    "No formal/HIGH approval record, dispatch, code GO, E5 or deployment authorization"
+  ],
+  "recommendation": "Retain the six frozen inputs as bounded preparation documents for Root review; owner contracts and operational acceptance remain separate."
+}

@@ -85,6 +85,10 @@ public sealed class VisitReportProductSection
     /// <summary>WP-VW-W4-FIX-e (§NE 3, additive, last) — server: the section's product is an EXTRA item of the visit
     /// (<c>rep-extra</c>): told, but never moves a journey (<see cref="Unplanned"/> is true for it too). Web labels it.</summary>
     public bool Extra { get; set; }
+
+    /// <summary>WP-VW-W4-FIX-g (additive, last) — the SHORT report's one question per product: was it presented? Null on a
+    /// full report (cleared on every write).</summary>
+    public bool? Presented { get; set; }
 }
 
 public sealed class VisitReportPresentedStep

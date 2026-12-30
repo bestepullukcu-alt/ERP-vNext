@@ -214,7 +214,7 @@ public sealed class SourceReversalGuardTests : IClassFixture<HookedQuarantineApi
     public async Task AC31f_the_source_of_a_hold_whose_decision_changed_the_lot_is_locked_DecisionInProgress()
     {
         var w = new ReversalWorld(_factory);
-        var lot = await w.S.Lots.CreateLotAsync(expiryDate: "2028-01-31T00:00:00Z"); // Draft: the Release releases the lot (CT-Q5)
+        var lot = await w.S.Lots.CreateLotAsync(expiryDate: LotLedgerScenario.Midnight(DateOnly.FromDateTime(DateTime.UtcNow).AddDays(800))); // Draft: the Release releases the lot (CT-Q5)
         var source = await w.ReceiveAsync("4", lot, "QUALITY_INSPECTION");
         var holdId = HoldIdOf(w, source);
         var decision = Id(await w.S.DecideAsync(holdId, [Release(4m)]), "decisionId");
@@ -361,7 +361,7 @@ public sealed class SourceReversalGuardTests : IClassFixture<HookedQuarantineApi
         var manualDoc = w.HoldDoc(Id(manual, "holdId"));
         cases.Add(("Manual", manualDoc["SourceMovementId"].AsString, manualDoc["HoldNumber"].AsString, "QuarantineHold"));
 
-        var due = await w.S.Lots.CreateLotAsync(expiryDate: "2028-01-31T00:00:00Z", retestDate: LotLedgerScenario.Midnight(DateOnly.FromDateTime(DateTime.UtcNow).AddDays(400)));
+        var due = await w.S.Lots.CreateLotAsync(expiryDate: LotLedgerScenario.Midnight(DateOnly.FromDateTime(DateTime.UtcNow).AddDays(800)), retestDate: LotLedgerScenario.Midnight(DateOnly.FromDateTime(DateTime.UtcNow).AddDays(400)));
         await w.S.Lots.ReleaseAsync(due);
         await w.S.Lots.PostOkAsync(w.S.Lots.Receipt("6", due, location: w.S.Ledger.LocationB));
         await w.S.Lots.SetRetestDateAsync(due, DateOnly.FromDateTime(DateTime.UtcNow).AddDays(-2));

@@ -135,12 +135,36 @@ public static class ExplicitGrantOnlyPermissions
     /// </summary>
     public const string ContactReadAll = "crm.contact.read-all";
 
+    /// <summary>
+    /// MOD-0018-FU36 (MOD-0251 Ö-6, A-4) — working with employee records in every legal entity of the tenant. MOD-0251
+    /// DL-2 will ask for it on every user endpoint beside the function key and for HR approver candidacy; it covers the personal
+    /// data of the whole tenant's workforce. If the default role template, the SuperAdmin full-catalog path or the
+    /// module-entitlement sync handed it out, every Admin and Viewer would read every employee and become an approver candidate.
+    /// A person grants it explicitly (owner decision A-4, 2026-12-24).
+    /// </summary>
+    public const string EmployeeReadTenantWide = "mod0251.employee.read-tenant-wide";
+
+    /// <summary>
+    /// MOD-0018-FU36 (MOD-0251 Ö-6, A-4) — cancelling ANOTHER user's employee draft or stalled hire request, with a reason
+    /// (HR process owner). It overrides draft ownership, so by explicit assignment only (same decision as
+    /// <see cref="EmployeeReadTenantWide"/>).
+    /// </summary>
+    public const string EmployeeCancelAnyDraft = "mod0251.employee.cancel-any-draft";
+
+    /// <summary>
+    /// MOD-0018-FU36 (MOD-0251 Ö-6, A-4) — linking a user account to an employee from the profile. The link decides whose
+    /// employment record a login is tied to; by explicit assignment only (same decision as
+    /// <see cref="EmployeeReadTenantWide"/>).
+    /// </summary>
+    public const string EmployeeLinkAccount = "mod0251.employee.link-account";
+
     public static readonly IReadOnlySet<string> Keys =
         new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             PortfoliosAssignOwner, UsersAccountKindManage, TasksReadAll, WorkReportReadTenantWide,
             TimeEntryTeamTotalsRead, TimeEntryPersonReportsRead, TaskRequestsCreate, PlannedVisitReadAll, VisitPlanReadAll, DoctorInsightsReadAll,
             LeaveAdminRequestsRead, LeaveEntitlementsRead, LeaveSyncRunsRead,
+            EmployeeReadTenantWide, EmployeeCancelAnyDraft, EmployeeLinkAccount,
             SupplierPortalRead, SupplierPortalSubmit, AccountReadAll, ContactReadAll
         };
 }

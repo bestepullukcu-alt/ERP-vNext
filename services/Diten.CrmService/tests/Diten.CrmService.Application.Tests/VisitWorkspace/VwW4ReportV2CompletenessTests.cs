@@ -101,6 +101,42 @@ public sealed class VwW4ReportV2CompletenessTests
         ["competitors"] = (b => b.Pharmacy!.Competitors.Clear(), VisitReportV2Sections.Pharmacy, false, "competitors"),
     };
 
+    /// <summary>WP-VW-W4-FIX-g — the SHORT doctor report of a quick visit: everything it asks, and nothing more.</summary>
+    private static VisitReportV2Body CompleteShortDoctor() => new(
+        new VisitReportGeneral { VisitKindCode = "in_person", MetContactId = Guid.NewGuid() },
+        new List<VisitReportProductSection> { new() { ProductId = ProductA, Presented = false } },
+        null,
+        null,
+        new VisitReportSafety { AdverseEvent = false, OffLabelRequest = false },
+        new VisitReportFollowUp());
+
+    private static readonly Dictionary<string, (Action<VisitReportV2Body> Blank, string Section, bool PerProduct, string Field)> ShortDoctorCases = new()
+    {
+        ["visitKind"] = DoctorCases["visitKind"],
+        ["metContact"] = DoctorCases["metContact"],
+        ["adverseEvent"] = DoctorCases["adverseEvent"],
+        ["adverseEventNote"] = DoctorCases["adverseEventNote"],
+        ["offLabel"] = DoctorCases["offLabel"],
+        ["presented"] = (b => P(b).Presented = null, VisitReportV2Sections.Product, true, "presented"),
+    };
+
+    public static TheoryData<string> ShortDoctorCaseNames() => new(ShortDoctorCases.Keys);
+
+    [Theory]
+    [MemberData(nameof(ShortDoctorCaseNames))]
+    public void Blanking_one_short_report_answer_misses_exactly_that_answer(string name)
+    {
+        var (blank, section, perProduct, field) = ShortDoctorCases[name];
+        var context = DoctorContext with { Light = true };
+        Assert.Empty(VisitReportV2Rules.Missing(CompleteShortDoctor(), context));
+        var body = CompleteShortDoctor();
+        blank(body);
+
+        var only = Assert.Single(VisitReportV2Rules.Missing(body, context));
+
+        Assert.Equal((section, perProduct ? ProductA : (Guid?)null, field), (only.Section, only.ProductId, only.Field));
+    }
+
     public static TheoryData<string> DoctorCaseNames() => new(DoctorCases.Keys);
 
     public static TheoryData<string> PharmacyCaseNames() => new(PharmacyCases.Keys);
@@ -168,7 +204,8 @@ public sealed class VwW4ReportV2CompletenessTests
         var end = source.IndexOf("public static string? Shape(", start, StringComparison.Ordinal);
         var fields = System.Text.RegularExpressions.Regex.Matches(source[start..end], "\"([a-zA-Z.]+)\"\\);")
             .Select(m => m.Groups[1].Value).Where(f => f != "section").ToHashSet();
-        var covered = DoctorCases.Values.Select(c => c.Field).Concat(PharmacyCases.Values.Select(c => c.Field)).ToHashSet();
+        var covered = DoctorCases.Values.Select(c => c.Field).Concat(PharmacyCases.Values.Select(c => c.Field))
+            .Concat(ShortDoctorCases.Values.Select(c => c.Field)).ToHashSet();
         Assert.Empty(fields.Except(covered));
     }
 

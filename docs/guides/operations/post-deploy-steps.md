@@ -349,7 +349,22 @@ sayılır (`PARTIAL_RECIPIENT_FAILURE`): bu yüzden gönderilmiş okuyanlara ayn
    satırla kalırlar. ⚠ O satırın bütün denemeleri de tükenirse kopyalar gitmez. Bir SMTP sunucusu tek kötü To adresi
    yüzünden bütün iletiyi reddeder (MailKit varsayılanı). Kalıcı başarısız satırlarda Cc / Bcc'yi elle kontrol edin.
 
-### 9 · MOD-0251 DL-1 — Çalışan Ana Kaydı: iki anahtar ve eski kayıt sayımı (dağıtımdan ÖNCE)
+### 9 · CRM hata günlüğü: ilk açılıştan sonra dosyanın oluştuğunu görün
+
+| | |
+|---|---|
+| **Modül** | CRM servisi |
+| **Ne zaman** | CRM'in her canlı yayınından hemen sonra |
+| **Yapılmazsa** | Klasöre yazma izni yoksa CRM çalışır ama hatalar hiçbir yere yazılmaz; bir sorun çıktığında nedeni bulunamaz. |
+| **Kim** | Yayını yapan kişi |
+
+1. CRM klasöründeki `logs` altında bugünün `crm-YYYYMMDD.jsonl` dosyasını açın. İçinde `CRM started` satırı olmalı.
+2. Dosya yoksa CRM uygulama havuzu hesabına `logs` klasöründe yazma izni verin ve CRM'i yeniden başlatın.
+3. Dosyada yalnız uyarı ve hatalar bulunur. Toplam yer en çok 200 MB'dir (20 dosya, dosya başına 10 MB); en eskisi kendiliğinden silinir.
+   Yer ve klasör `FileLog:Directory`, `FileLog:MaxFileMegabytes` ve `FileLog:MaxFiles` ile değişir.
+4. Yayın CRM klasörünü yenisiyle değiştiriyorsa `FileLog:Directory`'ye uygulama klasörünün dışında tam yol verin; yoksa eski kayıtlar silinir.
+
+### 10 · MOD-0251 DL-1 — Çalışan Ana Kaydı: iki anahtar ve eski kayıt sayımı (dağıtımdan ÖNCE)
 
 | | |
 |---|---|
