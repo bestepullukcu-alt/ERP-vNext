@@ -111,7 +111,8 @@ public sealed class PricingHistoryHandlers :
                 Code(PricingReasonCodes.QuantityHardExceeded, PricingFindingSeverities.Hard, "value", "limit"),
                 Code(PricingReasonCodes.SkuRetired, PricingFindingSeverities.Hard, "skuId"),
                 Code(PricingReasonCodes.PriceSkuNotInList, PricingFindingSeverities.Hard, "skuId", "priceListName"),
-                Code(PricingReasonCodes.DiscountNotAllowedQuantityMode, PricingFindingSeverities.Hard)
+                Code(PricingReasonCodes.DiscountNotAllowedQuantityMode, PricingFindingSeverities.Hard),
+                Code(PricingReasonCodes.DestinationUnknown, PricingFindingSeverities.Soft)
             },
             new[] { "manual", "import" }, RuleSpecificity.SegmentsEnabled, PricingChangeEntityTypes.All, currency));
     }

@@ -1467,9 +1467,9 @@ public sealed class SubmitTaskForReviewHandler : IRequestHandler<SubmitTaskForRe
 /// command needs (see <see cref="TaskLifecycleService.CanTransition"/>).</para>
 ///
 /// <para><b>WP-TASK-CALENDAR-ENGINE-01 — the block.</b> A block is an absolute UTC start + a length (a whole number
-/// of 15-minute steps; the estimate, else 60 minutes, when none is given). Its day is derived in the tenant's time
-/// zone. It is cut at the end of the day's working window, and what is left of the estimate is ANSWERED
-/// (<c>remainingMinutes</c>), never stored. Two blocks of the same holder may not overlap — a hard 409; a meeting
+/// of 15-minute steps; the estimate, else 60 minutes, when none is given). Its day is derived in the time zone of the
+/// holder's company (503, nothing written, when that zone cannot be read). It is cut at the end of the day's working
+/// window, and what is left of the estimate is ANSWERED (<c>remainingMinutes</c>), never stored. Two blocks of the same holder may not overlap — a hard 409; a meeting
 /// or the edge of the working day only WARNS, and the plan is saved. The working window comes from
 /// <see cref="IWorkingHoursProvider"/> and nowhere else.</para>
 /// </summary>
@@ -1581,9 +1581,16 @@ public sealed class PlanTaskItemHandler : IRequestHandler<PlanTaskItemCommand, R
             var startUtc = plannedStartAt.Value.ToUniversalTime();
             var utcDay = DateOnly.FromDateTime(startUtc.UtcDateTime);
 
-            // ±1 day around the UTC date covers every tenant offset; the provider's own zone picks the local day.
+            // ±1 day around the UTC date covers every offset; the provider's own zone picks the local day.
             var hours = await _workingHours.GetWorkingWindowsAsync(
                 _currentUser.UserId, utcDay.AddDays(-1), utcDay.AddDays(1), ct);
+            if (hours.ZoneSource == CompanyTimeZoneSource.Unreadable)
+            {
+                // MOD-0024 §23 — the plan day would be written on a guessed zone: nothing is written, retry later.
+                return Response<PlanTaskItemResultDto>.Fail(
+                    "The time zone could not be read.", 503, correlationId: command.CorrelationId);
+            }
+
             var localDay = hours.LocalDateOf(startUtc);
 
             var fit = TaskPlanBlockRules.Fit(

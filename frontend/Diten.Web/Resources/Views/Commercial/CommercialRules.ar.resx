@@ -85,6 +85,12 @@
   <data name="Rule.Reason.discount.not-allowed-quantity-mode" xml:space="preserve">
     <value>لا توجد قائمة أسعار سارية، لا يمكن إدخال خصم</value>
   </data>
+  <data name="Rule.destination.unknown" xml:space="preserve">
+    <value>تتطلب موافقة المدير: بلد الصيدلية غير معروف، وتعذّر التحقق من القاعدة الخاصة بالبلد</value>
+  </data>
+  <data name="Rule.Reason.destination.unknown" xml:space="preserve">
+    <value>بلد الصيدلية غير معروف، وتعذّر التحقق من القاعدة الخاصة بالبلد</value>
+  </data>
   <data name="Rule.pre_order_request_invalid" xml:space="preserve">
     <value>الطلب غير صالح.</value>
   </data>

@@ -89,4 +89,12 @@
   <data name="ReminderSavedOff" xml:space="preserve"><value>Еженедельное напоминание выключено.</value></data>
   <data name="ReminderSaveFailed" xml:space="preserve"><value>Не удалось сохранить еженедельное напоминание. Повторите попытку.</value></data>
   <data name="ReminderJobOff" xml:space="preserve"><value>Напоминание включено, но задача напоминаний на этом сервере не запущена, поэтому письма отправляться не будут. Сообщите системному администратору.</value></data>
+  <data name="ColTimeZone" xml:space="preserve"><value>Часовой пояс</value></data>
+  <data name="TimeZoneChange" xml:space="preserve"><value>Изменить</value></data>
+  <data name="TimeZoneTenant" xml:space="preserve"><value>Время организации</value></data>
+  <data name="TimeZonePick" xml:space="preserve"><value>Выберите часовой пояс</value></data>
+  <data name="TimeZoneRemove" xml:space="preserve"><value>Использовать время организации</value></data>
+  <data name="TimeZoneSave" xml:space="preserve"><value>Сохранить часовой пояс</value></data>
+  <data name="TimeZoneSaved" xml:space="preserve"><value>Часовой пояс сохранён: {0}.</value></data>
+  <data name="TimeZoneChangedOn" xml:space="preserve"><value>Дата изменения: {0}</value></data>
 </root>

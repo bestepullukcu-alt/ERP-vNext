@@ -67,6 +67,9 @@ public static class TimeEntryReasonCodes
     public const string TimerSwitchConcurrencyConflict = "TIMER_SWITCH_CONCURRENCY_CONFLICT";
     /// <summary>DL-11 — the named time zone is not an IANA zone this server knows.</summary>
     public const string TimeZoneInvalid = "TIME_ZONE_INVALID";
+    /// <summary>DL-11 — the person's time zone could not be read, so their local date is not known: a write that depends
+    /// on it is refused (503) and nothing is written.</summary>
+    public const string LocalDayUnavailable = "TIME_LOCAL_DAY_UNAVAILABLE";
     public const string ApprovalWeekNotFound = "TIMESHEET_APPROVAL_NOT_FOUND";
     public const string CategoryNotFound = "WORK_CATEGORY_NOT_FOUND";
     public const string CategoryCodeInvalid = "WORK_CATEGORY_CODE_INVALID";

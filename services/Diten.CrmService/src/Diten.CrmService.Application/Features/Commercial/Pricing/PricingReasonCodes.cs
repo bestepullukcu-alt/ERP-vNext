@@ -18,10 +18,15 @@ public static class PricingReasonCodes
     public const string PriceSkuNotInList = "price.sku-not-in-list";
     public const string DiscountNotAllowedQuantityMode = "discount.not-allowed-quantity-mode";
 
+    /// <summary>MOD-0156-FU03 §4.3 — the pharmacy's country is not known and a rule of some country would have been chosen over the
+    /// applied one. The prefix is not a limit's (<c>discount</c>, <c>mf</c>, …): the approval screen puts those in the limit cells.</summary>
+    public const string DestinationUnknown = "destination.unknown";
+
     public static readonly IReadOnlyList<string> All = new[]
     {
         DiscountSoftExceeded, DiscountHardExceeded, MfSoftExceeded, MfHardExceeded, CombinedSoftExceeded, CombinedHardExceeded,
-        QuantityBelowMin, QuantitySoftExceeded, QuantityHardExceeded, SkuRetired, PriceSkuNotInList, DiscountNotAllowedQuantityMode
+        QuantityBelowMin, QuantitySoftExceeded, QuantityHardExceeded, SkuRetired, PriceSkuNotInList, DiscountNotAllowedQuantityMode,
+        DestinationUnknown
     };
 }
 
