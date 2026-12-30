@@ -2,7 +2,7 @@
 
 Kural: `.antigravity/rules/page-help-and-keyboard.md` (UXH-001) · Ölçen test: `frontend/Diten.Web/tests/page-help-ledger.test.js`
 
-**Tavan (yalnız azalır): kiracı 246 · platform 18 · frozen 80**
+**Tavan (yalnız azalır): kiracı 245 · platform 18 · frozen 80**
 
 - Tavan artışı (CT kararı): kiracı 236 → 246 — WP-LANE-UX-GUARDS-01, bir kerelik: main-sync (2026-10-12) ile gelen 11 Tedarik Zinciri / CRM sayfası (sahipleri satırlarında, metin sahiplerinin işi) eklendi; CRM'in kaldırdığı CONTENTSCOPES (WP-SB-1R) çıktı. Kural gevşemedi: bundan sonraki her yeni satır yine kırmızı.
 - WP-MVP1-FU-CLEAN2 (2026-10-19): frozen 81 → 80 — `InventoryGovernance/Index.cshtml` satırı çıktı (görünüm WP-0176-F5 CT-F12 ile kaldırılmıştı, MOD-0176). MVP-1 sayfalarının (MOD-0173…0177, MOD-0022 — 46 kod) yardım metni yazıldı; bu sayfaların defterde satırı yoktu, test içindeki WP-LANE-MAIN-SYNC-02 listesinden çıktılar.
@@ -27,7 +27,7 @@ satır eklemek yasaktır — yeni bir sayfa metniyle birlikte gelir.
 
 Neden `roadmap/`: belge henüz yazılmamış metinleri anlatıyor (`docs-organization.md` §1, soru 3).
 
-## Kiracı sayfaları (246)
+## Kiracı sayfaları (245)
 
 | kod | menüdeki ad (en, `Nav.Page`) ya da manifest |
 |---|---|
@@ -89,7 +89,6 @@ Neden `roadmap/`: belge henüz yazılmamış metinleri anlatıyor (`docs-organiz
 | EDIT | (menüde yok) GoldenCompactManifestProvider.cs |
 | ELIGIBILITYPOLICIES | Eligibility Policies |
 | EMPLOYEE | Employee |
-| EMPLOYEEMASTER | Employee Master |
 | EMPLOYEEONBOARDING | Employee Onboarding |
 | EMPLOYEEPROJECTIONS | Employee Projections |
 | EMPLOYMENTCHANGES | Employment Changes |

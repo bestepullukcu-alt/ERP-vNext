@@ -1023,6 +1023,7 @@
   <data name="Nav.Page.TIMEATTENDANCELEAVE" xml:space="preserve"><value>Time, Attendance &amp; Leave</value></data>
   <data name="Nav.Page.WORKFORCEPLANNING" xml:space="preserve"><value>Workforce Planning</value></data>
   <data name="Nav.Page.EMPLOYEEMASTER" xml:space="preserve"><value>Employee Master</value></data>
+  <data name="Nav.Page.EMPLOYEEFORM" xml:space="preserve"><value>Hiring Form</value></data>
   <data name="Nav.Page.ASSOCIATIONMEMBERSHIPS" xml:space="preserve"><value>Association Memberships</value></data>
   <data name="Nav.Page.ASSOCIATIONOPERATIONS" xml:space="preserve"><value>Association Operations</value></data>
   <data name="Nav.Page.CANDIDATECAREERPASSPORT" xml:space="preserve"><value>Candidate Career Passport</value></data>

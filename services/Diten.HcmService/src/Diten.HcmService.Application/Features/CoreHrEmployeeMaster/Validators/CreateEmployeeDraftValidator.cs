@@ -7,6 +7,8 @@ public sealed class CreateEmployeeDraftValidator : AbstractValidator<CreateEmplo
 {
     public CreateEmployeeDraftValidator()
     {
+        RuleFor(x => x.Request).Must(FreeText.IsPlain).WithMessage(FreeText.Message);
+
         RuleFor(x => x.Request.IdempotencyKey)
             .NotEmpty()
             .MaximumLength(200);

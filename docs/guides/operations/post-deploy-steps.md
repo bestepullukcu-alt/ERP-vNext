@@ -364,6 +364,64 @@ sayılır (`PARTIAL_RECIPIENT_FAILURE`): bu yüzden gönderilmiş okuyanlara ayn
    Yer ve klasör `FileLog:Directory`, `FileLog:MaxFileMegabytes` ve `FileLog:MaxFiles` ile değişir.
 4. Yayın CRM klasörünü yenisiyle değiştiriyorsa `FileLog:Directory`'ye uygulama klasörünün dışında tam yol verin; yoksa eski kayıtlar silinir.
 
+### 10 · MOD-0251 DL-1 — Çalışan Ana Kaydı: iki anahtar ve eski kayıt sayımı (dağıtımdan ÖNCE)
+
+| | |
+|---|---|
+| **Modül** | MOD-0251 — Çalışan Ana Kaydı (HCM servisi) |
+| **Ne zaman** | DL-1'i taşıyan deploy'dan **önce**. DL-1, DL-2 ve DL-3 aynı yayında çıkar |
+| **Yapılmazsa** | HCM servisi **açılmaz**. Günlük eksik ayarın adını yazar, değerini yazmaz |
+| **Kim** | Yayın sorumlusu · eski kayıt sayımı için proje sahibinin **ayrı** izni gerekir |
+
+Doğum tarihi, kişisel e-posta ve telefon şifreli saklanır. Servis bu yüzden iki anahtar ister. Anahtar bu belgeye, bir
+dosyaya, sohbete ya da günlüğe yazılmaz.
+
+**Dağıtımdan önce, sırayla:**
+
+1. **Ortam adını ölçün.** Canlının `ASPNETCORE_ENVIRONMENT` değeri `Production` olmalı. Servis anahtarı yalnız bu adla
+   sadece ortam değişkeninden okur; başka adda ayar dosyasına da bakar.
+2. **Mongo'nun çoğaltma kümesi olduğunu ölçün.** `hello` yanıtında `setName` bulunmalı. Yoksa servis açılmaz.
+3. **İki anahtarı koyun.** Her biri 32 rastgele bayt, base64. İkisi birbirinden farklı olmalı.
+
+   | Ortam değişkeni | İçeriği |
+   |---|---|
+   | `Hcm__EmployeeProtection__EncryptionKeys__k1` | Şifreleme anahtarı |
+   | `Hcm__EmployeeProtection__DigestKeys__k1` | Arama özeti anahtarı |
+   | `Hcm__EmployeeProtection__CurrentEncryptionKeyVersion` | `k1` |
+   | `Hcm__EmployeeProtection__CurrentDigestKeyVersion` | `k1` |
+
+   Sürüm adında yalnız küçük harf ve rakam kullanın. Bütün HCM kopyaları aynı değerleri alır.
+4. **İkinci kopyaları saklayın.** Yeri ve sorumlusu A-18 kararıyla belirlenir; veritabanı yedeğinden ayrı olmalıdır. Anahtar ve
+   kopyası birlikte kaybolursa bu üç alan geri getirilemez.
+5. **`Hcm__EmployeeProtection__RenewalEnabled` kapalı kalsın** (`false` ya da hiç yok).
+6. **Eski kayıtları saydırın** (sahibin ayrı izniyle, salt okunur kullanıcıyla). Sorgu dosyası
+   `services/Diten.HcmService/tests/Diten.HcmService.LocalSeed/count-legacy.json`. Çıktı yalnız sayıdır.
+   - `repeated_employee_numbers` ya da adında `with_clear` geçen bir satır sıfır değilse **dağıtmayın**: servis açılmaz.
+   - `older_drafts_with_filled_steps` sıfır değilse sahibe sorun: bu taslaklarda açık kişisel bilgi olabilir.
+   - `older_employments` satırlarının sayısını da sahibe bildirin.
+   - Hiçbir kaydı elle çevirmeyin ya da silmeyin.
+
+**Dağıtımdan sonra:** servis açılmalı ve `/health` 200 dönmeli. `/health/central-audit`, denetim ayarları eksikse sorun gösterir
+([central-audit-connect.md](central-audit-connect.md)).
+
+> **Dur:** Yenileme, iki onaylayanın **ayrı ayrı yazılı** sözü olmadan canlıda çalıştırılmaz (`RenewalEnabled` açılmaz). Anahtar
+> sızıntısı gibi acil durumda da iki yazılı söz gerekir ve bu sözler **o olay için** verilir. Koşunun günlük satırları (parti
+> satırları ve bitiş sayımı) kanıt olarak saklanır; saklandıkları yer sözün yanına yazılır.
+
+**Anahtar değişimi.** Dört adım; sırası değişmez:
+
+1. Yeni sürümü (`k2`) bütün kopyalara **ekleyin**. Güncel sürüm aynı kalsın. Kopyaları yeniden başlatın.
+2. Güncel sürüm ayarlarını `k2` yapın ve bütün kopyaları yeniden başlatın. Bu sırada günlükte
+   `Records hold values of an older key and the renewal is off.` uyarısı görünür; beklenen budur.
+3. **Bütün** kopyalar yeni sürümle açıldıktan sonra `RenewalEnabled` ayarını `true` yapın. Arka plan işi eski kayıtları yeniler.
+   Her partinin `Field protection renewed.` satırı koleksiyonu, kayıt sayısını, eski ve yeni sürümü taşır; satırdaki
+   `CorrelationId` o partinin denetim satırındakiyle aynıdır.
+4. Günlükte `The renewal of the field protection is finished. Records of an older key:` satırını bulun. Üç koleksiyonun sayısı da
+   **0** ise `RenewalEnabled` ayarını kapatın ve eski anahtarı ayardan çıkarın. Sayı sıfırdan büyükse eski anahtar kalır: atlanan
+   kaydın kimliği aynı günlüktedir. Kasadaki eski kopyayı silmeyin; o anahtarla alınmış yedek durdukça gerekir.
+
+Eski anahtar erken çıkarılırsa servis açılmaz. Anahtarı geri koymak yeterlidir, veri kaybolmaz.
+
 ---
 
 ## Tamamlananlar

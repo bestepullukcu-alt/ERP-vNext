@@ -490,6 +490,20 @@ globalThis.jQuery = Object.assign((x) => ({ select2: (o) => { if (x && x.id && o
         Assert.Single(gw2.Calls);
     }
 
+    [Theory]
+    [InlineData("en", "11/12/2026 14:05")]                                                          // 11 December, as on the screen
+    [InlineData("fr", "11/12/2026 14:05")]
+    [InlineData("tr", "11.12.2026 14:05")]
+    [InlineData("ru", "11.12.2026 14:05")]
+    public async Task P7_the_export_writes_the_date_day_first(string language, string date)
+    {
+        var (_, c) = Arrange([Read, PreOrdersController.Export],
+            "{\"data\":{\"items\":[{\"id\":\"" + Guid.NewGuid() + "\",\"code\":\"MG-ORD-000001\",\"status\":\"transmitted\",\"priceMode\":\"quantity\",\"lineCount\":2,\"createdAt\":\"2026-12-11T14:05:00Z\"}],\"total\":1}}",
+            acceptLanguage: language);
+        var file = Assert.IsType<FileContentResult>(await c.ExportList("csv", ["code", "createdAt"], null, null, null, null, null, null, null, null, null, null, null, null, null, CancellationToken.None));
+        Assert.Contains(date, Encoding.UTF8.GetString(file.FileContents));
+    }
+
     [Fact]
     public async Task P8_screen_e_has_the_two_copies_and_the_document_endpoint_checks_the_copy_before_the_crm()
     {
@@ -584,7 +598,7 @@ globalThis.jQuery = Object.assign((x) => ({ select2: (o) => { if (x && x.id && o
 
         var reasons = Consts(pricing, "PricingReasonCodes");
         var refusals = Consts(preOrders, "PreOrderErrors");
-        Assert.Equal(12, reasons.Count);
+        Assert.Equal(13, reasons.Count);                                                             // MOD-0156-FU03: + destination.unknown
         Assert.True(refusals.Count >= 38, "the PreOrderErrors constants were not read");
         // W6-WEB-b: the MOD-0156 refusal codes joined the ONE shared source (screen D words them from it too)
         var pricingRefusals = Consts(pricing, "PricingErrors");
@@ -653,6 +667,55 @@ globalThis.jQuery = Object.assign((x) => ({ select2: (o) => { if (x && x.id && o
         Assert.Equal(tr["Rule.Outcome.hard"], JsonSerializer.Deserialize<string>(Run(tr, "tr", "R.outcome('hard')")));
         Assert.Equal(tr["Rule.pre_order_already_decided"], JsonSerializer.Deserialize<string>(Run(tr, "tr", "R.error('pre_order_already_decided')")));
         Assert.Equal(JsonValueKind.Null, JsonDocument.Parse(Run(tr, "tr", "R.error('pre_order_no_such')")).RootElement.ValueKind);
+    }
+
+    /// <summary>MOD-0156-FU03 (AC-36) — the finding about the unknown country (its code read from the CRM's source): never in a limit cell,
+    /// it hides no discount finding of its line, it is worded under "Neden onayımda?", and the two headings above it speak of more than a limit.</summary>
+    [Fact]
+    public void P12b_an_unknown_destination_country_is_no_limit_and_is_worded_under_a_heading_that_covers_it()
+    {
+        var source = File.ReadAllText(Path.Combine(Repo(), "services", "Diten.CrmService", "src", "Diten.CrmService.Application", "Features", "Commercial", "Pricing", "PricingReasonCodes.cs"));
+        var code = Regex.Match(source, @"public const string DestinationUnknown = ""([^""]+)"";").Groups[1].Value;
+        Assert.NotEmpty(code);
+
+        // the heading names the missing information too, in all eight files
+        var missing = new Dictionary<string, string>
+        {
+            [""] = "missing information", ["en"] = "missing information", ["tr"] = "eksik bilgi", ["fr"] = "informations manquantes", ["es"] = "le falta información",
+            ["zh"] = "缺少信息", ["ar"] = "تنقصه معلومات", ["ru"] = "не хватает данных"
+        };
+        foreach (var (language, words) in missing)
+        {
+            Assert.All(new[] { "Why_me_soft", "Need_soft" }, key => Assert.Contains(words, Page(language)[key]));
+        }
+
+        if (RunNode("process.stdout.write('ok')") is null) return;
+        var discount = "{ code: 'discount.soft-exceeded', severity: 'soft', params: { value: '12', limit: '10' } }";
+        var unknown = "{ code: '" + code + "', severity: 'soft', params: {} }";
+        var r = JsonDocument.Parse(RunNode(Ui() + @"
+const both = [" + unknown + ", " + discount + @"];
+process.stdout.write(JSON.stringify({
+  cells: [both, both.slice().reverse(), [both[0]]].map((f) => C.limitCells({ findings: f })),
+  why: C.whyOnMe({ approvalRequirement: { reasons: ['soft-exceeded'] }, lines: [{ lineNo: 1, outcome: 'soft', sku: { name: 'Tutukon' }, findings: both }, { lineNo: 2, outcome: 'ok', findings: [] }] })
+}));")!).RootElement;
+
+        foreach (var cells in r.GetProperty("cells").EnumerateArray().Take(2))
+        {
+            var cell = Assert.Single(cells.EnumerateObject());
+            Assert.Equal(("discount", "10"), (cell.Name, cell.Value.GetProperty("limit").GetString()));
+        }
+
+        Assert.Empty(r.GetProperty("cells")[2].EnumerateObject());
+        var why = Assert.Single(r.GetProperty("why").EnumerateArray());
+        Assert.Equal("Why_me_soft", why.GetProperty("key").GetString());
+        Assert.Equal([code, "discount.soft-exceeded"], Assert.Single(why.GetProperty("lines").EnumerateArray()).GetProperty("findings").EnumerateArray().Select(f => f.GetProperty("code").GetString()!));
+        foreach (var language in Languages)
+        {
+            var words = Rules(language);
+            var shown = JsonSerializer.Deserialize<string>(RunNode("globalThis.L10n = " + JsonSerializer.Serialize(words) + "; globalThis.document = { documentElement: { lang: '" + language
+                + "' }, getElementById: () => null }; const R = require('" + Common("commercial-rules.js", path: true) + "'); process.stdout.write(JSON.stringify(R.reasonText(" + unknown + ", 'soft')));")!);
+            Assert.Equal(words["Rule.Reason." + code], shown);
+        }
     }
 
     // ═══ 5 · quantity mode, send blockers, the page rules (Node) ═════════════════════════════════════════════════

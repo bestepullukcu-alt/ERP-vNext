@@ -43,7 +43,7 @@ public sealed class EmployeeExplicitGrantPermissionSeedTests
     [InlineData("Mod0251AdminGrantKeys")]
     [InlineData("Mod0251ViewerGrantKeys")]
     public void A_seed_role_list_carries_no_explicit_grant_only_key(string list)
-        => Assert.Empty(SeedList(list).Where(ExplicitGrantOnlyPermissions.Keys.Contains));
+        => Assert.DoesNotContain(SeedList(list), key => ExplicitGrantOnlyPermissions.Keys.Contains(key));
 
     [Fact]
     public void The_Admin_seed_list_is_exactly_its_fourteen_keys()

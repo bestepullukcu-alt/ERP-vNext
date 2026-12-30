@@ -2,28 +2,27 @@
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<EmployeeMasterDetail> Localizer
 
-<div class="card backbone-preview-section h-100">
-    <div class="card-header">
-        <h5 class="mb-0">@Localizer["LegalProfile"]</h5>
-    </div>
-    <div class="card-body">
-        <dl class="row mb-0">
-            <dt class="col-sm-5 text-muted">@Localizer["LegalFirstName"]</dt>
-            <dd class="col-sm-7" data-field="legalFirstName"></dd>
-            <dt class="col-sm-5 text-muted">@Localizer["LegalMiddleName"]</dt>
-            <dd class="col-sm-7" data-field="legalMiddleName"></dd>
-            <dt class="col-sm-5 text-muted">@Localizer["LegalLastName"]</dt>
-            <dd class="col-sm-7" data-field="legalLastName"></dd>
-            <dt class="col-sm-5 text-muted">@Localizer["PreferredName"]</dt>
-            <dd class="col-sm-7" data-field="preferredName"></dd>
-            <dt class="col-sm-5 text-muted">@Localizer["NationalityCode"]</dt>
-            <dd class="col-sm-7" data-field="nationalityCode"></dd>
-            <dt class="col-sm-5 text-muted">@Localizer["WorkEmail"]</dt>
-            <dd class="col-sm-7 text-break" data-field="workEmail"></dd>
-            <dt class="col-sm-5 text-muted">@Localizer["SensitiveFields"]</dt>
-            <dd class="col-sm-7" data-field="sensitiveFieldsMasked"></dd>
-            <dt class="col-sm-5 text-muted">@Localizer["GovernmentIdentifier"]</dt>
-            <dd class="col-sm-7" data-field="governmentIdentifierPresent"></dd>
-        </dl>
-    </div>
-</div>
+<dl class="row mb-0">
+    <dt class="col-sm-4 text-muted">@Localizer["LegalEntity"]</dt>
+    <dd class="col-sm-8 text-break" data-field="legalEntity"></dd>
+    <dt class="col-sm-4 text-muted">@Localizer["StartDate"]</dt>
+    <dd class="col-sm-8" data-field="startDate"></dd>
+    <dt class="col-sm-4 text-muted">@Localizer["WorkerType"]</dt>
+    <dd class="col-sm-8" data-field="workerType"></dd>
+    <dt class="col-sm-4 text-muted">@Localizer["FirstName"]</dt>
+    <dd class="col-sm-8 text-break" data-field="firstName"></dd>
+    <dt class="col-sm-4 text-muted">@Localizer["MiddleName"]</dt>
+    <dd class="col-sm-8 text-break" data-field="middleName"></dd>
+    <dt class="col-sm-4 text-muted">@Localizer["LastName"]</dt>
+    <dd class="col-sm-8 text-break" data-field="lastName"></dd>
+    <dt class="col-sm-4 text-muted">@Localizer["DateOfBirth"]</dt>
+    <dd class="col-sm-8" data-field="dateOfBirth"></dd>
+    <dt class="col-sm-4 text-muted">@Localizer["WorkEmail"]</dt>
+    <dd class="col-sm-8 text-break" data-field="workEmail"></dd>
+    <dt class="col-sm-4 text-muted">@Localizer["OrganizationUnit"]</dt>
+    <dd class="col-sm-8 text-break" data-field="organizationUnit"></dd>
+    <dt class="col-sm-4 text-muted">@Localizer["Position"]</dt>
+    <dd class="col-sm-8 text-break" data-field="position"></dd>
+    <dt class="col-sm-4 text-muted">@Localizer["Manager"]</dt>
+    <dd class="col-sm-8 text-break" data-field="manager"></dd>
+</dl>

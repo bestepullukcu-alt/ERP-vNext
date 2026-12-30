@@ -85,6 +85,12 @@
   <data name="Rule.Reason.discount.not-allowed-quantity-mode" xml:space="preserve">
     <value>aucune liste de prix en vigueur, aucune remise ne peut être saisie</value>
   </data>
+  <data name="Rule.destination.unknown" xml:space="preserve">
+    <value>Validation du responsable requise : le pays de la pharmacie est inconnu, la règle propre à ce pays n'a pas pu être vérifiée</value>
+  </data>
+  <data name="Rule.Reason.destination.unknown" xml:space="preserve">
+    <value>le pays de la pharmacie est inconnu, la règle propre à ce pays n'a pas pu être vérifiée</value>
+  </data>
   <data name="Rule.pre_order_request_invalid" xml:space="preserve">
     <value>La demande n'est pas valide.</value>
   </data>

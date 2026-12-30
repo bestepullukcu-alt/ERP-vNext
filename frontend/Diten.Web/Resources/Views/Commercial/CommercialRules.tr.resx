@@ -85,6 +85,12 @@
   <data name="Rule.Reason.discount.not-allowed-quantity-mode" xml:space="preserve">
     <value>yürürlükte fiyat listesi yok, iskonto girilemez</value>
   </data>
+  <data name="Rule.destination.unknown" xml:space="preserve">
+    <value>Yönetici onayı gerekir: eczanenin ülkesi bilinmiyor, ülkeye özel kural denetlenemedi</value>
+  </data>
+  <data name="Rule.Reason.destination.unknown" xml:space="preserve">
+    <value>eczanenin ülkesi bilinmiyor, ülkeye özel kural denetlenemedi</value>
+  </data>
   <data name="Rule.pre_order_request_invalid" xml:space="preserve">
     <value>İstek geçerli değil.</value>
   </data>

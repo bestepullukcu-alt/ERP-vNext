@@ -241,7 +241,7 @@ public sealed class PreOrderDocumentRenderer : IPreOrderDocumentRenderer
         {
             InTheModelsLanguage = SupportedLanguages.Contains(language);
             Language = InTheModelsLanguage ? language : "en";
-            Culture = CultureInfo.GetCultureInfo(InTheModelsLanguage ? language : "en-GB"); // day first, as the reader expects
+            Culture = CultureInfo.GetCultureInfo(Language == "en" ? "en-GB" : Language); // day first: "en" alone writes the month first
         }
 
         public bool InTheModelsLanguage { get; }

@@ -85,6 +85,12 @@
   <data name="Rule.Reason.discount.not-allowed-quantity-mode" xml:space="preserve">
     <value>no price list is in force, a discount cannot be entered</value>
   </data>
+  <data name="Rule.destination.unknown" xml:space="preserve">
+    <value>Manager approval needed: the pharmacy's country is unknown, the country-specific rule could not be checked</value>
+  </data>
+  <data name="Rule.Reason.destination.unknown" xml:space="preserve">
+    <value>the pharmacy's country is unknown, the country-specific rule could not be checked</value>
+  </data>
   <data name="Rule.pre_order_request_invalid" xml:space="preserve">
     <value>The request is not valid.</value>
   </data>

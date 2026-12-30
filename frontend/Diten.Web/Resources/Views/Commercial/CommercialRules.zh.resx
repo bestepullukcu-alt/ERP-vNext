@@ -85,6 +85,12 @@
   <data name="Rule.Reason.discount.not-allowed-quantity-mode" xml:space="preserve">
     <value>没有生效的价目表，不能输入折扣</value>
   </data>
+  <data name="Rule.destination.unknown" xml:space="preserve">
+    <value>需要经理审批：药房所在国家/地区未知，无法核对该国家/地区的专用规则</value>
+  </data>
+  <data name="Rule.Reason.destination.unknown" xml:space="preserve">
+    <value>药房所在国家/地区未知，无法核对该国家/地区的专用规则</value>
+  </data>
   <data name="Rule.pre_order_request_invalid" xml:space="preserve">
     <value>请求无效。</value>
   </data>

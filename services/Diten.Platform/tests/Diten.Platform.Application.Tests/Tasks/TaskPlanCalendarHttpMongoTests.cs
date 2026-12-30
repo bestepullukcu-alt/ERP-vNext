@@ -23,11 +23,14 @@ using Diten.Platform.Application.Features.WorkAggregation.Services;
 using Diten.Platform.Application.Features.WorkingCalendar.Provider;
 using Diten.Platform.Application.Features.WorkingHours;
 using Diten.Platform.Application.Tests.Persistence;
+using Diten.Platform.Application.Tests.TimeEntry;
 using Diten.Platform.Common.Authorization;
 using Diten.Platform.Common.Tenancy;
 using Diten.Platform.Domain.Entities;
 using Diten.Platform.Domain.Entities.Meetings;
+using Diten.Platform.Domain.Entities.Organization;
 using Diten.Platform.Domain.Entities.Tasks;
+using Diten.Platform.Domain.Entities.TimeEntry;
 using Diten.Platform.Domain.Enums.Meetings;
 using Diten.Platform.Domain.Enums.Tasks;
 using Diten.Platform.Domain.Repositories;
@@ -42,6 +45,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
@@ -859,6 +863,345 @@ public sealed class TaskPlanCalendarHttpMongoTests : IClassFixture<PlanCalendarM
         Assert.Equal(Local(Monday, 10, 0), window.GetProperty("startAt").GetDateTimeOffset());
     }
 
+    // ── MOD-0024 §23 (D2) — the person's company decides the zone ───────────────────────────────────────────────
+
+    private const string Madrid = "Europe/Madrid";
+
+    /// <summary>The five things the zone is read from. "tenant" is a REAL read failure (a value the row cannot be read
+    /// with); the other four are stores that throw.</summary>
+    public enum FailingRead
+    {
+        Tenant,
+        Seats,
+        Positions,
+        Units,
+        Settings
+    }
+
+    /// <summary>
+    /// The holder has the whole chain (seat → position → unit → legal entity); the requester has a seat whose position is
+    /// gone; the colleague has no seat; <see cref="Guid.Empty"/> is the question about the tenant itself.
+    /// </summary>
+    private sealed class Org
+    {
+        public Guid LegalEntity { get; } = Guid.NewGuid();
+        public Guid Unit { get; } = Guid.NewGuid();
+        private Guid PositionId { get; } = Guid.NewGuid();
+
+        public FakePositionAssignmentRepository Seats => new(Seat(Holder, PositionId), Seat(Requester, Guid.NewGuid()));
+
+        public FakePositionRepository Positions => new(new Position
+        {
+            Id = PositionId, TenantId = TaskTestData.Tenant, Code = "P-D2", Name = "Seat", OrganizationUnitId = Unit
+        });
+
+        public FakeOrganizationUnitRepository Units => new(new OrganizationUnit
+        {
+            Id = Unit, TenantId = TaskTestData.Tenant, Code = "U-D2", Name = "Madrid office", LegalEntityId = LegalEntity
+        });
+
+        private static PositionAssignment Seat(Guid user, Guid position) => new()
+        {
+            TenantId = TaskTestData.Tenant,
+            UserId = user,
+            PositionId = position,
+            EffectiveFrom = new DateTimeOffset(2020, 1, 1, 0, 0, 0, TimeSpan.Zero),
+            AssignmentType = AssignmentType.Primary
+        };
+    }
+
+    private Task SeedCompanyZoneAsync(Guid legalEntity, string? zone, Guid? tenant = null)
+        => _fixture.Database.GetCollection<LegalEntityTimeSetting>(PlatformCollections.TimeEntryLegalEntitySettings)
+            .InsertOneAsync(new LegalEntityTimeSetting
+            {
+                TenantId = tenant ?? _tenant, LegalEntityId = legalEntity, TimeZoneId = zone
+            });
+
+    private Host CompanyHost(Org org, CapturedLogs? logs = null)
+        => new(_fixture.DbContext, org.Seats, org.Positions, org.Units, logs: logs);
+
+    private async Task<T> InTenantAsync<T>(Host host, Guid tenant, Func<IWorkingHoursProvider, Task<T>> ask)
+    {
+        using var scope = host.Services.CreateScope();
+        scope.ServiceProvider.GetRequiredService<ITenantContext>().SetTenant(tenant);
+        return await ask(scope.ServiceProvider.GetRequiredService<IWorkingHoursProvider>());
+    }
+
+    /// <summary>One path's answers, and the distinct calendar scopes THAT path asked about, in first-asked order.</summary>
+    private sealed record Path(Dictionary<Guid, WorkingHoursResult> Answers, List<WorkingCalendarScope> Scopes);
+
+    /// <summary>Monday's answer for each person, one question each; then the same people asked in ONE question.</summary>
+    private async Task<(Path Single, Path Batched)> AskBothWaysAsync(Host host, params Guid[] people)
+    {
+        host.Calendar.Asked.Clear();
+        var single = new Dictionary<Guid, WorkingHoursResult>();
+        foreach (var person in people)
+        {
+            single[person] = await InTenantAsync(host, _tenant, p => p.GetWorkingWindowsAsync(person, Monday, Monday));
+        }
+
+        var singleScopes = host.Calendar.Asked.Distinct().ToList();
+        host.Calendar.Asked.Clear();
+        var many = await InTenantAsync(host, _tenant, p => p.GetWorkingWindowsForManyAsync(
+            people.Select(person => new WorkingHoursRequest(person, Monday, Monday)).ToList()));
+        var batched = people.ToDictionary(person => person, person => many[new WorkingHoursRequest(person, Monday, Monday)]);
+        return (new Path(single, singleScopes), new Path(batched, host.Calendar.Asked.Distinct().ToList()));
+    }
+
+    private static void AssertZone(WorkingHoursResult result, string zone, CompanyTimeZoneSource source)
+    {
+        Assert.Equal(source, result.ZoneSource);
+        Assert.Equal(zone, result.TimeZoneId);
+    }
+
+    [Theory]
+    [InlineData(FailingRead.Tenant)]
+    [InlineData(FailingRead.Seats)]
+    [InlineData(FailingRead.Positions)]
+    [InlineData(FailingRead.Units)]
+    [InlineData(FailingRead.Settings)]
+    public async Task D2_6_a_failed_read_is_unreadable_for_exactly_the_people_that_read_is_for(FailingRead read)
+    {
+        var org = new Org();
+        await SeedCompanyZoneAsync(org.LegalEntity, Madrid);
+        var logs = new CapturedLogs();
+        using var host = new Host(
+            _fixture.DbContext,
+            read == FailingRead.Seats ? new ThrowingSeats() : org.Seats,
+            read == FailingRead.Positions ? new ThrowingPositions() : org.Positions,
+            read == FailingRead.Units ? new ThrowingUnits() : org.Units,
+            read == FailingRead.Settings ? new ThrowingSettings() : null,
+            logs);
+        if (read == FailingRead.Tenant)
+        {
+            // A number where the row holds a text: the next read of this tenant throws in the driver.
+            await _fixture.Database.GetCollection<BsonDocument>(PlatformCollections.Tenants).UpdateOneAsync(
+                Builders<BsonDocument>.Filter.Eq("_id", new BsonBinaryData(_tenant, GuidRepresentation.Standard)),
+                Builders<BsonDocument>.Update.Set(nameof(Tenant.DefaultTimezone), 5));
+        }
+
+        // No exception reaches the caller, on either path.
+        var (single, batched) = await AskBothWaysAsync(host, Holder, Requester, Colleague, Guid.Empty);
+
+        // Who the failed read is asked for (pack §23): the tenant is everybody's; the seats everybody's but the tenant
+        // question's; the position a seated person's; the unit a positioned person's; the setting a company's.
+        var unreadable = read switch
+        {
+            FailingRead.Tenant => new[] { Holder, Requester, Colleague, Guid.Empty },
+            FailingRead.Seats => [Holder, Requester, Colleague],
+            FailingRead.Positions => [Holder, Requester],
+            _ => [Holder]
+        };
+
+        foreach (var path in new[] { single, batched })
+        {
+            foreach (var (person, result) in path.Answers)
+            {
+                if (unreadable.Contains(person))
+                {
+                    // The zone is still filled — the tenant's, or UTC when the tenant itself could not be read.
+                    AssertZone(result, read == FailingRead.Tenant ? "UTC" : "Europe/Istanbul", CompanyTimeZoneSource.Unreadable);
+                }
+                else
+                {
+                    AssertZone(result, "Europe/Istanbul", CompanyTimeZoneSource.TenantSetting);
+                }
+
+                Assert.Single(result.Days);
+            }
+        }
+
+        // The calendar's scope: unchanged by the new rule. A failed org-chart read leaves the country only; a failed
+        // setting read keeps the person's unit and company; an unreadable tenant has no country, so no scope at all.
+        // Measured for each path on its own, so one path cannot cover for the other.
+        WorkingCalendarScope[] expectedScopes = read switch
+        {
+            FailingRead.Tenant => [],
+            FailingRead.Settings => [new("TR", org.Unit, org.LegalEntity), new("TR")],
+            _ => [new("TR")]
+        };
+        Assert.Equal(expectedScopes, single.Scopes);
+        Assert.Equal(expectedScopes, batched.Scopes);
+        if (read == FailingRead.Tenant)
+        {
+            Assert.All(single.Answers.Values.Concat(batched.Answers.Values),
+                result => Assert.True(Assert.Single(result.Days).CalendarUnresolved));
+        }
+
+        if (read == FailingRead.Settings)
+        {
+            var line = logs.Starting("Working hours: the time setting of legal entity").First();
+            Assert.Equal(LogLevel.Error, line.Level);
+            Assert.Equal(org.LegalEntity, line.Values["LegalEntityId"]);
+            Assert.Equal(_tenant, line.Values["TenantId"]);
+        }
+    }
+
+    [Theory]
+    [InlineData("Mars/Olympus")]
+    [InlineData("Turkey Standard Time")]
+    [InlineData("europe/madrid")]
+    [InlineData(" Europe/Madrid")]
+    public async Task D2_6_a_written_company_zone_the_server_does_not_know_is_unreadable(string written)
+    {
+        var org = new Org();
+        await SeedCompanyZoneAsync(org.LegalEntity, written);
+        var logs = new CapturedLogs();
+        using var host = CompanyHost(org, logs);
+
+        var (single, batched) = await AskBothWaysAsync(host, Holder, Colleague);
+
+        foreach (var path in new[] { single, batched })
+        {
+            AssertZone(path.Answers[Holder], "Europe/Istanbul", CompanyTimeZoneSource.Unreadable);
+            AssertZone(path.Answers[Colleague], "Europe/Istanbul", CompanyTimeZoneSource.TenantSetting);
+            Assert.Single(path.Answers[Holder].Days);
+            Assert.Equal([new WorkingCalendarScope("TR", org.Unit, org.LegalEntity), new WorkingCalendarScope("TR")], path.Scopes);
+        }
+
+        var line = logs.Starting("Working hours: legal entity").First();
+        Assert.Equal(LogLevel.Error, line.Level);
+        Assert.Equal(org.LegalEntity, line.Values["LegalEntityId"]);
+        Assert.Equal(_tenant, line.Values["TenantId"]);
+    }
+
+    [Fact]
+    public async Task D2_4_a_tenant_with_no_country_still_takes_the_company_zone()
+    {
+        var org = new Org();
+        await SeedCompanyZoneAsync(org.LegalEntity, Madrid);
+        await _fixture.Database.GetCollection<Tenant>(PlatformCollections.Tenants)
+            .UpdateOneAsync(t => t.Id == _tenant, Builders<Tenant>.Update.Set(t => t.Country, ""));
+        using var host = CompanyHost(org);
+
+        var (single, batched) = await AskBothWaysAsync(host, Holder);
+
+        foreach (var result in new[] { single.Answers[Holder], batched.Answers[Holder] })
+        {
+            AssertZone(result, Madrid, CompanyTimeZoneSource.LegalEntity);
+            Assert.True(Assert.Single(result.Days).CalendarUnresolved);       // the calendar's scope is as before: none
+        }
+
+        Assert.Empty(single.Scopes);
+        Assert.Empty(batched.Scopes);
+    }
+
+    [Fact]
+    public async Task D2_4_a_tenant_row_that_is_simply_absent_still_asks_the_company()
+    {
+        var org = new Org();
+        var unknownTenant = Guid.NewGuid();
+        await SeedCompanyZoneAsync(org.LegalEntity, Madrid, unknownTenant);
+        using var host = CompanyHost(org);
+
+        var result = await InTenantAsync(host, unknownTenant, p => p.GetWorkingWindowsAsync(Holder, Monday, Monday));
+        var nobody = await InTenantAsync(host, unknownTenant, p => p.GetWorkingWindowsAsync(Colleague, Monday, Monday));
+
+        // The same absent row, asked in one question for both.
+        var many = await InTenantAsync(host, unknownTenant, p => p.GetWorkingWindowsForManyAsync(
+            [new WorkingHoursRequest(Holder, Monday, Monday), new WorkingHoursRequest(Colleague, Monday, Monday)]));
+
+        foreach (var (holder, colleague) in new[]
+                 {
+                     (result, nobody),
+                     (many[new WorkingHoursRequest(Holder, Monday, Monday)], many[new WorkingHoursRequest(Colleague, Monday, Monday)])
+                 })
+        {
+            AssertZone(holder, Madrid, CompanyTimeZoneSource.LegalEntity);
+            AssertZone(colleague, "UTC", CompanyTimeZoneSource.UtcFallback);
+            var day = Assert.Single(holder.Days);
+            Assert.Empty(day.Windows);
+            Assert.Equal(0, day.TargetMinutes);
+        }
+    }
+
+    [Fact]
+    public async Task D2_7_an_unreadable_company_zone_is_503_on_the_calendar_feed()
+    {
+        var org = new Org();
+        await SeedCompanyZoneAsync(org.LegalEntity, "Mars/Olympus");
+        using var host = CompanyHost(org);
+
+        var (status, body) = await host.GetAsync(
+            "/api/v1/work/calendar?from=2026-10-05&to=2026-10-05", host.Token(Holder, _tenant, TaskPermissions.Read));
+
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, status);
+        Assert.Null(ReasonCode(body));
+    }
+
+    [Fact]
+    public async Task D2_7_a_block_plan_on_an_unreadable_company_zone_is_503_and_writes_nothing()
+    {
+        var org = new Org();
+        await SeedCompanyZoneAsync(org.LegalEntity, "Mars/Olympus");
+        using var host = CompanyHost(org);
+        var token = host.Token(Holder, _tenant, TaskPermissions.Update, TaskPermissions.Read);
+        var task = await SeedAsync(Holder);
+        var before = await RawAsync(task.Id);
+
+        var (status, body) = await host.PostJsonAsync($"/api/v1/tasks/{task.Id}/plan", token,
+            new { expectedVersion = task.Version, plannedStartAt = Local(Monday, 9, 0), durationMinutes = 30 });
+
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, status);
+        Assert.Null(ReasonCode(body));
+        Assert.Equal(before, await RawAsync(task.Id));
+
+        // The refusals before it keep their place: who does not hold the task is told 403, not 503 …
+        var (other, _) = await host.PostJsonAsync($"/api/v1/tasks/{task.Id}/plan",
+            host.Token(Requester, _tenant, TaskPermissions.Update, TaskPermissions.Read),
+            new { expectedVersion = task.Version, plannedStartAt = Local(Monday, 9, 0) });
+        Assert.Equal(HttpStatusCode.Forbidden, other);
+
+        // … and a DAY plan reads no zone at all.
+        var (day, _) = await host.PostJsonAsync($"/api/v1/tasks/{task.Id}/plan", token,
+            new { expectedVersion = task.Version, plannedDate = new DateTimeOffset(2026, 10, 6, 0, 0, 0, TimeSpan.Zero) });
+        Assert.Equal(HttpStatusCode.OK, day);
+    }
+
+    [Fact]
+    public async Task D2_8_a_Madrid_holders_window_and_plan_day_are_Madrids_and_an_old_plan_is_not_rewritten()
+    {
+        var org = new Org();
+        // An OLD block, written while the tenant's zone (Istanbul) decided: 00:30 on Tuesday there.
+        var old = await SeedAsync(Holder, title: "Eski plan");
+        var (seeded, _) = await PlanBlockAsync(old, new DateTimeOffset(2026, 10, 5, 21, 30, 0, TimeSpan.Zero), 30);
+        Assert.Equal(HttpStatusCode.OK, seeded);
+        var oldBefore = await RawAsync(old.Id);
+
+        await SeedCompanyZoneAsync(org.LegalEntity, Madrid);
+        using var host = CompanyHost(org);
+        var token = host.Token(Holder, _tenant, TaskPermissions.Update, TaskPermissions.Read);
+
+        // 06:30Z is 08:30 in Madrid (outside 09:00–18:00) and 09:30 in Istanbul (inside).
+        var early = await SeedAsync(Holder, title: "Erken");
+        var (status, body) = await host.PostJsonAsync($"/api/v1/tasks/{early.Id}/plan", token,
+            new { expectedVersion = early.Version, plannedStartAt = new DateTimeOffset(2026, 10, 7, 6, 30, 0, TimeSpan.Zero), durationMinutes = 30 });
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Contains(Warnings(body), w => w.Code == TaskPlanWarningCodes.OutsideWorkingHours);
+
+        // 21:30Z on Thursday is 23:30 THURSDAY in Madrid and already Friday in Istanbul.
+        var late = await SeedAsync(Holder, title: "Geç");
+        var (lateStatus, _) = await host.PostJsonAsync($"/api/v1/tasks/{late.Id}/plan", token,
+            new { expectedVersion = late.Version, plannedStartAt = new DateTimeOffset(2026, 10, 8, 21, 30, 0, TimeSpan.Zero), durationMinutes = 30 });
+        Assert.Equal(HttpStatusCode.OK, lateStatus);
+        var planned = (await StoredAsync(late.Id)).PlannedDate!.Value;
+        Assert.Equal(new DateOnly(2026, 10, 8), DateOnly.FromDateTime(planned.DateTime));
+        Assert.Equal(TimeSpan.FromHours(2), planned.Offset);
+
+        var (feedStatus, feed) = await host.GetAsync("/api/v1/work/calendar?from=2026-10-05&to=2026-10-09", token);
+        Assert.Equal(HttpStatusCode.OK, feedStatus);
+        var data = Data(feed);
+        Assert.Equal(Madrid, data.GetProperty("timeZoneId").GetString());
+        var window = Assert.Single(data.GetProperty("days")[0].GetProperty("windows").EnumerateArray());
+        Assert.Equal(new DateTimeOffset(2026, 10, 5, 7, 0, 0, TimeSpan.Zero), window.GetProperty("startAt").GetDateTimeOffset());
+        Assert.Equal(new DateTimeOffset(2026, 10, 5, 16, 0, 0, TimeSpan.Zero), window.GetProperty("endAt").GetDateTimeOffset());
+
+        // The old plan: read, listed on the day it was written for, and not rewritten.
+        var listed = data.GetProperty("tasks").EnumerateArray().Single(t => t.GetProperty("taskId").GetString() == old.Id.ToString());
+        Assert.Equal("2026-10-06", listed.GetProperty("plannedDate").GetString());
+        Assert.Equal(oldBefore, await RawAsync(old.Id));
+    }
+
     // ── helpers ──────────────────────────────────────────────────────────────
 
     /// <summary>A local Istanbul wall-clock time on <paramref name="day"/>, as a UTC instant.</summary>
@@ -998,8 +1341,12 @@ public sealed class TaskPlanCalendarHttpMongoTests : IClassFixture<PlanCalendarM
     /// <summary>Closes weekends and one named holiday; every other day is a working day. Resolved throughout.</summary>
     private sealed class StubWorkingCalendar : IWorkingCalendarProvider
     {
+        /// <summary>Every scope the working calendar was asked about, in order.</summary>
+        public List<WorkingCalendarScope> Asked { get; } = [];
+
         public Task<WorkingDayResult> IsWorkingDayAsync(DateOnly date, WorkingCalendarScope scope, CancellationToken ct = default)
         {
+            Asked.Add(scope);
             var holiday = date == Holiday
                 ? new HolidayInfo(Guid.NewGuid(), "CUMHURIYET", HolidayName, date, date, "PublicHoliday", false, false)
                 : null;
@@ -1030,14 +1377,32 @@ public sealed class TaskPlanCalendarHttpMongoTests : IClassFixture<PlanCalendarM
 
         private readonly TestServer _server;
 
-        public Host(IPlatformDbContext db)
+        public StubWorkingCalendar Calendar { get; } = new();
+
+        public IServiceProvider Services => _server.Services;
+
+        /// <param name="seats">§23 — the org chart and the company settings a test hands in; with none, nobody has a
+        /// seat and everybody is in the tenant's zone, as before.</param>
+        public Host(
+            IPlatformDbContext db,
+            ITaskSeatDirectory? seats = null,
+            IPositionRepository? positions = null,
+            IOrganizationUnitRepository? units = null,
+            ILegalEntityTimeSettingRepository? settings = null,
+            ILoggerProvider? logs = null)
         {
             var builder = new WebHostBuilder()
                 .UseEnvironment("Test")
                 .ConfigureServices(services =>
                 {
                     services.AddRouting();
-                    services.AddLogging();
+                    services.AddLogging(logging =>
+                    {
+                        if (logs is not null)
+                        {
+                            logging.AddProvider(logs);
+                        }
+                    });
                     services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                         .AddJwtBearer(options =>
                         {
@@ -1085,11 +1450,16 @@ public sealed class TaskPlanCalendarHttpMongoTests : IClassFixture<PlanCalendarM
                     services.AddScoped<IWorkingHoursProvider>(sp => new WorkingHoursProvider(
                         sp.GetRequiredService<ITenantRegistryRepository>(),
                         sp.GetRequiredService<ITenantContext>(),
-                        new FakePositionAssignmentRepository(),
-                        new FakePositionRepository(),
-                        new FakeOrganizationUnitRepository(),
-                        new StubWorkingCalendar(),
-                        Array.Empty<IWorkingHoursRing>()));
+                        seats ?? new FakePositionAssignmentRepository(),
+                        positions ?? new FakePositionRepository(),
+                        units ?? new FakeOrganizationUnitRepository(),
+                        Calendar,
+                        Array.Empty<IWorkingHoursRing>(),
+                        settings ?? new LegalEntityTimeSettingRepository(db, sp.GetRequiredService<ITenantContext>()),
+                        sp.GetRequiredService<ILogger<WorkingHoursProvider>>(),
+                        // As production registers it, one repository answers both; a fake that is only the first
+                        // keeps the unit-by-unit read.
+                        units as IOrganizationReportingGraphRepository));
 
                     services.AddScoped<IEnumerable<IWorkItemProvider>>(sp => new IWorkItemProvider[]
                     {
@@ -1175,6 +1545,59 @@ public sealed class TaskPlanCalendarHttpMongoTests : IClassFixture<PlanCalendarM
             => PostJsonAsync($"/api/v1/work-items/{itemId}/actions/{actionCode}", bearer, new { providerCode = "tasks", payload });
 
         public void Dispose() => _server.Dispose();
+    }
+
+    // ── §23 (D2-6) — stores that fail, on every member either path calls ────────────────────────────────────────
+
+    private static InvalidOperationException Down() => new("test: the store is down");
+
+    private sealed class ThrowingSeats : ITaskSeatDirectory
+    {
+        public Task<IReadOnlyList<PositionAssignment>> ActiveAsync(CancellationToken ct) => throw Down();
+        public Task<IReadOnlyList<PositionAssignment>> ActiveForUserAsync(Guid userId, CancellationToken ct) => throw Down();
+        public Task<IReadOnlyList<Guid>> PositionIdsForUserAsync(Guid userId, CancellationToken ct) => throw Down();
+        public Task<bool> HoldsAnyAsync(Guid userId, IReadOnlySet<Guid> positionIds, CancellationToken ct) => throw Down();
+        public Task<IReadOnlyList<Guid>> HoldersOfAsync(IReadOnlySet<Guid> positionIds, CancellationToken ct) => throw Down();
+        public Task<IReadOnlySet<Guid>> EverAssignedUserIdsAsync(CancellationToken ct) => throw Down();
+        public Task<IReadOnlyDictionary<Guid, PrimarySeat>> PrimarySeatsAsync(IReadOnlyCollection<Guid> userIds, CancellationToken ct)
+            => throw Down();
+    }
+
+    private sealed class ThrowingPositions : IPositionRepository
+    {
+        public Task<Position?> GetByIdAsync(Guid id, CancellationToken ct = default) => throw Down();
+        public Task<IReadOnlyList<Position>> GetByIdsAsync(IReadOnlyCollection<Guid> ids, CancellationToken ct = default) => throw Down();
+        public Task<IReadOnlyList<Position>> GetAllAsync(CancellationToken ct = default) => throw Down();
+        public Task<Position> CreateAsync(Position position, CancellationToken ct = default) => throw Down();
+        public Task<bool> ExistsByCodeAsync(string code, Guid? excludeId = null, CancellationToken ct = default) => throw Down();
+        public Task UpdateAsync(Position position, CancellationToken ct = default) => throw Down();
+        public Task DeleteAsync(Guid id, CancellationToken ct = default) => throw Down();
+    }
+
+    private sealed class ThrowingUnits : IOrganizationUnitRepository, IOrganizationReportingGraphRepository
+    {
+        public Task<OrganizationUnit?> GetByIdAsync(Guid id, CancellationToken ct = default) => throw Down();
+        public Task<IReadOnlyList<OrganizationUnit>> GetByIdsAsync(IReadOnlyCollection<Guid> ids, CancellationToken ct = default)
+            => throw Down();
+        public Task<IReadOnlyList<OrganizationUnit>> GetAllAsync(CancellationToken ct = default) => throw Down();
+        public Task<OrganizationUnit> CreateAsync(OrganizationUnit organizationUnit, CancellationToken ct = default) => throw Down();
+        public Task<bool> ExistsByCodeAsync(string code, Guid? excludeId = null, CancellationToken ct = default) => throw Down();
+        public Task UpdateAsync(OrganizationUnit organizationUnit, CancellationToken ct = default) => throw Down();
+        public Task DeleteAsync(Guid id, CancellationToken ct = default) => throw Down();
+        public Task<long> ReadStructureTokenAsync(CancellationToken ct = default) => throw Down();
+        public Task<bool> TryAdvanceStructureTokenAndUpdateAsync(
+            long expectedToken, OrganizationUnit unit, CancellationToken ct = default) => throw Down();
+    }
+
+    private sealed class ThrowingSettings : ILegalEntityTimeSettingRepository
+    {
+        public Task<LegalEntityTimeSetting?> GetByLegalEntityIdAsync(Guid legalEntityId, CancellationToken ct = default) => throw Down();
+        public Task<IReadOnlyList<LegalEntityTimeSetting>> ListByLegalEntityIdsAsync(
+            IReadOnlyCollection<Guid> legalEntityIds, CancellationToken ct = default) => throw Down();
+        public Task<IReadOnlyList<LegalEntityTimeSetting>> ListAsync(CancellationToken ct = default) => throw Down();
+        public Task<bool> AnyTimerEnabledAsync(CancellationToken ct = default) => throw Down();
+        public Task<bool> TryCreateAsync(LegalEntityTimeSetting setting, CancellationToken ct = default) => throw Down();
+        public Task<bool> UpdateAsync(LegalEntityTimeSetting setting, int expectedVersion, CancellationToken ct = default) => throw Down();
     }
 
     /// <summary>Routes each request this flow sends to its REAL handler, built over the request's own services.</summary>

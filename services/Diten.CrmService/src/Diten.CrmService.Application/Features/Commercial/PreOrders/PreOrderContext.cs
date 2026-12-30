@@ -1,6 +1,7 @@
 using System.Globalization;
 using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
+using Diten.CrmService.Application.Features.Account.Visibility;
 using Diten.CrmService.Application.Features.Commercial.Pricing.Contracts;
 using Diten.CrmService.Application.Features.VisitEvidence;
 using Diten.CrmService.Application.Features.VisitEvidenceFlags;
@@ -192,6 +193,20 @@ public sealed class PreOrderContext
 }
 
 /// <summary>
+/// MOD-0156-FU03 §4.3 — where the goods of an order go: the pharmacy's country. The ONE reading of it, for the preview and the
+/// submission. <see cref="None"/> = no pharmacy was given, which is not an unknown country.
+/// </summary>
+public sealed record PreOrderDestination(string? CountryCode, bool Unknown)
+{
+    public static readonly PreOrderDestination None = new(null, false);
+
+    /// <summary>From the country the pharmacy's account carries; the measure of the rep's countries (<see cref="PreOrderCountryRule"/>):
+    /// "Az" or a blank one is unknown.</summary>
+    public static PreOrderDestination Of(string? storedCountry)
+        => CountryCodes.IsCanonicalStored(storedCountry) ? new(CountryCodes.Normalize(storedCountry), false) : new(null, true);
+}
+
+/// <summary>
 /// The MOD-0156 bridge (§4.2): the SAME <see cref="IPricingEvaluator"/> call for the preview and the submission, its result
 /// copied onto the lines. MOD-0168 does not compute a price, a VAT, a free box, a ratio or a discount (AC-PRICE-2).
 /// </summary>
@@ -213,11 +228,11 @@ public sealed class PreOrderPricing
         => _resolver.ResolveAsync(tenantId, seller.Id, seller.CountryCode, today, tier, Array.Empty<Guid>(), ct);
 
     public Task<EvaluationResult> EvaluateAsync(Guid tenantId, Guid legalEntityId, string countryCode, DateOnly today, string tier,
-        IReadOnlyList<PreOrderLine> lines, CancellationToken ct)
+        IReadOnlyList<PreOrderLine> lines, PreOrderDestination destination, CancellationToken ct)
         => _evaluator.EvaluateAsync(new EvaluationRequest(tenantId, legalEntityId, countryCode, today, tier,
             null, // §20.3 AÇIK-5: the first release has no pharmacy segment
             lines.Select(l => new EvaluationLine(l.LineNo, l.SkuId, l.Quantity, l.Mf is { } mf ? new MfInput(mf.Buy, mf.Free) : null, l.DiscountPct))
-                .ToList()), ct);
+                .ToList(), destination.CountryCode, DestinationUnknown: destination.Unknown), ct);
 
     /// <summary>The evaluated numbers onto the order's lines + totals (copied, never recomputed).</summary>
     public static void Apply(PreOrder order, EvaluationResult result)

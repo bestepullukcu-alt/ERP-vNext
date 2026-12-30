@@ -122,3 +122,40 @@ empty skeleton — the real values live only in the untracked `appsettings.Devel
 outgoing secret and `PreviousValidUntilUtc` to a future instant — the authenticator accepts the `ActiveSecret` OR a
 `PreviousSecret` still inside that window — then roll MDM's `ModuleRegistrationCredentialSecret` (and Platform's
 `ActiveSecret`) to the new value before the window closes. `IsRevoked: true` hard-disables the credential immediately.
+
+## Employee field protection keys (HCM)
+
+HCM stores the date of birth, the personal e-mail and the phone of an employee encrypted, and it has **no** built-in development
+key: on a computer without the keys below it does not start. The log then names the missing setting, never a value.
+
+Make two different keys of 32 random bytes and keep them. Records written with a key are unreadable without it, and the service
+also refuses other bytes under a version name it has already seen in that database.
+
+```bash
+openssl rand -base64 32   # once for the encryption key, once more for the digest key
+```
+
+Give them to the process as environment variables. Never write them into a tracked file.
+
+| Variable | Content |
+| --- | --- |
+| `Hcm__EmployeeProtection__EncryptionKeys__k1` | the first key |
+| `Hcm__EmployeeProtection__DigestKeys__k1` | the second key; the same bytes in both places are refused |
+| `Hcm__EmployeeProtection__CurrentEncryptionKeyVersion` | `k1` |
+| `Hcm__EmployeeProtection__CurrentDigestKeyVersion` | `k1` |
+
+A version name is lower-case letters and digits only.
+
+HCM writes a record together with its history and its audit row, so the MongoDB it uses has to be a **replica set**; one member is
+enough. On a server that is not one the service does not start and says so.
+
+**Artificial employees.** The screens cannot create an employee yet. `Diten.HcmService.LocalSeed` writes a few. It takes the same
+key variables and only a database on this computer whose name starts with `hcm_tmp_`; it refuses everything else.
+
+```bash
+export Mongo__ConnectionString=<local address>  Mongo__DatabaseName=hcm_tmp_<name>
+dotnet run --project services/Diten.HcmService/tests/Diten.HcmService.LocalSeed -- seed <tenant id>
+dotnet run --project services/Diten.HcmService/tests/Diten.HcmService.LocalSeed -- count-legacy
+```
+
+Start HCM with the same two `Mongo__` variables to see the records.

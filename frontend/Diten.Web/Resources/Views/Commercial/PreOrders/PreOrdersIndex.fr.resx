@@ -488,7 +488,7 @@
     <value>Le paramètre du locataire envoie chaque commande au responsable.</value>
   </data>
   <data name="Need_soft" xml:space="preserve">
-    <value>Une ligne dépasse une limite souple.</value>
+    <value>Une ligne dépasse une limite souple ou comporte des informations manquantes.</value>
   </data>
   <data name="Approver_line" xml:space="preserve">
     <value>Approbateur : {0}</value>
@@ -707,7 +707,7 @@
     <value>Le paramètre du locataire : chaque pré-commande va au responsable.</value>
   </data>
   <data name="Why_me_soft" xml:space="preserve">
-    <value>Une ligne dépasse une limite souple :</value>
+    <value>Une ligne dépasse une limite souple ou comporte des informations manquantes :</value>
   </data>
   <data name="YouAreReportsTo" xml:space="preserve">
     <value>Vous occupez le poste de rattachement de {0} ({1}).</value>

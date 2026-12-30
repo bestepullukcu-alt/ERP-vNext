@@ -4,43 +4,88 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
-  <data name="EmployeeDetailTitle" xml:space="preserve"><value>Employee Detail</value></data>
-  <data name="ForbiddenState" xml:space="preserve"><value>You do not have permission to view employee details.</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>Loading employee detail...</value></data>
-  <data name="DependencyError" xml:space="preserve"><value>The employee detail dependency is unavailable.</value></data>
-  <data name="NotFoundState" xml:space="preserve"><value>Employee detail was not found.</value></data>
-  <data name="EmployeeNumber" xml:space="preserve"><value>Employee No.</value></data>
-  <data name="PersonId" xml:space="preserve"><value>Person ID</value></data>
-  <data name="Version" xml:space="preserve"><value>Version</value></data>
-  <data name="ETag" xml:space="preserve"><value>ETag</value></data>
-  <data name="UpdatedAt" xml:space="preserve"><value>Updated</value></data>
-  <data name="LegalProfile" xml:space="preserve"><value>Legal Profile</value></data>
-  <data name="LegalFirstName" xml:space="preserve"><value>Legal first name</value></data>
-  <data name="LegalMiddleName" xml:space="preserve"><value>Legal middle name</value></data>
-  <data name="LegalLastName" xml:space="preserve"><value>Legal last name</value></data>
-  <data name="PreferredName" xml:space="preserve"><value>Preferred name</value></data>
-  <data name="NationalityCode" xml:space="preserve"><value>Nationality</value></data>
-  <data name="WorkEmail" xml:space="preserve"><value>Work email</value></data>
-  <data name="SensitiveFields" xml:space="preserve"><value>Sensitive fields</value></data>
-  <data name="SensitiveFieldsMasked" xml:space="preserve"><value>Masked pending MOD-0314.</value></data>
-  <data name="SensitiveFieldsSafeOnly" xml:space="preserve"><value>Safe read-only fields only.</value></data>
-  <data name="GovernmentIdentifier" xml:space="preserve"><value>Government identifier</value></data>
-  <data name="GovernmentIdentifierAbsent" xml:space="preserve"><value>Not exposed in this slice.</value></data>
-  <data name="GovernmentIdentifierPresentMasked" xml:space="preserve"><value>Present but not exposed before MOD-0314.</value></data>
-  <data name="EmploymentRecords" xml:space="preserve"><value>Employment Records</value></data>
-  <data name="LegalEntityId" xml:space="preserve"><value>Legal entity ID</value></data>
-  <data name="OrganizationUnitId" xml:space="preserve"><value>Organization unit ID</value></data>
-  <data name="PositionId" xml:space="preserve"><value>Position ID</value></data>
-  <data name="StartDate" xml:space="preserve"><value>Start date</value></data>
-  <data name="EndDate" xml:space="preserve"><value>End date</value></data>
-  <data name="ContractType" xml:space="preserve"><value>Contract type</value></data>
-  <data name="EmploymentStatus" xml:space="preserve"><value>Employment status</value></data>
-  <data name="ApprovalStatus" xml:space="preserve"><value>Approval status</value></data>
-  <data name="NoEmploymentRecords" xml:space="preserve"><value>No employment records are available.</value></data>
-  <data name="StatusHistory" xml:space="preserve"><value>Status History</value></data>
-  <data name="StatusHistoryPlaceholder" xml:space="preserve"><value>Status history is linked in a later slice.</value></data>
-  <data name="EvidenceLinks" xml:space="preserve"><value>Evidence Links</value></data>
-  <data name="EvidencePlaceholder" xml:space="preserve"><value>Evidence links are linked in a later slice.</value></data>
-  <data name="AuditMetadata" xml:space="preserve"><value>Audit Metadata</value></data>
-  <data name="AuditPlaceholder" xml:space="preserve"><value>Audit metadata is linked in a later slice.</value></data>
+  <data name="ContractEndDate" xml:space="preserve"><value>合同结束日期</value></data>
+  <data name="ContractFixedTerm" xml:space="preserve"><value>固定期限</value></data>
+  <data name="ContractIndefinite" xml:space="preserve"><value>无固定期限</value></data>
+  <data name="ContractType" xml:space="preserve"><value>合同类型</value></data>
+  <data name="DateOfBirth" xml:space="preserve"><value>出生日期</value></data>
+  <data name="EmployeeDetailTitle" xml:space="preserve"><value>员工档案</value></data>
+  <data name="EmployeeNumber" xml:space="preserve"><value>员工编号</value></data>
+  <data name="ErrorAccessRefused" xml:space="preserve"><value>对此信息的访问被拒绝。</value></data>
+  <data name="ErrorBadRequest" xml:space="preserve"><value>请求无效。请更改搜索或筛选条件后重试。</value></data>
+  <data name="ErrorDependency" xml:space="preserve"><value>本页面依赖的服务未响应，请稍后重试。</value></data>
+  <data name="ErrorForbidden" xml:space="preserve"><value>您无权查看此信息。</value></data>
+  <data name="ErrorGeneric" xml:space="preserve"><value>无法读取信息。</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>未找到该记录。</value></data>
+  <data name="ErrorProtectedUnreadable" xml:space="preserve"><value>无法读取此记录的受保护字段。请联系系统管理员。</value></data>
+  <data name="ErrorServer" xml:space="preserve"><value>出现错误，请重试。</value></data>
+  <data name="ErrorUnauthorized" xml:space="preserve"><value>会话已结束，请重新登录。</value></data>
+  <data name="ErrorUnavailable" xml:space="preserve"><value>服务暂时无法访问，请稍后重试。</value></data>
+  <data name="EventCreated" xml:space="preserve"><value>草稿已创建</value></data>
+  <data name="EventOther" xml:space="preserve"><value>记录已更改</value></data>
+  <data name="EventSubmitted" xml:space="preserve"><value>已提交审批</value></data>
+  <data name="EventUpdated" xml:space="preserve"><value>草稿已修改</value></data>
+  <data name="FirstHireDate" xml:space="preserve"><value>首次入职日期</value></data>
+  <data name="FirstName" xml:space="preserve"><value>名</value></data>
+  <data name="HiddenByPermission" xml:space="preserve"><value>已隐藏：无查看权限</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>暂无历史记录。</value></data>
+  <data name="HistoryMore" xml:space="preserve"><value>显示更多</value></data>
+  <data name="LastName" xml:space="preserve"><value>姓</value></data>
+  <data name="LegalEntity" xml:space="preserve"><value>公司</value></data>
+  <data name="Manager" xml:space="preserve"><value>直属经理</value></data>
+  <data name="MiddleName" xml:space="preserve"><value>中间名</value></data>
+  <data name="MobilePhone" xml:space="preserve"><value>手机号码</value></data>
+  <data name="NameForbidden" xml:space="preserve"><value>无权查看名称</value></data>
+  <data name="NameNotFound" xml:space="preserve"><value>未找到</value></data>
+  <data name="NameRemoved" xml:space="preserve"><value>已移除</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>无法读取名称</value></data>
+  <data name="NotEntered" xml:space="preserve"><value>未填写</value></data>
+  <data name="OrganizationUnit" xml:space="preserve"><value>部门</value></data>
+  <data name="Owner" xml:space="preserve"><value>申请人</value></data>
+  <data name="PersonalEmail" xml:space="preserve"><value>个人邮箱</value></data>
+  <data name="Position" xml:space="preserve"><value>职位</value></data>
+  <data name="ProbationEndDate" xml:space="preserve"><value>试用期结束日期</value></data>
+  <data name="Reason" xml:space="preserve"><value>原因</value></data>
+  <data name="RequestApproved" xml:space="preserve"><value>已批准</value></data>
+  <data name="RequestStatus" xml:space="preserve"><value>申请状态</value></data>
+  <data name="RequestSummaryTitle" xml:space="preserve"><value>申请摘要</value></data>
+  <data name="StartDate" xml:space="preserve"><value>入职日期</value></data>
+  <data name="StatusActive" xml:space="preserve"><value>在职</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>已取消</value></data>
+  <data name="StatusDraft" xml:space="preserve"><value>草稿</value></data>
+  <data name="StatusPendingApproval" xml:space="preserve"><value>待审批</value></data>
+  <data name="StatusPendingStart" xml:space="preserve"><value>待入职</value></data>
+  <data name="SubmittedDate" xml:space="preserve"><value>提交日期</value></data>
+  <data name="TabContact" xml:space="preserve"><value>联系方式</value></data>
+  <data name="TabEmployment" xml:space="preserve"><value>工作与合同</value></data>
+  <data name="TabGeneral" xml:space="preserve"><value>基本信息</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>历史记录</value></data>
+  <data name="ValueChanged" xml:space="preserve"><value>已更改</value></data>
+  <data name="ValueHidden" xml:space="preserve"><value>已隐藏</value></data>
+  <data name="WorkEmail" xml:space="preserve"><value>工作邮箱</value></data>
+  <data name="WorkFullTime" xml:space="preserve"><value>全职</value></data>
+  <data name="WorkMode" xml:space="preserve"><value>工作方式</value></data>
+  <data name="WorkPartTime" xml:space="preserve"><value>兼职</value></data>
+  <data name="WorkerIntern" xml:space="preserve"><value>实习生</value></data>
+  <data name="WorkerPermanent" xml:space="preserve"><value>正式员工</value></data>
+  <data name="WorkerType" xml:space="preserve"><value>员工类型</value></data>
+  <data name="NoManager" xml:space="preserve"><value>无上级经理</value></data>
+  <data name="UnnamedDraft" xml:space="preserve"><value>未命名草稿</value></data>
+  <data name="ValueUnknown" xml:space="preserve"><value>无法识别的值</value></data>
+  <data name="EventSimilarPersonDecided" xml:space="preserve"><value>已作出相似人员决定</value></data>
+  <data name="EventCancelled" xml:space="preserve"><value>草稿已取消</value></data>
+  <data name="SimilarPersonDecision" xml:space="preserve"><value>相似人员决定</value></data>
+  <data name="LinkedEmployee" xml:space="preserve"><value>关联的员工记录</value></data>
+  <data name="LinkedPerson" xml:space="preserve"><value>关联的人员</value></data>
+  <data name="DecisionSamePerson" xml:space="preserve"><value>同一人</value></data>
+  <data name="DecisionDifferentPerson" xml:space="preserve"><value>不同的人</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>取消草稿</value></data>
+  <data name="CancelDraftTitle" xml:space="preserve"><value>要取消此草稿吗？</value></data>
+  <data name="CancelDraftText" xml:space="preserve"><value>该申请将关闭，之后无法再修改。记录及其历史会保留。</value></data>
+  <data name="CancelReason" xml:space="preserve"><value>原因</value></data>
+  <data name="CancelReasonInvalid" xml:space="preserve"><value>请填写 3 到 500 个字符的原因。</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>保留草稿</value></data>
+  <data name="DraftCancelled" xml:space="preserve"><value>草稿已取消。</value></data>
+  <data name="CancelConflict" xml:space="preserve"><value>该申请在此期间已更改。请重新加载页面后再试。</value></data>
+  <data name="EmployeesCrumb" xml:space="preserve"><value>员工</value></data>
 </root>

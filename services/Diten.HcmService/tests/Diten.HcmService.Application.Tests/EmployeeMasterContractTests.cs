@@ -1,9 +1,11 @@
+using Diten.HcmService.Application.Common.Models;
 using System.Reflection;
 using System.Text.Json;
 using Diten.HcmService.Api.Controllers.Hcm;
 using Diten.HcmService.Application.Features.CoreHrEmployeeMaster;
-using Diten.HcmService.Application.Features.CoreHrEmployeeMaster.Handlers;
+using Diten.HcmService.Application.Features.CoreHrEmployeeMaster.Handlers.CommandHandlers;
 using Diten.HcmService.Application.Features.CoreHrEmployeeMaster.Validators;
+using Diten.HcmService.Infrastructure.Authorization;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using Xunit;
@@ -18,28 +20,25 @@ public sealed class EmployeeMasterContractTests
     public void RegistryRowContract_SerializesExpectedCamelCaseShape_WithoutTenantId()
     {
         var row = new EmployeeRegistryRowResponse(
+            EmployeeRegistryRowResponse.EmployeeKind,
             Guid.Parse("11111111-1111-1111-1111-111111111111"),
-            "EMP-D10-2026-000001",
-            Guid.Parse("22222222-2222-2222-2222-222222222222"),
+            "E-1",
             "Example Person",
-            "employee",
-            "full_time",
-            Guid.Parse("33333333-3333-3333-3333-333333333333"),
-            "Diten Legal",
-            "draft",
-            "standard",
+            NamedValue.Of("Company"),
+            NamedValue.Of("Unit"),
+            NamedValue.Of("Position"),
+            new NamedValue(NamedValue.None),
             new DateOnly(2026, 06, 20),
-            DateTimeOffset.Parse("2026-06-20T00:00:00Z"),
-            1,
-            "\"1\"",
-            new EmployeeRowActions(true, false, false, false, false, false));
+            "Active",
+            "\"1\"");
 
         using var document = JsonDocument.Parse(JsonSerializer.Serialize(row, JsonOptions));
         var root = document.RootElement;
 
-        Assert.True(root.TryGetProperty("employeeId", out _));
+        Assert.True(root.TryGetProperty("id", out _));
         Assert.True(root.TryGetProperty("employeeNumber", out _));
-        Assert.True(root.TryGetProperty("etag", out _));
+        Assert.True(root.TryGetProperty("eTag", out _));
+        Assert.False(root.TryGetProperty("etag", out _));
         Assert.False(root.TryGetProperty("tenantId", out _));
     }
 
@@ -117,29 +116,6 @@ public sealed class EmployeeMasterContractTests
     }
 
     [Fact]
-    public void AuditPayloadBuilder_UsesSafeMetadataOnly_AndRejectsPiiKeys()
-    {
-        var payload = EmployeeAuditPayloadBuilder.ProfileUpdated(
-            Guid.NewGuid(),
-            Guid.NewGuid(),
-            Guid.NewGuid(),
-            "corr-1",
-            "idempotency-hash",
-            ["legal_first_name", "work_email"],
-            2);
-
-        Assert.Equal(EmployeeAuditEventNames.ProfileUpdated, payload.EventName);
-        Assert.Contains("changed_fields", payload.Metadata.Keys);
-        Assert.DoesNotContain(payload.Metadata.Keys, key => key.Contains("before", StringComparison.OrdinalIgnoreCase));
-        Assert.DoesNotContain(payload.Metadata.Keys, key => key.Contains("after", StringComparison.OrdinalIgnoreCase));
-
-        Assert.False(EmployeeAuditPayloadBuilder.IsSafeMetadata(new Dictionary<string, string>
-            {
-                ["reason_note"] = "raw free text"
-            }));
-    }
-
-    [Fact]
     public void ReferenceDataContract_ContainsSeedCategories_AndValidatesCodes()
     {
         Assert.Contains(EmployeeReferenceDataContracts.SeedContracts, seed => seed.Category == "employee_status");
@@ -150,65 +126,16 @@ public sealed class EmployeeMasterContractTests
         Assert.False(EmployeeReferenceDataContracts.IsAllowed(EmployeeReferenceDataContracts.ContractTypes, "unsupported"));
     }
 
+    /// <summary>The submit route and its permission outlive the lifecycle endpoints that used to stand beside it.</summary>
     [Fact]
-    public void ContractSlice_LifecycleHandlersAreScopeBlocked()
-    {
-        Assert.Equal(
-            "mod0251_lifecycle_activation_not_enabled",
-            SubmitEmployeeDraftHandler.ScopeBlockedReason);
-        Assert.Equal(
-            "mod0251_workflow_decision_consumption_not_enabled",
-            ConsumeWorkflowDecisionHandler.ScopeBlockedReason);
-        Assert.Empty(typeof(SubmitEmployeeDraftHandler).GetConstructors().Single().GetParameters());
-        Assert.Empty(typeof(ConsumeWorkflowDecisionHandler).GetConstructors().Single().GetParameters());
-    }
-
-    [Fact]
-    public void WorkflowIntegrationContracts_DefineDecisionBoundary_AndLifecycleBlocker()
-    {
-        var invalid = new WorkflowApprovalDecisionRecordedMessage(
-            Guid.Empty,
-            Guid.Empty,
-            "other.event",
-            "approved",
-            null,
-            Guid.Empty,
-            "",
-            0,
-            "",
-            new Dictionary<string, string>());
-
-        var errors = WorkflowApprovalDecisionConsumptionRules.ValidateEnvelope(invalid);
-
-        Assert.Contains("tenant_required", errors);
-        Assert.Contains("workflow_instance_required", errors);
-        Assert.Contains("unexpected_workflow_event", errors);
-        Assert.Contains("idempotency_key_required", errors);
-        Assert.Contains("replay_key_required", errors);
-        Assert.Contains("decision_version_required", errors);
-        Assert.Contains("decision_by_required", errors);
-        Assert.Contains("subject_module_mismatch", errors);
-        Assert.Contains("subject_type_mismatch", errors);
-        Assert.Contains("draft_session_required", errors);
-        Assert.Contains("subject_id_required", errors);
-        Assert.Contains("business_key_required", errors);
-        Assert.Equal("MOD-0021", EmployeeActivationAuditReadiness.RequiredAuditOwner);
-        Assert.False(EmployeeActivationAuditReadiness.GovernedAuditAppendReady);
-        Assert.Contains("not enabled", EmployeeActivationAuditReadiness.Blocker);
-    }
-
-    [Fact]
-    public void SubmitAndWorkflowDecisionEndpoints_RemainRoutesButAreLifecycleBoundaryOnly()
+    public void SubmitEndpoint_KeepsItsRouteAndPermission()
     {
         var submit = typeof(EmployeeDraftsController).GetMethod(nameof(EmployeeDraftsController.Submit));
-        var workflow = typeof(EmployeeDraftsController).GetMethod(nameof(EmployeeDraftsController.ConsumeWorkflowDecision));
 
         Assert.NotNull(submit);
         Assert.Equal("{draftSessionId:guid}/submit", Assert.Single(submit!.GetCustomAttributes<HttpPostAttribute>()).Template);
-        Assert.Equal("mod0251.employee.submit", Assert.Single(submit.GetCustomAttributes<Diten.HcmService.Infrastructure.Authorization.HasPermissionAttribute>()).Permission);
-
-        Assert.NotNull(workflow);
-        Assert.Equal("workflow-decisions", Assert.Single(workflow!.GetCustomAttributes<HttpPostAttribute>()).Template);
+        Assert.Equal("mod0251.employee.submit", Assert.Single(submit.GetCustomAttributes<HasPermissionAttribute>()).Permission);
+        Assert.Equal("mod0251_lifecycle_activation_not_enabled", HcmResponseCodes.SubmitNotEnabled);
     }
 
     private static void AssertRequiresConcurrencyAndIdempotency<T>(AbstractValidator<T> validator, T request)

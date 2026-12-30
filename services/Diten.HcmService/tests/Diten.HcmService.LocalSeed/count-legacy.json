@@ -1,0 +1,174 @@
+[
+  {
+    "name": "older_drafts",
+    "collection": "hcm_employee_draft_sessions",
+    "pipeline": [
+      {"$match": {"OwnerUserId": {"$exists": false}}},
+      {"$group": {"_id": "$TenantId", "count": {"$sum": 1}}},
+      {"$group": {"_id": null, "total": {"$sum": "$count"}, "tenants": {"$sum": 1}}},
+      {"$project": {"_id": 0, "total": 1, "tenants": 1}}
+    ]
+  },
+  {
+    "name": "older_drafts_with_filled_steps",
+    "collection": "hcm_employee_draft_sessions",
+    "pipeline": [
+      {"$match": {"OwnerUserId": {"$exists": false}, "Steps": {"$nin": [null, {}, []]}}},
+      {"$group": {"_id": "$TenantId", "count": {"$sum": 1}}},
+      {"$group": {"_id": null, "total": {"$sum": "$count"}, "tenants": {"$sum": 1}}},
+      {"$project": {"_id": 0, "total": 1, "tenants": 1}}
+    ]
+  },
+  {
+    "name": "older_employees",
+    "collection": "hcm_employees",
+    "pipeline": [
+      {"$match": {"$or": [{"EmployeeStatus": {"$exists": true}}, {"WorkerType": {"$exists": true}}, {"EmploymentType": {"$exists": true}}, {"HireDate": {"$exists": true}}, {"TerminationDate": {"$exists": true}}]}},
+      {"$group": {"_id": "$TenantId", "count": {"$sum": 1}}},
+      {"$group": {"_id": null, "total": {"$sum": "$count"}, "tenants": {"$sum": 1}}},
+      {"$project": {"_id": 0, "total": 1, "tenants": 1}}
+    ]
+  },
+  {
+    "name": "drafts_with_clear_date_of_birth",
+    "collection": "hcm_employee_draft_sessions",
+    "pipeline": [
+      {"$match": {"DateOfBirth": {"$nin": [null, ""]}}},
+      {"$group": {"_id": "$TenantId", "count": {"$sum": 1}}},
+      {"$group": {"_id": null, "total": {"$sum": "$count"}, "tenants": {"$sum": 1}}},
+      {"$project": {"_id": 0, "total": 1, "tenants": 1}}
+    ]
+  },
+  {
+    "name": "drafts_with_clear_personal_email",
+    "collection": "hcm_employee_draft_sessions",
+    "pipeline": [
+      {"$match": {"PersonalEmail": {"$nin": [null, ""]}}},
+      {"$group": {"_id": "$TenantId", "count": {"$sum": 1}}},
+      {"$group": {"_id": null, "total": {"$sum": "$count"}, "tenants": {"$sum": 1}}},
+      {"$project": {"_id": 0, "total": 1, "tenants": 1}}
+    ]
+  },
+  {
+    "name": "drafts_with_clear_mobile_phone",
+    "collection": "hcm_employee_draft_sessions",
+    "pipeline": [
+      {"$match": {"MobilePhone": {"$nin": [null, ""]}}},
+      {"$group": {"_id": "$TenantId", "count": {"$sum": 1}}},
+      {"$group": {"_id": null, "total": {"$sum": "$count"}, "tenants": {"$sum": 1}}},
+      {"$project": {"_id": 0, "total": 1, "tenants": 1}}
+    ]
+  },
+  {
+    "name": "employees_with_clear_date_of_birth",
+    "collection": "hcm_employees",
+    "pipeline": [
+      {"$match": {"DateOfBirth": {"$nin": [null, ""]}}},
+      {"$group": {"_id": "$TenantId", "count": {"$sum": 1}}},
+      {"$group": {"_id": null, "total": {"$sum": "$count"}, "tenants": {"$sum": 1}}},
+      {"$project": {"_id": 0, "total": 1, "tenants": 1}}
+    ]
+  },
+  {
+    "name": "employees_with_clear_personal_email",
+    "collection": "hcm_employees",
+    "pipeline": [
+      {"$match": {"PersonalEmail": {"$nin": [null, ""]}}},
+      {"$group": {"_id": "$TenantId", "count": {"$sum": 1}}},
+      {"$group": {"_id": null, "total": {"$sum": "$count"}, "tenants": {"$sum": 1}}},
+      {"$project": {"_id": 0, "total": 1, "tenants": 1}}
+    ]
+  },
+  {
+    "name": "employees_with_clear_phone",
+    "collection": "hcm_employees",
+    "pipeline": [
+      {"$match": {"Phone": {"$nin": [null, ""]}}},
+      {"$group": {"_id": "$TenantId", "count": {"$sum": 1}}},
+      {"$group": {"_id": null, "total": {"$sum": "$count"}, "tenants": {"$sum": 1}}},
+      {"$project": {"_id": 0, "total": 1, "tenants": 1}}
+    ]
+  },
+  {
+    "name": "history_with_clear_date_of_birth",
+    "collection": "hcm_employee_change_history",
+    "pipeline": [
+      {"$match": {"Changes": {"$elemMatch": {"Field": {"$in": ["DateOfBirth"]}, "$or": [{"OldValue": {"$nin": [null, ""], "$not": {"$regex": "^A[Q-Za-f][A-Za-z0-9+/]{38,}={0,2}$"}}}, {"NewValue": {"$nin": [null, ""], "$not": {"$regex": "^A[Q-Za-f][A-Za-z0-9+/]{38,}={0,2}$"}}}]}}}},
+      {"$group": {"_id": "$TenantId", "count": {"$sum": 1}}},
+      {"$group": {"_id": null, "total": {"$sum": "$count"}, "tenants": {"$sum": 1}}},
+      {"$project": {"_id": 0, "total": 1, "tenants": 1}}
+    ]
+  },
+  {
+    "name": "history_with_clear_personal_email",
+    "collection": "hcm_employee_change_history",
+    "pipeline": [
+      {"$match": {"Changes": {"$elemMatch": {"Field": {"$in": ["PersonalEmail"]}, "$or": [{"OldValue": {"$nin": [null, ""], "$not": {"$regex": "^A[Q-Za-f][A-Za-z0-9+/]{38,}={0,2}$"}}}, {"NewValue": {"$nin": [null, ""], "$not": {"$regex": "^A[Q-Za-f][A-Za-z0-9+/]{38,}={0,2}$"}}}]}}}},
+      {"$group": {"_id": "$TenantId", "count": {"$sum": 1}}},
+      {"$group": {"_id": null, "total": {"$sum": "$count"}, "tenants": {"$sum": 1}}},
+      {"$project": {"_id": 0, "total": 1, "tenants": 1}}
+    ]
+  },
+  {
+    "name": "history_with_clear_phone",
+    "collection": "hcm_employee_change_history",
+    "pipeline": [
+      {"$match": {"Changes": {"$elemMatch": {"Field": {"$in": ["MobilePhone", "Phone"]}, "$or": [{"OldValue": {"$nin": [null, ""], "$not": {"$regex": "^A[Q-Za-f][A-Za-z0-9+/]{38,}={0,2}$"}}}, {"NewValue": {"$nin": [null, ""], "$not": {"$regex": "^A[Q-Za-f][A-Za-z0-9+/]{38,}={0,2}$"}}}]}}}},
+      {"$group": {"_id": "$TenantId", "count": {"$sum": 1}}},
+      {"$group": {"_id": null, "total": {"$sum": "$count"}, "tenants": {"$sum": 1}}},
+      {"$project": {"_id": 0, "total": 1, "tenants": 1}}
+    ]
+  },
+  {
+    "name": "repeated_employee_numbers",
+    "collection": "hcm_employees",
+    "pipeline": [
+      {"$group": {"_id": {"tenant": "$TenantId", "number": {"$ifNull": ["$EmployeeNumber", null]}}, "uses": {"$sum": 1}}},
+      {"$match": {"uses": {"$gt": 1}}},
+      {"$project": {"_id": 0, "TenantId": "$_id.tenant"}},
+      {"$group": {"_id": "$TenantId", "count": {"$sum": 1}}},
+      {"$group": {"_id": null, "total": {"$sum": "$count"}, "tenants": {"$sum": 1}}},
+      {"$project": {"_id": 0, "total": 1, "tenants": 1}}
+    ]
+  },
+  {
+    "name": "older_employments",
+    "collection": "hcm_employment_records",
+    "pipeline": [
+      {"$match": {"IsOpen": {"$exists": false}}},
+      {"$group": {"_id": "$TenantId", "count": {"$sum": 1}}},
+      {"$group": {"_id": null, "total": {"$sum": "$count"}, "tenants": {"$sum": 1}}},
+      {"$project": {"_id": 0, "total": 1, "tenants": 1}}
+    ]
+  },
+  {
+    "name": "older_employments_active",
+    "collection": "hcm_employment_records",
+    "pipeline": [
+      {"$match": {"IsOpen": {"$exists": false}, "EmploymentStatus": "active"}},
+      {"$group": {"_id": "$TenantId", "count": {"$sum": 1}}},
+      {"$group": {"_id": null, "total": {"$sum": "$count"}, "tenants": {"$sum": 1}}},
+      {"$project": {"_id": 0, "total": 1, "tenants": 1}}
+    ]
+  },
+  {
+    "name": "older_employments_leave",
+    "collection": "hcm_employment_records",
+    "pipeline": [
+      {"$match": {"IsOpen": {"$exists": false}, "EmploymentStatus": "leave"}},
+      {"$group": {"_id": "$TenantId", "count": {"$sum": 1}}},
+      {"$group": {"_id": null, "total": {"$sum": "$count"}, "tenants": {"$sum": 1}}},
+      {"$project": {"_id": 0, "total": 1, "tenants": 1}}
+    ]
+  },
+  {
+    "name": "older_employments_suspended",
+    "collection": "hcm_employment_records",
+    "pipeline": [
+      {"$match": {"IsOpen": {"$exists": false}, "EmploymentStatus": "suspended"}},
+      {"$group": {"_id": "$TenantId", "count": {"$sum": 1}}},
+      {"$group": {"_id": null, "total": {"$sum": "$count"}, "tenants": {"$sum": 1}}},
+      {"$project": {"_id": 0, "total": 1, "tenants": 1}}
+    ]
+  }
+]

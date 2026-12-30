@@ -3162,6 +3162,60 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Bir eylem seçmeden önce taslağın durumunu inceleyin. Triyaj ve yönlendirme işlemleri henüz kullanılamaz.</value>
   </data>
+  <data name="Help.EMPLOYEEMASTER.Purpose" xml:space="preserve">
+    <value>Çalışanları ve açık işe alım taleplerini bulun; birinin profilini ya da talep özetini açın.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Audience" xml:space="preserve">
+    <value>Şirket genelinde çalışan kayıtlarını okuma yetkisi olan insan kaynakları çalışanları.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1Title" xml:space="preserve">
+    <value>Kaydı bulun</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1" xml:space="preserve">
+    <value>Arama kutusuna ad ya da çalışan numarası yazın.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2Title" xml:space="preserve">
+    <value>Listeyi daraltın</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2" xml:space="preserve">
+    <value>Filtre düğmesiyle hazır görünüm, durum ya da birim seçin.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3Title" xml:space="preserve">
+    <value>Kaydı açın</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3" xml:space="preserve">
+    <value>Satır sonundaki düğme çalışanın profilini ya da talebin özetini açar.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Purpose" xml:space="preserve">
+    <value>Yeni bir işe alımın kaydını taslak olarak hazırlayın ve neyin eksik olduğunu görün.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Audience" xml:space="preserve">
+    <value>İşe alım taslağı oluşturma ve şirket genelinde çalışan kayıtlarını okuma yetkisi olan insan kaynakları çalışanları.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1Title" xml:space="preserve">
+    <value>Kimlik</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1" xml:space="preserve">
+    <value>Şirketi, başlangıç tarihini ve çalışan tipini seçin; ardından adı, doğum tarihini ve iş e-postasını yazın.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2Title" xml:space="preserve">
+    <value>Yerleşim</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2" xml:space="preserve">
+    <value>Organizasyon birimini ve pozisyonu seçin. Yönetici pozisyondan gelir.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3Title" xml:space="preserve">
+    <value>Taslağı kaydedin</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3" xml:space="preserve">
+    <value>İstediğiniz zaman "Taslağı kaydet" düğmesini kullanın. Boş form taslak oluşturmaz ve bu sayfadan onaya bir şey gönderilmez.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4Title" xml:space="preserve">
+    <value>Kontrol</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4" xml:space="preserve">
+    <value>Eksikleri görmek ve aynı kişi gibi görünen kayıtlar için karar vermek için son adımı açın.</value>
+  </data>
   <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>İzin türlerini ve kurallarını tanımlayın.</value></data>
   <data name="Help.LEAVETYPES.Audience" xml:space="preserve"><value>İzinleri yöneten insan kaynakları çalışanları</value></data>
   <data name="Help.LEAVETYPES.Step1Title" xml:space="preserve"><value>İzin türü oluşturun</value></data>

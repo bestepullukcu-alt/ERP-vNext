@@ -345,7 +345,7 @@ public sealed class PricingRuleScopeWriteTests : IDisposable
 
     // ── AC-10: the trial ─────────────────────────────────────────────────────────────────────────────────────────
 
-    private Task<Diten.CrmService.Application.Common.Models.Response<EvaluationResult>> Trial(string? country, Guid? distributor)
+    private Task<Diten.CrmService.Application.Common.Models.Response<PricingTrialDto>> Trial(string? country, Guid? distributor)
         => _w.P.Send(new EvaluatePricingTrialQuery(new PricingTrialInput(PricingWorld.LeTr, null, null, null, null,
             [new PricingTrialLineInput(PricingWorld.Sku("TUT"), 20, null, 5m)], country, distributor)));
 
