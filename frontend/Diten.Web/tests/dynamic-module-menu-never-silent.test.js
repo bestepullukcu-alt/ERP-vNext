@@ -119,6 +119,8 @@ describe("hand-written nav links cannot disguise themselves as catalogue links",
      */
     const layout = read(LAYOUT);
 
+    // Any address of the module, in either quote and any case: the list itself would show the module twice too.
+    expect(layout).not.toMatch(/href\s*=\s*["']?\s*~?\/HCM\/Employees/i);
     expect(layout).not.toMatch(/\/HCM\/Employees\/Create/i);
     expect(layout).not.toContain("canAccessHcmEmployeeDraft");
   });
