@@ -433,6 +433,35 @@ public sealed class PreOrderFu02DocumentTests : PreOrderTestBase
         Assert.All(ExternalMails(), m => Assert.Equal(language, m.To.Single().Locale));                          // the mail has no font to miss
     }
 
+    /// <summary>11 December, a day that is also a month: every date and moment of the document is written day first.</summary>
+    [Theory]
+    [InlineData("en", "11/12/2026")]
+    [InlineData("ar", "11/12/2026")]                                                                             // printed in English
+    [InlineData("zh", "11/12/2026")]
+    [InlineData("fr", "11/12/2026")]
+    [InlineData("es", "11/12/2026")]
+    [InlineData("tr", "11.12.2026")]
+    [InlineData("ru", "11.12.2026")]
+    public async Task Every_date_of_the_document_is_day_first(string language, string date)
+    {
+        var order = W.Stored((await Pending()).Id);
+        var day = new DateOnly(2026, 12, 11);
+        var at = new DateTimeOffset(2026, 12, 11, 14, 5, 0, TimeSpan.FromHours(3));
+
+        foreach (var copy in PreOrderDocumentCopies.All)
+        {
+            var text = new PreOrderDocumentRenderer().Render(PreOrderDocumentRules.Build(order, copy, language, null) with
+            {
+                OrderDate = day, DeliveryDate = day, SignerName = "Ece Eczacı", SignedAt = at, ApprovedBy = "Ali Onaycı", ApprovedAt = at, AutoApproved = false,
+                TimeZone = "Europe/Istanbul"
+            }).Text;
+
+            Assert.Equal(2, text.Count(t => t.EndsWith(": " + date, StringComparison.Ordinal)));                 // the order's and the delivery's
+            Assert.Single(text, t => t.EndsWith($": Ece Eczacı · {date} 14:05 (Europe/Istanbul)", StringComparison.Ordinal));
+            Assert.Single(text, t => t.EndsWith($": Ali Onaycı · {date} 14:05 (Europe/Istanbul)", StringComparison.Ordinal));
+        }
+    }
+
     [Theory]
     [InlineData("en")]
     [InlineData("tr")]
