@@ -1,0 +1,10 @@
+@using Diten.Web.Views.HCM.Employees
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<EmployeeMasterDetail> Localizer
+
+<dl class="row mb-0">
+    <dt class="col-sm-4 text-muted">@Localizer["PersonalEmail"]</dt>
+    <dd class="col-sm-8 text-break" data-field="personalEmail"></dd>
+    <dt class="col-sm-4 text-muted">@Localizer["MobilePhone"]</dt>
+    <dd class="col-sm-8 text-break" data-field="mobilePhone"></dd>
+</dl>

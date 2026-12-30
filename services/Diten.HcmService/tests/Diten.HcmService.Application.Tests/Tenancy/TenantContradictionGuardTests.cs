@@ -83,14 +83,14 @@ public sealed class TenantContradictionGuardTests
     /// THE CONTROL. Without these, a middleware that refused EVERY request would pass the cases above.
     /// </summary>
     [Theory]
-    [InlineData(true, true)]    // header and JWT agree
-    [InlineData(false, true)]   // header only — no bearer token on the request
-    public async Task Control_a_request_that_does_not_contradict_itself_passes_through(bool withJwt, bool withHeader)
+    [InlineData(true)]    // header and JWT agree
+    [InlineData(false)]   // JWT only — the browser sent no header
+    public async Task Control_a_request_that_does_not_contradict_itself_passes_through(bool withHeader)
     {
         var tenant = Guid.NewGuid();
 
         var (context, tenantContext, handlerRan) = await RunTenantMiddleware(
-            withJwt ? tenant : null,
+            tenant,
             withHeader ? tenant : null);
 
         Assert.True(handlerRan(), "a self-consistent request was refused");
@@ -100,25 +100,32 @@ public sealed class TenantContradictionGuardTests
     }
 
     /// <summary>
-    /// THE SCOPE LINE, PINNED. A JWT with no header is the tenant-MISSING case, and BL-324 deliberately did not
-    /// change it: the request still passes through with the tenant CLEARED, exactly as before. The JWT is read to
-    /// DETECT a contradiction, not to become a second tenant source — that is a separate trust decision. If a
-    /// later round makes the JWT a resolution source here, this test fails and says so out loud rather than
-    /// letting the scope widen unnoticed.
+    /// THE SOURCE, PINNED (DCP-004 §7.4). The verified token alone names the tenant. A header without a token tenant used to
+    /// name one by itself; now it names nothing, and the handlers refuse a request that has no tenant.
     /// </summary>
     [Fact]
-    public async Task Scope_jwt_without_a_header_is_still_the_missing_tenant_case_and_is_unchanged()
+    public async Task Source_a_header_alone_names_no_tenant()
     {
-        var (context, tenantContext, handlerRan) = await RunTenantMiddleware(Guid.NewGuid(), headerTenant: null);
+        var (_, tenantContext, handlerRan) = await RunTenantMiddleware(jwtTenant: null, Guid.NewGuid());
 
-        Assert.True(handlerRan(), "the missing-tenant path was changed by BL-324");
-        Assert.Equal(StatusCodes.Status200OK, context.Response.StatusCode);
+        Assert.True(handlerRan(), "a request without a tenant is the handler's to refuse, not the middleware's");
+        Assert.False(tenantContext.HasTenant, "the header named a tenant on its own");
+    }
+
+    /// <summary>A header without a value does not repeat the tenant of the token. (An HTTP test client leaves such a header out.)</summary>
+    [Fact]
+    public async Task A_header_without_a_value_is_refused_400()
+    {
+        var (context, tenantContext, handlerRan) = await RunTenantMiddleware(Guid.NewGuid(), headerTenant: null, rawHeader: string.Empty);
+
+        Assert.False(handlerRan(), "a request with an empty tenant header reached the handler");
+        Assert.Equal(StatusCodes.Status400BadRequest, context.Response.StatusCode);
         Assert.False(tenantContext.HasTenant);
     }
 
     /// <summary>Runs the REAL middleware over a request carrying the given tenant claim and/or header.</summary>
     private static async Task<(HttpContext Context, TenantContext Tenant, Func<bool> HandlerRan)>
-        RunTenantMiddleware(Guid? jwtTenant, Guid? headerTenant)
+        RunTenantMiddleware(Guid? jwtTenant, Guid? headerTenant, string? rawHeader = null)
     {
         var context = new DefaultHttpContext();
         context.Request.Method = HttpMethods.Get;
@@ -134,6 +141,11 @@ public sealed class TenantContradictionGuardTests
         if (headerTenant.HasValue)
         {
             context.Request.Headers[TenantHeader] = headerTenant.Value.ToString();
+        }
+
+        if (rawHeader is not null)
+        {
+            context.Request.Headers[TenantHeader] = rawHeader;
         }
 
         var ran = false;

@@ -4,66 +4,132 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
-  <data name="CreateEmployeeDraftTitle" xml:space="preserve"><value>إنشاء مسودة موظف</value></data>
-  <data name="WorkCenter" xml:space="preserve"><value>مركز العمل</value></data>
-  <data name="HcmBreadcrumb" xml:space="preserve"><value>إدارة رأس المال البشري</value></data>
-  <data name="StartDraft" xml:space="preserve"><value>بدء المسودة</value></data>
-  <data name="Reload" xml:space="preserve"><value>إعادة التحميل</value></data>
-  <data name="PermissionDeniedWorkspace" xml:space="preserve"><value>تم رفض الإذن. مساحة عمل المسودة للقراءة فقط في هذه الجلسة.</value></data>
-  <data name="ProfileSection" xml:space="preserve"><value>الملف الشخصي</value></data>
-  <data name="ProfileDescription" xml:space="preserve"><value>حقول الهوية والحساسية لمسودة الموظف.</value></data>
-  <data name="DraftOnly" xml:space="preserve"><value>مسودة فقط</value></data>
-  <data name="PersonReference" xml:space="preserve"><value>مرجع الشخص</value></data>
-  <data name="LegalName" xml:space="preserve"><value>الاسم القانوني</value></data>
-  <data name="SensitivityLevel" xml:space="preserve"><value>مستوى الحساسية</value></data>
-  <data name="SensitivityStandard" xml:space="preserve"><value>قياسي</value></data>
-  <data name="SensitivityRestricted" xml:space="preserve"><value>مقيد</value></data>
-  <data name="GovernmentIdentifierDisabled" xml:space="preserve"><value>تم تعطيل التقاط المعرّف الحكومي في هذا النطاق.</value></data>
-  <data name="EmploymentSection" xml:space="preserve"><value>التوظيف</value></data>
-  <data name="EmploymentDescription" xml:space="preserve"><value>تصنيف التوظيف وروابط المراجع.</value></data>
-  <data name="WorkerType" xml:space="preserve"><value>نوع العامل</value></data>
-  <data name="Select" xml:space="preserve"><value>اختر</value></data>
-  <data name="WorkerTypeEmployee" xml:space="preserve"><value>موظف</value></data>
-  <data name="WorkerTypeContingent" xml:space="preserve"><value>عامل مؤقت</value></data>
-  <data name="EmploymentType" xml:space="preserve"><value>نوع التوظيف</value></data>
-  <data name="EmploymentTypeFullTime" xml:space="preserve"><value>دوام كامل</value></data>
-  <data name="EmploymentTypePartTime" xml:space="preserve"><value>دوام جزئي</value></data>
-  <data name="EmploymentTypeFixedTerm" xml:space="preserve"><value>مدة محددة</value></data>
-  <data name="HireDate" xml:space="preserve"><value>تاريخ التعيين</value></data>
-  <data name="OrganizationUnitReference" xml:space="preserve"><value>مرجع الوحدة التنظيمية</value></data>
-  <data name="PositionReference" xml:space="preserve"><value>مرجع المنصب</value></data>
-  <data name="LegalEntityReference" xml:space="preserve"><value>مرجع الكيان القانوني</value></data>
-  <data name="EvidenceOutOfSlice" xml:space="preserve"><value>تحميل الأدلة أو ربطها غير مشمول في هذا النطاق.</value></data>
-  <data name="ReferenceReviewSection" xml:space="preserve"><value>مراجعة المراجع</value></data>
-  <data name="ReferenceReviewDescription" xml:space="preserve"><value>تحقق من الاعتمادات قبل وضع علامة تمت مراجعتها على المسودة.</value></data>
-  <data name="ReviewOnly" xml:space="preserve"><value>مراجعة فقط</value></data>
+  <data name="FormCreateTitle" xml:space="preserve"><value>موظف جديد</value></data>
+  <data name="FormEditTitle" xml:space="preserve"><value>تعديل مسودة الموظف</value></data>
+  <data name="EmployeesCrumb" xml:space="preserve"><value>الموظفون</value></data>
   <data name="SaveDraft" xml:space="preserve"><value>حفظ المسودة</value></data>
-  <data name="ValidateReferences" xml:space="preserve"><value>التحقق من المراجع</value></data>
-  <data name="ReviewDraft" xml:space="preserve"><value>مراجعة المسودة</value></data>
-  <data name="DraftStatus" xml:space="preserve"><value>حالة المسودة</value></data>
-  <data name="DraftState" xml:space="preserve"><value>حالة المسودة</value></data>
-  <data name="Session" xml:space="preserve"><value>الجلسة</value></data>
-  <data name="NotStarted" xml:space="preserve"><value>لم يبدأ</value></data>
-  <data name="Version" xml:space="preserve"><value>الإصدار</value></data>
-  <data name="ETag" xml:space="preserve"><value>ETag</value></data>
-  <data name="SliceBoundary" xml:space="preserve"><value>حدود النطاق</value></data>
-  <data name="SliceBoundaryDescription" xml:space="preserve"><value>مراجعة فقط. الإرسال والموافقة والتفعيل وربط الأدلة والتقاط المعرّف الحكومي تبقى خارج نطاق MOD-0251 هذا.</value></data>
-  <data name="AuthenticationRequired" xml:space="preserve"><value>المصادقة مطلوبة.</value></data>
-  <data name="Blocked" xml:space="preserve"><value>محظور</value></data>
-  <data name="DependencyUnavailable" xml:space="preserve"><value>أحد الاعتمادات غير متاح.</value></data>
-  <data name="DraftChangedReload" xml:space="preserve"><value>تغيرت المسودة. أعد تحميل المسودة وحاول مرة أخرى.</value></data>
-  <data name="DraftNotFound" xml:space="preserve"><value>لم يتم العثور على المسودة أو المرجع.</value></data>
-  <data name="DraftReloaded" xml:space="preserve"><value>تمت إعادة تحميل المسودة.</value></data>
-  <data name="DraftReviewHasBlockers" xml:space="preserve"><value>تحتوي مراجعة المسودة على عوائق.</value></data>
-  <data name="DraftReviewed" xml:space="preserve"><value>تمت مراجعة المسودة.</value></data>
+  <data name="Leave" xml:space="preserve"><value>مغادرة</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>إلغاء المسودة</value></data>
+  <data name="CancelDraftTitle" xml:space="preserve"><value>هل تريد إلغاء هذه المسودة؟</value></data>
+  <data name="CancelDraftText" xml:space="preserve"><value>يبقى السجل في السجل التاريخي. لا يمكن تعديل مسودة ملغاة.</value></data>
+  <data name="CancelReason" xml:space="preserve"><value>سبب الإلغاء</value></data>
+  <data name="CancelReasonInvalid" xml:space="preserve"><value>اكتب سببًا من 3 إلى 500 حرف.</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>الإبقاء على المسودة</value></data>
+  <data name="UnsavedChangesTitle" xml:space="preserve"><value>تغييرات غير محفوظة</value></data>
+  <data name="UnsavedChangesText" xml:space="preserve"><value>سيُفقد ما كتبته منذ آخر حفظ.</value></data>
+  <data name="UnsavedChangesConfirm" xml:space="preserve"><value>تجاهل التغييرات</value></data>
+  <data name="UnsavedChangesStay" xml:space="preserve"><value>البقاء في النموذج</value></data>
+  <data name="StepIdentity" xml:space="preserve"><value>الهوية والتوظيف</value></data>
+  <data name="StepPlacement" xml:space="preserve"><value>التعيين والعقد</value></data>
+  <data name="StepContact" xml:space="preserve"><value>بيانات الاتصال الشخصية</value></data>
+  <data name="StepReview" xml:space="preserve"><value>المراجعة</value></data>
+  <data name="Next" xml:space="preserve"><value>التالي</value></data>
+  <data name="Previous" xml:space="preserve"><value>السابق</value></data>
+  <data name="Fix" xml:space="preserve"><value>تعديل</value></data>
+  <data name="LegalEntity" xml:space="preserve"><value>الشركة</value></data>
+  <data name="StartDate" xml:space="preserve"><value>تاريخ البدء</value></data>
+  <data name="WorkerType" xml:space="preserve"><value>نوع العامل</value></data>
+  <data name="FirstName" xml:space="preserve"><value>الاسم الأول</value></data>
+  <data name="MiddleName" xml:space="preserve"><value>الاسم الأوسط</value></data>
+  <data name="LastName" xml:space="preserve"><value>اسم العائلة</value></data>
+  <data name="DateOfBirth" xml:space="preserve"><value>تاريخ الميلاد</value></data>
+  <data name="WorkEmail" xml:space="preserve"><value>البريد الإلكتروني للعمل</value></data>
+  <data name="OrganizationUnit" xml:space="preserve"><value>الوحدة</value></data>
+  <data name="Position" xml:space="preserve"><value>المنصب</value></data>
+  <data name="Manager" xml:space="preserve"><value>المدير</value></data>
+  <data name="ContractType" xml:space="preserve"><value>نوع العقد</value></data>
+  <data name="ContractEndDate" xml:space="preserve"><value>تاريخ انتهاء العقد</value></data>
+  <data name="WorkMode" xml:space="preserve"><value>نمط العمل</value></data>
+  <data name="ProbationEndDate" xml:space="preserve"><value>نهاية فترة التجربة</value></data>
+  <data name="FirstHireDate" xml:space="preserve"><value>تاريخ أول توظيف</value></data>
+  <data name="PersonalEmail" xml:space="preserve"><value>البريد الإلكتروني الشخصي</value></data>
+  <data name="MobilePhone" xml:space="preserve"><value>الهاتف المحمول</value></data>
+  <data name="WorkerPermanent" xml:space="preserve"><value>دائم</value></data>
+  <data name="WorkerIntern" xml:space="preserve"><value>متدرّب</value></data>
+  <data name="ContractIndefinite" xml:space="preserve"><value>غير محدد المدة</value></data>
+  <data name="ContractFixedTerm" xml:space="preserve"><value>محدد المدة</value></data>
+  <data name="WorkFullTime" xml:space="preserve"><value>دوام كامل</value></data>
+  <data name="WorkPartTime" xml:space="preserve"><value>دوام جزئي</value></data>
+  <data name="DateOfBirthOnRecord" xml:space="preserve"><value>موجود في السجل</value></data>
+  <data name="NameLockedNote" xml:space="preserve"><value>الاسم مأخوذ من الشخص المطابق ولا يمكن تغييره هنا.</value></data>
+  <data name="PermissionRequired" xml:space="preserve"><value>يلزم الإذن {0}.</value></data>
+  <data name="NeedsCompany" xml:space="preserve"><value>اختر الشركة أولاً</value></data>
+  <data name="NeedsUnit" xml:space="preserve"><value>اختر الوحدة أولاً</value></data>
+  <data name="NeedsStart" xml:space="preserve"><value>أدخل تاريخ البدء أولاً</value></data>
+  <data name="SelectionRemoved" xml:space="preserve"><value>القيمة المختارة لم تعد مناسبة وأُزيلت: {0}.</value></data>
+  <data name="AssignedToSameEmail" xml:space="preserve"><value>مُسند إلى هذا البريد المهني</value></data>
+  <data name="NoManager" xml:space="preserve"><value>لا يوجد مدير</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>تعذرت القراءة</value></data>
+  <data name="LegalEntitySearching" xml:space="preserve"><value>جارٍ البحث…</value></data>
+  <data name="LegalEntityNoMatches" xml:space="preserve"><value>لا توجد شركة مطابقة</value></data>
+  <data name="NotEntered" xml:space="preserve"><value>لم يُدخل</value></data>
+  <data name="SummaryTitle" xml:space="preserve"><value>البيانات المدخلة</value></data>
+  <data name="MissingTitle" xml:space="preserve"><value>حقول إلزامية ناقصة</value></data>
+  <data name="ErrorsTitle" xml:space="preserve"><value>قيم تحتاج إلى تصحيح</value></data>
+  <data name="ReviewReady" xml:space="preserve"><value>جاهز</value></data>
+  <data name="ReviewNotReady" xml:space="preserve"><value>غير جاهز</value></data>
+  <data name="Reason_notBeforeToday" xml:space="preserve"><value>يجب أن يكون قبل اليوم.</value></data>
+  <data name="Reason_beforeStart" xml:space="preserve"><value>لا يمكن أن يسبق تاريخ البدء.</value></data>
+  <data name="Reason_beforeToday" xml:space="preserve"><value>لا يمكن أن يسبق اليوم.</value></data>
+  <data name="Reason_afterStart" xml:space="preserve"><value>لا يمكن أن يلي تاريخ البدء.</value></data>
+  <data name="Reason_mustBeEmpty" xml:space="preserve"><value>يجب أن يكون فارغًا لهذا النوع من العقود.</value></data>
+  <data name="Reason_notReferenceable" xml:space="preserve"><value>لا يمكن استخدامه.</value></data>
+  <data name="Reason_notOpen" xml:space="preserve"><value>غير مفتوح.</value></data>
+  <data name="Reason_occupied" xml:space="preserve"><value>مشغول بالفعل.</value></data>
+  <data name="DependenciesTitle" xml:space="preserve"><value>تعذر التحقق من</value></data>
+  <data name="Dependency_legalEntity" xml:space="preserve"><value>الشركة</value></data>
+  <data name="Dependency_timeZone" xml:space="preserve"><value>المنطقة الزمنية للشركة</value></data>
+  <data name="Dependency_units" xml:space="preserve"><value>الوحدات</value></data>
+  <data name="Dependency_positions" xml:space="preserve"><value>المناصب</value></data>
+  <data name="Dependency_assignments" xml:space="preserve"><value>إسنادات المناصب</value></data>
+  <data name="SearchTemporary" xml:space="preserve"><value>تعذّر إجراء التحقق من الأشخاص المشابهين حاليًا. المسودة محفوظة، أعد المحاولة بعد قليل.</value></data>
+  <data name="SearchLimitExceeded" xml:space="preserve"><value>يحتوي الدليل على أكثر من {0} سجل بهذا الاسم، فتعذّر إكمال التحقق. المسودة محفوظة. تم إبلاغ فريق الدعم؛ أعد التحقق بعد رفع الحد.</value></data>
+  <data name="SearchLimitRecords" xml:space="preserve"><value>أكثر من {0} من سجلات الموارد البشرية تطابق هذه البيانات، فتعذّر إكمال التحقق. المسودة محفوظة. تواصل مع فريق الدعم.</value></data>
+  <data name="SkipToReview" xml:space="preserve"><value>أكمل الباقي لاحقًا وانتقل إلى المراجعة</value></data>
+  <data name="PersonSearchLimit" xml:space="preserve"><value>عدد السجلات المطابقة يتجاوز الحد، فتعذّر إكمال التحقق ولم يُحفظ أي قرار. المسودة محفوظة. تواصل مع فريق الدعم.</value></data>
+  <data name="CandidatesTitle" xml:space="preserve"><value>هل هو أحد هؤلاء الأشخاص؟</value></data>
+  <data name="CandidateDifferent" xml:space="preserve"><value>لا، شخص مختلف</value></data>
+  <data name="SaveDecision" xml:space="preserve"><value>حفظ القرار</value></data>
+  <data name="ChooseCandidate" xml:space="preserve"><value>اختر أحد الخيارات أولاً.</value></data>
+  <data name="CandidateEmployee" xml:space="preserve"><value>سجل موظف</value></data>
+  <data name="CandidateRequest" xml:space="preserve"><value>طلب توظيف مفتوح</value></data>
+  <data name="CandidateDirectory" xml:space="preserve"><value>شخص في الدليل</value></data>
+  <data name="CandidateNotSelectable" xml:space="preserve"><value>لديه عمل مفتوح فلا يمكن اختياره.</value></data>
+  <data name="MatchSameEmail" xml:space="preserve"><value>البريد نفسه</value></data>
+  <data name="MatchSameNameAndBirthDate" xml:space="preserve"><value>الاسم وتاريخ الميلاد نفسهما</value></data>
+  <data name="MatchSameNameInDirectory" xml:space="preserve"><value>الاسم نفسه</value></data>
+  <data name="StatusPendingStart" xml:space="preserve"><value>بانتظار البدء</value></data>
+  <data name="StatusActive" xml:space="preserve"><value>نشط</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>ملغى</value></data>
+  <data name="StatusDraft" xml:space="preserve"><value>مسودة</value></data>
+  <data name="StatusPendingApproval" xml:space="preserve"><value>بانتظار الموافقة</value></data>
+  <data name="StatusInactive" xml:space="preserve"><value>غير نشط</value></data>
+  <data name="DecisionRequired" xml:space="preserve"><value>يلزم اتخاذ قرار.</value></data>
+  <data name="DecisionSaved" xml:space="preserve"><value>تم حفظ القرار.</value></data>
+  <data name="DecisionSamePersonState" xml:space="preserve"><value>سُجّل على أنه الشخص نفسه.</value></data>
+  <data name="DecisionDifferentPersonState" xml:space="preserve"><value>سُجّل على أنه شخص مختلف.</value></data>
+  <data name="DecisionSamePersonUnavailable" xml:space="preserve"><value>لم يعد بالإمكان اختيار الشخص المطابق. قرّر من جديد.</value></data>
   <data name="DraftSaved" xml:space="preserve"><value>تم حفظ المسودة.</value></data>
-  <data name="DraftStarted" xml:space="preserve"><value>تم بدء المسودة.</value></data>
-  <data name="PermissionDenied" xml:space="preserve"><value>تم رفض الإذن.</value></data>
-  <data name="ReferenceFallback" xml:space="preserve"><value>مرجع</value></data>
-  <data name="ReferencesNotValidated" xml:space="preserve"><value>لم يتم التحقق من المراجع.</value></data>
-  <data name="RequestFailed" xml:space="preserve"><value>فشل الطلب.</value></data>
-  <data name="ReviewBlockersPrefix" xml:space="preserve"><value>عوائق المراجعة</value></data>
-  <data name="SearchSameTenantPerson" xml:space="preserve"><value>البحث عن شخص ضمن نفس المستأجر</value></data>
-  <data name="ValidationFailed" xml:space="preserve"><value>فشل التحقق.</value></data>
-  <data name="Valid" xml:space="preserve"><value>صالح</value></data>
+  <data name="NothingToSave" xml:space="preserve"><value>لا يوجد ما يُحفظ بعد.</value></data>
+  <data name="DraftNotEditable" xml:space="preserve"><value>لم يعد هذا الطلب مسودة ولا يمكن تغييره.</value></data>
+  <data name="Reload" xml:space="preserve"><value>إعادة التحميل</value></data>
+  <data name="DraftChangedReload" xml:space="preserve"><value>تغيرت المسودة في مكان آخر. أعد تحميلها ثم حاول مجددًا.</value></data>
+  <data name="SimilarPersonListChanged" xml:space="preserve"><value>تغيرت قائمة الأشخاص المشابهين. راجعها ثم قرّر.</value></data>
+  <data name="ConflictReload" xml:space="preserve"><value>تعذر تنفيذ العملية لأن السجل تغير. أعد التحميل ثم حاول مجددًا.</value></data>
+  <data name="ProtectedFieldUnreadable" xml:space="preserve"><value>تتعذر قراءة قيمة محمية في هذه المسودة. ألغِها وأنشئ مسودة جديدة.</value></data>
+  <data name="ValidationFailed" xml:space="preserve"><value>بعض القيم غير مقبولة. تحقق من الحقول.</value></data>
+  <data name="AuthenticationRequired" xml:space="preserve"><value>انتهت جلستك. سجّل الدخول مجددًا.</value></data>
+  <data name="PermissionDenied" xml:space="preserve"><value>ليست لديك صلاحية لهذا الإجراء.</value></data>
+  <data name="DraftNotFound" xml:space="preserve"><value>لم يُعثر على هذه المسودة.</value></data>
+  <data name="RequestFailed" xml:space="preserve"><value>فشل الطلب. حاول مجددًا.</value></data>
+  <data name="DependencyUnavailable" xml:space="preserve"><value>تعذر الوصول إلى خدمة مطلوبة. حاول لاحقًا.</value></data>
+  <data name="CheckUnreachable" xml:space="preserve"><value>هذا ليس بسبب ما أدخلته: تعذر الوصول إلى خدمة مطلوبة. أعد التحقق عند توفر المعلومات.</value></data>
+  <data name="FieldRefused" xml:space="preserve"><value>لم تُقبل هذه القيمة.</value></data>
+  <data name="FieldDateUnreadable" xml:space="preserve"><value>تعذرت قراءة هذا التاريخ. اختره من التقويم أو اكتبه من جديد.</value></data>
+  <data name="DraftCancelled" xml:space="preserve"><value>أُلغيت المسودة.</value></data>
+  <data name="UnitNoMatches" xml:space="preserve"><value>لا توجد وحدة مطابقة</value></data>
+  <data name="PositionNoMatches" xml:space="preserve"><value>لا توجد وظيفة مطابقة</value></data>
+  <data name="DateLetterDay" xml:space="preserve"><value>يوم</value></data>
+  <data name="DateLetterMonth" xml:space="preserve"><value>شهر</value></data>
+  <data name="DateLetterYear" xml:space="preserve"><value>سنة</value></data>
 </root>

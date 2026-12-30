@@ -3162,6 +3162,60 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Review the draft’s status before choosing an action. Triage and routing are not yet available.</value>
   </data>
+  <data name="Help.EMPLOYEEMASTER.Purpose" xml:space="preserve">
+    <value>Find employees and open hiring requests, and open the profile or request summary of one of them.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Audience" xml:space="preserve">
+    <value>HR staff who are allowed to read employee records across the company.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1Title" xml:space="preserve">
+    <value>Find the record</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1" xml:space="preserve">
+    <value>Type a name or an employee number in the search box.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2Title" xml:space="preserve">
+    <value>Narrow the list</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2" xml:space="preserve">
+    <value>Use the filter button to choose a ready view, a status or a unit.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3Title" xml:space="preserve">
+    <value>Open the record</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3" xml:space="preserve">
+    <value>The button at the end of a row opens the profile of an employee or the summary of a request.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Purpose" xml:space="preserve">
+    <value>Prepare the record of a new hire as a draft, and see what is still missing.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Audience" xml:space="preserve">
+    <value>HR staff who are allowed to create hiring drafts and to read employee records across the company.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1Title" xml:space="preserve">
+    <value>Identity</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1" xml:space="preserve">
+    <value>Choose the company, the start date and the worker type, then write the name, the date of birth and the work email.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2Title" xml:space="preserve">
+    <value>Placement</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2" xml:space="preserve">
+    <value>Choose the organization unit and the position. The manager follows from the position.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3Title" xml:space="preserve">
+    <value>Save the draft</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3" xml:space="preserve">
+    <value>Use "Save draft" at any time. An empty form creates no draft, and nothing is sent for approval from this page.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4Title" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4" xml:space="preserve">
+    <value>Open the last step to see what is missing and to decide about people who look like the same person.</value>
+  </data>
   <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>Define the leave types and their rules.</value></data>
   <data name="Help.LEAVETYPES.Audience" xml:space="preserve"><value>Human resources staff who manage leave</value></data>
   <data name="Help.LEAVETYPES.Step1Title" xml:space="preserve"><value>Create a leave type</value></data>
