@@ -1,5 +1,6 @@
 using Diten.HcmService.Application.Common;
 using Diten.HcmService.Application.Common.Models;
+using Diten.HcmService.Application.Common.Protection;
 using Diten.HcmService.Domain.Entities;
 
 namespace Diten.HcmService.Application.Features.CoreHrEmployeeMaster.Handlers;
@@ -12,50 +13,41 @@ internal static class EmployeeDraftHandlerHelpers
         return tenantContext.HasTenant && tenantId != Guid.Empty;
     }
 
+    /// <summary>A draft belongs to one user of one tenant, so its endpoints need both.</summary>
+    public static bool TryGetCaller(ITenantContext tenantContext, IUserContext userContext, out Guid tenantId, out Guid userId)
+    {
+        userId = userContext.UserId ?? Guid.Empty;
+        return TryGetTenantId(tenantContext, out tenantId) && userId != Guid.Empty;
+    }
+
+    public static Response<T> MissingCaller<T>()
+        => Response<T>.Fail("Tenant and user context are required.", 400);
+
+    /// <summary>The same answer for a draft that does not exist, is another tenant's, or is another user's.</summary>
+    public static Response<T> DraftNotFound<T>()
+        => Response<T>.Fail("Draft session not found.", 404);
+
+    /// <summary>The draft changed since the caller read it, or is being changed right now.</summary>
+    public static Response<T> Conflict<T>()
+        => Response<T>.Fail(HcmResponseCodes.Conflict, 409);
+
     public static Response<T> MissingTenant<T>()
         => Response<T>.Fail("Tenant context is required.", 400);
 
     public static bool IsStale(string? ifMatch, EmployeeDraftSession draftSession)
         => string.IsNullOrWhiteSpace(ifMatch) || !string.Equals(ifMatch, draftSession.ETag, StringComparison.Ordinal);
 
-    public static ReferenceValidationResponse BuildReferenceValidationResponse(IReadOnlyList<ReferenceValidationItem> results)
-        => new(results, results.All(item => item.IsReferenceable));
-
-    public static IReadOnlyList<string> BuildReviewBlockingReasons(EmployeeDraftSession draftSession)
+    /// <summary>Opens the sensitive values of a draft that was read. A value that does not open stops the request.</summary>
+    public static void Reveal(EmployeeDraftSession draftSession, IEmployeeFieldProtector protector)
     {
-        var blockingReasons = new List<string>();
-
-        if (!draftSession.ReferenceValidationSummary.CanReview)
+        try
         {
-            blockingReasons.Add("references_not_validated");
+            draftSession.RevealSensitiveValues(
+                protector.Open(EmployeeProtectedRecord.Draft(draftSession.TenantId, draftSession.Id), draftSession.Protected));
         }
-
-        var requiredPayloadKeys = new[]
+        catch (EmployeeProtectedFieldUnreadableException exception)
         {
-            "person_id",
-            "legal_name",
-            "worker_type",
-            "employment_type",
-            "hire_date",
-            "organization_unit_id",
-            "position_id",
-            "legal_entity_id",
-            "sensitivity_level"
-        };
-
-        var allPayload = draftSession.Steps.Values
-            .SelectMany(step => step.Payload)
-            .GroupBy(pair => pair.Key, StringComparer.OrdinalIgnoreCase)
-            .ToDictionary(group => group.Key, group => group.First().Value, StringComparer.OrdinalIgnoreCase);
-
-        foreach (var key in requiredPayloadKeys)
-        {
-            if (!allPayload.TryGetValue(key, out var value) || value is null || string.IsNullOrWhiteSpace(Convert.ToString(value)))
-            {
-                blockingReasons.Add($"missing_{key}");
-            }
+            throw exception.ForRequest(draftSession);
         }
-
-        return blockingReasons;
     }
 }

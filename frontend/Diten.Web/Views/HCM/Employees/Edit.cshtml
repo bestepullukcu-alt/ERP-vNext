@@ -1,0 +1,28 @@
+@using Diten.Web.Models.HCM.Employees
+@using Diten.Web.Views.HCM.Employees
+@using Microsoft.AspNetCore.Mvc.Localization
+@model EmployeeFormViewModel
+@inject IHtmlLocalizer<EmployeeDraftCreate> Localizer
+@{
+    ViewData["Title"] = Localizer["FormEditTitle"].Value;
+    ViewData["PageCode"] = "EMPLOYEEFORM";
+    Layout = "_LayoutTenantShell";
+}
+
+@* UAS-001 — the keys are the controller's; nothing of the form is drawn without them. *@
+@if (!Diten.Web.Security.PermissionClaims.HasPermission(User, "mod0251.employee.create_draft")
+     || !Diten.Web.Security.PermissionClaims.HasPermission(User, "mod0251.employee.read-tenant-wide"))
+{
+    <partial name="_AccessDenied" model="@Localizer["FormEditTitle"].Value" />
+    return;
+}
+
+<partial name="~/Views/HCM/Employees/_Form.cshtml" model="Model" />
+
+@section Styles {
+    <link rel="stylesheet" href="~/assets/vendor/libs/bs-stepper/bs-stepper.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <partial name="~/Views/HCM/Employees/_FormScripts.cshtml" />
+}

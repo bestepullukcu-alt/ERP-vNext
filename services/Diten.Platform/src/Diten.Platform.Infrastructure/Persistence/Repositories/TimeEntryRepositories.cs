@@ -358,6 +358,20 @@ public sealed class LegalEntityTimeSettingRepository : TenantRepository<LegalEnt
         return Collection.Find(filter).FirstOrDefaultAsync(ct)!;
     }
 
+    public async Task<IReadOnlyList<LegalEntityTimeSetting>> ListByLegalEntityIdsAsync(
+        IReadOnlyCollection<Guid> legalEntityIds, CancellationToken ct = default)
+    {
+        if (legalEntityIds.Count == 0)
+        {
+            return [];
+        }
+
+        var filter = Builders<LegalEntityTimeSetting>.Filter.And(
+            ExecutionFilter,
+            Builders<LegalEntityTimeSetting>.Filter.In(x => x.LegalEntityId, legalEntityIds));
+        return await Collection.Find(filter).ToListAsync(ct);
+    }
+
     public async Task<bool> AnyTimerEnabledAsync(CancellationToken ct = default)
     {
         var filter = Builders<LegalEntityTimeSetting>.Filter.And(

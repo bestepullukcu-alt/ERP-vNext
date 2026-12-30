@@ -1,0 +1,1684 @@
+const fs = require("fs");
+const path = require("path");
+const { loadScript } = require("./load-script");
+
+/* MOD-0251 DL-3 — the hiring form with its real markup, its real script and the real shared counter, date field, select
+   and stepper. Only fetch and the confirmation dialog are fake. */
+const webRoot = path.resolve(__dirname, "..");
+const read = (...p) => fs.readFileSync(path.join(webRoot, ...p), "utf8");
+const view = (name) => read("Views", "HCM", "Employees", name)
+  .replace(/@\*[\s\S]*?\*@/g, "")
+  .replace(/^@(using|inject|model)[^\n]*\n/gm, "");
+const markup = (draftId) => {
+  const steps = [1, 2, 3, 4].map((n) => `<div class="step" data-target="#hcm-step-${n}">`
+    + `<button type="button" class="step-trigger" id="hcm-step-${n}-trigger">${n}</button></div>`).join("");
+  return view("_Form.cshtml")
+    .replace(/^@\{[\s\S]*?\n\}\n/m, "")
+    .replace(/@\{\s*var steps[\s\S]*?@for[\s\S]*?\n {28}\}\n/, `${steps}\n`)
+    .replace(/<partial name="~\/Views\/HCM\/Employees\/(_Form\w+)\.cshtml"[^>]*\/>/g, (_, part) => view(`${part}.cshtml`))
+    .replace("@Html.AntiForgeryToken()", '<input type="hidden" name="__RequestVerificationToken" value="token-1">')
+    .replace("@Model.DraftSessionId", draftId || "")
+    .replace('@(canReadCompanies ? "true" : "false")', "true")
+    .replace(/@title/g, "title")
+    .replace(/@(?:Shared)?Localizer\["(\w+)"\]/g, "$1");
+};
+
+/* The product's confirmation component, run as it is written; only SweetAlert underneath it is fake. */
+const loadSharedConfirm = () => {
+  const source = read("Views", "Shared", "_GlobalConfirmation.cshtml");
+  const script = source.slice(source.indexOf("window.DitenDialogAppearance = function"), source.lastIndexOf("</script>"))
+    .replace(/@Json\.Serialize\(SharedLocalizer\["([^"]+)"\]\.Value\)/g, '"$1"');
+  // eslint-disable-next-line no-new-func
+  new Function("window", "Swal", script)(window, window.Swal);
+};
+
+const languages = ["en", "tr", "fr", "es", "zh", "ar", "ru"];
+const resx = (language) => {
+  const xml = read("Resources", "Views", "HCM", "Employees", `EmployeeDraftCreate.${language}.resx`);
+  return Object.fromEntries([...xml.matchAll(/<data name="(\w+)"[^>]*>\s*<value>([\s\S]*?)<\/value>/g)]
+    .map(([, key, text]) => [key, text]));
+};
+const words = resx("tr");
+/* The words the page takes from the shared resource. */
+const sharedWords = Object.fromEntries([...read("Resources", "SharedResource.tr.resx")
+  .matchAll(/<data name="(BackToList|Loading|SelectPlaceholder)"[^>]*>\s*<value>([\s\S]*?)<\/value>/g)]
+  .map(([, key, text]) => [key, text]));
+
+const until = async (predicate, ms = 4000) => {
+  const end = Date.now() + ms;
+  while (Date.now() < end) { if (predicate()) return; await new Promise((r) => setTimeout(r, 5)); }
+  throw new Error("timed out");
+};
+const settle = () => new Promise((r) => setTimeout(r, 40));
+
+const ID = "6f9619ff-8b86-d011-b42d-00c04fc964ff";
+const COMPANY = "11111111-0000-4000-8000-000000000001";
+const UNIT = "22222222-0000-4000-8000-000000000002";
+const POSITION = "33333333-0000-4000-8000-000000000003";
+const EMPTY = {
+  draftSessionId: ID, requestStatus: "Draft", legalEntityId: null, plannedStartDate: null, workerType: null,
+  legalFirstName: null, legalMiddleName: null, legalLastName: null, dateOfBirth: null, workEmail: null,
+  organizationUnitId: null, positionId: null, contractType: null, contractEndDate: null, workMode: null,
+  probationEndDate: null, firstHireDate: null, personalEmail: null, mobilePhone: null, version: 1, eTag: "\"1\"",
+  similarPersonDecision: null, nameLocked: false, dateOfBirthLocked: false, dateOfBirthOnRecord: false
+};
+const FULL = {
+  ...EMPTY, legalEntityId: COMPANY, plannedStartDate: "2027-03-01", workerType: "permanent", legalFirstName: "Yapay",
+  legalMiddleName: "Orta", legalLastName: "Aday", dateOfBirth: "1990-12-05", workEmail: "is@example.test",
+  organizationUnitId: UNIT, positionId: POSITION, contractType: "fixed-term", contractEndDate: "2027-12-31",
+  workMode: "part-time", probationEndDate: "2027-05-01", firstHireDate: "2020-02-29", personalEmail: "kisisel@example.test",
+  mobilePhone: "+90 555 000 00 00"
+};
+const ready = { ready: true, missing: [], errors: [], candidates: [], decision: { state: "none" }, search: { state: "ok" }, dependencies: [] };
+const ok = (data) => ({ status: 200, body: { data, errors: [] } });
+const failed = (status, code, data = null) => ({ status, body: { data, errors: code ? [code] : [], message: "Server sentence that must never show." } });
+
+/* A small stand-in of the service behind the proxy: it stores what is sent, as the service would. */
+const service = (overrides = {}) => {
+  const asked = [];
+  const stored = { draft: { ...(overrides.draft || EMPTY) }, created: 0 };
+  const answer = async (method, url, body, headers) => {
+    asked.push({ method, url, body, headers });
+    const special = overrides.answers?.(method, url, body, stored);
+    if (special) return special;
+    if (url.includes("/reference-api/") && url.endsWith("lookup-validation")) return ok({ legalEntityId: COMPANY, displayName: "Deneme A.Ş.", lifecycleState: "ACTIVE" });
+    if (url.includes("/reference-api/")) {
+      return ok([
+        { legalEntityId: COMPANY, legalName: "Deneme A.Ş.", code: "DNM", lifecycleState: "ACTIVE", referenceable: true },
+        { legalEntityId: "99999999-0000-4000-8000-000000000009", legalName: "Başka Ltd", code: "BSK", lifecycleState: "DRAFT", referenceable: true }
+      ]);
+    }
+    if (method === "POST" && url.endsWith("/drafts/api")) { stored.created += 1; return ok({ draftSessionId: ID, eTag: "\"1\"" }); }
+    if (url.endsWith("/options")) {
+      return ok({
+        units: { state: "ok", items: [{ id: UNIT, name: "Üretim" }] },
+        positions: stored.draft.organizationUnitId
+          ? { state: "ok", items: [{ id: POSITION, name: "Uzman", assignedToSameEmail: false }] } : { state: "needsUnit", items: [] },
+        manager: { state: "ok", name: "Deneme Yönetici" }
+      });
+    }
+    if (url.endsWith("/check")) return ok(ready);
+    if (method === "PATCH") {
+      const { idempotencyKey, ...changed } = body;
+      const version = stored.draft.version + 1;
+      stored.draft = { ...stored.draft, ...changed, version, eTag: `"${version}"` };
+      return ok(stored.draft);
+    }
+    if (method === "GET") return ok(stored.draft);
+    return failed(500, "HCM_UNEXPECTED");
+  };
+  return { asked, stored, answer };
+};
+
+let listeners = [];
+let navigated = [];
+const mount = async (server, { draftId = "", canReadCompanies = true, swal, language = "tr" } = {}) => {
+  listeners.forEach(([target, type, fn]) => target.removeEventListener(type, fn));
+  listeners = [];
+  const add = document.addEventListener.bind(document);
+  document.addEventListener = (type, fn, opts) => { listeners.push([document, type, fn]); return add(type, fn, opts); };
+  document.documentElement.setAttribute("lang", language);
+  document.body.innerHTML = markup(draftId);
+  if (!canReadCompanies) document.getElementById("hcm-employee-form-page").dataset.canReadCompanies = "false";
+  window.history.replaceState(null, "", "/HCM/Employees/Create");
+  window.L10n = {
+    ...words, Select: sharedWords.SelectPlaceholder, BackToList: sharedWords.BackToList, Loading: sharedWords.Loading,
+    RequiredProgressText: "{0} / {1}", ValidationErrorsText: "{0}"
+  };
+  window.showToast = vi.fn();
+  window.BackboneShell = { handOverToast: vi.fn() };
+  window.Swal = global.Swal = { fire: vi.fn(swal || (async () => ({ isConfirmed: false }))), showValidationMessage: vi.fn() };
+  loadSharedConfirm();
+  window.fetch = global.fetch = async (url, init = {}) => {
+    const body = init.body ? JSON.parse(init.body) : undefined;
+    const response = await server.answer(init.method || "GET", String(url), body, init.headers || {});
+    return { ok: response.status === 200, status: response.status, text: async () => response.text ?? JSON.stringify(response.body) };
+  };
+  loadScript("wwwroot/assets/vendor/libs/jquery/jquery.js");
+  loadScript("wwwroot/assets/vendor/libs/select2/select2.js");
+  loadScript("wwwroot/assets/vendor/libs/flatpickr/flatpickr.js");
+  loadScript("wwwroot/assets/vendor/libs/bs-stepper/bs-stepper.js");
+  loadScript("wwwroot/assets/js/shared/diten-datefield.js");
+  loadScript("wwwroot/assets/js/custom/required-fields-tracker.js");
+  loadScript("wwwroot/assets/js/HCM/Employees/employee-ui.js");
+  loadScript("wwwroot/assets/js/HCM/Employees/form.js");
+  // The browser fires this after the page scripts ran; the shared counter waits for it.
+  document.dispatchEvent(new Event("DOMContentLoaded"));
+  navigated = [];
+  window.HcmEmployeeForm.navigate = (url) => navigated.push(url);
+  await window.HcmEmployeeForm.ready;
+  await settle();
+  return window.HcmEmployeeForm;
+};
+
+const control = (name) => document.getElementById(`hcm-${name}`);
+// A date field keeps what it sends out of sight and shows the reader a box of its own.
+const shownBox = (name) => control(name)._flatpickr?.altInput || control(name);
+const type = async (name, text) => {
+  const node = control(name);
+  if (node.tagName === "SELECT" && text && ![...node.options].some((o) => o.value === text)) {
+    node.appendChild(new Option(text, text));
+  }
+  if (node._flatpickr && text) node._flatpickr.setDate(text, false);
+  node.value = text;
+  window.jQuery(node).trigger("change");
+  node.dispatchEvent(new Event("input", { bubbles: true }));
+  await settle();
+};
+const click = async (selector) => { document.querySelector(selector).click(); await settle(); };
+const mistype = async (name, text) => {
+  const node = shownBox(name);
+  node.focus();
+  node.value = text;
+  node.dispatchEvent(new Event("input", { bubbles: true }));
+  node.blur();
+  await settle();
+};
+const counter = () => document.querySelector("[data-required-tracker] .required-text").textContent;
+const shown = (selector) => !document.querySelector(selector).classList.contains("d-none");
+const messageKey = () => (shown("#hcm-form-message") ? document.getElementById("hcm-form-message").dataset.key : "");
+// What the decision button was answered with is said under it, not at the top of the page.
+const decisionBox = () => document.getElementById("hcm-decision-result");
+const decisionKey = () => (decisionBox()?.querySelector(".alert") ? decisionBox().dataset.key : "");
+const writes = (server) => server.asked.filter((r) => r.method !== "GET");
+
+describe("hiring form", () => {
+  it("opens the last step of an empty form, lists ten missing fields as links and opens no draft (AC-18)", async () => {
+    const server = service();
+    const form = await mount(server);
+    await click("#hcm-step-4-trigger");
+    await until(() => document.querySelectorAll('[data-review="missing"] [data-goto-field]').length > 0);
+
+    expect(document.querySelectorAll('[data-review="missing"] [data-goto-field]')).toHaveLength(10);
+    expect(document.getElementById("hcm-check-result").textContent).toBe(words.ReviewNotReady);
+    expect(writes(server)).toHaveLength(0);
+    expect(document.getElementById("hcm-form-save").disabled).toBe(false);
+    await click("#hcm-form-save");
+    expect(messageKey()).toBe("NothingToSave");
+    expect(writes(server)).toHaveLength(0);
+    expect(form.draftId()).toBe("");
+    await click('[data-goto-field="workEmail"]');
+    expect(document.getElementById("hcm-step-1").classList.contains("active")).toBe(true);
+  });
+
+  it("counts 3 of 10, then 4 of 11 for a fixed term and 4 of 10 with the end date emptied (AC-19)", async () => {
+    const server = service();
+    const form = await mount(server);
+    await type("legalFirstName", "Yapay");
+    await type("legalLastName", "Aday");
+    await type("workEmail", "is@example.test");
+    expect(counter()).toBe("3 / 10");
+
+    await type("contractType", "fixed-term");
+    await settle();
+    expect(counter()).toBe("4 / 11");
+    await type("contractEndDate", "2027-12-31");
+    expect(counter()).toBe("5 / 11");
+    await form.save();
+    expect(server.stored.draft.contractEndDate).toBe("2027-12-31");
+
+    await type("contractType", "indefinite");
+    expect(counter()).toBe("4 / 10");
+    expect(control("contractEndDate").value).toBe("");
+    expect(shown('[data-field="contractEndDate"]')).toBe(false);
+    await form.save();
+    expect(server.stored.draft.contractEndDate).toBeNull();
+    // Going to another step changes nothing of the count: the other steps stay counted.
+    await click("#hcm-step-2-trigger");
+    await type("workMode", "full-time");
+    expect(counter()).toBe("4 / 10");
+    // The steps that are not on the screen stay counted: none of them is hidden with the class the counter skips.
+    expect(document.querySelectorAll(".bs-stepper-content > .content.d-none")).toHaveLength(0);
+  });
+
+  it("brings back all seventeen fields of a saved draft, and an emptied field stays empty (AC-20)", async () => {
+    const server = service({ draft: { ...FULL } });
+    const form = await mount(server, { draftId: ID });
+    await until(() => control("positionId").value === POSITION);
+    const expected = { ...FULL };
+    for (const name of ["legalEntityId", "plannedStartDate", "workerType", "legalFirstName", "legalMiddleName", "legalLastName",
+      "dateOfBirth", "workEmail", "organizationUnitId", "positionId", "contractType", "contractEndDate", "workMode",
+      "probationEndDate", "firstHireDate", "personalEmail", "mobilePhone"]) {
+      expect([name, control(name).value]).toEqual([name, expected[name]]);
+    }
+    expect(Object.keys(form.changes())).toHaveLength(0);
+    expect(writes(server)).toHaveLength(0);
+    expect(control("legalEntityId").selectedOptions[0].textContent).toBe("Deneme A.Ş.");
+    expect(document.getElementById("hcm-manager").textContent).toBe("Deneme Yönetici");
+
+    await type("legalMiddleName", "");
+    await click("#hcm-form-save");
+    const patch = server.asked.filter((r) => r.method === "PATCH").pop();
+    expect(Object.keys(patch.body).sort()).toEqual(["idempotencyKey", "legalMiddleName"]);
+    expect(patch.body.legalMiddleName).toBeNull();
+    expect(patch.headers["If-Match"]).toBe("\"1\"");
+    expect(patch.headers.RequestVerificationToken).toBe("token-1");
+
+    const again = await mount(server, { draftId: ID });
+    expect(control("legalMiddleName").value).toBe("");
+    expect(again.draftId()).toBe(ID);
+  });
+
+  it("creates one draft for two quick clicks, then edits it, and puts its address in the bar", async () => {
+    const server = service();
+    await mount(server);
+    await type("legalFirstName", "Yapay");
+    document.getElementById("hcm-form-save").click();
+    document.getElementById("hcm-form-save").click();
+    await until(() => window.showToast.mock.calls.length > 0);
+    await settle();
+
+    expect(server.stored.created).toBe(1);
+    expect(server.asked.filter((r) => r.method === "PATCH")).toHaveLength(1);
+    expect(window.location.pathname).toBe(`/HCM/Employees/Edit/${ID}`);
+    expect(window.location.search).toBe("");
+    expect(window.localStorage.length).toBe(0);
+    expect(shown('#hcm-form-actions [data-action="cancel-draft"]')).toBe(true);
+  });
+
+  it("saves before the last step only when something changed, and keeps the check result apart from the save message", async () => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+    await click("#hcm-step-4-trigger");
+    await until(() => document.getElementById("hcm-check-result").textContent === words.ReviewReady);
+    expect(writes(server)).toHaveLength(0);
+
+    await click("#hcm-step-1-trigger");
+    await type("legalLastName", "Yeni");
+    await click("#hcm-step-4-trigger");
+    await until(() => messageKey() === "DraftSaved" && server.asked.filter((r) => r.url.endsWith("/check")).length === 2);
+    await settle();
+    expect(document.getElementById("hcm-check-result").textContent).toBe(words.ReviewReady);
+    expect(document.querySelector('[data-summary="legalLastName"]').textContent).toBe("Yeni");
+
+    // A save on the last step says so in the message of the form and leaves the result of the check alone.
+    await type("legalLastName", "Son");
+    await click("#hcm-form-save");
+    await until(() => server.asked.filter((r) => r.method === "PATCH").length === 2);
+    await settle();
+    expect(window.showToast).toHaveBeenLastCalledWith(words.DraftSaved, "success");
+    expect(messageKey()).toBe("");
+    expect(document.getElementById("hcm-check-result").textContent).toBe(words.ReviewReady);
+  });
+
+  it("shows the company found by name from a list answer, without lifecycle codes (Ek-8, Ek-9)", async () => {
+    const server = service();
+    const form = await mount(server);
+    const found = await form.searchCompanies("dene");
+    expect(found).toEqual([{ id: COMPANY, text: "Deneme A.Ş." }]);
+    window.jQuery(control("legalEntityId")).select2("open");
+    await until(() => [...document.querySelectorAll(".select2-results__option")].some((o) => o.textContent === "Deneme A.Ş."), 6000);
+    const choice = [...document.querySelectorAll(".select2-results__option")].find((o) => o.textContent === "Deneme A.Ş.");
+    window.jQuery(choice).trigger("mouseup");
+    await settle();
+    expect(control("legalEntityId").value).toBe(COMPANY);
+    expect(document.body.textContent).not.toMatch(/ACTIVE|DRAFT\b/);
+    expect(JSON.stringify(words)).not.toMatch(/tenant/i);
+  });
+
+  it("names the missing permission in place of each list, and stops waiting (AC-57)", async () => {
+    const cases = [
+      ["organizationUnitId", { units: { state: "forbidden", items: [], permission: "platform.organization-units.read" }, positions: { state: "needsUnit", items: [] } }, "platform.organization-units.read"],
+      ["positionId", { units: { state: "ok", items: [{ id: UNIT, name: "Üretim" }] }, positions: { state: "forbidden", items: [], permission: "platform.positions.read" } }, "platform.positions.read"],
+      ["positionId", { units: { state: "ok", items: [{ id: UNIT, name: "Üretim" }] }, positions: { state: "forbidden", items: [], permission: "platform.position-assignments.read" } }, "platform.position-assignments.read"]
+    ];
+    for (const [field, lists, permission] of cases) {
+      const server = service({
+        draft: { ...FULL },
+        answers: (method, url) => (url.endsWith("/options") ? ok({ ...lists, manager: { state: "none" } }) : null)
+      });
+      await mount(server, { draftId: ID });
+      const wrapper = document.querySelector(`[data-field="${field}"]`);
+      await until(() => wrapper.querySelector("[data-note]").textContent !== "");
+      expect(wrapper.querySelector("[data-note]").textContent).toBe(words.PermissionRequired.replace("{0}", permission));
+      expect(wrapper.querySelector("[data-control]").classList.contains("d-none")).toBe(true);
+    }
+
+    for (const server of [service(), service({ draft: { ...FULL }, answers: (m, url) => (url.includes("/reference-api/") ? failed(403) : null) })]) {
+      const held = server.stored.draft.legalEntityId !== null;
+      await mount(server, held ? { draftId: ID } : { canReadCompanies: false });
+      const wrapper = document.querySelector('[data-field="legalEntityId"]');
+      await until(() => wrapper.querySelector("[data-note]").textContent !== "");
+      expect(wrapper.querySelector("[data-note]").textContent).toBe(words.PermissionRequired.replace("{0}", "mdm.legal-entities.read"));
+      expect(wrapper.querySelector("[data-control]").classList.contains("d-none")).toBe(true);
+    }
+  });
+
+  it("removes a choice that no longer fits, says so, and does not let a late answer bring it back", async () => {
+    let slow;
+    let calls = 0;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url) => {
+        if (!url.endsWith("/options")) return null;
+        calls += 1;
+        if (calls === 1) return new Promise((resolve) => { slow = resolve; });
+        return ok({ units: { state: "ok", items: [] }, positions: { state: "needsUnit", items: [] }, manager: { state: "none" } });
+      }
+    });
+    const mounting = mount(server, { draftId: ID });
+    await until(() => calls === 1);
+    await type("plannedStartDate", "2027-04-01");
+    await until(() => calls === 2);
+    await settle();
+    slow(ok({ units: { state: "ok", items: [{ id: UNIT, name: "Üretim" }] }, positions: { state: "ok", items: [{ id: POSITION, name: "Uzman" }] }, manager: { state: "ok", name: "Geç Gelen" } }));
+    await mounting;
+    await settle();
+
+    expect(control("organizationUnitId").value).toBe("");
+    expect(control("positionId").value).toBe("");
+    expect(document.querySelector('[data-field="organizationUnitId"] [data-note]').textContent).toContain(words.SelectionRemoved.split("{0}")[0]);
+    expect(document.getElementById("hcm-manager").textContent).not.toBe("Geç Gelen");
+  });
+
+  it("shows the manager of the position in the summary of the last step", async () => {
+    await mount(service({ draft: { ...FULL } }), { draftId: ID });
+    await click("#hcm-step-4-trigger");
+    await until(() => document.querySelector('[data-summary="manager"]') !== null);
+    const row = document.querySelector('[data-summary="manager"]');
+    expect(row.textContent).toBe("Deneme Yönetici");
+    expect(row.previousElementSibling.textContent).toBe(words.Manager);
+  });
+
+  it("locks what a same-person decision locks and says the birth date is on record (AC-22)", async () => {
+    const server = service({ draft: { ...FULL, dateOfBirth: null, nameLocked: true, dateOfBirthLocked: true, dateOfBirthOnRecord: true } });
+    const form = await mount(server, { draftId: ID });
+    expect(control("legalFirstName").readOnly).toBe(true);
+    expect(control("legalMiddleName").readOnly).toBe(true);
+    expect(control("legalLastName").readOnly).toBe(true);
+    expect(control("dateOfBirth").disabled).toBe(true);
+    expect(shown('[data-field="dateOfBirth"]')).toBe(false);
+    expect(shown("[data-birth-date-on-record]")).toBe(true);
+    control("legalLastName").value = "Elle";
+    expect(form.changes()).toEqual({});
+    await click("#hcm-step-4-trigger");
+    await until(() => document.querySelector('[data-summary="dateOfBirth"]') !== null);
+    expect(document.querySelector('[data-summary="dateOfBirth"]').textContent).toBe(words.DateOfBirthOnRecord);
+  });
+
+  it("does not send a date of birth it was not given, also when nothing locks it", async () => {
+    const server = service({ draft: { ...FULL, dateOfBirth: null, dateOfBirthOnRecord: true } });
+    const form = await mount(server, { draftId: ID });
+    control("dateOfBirth").value = "1999-01-01";
+    expect(form.changes()).toEqual({});
+  });
+
+  // The service offers only what is free: a saved choice can be missing from the list without having been given up.
+  const offering = (units, positions) => (method, url) => (url.endsWith("/options")
+    ? ok({ units: { state: "ok", items: units }, positions: { state: "ok", items: positions }, manager: { state: "none" } }) : null);
+
+  it("keeps a saved position that is no longer offered and sends nothing about it", async () => {
+    const server = service({ draft: { ...FULL }, answers: offering([{ id: UNIT, name: "Üretim" }], []) });
+    const form = await mount(server, { draftId: ID });
+    expect(control("positionId").value).toBe(POSITION);
+    expect(control("positionId").selectedOptions[0].textContent).toBe(words.NameUnavailable);
+    await click("#hcm-step-4-trigger");
+    await settle();
+    expect(form.changes()).toEqual({});
+    expect(writes(server)).toHaveLength(0);
+    expect(server.stored.draft.positionId).toBe(POSITION);
+  });
+
+  it("shows the name of a saved position that is no longer offered, when the service gives it", async () => {
+    for (const [selected, text] of [
+      [{ id: POSITION, name: "Kayıtlı uzman" }, "Kayıtlı uzman"],
+      [{ id: "77777777-0000-4000-8000-000000000007", name: "Başka kayıt" }, words.NameUnavailable]
+    ]) {
+      const server = service({
+        draft: { ...FULL },
+        answers: (method, url) => (url.endsWith("/options")
+          ? ok({ units: { state: "ok", items: [{ id: UNIT, name: "Üretim" }] }, positions: { state: "ok", items: [], selected }, manager: { state: "none" } })
+          : null)
+      });
+      await mount(server, { draftId: ID });
+      expect(control("positionId").value).toBe(POSITION);
+      expect(control("positionId").selectedOptions[0].textContent).toBe(text);
+      await click("#hcm-step-4-trigger");
+      await until(() => document.querySelector('[data-summary="positionId"]') !== null);
+      expect(document.querySelector('[data-summary="positionId"]').textContent).toBe(text);
+      expect(writes(server)).toHaveLength(0);
+    }
+  });
+
+  it("keeps a saved unit that is no longer offered, and drops the position when the unit is changed", async () => {
+    const other = "55555555-0000-4000-8000-000000000005";
+    const server = service({ draft: { ...FULL }, answers: offering([{ id: other, name: "Depo" }], []) });
+    const form = await mount(server, { draftId: ID });
+    expect(control("organizationUnitId").value).toBe(UNIT);
+    expect(control("positionId").value).toBe(POSITION);
+    await type("organizationUnitId", other);
+    await until(() => control("positionId").value === "");
+    expect(form.changes()).toEqual({ positionId: null });
+  });
+
+
+  it("does not send a date that was typed wrong, keeps the mark and does not call the draft saved", async () => {
+    const server = service({ draft: { ...FULL } });
+    const form = await mount(server, { draftId: ID });
+    await mistype("dateOfBirth", "31.02.abc");
+    expect(shownBox("dateOfBirth").classList.contains("is-invalid")).toBe(true);
+    await click("#hcm-form-save");
+    expect(writes(server)).toHaveLength(0);
+    expect(messageKey()).toBe("ValidationFailed");
+    await type("mobilePhone", "+90 555 111 11 11");
+    await click("#hcm-form-save");
+    const patch = writes(server).pop();
+    expect(patch.body).not.toHaveProperty("dateOfBirth");
+    expect(server.stored.draft.dateOfBirth).toBe(FULL.dateOfBirth);
+    expect(shownBox("dateOfBirth").classList.contains("is-invalid")).toBe(true);
+    expect(messageKey()).toBe("ValidationFailed");
+    expect(form.changes()).toEqual({});
+  });
+
+  it("does not call a draft saved by a step change while a date stands refused", async () => {
+    const server = service({ draft: { ...FULL } });
+    const form = await mount(server, { draftId: ID });
+    await mistype("dateOfBirth", "abc");
+    await type("mobilePhone", "+90 555 222 22 22");
+    await form.save();
+    expect(server.stored.draft.mobilePhone).toBe("+90 555 222 22 22");
+    expect(messageKey()).toBe("ValidationFailed");
+  });
+
+  it("keeps the mark of a wrong date when there was no date to begin with", async () => {
+    const server = service({ draft: { ...FULL, dateOfBirth: null } });
+    await mount(server, { draftId: ID });
+    await mistype("dateOfBirth", "abc");
+    await type("mobilePhone", "+90 555 111 11 11");
+    await click("#hcm-form-save");
+    expect(shownBox("dateOfBirth").classList.contains("is-invalid")).toBe(true);
+  });
+
+  it("still sends a date that the user emptied on purpose", async () => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+    await mistype("dateOfBirth", "");
+    await click("#hcm-form-save");
+    expect(writes(server).pop().body.dateOfBirth).toBe(null);
+  });
+
+  const candidates = [
+    { key: "c1", type: "employee", fullName: "<b>Eski</b> Çalışan", employeeNumber: "E-1", organizationUnit: { state: "ok", name: "Üretim" }, status: "Cancelled", reasons: ["sameEmail"], selectable: true },
+    { key: "c2", type: "request", fullName: "Açık İstek", employeeNumber: null, organizationUnit: { state: "none" }, status: "Draft", reasons: ["sameNameAndBirthDate"], selectable: false },
+    { key: "c3", type: "directory", fullName: "Dizin Kişisi", employeeNumber: null, organizationUnit: { state: "forbidden" }, status: "Inactive", reasons: ["sameNameInDirectory"], selectable: true }
+  ];
+  const required = { ...ready, ready: false, candidates, decision: { state: "required" } };
+
+  it("shows the candidates with words and sends the decision with what was on the screen", async () => {
+    let decided = null;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url, body, stored) => {
+        if (url.endsWith("/check")) return ok(decided ? { ...ready, candidates, decision: { state: "samePerson", candidateKey: "c1" } } : required);
+        if (url.endsWith("/similar-person-decision")) {
+          decided = body;
+          stored.draft = { ...stored.draft, legalFirstName: "Eski", nameLocked: true, eTag: "\"2\"", version: 2 };
+          return ok({ draft: stored.draft, candidates: null });
+        }
+        return null;
+      }
+    });
+    await mount(server, { draftId: ID });
+    await click("#hcm-step-4-trigger");
+    await until(() => document.querySelectorAll('input[name="hcm-candidate"]').length === 4);
+
+    const block = document.querySelector('[data-review="candidates"]');
+    expect(block.textContent).toContain("<b>Eski</b> Çalışan");
+    expect(block.querySelector("b")).toBeNull();
+    for (const text of [words.CandidateEmployee, words.StatusCancelled, words.MatchSameEmail, words.CandidateNotSelectable, words.StatusInactive, words.CandidateDifferent]) {
+      expect(block.textContent).toContain(text);
+    }
+    expect(block.textContent).not.toMatch(/sameEmail|sameNameAndBirthDate|employee|directory|Cancelled|Inactive/);
+    expect(document.querySelector('input[value="c2"]').disabled).toBe(true);
+    const region = decisionBox();
+    expect(region.getAttribute("role")).toBe("status");
+    expect(region.getAttribute("aria-live")).toBe("polite");
+    // The live region is in the page and empty before anything is said in it, so a screen reader hears the answer.
+    expect(region.textContent.trim()).toBe("");
+    expect(document.querySelector('[data-action="decide"]').compareDocumentPosition(region) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    await click('[data-action="decide"]');
+    expect(decisionKey()).toBe("ChooseCandidate");
+    expect(messageKey()).toBe("");
+    const choice = document.querySelector('input[value="c1"]');
+    choice.checked = true;
+    choice.dispatchEvent(new Event("change", { bubbles: true }));
+    expect(decisionKey()).toBe("");
+    await click('[data-action="decide"]');
+    await until(() => decisionKey() === "DecisionSaved");
+    expect(decisionBox()).toBe(region);
+    expect(region.textContent.trim()).toBe(words.DecisionSaved);
+    expect(messageKey()).toBe("");
+    await click("#hcm-step-1-trigger");
+    await click("#hcm-step-4-trigger");
+    await until(() => decisionKey() === "");
+
+    // The decision is made on the version that was read.
+    expect(server.asked.find((r) => r.url.endsWith("/similar-person-decision")).headers["If-Match"]).toBe("\"1\"");
+    expect(decided.decision).toBe("SamePerson");
+    expect(decided.candidateKey).toBe("c1");
+    expect(decided.seenCandidateKeys).toEqual(["c1", "c2", "c3"]);
+    expect(control("legalFirstName").value).toBe("Eski");
+    expect(control("legalFirstName").readOnly).toBe(true);
+    expect(block.querySelector("[data-decision-state]").textContent).toBe(words.DecisionSamePersonState);
+  });
+
+  it("shows a temporary and a permanent search limit, and offers no decision over the limit (AC-21)", async () => {
+    for (const [search, text] of [
+      [{ state: "temporary" }, words.SearchTemporary],
+      [{ state: "limitExceeded", limit: 1000, scope: "directory" }, words.SearchLimitExceeded.replace("{0}", "1000")],
+      [{ state: "limitExceeded", limit: 1000, scope: "records" }, words.SearchLimitRecords?.replace("{0}", "1000")]
+    ]) {
+      const server = service({ draft: { ...FULL }, answers: (m, url) => (url.endsWith("/check") ? ok({ ...required, search }) : null) });
+      await mount(server, { draftId: ID });
+      await click("#hcm-step-4-trigger");
+      await until(() => shown('[data-review="search"]'));
+      expect(document.querySelector('[data-review="search"]').textContent).toBe(text);
+      expect(shown('[data-action="decide"]')).toBe(search.state !== "limitExceeded");
+    }
+  });
+
+  it("says the directory's limit and the records' limit apart, with the sentences of the rule", () => {
+    expect(words.SearchLimitExceeded).toBe("Rehberde bu adla {0}'den çok kayıt var, denetim tamamlanamadı. Taslağınız kayıtlı. Destek ekibine bildirildi; sınır yükseltilince yeniden denetleyin.");
+    expect(words.SearchTemporary).toBe("Benzer kişi denetimi şu an yapılamadı. Taslağınız kayıtlı, biraz sonra yeniden deneyin.");
+    expect(words.SearchLimitRecords).toBeTruthy();
+    expect(words.SearchLimitRecords).not.toContain("Rehber");
+    expect(words.PersonSearchLimit).not.toContain("Yöneticinize");
+  });
+
+  it("locks the decision button while the answer is on its way and keeps what is typed meanwhile", async () => {
+    let answer;
+    let posts = 0;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url, body, stored) => {
+        if (url.endsWith("/check")) return ok(required);
+        if (!url.endsWith("/similar-person-decision")) return null;
+        posts += 1;
+        return new Promise((resolve) => {
+          answer = () => {
+            stored.draft = { ...stored.draft, similarPersonDecision: "DifferentPerson", version: 2, eTag: "\"2\"" };
+            resolve(ok({ draft: stored.draft, candidates: null }));
+          };
+        });
+      }
+    });
+    await mount(server, { draftId: ID });
+    await click("#hcm-step-4-trigger");
+    await until(() => document.querySelector('input[value=""]') !== null);
+    document.querySelector('input[value=""]').checked = true;
+    const button = document.querySelector('[data-action="decide"]');
+    button.click();
+    await until(() => posts === 1);
+    expect(button.disabled).toBe(true);
+    button.click();
+    await type("legalLastName", "Beklerken yazılan");
+    answer();
+    await until(() => !button.disabled);
+    await settle();
+    expect(posts).toBe(1);
+    expect(control("legalLastName").value).toBe("Beklerken yazılan");
+    expect(server.stored.draft.legalLastName).toBe("Beklerken yazılan");
+  });
+
+  it("sends a save that is asked for during a decision only after it, on the version the decision made", async () => {
+    let answer;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url, body, stored) => {
+        if (url.endsWith("/check")) return ok(required);
+        if (!url.endsWith("/similar-person-decision")) return null;
+        return new Promise((resolve) => {
+          answer = () => {
+            stored.draft = { ...stored.draft, similarPersonDecision: "DifferentPerson", version: 2, eTag: "\"2\"" };
+            resolve(ok({ draft: stored.draft, candidates: null }));
+          };
+        });
+      }
+    });
+    await mount(server, { draftId: ID });
+    await click("#hcm-step-4-trigger");
+    await until(() => document.querySelector('input[value=""]') !== null);
+    document.querySelector('input[value=""]').checked = true;
+    document.querySelector('[data-action="decide"]').click();
+    await until(() => !!answer);
+    await type("legalLastName", "Sırada bekleyen");
+    await click("#hcm-form-save");
+    const patches = () => server.asked.filter((r) => r.method === "PATCH");
+    expect(patches()).toHaveLength(0);
+    answer();
+    await until(() => patches().length === 1);
+    await settle();
+    expect(patches()[0].headers["If-Match"]).toBe("\"2\"");
+    expect(server.stored.draft.legalLastName).toBe("Sırada bekleyen");
+  });
+
+  it("says at the decision button that the save before it failed, and offers the reload there", async () => {
+    let gets = 0;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url) => {
+        if (url.endsWith("/check")) return ok(required);
+        if (method === "GET" && url.includes("/drafts/api/") && !url.endsWith("/options")) gets += 1;
+        return method === "PATCH" ? failed(409, "HCM_CONFLICT") : null;
+      }
+    });
+    await mount(server, { draftId: ID });
+    await click("#hcm-step-4-trigger");
+    await until(() => document.querySelector('input[value="c1"]') !== null);
+    control("legalLastName").value = "Yazılan";
+    document.querySelector('input[value="c1"]').checked = true;
+    await click('[data-action="decide"]');
+    await until(() => decisionKey() === "DraftChangedReload");
+    expect(messageKey()).toBe("");
+    expect(writes(server).some((r) => r.url.endsWith("/similar-person-decision"))).toBe(false);
+    const reload = decisionBox().querySelector('[data-action="reload"]');
+    expect(reload.textContent).toBe(document.querySelector('#hcm-form-message [data-action="reload"]').textContent);
+    window.Swal.fire.mockImplementation(async () => ({ isConfirmed: true }));
+    const before = gets;
+    reload.click();
+    await until(() => gets > before);
+    expect(decisionKey()).toBe("");
+  });
+
+  it("shows a date in the field and in the review as the profile writes it, and sends year-month-day", async () => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+    expect(shownBox("dateOfBirth").value).toBe("05.12.1990");
+    expect(control("dateOfBirth").value).toBe("1990-12-05");
+    await click("#hcm-step-4-trigger");
+    await until(() => document.querySelector('[data-summary="dateOfBirth"]') !== null);
+    expect(document.querySelector('[data-summary="dateOfBirth"]').textContent).toBe(window.HcmEmployeeUi.formatDate("1990-12-05"));
+
+    await mistype("dateOfBirth", "07.03.1991");
+    expect(shownBox("dateOfBirth").classList.contains("is-invalid")).toBe(false);
+    expect(control("dateOfBirth").value).toBe("1991-03-07");
+    await click("#hcm-form-save");
+    expect(writes(server).filter((r) => r.method === "PATCH").pop().body.dateOfBirth).toBe("1991-03-07");
+  });
+
+  it("writes and reads a date in the page's language, in all seven", async () => {
+    for (const language of languages) {
+      const server = service({ draft: { ...FULL } });
+      await mount(server, { draftId: ID, language });
+      const written = window.HcmEmployeeUi.formatDate("1990-12-05");
+      expect([language, shownBox("dateOfBirth").value]).toEqual([language, written]);
+      // A person does not type the marks a right-to-left date carries.
+      const typed = window.HcmEmployeeUi.formatDate("1991-03-07").replace(/[\u200E\u200F\u061C]/g, "");
+      await mistype("dateOfBirth", typed);
+      expect([language, control("dateOfBirth").value]).toEqual([language, "1991-03-07"]);
+      expect([language, shownBox("dateOfBirth").value]).toEqual([language, window.HcmEmployeeUi.formatDate("1991-03-07")]);
+      await mistype("dateOfBirth", "31.02.1991");
+      expect([language, control("dateOfBirth").value]).toEqual([language, ""]);
+    }
+  });
+
+  it("gives the box the reader types in the label, the lock and the focus", async () => {
+    const server = service({ draft: { ...FULL, nameLocked: true, dateOfBirthLocked: true } });
+    await mount(server, { draftId: ID });
+    for (const name of ["plannedStartDate", "dateOfBirth", "contractEndDate"]) {
+      const box = shownBox(name);
+      expect(box).not.toBe(control(name));
+      expect(document.querySelector(`label[for="${box.id}"]`)).not.toBeNull();
+      expect(document.querySelectorAll(`[id="${box.id}"]`)).toHaveLength(1);
+    }
+    expect(shownBox("dateOfBirth").disabled).toBe(true);
+    expect(shownBox("plannedStartDate").disabled).toBe(false);
+    // A phone would otherwise put its own date input in the field's place, with its own writing.
+    expect(control("dateOfBirth")._flatpickr.config.disableMobile).toBe(true);
+  });
+
+  it("answers a reply that cannot be read with a message and nothing else", async () => {
+    const targets = {
+      PATCH: (method) => method === "PATCH",
+      decision: (method, url) => url.endsWith("/similar-person-decision"),
+      cancel: (method, url) => url.endsWith("/cancel")
+    };
+    for (const text of ["<html>proxy page</html>", "{}"]) {
+      for (const [failing, matches] of Object.entries(targets)) {
+        // A cancellation has nothing to read back, so only an unreadable reply stops it.
+        if (failing === "cancel" && text === "{}") continue;
+        const server = service({ draft: { ...FULL }, answers: (method, url) => (url.endsWith("/check") ? ok(required) : null) });
+        const real = server.answer;
+        server.answer = async (method, url, body, headers) => (matches(method, url)
+          ? { status: 200, text }
+          : real(method, url, body, headers));
+        const form = await mount(server, { draftId: ID, swal: async () => ({ isConfirmed: true, value: "Yanlış kişi" }) });
+        if (failing === "PATCH") {
+          await type("legalLastName", "Yeni");
+          await expect(form.save()).resolves.toBe("failed");
+        } else if (failing === "decision") {
+          await click("#hcm-step-4-trigger");
+          await until(() => document.querySelector('input[value=""]') !== null);
+          document.querySelector('input[value=""]').checked = true;
+          await click('[data-action="decide"]');
+        } else {
+          await click('#hcm-form-actions [data-action="cancel-draft"]');
+          await settle();
+          expect(navigated).toEqual([]);
+        }
+        expect(failing === "decision" ? decisionKey() : messageKey(), `${failing} ${text}`).toBe("RequestFailed");
+      }
+    }
+  });
+
+  it("offers to leave the rest for later and go to the review, on each of the first three steps", async () => {
+    await mount(service());
+    const buttons = [...document.querySelectorAll('#hcmEmployeeForm [data-step-to="4"][data-skip]')];
+    expect(buttons.map((button) => button.textContent.trim())).toEqual(["SkipToReview"]);
+    expect(buttons[0].closest("#hcm-step-1, #hcm-step-2, #hcm-step-3, #hcm-step-4")).toBeNull();
+    await click("#hcm-step-2-trigger");
+    expect(shown("[data-skip]")).toBe(true);
+    await click("[data-skip]");
+    await until(() => document.getElementById("hcm-check-result").textContent === words.ReviewNotReady);
+    expect(shown("[data-skip]")).toBe(false);
+    await click("#hcm-step-1-trigger");
+    expect(shown("[data-skip]")).toBe(true);
+  });
+
+  it("calls the review step by one name on the French button and on the step", () => {
+    const french = resx("fr");
+    expect(french.SkipToReview.toLowerCase()).toContain(french.StepReview.toLowerCase());
+  });
+
+  /* A test cannot lay a page out. The theme asks 18rem of the list of a `vertical` stepper, which is more than
+     its column has: the list is a column by utility classes instead. The widths are for a browser to measure. */
+  it("keeps the step list inside its card: numbers at one edge, long names on a second line", () => {
+    const form = view("_Form.cshtml");
+    const classes = (pattern) => pattern.exec(form)[1].split(" ");
+    const stepper = classes(/<div id="hcm-form-stepper" class="([^"]*)"/);
+    expect(stepper).toContain("bs-stepper");
+    expect(stepper).not.toContain("vertical");
+    expect(classes(/<div class="(bs-stepper-header[^"]*)"/)).toEqual(expect.arrayContaining(["flex-column", "align-items-stretch", "gap-3", "m-0", "w-100"]));
+    expect(classes(/<button type="button" class="(step-trigger[^"]*)"/)).toEqual(expect.arrayContaining(["w-100", "justify-content-start", "text-start", "text-wrap"]));
+    expect(classes(/<span class="(bs-stepper-label[^"]*)"/)).toContain("text-wrap");
+    for (const page of ["Create.cshtml", "Edit.cshtml"]) expect(view(page)).not.toContain("assets/css/HCM/");
+  });
+
+  it("keeps a made decision in sight when no candidate is left, so that it can be taken back", async () => {
+    let decided = null;
+    const server = service({
+      draft: { ...FULL, nameLocked: true },
+      answers: (method, url, body, stored) => {
+        if (url.endsWith("/check")) return ok(decided ? ready : { ...ready, decision: { state: "samePerson", candidateKey: "c1" } });
+        if (!url.endsWith("/similar-person-decision")) return null;
+        decided = body;
+        stored.draft = { ...stored.draft, nameLocked: false, version: 2, eTag: "\"2\"" };
+        return ok({ draft: stored.draft, candidates: null });
+      }
+    });
+    await mount(server, { draftId: ID });
+    await click("#hcm-step-4-trigger");
+    await until(() => shown('[data-review="candidates"]'));
+    const block = document.querySelector('[data-review="candidates"]');
+    expect(block.querySelector("[data-decision-state]").textContent).toBe(words.DecisionSamePersonState);
+    document.querySelector('input[value=""]').checked = true;
+    await click('[data-action="decide"]');
+    await until(() => decisionKey() === "DecisionSaved");
+    expect(decided).toMatchObject({ decision: "DifferentPerson", candidateKey: null, seenCandidateKeys: [] });
+    expect(control("legalFirstName").readOnly).toBe(false);
+  });
+
+  it("marks the fields the service refused until they are changed", async () => {
+    const server = service({
+      draft: { ...FULL },
+      answers: (method) => (method === "PATCH" ? failed(400, "First name may not hold this.", { fields: ["legalFirstName", "workEmail"] }) : null)
+    });
+    await mount(server, { draftId: ID });
+    await type("legalFirstName", "Yapay 2");
+    await click("#hcm-form-save");
+    expect(messageKey()).toBe("ValidationFailed");
+    for (const name of ["legalFirstName", "workEmail"]) {
+      expect(control(name).classList.contains("is-invalid")).toBe(true);
+      expect(control(name).getAttribute("aria-invalid")).toBe("true");
+    }
+    expect(control("legalLastName").classList.contains("is-invalid")).toBe(false);
+    await type("legalFirstName", "Yapay");
+    expect(control("legalFirstName").classList.contains("is-invalid")).toBe(false);
+    expect(control("legalFirstName").hasAttribute("aria-invalid")).toBe(false);
+    expect(control("workEmail").classList.contains("is-invalid")).toBe(true);
+  });
+
+  it("announces the count of the required fields and names the group of the candidates", async () => {
+    const server = service({ draft: { ...FULL }, answers: (m, url) => (url.endsWith("/check") ? ok(required) : null) });
+    await mount(server, { draftId: ID });
+    expect(document.querySelector("[data-required-tracker]").closest("[aria-live]")?.getAttribute("aria-live")).toBe("polite");
+    await click("#hcm-step-4-trigger");
+    await until(() => document.querySelector('input[name="hcm-candidate"]') !== null);
+    const group = document.querySelector('input[name="hcm-candidate"]').closest('[role="radiogroup"]');
+    expect(document.getElementById(group?.getAttribute("aria-labelledby"))?.textContent.trim()).toBe("CandidatesTitle");
+  });
+
+  it("says why it is not ready: missing, wrong and unread", async () => {
+    const answer = {
+      ...ready, ready: false,
+      missing: [{ field: "workEmail", step: 1 }],
+      errors: [{ field: "contractEndDate", step: 2, reason: "beforeStart" }],
+      dependencies: [{ name: "timeZone", state: "unavailable" }, { name: "positions", state: "forbidden", permission: "platform.positions.read" }]
+    };
+    const server = service({ draft: { ...FULL }, answers: (m, url) => (url.endsWith("/check") ? ok(answer) : null) });
+    await mount(server, { draftId: ID });
+    await click("#hcm-step-4-trigger");
+    await until(() => shown('[data-review="errors"]'));
+    expect(document.querySelector('[data-review="errors"]').textContent).toContain(`${words.ContractEndDate}: ${words.Reason_beforeStart}`);
+    expect(document.querySelector('[data-review="dependencies"]').textContent).toContain(`${words.Dependency_timeZone}: ${words.CheckUnreachable}`);
+    // An unread check is not the reader's own mistake, and it is said so: not as an error answer is.
+    expect(document.querySelector('[data-review="dependencies"]').textContent).not.toContain(words.DependencyUnavailable);
+    expect(document.querySelector('[data-review="dependencies"]').textContent).toContain(words.PermissionRequired.replace("{0}", "platform.positions.read"));
+  });
+
+  describe("error text (Ek-7)", () => {
+    const answers = [
+      [503, "", "DependencyUnavailable"], [0, "", "DependencyUnavailable"], [400, "", "ValidationFailed"], [401, "", "AuthenticationRequired"],
+      [403, "", "PermissionDenied"], [404, "Draft not found.", "DraftNotFound"], [409, "HCM_CONFLICT", null], [409, "", null],
+      [409, "mod0251_lifecycle_activation_not_enabled", "RequestFailed"], [409, "HCM_NO_APPROVER", "RequestFailed"],
+      [500, "HCM_PROTECTED_FIELD_UNREADABLE", "ProtectedFieldUnreadable"], [500, "HCM_UNEXPECTED", "RequestFailed"], [500, "", "RequestFailed"]
+    ];
+    for (const context of ["save", "decision", "cancel"]) {
+      for (const [status, code, key] of answers) {
+        const expected = key || (context === "save" ? "DraftChangedReload" : "ConflictReload");
+        it(`${context}: ${status} ${code || "without a code"} is said as ${expected}`, async () => {
+          const server = service({
+            draft: { ...FULL },
+            answers: (method, url) => {
+              if (url.endsWith("/check")) return ok(required);
+              const target = context === "save" ? method === "PATCH"
+                : url.endsWith(context === "decision" ? "/similar-person-decision" : "/cancel");
+              return target ? failed(status, code) : null;
+            }
+          });
+          await mount(server, { draftId: ID, swal: async () => ({ isConfirmed: true, value: "Yanlış kişi" }) });
+          if (context === "save") {
+            await type("legalLastName", "Yazılan");
+            await click("#hcm-form-save");
+          } else if (context === "decision") {
+            await click("#hcm-step-4-trigger");
+            await until(() => document.querySelector('input[value="c1"]') !== null);
+            document.querySelector('input[value="c1"]').checked = true;
+            await click('[data-action="decide"]');
+          } else {
+            await type("legalLastName", "Yazılan");
+            await click('#hcm-form-actions [data-action="cancel-draft"]');
+          }
+          if (context === "decision") {
+            await until(() => decisionKey() === expected);
+            expect(decisionBox().querySelector("[data-message]").textContent).toBe(words[expected]);
+            expect(messageKey()).toBe("");
+          } else {
+            await until(() => messageKey() === expected);
+            expect(document.querySelector("#hcm-form-message [data-message]").textContent).toBe(words[expected]);
+          }
+          expect(document.body.textContent).not.toContain("Server sentence");
+          if (code) expect(document.body.textContent).not.toContain(code);
+          if (context !== "decision") expect(control("legalLastName").value).toBe("Yazılan");
+        });
+      }
+    }
+
+    it("says the list changed when the decision answers with the new one", async () => {
+      const server = service({
+        draft: { ...FULL },
+        answers: (method, url) => {
+          if (url.endsWith("/check")) return ok(required);
+          return url.endsWith("/similar-person-decision") ? failed(409, "HCM_CONFLICT", { draft: null, candidates: [candidates[0]] }) : null;
+        }
+      });
+      await mount(server, { draftId: ID });
+      await click("#hcm-step-4-trigger");
+      await until(() => document.querySelector('input[value="c3"]') !== null);
+      document.querySelector('input[value="c1"]').checked = true;
+      await click('[data-action="decide"]');
+      await until(() => decisionKey() === "SimilarPersonListChanged");
+      expect(messageKey()).toBe("");
+      expect(document.querySelector('input[value="c3"]')).toBeNull();
+      expect(document.querySelector('input[value="c1"]')).not.toBeNull();
+    });
+
+    it("has every text of the table in all seven languages", () => {
+      const keys = Object.keys(resx("en"));
+      for (const language of languages) {
+        const values = resx(language);
+        expect(Object.keys(values).sort()).toEqual([...keys].sort());
+        expect(Object.values(values).every((text) => text.trim() !== "")).toBe(true);
+      }
+    });
+
+    // A text the page is not given shows as nothing on the screen.
+    it("gives the page every text the script asks for by name", () => {
+      const bridge = read("Views", "HCM", "Employees", "_FormL10n.cshtml");
+      const script = read("wwwroot", "assets", "js", "HCM", "Employees", "form.js");
+      const asked = [...new Set([...script.matchAll(/\bt\('([A-Za-z0-9_]+)'\)/g)].map((match) => match[1]))];
+      expect(asked).toContain("CheckUnreachable");
+      expect(asked.filter((key) => !new RegExp(`\\b${key} = (Shared)?Localizer\\["`).test(bridge))).toEqual([]);
+    });
+  });
+
+  it("does not call a draft ready while its changes could not be saved", async () => {
+    const server = service({ draft: { ...FULL }, answers: (method) => (method === "PATCH" ? failed(503) : null) });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Yeni");
+    await click("#hcm-step-4-trigger");
+    await until(() => server.asked.some((r) => r.url.endsWith("/check")));
+    await settle();
+    expect(document.getElementById("hcm-check-result").textContent).toBe(words.ReviewNotReady);
+  });
+
+  it("does not let the answer of an older check replace the newer one", async () => {
+    let late;
+    let checks = 0;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url) => {
+        if (!url.endsWith("/check")) return null;
+        checks += 1;
+        return checks === 1 ? new Promise((resolve) => { late = resolve; }) : ok({ ...ready, ready: false });
+      }
+    });
+    await mount(server, { draftId: ID });
+    await click("#hcm-step-4-trigger");
+    await until(() => checks === 1);
+    await click("#hcm-step-1-trigger");
+    await click("#hcm-step-4-trigger");
+    await until(() => checks === 2);
+    await settle();
+    late(ok(ready));
+    await settle();
+    expect(document.getElementById("hcm-check-result").textContent).toBe(words.ReviewNotReady);
+  });
+
+  it("asks before a reload throws away what was typed", async () => {
+    const server = service({ draft: { ...FULL }, answers: (method) => (method === "PATCH" ? failed(409, "HCM_CONFLICT") : null) });
+    await mount(server, { draftId: ID, swal: async () => ({ isConfirmed: false }) });
+    await type("legalLastName", "Benim");
+    await click("#hcm-form-save");
+    expect(messageKey()).toBe("DraftChangedReload");
+    const reads = () => server.asked.filter((r) => r.method === "GET" && r.url.endsWith(`/drafts/api/${ID}`)).length;
+    const before = reads();
+    await click('#hcm-form-message [data-action="reload"]');
+    expect(window.Swal.fire).toHaveBeenCalledTimes(1);
+    expect(reads()).toBe(before);
+    expect(control("legalLastName").value).toBe("Benim");
+  });
+
+  it("empties the position and the manager when the unit is taken away by another change", async () => {
+    let gone = false;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url) => (url.endsWith("/options") && gone
+        ? ok({ units: { state: "ok", items: [] }, positions: { state: "ok", items: [{ id: POSITION, name: "Uzman" }] }, manager: { state: "ok", name: "Deneme Yönetici" } })
+        : null)
+    });
+    await mount(server, { draftId: ID });
+    gone = true;
+    await type("plannedStartDate", "2027-04-01");
+    await until(() => control("organizationUnitId").value === "");
+    await settle();
+    expect(control("positionId").value).toBe("");
+    expect(document.getElementById("hcm-manager").textContent).not.toBe("Deneme Yönetici");
+  });
+
+  it("keeps what is typed while a save is on its way", async () => {
+    let answer;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url, body, stored) => (method === "PATCH" && !answer
+        ? new Promise((resolve) => { answer = () => resolve(ok({ ...stored.draft, legalLastName: body.legalLastName, version: 2, eTag: "\"2\"" })); })
+        : null)
+    });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Bir");
+    document.getElementById("hcm-form-save").click();
+    await until(() => !!answer);
+    await type("legalLastName", "Bir iki");
+    answer();
+    await settle();
+    expect(control("legalLastName").value).toBe("Bir iki");
+  });
+
+  it("repeats a save that was not answered with the same key, and a new change with a new one", async () => {
+    let fail = true;
+    const server = service({ draft: { ...FULL }, answers: (method) => (method === "PATCH" && fail ? failed(503) : null) });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Bir");
+    await click("#hcm-form-save");
+    await click("#hcm-form-save");
+    await type("legalLastName", "İki");
+    await click("#hcm-form-save");
+    fail = false;
+    await click("#hcm-form-save");
+    const keys = server.asked.filter((r) => r.method === "PATCH").map((r) => r.body.idempotencyKey);
+    expect(keys).toHaveLength(4);
+    expect(keys[0]).toBe(keys[1]);
+    expect(keys[2]).not.toBe(keys[0]);
+    expect(keys[3]).toBe(keys[2]);
+  });
+
+  it("asks for a reason before cancelling and then returns to the list", async () => {
+    let options = null;
+    let body = null;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url, sent) => {
+        if (!url.endsWith("/cancel")) return null;
+        body = sent;
+        return ok({ requestStatus: "Cancelled" });
+      }
+    });
+    await mount(server, { draftId: ID, swal: async (given) => { options = given; return { isConfirmed: true, value: "  Yanlış kişi  " }; } });
+    await click('#hcm-form-actions [data-action="cancel-draft"]');
+    await until(() => navigated.length === 1);
+
+    expect(options.input).toBe("textarea");
+    for (const wrong of ["ab", "x".repeat(501)]) {
+      expect(options.preConfirm(wrong)).toBe(false);
+      expect(window.Swal.showValidationMessage).toHaveBeenLastCalledWith(words.CancelReasonInvalid);
+    }
+    expect(options.preConfirm("abc")).toBe("abc");
+    expect(body.reason).toBe("Yanlış kişi");
+    expect(navigated).toEqual(["/HCM/Employees"]);
+    expect(server.asked.filter((r) => r.url.endsWith("/cancel"))[0].headers["If-Match"]).toBe("\"1\"");
+  });
+
+  it("holds the four step sections and their headings in the form view itself, as the profile does (compact form)", () => {
+    // The page rule reads each view's own text: a heading that moves into a part is not seen.
+    const headings = (file) => [...read("Views", "HCM", "Employees", file).matchAll(/<section\b[\s\S]*?<\/section>/g)]
+      .map(([block]) => /<h[1-6][^>]*>\s*(?:<i [^>]*><\/i>)?\s*@Localizer\["(\w+)"\]\s*<\/h[1-6]>/.exec(block)?.[1]);
+    expect(headings("_Form.cshtml")).toEqual(["StepIdentity", "StepPlacement", "StepContact", "StepReview"]);
+    expect(headings("Details.cshtml")).toEqual(["TabGeneral", "TabEmployment", "TabContact", "TabHistory"]);
+    const form = read("Views", "HCM", "Employees", "_Form.cshtml");
+    [["StepIdentity", "_FormStepPerson"], ["StepPlacement", "_FormStepJob"], ["StepContact", "_FormStepContact"], ["StepReview", "_FormStepReview"]]
+      .forEach(([key, part], index) => expect(form).toMatch(new RegExp(
+        `id="hcm-step-${index + 1}" class="content"[^>]*>\\s*<section>\\s*<h6 class="card-section-title mb-4"><i class="bx bx-[a-z-]+" aria-hidden="true"></i>@Localizer\\["${key}"\\]</h6>\\s*`
+        + `<partial name="~/Views/HCM/Employees/${part}\\.cshtml"`)));
+  });
+
+  it("asks before leaving only when something would be lost", async () => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID, swal: async () => ({ isConfirmed: false }) });
+    await click("#hcm-form-leave");
+    expect(navigated).toEqual(["/HCM/Employees"]);
+    expect(window.Swal.fire).not.toHaveBeenCalled();
+    navigated.length = 0;
+    await type("legalLastName", "Başka");
+    await click("#hcm-form-leave");
+    expect(window.Swal.fire).toHaveBeenCalledTimes(1);
+    expect(navigated).toEqual([]);
+  });
+
+  it("draws one explanation for a draft that is not there", async () => {
+    const server = service({ answers: (method, url) => (url.endsWith(ID) ? failed(404, "Draft not found.") : null) });
+    await mount(server, { draftId: ID });
+    expect(shown("#hcm-form-notfound")).toBe(true);
+    expect(shown("#hcmEmployeeForm")).toBe(false);
+    expect(shown("#hcm-form-actions")).toBe(false);
+  });
+
+  it("draws no field of an unreadable draft, only the message and the cancellation with its version (AC-90)", async () => {
+    let sent = null;
+    const server = service({
+      answers: (method, url) => {
+        if (url.endsWith(`/drafts/api/${ID}`)) return failed(500, "HCM_PROTECTED_FIELD_UNREADABLE", { requestStatus: "Draft", eTag: "\"7\"" });
+        if (url.endsWith("/cancel")) { sent = server.asked[server.asked.length - 1]; return ok({ requestStatus: "Cancelled" }); }
+        return null;
+      }
+    });
+    await mount(server, { draftId: ID, swal: async () => ({ isConfirmed: true, value: "Okunamıyor" }) });
+    expect(shown("#hcm-form-unreadable")).toBe(true);
+    expect(shown("#hcmEmployeeForm")).toBe(false);
+    await click('#hcm-form-unreadable [data-action="cancel-draft"]');
+    await until(() => navigated.length === 1);
+    expect(sent.headers["If-Match"]).toBe("\"7\"");
+  });
+
+  it("changes nothing of a request that is no longer a draft", async () => {
+    const server = service({ draft: { ...FULL, requestStatus: "Cancelled" } });
+    await mount(server, { draftId: ID });
+    expect(messageKey()).toBe("DraftNotEditable");
+    expect(control("legalLastName").disabled).toBe(true);
+    expect(shown("#hcm-form-save")).toBe(false);
+    expect(writes(server)).toHaveLength(0);
+  });
+
+  it("asks the forgery token of every change the screens send through the Web application (Ek-5)", () => {
+    const controller = read("Controllers", "HCM", "EmployeesController.cs");
+    const changes = [...controller.matchAll(/\[(HttpPost|HttpPut|HttpPatch|HttpDelete)\([^\]]*\)\]\s*((?:\[[^\]]*\]\s*)*)/g)];
+    expect(changes.length).toBeGreaterThanOrEqual(5);
+    expect(changes.filter((match) => !match[2].includes("[ValidateAntiForgeryToken]")).map((match) => match[0])).toEqual([]);
+  });
+
+  it("writes no sentence of its own into the views or the script (AC-25)", () => {
+    const known = new Set([...Object.keys(words), ...Object.keys(sharedWords), "title", "—", "*"]);
+    const holder = document.createElement("div");
+    holder.innerHTML = markup("");
+    const walker = document.createTreeWalker(holder, NodeFilter.SHOW_TEXT);
+    const written = [];
+    while (walker.nextNode()) {
+      const text = walker.currentNode.textContent.trim();
+      if (text && !/^\d+$/.test(text) && !known.has(text)) written.push(text);
+    }
+    expect(written).toEqual([]);
+    expect(read("wwwroot", "assets", "js", "HCM", "Employees", "form.js")).not.toMatch(/textContent = '[A-Za-zÇĞİÖŞÜçğıöşü]{3,}/);
+  });
+});
+
+/* Screen rules of the form. */
+describe("hiring form: what is said, and where", () => {
+  const feedbackOf = (name) => document.querySelector(`[data-field="${name}"] [data-feedback]`);
+  const said = (name) => (feedbackOf(name).classList.contains("d-block") ? feedbackOf(name).textContent : "");
+
+  it("has a place under each of the seventeen fields, after the control's wrapper", async () => {
+    await mount(service());
+    const boxes = [...document.querySelectorAll("#hcmEmployeeForm [data-field] [data-feedback]")];
+    expect(boxes).toHaveLength(17);
+    for (const box of boxes) {
+      expect(box.previousElementSibling.classList.contains("diten-field"), box.id).toBe(true);
+      expect(box.classList.contains("invalid-feedback"), box.id).toBe(true);
+    }
+  });
+
+  it("says under the field what the service did not accept, until the field is changed", async () => {
+    const server = service({
+      draft: { ...FULL },
+      answers: (method) => (method === "PATCH" ? failed(400, "HCM_VALIDATION", { fields: ["workEmail"] }) : null)
+    });
+    await mount(server, { draftId: ID });
+    await type("workEmail", "bozuk");
+    await click("#hcm-form-save");
+    expect(said("workEmail")).toBe(words.FieldRefused);
+    expect(control("workEmail").getAttribute("aria-describedby")).toBe(feedbackOf("workEmail").id);
+    expect(said("legalLastName")).toBe("");
+
+    await type("workEmail", "is@example.test");
+    expect(said("workEmail")).toBe("");
+    expect(control("workEmail").hasAttribute("aria-describedby")).toBe(false);
+  });
+
+  it("says under the field why the check did not accept it, and takes it back with the next check", async () => {
+    let errors = [{ field: "contractEndDate", reason: "afterStart" }];
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url) => (url.endsWith("/check") ? ok({ ...ready, ready: errors.length === 0, errors }) : null)
+    });
+    await mount(server, { draftId: ID });
+    await click("#hcm-step-4-trigger");
+    await until(() => said("contractEndDate") === words.Reason_afterStart);
+    expect(shownBox("contractEndDate").classList.contains("is-invalid")).toBe(true);
+
+    // Going to the field from the list keeps what was said.
+    await click('[data-goto-field="contractEndDate"]');
+    expect(said("contractEndDate")).toBe(words.Reason_afterStart);
+
+    errors = [];
+    await click("#hcm-step-4-trigger");
+    await until(() => said("contractEndDate") === "");
+    expect(shownBox("contractEndDate").classList.contains("is-invalid")).toBe(false);
+  });
+
+  it("says under a date field that the typed text could not be read", async () => {
+    await mount(service({ draft: { ...FULL } }), { draftId: ID });
+    await mistype("dateOfBirth", "31.02.abc");
+    expect(said("dateOfBirth")).toBe(words.FieldDateUnreadable);
+    await type("dateOfBirth", "1990-01-02");
+    expect(said("dateOfBirth")).toBe("");
+  });
+
+  it("gives a notification for a save that failed, and none for a missing permission", async () => {
+    let status = 503;
+    const server = service({ draft: { ...FULL }, answers: (method) => (method === "PATCH" ? failed(status) : null) });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Yeni");
+    await click("#hcm-form-save");
+    expect(window.showToast).toHaveBeenLastCalledWith(words.DependencyUnavailable, "error");
+
+    window.showToast.mockClear();
+    status = 403;
+    await click("#hcm-form-save");
+    expect(messageKey()).toBe("PermissionDenied");
+    expect(window.showToast).not.toHaveBeenCalled();
+  });
+
+  it("hands the word of a cancellation to the list page", async () => {
+    const server = service({ draft: { ...FULL }, answers: (method, url) => (url.endsWith("/cancel") ? ok({ requestStatus: "Cancelled" }) : null) });
+    await mount(server, { draftId: ID, swal: async () => ({ isConfirmed: true, value: "Yanlış kişi" }) });
+    await click('#hcm-form-actions [data-action="cancel-draft"]');
+    await until(() => navigated.length === 1);
+    expect(window.BackboneShell.handOverToast).toHaveBeenCalledWith(words.DraftCancelled, "success");
+  });
+
+  it("takes a reason of several lines and sends it as one", async () => {
+    let body = null;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url, sent) => {
+        if (!url.endsWith("/cancel")) return null;
+        body = sent;
+        return ok({ requestStatus: "Cancelled" });
+      }
+    });
+    await mount(server, { draftId: ID, swal: async () => ({ isConfirmed: true, value: "Yanlış\r\n\tkişi\n" }) });
+    await click('#hcm-form-actions [data-action="cancel-draft"]');
+    await until(() => navigated.length === 1);
+    expect(body.reason).toBe("Yanlış kişi");
+  });
+
+  it("keeps of a telephone number only what the service accepts", async () => {
+    await mount(service());
+    await type("mobilePhone", "+90 (212)\u00a0555-00-00 dahili");
+    expect(control("mobilePhone").value).toBe("+90 (212) 555-00-00 ");
+    expect(control("mobilePhone").classList.contains("phone-mask")).toBe(true);
+  });
+
+  it("shows in an empty date box the order in which a date is written", async () => {
+    await mount(service());
+    for (const name of ["plannedStartDate", "dateOfBirth", "contractEndDate"]) {
+      expect(shownBox(name).placeholder).toBe(`${words.DateLetterDay}.${words.DateLetterMonth}.${words.DateLetterYear}`);
+    }
+  });
+
+  it("says in its own words that no unit or position matches", async () => {
+    await mount(service());
+    for (const [name, key] of [["organizationUnitId", "UnitNoMatches"], ["positionId", "PositionNoMatches"]]) {
+      const translations = window.jQuery(control(name)).data("select2").options.get("translations");
+      expect(translations.get("noResults")()).toBe(words[key]);
+    }
+  });
+
+  it("warns for each text that is not there, one by one", () => {
+    const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
+    document.body.innerHTML = '<script id="employeeform-l10n" type="application/json">'
+      + JSON.stringify({ saveDraft: "Kaydet", contractEndDate: "ContractEndDate", reload: "" }) + "</script>";
+    window.L10n = {};
+    loadScript("wwwroot/assets/js/HCM/Employees/form.l10n.js");
+    expect(warned.mock.calls.map(([line]) => line)).toEqual([
+      "[L10N WARNING] Missing localization key: ContractEndDate",
+      "[L10N WARNING] Missing localization key: Reload"
+    ]);
+    warned.mockRestore();
+  });
+
+  it("builds its links from the controller, titles its sections alike and shows a skeleton while it loads", () => {
+    const form = read("Views", "HCM", "Employees", "_Form.cshtml");
+    expect(form).not.toContain('href="/HCM/Employees"');
+    expect([...form.matchAll(/<a asp-controller="Employees" asp-action="Index"/g)]).toHaveLength(4);
+    const review = read("Views", "HCM", "Employees", "_FormStepReview.cshtml");
+    const titles = [...`${form}${review}`.matchAll(/<h6\b[^>]*>/g)].map((m) => m[0]);
+    expect(titles).toHaveLength(9);
+    for (const title of titles) expect(title).toContain("card-section-title");
+    expect(form).toMatch(/id="hcm-form-loading" class="card p-4 mb-4 d-none" role="status">\s*<span class="visually-hidden">/);
+    expect(form).toContain("shimmer skeleton-row");
+  });
+});
+
+describe("hiring form: a refused date, a list that could not be read and a save with nothing to send", () => {
+  const feedbackOf = (name) => document.querySelector(`[data-field="${name}"] [data-feedback]`);
+  const said = (name) => (feedbackOf(name).classList.contains("d-block") ? feedbackOf(name).textContent : "");
+  const marked = (name) => shownBox(name).classList.contains("is-invalid");
+  const selectionOf = (name) => document.querySelector(`[data-field="${name}"] .select2-selection`);
+
+  // What the page said about an empty date box ends with the first letter typed there, not only when the box is left.
+  it("takes the page's remark off an empty date box as soon as it is typed in, then says the text could not be read", async () => {
+    let refuse = true;
+    const server = service({
+      draft: { ...FULL, contractEndDate: null },
+      answers: (method) => {
+        if (method !== "PATCH" || !refuse) return null;
+        refuse = false;
+        return failed(400, "HCM_VALIDATION", { fields: ["contractEndDate"] });
+      }
+    });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Yeni");
+    await click("#hcm-form-save");
+    expect(said("contractEndDate")).toBe(words.FieldRefused);
+    expect(marked("contractEndDate")).toBe(true);
+
+    const node = shownBox("contractEndDate");
+    node.focus();
+    node.value = "abc";
+    node.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(said("contractEndDate")).toBe("");
+    expect(marked("contractEndDate")).toBe(false);
+
+    node.blur();
+    await settle();
+    expect(said("contractEndDate")).toBe(words.FieldDateUnreadable);
+    expect(marked("contractEndDate")).toBe(true);
+  });
+
+  it("takes the sentence back when the box is emptied and left after a date that could not be read", async () => {
+    await mount(service({ draft: { ...FULL } }), { draftId: ID });
+    await mistype("dateOfBirth", "31.02.abc");
+    expect(said("dateOfBirth")).toBe(words.FieldDateUnreadable);
+
+    await mistype("dateOfBirth", "");
+
+    expect(said("dateOfBirth")).toBe("");
+    expect(marked("dateOfBirth")).toBe(false);
+    expect(shownBox("dateOfBirth").hasAttribute("aria-invalid")).toBe(false);
+    expect(shownBox("dateOfBirth").hasAttribute("aria-describedby")).toBe(false);
+  });
+
+  it("drops a refused contract end date with the field when the contract gets no end date", async () => {
+    const server = service({ draft: { ...FULL } });
+    const form = await mount(server, { draftId: ID });
+    await mistype("contractEndDate", "abc");
+    expect(said("contractEndDate")).toBe(words.FieldDateUnreadable);
+
+    await type("contractType", "indefinite");
+
+    expect(shown('[data-field="contractEndDate"]')).toBe(false);
+    expect(said("contractEndDate")).toBe("");
+    expect(marked("contractEndDate")).toBe(false);
+    expect(shownBox("contractEndDate").hasAttribute("aria-invalid")).toBe(false);
+    expect(form.changes()).toEqual({ contractType: "indefinite", contractEndDate: null });
+    await click("#hcm-form-save");
+    expect(writes(server).pop().body.contractEndDate).toBeNull();
+    expect(window.showToast).toHaveBeenLastCalledWith(words.DraftSaved, "success");
+  });
+
+  it("says where the focus stands that a date could not be read, until a date is chosen", async () => {
+    await mount(service({ draft: { ...FULL } }), { draftId: ID });
+    await mistype("plannedStartDate", "abc");
+
+    expect(shownBox("plannedStartDate").getAttribute("aria-invalid")).toBe("true");
+    expect(shownBox("plannedStartDate").getAttribute("aria-describedby")).toBe(feedbackOf("plannedStartDate").id);
+
+    await type("plannedStartDate", "2027-04-01");
+    expect(shownBox("plannedStartDate").hasAttribute("aria-invalid")).toBe(false);
+    expect(shownBox("plannedStartDate").hasAttribute("aria-describedby")).toBe(false);
+  });
+
+  it("puts the state and the sentence of a select widget on the element the focus stands on", async () => {
+    const names = ["legalEntityId", "organizationUnitId", "positionId"];
+    let refuse = true;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method) => {
+        if (method !== "PATCH" || !refuse) return null;
+        refuse = false;
+        return failed(400, "HCM_VALIDATION", { fields: names });
+      }
+    });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Yeni");
+    await click("#hcm-form-save");
+
+    for (const name of names) {
+      expect(selectionOf(name).getAttribute("aria-invalid"), name).toBe("true");
+      expect(selectionOf(name).getAttribute("aria-describedby"), name).toBe(feedbackOf(name).id);
+      expect(control(name).classList.contains("is-invalid"), name).toBe(true);
+      expect(control(name).hasAttribute("aria-invalid"), name).toBe(false);
+    }
+
+    window.jQuery(control("positionId")).trigger("change");
+    await settle();
+    expect(selectionOf("positionId").hasAttribute("aria-invalid")).toBe(false);
+    expect(selectionOf("positionId").hasAttribute("aria-describedby")).toBe(false);
+  });
+
+  it("keeps a saved date when text that cannot be read is typed into a field the check had marked", async () => {
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url) => (url.endsWith("/check")
+        ? ok({ ...ready, ready: false, errors: [{ field: "contractEndDate", reason: "afterStart" }] }) : null)
+    });
+    const form = await mount(server, { draftId: ID });
+    await click("#hcm-step-4-trigger");
+    await until(() => said("contractEndDate") === words.Reason_afterStart);
+
+    await mistype("contractEndDate", "abc");
+
+    expect(said("contractEndDate")).toBe(words.FieldDateUnreadable);
+    expect(marked("contractEndDate")).toBe(true);
+    expect(form.changes()).toEqual({});
+  });
+
+  it.each([[503, "DependencyUnavailable"], [403, "PermissionDenied"]])(
+    "takes the skeleton away when the draft cannot be read (%i), and calls nothing saved", async (status, key) => {
+      let skeletonWhileAsked = null;
+      const server = service({
+        answers: (method, url) => {
+          if (!url.endsWith(`/drafts/api/${ID}`)) return null;
+          skeletonWhileAsked = shown("#hcm-form-loading");
+          return failed(status);
+        }
+      });
+      await mount(server, { draftId: ID });
+
+      expect(skeletonWhileAsked).toBe(true);
+      expect(shown("#hcm-form-loading")).toBe(false);
+      expect(messageKey()).toBe(key);
+      await click("#hcm-form-save");
+      expect(window.showToast).not.toHaveBeenCalled();
+      expect(writes(server)).toHaveLength(0);
+    });
+
+  it("says that the draft is saved when the save button is pressed with nothing to send", async () => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+
+    await click("#hcm-form-save");
+
+    expect(writes(server)).toHaveLength(0);
+    expect(window.showToast.mock.calls).toEqual([[words.DraftSaved, "success"]]);
+    expect(messageKey()).toBe("");
+  });
+
+  it("says it once for two quick clicks on the save button", async () => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Yeni");
+
+    document.getElementById("hcm-form-save").click();
+    document.getElementById("hcm-form-save").click();
+    await until(() => window.showToast.mock.calls.length > 0);
+    await settle();
+
+    expect(writes(server)).toHaveLength(1);
+    expect(window.showToast.mock.calls).toEqual([[words.DraftSaved, "success"]]);
+  });
+
+  it("takes an old red message away when there is nothing left to send", async () => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+    await mistype("dateOfBirth", "31.02.abc");
+    await click("#hcm-form-save");
+    expect(messageKey()).toBe("ValidationFailed");
+
+    await type("dateOfBirth", FULL.dateOfBirth);
+    await click("#hcm-form-save");
+
+    expect(writes(server)).toHaveLength(0);
+    expect(window.showToast).toHaveBeenLastCalledWith(words.DraftSaved, "success");
+    expect(messageKey()).toBe("");
+  });
+
+  it.each(["#hcm-step-4-trigger", "#hcm-step-2-trigger"])("takes the old red message away when the date is put back and a step is opened (%s)", async (step) => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+    await mistype("dateOfBirth", "31.02.abc");
+    await click("#hcm-form-save");
+    await type("dateOfBirth", FULL.dateOfBirth);
+    expect(messageKey()).toBe("ValidationFailed");
+
+    await click(step);
+
+    expect(messageKey()).toBe("");
+    expect(writes(server)).toHaveLength(0);
+  });
+
+  it("keeps the red message while the date still cannot be read", async () => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+    await mistype("dateOfBirth", "31.02.abc");
+    await click("#hcm-form-save");
+
+    await click("#hcm-step-4-trigger");
+
+    expect(messageKey()).toBe("ValidationFailed");
+  });
+
+  it("keeps the message of a save that could not be made when a step is opened with nothing to send", async () => {
+    const server = service({ draft: { ...FULL }, answers: (method) => (method === "PATCH" ? failed(503) : null) });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Yeni");
+    await click("#hcm-form-save");
+    expect(messageKey()).toBe("DependencyUnavailable");
+
+    await type("legalLastName", FULL.legalLastName);
+    await click("#hcm-step-4-trigger");
+
+    expect(messageKey()).toBe("DependencyUnavailable");
+  });
+
+  it("takes the red message of an empty form away when the date is deleted and the last step is opened", async () => {
+    const server = service();
+    await mount(server);
+    await mistype("dateOfBirth", "31.02.abc");
+    await click("#hcm-form-save");
+    expect(messageKey()).toBe("ValidationFailed");
+
+    await mistype("dateOfBirth", "");
+    expect(messageKey()).toBe("ValidationFailed");
+    await click("#hcm-step-4-trigger");
+
+    expect(messageKey()).toBe("");
+    expect(writes(server)).toHaveLength(0);
+  });
+
+  it("leaves the message of a draft that could not be read, and its reload button, when save is pressed", async () => {
+    const server = service({ answers: (method, url) => (method === "GET" && url.endsWith(`/drafts/api/${ID}`) ? failed(400) : null) });
+    await mount(server, { draftId: ID });
+    expect(messageKey()).toBe("ValidationFailed");
+
+    await click("#hcm-form-save");
+
+    expect(messageKey()).toBe("ValidationFailed");
+    expect(shown('#hcm-form-message [data-action="reload"]')).toBe(true);
+    expect(writes(server)).toHaveLength(0);
+  });
+
+  // A date box is left while its calendar is open, or after the calendar was shut.
+  const leaveWith = async (name, text, calendar) => {
+    const node = shownBox(name);
+    node.focus();
+    if (calendar === "shut") control(name)._flatpickr.close();
+    expect(control(name)._flatpickr.isOpen).toBe(calendar === "open");
+    node.value = text;
+    node.dispatchEvent(new Event("input", { bubbles: true }));
+    node.blur();
+    await settle();
+  };
+  const sentFor = (server, name) => writes(server).filter((r) => r.method === "PATCH" && name in r.body).map((r) => r.body[name]);
+
+  it.each([["open", "abc"], ["open", "31.02.2027"], ["shut", "abc"], ["shut", "31.02.2027"]])(
+    "never sends a start date that could not be read (calendar %s, %s)", async (calendar, text) => {
+      const server = service({ draft: { ...FULL } });
+      await mount(server, { draftId: ID });
+
+      await leaveWith("plannedStartDate", text, calendar);
+      await click("#hcm-form-save");
+
+      expect(sentFor(server, "plannedStartDate")).toEqual([]);
+      expect(server.stored.draft.plannedStartDate).toBe(FULL.plannedStartDate);
+      expect(shownBox("plannedStartDate").getAttribute("aria-invalid")).toBe("true");
+      expect(messageKey()).toBe("ValidationFailed");
+    });
+
+  it.each(["open", "shut"])("saves a typed start date and reads the lists again after it (calendar %s)", async (calendar) => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+    const before = server.asked.length;
+
+    await leaveWith("plannedStartDate", "01.04.2027", calendar);
+
+    expect(sentFor(server, "plannedStartDate")).toEqual(["2027-04-01"]);
+    const later = server.asked.slice(before);
+    const saved = later.findIndex((r) => r.method === "PATCH");
+    expect(later.slice(saved + 1).some((r) => r.url.endsWith("/options"))).toBe(true);
+  });
+
+  it.each(["open", "shut"])("sends an empty start date that the reader deleted (calendar %s)", async (calendar) => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID });
+
+    await leaveWith("plannedStartDate", "", calendar);
+
+    expect(sentFor(server, "plannedStartDate")).toEqual([null]);
+  });
+
+  // A save asked for in the same moment as the box is left: the date has not been judged yet.
+  it.each(["contractEndDate", "dateOfBirth"])("waits for %s to be judged before it saves", async (name) => {
+    const server = service({ draft: { ...FULL } });
+    const form = await mount(server, { draftId: ID });
+    const node = shownBox(name);
+    node.focus();
+    node.value = "31.02.abc";
+    node.dispatchEvent(new Event("input", { bubbles: true }));
+    node.blur();
+
+    await form.save();
+    await settle();
+
+    expect(sentFor(server, name)).toEqual([]);
+    expect(node.getAttribute("aria-invalid")).toBe("true");
+  });
+
+  // The answer that opens the draft arrives just after the box is left, before the date has been judged.
+  it("waits for a date left while the draft was being opened before it sends the first values", async () => {
+    let release = null;
+    const server = service({
+      answers: (method, url) => (method === "POST" && url.endsWith("/drafts/api")
+        ? new Promise((resolve) => { release = () => resolve(ok({ draftSessionId: ID, eTag: "\"1\"" })); }) : null)
+    });
+    await mount(server);
+    await type("legalFirstName", "Yapay");
+    await click("#hcm-form-save");
+    await until(() => release !== null);
+
+    const node = shownBox("plannedStartDate");
+    node.focus();
+    expect(control("plannedStartDate")._flatpickr.isOpen).toBe(true);
+    node.value = "31.02.2027";
+    node.dispatchEvent(new Event("input", { bubbles: true }));
+    node.blur();
+    release();
+    await until(() => writes(server).some((r) => r.method === "PATCH"));
+    await settle();
+
+    expect(sentFor(server, "legalFirstName")).toEqual(["Yapay"]);
+    expect(sentFor(server, "plannedStartDate")).toEqual([]);
+    expect(node.getAttribute("aria-invalid")).toBe("true");
+    expect(messageKey()).toBe("ValidationFailed");
+  });
+
+  // What the reader sees in a select box is what the widget drew, not the text of the option behind it.
+  const drawnIn = (name) => document.querySelector(`[data-field="${name}"] .select2-selection__rendered`).textContent;
+
+  it("draws the names in the select boxes when a draft is opened again", async () => {
+    await mount(service({ draft: { ...FULL } }), { draftId: ID });
+
+    expect(drawnIn("legalEntityId")).toContain("Deneme A.Ş.");
+    expect(drawnIn("organizationUnitId")).toContain("Üretim");
+    expect(drawnIn("positionId")).toContain("Uzman");
+    for (const name of ["legalEntityId", "organizationUnitId", "positionId"]) expect(drawnIn(name), name).not.toContain("…");
+  });
+
+  it("draws in the company box that the name could not be read", async () => {
+    const answers = (method, url) => (url.endsWith("lookup-validation") ? failed(503) : null);
+    await mount(service({ draft: { ...FULL }, answers }), { draftId: ID });
+
+    expect(drawnIn("legalEntityId")).toContain(words.NameUnavailable);
+    expect(control("legalEntityId").value).toBe(COMPANY);
+  });
+
+  it("leaves the manager unsaid until a position is chosen, and says there is none only after that", async () => {
+    const lists = { units: { state: "ok", items: [{ id: UNIT, name: "Üretim" }] }, positions: { state: "ok", items: [{ id: POSITION, name: "Uzman" }] } };
+    const answers = (method, url) => (url.endsWith("/options") ? ok({ ...lists, manager: { state: "none" } }) : null);
+    await mount(service({ draft: { ...FULL, positionId: null }, answers }), { draftId: ID });
+    expect(document.getElementById("hcm-manager").textContent).toBe("—");
+
+    await type("positionId", POSITION);
+
+    expect(document.getElementById("hcm-manager").textContent).toBe(words.NoManager);
+  });
+});

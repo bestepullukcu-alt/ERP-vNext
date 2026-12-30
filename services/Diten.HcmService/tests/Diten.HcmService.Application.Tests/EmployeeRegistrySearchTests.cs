@@ -2,8 +2,9 @@ using System.Reflection;
 using System.Text.Json;
 using Diten.HcmService.Application.Common;
 using Diten.HcmService.Application.Features.CoreHrEmployeeMaster;
-using Diten.HcmService.Application.Features.CoreHrEmployeeMaster.Handlers;
+using Diten.HcmService.Application.Features.CoreHrEmployeeMaster.Handlers.QueryHandlers;
 using Diten.HcmService.Application.Features.CoreHrEmployeeMaster.Queries;
+using Diten.HcmService.Application.Tests.TestInfrastructure;
 using Diten.HcmService.Domain.Entities;
 using Diten.HcmService.Domain.Repositories;
 using Diten.HcmService.Infrastructure.Authorization;
@@ -23,24 +24,22 @@ public sealed class EmployeeRegistrySearchTests
         tenantContext.SetTenant(TenantA);
         var repository = new InMemoryEmployeeRepository();
         var employee = Employee(TenantA, "E-001", "Ada", "Lovelace");
-        employee.PersonalEmail = "private@example.test";
-        employee.Phone = "+1-555-0000";
-        employee.DateOfBirth = new DateOnly(1815, 12, 10);
+        employee.RevealSensitiveValues(new EmployeeSensitiveValues(new DateOnly(1815, 12, 10), "private@example.test", "+1-555-0000"));
         repository.Seed(employee, Employment(employee.TenantId, employee.Id));
         repository.Seed(Employee(TenantB, "E-999", "Cross", "Tenant"), null);
         repository.Seed(Employee(TenantA, "E-002", "Deleted", "Person", isDeleted: true), null);
-        var handler = new SearchEmployeesHandler(tenantContext, repository);
+        var handler = Search(tenantContext, repository);
 
-        var response = await handler.Handle(Query(actionPermissions: new EmployeeRegistryActionPermissions(true, false, false, false, false, false)), CancellationToken.None);
+        var response = await handler.Handle(Query(), CancellationToken.None);
 
         Assert.True(response.IsSuccessful);
         Assert.Equal(TenantA, repository.LastTenantId);
         var row = Assert.Single(response.Data!.Items);
-        Assert.Equal(employee.Id, row.EmployeeId);
-        Assert.Equal(employee.PersonId, row.PersonId);
-        Assert.Equal("Ada Lovelace", row.DisplayName);
+        Assert.Equal(employee.Id, row.Id);
+        Assert.Equal("Ada Lovelace", row.FullName);
         var json = JsonSerializer.Serialize(row);
         Assert.DoesNotContain("TenantId", json, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("PersonId", json, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("DateOfBirth", json, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("PersonalEmail", json, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("Phone", json, StringComparison.OrdinalIgnoreCase);
@@ -48,58 +47,9 @@ public sealed class EmployeeRegistrySearchTests
     }
 
     [Fact]
-    public async Task SearchEmployees_ClampsPaging_AndFallsBackInvalidSort()
-    {
-        var tenantContext = new TenantContext();
-        tenantContext.SetTenant(TenantA);
-        var repository = new InMemoryEmployeeRepository();
-        var employee = Employee(TenantA, "E-001", "Ada", "Lovelace");
-        repository.Seed(employee, null);
-        var handler = new SearchEmployeesHandler(tenantContext, repository);
-
-        var response = await handler.Handle(
-            Query(page: -10, pageSize: 500, sortBy: "tenantId", sortDirection: "desc"),
-            CancellationToken.None);
-
-        Assert.True(response.IsSuccessful);
-        Assert.Equal(1, repository.LastCriteria!.Page);
-        Assert.Equal(100, repository.LastCriteria.PageSize);
-        Assert.Equal("updatedAt", repository.LastCriteria.SortBy);
-        Assert.True(repository.LastCriteria.SortDescending);
-    }
-
-    [Fact]
-    public async Task SearchEmployees_RowActionsReflectBoundedPermissionSnapshot()
-    {
-        var tenantContext = new TenantContext();
-        tenantContext.SetTenant(TenantA);
-        var repository = new InMemoryEmployeeRepository();
-        repository.Seed(Employee(TenantA, "E-001", "Ada", "Lovelace"), null);
-        var handler = new SearchEmployeesHandler(tenantContext, repository);
-
-        var response = await handler.Handle(
-            Query(actionPermissions: new EmployeeRegistryActionPermissions(
-                CanView: true,
-                CanEditLegal: false,
-                CanEditEmployment: false,
-                CanChangeStatus: false,
-                CanAttachEvidence: false,
-                CanExport: false)),
-            CancellationToken.None);
-
-        var actions = Assert.Single(response.Data!.Items).Actions;
-        Assert.True(actions.CanView);
-        Assert.False(actions.CanEditLegal);
-        Assert.False(actions.CanEditEmployment);
-        Assert.False(actions.CanChangeStatus);
-        Assert.False(actions.CanAttachEvidence);
-        Assert.False(actions.CanExport);
-    }
-
-    [Fact]
     public async Task SearchEmployees_MissingTenant_ReturnsBadRequest()
     {
-        var handler = new SearchEmployeesHandler(new TenantContext(), new InMemoryEmployeeRepository());
+        var handler = Search(new TenantContext(), new InMemoryEmployeeRepository());
 
         var response = await handler.Handle(Query(), CancellationToken.None);
 
@@ -129,39 +79,32 @@ public sealed class EmployeeRegistrySearchTests
         employee.PreferredName = "Amazing Grace";
         employee.NationalityCode = "US";
         employee.WorkEmail = "grace.hopper@example.test";
-        employee.PersonalEmail = "private@example.test";
-        employee.Phone = "+1-555-0000";
-        employee.DateOfBirth = new DateOnly(1906, 12, 9);
+        employee.RevealSensitiveValues(new EmployeeSensitiveValues(new DateOnly(1906, 12, 9), "private@example.test", "+1-555-0000"));
         repository.Seed(employee, Employment(employee.TenantId, employee.Id));
         repository.Seed(Employee(TenantB, "E-999", "Cross", "Tenant"), null);
-        var handler = new GetEmployeeHandler(tenantContext, repository);
+        var handler = Detail(tenantContext, repository);
 
-        var response = await handler.Handle(new GetEmployeeQuery(employee.Id), CancellationToken.None);
+        var response = await handler.Handle(new GetEmployeeQuery(employee.Id, CanViewSensitive: false), CancellationToken.None);
 
         Assert.True(response.IsSuccessful);
         Assert.Equal(TenantA, repository.LastTenantId);
-        Assert.Equal(employee.Id, response.Data!.EmployeeId);
-        Assert.Equal(employee.EmployeeNumber, response.Data.EmployeeNumber);
-        Assert.Equal(employee.PersonId, response.Data.PersonId);
-        Assert.Equal("Grace", response.Data.LegalProfile.LegalFirstName);
-        Assert.Equal("Brewster", response.Data.LegalProfile.LegalMiddleName);
-        Assert.Equal("Hopper", response.Data.LegalProfile.LegalLastName);
-        Assert.Equal("Amazing Grace", response.Data.LegalProfile.PreferredName);
-        Assert.Equal("US", response.Data.LegalProfile.NationalityCode);
-        Assert.Equal("grace.hopper@example.test", response.Data.LegalProfile.WorkEmail);
-        Assert.Null(response.Data.LegalProfile.DateOfBirth);
-        Assert.Null(response.Data.LegalProfile.PersonalEmail);
-        Assert.Null(response.Data.LegalProfile.Phone);
-        Assert.False(response.Data.LegalProfile.GovernmentIdentifierPresent);
-        Assert.True(response.Data.SensitiveFieldsMasked);
-        Assert.Single(response.Data.EmploymentRecords);
+        Assert.Equal(employee.EmployeeNumber, response.Data!.EmployeeNumber);
+        Assert.Equal("Grace", response.Data.FirstName);
+        Assert.Equal("Brewster", response.Data.MiddleName);
+        Assert.Equal("Hopper", response.Data.LastName);
+        Assert.Equal("grace.hopper@example.test", response.Data.WorkEmail);
+        Assert.True(response.Data.SensitiveHidden);
+        Assert.Null(response.Data.Sensitive);
 
         var json = JsonSerializer.Serialize(response.Data);
-        Assert.DoesNotContain("TenantId", json, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("private@example.test", json, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("+1-555-0000", json, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("1906", json, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("GovernmentIdentifierValue", json, StringComparison.OrdinalIgnoreCase);
+        foreach (var absent in new[]
+                 {
+                     "TenantId", "private@example.test", "+1-555-0000", "1906", "GovernmentIdentifierValue", "PersonId", "PreferredName",
+                     "Amazing Grace", "NationalityCode", "SensitivityLevel", "Version", "etag"
+                 })
+        {
+            Assert.DoesNotContain(absent, json, StringComparison.OrdinalIgnoreCase);
+        }
     }
 
     [Fact]
@@ -172,9 +115,8 @@ public sealed class EmployeeRegistrySearchTests
         var repository = new InMemoryEmployeeRepository();
         var employee = Employee(TenantB, "E-999", "Cross", "Tenant");
         repository.Seed(employee, Employment(employee.TenantId, employee.Id));
-        var handler = new GetEmployeeHandler(tenantContext, repository);
 
-        var response = await handler.Handle(new GetEmployeeQuery(employee.Id), CancellationToken.None);
+        var response = await Detail(tenantContext, repository).Handle(new GetEmployeeQuery(employee.Id, false), CancellationToken.None);
 
         Assert.False(response.IsSuccessful);
         Assert.Equal(404, response.StatusCode);
@@ -188,9 +130,8 @@ public sealed class EmployeeRegistrySearchTests
         var repository = new InMemoryEmployeeRepository();
         var employee = Employee(TenantA, "E-011", "Deleted", "Person", isDeleted: true);
         repository.Seed(employee, Employment(employee.TenantId, employee.Id));
-        var handler = new GetEmployeeHandler(tenantContext, repository);
 
-        var response = await handler.Handle(new GetEmployeeQuery(employee.Id), CancellationToken.None);
+        var response = await Detail(tenantContext, repository).Handle(new GetEmployeeQuery(employee.Id, false), CancellationToken.None);
 
         Assert.False(response.IsSuccessful);
         Assert.Equal(404, response.StatusCode);
@@ -207,23 +148,14 @@ public sealed class EmployeeRegistrySearchTests
         Assert.Equal("mod0251.employee.view", permission.Permission);
     }
 
-    private static SearchEmployeesQuery Query(
-        int page = 1,
-        int pageSize = 20,
-        string? sortBy = "updatedAt",
-        string? sortDirection = "desc",
-        EmployeeRegistryActionPermissions? actionPermissions = null)
-        => new(
-            Search: null,
-            EmployeeStatus: null,
-            WorkerType: null,
-            EmploymentType: null,
-            LegalEntityId: null,
-            Page: page,
-            PageSize: pageSize,
-            SortBy: sortBy,
-            SortDirection: sortDirection,
-            ActionPermissions: actionPermissions ?? new EmployeeRegistryActionPermissions(false, false, false, false, false, false));
+    private static SearchEmployeesHandler Search(TenantContext tenant, IEmployeeRepository repository)
+        => new(tenant, new FixedUserContext(Guid.NewGuid()), repository, new NoDirectory());
+
+    private static GetEmployeeHandler Detail(TenantContext tenant, IEmployeeRepository repository)
+        => new(tenant, repository, new NoDirectory(), HcmTestKeys.Protector());
+
+    private static SearchEmployeesQuery Query()
+        => new(null, [], [], null, 0, 10, null, null);
 
     private static Employee Employee(Guid tenantId, string employeeNumber, string firstName, string lastName, bool isDeleted = false)
         => new()
@@ -255,15 +187,29 @@ public sealed class EmployeeRegistrySearchTests
 
     private sealed class InMemoryEmployeeRepository : IEmployeeRepository
     {
+        public IAsyncEnumerable<Employee> FindSimilarAsync(Guid tenantId, SimilarPersonCriteria criteria, CancellationToken cancellationToken)
+            => throw new NotSupportedException();
+
+        public Task<IReadOnlyList<Employee>> ListByPersonIdsAsync(Guid tenantId, IReadOnlyCollection<Guid> personIds, CancellationToken cancellationToken)
+            => throw new NotSupportedException();
+
+        public Task<IReadOnlyList<EmploymentRecord>> ListEmploymentsAsync(Guid tenantId, IReadOnlyCollection<Guid> employeeIds, CancellationToken cancellationToken)
+            => throw new NotSupportedException();
+
+        public Task<IReadOnlySet<Guid>> ListHeldPositionsAsync(Guid tenantId, IReadOnlyCollection<Guid> positionIds, CancellationToken cancellationToken)
+            => throw new NotSupportedException();
+
         private readonly List<EmployeeRegistryEntry> _entries = [];
 
         public Guid LastTenantId { get; private set; }
-        public EmployeeRegistrySearchCriteria? LastCriteria { get; private set; }
 
         public void Seed(Employee employee, EmploymentRecord? employmentRecord)
         {
             _entries.Add(new EmployeeRegistryEntry(employee, employmentRecord));
         }
+
+        public Task AddWithEmploymentAsync(Employee employee, EmploymentRecord employment, CancellationToken cancellationToken)
+            => throw new NotSupportedException();
 
         public Task<bool> EmployeeNumberExistsAsync(Guid tenantId, string employeeNumber, CancellationToken cancellationToken)
         {
@@ -273,26 +219,34 @@ public sealed class EmployeeRegistrySearchTests
                 !entry.Employee.IsDeleted));
         }
 
-        public Task<EmployeeRegistrySearchResult> SearchRegistryAsync(
+        public Task<EmployeeRegistryPage> SearchRegistryAsync(
             Guid tenantId,
-            EmployeeRegistrySearchCriteria criteria,
+            EmployeeRegistryCriteria criteria,
             CancellationToken cancellationToken)
         {
             LastTenantId = tenantId;
-            LastCriteria = criteria;
-
-            var filtered = _entries
+            var rows = _entries
                 .Where(entry => entry.Employee.TenantId == tenantId && !entry.Employee.IsDeleted)
-                .Where(entry => criteria.LegalEntityId is null || entry.PrimaryEmploymentRecord?.LegalEntityId == criteria.LegalEntityId)
+                .Select(entry => new EmployeeRegistryRow(
+                    false,
+                    entry.Employee.Id,
+                    entry.Employee.EmployeeNumber,
+                    $"{entry.Employee.LegalFirstName} {entry.Employee.LegalLastName}",
+                    null,
+                    null,
+                    null,
+                    string.Empty,
+                    1))
                 .ToArray();
 
-            var page = filtered
-                .Skip((criteria.Page - 1) * criteria.PageSize)
-                .Take(criteria.PageSize)
-                .ToArray();
-
-            return Task.FromResult(new EmployeeRegistrySearchResult(page, filtered.Length));
+            return Task.FromResult(new EmployeeRegistryPage(rows, rows.Length, rows.Length));
         }
+
+        public Task<IReadOnlyList<PositionHolder>> ListActiveHoldersAsync(
+            Guid tenantId,
+            IReadOnlyCollection<Guid> positionIds,
+            CancellationToken cancellationToken)
+            => Task.FromResult<IReadOnlyList<PositionHolder>>([]);
 
         public Task<EmployeeDetailRecord?> GetDetailAsync(
             Guid tenantId,
@@ -324,5 +278,22 @@ public sealed class EmployeeRegistrySearchTests
 
             return Task.FromResult<EmployeeDetailRecord?>(new EmployeeDetailRecord(employee, records));
         }
+    }
+
+    private sealed record EmployeeRegistryEntry(Employee Employee, EmploymentRecord? PrimaryEmploymentRecord);
+
+    private sealed class NoDirectory : IDirectoryClient
+    {
+        public Task<DirectoryRead<OrganizationUnitEntry>> ReadOrganizationUnitsAsync(CancellationToken cancellationToken)
+            => Task.FromResult(DirectoryRead<OrganizationUnitEntry>.Failed(NamedValue.Unavailable));
+
+        public Task<DirectoryRead<PositionEntry>> ReadPositionsAsync(CancellationToken cancellationToken)
+            => Task.FromResult(DirectoryRead<PositionEntry>.Failed(NamedValue.Unavailable));
+
+        public Task<DirectoryRead<PositionAssignmentEntry>> ReadPositionAssignmentsAsync(CancellationToken cancellationToken)
+            => Task.FromResult(DirectoryRead<PositionAssignmentEntry>.Failed(NamedValue.Unavailable));
+
+        public Task<NamedValue> ReadLegalEntityNameAsync(Guid legalEntityId, CancellationToken cancellationToken)
+            => Task.FromResult(new NamedValue(NamedValue.Unavailable));
     }
 }

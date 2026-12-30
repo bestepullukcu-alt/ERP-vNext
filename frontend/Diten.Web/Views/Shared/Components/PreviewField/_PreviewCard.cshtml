@@ -1,0 +1,49 @@
+@*
+    THE READ-ONLY CARD — a title and its fields (card backbone-preview-section, card-section-title / -desc; no style of its
+    own). This file produces NO text of its own and carries no action rule. A card with no field to draw is not drawn.
+*@
+@model Diten.Web.Models.PreviewField.PreviewCardViewModel
+@{
+    var fields = Model.DrawnFields;
+    var column = Model.Columns == 2 ? "col-12 col-md-6" : "col-12";
+    var corner = Model.Corner;
+    var hasIcon = !string.IsNullOrWhiteSpace(Model.Icon);
+    var hasDescription = !string.IsNullOrWhiteSpace(Model.Description);
+}
+@if (fields.Count > 0)
+{
+    <section class="card backbone-preview-section mb-4" id="@Model.Id">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title @(hasDescription ? "mb-1" : "mb-0")">@if (hasIcon){<i class="bx @Model.Icon" aria-hidden="true"></i>}@Model.Title</h6>
+                    @if (hasDescription)
+                    {
+                        <div class="card-section-desc">@Model.Description</div>
+                    }
+                </div>
+                @if (corner is not null)
+                {
+                    var tone = corner.Tone.ToString().ToLowerInvariant();
+                    var hasCornerIcon = !string.IsNullOrWhiteSpace(corner.Icon);
+                    if (corner.IsButton)
+                    {
+                        <button type="button" class="btn btn-sm btn-label-@tone" id="@corner.Id">@if (hasCornerIcon){<i class="bx @corner.Icon me-1" aria-hidden="true"></i>}@corner.Text</button>
+                    }
+                    else
+                    {
+                        <span class="badge bg-label-@tone" id="@corner.Id">@if (hasCornerIcon){<i class="bx @corner.Icon me-1" aria-hidden="true"></i>}@corner.Text</span>
+                    }
+                }
+            </div>
+            <div class="row g-3">
+                @foreach (var field in fields)
+                {
+                    <div class="@(field.FullWidth ? "col-12" : column)">
+                        <partial name="~/Views/Shared/Components/PreviewField/_PreviewField.cshtml" model="field" />
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

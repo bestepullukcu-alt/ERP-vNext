@@ -4,31 +4,49 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
-  <data name="EmployeeMasterTitle" xml:space="preserve"><value>سجل الموظفين</value></data>
-  <data name="PageDescription" xml:space="preserve"><value>البحث في صفوف موظفي المستأجر باستخدام حقول سجل آمنة.</value></data>
-  <data name="ForbiddenState" xml:space="preserve"><value>ليست لديك صلاحية للبحث في سجل الموظفين.</value></data>
-  <data name="DependencyError" xml:space="preserve"><value>اعتمادية سجل الموظفين غير متاحة.</value></data>
-  <data name="EmptyState" xml:space="preserve"><value>لا توجد صفوف متاحة في سجل الموظفين.</value></data>
-  <data name="FilteredEmptyState" xml:space="preserve"><value>لا توجد صفوف تطابق عوامل التصفية الحالية.</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>جار تحميل سجل الموظفين...</value></data>
-  <data name="NoViewPermission" xml:space="preserve"><value>لا توجد صلاحية عرض</value></data>
-  <data name="EmployeeNumber" xml:space="preserve"><value>رقم الموظف</value></data>
-  <data name="DisplayName" xml:space="preserve"><value>اسم العرض</value></data>
-  <data name="WorkerType" xml:space="preserve"><value>نوع العامل</value></data>
-  <data name="EmploymentType" xml:space="preserve"><value>نوع التوظيف</value></data>
-  <data name="SensitivityLevel" xml:space="preserve"><value>مستوى الحساسية</value></data>
-  <data name="LegalEntity" xml:space="preserve"><value>الكيان القانوني</value></data>
-  <data name="LegalEntityId" xml:space="preserve"><value>معرف الكيان القانوني</value></data>
-  <data name="HireDate" xml:space="preserve"><value>تاريخ التعيين</value></data>
-  <data name="UpdatedAt" xml:space="preserve"><value>آخر تحديث</value></data>
   <data name="Actions" xml:space="preserve"><value>الإجراءات</value></data>
-  <data name="QuickView" xml:space="preserve"><value>عرض سريع</value></data>
-  <data name="StatusDraft" xml:space="preserve"><value>مسودة</value></data>
+  <data name="EmployeeMasterTitle" xml:space="preserve"><value>الموظفون</value></data>
+  <data name="EmployeeNumber" xml:space="preserve"><value>رقم الموظف</value></data>
+  <data name="EmptyState" xml:space="preserve"><value>لا يوجد موظفون بعد.</value></data>
+  <data name="ErrorAccessRefused" xml:space="preserve"><value>تم رفض الوصول إلى هذه المعلومات.</value></data>
+  <data name="ErrorBadRequest" xml:space="preserve"><value>الطلب غير صالح. غيّر البحث أو عوامل التصفية ثم أعد المحاولة.</value></data>
+  <data name="ErrorDependency" xml:space="preserve"><value>لم تستجب خدمة تحتاجها هذه الصفحة. أعد المحاولة لاحقاً.</value></data>
+  <data name="ErrorForbidden" xml:space="preserve"><value>لا تملك صلاحية عرض هذه المعلومات.</value></data>
+  <data name="ErrorGeneric" xml:space="preserve"><value>تعذرت قراءة المعلومات.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>لم يتم العثور على هذا السجل.</value></data>
+  <data name="ErrorProtectedUnreadable" xml:space="preserve"><value>تعذرت قراءة حقل محمي في هذا السجل. تواصل مع مسؤول النظام.</value></data>
+  <data name="ErrorServer" xml:space="preserve"><value>حدث خطأ ما. أعد المحاولة.</value></data>
+  <data name="ErrorUnauthorized" xml:space="preserve"><value>انتهت جلستك. سجّل الدخول من جديد.</value></data>
+  <data name="ErrorUnavailable" xml:space="preserve"><value>الخدمة غير متاحة حالياً. أعد المحاولة لاحقاً.</value></data>
+  <data name="FilteredEmptyState" xml:space="preserve"><value>لا يوجد سجل يطابق البحث أو عوامل التصفية.</value></data>
+  <data name="FullName" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="Manager" xml:space="preserve"><value>المدير</value></data>
+  <data name="NameForbidden" xml:space="preserve"><value>لا تملك صلاحية عرض الاسم</value></data>
+  <data name="NameNotFound" xml:space="preserve"><value>غير موجود</value></data>
+  <data name="NameRemoved" xml:space="preserve"><value>تمت إزالته</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>تعذرت قراءة الاسم</value></data>
+  <data name="NumberOnApproval" xml:space="preserve"><value>يُمنح عند الموافقة</value></data>
+  <data name="OrganizationUnit" xml:space="preserve"><value>الوحدة</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>الموظفون وطلبات التوظيف المفتوحة</value></data>
+  <data name="Position" xml:space="preserve"><value>المنصب</value></data>
+  <data name="QuickView" xml:space="preserve"><value>عرض</value></data>
+  <data name="StartDate" xml:space="preserve"><value>تاريخ البدء</value></data>
   <data name="StatusActive" xml:space="preserve"><value>نشط</value></data>
-  <data name="StatusInactive" xml:space="preserve"><value>غير نشط</value></data>
-  <data name="WorkerTypeEmployee" xml:space="preserve"><value>موظف</value></data>
-  <data name="WorkerTypeContingent" xml:space="preserve"><value>عامل مؤقت</value></data>
-  <data name="EmploymentTypeFullTime" xml:space="preserve"><value>دوام كامل</value></data>
-  <data name="EmploymentTypePartTime" xml:space="preserve"><value>دوام جزئي</value></data>
-  <data name="EmploymentTypeFixedTerm" xml:space="preserve"><value>مدة محددة</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>ملغى</value></data>
+  <data name="StatusDraft" xml:space="preserve"><value>مسودة</value></data>
+  <data name="StatusPendingApproval" xml:space="preserve"><value>بانتظار الموافقة</value></data>
+  <data name="StatusPendingStart" xml:space="preserve"><value>بانتظار البدء</value></data>
+  <data name="UnitFilterForbidden" xml:space="preserve"><value>للتصفية حسب الوحدة يلزم هذا الإذن: platform.organization-units.read</value></data>
+  <data name="UnitFilterUnavailable" xml:space="preserve"><value>تعذرت قراءة قائمة الوحدات.</value></data>
+  <data name="UnnamedDraft" xml:space="preserve"><value>مسودة بلا اسم</value></data>
+  <data name="ViewAll" xml:space="preserve"><value>الكل</value></data>
+  <data name="ViewAwaitingMyApproval" xml:space="preserve"><value>بانتظار موافقتي</value></data>
+  <data name="ViewFilter" xml:space="preserve"><value>عرض جاهز</value></data>
+  <data name="ViewMyDrafts" xml:space="preserve"><value>مسوداتي</value></data>
+  <data name="ViewProfile" xml:space="preserve"><value>فتح الملف</value></data>
+  <data name="ViewRequest" xml:space="preserve"><value>فتح ملخص الطلب</value></data>
+  <data name="ViewStartingSoon" xml:space="preserve"><value>يبدأون قريباً</value></data>
+  <data name="NoManager" xml:space="preserve"><value>لا يوجد مدير</value></data>
+  <data name="NewEmployee" xml:space="preserve"><value>موظف جديد</value></data>
+  <data name="EditDraft" xml:space="preserve"><value>تعديل المسودة</value></data>
 </root>

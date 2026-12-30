@@ -129,7 +129,7 @@
         return monday ? weekKeyOfDate(toIsoDate(toUtc(monday) + weeks * 7 * DAY_MS)) : null;
     }
 
-    /** The browser's own date, only as a first guess before the server says what "today" is in the tenant zone. */
+    /** The browser's own date, only as a first guess before the server says what the person's "today" is. */
     function browserToday(now) {
         var date = now || new Date();
         var month = date.getMonth() + 1;
@@ -469,6 +469,7 @@
         TIMESHEET_PERSON_NOT_FOUND: 'ErrPersonNotFound',
         TIMER_SWITCH_CONCURRENCY_CONFLICT: 'ErrTimerSwitchConcurrencyConflict',
         TIME_ZONE_INVALID: 'ErrTimeZoneInvalid',
+        TIME_LOCAL_DAY_UNAVAILABLE: 'ErrLocalDayUnavailable',
         TIMESHEET_APPROVAL_NOT_FOUND: 'ErrApprovalNotFound',
         WORK_CATEGORY_NOT_FOUND: 'ErrCategoryNotFound',
         WORK_CATEGORY_CODE_INVALID: 'ErrCategoryCodeInvalid',

@@ -9,11 +9,7 @@ Bu dosyada yalnız **bildirim** durur; bir komutun denetlenip denetlenmediği bu
 
 | iz | yol | tür | belirteç |
 |---|---|---|---|
-| hcm-taslak-denetimi | aday | yazıcı | IDraftAuditService.EmitAsync |
-
-Ölçüm notları (2026-10-02; `yol = aday` kabul edilmemiş demektir ve o ize giden komut borçta kalır):
-
-> **hcm-taslak-denetimi** — Uygulaması yalnız uygulama günlüğüne yazar ("non-authoritative audit fallback").
+| hcm-merkezi-iletim | b | işaret | ICentralAuditDeclaration |
 
 ## İstisnalar
 
@@ -28,12 +24,3 @@ Bu dosyada yalnız **bildirim** durur; bir komutun denetlenip denetlenmediği bu
 ## Bilinen borç
 
 Bu liste **yalnız küçülür**. Satır eklemek yasaktır; denetlenen ya da silinen komutun satırı çıkarılır (test bunu zorlar).
-
-- CleanupEmployeeSmokeFixtureCommand
-- ConsumeWorkflowDecisionCommand
-- CreateEmployeeDraftCommand
-- EnsureEmployeeSmokeFixtureCommand
-- PatchEmployeeDraftCommand
-- ReviewEmployeeDraftCommand
-- SubmitEmployeeDraftCommand
-- ValidateDraftReferencesCommand

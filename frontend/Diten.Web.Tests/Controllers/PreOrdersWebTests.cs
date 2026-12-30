@@ -490,6 +490,20 @@ globalThis.jQuery = Object.assign((x) => ({ select2: (o) => { if (x && x.id && o
         Assert.Single(gw2.Calls);
     }
 
+    [Theory]
+    [InlineData("en", "11/12/2026 14:05")]                                                          // 11 December, as on the screen
+    [InlineData("fr", "11/12/2026 14:05")]
+    [InlineData("tr", "11.12.2026 14:05")]
+    [InlineData("ru", "11.12.2026 14:05")]
+    public async Task P7_the_export_writes_the_date_day_first(string language, string date)
+    {
+        var (_, c) = Arrange([Read, PreOrdersController.Export],
+            "{\"data\":{\"items\":[{\"id\":\"" + Guid.NewGuid() + "\",\"code\":\"MG-ORD-000001\",\"status\":\"transmitted\",\"priceMode\":\"quantity\",\"lineCount\":2,\"createdAt\":\"2026-12-11T14:05:00Z\"}],\"total\":1}}",
+            acceptLanguage: language);
+        var file = Assert.IsType<FileContentResult>(await c.ExportList("csv", ["code", "createdAt"], null, null, null, null, null, null, null, null, null, null, null, null, null, CancellationToken.None));
+        Assert.Contains(date, Encoding.UTF8.GetString(file.FileContents));
+    }
+
     [Fact]
     public async Task P8_screen_e_has_the_two_copies_and_the_document_endpoint_checks_the_copy_before_the_crm()
     {
