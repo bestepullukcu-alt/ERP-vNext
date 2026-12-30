@@ -19,8 +19,8 @@ risk: "HIGH — yetki: üç yeni izin anahtarı kataloğa girer ve otomatik verm
 
 # MOD-0018-FU36 — Employee Explicit-Grant Permission Keys
 
-> **Sürüm: rev 1.3 (2026-12-26; rev 1.0 `07687fb1`, commit `5c9ca107d`; rev 1.1 `7e2e52eb`, commit `9bc53160d`; rev 1.2 `d683b623`,
-> commit `77007b146`). ONAY YOK, KOD İZNİ YOK. Sahibin 2026-12-26 sıra kararı (K-1, K-2, K-3) bu sürümün onayı değildir.** Künye
+> **Sürüm: rev 1.4 (2026-12-29; rev 1.0 `07687fb1`, commit `5c9ca107d`; rev 1.1 `7e2e52eb`, commit `9bc53160d`; rev 1.2 `d683b623`,
+> commit `77007b146`; rev 1.3 `82a605e5`, commit `6f644f274`). ONAY YOK, KOD İZNİ YOK. Sahibin 2026-12-26 sıra kararı (K-1, K-2, K-3) bu sürümün onayı değildir.** Künye
 > `status: ready-for-dev` onay için hazırlıktır, onay değildir (S-49, `DRAFT_WARNING`, `scripts/pack_approval.py`: `draft` künyeli sürüme
 > yazılan onay satırı kodu yetkilendirmez). Kod için dördü de gerekir:
 > 1. bağımsız inceleme (CT-APR-02; yazandan ayrı, ipucusuz, salt okunur oturum) ve `execution/approvals/reviews.tsv` satırı, açık ENGEL yok;
@@ -46,11 +46,22 @@ risk: "HIGH — yetki: üç yeni izin anahtarı kataloğa girer ve otomatik verm
 >   (`git merge-base --is-ancestor` → hayır) ve main'deki MOD-0251 onay satırları eski iki sürüme aittir (2026-10-29). Sürüm 8'de aynı
 >   istek: Ö-6 `@ac6c96423:242`; üç anahtar `:571-573`; rol başına izin `:580-584`; adaylık ve A-14 `:593`; A-4 kararı `:1042`.
 >   **Anahtar adları, sayısı (üç) ve "yalnız açık atama" kuralı sürüm 8 ile sürüm 9'da aynıdır** (ölçüldü: iki sürümün izin tablosu
->   satırları). Kod kapısı için açık kalan tek şey onayın main'e girmesidir (K-6).
+>   satırları). Tarihçe: rev 1.1–1.3'te kod kapısı için açık kalan tek şey onayın main'e girmesi idi (K-6); K-6 (a) kararıyla
+>   kapandı (2026-12-29, rev 1.4).
 >   **Kaynak sürüm değişirse bu paket yeniden ölçülür** (K-6).
-> - MOD-0251 **sürüm 10** (rev 1.3; sha256 `00c4eef0915b…`) geçerli sürümdür: sahip onayladı (2026-12-25), ikinci onaylayan bekleniyor
->   (`work-ledger.md@ce96210da:580`). Dosya bu makinede bulunamadı; anahtar adları ondan ölçülemedi (K-6, Ölçülemeyenler). Sürüm 8 / 9
->   satırları yukarıda tarihçe ve ölçülmüş kanıt olarak kalır.
+> - MOD-0251 **sürüm 10** (sha256 `00c4eef0915b…`) tarihçedir: rev 1.3'te geçerli sürümdü; sahip onaylamıştı (2026-12-25), ikinci
+>   onaylayan bekleniyordu (`work-ledger.md@ce96210da:580`). Rev 1.3 ölçümünde dosya bu makinede bulunamadı; anahtar adları ondan
+>   ölçülemedi. Rev 1.4'te yerini sürüm 11 aldı. Sürüm 8 / 9 satırları yukarıda tarihçe ve ölçülmüş kanıt olarak kalır.
+> - MOD-0251 **sürüm 11** geçerli sürümdür (rev 1.4): aynı yol `@afd1d60ed` (dal `docs/hcm/mod-0251-rev11`; `afd1d60ed` main'in atası
+>   değildir, `git merge-base --is-ancestor` → hayır), sha256 `4c30a8188a2066183c383e81fb47a1f333411d82899f7ed3eeec3c43ab8e62f6`.
+>   Sahip 2026-12-29'da onayladı: "MOD-0251 4c30a818 sürümünü onaylıyorum. Altı iznin hepsine evet." (çalışma defteri
+>   `work-ledger.md@d248b48a2:1144-1145`, dal `chore/ct/mg-ct-03`; `d248b48a2` main'in atası değildir). **Onay satırı main'de değildir**
+>   (`approvals.tsv@e6ad6711d`'de `4c30a818` → 0 satır). Üç anahtar adı, sayısı ve "yalnız elle verilir" kuralı son sürümde aynıdır:
+>   Çalışan kulesinin beyanı (2026-12-29, CT · 4Modul aktarımı) ve bu yazarın ölçümü (`git show afd1d60ed:<yol>`, sha256 eşleşti):
+>   `mod0251.employee.read-tenant-wide` `:348`, `:352`, `:739`, `:1091`; `mod0251.employee.cancel-any-draft` `:352`, `:740`;
+>   `mod0251.employee.link-account` `:352`, `:741`; "hiçbir role kendiliğinden verilmez, yalnız elle atanır" `:352` (üçü tam adıyla);
+>   `ExplicitGrantOnlyPermissions` koşulu `:282`, `:1093`. Tarihçe: kule önce taslakta ölçmüştü (`3f955bfe1`, sha256 `ba301ab3f722`,
+>   "son özet değil"; `work-ledger.md@d248b48a2:1137`; `3f955bfe1` bu makinede git nesnesi değildir). Sahibin K-6 (a) kararı: K-6 satırı.
 > - Sahip sözü «İkisi de başlasın» (CT · Destek aktarımı, 2026-12-25): yalnız bu paket taslağının izni. Kod, commit, push ya da kayıt satırı
 >   izni değildir.
 >
@@ -102,6 +113,18 @@ risk: "HIGH — yetki: üç yeni izin anahtarı kataloğa girer ve otomatik verm
 > Dağıtım kapısı (AC-15), K-4, K-5, K-7 değişmedi. `@bbcf42ba2` çapaları yeniden ölçüldü, kayan yok: Auth ve Web anahtar dosyaları
 > `bbcf42ba2` ile 2026-12-26 origin/main `5796d6943` arasında değişmedi (`git diff --name-only bbcf42ba2 5796d6943 --
 > services/Diten.AuthService frontend/Diten.Web` yalnız `ServiceIdentityTokens` ve `Meetings` dosyalarını verir). **Sıra kararı onay değildir; sürüm 1.3 onaysızdır** (onay kapısı yukarıda).
+>
+> **Rev 1.4 revizyon notu (CT).** Değişen tek şey K-6'dır: kaynak MOD-0251'in geçerli sürümü sürüm 11 (`4c30a818`) oldu ve sahip K-6'da
+> (a)'yı seçti. Söz (2026-12-29, sahibin ikinci onaylayana gönderdiği metin, CT · 4Modul aktarımı): "Üç anahtar adı sürüm 11'de aynı;
+> FU36 kodu MOD-0251 onayını beklemeden başlasın." Defter (`work-ledger.md@d248b48a2:1144`) yalnız sözün ikinci onaylayana gittiğini
+> kaydeder, metni aynen değil; `:1137` sözün "yalnız FU36 DL-1 kodu" sınırıyla hazırlandığını kaydeder. Sınır: yalnız FU36 DL-1 kodu;
+> birleştirme ve canlı ayrıca sorulur. MOD-0251'de anahtar adı, sayısı ya da "yalnız elle verilir" kuralı değişirse önce bu paket
+> düzeltilir. Tarihçe: sahip 2026-12-26'da sürüm 10 için de K-6 (a)'yı seçmişti (`work-ledger.md@d248b48a2:796`, defter 480). Neden yeni
+> sürüm: rev 1.3'ün inceleme ve onay satırlarını ekleyen hesap aynı PR'ı (#617) birleştirdiği için kontrol aracı o satırları saymıyor
+> (main `e6ad6711d`'de ölçüldü); rev 1.4 yeni inceleme ve onay satırı alır. İşlenen yerler: sürüm satırı; "Kapsamın dayanağı" (sürüm 8
+> maddesindeki K-6 cümlesi tarihçe, sürüm 10 maddesi tarihçe, sürüm 11 maddesi yeni); bu not; Ready-for-dev K-6 satırı; dilim kapısı
+> DL-1 satırı; Kararlar K-6 satırı; Ölçülemeyenler MOD-0251 maddesi. Başka satır değişmedi: AC'ler, dilimler, anahtar adları, sayılar,
+> K-1…K-5, K-7, V-1…V-3 ve künye aynıdır. **K-6 kararı onay değildir; sürüm 1.4 onaysızdır** (onay kapısı yukarıda).
 
 ## Module Summary
 
@@ -636,7 +659,7 @@ Yeni sayfa yok, sayfa yardımı yok, tur gerekmez. Var olan rol izinleri ekranı
 - [ ] Sahibin bu sürüme «onayla» sözü. V-1, V-2, V-3 kartta ayrı satırdır.
 - [ ] CT-APR-01 onay satırı (yüksek risk; paketi yazmamış onaylayıcı).
 - [x] Sıra: FU36 DL-1 önce (K-1 (a), K-2 (b), K-3 (a); sahip kararı 2026-12-26, `work-ledger.md@ce96210da:778`). Onay değildir.
-- [ ] K-6 (MOD-0251 onayının main'e girmesi) (DL-1'i engeller).
+- [x] K-6: karar (a), 2026-12-29 (MOD-0251 sürüm 11; K-6 satırı). Sınır: yalnız FU36 DL-1 kodu; birleştirme ve canlı ayrıca sorulur. Onay değildir.
 - [ ] K-4 kararı ve beş dil metni (DL-1'in AC-10'unu engeller).
 - [ ] K-5: kayıt satırı için ayrı söz.
 - [ ] Bilgi notları gönderildi (Follow-up): FU33 sahibi (sayı), MOD-0149-FU03 sahibi (CSV), Ö-9 sahibi (dağıtım sırası), MOD-0251 sahibi.
@@ -759,7 +782,7 @@ CT-APR-01 satırıyla onaylanır. İş notu `Kapsanan dilim: DL-1` satırı taş
 
 | Dilim | Engelleyen açık karar / bağımlılık |
 |---|---|
-| DL-1 | Kod kapısı (AC-14); sıra: FU36 DL-1 önce (K-2 (b), K-1 (a), K-3 (a); sahip kararı 2026-12-26, `work-ledger.md@ce96210da:778`; kapandı); K-6 (MOD-0251 onayının main'e girmesi); K-4 ve beş dil metni (AC-10). Dağıtım kapısı: Ö-9 manifest sürümünden önce, her ortamda (AC-15) |
+| DL-1 | Kod kapısı (AC-14); sıra: FU36 DL-1 önce (K-2 (b), K-1 (a), K-3 (a); sahip kararı 2026-12-26, `work-ledger.md@ce96210da:778`; kapandı); K-6 kapandı (a), 2026-12-29; K-4 ve beş dil metni (AC-10). Dağıtım kapısı: Ö-9 manifest sürümünden önce, her ortamda (AC-15) |
 
 **Kararlar:**
 
@@ -770,7 +793,7 @@ CT-APR-01 satırıyla onaylanır. İş notu `Kapsanan dilim: DL-1` satırı taş
 | K-3 | MOD-0149-FU03 ile sıra (aynı `DataSeeder.cs` katalog bloğu; defter "sıra FU06, sonra bu iş… Sahibin kararı bekleniyor", `work-ledger.md@bbcf42ba2:374`) | (a) FU36 önce · (b) FU03 önce | **(a):** FU03 zaten FU06'yı bekliyor; FU36 bağımsız ve küçük. Çakışma yalnız metin birleşmesidir (farklı satırlar) | **Karar (2026-12-26): (a) FU36 önce.** MOD-0018 sahibi: "Çalışan'ın izinlerini ekleyen işin (MOD-0018-FU36), sıradaki öbür yetki işlerinin (FU32, FU33, Ö-7) ve CRM öneri işinin (MOD-0149-FU03) önüne alınmasını onaylıyor musunuz?" — "Okey, yapılsın o zaman. Tamam."; kaynak: CT · 4Modul sohbeti, CT · Destek aktarımı; kayıt `work-ledger.md@ce96210da:778`. Yalnız sıra kararıdır; sürüm onayı, push, kod, merge ya da canlı izni değildir. Sonra gelen FU03 metni birleştirir | Hiçbiri (kapandı; önceden DL-1) |
 | K-4 | Beş dilin (fr, es, zh, ar, ru) fiil metni nasıl bağlanır | (a) DL-1 içinde l10n-agent yazar; en ve tr bu paketten; Vitest "İngilizce kopya değil" ve "yedi dil" denetler · (b) metin önce bu pakete revizyonla girer (FU33 F-4 yolu) | **(a):** FU33'te revizyon yolunun nedeni, korumanın değerleri onaylı paketten okumasıydı; burada koruma değeri paketten okumaz, varlık ve İngilizce-olmamayı ölçer | MOD-0018 sahibi | DL-1 (AC-10) |
 | K-5 | Kayıt satırı `MOD-0018-FU36` (registry) | (a) satır açılır (FU32 `module-id-registry.md:96` biçimi, durum `draft`), ayrı commit · (b) şimdilik açılmaz | **(a)**, bu paketin onayından bağımsız; kimlik ön kontrolü satırsız da geçer | MOD-0018 sahibi; yazan CT · Auth | Hiçbiri (kod) |
-| K-6 | Kaynak MOD-0251'in onayı main'de değil. **Geçerli sürüm (rev 1.3): sürüm 10** (sha256 `00c4eef0915b5fc48bb936e5f23aa1b37ba7ec0435283372d609688b850773ba`): bağımsız inceleme UYGUN (`work-ledger.md@ce96210da:573`), sahip onayladı (2026-12-25), ikinci onaylayan bekleniyor (`:580`). Sürüm 10 dosyası bu makinedeki hiçbir dalda bulunamadı; üç anahtar adı sürüm 10 metninden ölçülemedi, dayanak Destek beyanı "adlar aynı" (`:767`); defter onaysız bir sürüm 11 taslağından da söz eder (`:770`, yerel `8cbc277b7`). Tarihçe: sürüm 8 (`200ee8f0`) dal düzeyinde onaylı (`approvals.tsv@ac6c96423:177`, yalnız `feature/hcm/mod-0251-dl1-r2`); sürüm 9 (`3eea05de`) onaysız | (a) FU36 kodu A-4 ve defter `:283` sözüyle başlar; main'e giren onaylı sürüm anahtar adını, sayısını ya da "yalnız açık atama" kuralını değiştirirse önce FU36 revizyonu · (b) FU36 kodu MOD-0251 onay satırının main'e girmesini bekler | **(a):** anahtar adı, sayısı ve yalnız açık atama kuralı sürüm 8 ve sürüm 9'da aynıdır (`@ac6c96423:571-573`, `:580-584`, `:1042`; `@e261e547c:577-579`, `:582-594`, `:1073`); sürüm 10 için yalnız beyan (`work-ledger.md@ce96210da:767`), ölçüm yok. Açık kalan: sürüm 10'un (ya da main'e girecek onaylı sürümün) iki onayı ve main'e girmesi | **TBD** (MOD-0018 sahibi; MOD-0251 sahibi görüş verir) | DL-1 |
+| K-6 | Kaynak MOD-0251'in onayı main'de değil. **Geçerli sürüm (rev 1.4): sürüm 11** (`afd1d60ed`, sha256 `4c30a8188a2066183c383e81fb47a1f333411d82899f7ed3eeec3c43ab8e62f6`): sahip onayladı (2026-12-29, `work-ledger.md@d248b48a2:1144-1145`), onay satırı main'de değil. Üç anahtar adı, sayısı ve "yalnız elle verilir" kuralı sürüm 11'de aynı: Çalışan kulesi beyanı (2026-12-29, CT · 4Modul aktarımı) ve bu yazarın ölçümü (`@afd1d60ed:348`, `:352`, `:739-741`, `:1091`; koşul `:282`, `:1093`). Tarihçe: sürüm 10 (`00c4eef0915b5fc48bb936e5f23aa1b37ba7ec0435283372d609688b850773ba`) rev 1.3'te geçerli sürümdü, dosyası bu makinede bulunamadı (`work-ledger.md@ce96210da:573`, `:580`, `:767`); sürüm 11 taslağını kule ölçmüştü (`3f955bfe1`, "son özet değil"; `work-ledger.md@d248b48a2:1137`); sürüm 8 (`200ee8f0`) dal düzeyinde onaylı (`approvals.tsv@ac6c96423:177`, yalnız `feature/hcm/mod-0251-dl1-r2`); sürüm 9 (`3eea05de`) onaysız | (a) FU36 kodu A-4 ve defter `:283` sözüyle başlar; main'e giren onaylı sürüm anahtar adını, sayısını ya da "yalnız açık atama" kuralını değiştirirse önce FU36 revizyonu · (b) FU36 kodu MOD-0251 onay satırının main'e girmesini bekler | **(a):** anahtar adı, sayısı ve yalnız açık atama kuralı sürüm 8 ve sürüm 9'da aynıdır (`@ac6c96423:571-573`, `:580-584`, `:1042`; `@e261e547c:577-579`, `:582-594`, `:1073`) ve sürüm 11'de aynıdır (`@afd1d60ed:352`, `:739-741`). Açık kalan (K-6'yı engellemez): sürüm 11'in ikinci onayı ve main'e girmesi | **Karar (2026-12-29): (a) FU36 kodu MOD-0251 onayını beklemeden başlar.** MOD-0018 sahibi: "Üç anahtar adı sürüm 11'de aynı; FU36 kodu MOD-0251 onayını beklemeden başlasın."; kaynak: sahibin ikinci onaylayana gönderdiği metin, CT · 4Modul aktarımı; kayıt `work-ledger.md@d248b48a2:1144` yalnız sözün ikinci onaylayana gittiğini kaydeder, metni aynen değil (`:1137`: söz "yalnız FU36 DL-1 kodu" sınırıyla hazırlandı). Sınır: yalnız FU36 DL-1 kodu; birleştirme ve canlı ayrıca sorulur; MOD-0251'de anahtar adı, sayısı ya da "yalnız elle verilir" kuralı değişirse önce FU36 paketi düzeltilir. Yalnız K-6 kararıdır; sürüm onayı değildir (FU36 ya da MOD-0251), onay kapısının öteki maddeleri sürer. Tarihçe: sahip 2026-12-26'da sürüm 10 için de (a)'yı seçmişti (`work-ledger.md@d248b48a2:796`) | Hiçbiri (kapandı; önceden DL-1) |
 | K-7 | Canlıda kiracı rollerine üç iznin elle verilmesi | Kim, hangi kiracıda, ne zaman | Paket dışıdır; MOD-0251'in "Kullanıma alma notu" (`@e261e547c:601-602`) ile birlikte ayrı sahip izniyle | **TBD** | Hiçbiri (kod); canlı kullanım |
 
 **CT varsayımları («onayla» ile kesinleşir):**
@@ -791,8 +814,9 @@ CT-APR-01 satırıyla onaylanır. İş notu `Kapsanan dilim: DL-1` satırı taş
   bildirmiyor, tohumda yok — çıkarım). AC-15 (ii) ölçer.
 - **HCM'nin `read-tenant-wide` denetimini MOD-0251'in yazdığı gibi kurup kurmayacağı:** kod main'de yok (`git grep` → 0); MOD-0251'in işidir.
 - **Beş dilin metni** (K-4).
-- **MOD-0251 sürüm 10 metni (rev 1.3):** sha256 `00c4eef0915b…` taşıyan dosya bu makinedeki hiçbir dalda ve çalışma ağacında yok (MOD-0251
-  dosyasına dokunan 25 commit'in hiçbiri eşleşmez; `8cbc277b7` (sürüm 11 taslağı) burada nesne olarak yok). Üç anahtar adı, sayısı ve
-  "yalnız açık atama" kuralı sürüm 10 metninden ölçülemedi; dayanak Destek beyanı "adlar aynı" (`work-ledger.md@ce96210da:767`). K-6 (a).
+- **MOD-0251 sürüm 10 metni ve sürüm 11 taslakları (rev 1.4):** geçerli sürüm 11 (`4c30a818`) bu makinede `afd1d60ed`'de ölçüldü
+  ("Kapsamın dayanağı"; kule beyanıyla aynı). Ölçülemeyen yalnız tarihçedir: sha256 `00c4eef0915b…` (sürüm 10) taşıyan dosya bu makinedeki
+  hiçbir dalda yok (MOD-0251 dosyasına dokunan 26 commit'in yalnız `afd1d60ed` sürüm 11 ile eşleşir); sürüm 11 taslakları `8cbc277b7` ve
+  `3f955bfe1` burada git nesnesi değildir. Sürüm 10 için dayanak Destek beyanı "adlar aynı" idi (`work-ledger.md@ce96210da:767`). K-6 (a).
 - **CI'nin `[Trait("Category", "Mongo")]` testlerini Auth PR'ında süzüp süzmediği:** `service-tests.yml`'de süzgeç satırı görülmedi
   (`:71` Auth projesi satırı), iş akışının tamamı okunmadı.

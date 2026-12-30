@@ -109,11 +109,11 @@ public sealed class PreOrderFu02DistributorMongoTests : PreOrderTestBase
 
         var order = await Stored(pending.Id);
         Assert.False((await Document(pending.Id)).Contains("Distributor"));           // a decision does not fill it in later
-        Assert.Equal("tr", PreOrderDocumentRules.LanguageOf(order, "en"));
         foreach (var copy in PreOrderDocumentCopies.All)
         {
+            Assert.Equal("tr", PreOrderDocumentRules.LanguageOf(order, copy, "en"));
             var model = PreOrderDocumentRules.Build(order, copy, "tr", null);
-            Assert.Equal(("Grand Medical TR", "Kadıköy Depo", "depo@fu02.test", "Ayşe Temsilci", "Eczane Şifa"),
+            Assert.Equal(("Grand Medical TR", "Kadıköy Depo", "depo@fu02.test", copy == PreOrderDocumentCopies.Depot ? "Ayşe Temsilci" : null, "Eczane Şifa"), // AC-14: the one difference
                 (model.SellerName, model.DepotName, model.DepotEmail, model.RepName, model.PharmacyName));
             Assert.Equal(pending.Code + "-" + copy + ".pdf", PreOrderDocumentRules.FileName(order, copy));
         }
@@ -155,6 +155,19 @@ public sealed class PreOrderFu02DistributorMongoTests : PreOrderTestBase
         Assert.Equal(JsonSerializer.Serialize(order.Depot), JsonSerializer.Serialize(back.Depot));
     }
 
+    [Fact]
+    public async Task AC35_the_pharmacy_copy_s_format_is_written_with_the_copy_only_and_read_back()
+    {
+        var sent = await Approved();
+        Assert.Equal(PreOrderPharmacyCopyFormats.WithoutRepName, (await Document(sent.Id))["Transmission"]["PharmacyCopyFormat"].AsString);
+        Assert.Equal(PreOrderPharmacyCopyFormats.WithoutRepName, (await Stored(sent.Id)).Transmission!.PharmacyCopyFormat);
+
+        var failed = await Stored((await Draft()).Id);                                  // an attempt that wrote no document
+        failed.Transmission = new PreOrderTransmission { LastStatus = PreOrderTransmissionStatuses.Failed };
+        Assert.True(await new PreOrderRepository(_mongo.Db).ReplaceAsync(failed, failed.Version, default));
+        Assert.False((await Document(failed.Id))["Transmission"].AsBsonDocument.Contains("PharmacyCopyFormat"));
+    }
+
     private string Rollback(bool apply)
     {
         var (exit, output, error) = MongoScript.Run(_mongo.Db, "mod0168-fu02-rollback.js", ("FU02_APPLY", apply ? "YES" : ""));
@@ -168,16 +181,18 @@ public sealed class PreOrderFu02DistributorMongoTests : PreOrderTestBase
         await _mongo.Raw("accounts").UpdateOneAsync(new BsonDocument("_id", PreOrderWorld.Pharmacy.ToString("D")), new BsonDocument("$set", new BsonDocument("CountryRef", "TR")));
         var depot = await Account("Depo", await Account("Ana Distribütör"));
         var pending = await Pending(input: Input(depot));
+        var sent = await Approved();                                                   // DL-4: its pharmacy copy has a format
         var foreign = await Draft(input: Input(depot));
         var deleted = await Draft(input: Input() with { DepotAccountId = null });      // only its pharmacy has a country
         await Raw.UpdateOneAsync(new BsonDocument("_id", foreign.Id.ToString("D")), new BsonDocument("$set", new BsonDocument("TenantId", PreOrderWorld.OtherTenant.ToString("D"))));
         await Raw.UpdateOneAsync(new BsonDocument("_id", deleted.Id.ToString("D")), new BsonDocument("$set", new BsonDocument("IsDeleted", true)));
         var before = await Raw.Find(new BsonDocument()).Sort("{_id:1}").ToListAsync();
         Assert.True(before.Single(d => d["_id"] == pending.Id.ToString("D")).Contains("Distributor"));
+        Assert.True(before.Single(d => d["_id"] == sent.Id.ToString("D"))["Transmission"].AsBsonDocument.Contains("PharmacyCopyFormat"));
 
         var dry = Rollback(apply: false);
         Assert.Contains("KURU", dry);
-        Assert.Contains($"veritabanı: {_mongo.Db.DatabaseNamespace.DatabaseName} · toplam ön sipariş: 3", dry);
+        Assert.Contains($"veritabanı: {_mongo.Db.DatabaseNamespace.DatabaseName} · toplam ön sipariş: 4", dry);
         foreach (var wrong in new[] { "yes", "1", "YES " })
         {
             var (exit, _, error) = MongoScript.Run(_mongo.Db, "mod0168-fu02-rollback.js", ("FU02_APPLY", wrong));
@@ -197,6 +212,11 @@ public sealed class PreOrderFu02DistributorMongoTests : PreOrderTestBase
             if (document["Depot"].IsBsonDocument)
             {
                 document["Depot"].AsBsonDocument.Remove("CountryCode");
+            }
+
+            if (document["Transmission"].IsBsonDocument)
+            {
+                document["Transmission"].AsBsonDocument.Remove("PharmacyCopyFormat");
             }
         }
 

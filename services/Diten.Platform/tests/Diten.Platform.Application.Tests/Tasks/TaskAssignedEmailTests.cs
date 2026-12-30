@@ -156,9 +156,12 @@ public sealed class TaskAssignedEmailTests
 
         // platform.tasks.assigned in its 7 languages; BL-454 slice 2 stage C — the three tenant lifecycle mails in the
         // two languages their 1.0.0 seed had (en, tr); stage D — the invitation's 1.1.0 in all seven goes on to 1.2.0.
+        // MOD-0168-FU02 DL-5 — the two external pre-order mails in all seven, the four internal ones that name the depot in es, zh, ru.
         Assert.Equal(
             new[]
             {
+                ("commercial.preorder.approvalrequested", 3), ("commercial.preorder.autoapproved", 3), ("commercial.preorder.cancelled", 3),
+                ("commercial.preorder.pharmacycopy", 7), ("commercial.preorder.rejected", 3), ("commercial.preorder.transmitteddepot", 7),
                 ("platform.tasks.assigned", 7), ("tenant.invite.email", 2 + 7), ("tenant.reactivated.email", 2), ("tenant.suspended.email", 2)
             },
             pairs.GroupBy(p => p.Current.TemplateKey).Select(g => (g.Key, g.Count())).OrderBy(x => x.Key, StringComparer.Ordinal).ToArray());
@@ -167,7 +170,9 @@ public sealed class TaskAssignedEmailTests
             Assert.Equal(pair.Previous.TemplateKey, pair.Current.TemplateKey);
             Assert.Equal(pair.Previous.Locale, pair.Current.Locale);
             Assert.Contains(pair.Previous.SemanticVersion, new[] { "1.0.0", "1.1.0" });
-            Assert.Equal(pair.Previous.SemanticVersion == "1.0.0", pair.Previous.Shell is null);
+            // The 1.0.0 mails had no shell — except the pre-order ones, which were born with it.
+            var bornWithShell = pair.Previous.TemplateKey.StartsWith("commercial.preorder.", StringComparison.Ordinal);
+            Assert.Equal(pair.Previous.SemanticVersion == "1.0.0" && !bornWithShell, pair.Previous.Shell is null);
             Assert.NotEqual(pair.Previous.SemanticVersion, pair.Current.SemanticVersion);
         });
     }

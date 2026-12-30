@@ -15,11 +15,12 @@
 // veritabanına bağlanılmıştır, betik durur.
 //
 // YENİ DİLİM: FU02'nin her dilimi, CRM belgesine eklediği alanı aynı PR'da bu listeye ekler (DL-2: fiyat kaynağı ve kullanılan
-// liste alanları, ayar belgesi; DL-4: belge / dil alanları).
+// liste alanları, ayar belgesi).
 
 (function () {
   const FIELDS = {
-    commercial_pre_orders: ['Distributor', 'Pharmacy.CountryCode', 'Depot.CountryCode'] // DL-1
+    commercial_pre_orders: ['Distributor', 'Pharmacy.CountryCode', 'Depot.CountryCode', // DL-1
+      'Transmission.PharmacyCopyFormat'] // DL-4
   };
 
   const env = (typeof process !== 'undefined' && process.env) || {};

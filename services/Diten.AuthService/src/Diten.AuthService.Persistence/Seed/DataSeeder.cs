@@ -659,6 +659,12 @@ public static class DataSeeder
             new("mod0251", "employee", "attach_evidence", "Attach Employee Evidence", "Permission to link evidence metadata to MOD-0251 employees when enabled"),
             new("mod0251", "employee", "export", "Export Employees", "Permission to request governed MOD-0251 employee exports when enabled"),
             new("mod0251", "employee", "view_status_history", "View Employee Status History", "Permission to view MOD-0251 employee status history"),
+            // MOD-0018-FU36 (MOD-0251 Ö-6; owner decision A-4, 2026-12-24) — three EXPLICIT-GRANT-ONLY keys
+            // (ExplicitGrantOnlyPermissions): seeded into the catalog so an authorized person can assign them. They are NOT in
+            // Mod0251AdminGrantKeys / Mod0251ViewerGrantKeys, and no automatic pathway grants them.
+            new("mod0251", "employee", "read-tenant-wide", "Read Employees Tenant-Wide", "Permission to work with MOD-0251 employee records in every legal entity of the tenant (explicit grant only; never granted automatically)"),
+            new("mod0251", "employee", "cancel-any-draft", "Cancel Any Employee Draft", "Permission to cancel another user's MOD-0251 employee draft or stalled hire request with a reason (explicit grant only; never granted automatically)"),
+            new("mod0251", "employee", "link-account", "Link Employee Account", "Permission to search for and link a user account to a MOD-0251 employee from the profile (explicit grant only; never granted automatically)"),
             new("mod0251", "data_quality", "view", "View Employee Data Quality Cases", "Permission to view MOD-0251 employee data-quality cases"),
             new("mod0251", "data_quality", "resolve", "Resolve Employee Data Quality Cases", "Permission to assign or resolve MOD-0251 employee data-quality cases"),
             new("platform", "person", "lookup_validation", "Lookup Person Reference", "Permission to validate tenant person references"),
@@ -1252,7 +1258,8 @@ public static class DataSeeder
         string sourceModuleCode)
     {
         var selected = catalog
-            .Where(p => allowedPermissionKeys.Contains(p.Key))
+            // MOD-0018-FU36 — an explicit-grant-only key never becomes a seed Module grant, even if it lands in a list.
+            .Where(p => allowedPermissionKeys.Contains(p.Key) && !ExplicitGrantOnlyPermissions.Keys.Contains(p.Key))
             .ToList();
 
         if (selected.Count == 0)
