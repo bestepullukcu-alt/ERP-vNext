@@ -52,9 +52,14 @@ public sealed record PreOrderDto(
     string? Currency, PreOrderParty Pharmacy, PreOrderParty? Depot, PreOrderRep Rep, Guid? VisitId, DateOnly? RequestedDeliveryDate,
     string? Note, IReadOnlyList<PreOrderLine> Lines, PreOrderTotals? Totals, PreOrderFxSnapshot? Fx, PreOrderPriceSnapshot? Price,
     PreOrderEvaluationSnapshot? Evaluation, PreOrderApprovalRequirement? ApprovalRequirement, PreOrderSignature? Signature,
-    PreOrderApproval? Approval, PreOrderTransmission? Transmission, PreOrderCancellation? Cancellation, PreOrderDepotResponse? DepotResponse,
+    PreOrderApproval? Approval, PreOrderTransmissionDto? Transmission, PreOrderCancellation? Cancellation, PreOrderDepotResponse? DepotResponse,
     Guid? CopiedFromPreOrderId, int SubmissionNo, IReadOnlyList<PreOrderEvent> Events, string? CreatedBy, DateTimeOffset CreatedAt,
     DateTimeOffset? UpdatedAt, int Version, PreOrderAbilities Can, PreOrderDistributor? Distributor = null);
+
+/// <summary>The transmission as a client reads it; how the pharmacy copy was written stays inside (MOD-0168-FU02 §4.7).</summary>
+public sealed record PreOrderTransmissionDto(
+    IReadOnlyList<PreOrderTransmissionAttempt> Attempts, string LastStatus, DateTimeOffset? TransmittedAt, Guid? DepotDocumentRef, Guid? PharmacyCopyRef,
+    long? NextAttemptAtTicks);
 
 public sealed record PreOrderRowDto(
     Guid Id, string Code, DateTimeOffset CreatedAt, string Status, Guid PharmacyAccountId, string PharmacyName, string? PharmacyCityRef,
@@ -223,8 +228,11 @@ public static class PreOrderMapping
     public static PreOrderDto ToDto(PreOrder o, PreOrderAbilities can)
         => new(o.Id, o.Code, o.Status, o.Fulfilment, o.PriceMode, o.Seller, o.CountryCode, o.LocalCurrencyCode, o.Currency, o.Pharmacy, o.Depot,
             o.Rep, o.VisitId, o.RequestedDeliveryDate, o.Note, o.Lines, PreOrderTotalsReading.Of(o), o.Fx, o.Price, o.Evaluation, o.ApprovalRequirement, o.Signature,
-            o.Approval, o.Transmission, o.Cancellation, o.DepotResponse, o.CopiedFromPreOrderId, o.SubmissionNo, o.Events, o.CreatedBy,
+            o.Approval, ToDto(o.Transmission), o.Cancellation, o.DepotResponse, o.CopiedFromPreOrderId, o.SubmissionNo, o.Events, o.CreatedBy,
             o.CreatedAt, o.UpdatedAt, o.Version, can, o.Distributor);
+
+    private static PreOrderTransmissionDto? ToDto(PreOrderTransmission? t)
+        => t is null ? null : new(t.Attempts, t.LastStatus, t.TransmittedAt, t.DepotDocumentRef, t.PharmacyCopyRef, t.NextAttemptAtTicks);
 
     public static PreOrderRowDto ToRow(PreOrder o, Guid? caller)
         => new(o.Id, o.Code, o.CreatedAt, o.Status, o.Pharmacy.AccountId, o.Pharmacy.Name, o.Pharmacy.CityRef, o.Depot?.AccountId, o.Depot?.Name,

@@ -63,7 +63,7 @@ public sealed class PreOrderDocumentTests : PreOrderTestBase
         Assert.Contains("5 %", pharmacy);
         Assert.Contains(pharmacy, t => t.StartsWith("Etkin indirim %: ", StringComparison.Ordinal));
         Assert.All(new[] { depot, pharmacy }, text => Assert.Contains("Bu bir ön sipariştir; faturayı depo düzenler.", text));
-        Assert.Contains("Ön sipariş — depo nüshası", depot);
+        Assert.Contains("Ön sipariş — teslim eden depo nüshası", depot);                                      // MOD-0168-FU02: an order with a distributor; one without: D4
         Assert.Contains("Ön sipariş — eczane kopyası", pharmacy);
         Assert.Contains(depot, t => t.StartsWith("Onaylayan: Yönetici b200 ·", StringComparison.Ordinal));   // the name PLT-W6 resolved at submission
         Assert.Contains(depot, t => t.StartsWith("Not: Kasım siparişi", StringComparison.Ordinal));
@@ -104,7 +104,7 @@ public sealed class PreOrderDocumentTests : PreOrderTestBase
     [Theory]
     [InlineData("TR", "Ön sipariş — depo nüshası", "Bu bir ön sipariştir; faturayı depo düzenler.")]
     [InlineData("RO", "Pre-order — depot copy", "This is a pre-order; the depot issues the invoice.")]
-    [InlineData("AE", "طلب مسبق — نسخة المستودع", "هذا طلب مسبق؛ يُصدر المستودع الفاتورة.")]
+    [InlineData("AE", "Pre-order — depot copy", "This is a pre-order; the depot issues the invoice.")]            // Arabic: not printable yet, the note says so
     [InlineData("FR", "Pré-commande — exemplaire du dépositaire", "Ceci est une pré-commande ; le dépositaire établit la facture.")]
     [InlineData("RU", "Предзаказ — экземпляр дистрибьютора", "Это предварительный заказ; счёт выставляет дистрибьютор.")]
     [InlineData("ES", "Prepedido — copia del distribuidor", "Esto es un prepedido; el distribuidor emite la factura.")]
@@ -113,17 +113,19 @@ public sealed class PreOrderDocumentTests : PreOrderTestBase
         var approved = await Approved();
         var order = W.Stored(approved.Id);
         order.CountryCode = country;
+        order.Distributor = null; // an order from before MOD-0168-FU02; a new one: PreOrderFu02DocumentTests AC13
 
-        var language = PreOrderDocumentRules.LanguageOf(order, "en");
+        var language = PreOrderDocumentRules.LanguageOf(order, PreOrderDocumentCopies.Depot, "en");
         var rendered = new PreOrderDocumentRenderer().Render(PreOrderDocumentRules.Build(order, PreOrderDocumentCopies.Depot, language, null));
 
         Assert.Equal(title, rendered.Text[0]);
         Assert.Contains(disclaimer, rendered.Text);
+        Assert.Equal(country == "AE", rendered.Text.Contains(PreOrderFu02DocumentTests.EnglishOnly));
         Assert.StartsWith("%PDF-", Encoding.ASCII.GetString(rendered.Pdf, 0, 5));
     }
 
     [Fact]
-    public async Task D4b_every_one_of_the_seven_languages_renders_a_pdf_with_its_own_words()
+    public async Task D4b_every_printable_language_renders_a_pdf_with_its_own_words()
     {
         var order = W.Stored((await Approved()).Id);
         var titles = new HashSet<string>();

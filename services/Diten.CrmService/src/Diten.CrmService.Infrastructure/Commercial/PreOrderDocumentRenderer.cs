@@ -11,23 +11,27 @@ namespace Diten.CrmService.Infrastructure.Commercial;
 /// WP-VW-W6 W6-BE-c2 — THE depot document template (MOD-0168 §4.7), PDFsharp-MigraDoc 6.1.1: one A4 page per copy, for the
 /// transmission PDF and the preview alike (two templates are forbidden). Everything it prints comes from
 /// <see cref="PreOrderDocumentModel"/>; every word from <c>Resources/PreOrderDocument.*.resx</c> (seven languages) in the
-/// model's language. A header value the model does not carry is not printed — no label, no "—". Arabic is right-aligned.
-/// <para>W6-FIX-c (mockup E): the seller's letterhead (name, address, tax id — V-13); the eight line columns, always there,
+/// model's language, or in English with a note when the font cannot draw it (<see cref="SupportedLanguages"/>). A header value
+/// the model does not carry is not printed — no label, no "—".
+/// <para>MOD-0168-FU02: the distributor and its depot sell, the pharmacy buys, our company supplies — a headed block each. An
+/// order without a distributor (from before FU02) keeps our letterhead.</para>
+/// <para>W6-FIX-c (mockup E): our company's name, address and tax id (V-13); the eight line columns, always there,
 /// a missing cell "—" (V-14); list subtotal · discount · net · VAT · total (V-15); delivery date, currency, depot e-mail
-/// (V-16); times in the selling company's country zone, named (V-17). The table fits the page: its column widths add up
+/// (V-16); times in the zone the model names (V-17). The table fits the page: its column widths add up
 /// to at most the printable width (<see cref="ContentWidthCm"/>) and a cell wraps inside its column.</para>
 /// <para>Every printed string is also returned in reading order (<see cref="PreOrderRenderedDocument.Text"/>): PDFsharp
 /// writes glyph ids into the file, so this is what a test reads to see what the page says.</para>
-/// <para>Limits of PDFsharp 6.1 (reported, not hidden): no Arabic letter joining / bidi shaping (the words are right-aligned
-/// in logical order) and no glyph fallback — a CJK text needs a CJK font on the host (Windows: Microsoft YaHei).</para>
+/// <para>Limits (reported, not hidden): the one embedded family (<see cref="CrmPdfFontResolver"/>) has no Arabic and no Chinese
+/// glyph, so a name written in them still comes out as empty boxes; and PDFsharp 6.1 joins no Arabic letters and orders no bidi text.</para>
 /// </summary>
 public sealed class PreOrderDocumentRenderer : IPreOrderDocumentRenderer
 {
     private static readonly ResourceManager Words =
         new("Diten.CrmService.Infrastructure.Resources.PreOrderDocument", typeof(PreOrderDocumentRenderer).Assembly);
 
-    /// <summary>The seven tenant languages the template is written in.</summary>
-    public static readonly IReadOnlyList<string> SupportedLanguages = new[] { "en", "tr", "fr", "es", "zh", "ar", "ru" };
+    /// <summary>The languages the embedded font can draw. A document in another of the seven (ar, zh) is printed in English and
+    /// says so (owner's decision, MOD-0168-FU02); its words stay in the resources, for the day the font has them.</summary>
+    public static readonly IReadOnlyList<string> SupportedLanguages = new[] { "en", "tr", "fr", "es", "ru" };
 
     /// <summary>The printed size of the signature image (the bytes are embedded as stored).</summary>
     private const string SignatureWidth = "5cm";
@@ -59,33 +63,59 @@ public sealed class PreOrderDocumentRenderer : IPreOrderDocumentRenderer
     {
         ArgumentNullException.ThrowIfNull(model);
         var page = new Page(model.Language);
-        var (document, section) = MigraDocPdf.Create(model.OrderCode, page.Word("Title_" + model.Copy));
+        var title = page.Word(model.Distributor is not null && model.Copy == PreOrderDocumentCopies.Depot
+            ? "Title_depot_delivering"      // MOD-0168-FU02: Title_depot calls the depot "distributor" in es, zh and ru
+            : "Title_" + model.Copy);
+        var (document, section) = MigraDocPdf.Create(model.OrderCode, title);
         section.PageSetup.LeftMargin = Unit.FromCentimeter(SideMarginCm);
         section.PageSetup.RightMargin = Unit.FromCentimeter(SideMarginCm);
-        page.Title(section, page.Word("Title_" + model.Copy));
+        page.Title(section, title);
+        if (!page.InTheModelsLanguage)
+        {
+            page.Line(section, page.Word("EnglishOnly"));
+        }
 
-        // V-13 the letterhead: the selling company
-        page.Line(section, model.SellerName, bold: true);
-        page.Line(section, model.SellerAddress);
-        page.Field(section, "SellerTaxId", model.SellerTaxNumber);
+        if (model.Distributor is null)
+        {
+            Company(page, section, model); // V-13 the letterhead
+        }
 
         page.Field(section, "OrderNo", model.OrderCode);
         page.Field(section, "OrderDate", page.Date(model.OrderDate));
         page.Field(section, "Delivery", page.Date(model.DeliveryDate));
         page.Field(section, "Currency", model.Priced ? model.Currency : null);
-        page.Field(section, "Depot", model.DepotName);
-        page.Field(section, "DepotEmail", model.DepotEmail);
-        page.Field(section, "Rep", model.RepName);
+        if (model.Distributor is { } distributor)
+        {
+            page.Heading(section, page.Word("Seller"));
+            page.Line(section, distributor.Name, bold: true);
+            page.Field(section, "Address", distributor.Address);
+            page.Field(section, "DeliveringDepot", model.DepotName);
+            page.Field(section, "DeliveringDepotEmail", model.DepotEmail);
+        }
+        else
+        {
+            page.Field(section, "Depot", model.DepotName);
+            page.Field(section, "DepotEmail", model.DepotEmail);
+            page.Field(section, "Rep", model.RepName);
+        }
 
-        page.Heading(section, page.Word("Pharmacy"));
+        page.Heading(section, page.Word(model.Distributor is null ? "Pharmacy" : "Buyer"));
         page.Line(section, model.PharmacyName);
         page.Field(section, "Address", model.PharmacyAddress);
         page.Field(section, "Gln", model.PharmacyGln);
         page.Field(section, "PharmacyCode", model.PharmacyCode);
         page.Field(section, "TaxNumber", model.PharmacyTaxNumber);
 
+        if (model.Distributor is not null)
+        {
+            page.Heading(section, page.Word("Supplier"));
+            Company(page, section, model);
+            page.Field(section, "Rep", model.RepName);
+        }
+
         Lines(page, section, model);
 
+        var sellerIsNotTheDepot = model.Distributor is { IsDepot: false }; // who prices and invoices
         if (model.Priced && model.Totals is { } totals)
         {
             page.Field(section, "ListSubtotal", page.Money(totals.ListSubtotal, model.Currency));
@@ -106,7 +136,7 @@ public sealed class PreOrderDocumentRenderer : IPreOrderDocumentRenderer
         }
         else
         {
-            page.Line(section, page.Word("QuantityMode"));
+            page.Line(section, page.Word(sellerIsNotTheDepot ? "QuantityModeSeller" : "QuantityMode"));
         }
 
         page.Heading(section, page.Word("Signature"));
@@ -128,13 +158,21 @@ public sealed class PreOrderDocumentRenderer : IPreOrderDocumentRenderer
         }
 
         page.Field(section, "Note", model.Note);
-        page.Line(section, page.Word("Disclaimer"), bold: true);
+        page.Line(section, page.Word(sellerIsNotTheDepot ? "DisclaimerSeller" : "Disclaimer"), bold: true);
         if (model.TransmissionAttempt is { } attempt)
         {
             page.Line(section, string.Format(page.Culture, page.Word("Trace"), attempt));
         }
 
         return new PreOrderRenderedDocument(MigraDocPdf.ToBytes(document), $"{MigraDocPdf.Sanitize(model.OrderCode, "pre-order")}-{model.Copy}.pdf", page.Text);
+    }
+
+    /// <summary>Our company: the letterhead of an order from before MOD-0168-FU02, the supplier of a later one.</summary>
+    private static void Company(Page page, Section section, PreOrderDocumentModel model)
+    {
+        page.Line(section, model.SellerName, bold: true);
+        page.Line(section, model.SellerAddress);
+        page.Field(section, "SellerTaxId", model.SellerTaxNumber);
     }
 
     /// <summary>The line table (V-14): the columns of <see cref="LineColumns"/>, always there; a cell without a value is
@@ -201,10 +239,12 @@ public sealed class PreOrderDocumentRenderer : IPreOrderDocumentRenderer
 
         public Page(string language)
         {
-            Language = SupportedLanguages.Contains(language) ? language : "en";
-            Culture = CultureInfo.GetCultureInfo(Language);
+            InTheModelsLanguage = SupportedLanguages.Contains(language);
+            Language = InTheModelsLanguage ? language : "en";
+            Culture = CultureInfo.GetCultureInfo(InTheModelsLanguage ? language : "en-GB"); // day first, as the reader expects
         }
 
+        public bool InTheModelsLanguage { get; }
         public string Language { get; }
         public CultureInfo Culture { get; }
         public bool RightToLeft => Language == "ar";
@@ -275,7 +315,7 @@ public sealed class PreOrderDocumentRenderer : IPreOrderDocumentRenderer
 
         public string? Date(DateOnly? date) => date?.ToString("d", Culture);
 
-        /// <summary>V-17 — the moment as the model gives it (the selling company's country wall clock) and the zone's name.</summary>
+        /// <summary>V-17 — the moment as the model gives it (the wall clock of the copy's country) and the zone's name.</summary>
         public string? Moment(DateTimeOffset? at, string zone) => at is { } moment ? $"{moment.DateTime.ToString("g", Culture)} ({zone})" : null;
 
         public string Money(decimal amount, string? currency) => $"{amount.ToString("N2", Culture)} {currency}".Trim();
