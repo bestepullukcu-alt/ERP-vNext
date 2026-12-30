@@ -1,0 +1,35 @@
+{
+ "argv": [
+  "dotnet",
+  "test",
+  "frontend/Diten.Web.Tests",
+  "-m:2",
+  "-p:UseSharedCompilation=false",
+  "--filter",
+  "FullyQualifiedName~PageHeaderWebTests"
+ ],
+ "artifacts": [
+  {
+   "bytes": 386,
+   "path": "docs/records/audits/2027-01/mod-0286-fu04-01/sabotaj-SB-H3-test/stderr.txt",
+   "sha256": "9f4235343f97b0b825ec759eadb3fda2fd10ad48b045e4512f0c17f9452e24ce"
+  },
+  {
+   "bytes": 21090,
+   "path": "docs/records/audits/2027-01/mod-0286-fu04-01/sabotaj-SB-H3-test/stdout.txt",
+   "sha256": "3278589bdb35e15927c912a073d6f4722092516e644b15faf546b5e704ed779a"
+  }
+ ],
+ "commit": "1d2a4132b98b49ec36da083d8d4fb3e45deb99de",
+ "cwd": ".",
+ "exit": 1,
+ "finished_utc": "2026-12-30T12:37:20Z",
+ "format": "run-record-v1",
+ "out": "docs/records/audits/2027-01/mod-0286-fu04-01/sabotaj-SB-H3-test",
+ "started_utc": "2026-12-30T12:35:03Z",
+ "tool": {
+  "path": "scripts/run_record.py",
+  "sha256": "284cde5d280936dcb459ef50fd2ef72c93e1064a5a43eaf417fb35dbb3acaa5b"
+ },
+ "tree": "382db3ba167a7110141066b597cd0f50dc9c3f37"
+}

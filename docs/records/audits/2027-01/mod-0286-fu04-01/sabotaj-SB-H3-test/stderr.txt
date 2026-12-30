@@ -1,0 +1,2 @@
+[xUnit.net 00:00:10.53]     Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(page: "GoldenReferenceCompact/Index", culture: "tr") [FAIL]
+[xUnit.net 00:00:59.73]     Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(page: "GoldenReferenceCompact/Index", culture: "en") [FAIL]
