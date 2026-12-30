@@ -65,7 +65,7 @@ window.HcmEmployeeDetail = (function () {
         sensitive(detail, 'personalEmail', detail.sensitive?.personalEmail, null, true);
         sensitive(detail, 'mobilePhone', detail.sensitive?.mobilePhone, null, true);
 
-        fromService('legalEntity', detail.legalEntity, U.named(detail.legalEntity));
+        fromService('legalEntity', detail.legalEntity, U.cardName(detail.legalEntity));
         dated('startDate', detail.startDate);
         coded('workerType', detail.workerType);
         fromService('organizationUnit', detail.organizationUnit, U.cardName(detail.organizationUnit));
@@ -81,7 +81,7 @@ window.HcmEmployeeDetail = (function () {
         dated('firstHireDate', detail.firstHireDate);
 
         cell('summaryNumber', number(detail), !detail.employeeNumber, true);
-        fromService('summaryLegalEntity', detail.legalEntity, U.named(detail.legalEntity));
+        fromService('summaryLegalEntity', detail.legalEntity, U.cardName(detail.legalEntity));
         fromService('summaryPosition', detail.position, U.cardName(detail.position));
         fromService('summaryOrganizationUnit', detail.organizationUnit, U.cardName(detail.organizationUnit));
         dated('summaryStartDate', detail.startDate);

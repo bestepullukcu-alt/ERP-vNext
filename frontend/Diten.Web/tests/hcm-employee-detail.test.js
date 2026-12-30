@@ -10,8 +10,10 @@ const read = (...p) => fs.readFileSync(path.join(webRoot, ...p), "utf8");
 const drawn = (name) => fs.readFileSync(path.join(webRoot, "..", "Diten.Web.Tests", "HCM", "Fixtures", `${name}.html`), "utf8")
   .replace(/<partial [^>]*\/>/g, "");
 const until = async (predicate, ms = 5000) => {
-  const end = Date.now() + ms;
-  while (Date.now() < end) { if (predicate()) return; await new Promise((r) => setTimeout(r, 5)); }
+  // A clock that only goes forward, and one more look at the end: the wall clock can jump.
+  const end = performance.now() + ms;
+  while (performance.now() < end) { if (predicate()) return; await new Promise((r) => setTimeout(r, 5)); }
+  if (predicate()) return;
   throw new Error("timed out");
 };
 
@@ -401,13 +403,13 @@ describe("HCM request summary", () => {
     [{ state: "forbidden" }, "L:NameForbidden"],
     [{ state: "removed" }, "L:NameRemoved"],
     [{ state: "unavailable" }, "L:NameUnavailable"]
-  ])("writes a unit and a position as not entered only when none was chosen (%j)", async (value, said) => {
+  ])("writes a company, a unit and a position as not entered only when none was chosen (%j)", async (value, said) => {
     const places = {
-      details: ["organizationUnit", "position", "summaryOrganizationUnit", "summaryPosition"],
-      request: ["organizationUnit", "position"]
+      details: ["legalEntity", "organizationUnit", "position", "summaryLegalEntity", "summaryOrganizationUnit", "summaryPosition"],
+      request: ["legalEntity", "organizationUnit", "position"]
     };
     for (const [screen, names] of Object.entries(places)) {
-      const answered = { ...(screen === "details" ? profile : summary), organizationUnit: value, position: value };
+      const answered = { ...(screen === "details" ? profile : summary), legalEntity: value, organizationUnit: value, position: value };
       await mount(screen, (url) => (url.includes("/history") ? ok(historyPage) : ok(answered)));
       expect([screen, ...names.map(field)]).toEqual([screen, ...names.map(() => said)]);
     }

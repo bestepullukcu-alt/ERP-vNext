@@ -155,7 +155,7 @@ window.HcmEmployeeRequest = (function () {
         U.setText(page, 'fullName', name);
         paintStatus(summary.requestStatus);
 
-        fromService('legalEntity', summary.legalEntity, U.named(summary.legalEntity));
+        fromService('legalEntity', summary.legalEntity, U.cardName(summary.legalEntity));
         cell('startDate', U.entered(U.formatDate(summary.startDate)), !summary.startDate);
         cell('workerType', U.coded('workerType', summary.workerType), !summary.workerType);
         cell('fullName', name, !summary.fullName);

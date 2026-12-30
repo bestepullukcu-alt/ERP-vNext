@@ -90,7 +90,7 @@ window.HcmEmployeeUi = (function () {
         }
     };
 
-    // With no position chosen there is nothing to say about a manager: like the unit and the position, a dash.
+    // With no position chosen the list has nothing to say about a manager: like its unit and position, a dash.
     const managerName = (value, position) => (value?.state === 'none' && position?.state !== 'none' ? L().NoManager || '' : named(value));
     // A name in a read-only card: one that was never chosen is not entered, like any empty field of that card.
     const cardName = (value) => (value?.state === 'none' ? L().NotEntered || '' : named(value));

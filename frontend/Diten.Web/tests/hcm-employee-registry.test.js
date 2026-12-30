@@ -10,8 +10,10 @@ const vm = require("vm");
 const webRoot = path.resolve(__dirname, "..");
 const read = (...p) => fs.readFileSync(path.join(webRoot, ...p), "utf8");
 const until = async (predicate, ms = 10000) => {
-  const end = Date.now() + ms;
-  while (Date.now() < end) { if (predicate()) return; await new Promise((r) => setTimeout(r, 10)); }
+  // A clock that only goes forward, and one more look at the end: the wall clock can jump.
+  const end = performance.now() + ms;
+  while (performance.now() < end) { if (predicate()) return; await new Promise((r) => setTimeout(r, 10)); }
+  if (predicate()) return;
   throw new Error("timed out");
 };
 const razor = (name) => read("Views", "HCM", "Employees", name)
