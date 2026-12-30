@@ -166,7 +166,7 @@ public sealed class W6FixeWebTests
                 Assert.DoesNotContain(words["Rule.Outcome.soft"], bare);
             }
 
-            Assert.Equal(12, words.Keys.Count(k => k.StartsWith("Rule.Reason.", StringComparison.Ordinal)));
+            Assert.Equal(13, words.Keys.Count(k => k.StartsWith("Rule.Reason.", StringComparison.Ordinal)));
         }
     }
 

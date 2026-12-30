@@ -488,7 +488,7 @@
     <value>The tenant setting sends every order to the manager.</value>
   </data>
   <data name="Need_soft" xml:space="preserve">
-    <value>A line is over a soft limit.</value>
+    <value>A line is over a soft limit or has missing information.</value>
   </data>
   <data name="Approver_line" xml:space="preserve">
     <value>Approver: {0}</value>
@@ -707,7 +707,7 @@
     <value>The tenant setting: every pre-order goes to the manager.</value>
   </data>
   <data name="Why_me_soft" xml:space="preserve">
-    <value>A line is over a soft limit:</value>
+    <value>A line is over a soft limit or has missing information:</value>
   </data>
   <data name="YouAreReportsTo" xml:space="preserve">
     <value>You hold the Reports-to position of {0} ({1}).</value>

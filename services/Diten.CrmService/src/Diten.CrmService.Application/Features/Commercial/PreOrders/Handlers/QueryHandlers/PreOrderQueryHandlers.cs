@@ -198,6 +198,7 @@ public sealed class PreOrderQueryHandlers :
         // MOD-0168-FU02 §4.3: a given pharmacy and a given depot pass the order's own checks (AC-41); without them nothing is checked.
         // The depot brings the distributor the order would keep (§4.1)
         PreOrderDistributor? distributor = null;
+        var destination = PreOrderDestination.None;
         if (request.Input is { } asked && (asked.PharmacyAccountId is not null || asked.DepotAccountId is not null))
         {
             var (scope, scopeError) = await _parts.Reps.ScopeAsync<PreOrderPreviewDto>(tenantId, seller, ct);
@@ -206,10 +207,15 @@ public sealed class PreOrderQueryHandlers :
                 return scopeError;
             }
 
-            if (asked.PharmacyAccountId is { } pharmacyId
-                && (await _parts.PharmacyAccountAsync<PreOrderPreviewDto>(tenantId, pharmacyId, scope!, ct)).Error is { } pharmacyError)
+            if (asked.PharmacyAccountId is { } pharmacyId)
             {
-                return pharmacyError;
+                var (pharmacy, pharmacyError) = await _parts.PharmacyAccountAsync<PreOrderPreviewDto>(tenantId, pharmacyId, scope!, ct);
+                if (pharmacyError is not null)
+                {
+                    return pharmacyError;
+                }
+
+                destination = PreOrderDestination.Of(pharmacy!.CountryRef);
             }
 
             if (asked.DepotAccountId is { } depotId)
@@ -231,7 +237,7 @@ public sealed class PreOrderQueryHandlers :
         var settings = await _c.SettingsAsync(tenantId, ct);
         var le = seller!.LegalEntity;
         var tier = PreOrderContext.TierFor(settings, le.CountryCode);
-        var result = await _pricing.EvaluateAsync(tenantId, le.Id, le.CountryCode, _c.Today, tier, built!, ct);
+        var result = await _pricing.EvaluateAsync(tenantId, le.Id, le.CountryCode, _c.Today, tier, built!, destination, ct);
         if (result.Mode != PricingModes.Priced && built!.Any(l => l.DiscountPct is not null))
         {
             return PreOrderResults.Fail<PreOrderPreviewDto>(PreOrderErrors.DiscountNotAllowed, "No price list is in force: a discount cannot be entered.", 400);
