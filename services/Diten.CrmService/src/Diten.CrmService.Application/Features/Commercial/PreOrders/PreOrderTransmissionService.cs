@@ -62,7 +62,12 @@ public sealed class PreOrderTransmissionService
         // W6-BE-c2 — the documents of an attempt are bound whatever the mail did: a retry reuses them (MOD-0262 would open a
         // new version for every write) instead of rendering them again
         order.Transmission.DepotDocumentRef = result.DepotDocumentRef ?? order.Transmission.DepotDocumentRef;
-        order.Transmission.PharmacyCopyRef = result.PharmacyCopyRef ?? order.Transmission.PharmacyCopyRef;
+        if (result.PharmacyCopyRef is { } pharmacyCopy)
+        {
+            order.Transmission.PharmacyCopyRef = pharmacyCopy;
+            order.Transmission.PharmacyCopyFormat = PreOrderPharmacyCopyFormats.WithoutRepName; // MOD-0168-FU02: the producer answers no other
+        }
+
         PreOrderStateMachine.Append(order, PreOrderEventTypes.TransmissionAttempted, by, now,
             new Dictionary<string, string?> { ["attempt"] = attemptNo.ToString(), ["reason"] = result.ReasonCode });
         if (sent)

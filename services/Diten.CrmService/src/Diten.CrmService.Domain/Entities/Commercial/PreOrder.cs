@@ -306,6 +306,10 @@ public sealed class PreOrderTransmission
     public Guid? DepotDocumentRef { get; set; }
     public Guid? PharmacyCopyRef { get; set; }
 
+    /// <summary>MOD-0168-FU02 (K-DS-3) — what the file of <see cref="PharmacyCopyRef"/> may be used for
+    /// (<see cref="PreOrderPharmacyCopyFormats"/>); null = written before FU02, with the rep's name on it: never sent again.</summary>
+    public string? PharmacyCopyFormat { get; set; }
+
     /// <summary>WP-VW-W6 W6-BE-c1 — when the scheduler tries a failed transmission again (UTC ticks: one plain number, the
     /// CRM parallel-array trap); null = no automatic retry is due (sent, or the tenant's retry budget is spent — sales
     /// operations can still retry by hand).</summary>
@@ -421,6 +425,11 @@ public static class PreOrderDepotResponseStatuses
     public const string Partial = "partial";
 
     public static readonly IReadOnlyList<string> All = new[] { Delivered, Partial };
+}
+
+public static class PreOrderPharmacyCopyFormats
+{
+    public const string WithoutRepName = "without-rep-name";
 }
 
 public static class PreOrderTransmissionStatuses

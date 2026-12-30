@@ -1,4 +1,5 @@
 using Diten.CrmService.Application.Features.Commercial.Pricing;
+using Diten.CrmService.Application.Features.Commercial.Pricing.Contracts;
 using Diten.CrmService.Application.Features.Commercial.Sellers;
 using Diten.CrmService.Domain.Entities;
 using Diten.CrmService.Domain.Entities.Commercial;
@@ -177,6 +178,36 @@ public sealed class PriceListSellerScriptTests(PricingMongo mongo) : IDisposable
 
         Assert.Contains("yazılan liste: 3", output);
         Assert.Equal(PriceListPhases.InForce, SellerWorld.Ok(await _w.Read(ofSub.Id)).Phase);
+    }
+
+    /// <summary>DL-2: what the recomputation is for — the corrected list prices an order again.</summary>
+    [Fact]
+    public async Task AC41_a_corrected_list_is_the_one_an_order_uses()
+    {
+        var main = await _w.Account();
+        var sub = await _w.Account(parent: main);
+        var depot = await _w.Account("wholesaler", sub);
+        var ofMain = await _w.Seed(main, main, _w.Today.AddDays(-3));
+        var ofSub = await _w.Seed(sub, main, _w.Today.AddDays(-9));
+        var ofDepot = await _w.Seed(depot, main, _w.Today.AddDays(-9));
+        await _w.Link(sub, main, _w.P.Clock.GetUtcNow().AddDays(-1));
+
+        async Task<Guid?> Used()
+        {
+            var found = await _w.P.Get<SellerResolver>().ResolveCandidatesAsync(SellerWorld.Tenant, depot, default);
+            Assert.Equal(SellerResolutionOutcome.Found, found.Seller.Outcome);
+            return (await _w.P.Get<IPricingEvaluator>().EvaluateAsync(new EvaluationRequest(SellerWorld.Tenant, PricingWorld.LeTr, "TR", _w.Today,
+                PriceTiers.PharmacistPurchase, null, [new EvaluationLine(1, PricingWorld.Sku("TUT"), 5)], SellerCandidates: found.Candidates))).PriceList?.Id;
+        }
+
+        Recompute();
+        Assert.Equal(ofMain.Id, await Used());
+
+        Recompute(ofSub.Id);
+        Assert.Equal(ofSub.Id, await Used());
+
+        Recompute(ofDepot.Id);
+        Assert.Equal(ofDepot.Id, await Used());
     }
 
     // ── the two indexes: measured, required, reported (§4.6) ───────────────────────────────────────

@@ -46,4 +46,12 @@
   <data name="DepotEmail" xml:space="preserve"><value>البريد الإلكتروني للمستودع</value></data>
   <data name="ListSubtotal" xml:space="preserve"><value>المجموع الفرعي (القائمة، دون ضريبة القيمة المضافة)</value></data>
   <data name="DiscountAmount" xml:space="preserve"><value>الخصم</value></data>
+  <data name="Buyer" xml:space="preserve"><value>المشتري (الصيدلية)</value></data>
+  <data name="Supplier" xml:space="preserve"><value>المورّد</value></data>
+  <data name="DeliveringDepot" xml:space="preserve"><value>المستودع المسلِّم</value></data>
+  <data name="DeliveringDepotEmail" xml:space="preserve"><value>البريد الإلكتروني للمستودع</value></data>
+  <data name="DisclaimerSeller" xml:space="preserve"><value>هذا طلب مسبق؛ يُصدر الموزّع البائع الفاتورة.</value></data>
+  <data name="QuantityModeSeller" xml:space="preserve"><value>كميات فقط — يطبّق الموزّع البائع السعر.</value></data>
+  <data name="Title_depot_delivering" xml:space="preserve"><value>طلب مسبق — نسخة المستودع المسلِّم</value></data>
+  <data name="EnglishOnly" xml:space="preserve"><value>لا يمكن بعد طباعة هذا المستند بلغة المستلم؛ وهو صادر باللغة الإنجليزية.</value></data>
 </root>

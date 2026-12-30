@@ -84,6 +84,7 @@
   <data name="ActionVerb_Publish" xml:space="preserve"><value>Publier</value></data>
   <data name="ActionVerb_Submit" xml:space="preserve"><value>Soumettre</value></data>
   <data name="ActionVerb_Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="ActionVerb_CancelAnyDraft" xml:space="preserve"><value>Annuler n'importe quel brouillon</value></data>
   <data name="ActionVerb_Validate" xml:space="preserve"><value>Valider</value></data>
   <data name="ActionVerb_Run" xml:space="preserve"><value>Exécuter</value></data>
   <data name="ActionVerb_Execute" xml:space="preserve"><value>Exécuter</value></data>
@@ -130,6 +131,7 @@
   <data name="ActionVerb_Invalidate" xml:space="preserve"><value>Invalider</value></data>
   <data name="ActionVerb_Investigate" xml:space="preserve"><value>Enquêter</value></data>
   <data name="ActionVerb_Link" xml:space="preserve"><value>Lier</value></data>
+  <data name="ActionVerb_LinkAccount" xml:space="preserve"><value>Lier un compte</value></data>
   <data name="ActionVerb_Lookup" xml:space="preserve"><value>Interroger</value></data>
   <data name="ActionVerb_LookupValidation" xml:space="preserve"><value>Valider la référence</value></data>
   <data name="ActionVerb_Migrate" xml:space="preserve"><value>Migrer</value></data>

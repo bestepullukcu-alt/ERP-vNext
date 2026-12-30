@@ -64,8 +64,10 @@ public sealed class PriceListSellerBaselineTests : IDisposable
         ]);
         var result = await _w.Get<IPricingEvaluator>().EvaluateAsync(request);
 
-        // MOD-0156-FU03 added the cost bearer to the applied rule; the digests are of the result without it
-        var text = JsonSerializer.Serialize(result).Replace(",\"CostBearer\":\"own-company\"", string.Empty);
+        // MOD-0156-FU03 added the cost bearer to the applied rule, MOD-0156-FU04 DL-2 the owner and the end to the list; the digests
+        // are of the result without them, and only their "our company, open, not expired" values are taken out
+        var text = JsonSerializer.Serialize(result).Replace(",\"CostBearer\":\"own-company\"", string.Empty)
+            .Replace(",\"SellerAccountId\":null,\"SellerAccountName\":null,\"ValidTo\":null,\"Expired\":false", string.Empty);
         Assert.Equal(digest, Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)))[..16]);
     }
 

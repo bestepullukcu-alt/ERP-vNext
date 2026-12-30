@@ -13,7 +13,8 @@ namespace Diten.CrmService.Application.Features.Commercial.Pricing.Evaluation;
 /// read and one rule read for the SKU set; the same input on the same published data gives the same result and the same
 /// <see cref="EvaluationResult.RuleSetFingerprint"/> (the list version + the rule versions used), which the order keeps.
 /// <list type="number">
-/// <item>Mode: a list in force → <c>priced</c> (unit price of the requested tier); none → <c>quantity</c>.</item>
+/// <item>Mode: a list in force (or a usable list of the seller candidates, <see cref="PriceResolver"/>) → <c>priced</c> (unit price of
+/// the requested tier); none → <c>quantity</c>.</item>
 /// <item>The rule of each line: the most specific active rule of (legal entity, SKU) on the day (<see cref="RuleSpecificity"/>).</item>
 /// <item>Findings (code + parameters, never a sentence): discount and combined only in priced mode; MF and quantity in both.</item>
 /// <item>MOD-0156-FU03: the destination is unknown and a country's rule could have won → a soft finding (a person decides).</item>
@@ -43,7 +44,7 @@ public sealed class PricingEvaluator : IPricingEvaluator
         var tier = PriceTiers.All.Contains(request.Tier, StringComparer.Ordinal) ? request.Tier : PriceTiers.PharmacistPurchase;
 
         var (list, items) = await _prices.ReadAsync(request.TenantId, request.LegalEntityId, request.CountryCode, request.AsOf, skuIds,
-            cancellationToken);
+            request.SellerCandidates, cancellationToken);
         IReadOnlyList<PricingRule> rules = skuIds.Count == 0
             ? Array.Empty<PricingRule>()
             : (await _rules.ListActiveAsync(request.TenantId, request.LegalEntityId, skuIds, cancellationToken))
@@ -75,7 +76,7 @@ public sealed class PricingEvaluator : IPricingEvaluator
         var outcome = evaluated.Select(l => l.Outcome).Aggregate(PricingOutcomes.Ok, PricingOutcomes.Worst);
         var totals = priced ? Totals(evaluated, lines, currency) : null;
         return new EvaluationResult(priced ? PricingModes.Priced : PricingModes.Quantity, currency,
-            list is null ? null : PriceResolver.Ref(list), outcome, evaluated, totals, Fingerprint(list, usedRules));
+            list is null ? null : PriceResolver.Ref(list, request.AsOf), outcome, evaluated, totals, Fingerprint(list, usedRules));
     }
 
     private static EvaluatedLine EvaluateLine(EvaluationLine line, PricingRule? rule, bool priced, PriceList? list,
