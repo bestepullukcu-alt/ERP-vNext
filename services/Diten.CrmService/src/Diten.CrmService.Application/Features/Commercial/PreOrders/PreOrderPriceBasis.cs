@@ -78,9 +78,9 @@ public sealed record PreOrderPriceBasis
     private bool HidesOwner(PriceListRef? list, PreOrderRepScope? scope)
         => IsMainDistributors(list) && !PreOrderCountryRule.IsOwnCountry(scope?.Countries ?? Array.Empty<string>(), _mainCountry);
 
-    /// <summary>The list as the rep may read it.</summary>
+    /// <summary>The list as the rep may read it. Its name is free text and may be the owner's: hidden with it, empty and not null.</summary>
     public PriceListRef? ForRep(PriceListRef? list, PreOrderRepScope? scope)
-        => HidesOwner(list, scope) ? list! with { SellerAccountId = null, SellerAccountName = null } : list;
+        => HidesOwner(list, scope) ? list! with { Name = string.Empty, SellerAccountId = null, SellerAccountName = null } : list;
 
     /// <summary>What the submission keeps of the list; an order priced from our own list keeps what it always did.</summary>
     public PreOrderPriceSnapshot? Snapshot(PriceListRef? list, PreOrderRepScope scope)

@@ -484,6 +484,7 @@ public sealed class PreOrderFu02PriceSourceTests : PreOrderTestBase
 
         var (main, _, depot) = SubDistributor(country);
         var list = List(main, main, 90m, ended: true);
+        list.Name = "Ana Firma 2026 Listesi";                                          // free text: it may name the owner
 
         var context = await Context(depot);
         var preview = Ok(await Preview(depot));
@@ -501,12 +502,15 @@ public sealed class PreOrderFu02PriceSourceTests : PreOrderTestBase
             Assert.Equal(!hidden, json.Contains("Ana Firma", StringComparison.Ordinal));
         }
 
+        var name = hidden ? string.Empty : list.Name;                                  // empty, not null: the field was always there
+        Assert.Equal((name, name, name, name, name), (context.PriceList!.Name, preview.PriceList!.Name, sent.Price!.Name, read.Price!.Name, approver.Price!.Name));
+
         // what stays: that it is the main distributor's list, which list, and its last day
         Assert.Equal((true, true, true), (context.MainDistributorList, preview.MainDistributorList, sent.Price!.MainDistributorList));
         Assert.Equal((list.Id, list.ValidTo, true, list.Id), (sent.Price.PriceListId, sent.Price.ValidTo, sent.Price.Expired, context.PriceList!.Id));
         Assert.Equal(("expired", 90m), (preview.PriceState, sent.Lines[0].UnitPrice));
         var stored = W.Stored(sent.Id).Price!;                                         // the record itself is complete
-        Assert.Equal((main, "Ana Firma", hidden ? true : null), (stored.SellerAccountId, stored.SellerAccountName, stored.SellerHidden));
+        Assert.Equal((main, "Ana Firma", "Ana Firma 2026 Listesi", hidden ? true : null), (stored.SellerAccountId, stored.SellerAccountName, stored.Name, stored.SellerHidden));
     }
 
     // ── AC-15 / AC-43: the setting and its gate ──────────────────────────────────────────────────────────────────

@@ -59,7 +59,7 @@ public sealed record PreOrderDto(
 
 /// <summary>The list a submission was priced from. The fields after <see cref="Tier"/> (MOD-0168-FU02) are null for our own list and for an
 /// order from before FU02. <see cref="MainDistributorList"/> = the main distributor's list; when that account is outside the rep's countries
-/// its id and name are null for every reader (owner decision, question 26).</summary>
+/// its id and name are null and the list's name is empty for every reader (owner decision, question 26).</summary>
 public sealed record PreOrderPriceDto(
     Guid PriceListId, int PriceListVersion, string Name, string Kind, DateOnly ValidFrom, string Tier, Guid? SellerAccountId, string? SellerAccountName,
     DateOnly? ValidTo, bool? Expired, bool? MainDistributorList);
@@ -244,7 +244,7 @@ public static class PreOrderMapping
 
     private static PreOrderPriceDto? ToDto(PreOrderPriceSnapshot? p)
         => p is null ? null
-            : new(p.PriceListId, p.PriceListVersion, p.Name, p.Kind, p.ValidFrom, p.Tier, p.SellerHidden == true ? null : p.SellerAccountId,
+            : new(p.PriceListId, p.PriceListVersion, p.SellerHidden == true ? string.Empty : p.Name, p.Kind, p.ValidFrom, p.Tier, p.SellerHidden == true ? null : p.SellerAccountId,
                 p.SellerHidden == true ? null : p.SellerAccountName, p.ValidTo, p.Expired, p.Expired is null ? null : p.MainDistributorList == true);
 
     private static PreOrderTransmissionDto? ToDto(PreOrderTransmission? t)

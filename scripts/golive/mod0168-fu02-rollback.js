@@ -12,6 +12,7 @@
 //   Silinen distribütör ve liste bitiş bilgisi geri gelmez (yedektedir); yeni sürüm yeniden açılınca taslaklar ilk kayıtta yeniden dolar.
 //   Fiyatlar siparişte kalır. Fiyat kaynağı ayarı seller-list ise silinir, kiracı own-list'e döner (yeniden seçmek gerekir).
 // Eski sürüm hiçbir kiracının belgesini okuyamayacağı için betik BÜTÜN kiracılarda çalışır (silinmiş kayıtlar dahil).
+// FU02'nin bütün dilimlerini geri alır; DL-2'den DL-1'e ara dönüş aracı değildir.
 // Tekrar çalıştırmak güvenlidir. İlk satırda veritabanının adını ve toplam sipariş sayısını yazar; hiç sipariş yoksa yanlış
 // veritabanına bağlanılmıştır, betik durur.
 //
