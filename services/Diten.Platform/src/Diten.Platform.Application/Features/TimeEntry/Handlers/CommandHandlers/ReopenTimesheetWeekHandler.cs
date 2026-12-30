@@ -6,6 +6,7 @@ using Diten.Platform.Common.Tenancy;
 using Diten.Platform.Domain.Enums.TimeEntry;
 using Diten.Platform.Domain.Repositories;
 using MediatR;
+using Microsoft.Extensions.Logging;
 
 namespace Diten.Platform.Application.Features.TimeEntry.Handlers.CommandHandlers;
 
@@ -30,6 +31,7 @@ public sealed class ReopenTimesheetWeekHandler : IRequestHandler<ReopenTimesheet
     private readonly ICurrentUserContext _currentUser;
     private readonly ITenantContext _tenantContext;
     private readonly TimeProvider _clock;
+    private readonly ILogger<ReopenTimesheetWeekHandler> _logger;
 
     public ReopenTimesheetWeekHandler(
         ITimesheetWeekRepository weeks,
@@ -37,8 +39,10 @@ public sealed class ReopenTimesheetWeekHandler : IRequestHandler<ReopenTimesheet
         ITimeEntryOrgGateway org,
         ICurrentUserContext currentUser,
         ITenantContext tenantContext,
-        TimeProvider clock)
+        TimeProvider clock,
+        ILogger<ReopenTimesheetWeekHandler> logger)
     {
+        _logger = logger;
         _weeks = weeks;
         _reader = reader;
         _org = org;
@@ -63,12 +67,29 @@ public sealed class ReopenTimesheetWeekHandler : IRequestHandler<ReopenTimesheet
             return Fail("Week key is not an ISO week.", 400, TimeEntryReasonCodes.WeekKeyInvalid, request);
         }
 
-        if (await _org.PrimarySeatAsync(person, ct) is null)
+        bool seated;
+        try
+        {
+            seated = await _org.PrimarySeatAsync(person, ct) is not null;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            // DL-11 — the seat names the company, and the company the zone: unread, the person's week cannot be judged.
+            _logger.LogWarning(ex, "time-entry.reopen.seat_unreadable WeekKey={WeekKey}; nothing is written.", request.Request.WeekKey);
+            return Fail(TimesheetRules.LocalDayUnavailableMessage, 503, TimeEntryReasonCodes.LocalDayUnavailable, request);
+        }
+
+        if (!seated)
         {
             return Fail("Person not found.", 404, TimeEntryReasonCodes.PersonNotFound, request);
         }
 
         var context = await _reader.LoadAsync(person, monday, ct);
+        if (context.LocalDayUnreadable)
+        {
+            return Fail(TimesheetRules.LocalDayUnavailableMessage, 503, TimeEntryReasonCodes.LocalDayUnavailable, request);
+        }
+
         if (context.InsideEditWindow)
         {
             return Fail("This week does not need a reopen.", 409, TimeEntryReasonCodes.ReopenNotNeeded, request);

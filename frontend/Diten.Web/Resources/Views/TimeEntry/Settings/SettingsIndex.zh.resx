@@ -89,4 +89,12 @@
   <data name="ReminderSavedOff" xml:space="preserve"><value>每周提醒已关闭。</value></data>
   <data name="ReminderSaveFailed" xml:space="preserve"><value>无法保存每周提醒，请重试。</value></data>
   <data name="ReminderJobOff" xml:space="preserve"><value>提醒已开启，但此服务器上的提醒任务未运行，因此不会发送电子邮件。请通知您的系统管理员。</value></data>
+  <data name="ColTimeZone" xml:space="preserve"><value>时区</value></data>
+  <data name="TimeZoneChange" xml:space="preserve"><value>更改</value></data>
+  <data name="TimeZoneTenant" xml:space="preserve"><value>组织时间</value></data>
+  <data name="TimeZonePick" xml:space="preserve"><value>选择时区</value></data>
+  <data name="TimeZoneRemove" xml:space="preserve"><value>使用组织时间</value></data>
+  <data name="TimeZoneSave" xml:space="preserve"><value>保存时区</value></data>
+  <data name="TimeZoneSaved" xml:space="preserve"><value>已保存 {0} 的时区。</value></data>
+  <data name="TimeZoneChangedOn" xml:space="preserve"><value>更改日期：{0}</value></data>
 </root>

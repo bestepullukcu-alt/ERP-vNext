@@ -488,7 +488,7 @@
     <value>Kiracı ayarı her siparişi yöneticiye gönderir.</value>
   </data>
   <data name="Need_soft" xml:space="preserve">
-    <value>Bir satır yumuşak sınırı aşıyor.</value>
+    <value>Bir satır yumuşak sınırı aşıyor ya da eksik bilgi içeriyor.</value>
   </data>
   <data name="Approver_line" xml:space="preserve">
     <value>Onaycı: {0}</value>
@@ -707,7 +707,7 @@
     <value>Kiracı ayarı: her ön sipariş yöneticiye gider.</value>
   </data>
   <data name="Why_me_soft" xml:space="preserve">
-    <value>Bir satır yumuşak sınırı aşıyor:</value>
+    <value>Bir satır yumuşak sınırı aşıyor ya da eksik bilgi içeriyor:</value>
   </data>
   <data name="YouAreReportsTo" xml:space="preserve">
     <value>Siz {0} adlı temsilcinin Reports to pozisyonundasınız ({1}).</value>

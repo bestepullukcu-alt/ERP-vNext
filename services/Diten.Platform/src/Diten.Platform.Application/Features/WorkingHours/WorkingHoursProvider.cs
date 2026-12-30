@@ -19,7 +19,14 @@ namespace Diten.Platform.Application.Features.WorkingHours;
 /// tenant's country. When the calendar cannot answer, the day counts as a working day and says
 /// <see cref="WorkingDay.CalendarUnresolved"/> — a guessed day off would hide work, a flagged working day does not.</para>
 ///
-/// <para><b>Never throws</b>: an unreadable tenant or org chart degrades to UTC / no scope, and is logged.</para>
+/// <para><b>The time zone is the person's company's</b> (MOD-0024 §23): primary seat → position → unit → legal entity
+/// → that entity's Time setting, ordered by <see cref="CompanyTimeZoneResolver"/>; a person with no company, or a
+/// company with no value, takes the tenant's. <see cref="Guid.Empty"/> asks about the tenant itself. The company is
+/// looked up even when the tenant has no country (only the calendar scope needs that).</para>
+///
+/// <para><b>Never throws</b>: a failed read is logged and degrades (UTC, country-only scope); a failed read on the way
+/// to the zone, or a written company zone this server does not know, answers
+/// <see cref="CompanyTimeZoneSource.Unreadable"/>, never a silent fall back to the tenant's zone.</para>
 /// </summary>
 public sealed class WorkingHoursProvider : IWorkingHoursProvider
 {
@@ -33,6 +40,7 @@ public sealed class WorkingHoursProvider : IWorkingHoursProvider
     private readonly IOrganizationUnitRepository _organizationUnits;
     private readonly IWorkingCalendarProvider _calendar;
     private readonly IReadOnlyList<IWorkingHoursRing> _rings;
+    private readonly ILegalEntityTimeSettingRepository _companySettings;
     private readonly ILogger<WorkingHoursProvider>? _logger;
     private readonly IOrganizationReportingGraphRepository? _unitGraph;
 
@@ -44,6 +52,7 @@ public sealed class WorkingHoursProvider : IWorkingHoursProvider
         IOrganizationUnitRepository organizationUnits,
         IWorkingCalendarProvider calendar,
         IEnumerable<IWorkingHoursRing> rings,
+        ILegalEntityTimeSettingRepository companySettings,
         ILogger<WorkingHoursProvider>? logger = null,
         IOrganizationReportingGraphRepository? unitGraph = null)
     {
@@ -57,29 +66,32 @@ public sealed class WorkingHoursProvider : IWorkingHoursProvider
         _organizationUnits = organizationUnits;
         _calendar = calendar;
         _rings = rings.OrderBy(r => r.Order).ToList();
+        _companySettings = companySettings;
         _logger = logger;
     }
 
     public async Task<WorkingHoursResult> GetWorkingWindowsAsync(
         Guid userId, DateOnly from, DateOnly to, CancellationToken ct = default)
     {
-        var tenant = await ReadTenantAsync(ct);
-        var timeZone = ResolveTimeZone(tenant?.Settings?.Timezone, tenant?.DefaultTimezone);
+        var (tenant, tenantFailed) = await ReadTenantAsync(ct);
+        var place = await ResolvePlaceAsync(userId, ct);
+        var zone = await ResolveZoneAsync(tenant, tenantFailed, place, ct);
 
+        // A range with no days still says which zone, and from where: it is the person's, not the range's.
         if (IsUnanswerable(from, to))
         {
-            return new WorkingHoursResult(timeZone, []);
+            return new WorkingHoursResult(zone.Zone, [], zone.Source);
         }
 
         // ── Which days: the working calendar, scoped to the person's home unit / legal entity ──────────────
-        var scope = await ResolveCalendarScopeAsync(userId, tenant?.Country, ct);
+        var scope = ScopeOf(tenant?.Country, place);
 
-        return await ComposeAsync(tenant, timeZone, userId, from, to, scope, dayKinds: null, ct);
+        return await ComposeAsync(tenant, zone, userId, from, to, scope, dayKinds: null, ct);
     }
 
     /// <summary>
     /// BL-484 — many (person, range) questions with the inputs read ONCE: the tenant, the seats, the positions, the
-    /// units. Every answer goes through the same <see cref="ComposeAsync"/> as the single question, with the scope the
+    /// units, the companies' time settings. Every answer goes through the same <see cref="ComposeAsync"/> as the single question, with the scope the
     /// single question would have resolved for that person, so the two cannot answer differently. A (day, scope) the
     /// calendar already answered inside this call is not asked again.
     /// </summary>
@@ -93,18 +105,19 @@ public sealed class WorkingHoursProvider : IWorkingHoursProvider
             return answers;
         }
 
-        var tenant = await ReadTenantAsync(ct);
-        var timeZone = ResolveTimeZone(tenant?.Settings?.Timezone, tenant?.DefaultTimezone);
-
-        var answerable = wanted.Where(r => !IsUnanswerable(r.From, r.To)).ToList();
-        var scopes = await ResolveCalendarScopesAsync(answerable.Select(r => r.UserId).Distinct().ToList(), tenant?.Country, ct);
+        var (tenant, tenantFailed) = await ReadTenantAsync(ct);
+        var places = await ResolvePlacesAsync(wanted.Select(r => r.UserId).Distinct().ToList(), ct);
+        var zones = await ResolveZonesAsync(tenant, tenantFailed, places, ct);
         var dayKinds = new Dictionary<(DateOnly Date, WorkingCalendarScope Scope), (string, string?, bool, bool)>();
 
         foreach (var request in wanted)
         {
+            var zone = zones[request.UserId];
             answers[request] = IsUnanswerable(request.From, request.To)
-                ? new WorkingHoursResult(timeZone, [])
-                : await ComposeAsync(tenant, timeZone, request.UserId, request.From, request.To, scopes[request.UserId], dayKinds, ct);
+                ? new WorkingHoursResult(zone.Zone, [], zone.Source)
+                : await ComposeAsync(
+                    tenant, zone, request.UserId, request.From, request.To,
+                    ScopeOf(tenant?.Country, places[request.UserId]), dayKinds, ct);
         }
 
         return answers;
@@ -116,7 +129,7 @@ public sealed class WorkingHoursProvider : IWorkingHoursProvider
     /// <summary>The days of one person's range, from inputs that were read by the caller — one person at a time or for
     /// many at once. <paramref name="dayKinds"/> remembers the calendar's answers across the people of one call.</summary>
     private async Task<WorkingHoursResult> ComposeAsync(
-        Domain.Entities.Tenant? tenant, TimeZoneInfo timeZone, Guid userId, DateOnly from, DateOnly to,
+        Domain.Entities.Tenant? tenant, CompanyTimeZone zone, Guid userId, DateOnly from, DateOnly to,
         WorkingCalendarScope? scope,
         Dictionary<(DateOnly Date, WorkingCalendarScope Scope), (string, string?, bool, bool)>? dayKinds,
         CancellationToken ct)
@@ -145,26 +158,27 @@ public sealed class WorkingHoursProvider : IWorkingHoursProvider
 
             var (kind, holidayName, unresolved, halfDay) = resolved;
             var windows = kind == WorkingDayKinds.WorkingDay && schedule is not null
-                ? WindowFor(date, schedule, timeZone)
+                ? WindowFor(date, schedule, zone.Zone)
                 : [];
             var target = kind != WorkingDayKinds.WorkingDay ? 0 : halfDay ? dailyTarget / 2 : dailyTarget;
             days.Add(new WorkingDay(date, kind, holidayName, windows, source, unresolved, target, halfDay));
         }
 
-        return new WorkingHoursResult(timeZone, days);
+        return new WorkingHoursResult(zone.Zone, days, zone.Source);
     }
 
-    private async Task<Domain.Entities.Tenant?> ReadTenantAsync(CancellationToken ct)
+    /// <summary>The tenant row, and whether reading it FAILED — a row that is simply absent is not a failure.</summary>
+    private async Task<(Domain.Entities.Tenant? Tenant, bool Failed)> ReadTenantAsync(CancellationToken ct)
     {
         try
         {
-            return await _tenants.GetByIdAsync(_tenantContext.TenantId, ct);
+            return (await _tenants.GetByIdAsync(_tenantContext.TenantId, ct), false);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             _logger?.LogError(ex, "Working hours: tenant {TenantId} could not be read; answering with UTC and no window.",
                 _tenantContext.TenantId);
-            return null;
+            return (null, true);
         }
     }
 
@@ -191,11 +205,16 @@ public sealed class WorkingHoursProvider : IWorkingHoursProvider
         return (null, WorkingHoursSources.TenantDefault);
     }
 
-    private async Task<WorkingCalendarScope?> ResolveCalendarScopeAsync(Guid userId, string? country, CancellationToken ct)
+    /// <summary>
+    /// Where the person works: their PRIMARY seat's position, its unit, the unit's legal entity. No seat or a position
+    /// that is gone → nowhere; a unit that is gone → the unit id with no legal entity; the org chart unreadable →
+    /// <see cref="WorkingPlace.Unreadable"/>. <see cref="Guid.Empty"/> is nobody: nothing is read for it.
+    /// </summary>
+    private async Task<WorkingPlace> ResolvePlaceAsync(Guid userId, CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(country))
+        if (userId == Guid.Empty)
         {
-            return null;
+            return default;
         }
 
         try
@@ -203,69 +222,165 @@ public sealed class WorkingHoursProvider : IWorkingHoursProvider
             var seats = await _seats.ActiveForUserAsync(userId, ct);
             if (seats.Count == 0)
             {
-                return new WorkingCalendarScope(country);
+                return default;
             }
 
             var position = await _positions.GetByIdAsync(seats[0].PositionId, ct);
             if (position is null)
             {
-                return new WorkingCalendarScope(country);
+                return default;
             }
 
             var unit = await _organizationUnits.GetByIdAsync(position.OrganizationUnitId, ct);
-            return new WorkingCalendarScope(country, position.OrganizationUnitId, unit?.LegalEntityId);
+            return new WorkingPlace(position.OrganizationUnitId, unit?.LegalEntityId, Unreadable: false);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             _logger?.LogError(ex, "Working hours: org scope for {UserId} could not be read; using the country only.", userId);
-            return new WorkingCalendarScope(country);
+            return new WorkingPlace(null, null, Unreadable: true);
         }
     }
 
     /// <summary>
-    /// <see cref="ResolveCalendarScopeAsync"/> for many people: one read of the seats, one of their home positions, one
-    /// of those positions' units. Person by person the rule is the single one, step for step — no country → no scope;
-    /// no seat → the country; the PRIMARY seat first; a position that is gone → the country; a unit that is gone → the
-    /// position's unit with no legal entity; the org chart unreadable → the country for everybody.
+    /// <see cref="ResolvePlaceAsync"/> for many people: one read of the seats, one of their home positions, one of those
+    /// positions' units. Person by person the rule is the single one, step for step — and a read that fails leaves
+    /// unreadable exactly the people the single question would have read it for.
     /// </summary>
-    private async Task<IReadOnlyDictionary<Guid, WorkingCalendarScope?>> ResolveCalendarScopesAsync(
-        IReadOnlyCollection<Guid> userIds, string? country, CancellationToken ct)
+    private async Task<IReadOnlyDictionary<Guid, WorkingPlace>> ResolvePlacesAsync(
+        IReadOnlyCollection<Guid> userIds, CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(country))
+        var places = userIds.ToDictionary(id => id, _ => default(WorkingPlace));
+        var wanted = userIds.Where(id => id != Guid.Empty).ToHashSet();
+        if (wanted.Count == 0)
         {
-            return userIds.ToDictionary(id => id, _ => (WorkingCalendarScope?)null);
+            return places;
         }
 
+        // Who the NEXT read is for: everybody, then the people with a seat, then the people with a position.
+        IReadOnlyCollection<Guid> asking = wanted;
         try
         {
-            var wanted = userIds.ToHashSet();
             var homePositionByUser = (await _seats.ActiveAsync(ct))
                 .Where(seat => wanted.Contains(seat.UserId))
                 .GroupBy(seat => seat.UserId)
                 // The same order ActiveForUserAsync gives one person: PRIMARY first, the rest as stored.
                 .ToDictionary(seats => seats.Key, seats => seats.OrderBy(seat => seat.AssignmentType).First().PositionId);
+            asking = homePositionByUser.Keys;
 
             var positions = (await _positions.GetByIdsAsync(homePositionByUser.Values.Distinct().ToList(), ct))
                 .ToDictionary(position => position.Id);
+            var positioned = homePositionByUser.Where(x => positions.ContainsKey(x.Value)).ToList();
+            asking = positioned.Select(x => x.Key).ToList();
+
             var units = await ReadUnitsAsync(positions.Values.Select(position => position.OrganizationUnitId).Distinct().ToList(), ct);
-
-            return userIds.ToDictionary(id => id, id =>
+            foreach (var (userId, positionId) in positioned)
             {
-                if (!homePositionByUser.TryGetValue(id, out var positionId) || !positions.TryGetValue(positionId, out var position))
-                {
-                    return (WorkingCalendarScope?)new WorkingCalendarScope(country);
-                }
-
-                units.TryGetValue(position.OrganizationUnitId, out var unit);
-                return new WorkingCalendarScope(country, position.OrganizationUnitId, unit?.LegalEntityId);
-            });
+                var unitId = positions[positionId].OrganizationUnitId;
+                units.TryGetValue(unitId, out var unit);
+                places[userId] = new WorkingPlace(unitId, unit?.LegalEntityId, Unreadable: false);
+            }
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            _logger?.LogError(ex, "Working hours: org scope for {Count} people could not be read; using the country only.", userIds.Count);
-            return userIds.ToDictionary(id => id, _ => (WorkingCalendarScope?)new WorkingCalendarScope(country));
+            _logger?.LogError(ex, "Working hours: org scope for {Count} people could not be read; using the country only.", asking.Count);
+            foreach (var userId in asking)
+            {
+                places[userId] = new WorkingPlace(null, null, Unreadable: true);
+            }
         }
+
+        return places;
     }
+
+    /// <summary>The working calendar's scope: none without a tenant country; else the country, narrowed to where the person
+    /// works when that could be read.</summary>
+    private static WorkingCalendarScope? ScopeOf(string? country, WorkingPlace place)
+        => string.IsNullOrWhiteSpace(country)
+            ? null
+            : new WorkingCalendarScope(country, place.OrganizationUnitId, place.LegalEntityId);
+
+    /// <summary>One person's zone: at most one extra read, the company's time setting.</summary>
+    private async Task<CompanyTimeZone> ResolveZoneAsync(
+        Domain.Entities.Tenant? tenant, bool tenantFailed, WorkingPlace place, CancellationToken ct)
+    {
+        var readFailed = tenantFailed || place.Unreadable;
+        string? companyZoneId = null;
+        if (!readFailed && place.LegalEntityId is { } legalEntityId)
+        {
+            try
+            {
+                companyZoneId = (await _companySettings.GetByLegalEntityIdAsync(legalEntityId, ct))?.TimeZoneId;
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                LogSettingUnreadable(ex, legalEntityId);
+                readFailed = true;
+            }
+        }
+
+        return ZoneFor(tenant, place.LegalEntityId, companyZoneId, readFailed);
+    }
+
+    /// <summary><see cref="ResolveZoneAsync"/> for many people: ONE settings query for all their companies.</summary>
+    private async Task<IReadOnlyDictionary<Guid, CompanyTimeZone>> ResolveZonesAsync(
+        Domain.Entities.Tenant? tenant, bool tenantFailed, IReadOnlyDictionary<Guid, WorkingPlace> places, CancellationToken ct)
+    {
+        var companies = tenantFailed
+            ? []
+            : places.Values.Select(place => place.LegalEntityId).OfType<Guid>().Distinct().ToList();
+
+        var written = new Dictionary<Guid, string?>();
+        var settingsFailed = false;
+        if (companies.Count > 0)
+        {
+            try
+            {
+                foreach (var setting in await _companySettings.ListByLegalEntityIdsAsync(companies, ct))
+                {
+                    written[setting.LegalEntityId] = setting.TimeZoneId;
+                }
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                foreach (var legalEntityId in companies)
+                {
+                    LogSettingUnreadable(ex, legalEntityId);
+                }
+
+                settingsFailed = true;
+            }
+        }
+
+        var byCompany = companies.ToDictionary(
+            id => id, id => ZoneFor(tenant, id, written.GetValueOrDefault(id), settingsFailed));
+        var tenantZone = ZoneFor(tenant, legalEntityId: null, companyZoneId: null, tenantFailed);
+        var unreadable = ZoneFor(tenant, legalEntityId: null, companyZoneId: null, readFailed: true);
+
+        return places.ToDictionary(
+            x => x.Key,
+            x => x.Value.Unreadable ? unreadable
+                : x.Value.LegalEntityId is { } id && byCompany.TryGetValue(id, out var zone) ? zone
+                : tenantZone);
+    }
+
+    private CompanyTimeZone ZoneFor(Domain.Entities.Tenant? tenant, Guid? legalEntityId, string? companyZoneId, bool readFailed)
+    {
+        var zone = CompanyTimeZoneResolver.Resolve(
+            companyZoneId, tenant?.Settings?.Timezone, tenant?.DefaultTimezone, readFailed);
+        if (zone.Source == CompanyTimeZoneSource.Unreadable && !readFailed)
+        {
+            _logger?.LogError(
+                "Working hours: legal entity {LegalEntityId} (tenant {TenantId}) holds a zone id this server does not know.",
+                legalEntityId, _tenantContext.TenantId);
+        }
+
+        return zone;
+    }
+
+    private void LogSettingUnreadable(Exception ex, Guid legalEntityId)
+        => _logger?.LogError(ex,
+            "Working hours: the time setting of legal entity {LegalEntityId} (tenant {TenantId}) could not be read.",
+            legalEntityId, _tenantContext.TenantId);
 
     private async Task<IReadOnlyDictionary<Guid, Domain.Entities.Organization.OrganizationUnit>> ReadUnitsAsync(
         IReadOnlyCollection<Guid> unitIds, CancellationToken ct)
@@ -342,20 +457,6 @@ public sealed class WorkingHoursProvider : IWorkingHoursProvider
         return new DateTimeOffset(TimeZoneInfo.ConvertTimeToUtc(local, timeZone), TimeSpan.Zero);
     }
 
-    /// <summary>
-    /// The tenant's effective zone: the runtime override (<c>Settings.Timezone</c>, what the settings screen writes)
-    /// when present, else the profile default. An id the host cannot resolve answers UTC rather than throwing.
-    /// </summary>
-    private static TimeZoneInfo ResolveTimeZone(string? runtime, string? profileDefault)
-    {
-        foreach (var id in new[] { runtime, profileDefault })
-        {
-            if (!string.IsNullOrWhiteSpace(id) && TimeZoneInfo.TryFindSystemTimeZoneById(id.Trim(), out var zone))
-            {
-                return zone;
-            }
-        }
-
-        return TimeZoneInfo.Utc;
-    }
+    /// <summary>Where a person works, as far as it could be read.</summary>
+    private readonly record struct WorkingPlace(Guid? OrganizationUnitId, Guid? LegalEntityId, bool Unreadable);
 }

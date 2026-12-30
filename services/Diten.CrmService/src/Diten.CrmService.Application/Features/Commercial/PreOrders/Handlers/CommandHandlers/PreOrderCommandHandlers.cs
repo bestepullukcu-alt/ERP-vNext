@@ -451,7 +451,12 @@ public sealed class PreOrderCommandHandlers :
             return linesError;
         }
 
-        order.Pharmacy = pharmacy!;
+        if (order.Pharmacy.AccountId != pharmacy!.AccountId)
+        {
+            order.DestinationCountryCode = null; // MOD-0156-FU03 — the last submission's, of another pharmacy
+        }
+
+        order.Pharmacy = pharmacy;
         order.Depot = depot;
         order.Distributor = distributor;
         order.RequestedDeliveryDate = input.RequestedDeliveryDate;
@@ -628,7 +633,8 @@ public sealed class PreOrderCommandHandlers :
         var settings = await _c.SettingsAsync(tenantId, ct);
         var tier = PreOrderContext.TierFor(settings, order.CountryCode);
         var today = _c.Today;
-        var result = await _pricing.EvaluateAsync(tenantId, order.Seller.LegalEntityId, order.CountryCode, today, tier, fresh!, ct);
+        var destination = PreOrderDestination.Of(pharmacy!.CountryCode);
+        var result = await _pricing.EvaluateAsync(tenantId, order.Seller.LegalEntityId, order.CountryCode, today, tier, fresh!, destination, ct);
         if (result.Mode != PricingModes.Priced && fresh!.Any(l => l.DiscountPct is not null))
         {
             return PreOrderResults.Fail<PreOrderDto>(PreOrderErrors.DiscountNotAllowed, "No price list is in force: remove the discounts.", 400);
@@ -652,7 +658,8 @@ public sealed class PreOrderCommandHandlers :
         // D12: the price, the rate and the outcome are fixed NOW
         var expected = order.Version;
         var now = _c.Now;
-        order.Pharmacy = pharmacy!;
+        order.Pharmacy = pharmacy;
+        order.DestinationCountryCode = destination.CountryCode;
         order.Depot = depot;
         order.Distributor = distributor;
         order.Lines = fresh!;

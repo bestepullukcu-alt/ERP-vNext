@@ -32,11 +32,8 @@ public static class RuleSpecificity
     public static PricingRule? Pick(IEnumerable<PricingRule> activeRulesOfSku, DateOnly day, string? pharmacySegmentCode,
         string? destinationCountryCode = null, Guid? distributorAccountId = null)
     {
-        var candidates = activeRulesOfSku
-            .Where(r => r.IsActive() && !r.IsDeleted && CoversDay(r, day))
-            .Where(r => string.IsNullOrWhiteSpace(r.SegmentCode)
-                        || (SegmentsEnabled && string.Equals(r.SegmentCode, pharmacySegmentCode, StringComparison.Ordinal)))
-            .Where(r => string.IsNullOrWhiteSpace(r.DestinationCountryCode) || SameCountry(r.DestinationCountryCode, destinationCountryCode))
+        var candidates = InForce(activeRulesOfSku, day, pharmacySegmentCode)
+            .Where(r => !HasCountry(r) || SameCountry(r.DestinationCountryCode, destinationCountryCode))
             .Where(r => r.DistributorAccountId is null || r.DistributorAccountId == distributorAccountId)
             // a rule key counts once: its highest active version (a supersede that did not land never doubles a rule)
             .GroupBy(r => r.RuleKey)
@@ -47,6 +44,29 @@ public static class RuleSpecificity
             .ThenBy(r => r.RuleKey)
             .FirstOrDefault();
     }
+
+    /// <summary>MOD-0156-FU03 §4.3 — the destination is not known: would the rule of some country have been chosen over
+    /// <paramref name="applied"/> (null = no rule applied)?</summary>
+    public static bool CountryRuleCouldWin(IEnumerable<PricingRule> activeRulesOfSku, DateOnly day, string? pharmacySegmentCode, Guid? distributorAccountId,
+        PricingRule? applied)
+        => InForce(activeRulesOfSku, day, pharmacySegmentCode).Any(r => HasCountry(r)
+            && (r.DistributorAccountId is null || r.DistributorAccountId == distributorAccountId)
+            && (applied is null || Of(r) > Of(applied)));
+
+    /// <summary>MOD-0156-FU03 §4.2 — the distributor was not given: does a distributor's rule exist that could apply once it is?
+    /// Another country's rule could not; without a country any could.</summary>
+    public static bool DistributorRuleCouldApply(IEnumerable<PricingRule> activeRulesOfSku, DateOnly day, string? pharmacySegmentCode,
+        string? destinationCountryCode)
+        => InForce(activeRulesOfSku, day, pharmacySegmentCode).Any(r => r.DistributorAccountId is not null
+            && (!HasCountry(r) || destinationCountryCode is null || SameCountry(r.DestinationCountryCode, destinationCountryCode)));
+
+    private static IEnumerable<PricingRule> InForce(IEnumerable<PricingRule> activeRulesOfSku, DateOnly day, string? pharmacySegmentCode)
+        => activeRulesOfSku
+            .Where(r => r.IsActive() && !r.IsDeleted && CoversDay(r, day))
+            .Where(r => string.IsNullOrWhiteSpace(r.SegmentCode)
+                        || (SegmentsEnabled && string.Equals(r.SegmentCode, pharmacySegmentCode, StringComparison.Ordinal)));
+
+    private static bool HasCountry(PricingRule rule) => !string.IsNullOrWhiteSpace(rule.DestinationCountryCode);
 
     /// <summary>Two rules of the same (legal entity, SKU, segment, destination country, distributor) and the same specificity whose
     /// periods intersect (§4.3).</summary>

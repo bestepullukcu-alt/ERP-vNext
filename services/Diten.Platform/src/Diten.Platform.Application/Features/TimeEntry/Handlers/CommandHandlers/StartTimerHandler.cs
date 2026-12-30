@@ -44,7 +44,13 @@ public sealed class StartTimerHandler : IRequestHandler<StartTimerCommand, Respo
         ArgumentNullException.ThrowIfNull(request);
         var userId = _currentUser.UserId;
 
-        if (!await _timer.IsEnabledForAsync(userId, ct))
+        var gate = await _timer.StartGateAsync(userId, ct);
+        if (gate == TimerStartGate.Unreadable)
+        {
+            return Fail(TimesheetRules.LocalDayUnavailableMessage, 503, TimeEntryReasonCodes.LocalDayUnavailable, request);
+        }
+
+        if (gate == TimerStartGate.Off)
         {
             return Fail("The timer is not switched on for your legal entity; enter time manually.", 409,
                 TimeEntryReasonCodes.TimerDisabledForLegalEntity, request);
@@ -84,6 +90,11 @@ public sealed class StartTimerHandler : IRequestHandler<StartTimerCommand, Respo
         }
 
         var outcome = await _timer.StartAsync(userId, target, TimerStartSource.TimerControl, startTransitionId: null, ct);
+        if (outcome.ReasonCode == TimeEntryReasonCodes.LocalDayUnavailable)
+        {
+            return Fail(TimesheetRules.LocalDayUnavailableMessage, 503, outcome.ReasonCode, request);
+        }
+
         if (outcome.ReasonCode is not null)
         {
             return Fail("Another start for you landed at the same moment; reload and retry.", 409, outcome.ReasonCode, request);

@@ -333,6 +333,43 @@ describe("submit, withdraw, correction, rejected", () => {
   });
 });
 
+// DL-11 — the person's local date cannot be known: the week is locked and says why; a save refused for it keeps the
+// typed text where it is (the week is not read again).
+describe("the local date cannot be determined (CZ-7 page)", () => {
+  const rows = () => [entry("2026-10-05", 60, { taskItemId: TASK_A, taskTitle: "A" })];
+
+  it("a week that comes locked for it has nothing to type into and says the reason", async () => {
+    installNetwork(standardRoutes(weekPayload({
+      editable: false, notEditableReason: "TIME_LOCAL_DAY_UNAVAILABLE", entries: rows()
+    })));
+    await bootPage({ week: "2026-W41" });
+
+    expect(document.getElementById("teBanner").textContent).toBe("ErrLocalDayUnavailable");
+    expect(grid().querySelector("input.time-entry-cell-input")).toBeNull();
+    expect(document.getElementById("teSubmit")).toBeNull();
+  });
+
+  it("a save refused with 503 says the reason, keeps what was typed and does not read the week again", async () => {
+    const calls = installNetwork(standardRoutes(weekPayload({ entries: rows() }), [
+      ["PUT", `${WEEK}/entries`, () => refused(503, "TIME_LOCAL_DAY_UNAVAILABLE")]
+    ]));
+    await bootPage({ week: "2026-W41" });
+    const reads = () => calls.filter((c) => c.method === "GET" && c.url.startsWith(WEEK)).length;
+    const before = reads();
+
+    const input = grid().querySelector('input[data-date="2026-10-06"]');
+    input.value = "2:00";
+    input.dispatchEvent(new Event("change"));
+    await window.TimeEntryPage.save();
+    await flush();
+
+    expect(window.showToast).toHaveBeenCalledWith("ErrLocalDayUnavailable", "error");
+    expect(window.TimeEntryPage.state().rows[0].cells["2026-10-06"].minutes).toBe(120);
+    expect(grid().querySelector('input[data-date="2026-10-06"]').value).toBe("2:00");
+    expect(reads()).toBe(before);
+  });
+});
+
 describe("the phone view", () => {
   it("shows one day with a day switcher; switching the day switches the list", async () => {
     installNetwork(standardRoutes(weekPayload({

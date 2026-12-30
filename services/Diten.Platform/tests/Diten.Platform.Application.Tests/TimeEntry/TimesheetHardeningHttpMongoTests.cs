@@ -12,6 +12,8 @@ using Diten.Platform.Application.Features.WorkingCalendar.Provider;
 using Diten.Platform.Application.Features.WorkingHours;
 using Diten.Platform.Common.Tenancy;
 using Diten.Platform.Domain.Entities;
+using Diten.Platform.Domain.Entities.Meetings;
+using Diten.Platform.Domain.Enums.Meetings;
 using Diten.Platform.Domain.Entities.Organization;
 using Diten.Platform.Domain.Entities.TimeEntry;
 using Diten.Platform.Domain.Entities.Workflow;
@@ -57,6 +59,7 @@ public sealed class TimesheetHardeningHttpMongoTests : TimerScenario
     private readonly CapturedLogs _logs = new();
     private readonly CancelSwitch _cancel = new();
     private readonly ScopeEcho _scopeEcho = new();
+    private readonly ClockFaults _faults = new();
     private readonly IPlatformDbContext _observed;
     private readonly ITestOutputHelper _output;
 
@@ -71,6 +74,9 @@ public sealed class TimesheetHardeningHttpMongoTests : TimerScenario
     protected override void ConfigureHost(IServiceCollection services)
     {
         services.AddSingleton<ILoggerProvider>(_logs);
+
+        // DL-11 — the zone, the seat and the setting reads a test can break; transparent until it does.
+        _faults.Wire(services);
 
         // The REAL approval service; only its cancel can be told to answer like a MOD-0023 that refused (K3).
         services.AddScoped<TimesheetApprovalService>();
@@ -306,6 +312,344 @@ public sealed class TimesheetHardeningHttpMongoTests : TimerScenario
         Assert.NotNull(week.WithdrawnAtUtc);
     }
 
+    // ── MOD-0024 §23 (D2) — the company's zone on the timesheet ──────────────────────────────────────────────────
+
+    /// <summary>Sunday 2027-01-10 22:30 UTC: Monday 01:30 in Istanbul, still Sunday 23:30 in Madrid.</summary>
+    private static readonly DateTimeOffset SundayNight = new(2027, 1, 10, 22, 30, 0, TimeSpan.Zero);
+
+    /// <summary>The person works for a Madrid company, the second person for an Istanbul one; the tenant is UTC.</summary>
+    private async Task SeedMadridAndIstanbulAsync()
+    {
+        var istanbulEntity = Guid.NewGuid();
+        var istanbulUnit = Guid.NewGuid();
+        await Collection<OrganizationUnit>(PlatformCollections.OrganizationUnits).InsertOneAsync(new OrganizationUnit
+        {
+            Id = istanbulUnit, TenantId = Tenant, Code = "U" + istanbulUnit.ToString("N")[..6], Name = "Istanbul",
+            LegalEntityId = istanbulEntity
+        });
+        await SeatAsync(SecondPerson, await SeedPositionInAsync(istanbulUnit));
+        await SetTenantZoneAsync("UTC");
+        await SeedCompanyZoneAsync(LegalEntity, "Europe/Madrid");
+        await SeedCompanyZoneAsync(istanbulEntity, "Europe/Istanbul");
+    }
+
+    private Task SeedCompanyZoneAsync(Guid legalEntity, string? zone)
+        => Collection<LegalEntityTimeSetting>(PlatformCollections.TimeEntryLegalEntitySettings).InsertOneAsync(
+            new LegalEntityTimeSetting { TenantId = Tenant, LegalEntityId = legalEntity, TimeZoneId = zone });
+
+    private async Task<(DateOnly LocalToday, string? Zone)> ReadTodayAsync(Guid person)
+    {
+        var week = await Host.GetAsync("/api/v1/time-entry/weeks/2027-W01", PersonToken(person: person));
+        Assert.True(week.Status == HttpStatusCode.OK, week.ToString());
+        return (DateOnly.Parse(week.Data.GetProperty("localToday").GetString()!, System.Globalization.CultureInfo.InvariantCulture),
+            week.Data.GetProperty("timeZoneId").GetString());
+    }
+
+    [Fact]
+    public async Task D2_1_at_one_instant_the_Istanbul_and_the_Madrid_employee_have_a_different_today()
+    {
+        await SeedMadridAndIstanbulAsync();
+        Host.Clock.UtcNow = SundayNight;
+
+        var madrid = await ReadTodayAsync(Person);
+        var istanbul = await ReadTodayAsync(SecondPerson);
+
+        Assert.Equal((new DateOnly(2027, 1, 11), "Europe/Istanbul"), istanbul);
+        Assert.Equal((new DateOnly(2027, 1, 10), "Europe/Madrid"), madrid);
+    }
+
+    [Fact]
+    public async Task D2_2_late_on_Sunday_UTC_Istanbul_is_in_the_new_ISO_week_and_Madrid_in_the_old_one()
+    {
+        await SeedMadridAndIstanbulAsync();
+        Host.Clock.UtcNow = SundayNight;
+
+        var madrid = await ReadTodayAsync(Person);
+        var istanbul = await ReadTodayAsync(SecondPerson);
+
+        Assert.Equal(2, System.Globalization.ISOWeek.GetWeekOfYear(istanbul.LocalToday.ToDateTime(TimeOnly.MinValue)));
+        Assert.Equal(1, System.Globalization.ISOWeek.GetWeekOfYear(madrid.LocalToday.ToDateTime(TimeOnly.MinValue)));
+    }
+
+    [Fact]
+    public async Task D2_5_no_seat_position_unit_row_or_value_and_the_tenant_question_take_the_tenants_zone()
+    {
+        // The tenant's zone is Europe/Istanbul; every case below has no company value to speak of.
+        async Task<Guid> PersonOfACompanyAsync(string? value = null, bool row = true)
+        {
+            var legalEntity = Guid.NewGuid();
+            var unit = Guid.NewGuid();
+            await Collection<OrganizationUnit>(PlatformCollections.OrganizationUnits).InsertOneAsync(new OrganizationUnit
+            {
+                Id = unit, TenantId = Tenant, Code = "U" + unit.ToString("N")[..6], Name = "D2-5",
+                LegalEntityId = legalEntity
+            });
+            var person = Guid.NewGuid();
+            await SeatAsync(person, await SeedPositionInAsync(unit));
+            if (row)
+            {
+                await SeedCompanyZoneAsync(legalEntity, value);
+            }
+
+            return person;
+        }
+
+        var seatWithoutPosition = Guid.NewGuid();
+        await SeatAsync(seatWithoutPosition, Guid.NewGuid());
+        var positionWithoutUnit = Guid.NewGuid();
+        await SeatAsync(positionWithoutUnit, await SeedPositionInAsync(Guid.NewGuid()));
+        var cases = new (string Case, Guid Person)[]
+        {
+            ("no seat", Guid.NewGuid()),
+            ("seat without a position", seatWithoutPosition),
+            ("position without a unit", positionWithoutUnit),
+            ("company without a row", await PersonOfACompanyAsync(row: false)),
+            ("row with no value", await PersonOfACompanyAsync(value: null)),
+            ("row with an empty value", await PersonOfACompanyAsync(value: "")),
+            ("row with a blank value", await PersonOfACompanyAsync(value: "   ")),
+            ("the tenant question", Guid.Empty)
+        };
+
+        var batched = await InTenantAsync(sp => sp.GetRequiredService<IWorkingHoursProvider>().GetWorkingWindowsForManyAsync(
+            cases.Select(c => new WorkingHoursRequest(c.Person, Monday, Monday)).ToList()));
+
+        foreach (var (name, person) in cases)
+        {
+            var single = await InTenantAsync(sp => sp.GetRequiredService<IWorkingHoursProvider>()
+                .GetWorkingWindowsAsync(person, Monday, Monday));
+            foreach (var result in new[] { single, batched[new WorkingHoursRequest(person, Monday, Monday)] })
+            {
+                Assert.Equal((name, "Europe/Istanbul", CompanyTimeZoneSource.TenantSetting), (name, result.TimeZoneId, result.ZoneSource));
+            }
+        }
+
+        // And the tenant's own source is carried: with no runtime setting it is the profile default.
+        await Collection<Tenant>(PlatformCollections.Tenants).UpdateOneAsync(
+            t => t.Id == Tenant, Builders<Tenant>.Update.Set(t => t.Settings.Timezone, ""));
+        var fromProfile = await InTenantAsync(sp => sp.GetRequiredService<IWorkingHoursProvider>()
+            .GetWorkingWindowsAsync(Guid.NewGuid(), Monday, Monday));
+        Assert.Equal(("Europe/Istanbul", CompanyTimeZoneSource.TenantDefault), (fromProfile.TimeZoneId, fromProfile.ZoneSource));
+    }
+
+    // ── DL-11 (CZ-7, CZ-9, CZ-10) — writes that decide by the person's "today" ──────────────────────────────────
+
+    private const string MeetingCategory = "INTERNAL_MEETING";
+
+    [Theory]
+    [InlineData("save")]
+    [InlineData("submit")]
+    [InlineData("correction")]
+    [InlineData("accept")]
+    [InlineData("dismiss")]
+    [InlineData("reopen")]
+    public async Task CZ7_a_week_write_on_an_unreadable_zone_is_503_and_writes_nothing(string write)
+    {
+        var request = await ArrangeWriteAsync(write);
+        var before = await ClockFaults.WrittenAsync(Fixture.Database);
+        _faults.UnreadableAs = "UTC";
+
+        var refused = await request();
+
+        ClockFaults.AssertRefused(refused);
+        Assert.Equal(before, await ClockFaults.WrittenAsync(Fixture.Database));
+        _faults.Heal();
+        var healthy = await request(); // the same request is a good one when the zone can be read
+        Assert.True(healthy.Status is HttpStatusCode.OK or HttpStatusCode.Created or HttpStatusCode.NoContent, healthy.ToString());
+    }
+
+    /// <summary>The state in which <paramref name="write"/> succeeds, and the request itself.</summary>
+    private async Task<Func<Task<ApiResult>>> ArrangeWriteAsync(string write)
+    {
+        const string weeks = "/api/v1/time-entry/weeks/";
+        // T-51: the tenant on UTC, the person's company on Istanbul; unreadable answers the tenant's zone.
+        await SetTenantZoneAsync("UTC");
+        await SeedCompanyZoneAsync(LegalEntity, "Europe/Istanbul");
+        switch (write)
+        {
+            case "save":
+            {
+                Ok(await SaveFreshAsync(CurrentWeek, Row(Monday, 60, category: Category)));
+                var version = await VersionAsync();
+                return () => SaveAsync(version, CurrentWeek, null, Row(Monday, 90, category: Category));
+            }
+
+            case "submit":
+            {
+                Ok(await SaveFreshAsync(CurrentWeek, Row(Monday, 60, category: Category)));
+                var version = await VersionAsync();
+                return () => Host.PostAsync($"{weeks}{CurrentWeek}/submit", PersonToken(), new { expectedVersion = version });
+            }
+
+            case "correction":
+            {
+                var weekId = await SubmittedWeekAsync(Row(Monday, 120, TaskA));
+                Ok(await DecideAsync(Manager, weekId, approve: true));
+                Ok(await GetWeekAsync()); // the read takes the decision on board
+                Assert.Equal(TimesheetWeekStatus.Approved, (await StoredWeekAsync(weekId)).Status);
+                return () => Host.PostAsync($"{weeks}{CurrentWeek}/corrections", PersonToken(), new { reason = "one row missing" });
+            }
+
+            case "accept":
+            case "dismiss":
+            {
+                // The meeting is Monday 00:30 in the company's zone — Sunday, the week before, on the tenant's. A check
+                // that came after the suggestion list would answer "not found" (404).
+                await SeedCategoryAsync(Tenant, MeetingCategory);
+                await SeedMondayNightMeetingAsync();
+                var week = await GetWeekAsync();
+                Ok(week);
+                var suggestion = Assert.Single(week.Data.GetProperty("suggestions").EnumerateArray().ToList())
+                    .GetProperty("id").GetGuid();
+                var version = week.Data.GetProperty("version").GetInt32();
+                return write == "accept"
+                    ? () => Host.PostAsync($"{weeks}{CurrentWeek}/suggestions/{suggestion}/accept", PersonToken(),
+                        new { expectedVersion = version })
+                    : () => Host.PostAsync($"{weeks}{CurrentWeek}/suggestions/{suggestion}/dismiss", PersonToken());
+            }
+
+            default:
+                // 2026-W36 is one week older than the edit window: only a reopen opens it.
+                return () => ReopenAsync(Person, "2026-W36", 0, "late entry");
+        }
+    }
+
+    private async Task SeedMondayNightMeetingAsync()
+    {
+        var id = Guid.NewGuid();
+        var start = new DateTimeOffset(2026, 10, 4, 21, 30, 0, TimeSpan.Zero);
+        await Collection<Meeting>(PlatformCollections.MeetingMeetings).InsertOneAsync(new Meeting
+        {
+            Id = id, TenantId = Tenant, Title = "Night shift handover", MeetingTypeId = Guid.NewGuid(), StartAt = start,
+            EndAt = start.AddMinutes(30), OrganizerUserId = Manager, IdempotencyKey = "k-" + id.ToString("N"),
+            Lifecycle = MeetingLifecycle.Scheduled
+        });
+        await Collection<MeetingAttendee>(PlatformCollections.MeetingAttendees).InsertOneAsync(new MeetingAttendee
+        {
+            TenantId = Tenant, MeetingId = id, UserId = Person, InvitationResponse = InvitationResponse.Accepted
+        });
+    }
+
+    [Fact]
+    public async Task CZ7_the_week_read_on_an_unreadable_zone_answers_locked_with_the_reason()
+    {
+        Ok(await SaveFreshAsync(CurrentWeek, Row(Monday, 60, category: Category)));
+        var readable = await GetWeekAsync();
+        Assert.True(readable.Data.GetProperty("editable").GetBoolean());
+        _faults.UnreadableAs = Zone;
+
+        var week = await GetWeekAsync();
+
+        Assert.True(week.Status == HttpStatusCode.OK, week.ToString());
+        Assert.False(week.Data.GetProperty("editable").GetBoolean());
+        Assert.Equal(TimeEntryReasonCodes.LocalDayUnavailable, week.Data.GetProperty("notEditableReason").GetString());
+        Assert.Equal(1, week.Data.GetProperty("entries").GetArrayLength());
+    }
+
+    [Fact]
+    public async Task CZ7_withdraw_discard_of_a_correction_draft_and_the_approvers_view_still_work_on_an_unreadable_zone()
+    {
+        var weekId = await SubmittedWeekAsync(Row(Monday, 120, TaskA));
+        var version = await VersionAsync();
+        _faults.UnreadableAs = Zone;
+
+        var view = await Host.GetAsync($"/api/v1/time-entry/approvals/{weekId}", ApproverToken(Manager));
+        Assert.True(view.Status == HttpStatusCode.OK, view.ToString());
+        var withdrawn = await Host.PostAsync($"/api/v1/time-entry/weeks/{CurrentWeek}/withdraw", PersonToken(),
+            new { expectedVersion = version });
+        Assert.True(withdrawn.Status == HttpStatusCode.OK, withdrawn.ToString());
+
+        _faults.Heal();
+        Ok(await SubmitAsync());
+        Ok(await DecideAsync(Manager, weekId, approve: true));
+        Ok(await GetWeekAsync());
+        var opened = await Host.PostAsync($"/api/v1/time-entry/weeks/{CurrentWeek}/corrections", PersonToken(),
+            new { reason = "typo" });
+        Assert.True(opened.Status == HttpStatusCode.Created, opened.ToString());
+        _faults.UnreadableAs = Zone;
+
+        var discarded = await Host.DeleteAsync($"/api/v1/time-entry/weeks/{CurrentWeek}/corrections/draft", PersonToken());
+
+        Assert.True(discarded.Status == HttpStatusCode.NoContent, discarded.ToString());
+    }
+
+    [Fact]
+    public async Task CZ7_a_reopen_whose_seat_read_fails_is_503_and_writes_nothing()
+    {
+        var before = await ClockFaults.WrittenAsync(Fixture.Database);
+        _faults.FailSeatReadsFrom(1);
+
+        var refused = await ReopenAsync(Person, "2026-W36", 0, "late entry");
+
+        ClockFaults.AssertRefused(refused);
+        Assert.Equal(before, await ClockFaults.WrittenAsync(Fixture.Database));
+    }
+
+    [Fact]
+    public async Task CZ9_after_a_move_west_an_unchanged_row_still_saves_and_a_new_or_changed_one_of_that_day_does_not()
+    {
+        var wednesday = Monday.AddDays(2);
+        await SeedCompanyZoneAsync(LegalEntity, "Europe/Istanbul");
+        await SeedClosedSegmentAsync(wednesday, 3600, task: TaskB); // a timer row of 60 minutes on task B
+        await SaveFreshAsync(CurrentWeek); // the save's recompute writes it (and its own claim then answers 409)
+        Ok(await SaveFreshAsync(CurrentWeek, Row(wednesday, 60, category: Category)));
+        var entries = Collection<Diten.Platform.Domain.Entities.TimeEntry.TimeEntry>(PlatformCollections.TimeEntryEntries);
+        var own = await entries.Find(e => e.TenantId == Tenant && e.Source == TimeEntrySource.Manual && !e.IsDeleted)
+            .SingleAsync();
+        await entries.InsertOneAsync(new Diten.Platform.Domain.Entities.TimeEntry.TimeEntry // a meeting row beside it
+        {
+            TenantId = Tenant, TimesheetWeekId = own.TimesheetWeekId, UserId = own.UserId, WeekKey = own.WeekKey,
+            LocalDate = own.LocalDate, DurationMinutes = own.DurationMinutes, CategoryCode = own.CategoryCode,
+            Source = TimeEntrySource.Meeting, SourceRef = "meeting-a"
+        });
+
+        // The company moves west: it is still Tuesday there, and Wednesday's rows are already in the draft.
+        await Collection<LegalEntityTimeSetting>(PlatformCollections.TimeEntryLegalEntitySettings).UpdateOneAsync(
+            s => s.TenantId == Tenant, Builders<LegalEntityTimeSetting>.Update.Set(s => s.TimeZoneId, "America/Los_Angeles"));
+        Host.Clock.UtcNow = new DateTimeOffset(2026, 10, 7, 5, 0, 0, TimeSpan.Zero);
+
+        var typed = Row(wednesday, 60, category: Category);
+        var captured = Row(wednesday, 60, task: TaskB, source: "Timer");
+        var meeting = Row(wednesday, 60, category: Category, source: "Meeting", sourceRef: "meeting-a");
+        var unchanged = await SaveAsync(await VersionAsync(), CurrentWeek, null, typed, captured, meeting);
+        Assert.True(unchanged.Status == HttpStatusCode.OK, unchanged.ToString());
+
+        foreach (var rows in new[]
+                 {
+                     new[] { typed, Row(wednesday, 30, task: TaskA) },          // a new row of a day still ahead
+                     [Row(wednesday, 90, category: Category)],                  // a changed one
+                     [typed, Row(wednesday, 60, task: TaskB)],                  // new, though the TIMER row says the same
+                     [typed, Row(wednesday, 60, category: Category, source: "Meeting", sourceRef: "meeting-b")] // another meeting
+                 })
+        {
+            var refused = await SaveAsync(await VersionAsync(), CurrentWeek, null, rows);
+            Assert.True(refused.Status == HttpStatusCode.BadRequest, refused.ToString());
+            Assert.True(refused.ReasonCode == TimeEntryReasonCodes.FutureDate, refused.ToString());
+        }
+    }
+
+    [Fact]
+    public async Task CZ10_the_current_week_and_the_edit_window_are_the_persons_own()
+    {
+        await SeedMadridAndIstanbulAsync();
+        Host.Clock.UtcNow = SundayNight; // Monday 01:30 in Istanbul (W02), Sunday 23:30 in Madrid (still W01)
+        const string fiveWeeksBack = "2026-W50";
+        var monday = new DateOnly(2026, 12, 7);
+        var istanbulToken = PersonToken(person: SecondPerson);
+
+        var madrid = await SaveAsync(0, fiveWeeksBack, null, Row(monday, 60, category: Category));
+        var istanbul = await SaveAsync(0, fiveWeeksBack, istanbulToken, Row(monday, 60, category: Category));
+
+        Assert.True(madrid.Status == HttpStatusCode.OK, madrid.ToString());
+        Assert.Equal(TimeEntryReasonCodes.WeekOutsideEditWindow, istanbul.ReasonCode);
+
+        var newMonday = new DateOnly(2027, 1, 11);
+        var istanbulToday = await SaveAsync(0, "2027-W02", istanbulToken, Row(newMonday, 60, category: Category));
+        var madridTomorrow = await SaveAsync(0, "2027-W02", null, Row(newMonday, 60, category: Category));
+
+        Assert.True(istanbulToday.Status == HttpStatusCode.OK, istanbulToday.ToString());
+        Assert.Equal(TimeEntryReasonCodes.FutureDate, madridTomorrow.ReasonCode);
+    }
+
     // ── K4 (BL-484) — reads per page / per queue ─────────────────────────────────────────────────────────────────
 
     [Fact]
@@ -357,6 +701,9 @@ public sealed class TimesheetHardeningHttpMongoTests : TimerScenario
         });
         var otherSeat = await SeedPositionInAsync(otherUnit);
         var ghostSeat = await SeedPositionInAsync(ghostUnit);
+        // §23 — two companies in two zones, neither of them the tenant's (Europe/Istanbul).
+        await SeedCompanyZoneAsync(LegalEntity, "Europe/Madrid");
+        await SeedCompanyZoneAsync(otherLegalEntity, "America/New_York");
 
         var primaryFirst = Person;                         // scenario: primary seat in Unit (LegalEntity)
         var secondaryStoredFirst = Guid.NewGuid();         // a secondary seat stored BEFORE the primary one
@@ -377,7 +724,21 @@ public sealed class TimesheetHardeningHttpMongoTests : TimerScenario
             [noSeat] = "|",                                         // the country only
             [seatWithoutPosition] = "|",
             [positionWithoutUnit] = $"{ghostUnit}|",                // the unit id, no legal entity
-            [otherEntity] = $"{otherUnit}|{otherLegalEntity}"
+            [otherEntity] = $"{otherUnit}|{otherLegalEntity}",
+            [Guid.Empty] = "|"                                      // the question about the tenant itself
+        };
+
+        (string, CompanyTimeZoneSource) madrid = ("Europe/Madrid", CompanyTimeZoneSource.LegalEntity);
+        (string, CompanyTimeZoneSource) tenants = ("Europe/Istanbul", CompanyTimeZoneSource.TenantSetting);
+        var expectedZone = new Dictionary<Guid, (string, CompanyTimeZoneSource)>
+        {
+            [primaryFirst] = madrid,
+            [secondaryStoredFirst] = madrid,
+            [noSeat] = tenants,
+            [seatWithoutPosition] = tenants,
+            [positionWithoutUnit] = tenants,
+            [otherEntity] = ("America/New_York", CompanyTimeZoneSource.LegalEntity),
+            [Guid.Empty] = tenants
         };
 
         var requests = expectedScope.Keys
@@ -397,9 +758,33 @@ public sealed class TimesheetHardeningHttpMongoTests : TimerScenario
         Assert.Equal(requests.Count, batched.Count);
         foreach (var request in requests)
         {
-            var single = await InTenantAsync(sp => sp.GetRequiredService<IWorkingHoursProvider>()
-                .GetWorkingWindowsAsync(request.UserId, request.From, request.To));
+            var (single, singleReads) = await _reads.MeasureAsync(() => InTenantAsync(sp => sp
+                .GetRequiredService<IWorkingHoursProvider>()
+                .GetWorkingWindowsAsync(request.UserId, request.From, request.To)));
             Assert.Equal(Render(single), Render(batched[request]));
+
+            // §23 — one question costs at most one read more: the company's setting, for a person who has a company.
+            var settingReads = expectedZone[request.UserId].Item2 == CompanyTimeZoneSource.LegalEntity ? 1 : 0;
+            Assert.Equal((request.UserId, settingReads),
+                (request.UserId, singleReads.GetValueOrDefault(PlatformCollections.TimeEntryLegalEntitySettings)));
+            if (request.UserId == Guid.Empty)
+            {
+                // The question about the tenant itself reads nobody's seat, position or unit.
+                foreach (var collection in new[]
+                         {
+                             PlatformCollections.PositionAssignments, PlatformCollections.Positions,
+                             PlatformCollections.OrganizationUnits
+                         })
+                {
+                    Assert.Equal((collection, 0), (collection, singleReads.GetValueOrDefault(collection)));
+                }
+            }
+        }
+
+        // §23 — each request carries its person's zone and source, the ranges with no days included.
+        foreach (var request in requests)
+        {
+            Assert.Equal(expectedZone[request.UserId], (batched[request].TimeZoneId, batched[request].ZoneSource));
         }
 
         // And the single answer is the stated one for each leg — the comparison is not two wrongs agreeing.
@@ -413,11 +798,11 @@ public sealed class TimesheetHardeningHttpMongoTests : TimerScenario
         Assert.Empty(batched[requests[^2]].Days);
         Assert.Empty(batched[requests[^1]].Days);
 
-        // One read each, for six people.
+        // One read each, for seven people in two companies.
         foreach (var collection in new[]
                  {
                      PlatformCollections.Tenants, PlatformCollections.PositionAssignments, PlatformCollections.Positions,
-                     PlatformCollections.OrganizationUnits
+                     PlatformCollections.OrganizationUnits, PlatformCollections.TimeEntryLegalEntitySettings
                  })
         {
             Assert.True(reads.GetValueOrDefault(collection) == 1, $"{collection}: {reads.GetValueOrDefault(collection)} reads");
@@ -731,9 +1116,9 @@ public sealed class TimesheetHardeningHttpMongoTests : TimerScenario
     private static string Describe(IReadOnlyDictionary<string, int> reads)
         => string.Join(", ", reads.OrderBy(r => r.Key, StringComparer.Ordinal).Select(r => $"{r.Key}={r.Value}"));
 
-    /// <summary>The whole answer as one comparable string: the zone and every field of every day.</summary>
+    /// <summary>The whole answer as one comparable string: the zone, where it came from, and every field of every day.</summary>
     private static string Render(WorkingHoursResult result)
-        => JsonSerializer.Serialize(new { zone = result.TimeZone.Id, days = result.Days });
+        => JsonSerializer.Serialize(new { zone = result.TimeZone.Id, source = result.ZoneSource.ToString(), days = result.Days });
 }
 
 /// <summary>What the next <c>CancelAsync</c> answers (K3). One shot: it resets itself.</summary>

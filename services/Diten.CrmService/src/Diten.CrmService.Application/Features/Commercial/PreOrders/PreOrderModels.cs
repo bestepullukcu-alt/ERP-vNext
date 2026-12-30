@@ -54,7 +54,7 @@ public sealed record PreOrderDto(
     PreOrderEvaluationSnapshot? Evaluation, PreOrderApprovalRequirement? ApprovalRequirement, PreOrderSignature? Signature,
     PreOrderApproval? Approval, PreOrderTransmissionDto? Transmission, PreOrderCancellation? Cancellation, PreOrderDepotResponse? DepotResponse,
     Guid? CopiedFromPreOrderId, int SubmissionNo, IReadOnlyList<PreOrderEvent> Events, string? CreatedBy, DateTimeOffset CreatedAt,
-    DateTimeOffset? UpdatedAt, int Version, PreOrderAbilities Can, PreOrderDistributor? Distributor = null);
+    DateTimeOffset? UpdatedAt, int Version, PreOrderAbilities Can, PreOrderDistributor? Distributor = null, string? DestinationCountryCode = null);
 
 /// <summary>The transmission as a client reads it; how the pharmacy copy was written stays inside (MOD-0168-FU02 §4.7).</summary>
 public sealed record PreOrderTransmissionDto(
@@ -229,7 +229,7 @@ public static class PreOrderMapping
         => new(o.Id, o.Code, o.Status, o.Fulfilment, o.PriceMode, o.Seller, o.CountryCode, o.LocalCurrencyCode, o.Currency, o.Pharmacy, o.Depot,
             o.Rep, o.VisitId, o.RequestedDeliveryDate, o.Note, o.Lines, PreOrderTotalsReading.Of(o), o.Fx, o.Price, o.Evaluation, o.ApprovalRequirement, o.Signature,
             o.Approval, ToDto(o.Transmission), o.Cancellation, o.DepotResponse, o.CopiedFromPreOrderId, o.SubmissionNo, o.Events, o.CreatedBy,
-            o.CreatedAt, o.UpdatedAt, o.Version, can, o.Distributor);
+            o.CreatedAt, o.UpdatedAt, o.Version, can, o.Distributor, o.DestinationCountryCode);
 
     private static PreOrderTransmissionDto? ToDto(PreOrderTransmission? t)
         => t is null ? null : new(t.Attempts, t.LastStatus, t.TransmittedAt, t.DepotDocumentRef, t.PharmacyCopyRef, t.NextAttemptAtTicks);
