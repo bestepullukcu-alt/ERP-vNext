@@ -223,16 +223,16 @@ public sealed class PreOrderPricing
         _fx = fx;
     }
 
-    /// <summary>The price mode of the (legal entity, country) today — a list in force ⇒ priced (K-O4).</summary>
-    public Task<PriceResolution> ModeAsync(Guid tenantId, PreOrderLegalEntity seller, DateOnly today, string tier, CancellationToken ct)
-        => _resolver.ResolveAsync(tenantId, seller.Id, seller.CountryCode, today, tier, Array.Empty<Guid>(), ct);
+    /// <summary>The price mode today — a list to use ⇒ priced (K-O4); whose list: <see cref="PreOrderPriceBasis"/>.</summary>
+    public Task<PriceResolution> ModeAsync(Guid tenantId, PreOrderLegalEntity seller, DateOnly today, PreOrderPriceBasis basis, CancellationToken ct)
+        => _resolver.ResolveAsync(tenantId, seller.Id, seller.CountryCode, today, basis.Tier, Array.Empty<Guid>(), ct, basis.Candidates);
 
-    public Task<EvaluationResult> EvaluateAsync(Guid tenantId, Guid legalEntityId, string countryCode, DateOnly today, string tier,
+    public Task<EvaluationResult> EvaluateAsync(Guid tenantId, Guid legalEntityId, string countryCode, DateOnly today, PreOrderPriceBasis basis,
         IReadOnlyList<PreOrderLine> lines, PreOrderDestination destination, CancellationToken ct)
-        => _evaluator.EvaluateAsync(new EvaluationRequest(tenantId, legalEntityId, countryCode, today, tier,
+        => _evaluator.EvaluateAsync(new EvaluationRequest(tenantId, legalEntityId, countryCode, today, basis.Tier,
             null, // §20.3 AÇIK-5: the first release has no pharmacy segment
             lines.Select(l => new EvaluationLine(l.LineNo, l.SkuId, l.Quantity, l.Mf is { } mf ? new MfInput(mf.Buy, mf.Free) : null, l.DiscountPct))
-                .ToList(), destination.CountryCode, DestinationUnknown: destination.Unknown), ct);
+                .ToList(), destination.CountryCode, DestinationUnknown: destination.Unknown, SellerCandidates: basis.Candidates), ct);
 
     /// <summary>The evaluated numbers onto the order's lines + totals (copied, never recomputed).</summary>
     public static void Apply(PreOrder order, EvaluationResult result)

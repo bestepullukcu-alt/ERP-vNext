@@ -9,7 +9,8 @@
 //   mongosh "<CRM veritabanı bağlantısı>" scripts/golive/mod0168-fu02-rollback.js
 //
 // Ne yapar: aşağıdaki listede adı geçen yeni alanları belgelerden siler; başka hiçbir alana dokunmaz, belge silmez.
-//   Silinen distribütör bilgisi geri gelmez (yedektedir); yeni sürüm yeniden açılınca taslaklar ilk kayıtta yeniden dolar.
+//   Silinen distribütör ve liste bitiş bilgisi geri gelmez (yedektedir); yeni sürüm yeniden açılınca taslaklar ilk kayıtta yeniden dolar.
+//   Fiyatlar siparişte kalır. Fiyat kaynağı ayarı seller-list ise silinir, kiracı own-list'e döner (yeniden seçmek gerekir).
 // Eski sürüm hiçbir kiracının belgesini okuyamayacağı için betik BÜTÜN kiracılarda çalışır (silinmiş kayıtlar dahil).
 // Tekrar çalıştırmak güvenlidir. İlk satırda veritabanının adını ve toplam sipariş sayısını yazar; hiç sipariş yoksa yanlış
 // veritabanına bağlanılmıştır, betik durur.
@@ -20,7 +21,10 @@
 (function () {
   const FIELDS = {
     commercial_pre_orders: ['Distributor', 'Pharmacy.CountryCode', 'Depot.CountryCode', // DL-1
-      'Transmission.PharmacyCopyFormat'] // DL-4
+      'Transmission.PharmacyCopyFormat', // DL-4
+      'PriceSource', 'Price.SellerAccountId', 'Price.SellerAccountName', 'Price.ValidTo', 'Price.Expired', // DL-2
+      'Price.MainDistributorList', 'Price.SellerHidden'], // DL-2
+    commercial_pre_order_settings: ['PriceSource'] // DL-2: ayar kendiliğinden own-list olur
   };
 
   const env = (typeof process !== 'undefined' && process.env) || {};

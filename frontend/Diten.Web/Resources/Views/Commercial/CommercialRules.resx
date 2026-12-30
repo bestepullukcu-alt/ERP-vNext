@@ -193,6 +193,9 @@
   <data name="Rule.pre_order_settings_invalid" xml:space="preserve">
     <value>Check the settings: a value is outside its allowed range.</value>
   </data>
+  <data name="Rule.pre_order_price_source_not_enabled" xml:space="preserve">
+    <value>Pricing from the distributor's price list is not enabled on the server yet. Nothing was saved.</value>
+  </data>
   <data name="Rule.pre_order_prefix_locked" xml:space="preserve">
     <value>This company's prefix has already numbered an order; it cannot be changed or removed.</value>
   </data>

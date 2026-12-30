@@ -36,6 +36,16 @@ public interface IAccountRelationshipRepository
         return result.Values.ToList();
     }
 
+    /// <summary>MOD-0168-FU02 (XMC-001) — the non-deleted relationships of one type that START at one of <paramref name="sourceAccountIds"/>:
+    /// who sells through a depot is asked for every order, and a distributor may have thousands of links that END at it. The type is compared
+    /// trimmed and case-insensitively, as it is stored untouched. The default filters the bulk read; the Mongo repository asks for no more than these.</summary>
+    async Task<IReadOnlyList<AccountRelationship>> ListBySourceAccountIdsAsync(
+        Guid tenantId, IReadOnlyCollection<Guid> sourceAccountIds, string relationshipType, CancellationToken cancellationToken)
+        => (await ListByAccountIdsAsync(tenantId, sourceAccountIds, cancellationToken))
+            .Where(r => sourceAccountIds.Contains(r.SourceAccountId)
+                        && string.Equals(r.RelationshipType?.Trim(), relationshipType, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
     Task<IReadOnlyList<AccountRelationship>> ListAllAsync(Guid tenantId, CancellationToken cancellationToken);
 
     Task InsertAsync(AccountRelationship relationship, CancellationToken cancellationToken);
