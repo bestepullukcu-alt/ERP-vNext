@@ -23,7 +23,7 @@
         var tone = "bg-label-" + step.StatusTone.ToString().ToLowerInvariant();
         <div class="step@(isActive ? " active" : "")" data-target="#@step.TargetId" data-step-key="@step.Key">
             <button type="button" class="step-trigger justify-content-start text-start text-wrap py-0" id="@(step.TargetId)-trigger" role="tab" aria-selected="@(isActive ? "true" : "false")" aria-controls="@step.TargetId">
-                <span class="bs-stepper-circle position-relative m-0 m-lg-1">@(index + 1)<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none@(step.HasError ? "" : " d-none")" aria-hidden="true" data-required-section-error="@step.Key"></i></span>
+                <span class="bs-stepper-circle flex-shrink-0 position-relative m-0 m-lg-1">@(index + 1)<i class="bx bxs-error-circle text-danger position-absolute top-0 start-100 translate-middle d-lg-none@(step.HasError ? "" : " d-none")" aria-hidden="true" data-required-section-error="@step.Key"></i></span>
                 <span class="bs-stepper-label text-wrap d-none d-lg-grid">
                     <span class="bs-stepper-title text-wrap">@step.Title</span>
                     @if (!string.IsNullOrWhiteSpace(step.Description))
