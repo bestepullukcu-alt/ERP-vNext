@@ -1,0 +1,33 @@
+{
+ "argv": [
+  "dotnet",
+  "test",
+  "frontend/Diten.Web.Tests",
+  "-m:2",
+  "-p:UseSharedCompilation=false"
+ ],
+ "artifacts": [
+  {
+   "bytes": 4447,
+   "path": "docs/records/audits/2027-01/mod-0286-fu04-01/taban-tam-test/stderr.txt",
+   "sha256": "3c74d23656e66b3e1c2cc2678855bc1b64731f79d8d85b074dbaae6d6e190276"
+  },
+  {
+   "bytes": 98519,
+   "path": "docs/records/audits/2027-01/mod-0286-fu04-01/taban-tam-test/stdout.txt",
+   "sha256": "d8aaa25ad1ddf0e2fea7952376c316b8f393c14d06708c92eaab34617ec41b20"
+  }
+ ],
+ "commit": "de2d60db2c19192b112e8c4b9782e7ecacd3e623",
+ "cwd": ".",
+ "exit": 1,
+ "finished_utc": "2026-12-30T05:56:14Z",
+ "format": "run-record-v1",
+ "out": "docs/records/audits/2027-01/mod-0286-fu04-01/taban-tam-test",
+ "started_utc": "2026-12-30T05:34:50Z",
+ "tool": {
+  "path": "scripts/run_record.py",
+  "sha256": "284cde5d280936dcb459ef50fd2ef72c93e1064a5a43eaf417fb35dbb3acaa5b"
+ },
+ "tree": "65ad4753ed81bb594eeab2b6e17d1d999a421dae"
+}
