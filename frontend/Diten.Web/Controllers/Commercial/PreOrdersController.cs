@@ -387,7 +387,7 @@ public sealed class PreOrdersController : CrmGatewayProxy
     private ListExportColumnSet<PreOrderExportRow> ExportColumns() => new(
     [
         new("code", c => Text("ColCode", c), (r, _) => r.Code),
-        new("createdAt", c => Text("ColDate", c), (r, c) => r.CreatedAt?.ToString("g", c)),
+        new("createdAt", c => Text("ColDate", c), (r, c) => r.CreatedAt?.ToString("g", DayFirst(c))),
         new("pharmacyName", c => Text("ColPharmacy", c), (r, _) => r.Pharmacy),
         new("depotName", c => Text("ColDepot", c), (r, _) => r.Depot),
         new("repName", c => Text("ColRep", c), (r, _) => r.Rep),
@@ -397,6 +397,9 @@ public sealed class PreOrdersController : CrmGatewayProxy
         new("effectiveDiscountPct", c => Text("ColEffective", c), (r, _) => r.Effective),
         new("status", c => Text("ColStatus", c), (r, _) => r.Status)
     ]);
+
+    /// <summary>The date order of the screen (preorders-ui.js <c>dateCulture</c>): day first; "en" alone writes the month first.</summary>
+    private static CultureInfo DayFirst(CultureInfo culture) => culture.Name == "en" ? CultureInfo.GetCultureInfo("en-GB") : culture;
 
     /// <summary>A screen word in <paramref name="culture"/> (the page's own resx); the key itself when no localizer is wired.</summary>
     private string Text(string key, CultureInfo culture)
