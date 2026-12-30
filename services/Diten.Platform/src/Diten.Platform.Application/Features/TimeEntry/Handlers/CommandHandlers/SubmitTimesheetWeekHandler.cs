@@ -76,6 +76,11 @@ public sealed class SubmitTimesheetWeekHandler : IRequestHandler<SubmitTimesheet
         var userId = _currentUser.UserId;
 
         var context = await _reader.LoadAsync(userId, monday, ct);
+        if (context.LocalDayUnreadable)
+        {
+            return Fail(TimesheetRules.LocalDayUnavailableMessage, 503, TimeEntryReasonCodes.LocalDayUnavailable, request);
+        }
+
         if (TimesheetRules.WriteRefusal(context) is { } closed)
         {
             return Fail("This week is not open for submission.", 409, closed, request);
@@ -102,6 +107,10 @@ public sealed class SubmitTimesheetWeekHandler : IRequestHandler<SubmitTimesheet
         }
 
         context = await _reader.LoadAsync(userId, monday, ct);
+        if (context.LocalDayUnreadable)
+        {
+            return Fail(TimesheetRules.LocalDayUnavailableMessage, 503, TimeEntryReasonCodes.LocalDayUnavailable, request);
+        }
 
         if (context.Revisions.Count == 0)
         {

@@ -69,6 +69,13 @@ public sealed class AcceptTimeSuggestionHandler : IRequestHandler<AcceptTimeSugg
 
         var userId = _currentUser.UserId;
         var context = await _reader.LoadAsync(userId, monday, ct);
+        if (context.LocalDayUnreadable)
+        {
+            // Before the suggestion list: its week borders are the person's zone, so a meeting at a border would be
+            // answered "not found" instead.
+            return Fail(TimesheetRules.LocalDayUnavailableMessage, 503, TimeEntryReasonCodes.LocalDayUnavailable, request);
+        }
+
         var suggestion = (await _suggestions.ListForWeekAsync(context, ct)).FirstOrDefault(s => s.Id == request.SuggestionId);
         if (suggestion is null)
         {

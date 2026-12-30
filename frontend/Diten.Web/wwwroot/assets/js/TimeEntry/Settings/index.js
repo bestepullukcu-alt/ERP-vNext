@@ -10,6 +10,12 @@
  * T3 (pack §21.3 N3) — the weekly reminder switch rides the SAME settings PUT as the pool (one versioned, audited
  * command): it sends the pool as it stands, so turning the reminder on or off never clears the pool, and the pool save
  * leaves the reminder out (the server keeps it). A refused save puts the switch back where the server has it.
+ *
+ * DL-11 — each legal entity also shows its time zone (none: the organisation's time) and when it was last changed,
+ * never by whom. The zone shares the row's version with the timer switch; "use organisation time" sends an explicit
+ * null. The list of zones is the browser's and a few names it leaves out; Platform has the last word on what is a zone.
+ *
+ * A read or a write that fails is said on the notice line, which stays, and as a toast (one toast when the page opens).
  */
 (function (root) {
     'use strict';
@@ -17,7 +23,7 @@
     var doc = root.document;
     var core = root.TimeEntryCore;
     var L = {};
-    var state = { settings: null, switches: [], entities: [], opening: null };
+    var state = { settings: null, switches: [], entities: [], opening: null, zoning: null, zoneBusy: {} };
 
     function t(key) { return L[key] || key; }
     function fmt(text) {
@@ -37,6 +43,11 @@
         if (!line) { return; }
         line.textContent = message || '';
         line.className = 'time-entry-notice time-entry-notice-' + (kind || 'info');
+    }
+    /** A read or a write that failed: the notice line stays, the toast calls the eye to it. */
+    function sayFailure(message) {
+        announce(message, 'warning');
+        if (typeof root.showToast === 'function') { root.showToast(message, 'error'); }
     }
     function failure(result) {
         return core.failureMessage({ status: result.status, reasonCode: result.reasonCode }, t);
@@ -76,6 +87,19 @@
         }, function () { return { ok: false, status: 0, body: null, data: null, reasonCode: null }; });
     }
 
+    /** Both pickers: searchable, "nothing found" in the page's language, the drawn box named by the field's label,
+     *  and the field's icon opens the list. */
+    function dressPicker(select, options) {
+        var $ = root.jQuery;
+        if (!$ || !$.fn || !$.fn.select2) { return; }
+        $(select).select2(Object.assign({ width: '100%', language: { noResults: function () { return t('DtZeroRecords'); } } }, options));
+        var icon = select.previousElementSibling;
+        if (icon && icon.classList.contains('diten-field-icon')) { icon.onclick = function () { $(select).select2('open'); }; }
+        var drawn = select.nextElementSibling;
+        var box = drawn && drawn.querySelector('.select2-selection');
+        if (box) { box.setAttribute('aria-labelledby', (select.id + 'Label ' + (box.getAttribute('aria-labelledby') || '')).trim()); }
+    }
+
     // ── pool ───────────────────────────────────────────────────────────────────────────────────────────────────
 
     function renderPool(positions) {
@@ -96,8 +120,7 @@
         select.disabled = !!state.settingsUnreadable;
         var saveButton = byId('tsSavePool');
         if (saveButton) { saveButton.disabled = !!state.settingsUnreadable; }
-        var $ = root.jQuery;
-        if ($ && $.fn && $.fn.select2) { $(select).select2({ width: '100%' }); }
+        dressPicker(select);
     }
 
     function savePool() {
@@ -106,7 +129,7 @@
         return request('PUT', '/TimeEntry/api/settings', {
             expectedVersion: state.settings ? state.settings.version : 0, timeAdminPoolPositionId: value
         }).then(function (result) {
-            if (!result.ok) { announce(failure(result), 'warning'); return result; }
+            if (!result.ok) { sayFailure(failure(result)); return result; }
             state.settings = result.data;
             announce(t('PoolSaved'));
             if (typeof root.showToast === 'function') { root.showToast(t('PoolSaved'), 'success'); }
@@ -169,6 +192,7 @@
     }
 
     function renderSwitches() {
+        var held = holdOpenZoneForm(byId('tsSwitches'));
         var host = clear(byId('tsSwitches'));
         byId('tsLoading').hidden = true;
         if (state.switchesUnreadable) {
@@ -182,7 +206,7 @@
         }
         var table = el('table', 'table time-entry-switches');
         var head = el('tr');
-        [t('ColLegalEntity'), t('ColTimer'), t('ColChanged'), t('ColReason'), ''].forEach(function (h) { head.appendChild(el('th', null, h)); });
+        [t('ColLegalEntity'), t('ColTimer'), t('ColChanged'), t('ColReason'), t('ColTimeZone'), ''].forEach(function (h) { head.appendChild(el('th', null, h)); });
         var thead = el('thead'); thead.appendChild(head); table.appendChild(thead);
         var body = el('tbody');
         rows.forEach(function (row) {
@@ -198,12 +222,13 @@
             tr.appendChild(status);
             tr.appendChild(el('td', 'text-muted', row.setting ? instant(row.setting.changedAtUtc) : t('NeverChanged')));
             tr.appendChild(el('td', 'time-entry-switch-reason', row.setting && row.setting.reason ? row.setting.reason : '—'));
+            tr.appendChild(zoneCell(row));
             var action = el('td', 'text-end');
             var button = el('button', 'btn btn-sm ' + (on ? 'btn-label-danger' : 'btn-label-primary'), on ? t('SwitchOff') : t('SwitchOn'));
             button.type = 'button';
             button.setAttribute('data-switch', on ? 'off' : 'on');
             button.addEventListener('click', function () {
-                if (on) { switchOff(row); } else { state.opening = row.legalEntityId; renderSwitches(); }
+                if (on) { switchOff(row); } else { state.opening = row.legalEntityId; state.zoning = null; renderSwitches(); }
             });
             action.appendChild(button);
             tr.appendChild(action);
@@ -212,7 +237,7 @@
             if (!on && state.opening === row.legalEntityId) {
                 var formRow = el('tr', 'time-entry-switch-form');
                 var cell = el('td');
-                cell.colSpan = 5;
+                cell.colSpan = 6;
                 var label = el('label', 'form-label', t('SwitchReason'));
                 label.setAttribute('for', 'tsReason-' + row.legalEntityId);
                 var field = el('textarea', 'form-control');
@@ -232,20 +257,208 @@
                 formRow.appendChild(cell);
                 body.appendChild(formRow);
             }
+
+            if (state.zoning === row.legalEntityId) { body.appendChild(zoneFormRow(row, held)); }
         });
         table.appendChild(body);
         var wrap = el('div', 'table-responsive');
         wrap.appendChild(table);
         host.appendChild(wrap);
+        var zonePicker = host.querySelector('.time-entry-zone-form select');
+        if (zonePicker) { dressPicker(zonePicker, { matcher: matchZone }); }
+        if (held && held.focus && held.id === state.zoning && zonePicker) { (byId(held.focus) || zonePicker).focus(); }
+    }
+
+    /** What the open zone form holds, read before the table is drawn again: an answer for another row must not put the
+     *  stored zone back over the one being chosen, nor drop the keyboard out of the form. */
+    function holdOpenZoneForm(host) {
+        var form = host.querySelector('.time-entry-zone-form');
+        if (!form) { return null; }
+        var select = form.querySelector('select');
+        // An open search list lives outside the form (its box holds the keyboard); close it before the select goes.
+        var open = !!form.querySelector('.select2-container--open');
+        var within = form.contains(doc.activeElement) ? doc.activeElement.id || select.id : null;
+        var held = { id: form.getAttribute('data-legal-entity'), value: select.value, focus: open ? select.id : within };
+        if (open) { root.jQuery(select).select2('close'); }
+        return held;
+    }
+
+    // ── time zone (DL-11) ──────────────────────────────────────────────────────────────────────────────────────
+
+    /** The company's zone (none: the organisation's time) and when it last changed. Never who changed it. */
+    function zoneCell(row) {
+        var cell = el('td', 'time-entry-switch-zone');
+        var zone = row.setting && row.setting.timeZoneId;
+        cell.appendChild(el('span', 'time-entry-zone-name d-block', zone || t('TimeZoneTenant')));
+        var changed = row.setting && row.setting.timeZoneChangedAtUtc;
+        if (changed) { cell.appendChild(el('small', 'time-entry-zone-changed text-muted d-block', fmt(t('TimeZoneChangedOn'), instant(changed)))); }
+        var button = el('button', 'btn btn-sm btn-label-secondary', t('TimeZoneChange'));
+        button.type = 'button';
+        button.setAttribute('data-zone', 'change');
+        button.setAttribute('aria-label', [t('TimeZoneChange'), t('ColTimeZone'), row.name].join(', '));
+        button.addEventListener('click', function () {
+            state.zoning = row.legalEntityId; state.opening = null; renderSwitches();
+            var picker = byId('tsZone-' + row.legalEntityId);
+            if (picker) { picker.focus(); }
+        });
+        cell.appendChild(button);
+        return cell;
+    }
+
+    // A browser's list may keep the older spelling of these zones: each pair is one choice, named by the newer name.
+    var RENAMED_ZONES = {
+        'Asia/Kolkata': 'Asia/Calcutta', 'Asia/Ho_Chi_Minh': 'Asia/Saigon', 'Asia/Kathmandu': 'Asia/Katmandu',
+        'Asia/Yangon': 'Asia/Rangoon', 'Europe/Kyiv': 'Europe/Kiev'
+    };
+
+    /** An IANA name as it is read: the underscores are spaces. Only the text of a choice, never its value. */
+    function spaced(name) { return name.replace(/_/g, ' '); }
+
+    /** What two spellings are compared as: spaces for underscores, no case, no accents, and one i for İ, I, ı, i. */
+    function folded(text) {
+        return spaced(String(text)).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0131/g, 'i').toLowerCase();
+    }
+
+    /** A zone is found by its text however it is typed. Only the comparison is folded, never the choice's value. */
+    function matchZone(params, option) {
+        var term = folded(params.term || '');
+        if (!term.trim()) { return option; }
+        return folded(option.text).indexOf(term) > -1 ? option : null;
+    }
+
+    /** The choices: the browser's zones, UTC (its list has none) and the pairs, in order. The stored value is always one
+     *  of them, written as it is stored, so that saving without a change sends it back unchanged. */
+    function zoneChoices(current) {
+        var names = typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : [];
+        var texts = Object.create(null);
+        names.concat('UTC').forEach(function (name) { texts[name] = spaced(name); });
+        Object.keys(RENAMED_ZONES).forEach(function (newer) {
+            var older = RENAMED_ZONES[newer];
+            delete texts[older];
+            delete texts[newer];
+            texts[current === older ? older : newer] = spaced(newer + ' (' + older + ')');
+        });
+        if (current && !texts[current]) { texts[current] = spaced(current); }
+        return Object.keys(texts)
+            .map(function (value) { return { value: value, text: texts[value] }; })
+            .sort(function (a, b) { return a.text < b.text ? -1 : 1; });
+    }
+
+    function zoneFormRow(row, held) {
+        var current = (row.setting && row.setting.timeZoneId) || '';
+        var formRow = el('tr', 'time-entry-zone-form');
+        formRow.setAttribute('data-legal-entity', row.legalEntityId);
+        var cell = el('td');
+        cell.colSpan = 6;
+        var label = el('label', 'form-label', t('TimeZonePick'));
+        label.setAttribute('for', 'tsZone-' + row.legalEntityId);
+        label.id = 'tsZone-' + row.legalEntityId + 'Label';
+        var select = el('select', 'form-select');
+        select.id = 'tsZone-' + row.legalEntityId;
+        var none = el('option', null, t('TimeZonePick'));
+        none.value = '';
+        select.appendChild(none);
+        zoneChoices(current).forEach(function (choice) {
+            var option = el('option', null, choice.text);
+            option.value = choice.value;
+            select.appendChild(option);
+        });
+        select.value = held && held.id === row.legalEntityId ? held.value : current;
+        var field = el('div', 'diten-field');
+        var icon = el('i', 'bx bx-time-five diten-field-icon');
+        icon.setAttribute('aria-hidden', 'true');
+        field.appendChild(icon); field.appendChild(select);
+        var error = el('div', 'invalid-feedback time-entry-inline-error');
+        error.id = 'tsZoneError'; error.hidden = true;
+        error.setAttribute('role', 'alert');
+        var actions = el('div', 'time-entry-correction-actions');
+        var save = el('button', 'btn btn-sm btn-primary', t('TimeZoneSave'));
+        save.type = 'button'; save.id = 'tsZoneSave';
+        save.addEventListener('click', function () {
+            if (!select.value) { error.textContent = t('TimeZonePick'); error.hidden = false; return; }
+            putZone(row, select.value);
+        });
+        actions.appendChild(save);
+        if (current) {
+            var remove = el('button', 'btn btn-sm btn-label-primary', t('TimeZoneRemove'));
+            remove.type = 'button'; remove.id = 'tsZoneRemove';
+            remove.addEventListener('click', function () { putZone(row, null); });
+            actions.appendChild(remove);
+        }
+        var cancel = el('button', 'btn btn-sm btn-label-secondary', t('Cancel'));
+        cancel.type = 'button';
+        cancel.addEventListener('click', function () { closeZone(row.legalEntityId); });
+        actions.appendChild(cancel);
+        if (state.zoneBusy[row.legalEntityId]) {
+            Array.prototype.forEach.call(actions.children, function (button) { button.disabled = true; });
+        }
+        cell.appendChild(label); cell.appendChild(field); cell.appendChild(error); cell.appendChild(actions);
+        formRow.appendChild(cell);
+        return formRow;
+    }
+
+    /** The answer of a write replaces the row, so the next write carries its version; the list is not read again. */
+    function keep(row, saved) {
+        state.switches = state.switches.filter(function (s) { return String(s.legalEntityId) !== row.legalEntityId; }).concat([saved]);
+    }
+
+    /** The zone form is gone: the keyboard goes back to the button that opened it. */
+    function closeZone(legalEntityId) {
+        state.zoning = null;
+        renderSwitches();
+        var button = doc.querySelector('#tsSwitches tr[data-legal-entity="' + legalEntityId + '"] button[data-zone="change"]');
+        if (button) { button.focus(); }
+    }
+
+    /** The zone form's own error line: what the last save of the open company was refused for, or nothing. */
+    function zoneError(legalEntityId, message) {
+        var line = state.zoning === legalEntityId ? byId('tsZoneError') : null;
+        if (!line) { return; }
+        line.textContent = message;
+        line.hidden = !message;
+    }
+
+    /** While a zone write is on its way its form's buttons are off: a second click would be answered as a stale version. */
+    function holdZoneForm(legalEntityId, busy) {
+        state.zoneBusy[legalEntityId] = busy;
+        if (state.zoning !== legalEntityId) { return; }
+        Array.prototype.forEach.call(doc.querySelectorAll('#tsSwitches .time-entry-zone-form button'), function (button) {
+            button.disabled = busy;
+        });
+    }
+
+    /** timeZoneId is always in the body: null is how the organisation's time is asked for. */
+    function putZone(row, timeZoneId) {
+        holdZoneForm(row.legalEntityId, true);
+        zoneError(row.legalEntityId, '');
+        return request('PUT', '/TimeEntry/api/settings/legal-entities/' + encodeURIComponent(row.legalEntityId) + '/time-zone', {
+            expectedVersion: row.setting ? row.setting.version : 0, timeZoneId: timeZoneId
+        }).catch(function () {
+            // request() answers a fetch that fails; an answer that breaks off half way is rejected, and said here.
+            return { ok: false, status: 0, data: null, reasonCode: null };
+        }).then(function (result) {
+            holdZoneForm(row.legalEntityId, false);
+            if (!result.ok) {
+                var why = failure(result);
+                sayFailure(why);
+                zoneError(row.legalEntityId, why);
+                return result;
+            }
+            keep(row, result.data);
+            var message = fmt(t('TimeZoneSaved'), row.name);
+            announce(message);
+            if (typeof root.showToast === 'function') { root.showToast(message, 'success'); }
+            if (state.zoning === row.legalEntityId) { closeZone(row.legalEntityId); } else { renderSwitches(); }
+            return result;
+        });
     }
 
     function putSwitch(row, enabled, reason) {
         return request('PUT', '/TimeEntry/api/settings/legal-entities/' + encodeURIComponent(row.legalEntityId), {
             expectedVersion: row.setting ? row.setting.version : 0, timerEnabled: enabled, reason: reason
         }).then(function (result) {
-            if (!result.ok) { announce(failure(result), 'warning'); return result; }
-            var saved = result.data;
-            state.switches = state.switches.filter(function (s) { return String(s.legalEntityId) !== row.legalEntityId; }).concat([saved]);
+            if (!result.ok) { sayFailure(failure(result)); return result; }
+            keep(row, result.data);
             state.opening = null;
             var message = fmt(enabled ? t('SwitchSavedOn') : t('SwitchSavedOff'), row.name);
             announce(message);
@@ -290,12 +503,16 @@
             state.settingsUnreadable = !results[0].ok;
             state.switchesUnreadable = !results[2].ok;
             state.settings = results[0].ok ? results[0].data : null;
-            if (state.settingsUnreadable || state.switchesUnreadable) { announce(t('SettingsUnavailable'), 'warning'); }
+            var unread = [];
+            if (state.settingsUnreadable || state.switchesUnreadable) { unread.push(t('SettingsUnavailable')); }
+            if (!results[1].ok && !state.settingsUnreadable) { unread.push(t('PositionsUnavailable')); }
+            if (!results[3].ok && !state.switchesUnreadable) { unread.push(t('LegalEntitiesUnavailable')); }
+            // One toast, for the first thing that could not be read; the line takes each in turn and keeps the last.
+            if (unread.length) { sayFailure(unread[0]); }
+            unread.slice(1).forEach(function (message) { announce(message, 'warning'); });
             renderReminder();
-            if (!results[1].ok && !state.settingsUnreadable) { announce(t('PositionsUnavailable'), 'warning'); }
             renderPool(results[1].ok ? unwrapList(results[1].body) : []);
             state.switches = results[2].ok ? unwrapList(results[2].body) : [];
-            if (!results[3].ok && !state.switchesUnreadable) { announce(t('LegalEntitiesUnavailable'), 'warning'); }
             state.entities = results[3].ok ? unwrapList(results[3].body) : [];
             renderSwitches();
             return state;
