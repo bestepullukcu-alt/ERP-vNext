@@ -5,6 +5,7 @@ using Diten.Platform.Application.Features.TimeEntry.Services;
 using Diten.Platform.Domain.Enums.TimeEntry;
 using Diten.Platform.Domain.Repositories;
 using MediatR;
+using Microsoft.Extensions.Logging;
 
 namespace Diten.Platform.Application.Features.TimeEntry.Handlers.CommandHandlers;
 
@@ -16,11 +17,13 @@ public sealed class StopTimerHandler : IRequestHandler<StopTimerCommand, Respons
     private readonly ITimerSegmentRepository _segments;
     private readonly ICurrentUserContext _currentUser;
     private readonly TimeProvider _clock;
+    private readonly ILogger<StopTimerHandler> _logger;
 
     public StopTimerHandler(
         ITimerService timer, ITimerReadModel read, ITimerSegmentRepository segments, ICurrentUserContext currentUser,
-        TimeProvider clock)
+        TimeProvider clock, ILogger<StopTimerHandler> logger)
     {
+        _logger = logger;
         _timer = timer;
         _read = read;
         _segments = segments;
@@ -46,7 +49,19 @@ public sealed class StopTimerHandler : IRequestHandler<StopTimerCommand, Respons
                 "No timer is running.", 409, TimeEntryReasonCodes.TimerNotRunning, request.CorrelationId);
         }
 
-        return Response<TimerMutationDto>.Success(
-            new TimerMutationDto(await _read.ReadAsync(userId, ct), running.Id), correlationId: request.CorrelationId);
+        TimerDto timer;
+        try
+        {
+            timer = await _read.ReadAsync(userId, ct);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            // DL-11 — the segment IS closed; a read that fails after it must not answer as if it were not. "Enabled,
+            // nothing running": never "switched off" for something that was not read. The segment id only — no user id.
+            _logger.LogWarning("time-entry.timer.stop.read_failed SegmentId={SegmentId}", running.Id);
+            timer = new TimerDto(true, null, null, []);
+        }
+
+        return Response<TimerMutationDto>.Success(new TimerMutationDto(timer, running.Id), correlationId: request.CorrelationId);
     }
 }

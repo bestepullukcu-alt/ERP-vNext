@@ -3,11 +3,11 @@
 (function () {
     const payload = document.getElementById('employeemaster-l10n');
     const requiredKeys = [
-        'Actions', 'Apply', 'ColumnVisibility', 'DependencyError', 'EmptyState',
-        'ErrorOccurred', 'Filter', 'FilteredEmptyState', 'ForbiddenState',
-        'Loading', 'NoViewPermission', 'Reset', 'SaveView', 'Search',
-        'ShowAll', 'Status', 'Unknown', 'ViewDetails'
+        'Actions', 'Apply', 'ColumnVisibility', 'EmptyState', 'ErrorForbidden', 'ErrorServer', 'ErrorUnavailable', 'Filter',
+        'FilteredEmptyState', 'LoadingState', 'NumberOnApproval', 'Reset', 'SaveView', 'Search', 'ShowAll', 'UnnamedDraft',
+        'ViewProfile', 'ViewRequest'
     ];
+
 
     const logMissingKeys = (dictionary) => {
         requiredKeys.forEach((key) => {

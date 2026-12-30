@@ -957,6 +957,7 @@
   <data name="Nav.Page.TIMEATTENDANCELEAVE" xml:space="preserve"><value>الوقت والحضور والإجازات</value></data>
   <data name="Nav.Page.WORKFORCEPLANNING" xml:space="preserve"><value>تخطيط القوى العاملة</value></data>
   <data name="Nav.Page.EMPLOYEEMASTER" xml:space="preserve"><value>البيانات الرئيسية للموظفين</value></data>
+  <data name="Nav.Page.EMPLOYEEFORM" xml:space="preserve"><value>نموذج التعيين</value></data>
   <data name="Nav.Page.ASSOCIATIONMEMBERSHIPS" xml:space="preserve"><value>عضويات الجمعيات</value></data>
   <data name="Nav.Page.ASSOCIATIONOPERATIONS" xml:space="preserve"><value>عمليات الجمعيات</value></data>
   <data name="Nav.Page.CANDIDATECAREERPASSPORT" xml:space="preserve"><value>جواز المسار المهني للمرشح</value></data>

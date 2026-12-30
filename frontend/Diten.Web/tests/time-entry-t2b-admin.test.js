@@ -245,12 +245,13 @@ describe("settings — the timer switch needs its reason to go ON", () => {
   const LE_CH = "11111111-0000-0000-0000-00000000c0c0";
   const LE_TR = "22222222-0000-0000-0000-00000000f00d";
 
-  async function bootSettings(extra = []) {
+  async function bootSettings(extra = [], words = {}) {
     loadCore();
     document.body.innerHTML = `<div id="timeEntrySettings"><div id="tsNotice"></div>
-      <select id="tsPoolPosition"><option value="">none</option></select><button id="tsSavePool"></button>
+      <div class="diten-field"><i class="bx bx-group diten-field-icon" aria-hidden="true"></i>
+        <select id="tsPoolPosition"><option value="">none</option></select></div><button id="tsSavePool"></button>
       <p id="tsLoading"></p><div id="tsSwitches"></div></div>
-      <script id="timesettings-l10n" type="application/json">{}</script>`;
+      <script id="timesettings-l10n" type="application/json">${JSON.stringify(words)}</script>`;
     window.showToast = vi.fn();
     window.showConfirm = vi.fn((_t, yes) => yes());
     window.__timeSettingsNoAutoInit = true;
@@ -308,6 +309,43 @@ describe("settings — the timer switch needs its reason to go ON", () => {
     expect(calls.some((c) => c.method === "PUT")).toBe(false);
   });
 
+  it.each([
+    ["the pool", () => window.TimeEntrySettings.savePool(), "/TimeEntry/api/settings", "ErrGeneric"],
+    ["the timer switch", () => window.TimeEntrySettings.switchOn(
+      window.TimeEntrySettings.rows().find((row) => row.legalEntityId === LE_CH), "basis"),
+      `/TimeEntry/api/settings/legal-entities/${LE_CH}`, "ErrGeneric"]
+  ])("a refused save of %s is said on the notice line and as a toast", async (_name, save, url, words) => {
+    await bootSettings([["PUT", url, () => refused(500, null)]]);
+    await save();
+    await flush();
+    expect(document.getElementById("tsNotice").textContent).toBe(words);
+    expect(window.showToast).toHaveBeenCalledWith(words, "error");
+  });
+
+  const DOWN = () => refused(503, null);
+  // Anchored: the harness matches a path by its start, and the switch list starts with this one.
+  const SETTINGS = ["GET", /\/TimeEntry\/api\/settings$/, DOWN];
+  const SWITCHES = ["GET", "/TimeEntry/api/settings/legal-entities", DOWN];
+  const POSITIONS = ["GET", "/TimeEntry/Settings/lookup/positions", DOWN];
+  const ENTITIES = ["GET", "/TimeEntry/Settings/lookup/legal-entities", DOWN];
+
+  it.each([
+    ["the settings", [SETTINGS], "SettingsUnavailable", "SettingsUnavailable"],
+    ["the positions", [POSITIONS], "PositionsUnavailable", "PositionsUnavailable"],
+    ["the company list", [ENTITIES], "LegalEntitiesUnavailable", "LegalEntitiesUnavailable"],
+    ["the positions and the company list", [POSITIONS, ENTITIES], "PositionsUnavailable", "LegalEntitiesUnavailable"],
+    ["everything", [SETTINGS, SWITCHES, POSITIONS, ENTITIES], "SettingsUnavailable", "SettingsUnavailable"]
+  ])("when %s cannot be read there is one toast and the notice line says so", async (_name, routes, toast, line) => {
+    await bootSettings(routes);
+    expect(window.showToast.mock.calls).toEqual([[toast, "error"]]);
+    expect(document.getElementById("tsNotice").textContent).toBe(line);
+  });
+
+  it("a page that reads everything raises no toast", async () => {
+    await bootSettings();
+    expect(window.showToast).not.toHaveBeenCalled();
+  });
+
   it("switch rows that could not be read show no OFF badge and no switch button", async () => {
     await bootSettings([["GET", "/TimeEntry/api/settings/legal-entities", () => refused(503)]]);
     expect(document.querySelectorAll("#tsSwitches tr.time-entry-switch-row")).toHaveLength(0);
@@ -317,6 +355,416 @@ describe("settings — the timer switch needs its reason to go ON", () => {
 
   it("the Swiss warning is on the page", () => {
     expect(readSource("Views/TimeEntry/Settings/Index.cshtml")).toContain('id="tsSwissWarning">@Localizer["SwissWarning"]');
+  });
+
+  // DL-11 — the company's time zone (CZ-6, and the page part of CZ-3).
+  describe("each company's time zone", () => {
+    const CHANGER = "99999999-0000-0000-0000-00000000cafe";
+    const WORDS = { TimeZoneChangedOn: "Changed on {0}", TimeZoneTenant: "Organisation time" };
+    const LIST = "/TimeEntry/api/settings/legal-entities";
+    const zoneUrl = (legalEntity) => `${LIST}/${legalEntity}/time-zone`;
+    // A row the time zone created: the timer switch was never used (changedAtUtc is null).
+    const stored = (extra = {}) => Object.assign({
+      legalEntityId: LE_TR, timerEnabled: false, changedAtUtc: null, changedByUserId: CHANGER, reason: null, version: 4,
+      timeZoneId: "Europe/Istanbul", timeZoneChangedAtUtc: "2026-09-15T08:30:00Z", timeZoneChangedByUserId: CHANGER
+    }, extra);
+    const list = (row = stored()) => ["GET", LIST, () => ok([row])];
+    // The server's version rule: a write on an older version is refused.
+    const serverRow = (legalEntity, version) => {
+      let current = version;
+      return ["PUT", zoneUrl(legalEntity), (body) => {
+        if (body.expectedVersion !== current) { return refused(409, "TIMER_SWITCH_CONCURRENCY_CONFLICT"); }
+        current += 1;
+        return ok(stored({
+          legalEntityId: legalEntity, version: current, timeZoneId: body.timeZoneId, timeZoneChangedAtUtc: "2027-03-20T12:00:00Z"
+        }));
+      }];
+    };
+    const tr = (legalEntity) => document.querySelector(`#tsSwitches tr.time-entry-switch-row[data-legal-entity="${legalEntity}"]`);
+    const zoneName = (legalEntity) => tr(legalEntity).querySelector(".time-entry-zone-name").textContent;
+    const zoneDate = (legalEntity) => tr(legalEntity).querySelector(".time-entry-zone-changed");
+    const openZone = (legalEntity) => tr(legalEntity).querySelector('button[data-zone="change"]').click();
+    const picker = () => document.querySelector("#tsSwitches .time-entry-zone-form select");
+    const choose = async (zone) => {
+      picker().value = zone;
+      document.getElementById("tsZoneSave").click();
+      await flush();
+    };
+    const puts = (calls) => calls.filter((c) => c.method === "PUT");
+
+    it("shows the stored zone with the date it last changed, else the organisation's time and no date", async () => {
+      await bootSettings([list()], WORDS);
+      expect(zoneName(LE_TR)).toBe("Europe/Istanbul");
+      expect(zoneDate(LE_TR).textContent.startsWith("Changed on ")).toBe(true);
+      expect(zoneDate(LE_TR).textContent).toContain("2026");
+      expect(zoneName(LE_CH)).toBe("Organisation time");
+      expect(zoneDate(LE_CH)).toBeNull();
+      const heads = Array.from(document.querySelectorAll("#tsSwitches thead th")).map((th) => th.textContent);
+      expect(heads).toEqual(["ColLegalEntity", "ColTimer", "ColChanged", "ColReason", "ColTimeZone", ""]);
+    });
+
+    it("a row the time zone created says 'never' for the timer switch, not a date", async () => {
+      await bootSettings([list()], WORDS);
+      expect(tr(LE_TR).children[2].textContent).toBe("NeverChanged");
+    });
+
+    it("who changed it is nowhere on the page: not as text, not in an attribute, before or after a save", async () => {
+      await bootSettings([list(), serverRow(LE_TR, 4)], WORDS);
+      const drawn = () => document.getElementById("tsSwitches").outerHTML;
+      expect(drawn()).not.toContain(CHANGER);
+      openZone(LE_TR);
+      expect(drawn()).not.toContain(CHANGER);
+      await choose("Europe/Madrid");
+      expect(zoneName(LE_TR)).toBe("Europe/Madrid");
+      expect(drawn()).not.toContain(CHANGER);
+    });
+
+    it("a save replaces the row from the answer, so the next one carries the new version and nothing is read again", async () => {
+      const calls = await bootSettings([list(), serverRow(LE_TR, 4)], WORDS);
+      openZone(LE_TR);
+      expect(picker().value).toBe("Europe/Istanbul");
+      expect(picker().options.length).toBeGreaterThan(300); // the browser's own list of zones
+      await choose("Europe/Madrid");
+
+      expect(puts(calls)[0].url).toBe(zoneUrl(LE_TR));
+      expect(puts(calls)[0].body).toStrictEqual({ expectedVersion: 4, timeZoneId: "Europe/Madrid" });
+      expect(zoneName(LE_TR)).toBe("Europe/Madrid");
+      expect(zoneDate(LE_TR).textContent).toContain("2027");
+      expect(picker()).toBeNull();
+
+      openZone(LE_TR);
+      await choose("Europe/London");
+      expect(puts(calls)[1].body).toStrictEqual({ expectedVersion: 5, timeZoneId: "Europe/London" });
+      expect(zoneName(LE_TR)).toBe("Europe/London");
+      expect(document.getElementById("tsNotice").textContent).toBe("TimeZoneSaved");
+      expect(calls.filter((c) => c.method === "GET" && c.url === LIST)).toHaveLength(1);
+    });
+
+    it("'use organisation time' names timeZoneId in the body, as null", async () => {
+      const calls = await bootSettings([list(), serverRow(LE_TR, 4)], WORDS);
+      openZone(LE_TR);
+      document.getElementById("tsZoneRemove").click();
+      await flush();
+      expect(puts(calls)).toHaveLength(1);
+      expect(puts(calls)[0].url).toBe(zoneUrl(LE_TR));
+      expect(puts(calls)[0].body).toStrictEqual({ expectedVersion: 4, timeZoneId: null });
+      expect(zoneName(LE_TR)).toBe("Organisation time");
+    });
+
+    it("a company with no row writes version 0; saving without a choice sends nothing", async () => {
+      const calls = await bootSettings([list(), serverRow(LE_CH, 0)], WORDS);
+      openZone(LE_CH);
+      expect(picker().value).toBe("");
+      expect(document.getElementById("tsZoneRemove")).toBeNull();
+      expect(document.querySelector("#tsSwitches .time-entry-zone-form td").colSpan).toBe(6);
+      await choose("");
+      expect(puts(calls)).toHaveLength(0);
+      expect(document.getElementById("tsZoneError").hidden).toBe(false);
+      await choose("Europe/Zurich");
+      expect(puts(calls)[0].body).toStrictEqual({ expectedVersion: 0, timeZoneId: "Europe/Zurich" });
+
+      tr(LE_CH).querySelector('button[data-switch="on"]').click();
+      expect(document.querySelector("#tsSwitches .time-entry-switch-form td").colSpan).toBe(6);
+    });
+
+    it.each([
+      [400, "TIME_ZONE_INVALID", "ErrTimeZoneInvalid"],
+      [409, "TIMER_SWITCH_CONCURRENCY_CONFLICT", "ErrTimerSwitchConcurrencyConflict"]
+    ])("a %i %s is said and the row stays as it was", async (status, code, key) => {
+      await bootSettings([list(), ["PUT", zoneUrl(LE_TR), () => refused(status, code)]], WORDS);
+      openZone(LE_TR);
+      await choose("Europe/Madrid");
+      expect(document.getElementById("tsNotice").textContent).toBe(key);
+      expect(zoneName(LE_TR)).toBe("Europe/Istanbul");
+    });
+
+    const formButtons = () => Array.from(document.querySelectorAll("#tsSwitches .time-entry-zone-form button"));
+    const PAIRS = [["Asia/Kolkata", "Asia/Calcutta"], ["Asia/Ho_Chi_Minh", "Asia/Saigon"], ["Asia/Kathmandu", "Asia/Katmandu"],
+      ["Asia/Yangon", "Asia/Rangoon"], ["Europe/Kyiv", "Europe/Kiev"]];
+    const offered = () => Array.from(picker().options).slice(1);
+    const values = () => offered().map((option) => option.value);
+    const texts = () => offered().map((option) => option.textContent);
+    const selected = () => picker().options[picker().selectedIndex].textContent;
+    const saveUnchanged = async () => {
+      document.getElementById("tsZoneSave").click();
+      await flush();
+    };
+
+    it("offers UTC and each renamed zone once, under both names, with the newer one as its value, in order", async () => {
+      await bootSettings([list()], WORDS);
+      openZone(LE_TR);
+      expect(values()).toContain("UTC");
+      const said = (name) => name.replace(/_/g, " "); // the words; the values keep the stored name
+      PAIRS.forEach(([newer, older]) => {
+        expect(values(), newer).toContain(newer);
+        expect(values(), older).not.toContain(older);
+        expect(texts().filter((text) => text.includes(said(newer)) || text.includes(said(older))), newer)
+          .toEqual([`${said(newer)} (${said(older)})`]);
+      });
+      expect(new Set(values()).size).toBe(values().length);
+      expect(texts()).toEqual(texts().slice().sort());
+    });
+
+    it("without the browser's list the picker still offers UTC, the renamed zones and the stored one", async () => {
+      const own = Intl.supportedValuesOf;
+      Intl.supportedValuesOf = undefined;
+      try {
+        await bootSettings([list()], WORDS);
+        openZone(LE_TR);
+        expect(values().slice().sort()).toEqual(["UTC", "Europe/Istanbul"].concat(PAIRS.map((pair) => pair[0])).sort());
+        expect(picker().value).toBe("Europe/Istanbul");
+      } finally {
+        Intl.supportedValuesOf = own;
+      }
+    });
+
+    it("a stored older name stays selected under both names and is sent back as it is", async () => {
+      const calls = await bootSettings([list(stored({ timeZoneId: "Europe/Kiev" })), serverRow(LE_TR, 4)], WORDS);
+      openZone(LE_TR);
+      expect(picker().value).toBe("Europe/Kiev");
+      expect(selected()).toBe("Europe/Kyiv (Europe/Kiev)");
+      expect(values()).not.toContain("Europe/Kyiv");
+      await saveUnchanged();
+      expect(puts(calls)[0].body).toStrictEqual({ expectedVersion: 4, timeZoneId: "Europe/Kiev" });
+    });
+
+    it("a stored name the list does not have is shown, selected and sent back as it is", async () => {
+      const calls = await bootSettings([list(stored({ timeZoneId: "US/Pacific" })), serverRow(LE_TR, 4)], WORDS);
+      openZone(LE_TR);
+      expect(picker().value).toBe("US/Pacific");
+      expect(selected()).toBe("US/Pacific");
+      await saveUnchanged();
+      expect(puts(calls)[0].body).toStrictEqual({ expectedVersion: 4, timeZoneId: "US/Pacific" });
+    });
+
+    it("the form's buttons are off while a save is on its way, and on again when it is refused", async () => {
+      let answer;
+      const waiting = new Promise((resolve) => { answer = resolve; });
+      const calls = await bootSettings([list(), ["PUT", zoneUrl(LE_TR), () => waiting]], WORDS);
+      openZone(LE_TR);
+      await choose("Europe/Madrid");
+      expect(formButtons().map((button) => button.disabled)).toEqual([true, true, true]);
+      document.getElementById("tsZoneSave").click();
+      expect(puts(calls)).toHaveLength(1);
+      openZone(LE_TR); // drawn again while the answer is still out
+      expect(formButtons().map((button) => button.disabled)).toEqual([true, true, true]);
+
+      answer(refused(409, "TIMER_SWITCH_CONCURRENCY_CONFLICT"));
+      await flush();
+      expect(formButtons().map((button) => button.disabled)).toEqual([false, false, false]);
+    });
+
+    it("focus goes to the picker when the form opens, and back to that row's Change button when it closes or saves", async () => {
+      await bootSettings([list(), serverRow(LE_TR, 4)], WORDS);
+      const change = () => tr(LE_TR).querySelector('button[data-zone="change"]');
+      openZone(LE_TR);
+      expect(document.activeElement).toBe(picker());
+      formButtons().find((button) => button.textContent === "Cancel").click();
+      expect(document.activeElement).toBe(change());
+      openZone(LE_TR);
+      await choose("Europe/Madrid");
+      expect(document.activeElement).toBe(change());
+    });
+
+    // Company A's save is still out while the form of company B is open.
+    const openSecondWhileFirstIsSaved = async () => {
+      let answer;
+      const waiting = new Promise((resolve) => { answer = resolve; });
+      const calls = await bootSettings([list(), ["PUT", zoneUrl(LE_CH), () => waiting], serverRow(LE_TR, 4)], WORDS);
+      openZone(LE_CH);
+      await choose("Europe/Zurich");
+      openZone(LE_TR);
+      const arrive = async () => {
+        answer(ok(stored({ legalEntityId: LE_CH, version: 1, timeZoneId: "Europe/Zurich" })));
+        await flush();
+      };
+      return { calls, arrive };
+    };
+
+    it("an answer that draws the table again keeps the zone being chosen in the open form, and the keyboard in it", async () => {
+      const { calls, arrive } = await openSecondWhileFirstIsSaved();
+      picker().value = "Europe/Madrid";
+      picker().focus();
+      await arrive();
+      expect(zoneName(LE_CH)).toBe("Europe/Zurich");
+      expect(picker().value).toBe("Europe/Madrid");
+      expect(document.activeElement).toBe(picker());
+      await saveUnchanged();
+      expect(puts(calls)[1].body).toStrictEqual({ expectedVersion: 4, timeZoneId: "Europe/Madrid" });
+    });
+
+    it("a redraw closes an open search list and gives the keyboard back to the form", async () => {
+      const asked = [];
+      window.jQuery = Object.assign(vi.fn((node) => ({ select2: (what) => asked.push([node, what]) })), { fn: { select2: () => {} } });
+      try {
+        const { arrive } = await openSecondWhileFirstIsSaved();
+        const before = picker();
+        before.insertAdjacentHTML("afterend", '<span class="select2-container select2-container--open"></span>');
+        before.blur();
+        await arrive();
+        expect(asked.filter(([node, what]) => node === before && what === "close")).toHaveLength(1);
+        expect(document.activeElement).toBe(picker());
+      } finally {
+        delete window.jQuery;
+      }
+    });
+
+    it("an answer that breaks off half way turns the buttons back on and says the general error", async () => {
+      const broken = { status: 200, body: { toJSON() { throw new TypeError("the connection broke off"); } } };
+      await bootSettings([list(), ["PUT", zoneUrl(LE_TR), () => broken]], WORDS);
+      openZone(LE_TR);
+      await choose("Europe/Madrid");
+      expect(formButtons().map((button) => button.disabled)).toEqual([false, false, false]);
+      expect(document.getElementById("tsNotice").textContent).toBe("ErrGeneric");
+      expect(window.showToast).toHaveBeenCalledWith("ErrGeneric", "error");
+      expect(zoneName(LE_TR)).toBe("Europe/Istanbul");
+    });
+
+    it("a refused zone save is said on the notice line, as a toast and on the form's own alert line", async () => {
+      await bootSettings([list(), ["PUT", zoneUrl(LE_TR), () => refused(409, "TIMER_SWITCH_CONCURRENCY_CONFLICT")]], WORDS);
+      openZone(LE_TR);
+      const line = document.getElementById("tsZoneError");
+      expect(line.getAttribute("role")).toBe("alert");
+      expect(line.hidden).toBe(true);
+      await choose("Europe/Madrid");
+      expect(window.showToast).toHaveBeenCalledWith("ErrTimerSwitchConcurrencyConflict", "error");
+      expect(document.getElementById("tsNotice").textContent).toBe("ErrTimerSwitchConcurrencyConflict");
+      expect(line.textContent).toBe("ErrTimerSwitchConcurrencyConflict");
+      expect(line.hidden).toBe(false);
+    });
+
+    // A stand-in for select2: it draws the box select2 draws, after the control, and remembers what it was asked.
+    function fakeSelect2() {
+      const asked = [];
+      const draw = (node, what) => {
+        asked.push([node, what]);
+        if (typeof what === "string") { return; }
+        const next = node.nextElementSibling;
+        if (next && next.classList.contains("select2-container")) { next.remove(); }
+        node.insertAdjacentHTML("afterend", `<span class="select2-container"><span class="select2-selection"
+          aria-labelledby="select2-${node.id}-container"></span></span>`);
+      };
+      window.jQuery = Object.assign(vi.fn((node) => ({ select2: (what) => draw(node, what) })), { fn: { select2: draw } });
+      return {
+        options: (node) => asked.filter(([asker, what]) => asker === node && typeof what !== "string").pop()[1],
+        opened: (node) => asked.filter(([asker, what]) => asker === node && what === "open").length
+      };
+    }
+
+    it("both pickers say 'nothing found' with the shared words", async () => {
+      const select2 = fakeSelect2();
+      try {
+        await bootSettings([list()], Object.assign({ DtZeroRecords: "Kayıt bulunamadı" }, WORDS));
+        openZone(LE_TR);
+        [document.getElementById("tsPoolPosition"), picker()].forEach((node) => {
+          expect(select2.options(node).language.noResults(), node.id).toBe("Kayıt bulunamadı");
+        });
+        expect(readSource("Views/TimeEntry/Settings/_IndexL10n.cshtml"))
+          .toContain('["DtZeroRecords"] = SharedLocalizer["DtZeroRecords"].Value');
+      } finally {
+        delete window.jQuery;
+      }
+    });
+
+    it("a choice reads without underscores, keeps its IANA value and is found either way", async () => {
+      const select2 = fakeSelect2();
+      try {
+        await bootSettings([list()], WORDS);
+        openZone(LE_TR);
+        const texts = new Map(Array.from(picker().options, (option) => [option.value, option.textContent]));
+        expect(texts.get("America/New_York")).toBe("America/New York");
+        expect(texts.get("Asia/Ho_Chi_Minh")).toBe("Asia/Ho Chi Minh (Asia/Saigon)");
+        const match = select2.options(picker()).matcher;
+        const found = (term, text) => Boolean(match({ term }, { text }));
+        expect(["new york", "New_York", "NEW_Y", " ", ""].map((term) => found(term, "America/New York")))
+          .toEqual([true, true, true, true, true]);
+        expect(["istanbul", "Istanbul", "\u0130stanbul", "\u0131stanbul", "\u0130STANBUL"]
+          .map((term) => found(term, "Europe/Istanbul"))).toEqual([true, true, true, true, true]);
+        expect(found("Madrid", "America/New York")).toBe(false);
+        expect(picker().querySelector('option[value="America/New_York"]')).not.toBeNull();
+      } finally {
+        delete window.jQuery;
+      }
+    });
+
+    it("each Change button and each picker is named for what it changes", async () => {
+      fakeSelect2();
+      try {
+        await bootSettings([list()], Object.assign({ TimeZoneChange: "Change", ColTimeZone: "Time zone" }, WORDS));
+        expect(tr(LE_TR).querySelector('button[data-zone="change"]').getAttribute("aria-label"))
+          .toBe("Change, Time zone, Diten A.Ş.");
+        expect(tr(LE_CH).querySelector('button[data-zone="change"]').getAttribute("aria-label"))
+          .toBe("Change, Time zone, Diten AG");
+        openZone(LE_TR);
+        const id = picker().id;
+        expect(document.getElementById(`${id}Label`).getAttribute("for")).toBe(id);
+        expect(picker().nextElementSibling.querySelector(".select2-selection").getAttribute("aria-labelledby"))
+          .toBe(`${id}Label select2-${id}-container`);
+        expect(document.getElementById("tsPoolPosition").nextElementSibling.querySelector(".select2-selection")
+          .getAttribute("aria-labelledby")).toBe("tsPoolPositionLabel select2-tsPoolPosition-container");
+        const view = readSource("Views/TimeEntry/Settings/Index.cshtml");
+        expect(view).toMatch(/<label for="tsPoolPosition" class="form-label" id="tsPoolPositionLabel">/);
+      } finally {
+        delete window.jQuery;
+      }
+    });
+
+    it("both pickers sit in the shared field with an icon that opens them", async () => {
+      const select2 = fakeSelect2();
+      try {
+        await bootSettings([list()], WORDS);
+        openZone(LE_TR);
+        const icon = picker().previousElementSibling;
+        expect(picker().parentElement.className).toBe("diten-field");
+        expect(icon.className).toBe("bx bx-time-five diten-field-icon");
+        expect(icon.getAttribute("aria-hidden")).toBe("true");
+        icon.click();
+        expect(select2.opened(picker())).toBe(1);
+        const pool = document.getElementById("tsPoolPosition");
+        pool.previousElementSibling.click();
+        expect(select2.opened(pool)).toBe(1);
+        expect(readSource("Views/TimeEntry/Settings/Index.cshtml")).toMatch(
+          /<div class="diten-field">\s*<i class="bx bx-group diten-field-icon" aria-hidden="true"><\/i>\s*<select id="tsPoolPosition"/);
+      } finally {
+        delete window.jQuery;
+      }
+    });
+
+    it("the picker is made searchable", async () => {
+      const searchable = vi.fn();
+      window.jQuery = Object.assign(vi.fn((node) => ({ select2: (options) => searchable(node, options) })), { fn: { select2: searchable } });
+      try {
+        await bootSettings([list()], WORDS);
+        openZone(LE_TR);
+        expect(searchable).toHaveBeenCalledWith(picker(), expect.objectContaining({ width: "100%" }));
+      } finally {
+        delete window.jQuery;
+      }
+    });
+  });
+});
+
+describe("settings — the time zone words are in all seven languages", () => {
+  const LANGUAGES = ["en", "tr", "fr", "es", "zh", "ar", "ru"];
+  const KEYS = ["ColTimeZone", "TimeZoneChange", "TimeZoneTenant", "TimeZonePick", "TimeZoneRemove", "TimeZoneSave",
+    "TimeZoneSaved", "TimeZoneChangedOn"];
+  const value = (language, key) => {
+    const xml = readSource(`Resources/Views/TimeEntry/Settings/SettingsIndex.${language}.resx`);
+    const match = new RegExp(`<data name="${key}"[^>]*>\\s*<value>([\\s\\S]*?)</value>`).exec(xml);
+    return match ? match[1].trim() : "";
+  };
+  const placeholders = (text) => (text.match(/\{\d+\}/g) || []).sort().join();
+
+  it.each(KEYS)("%s is filled, translated, bridged to the page and keeps its placeholders", (key) => {
+    const english = value("en", key);
+    expect(english, "en").not.toBe("");
+    LANGUAGES.slice(1).forEach((language) => {
+      const text = value(language, key);
+      expect(text, language).not.toBe("");
+      expect(text, language).not.toBe(english);
+      expect(placeholders(text), language).toBe(placeholders(english));
+    });
+    expect(readSource("Views/TimeEntry/Settings/_IndexL10n.cshtml")).toContain(`["${key}"] = Localizer["${key}"].Value`);
   });
 });
 

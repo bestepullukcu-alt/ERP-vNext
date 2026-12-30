@@ -107,6 +107,13 @@ public sealed class TimerDraftWriter : ITimerDraftWriter
         for (var attempt = 0; attempt < MaxAttempts; attempt++)
         {
             var context = await _reader.LoadAsync(userId, WeekCalendar.MondayOf(localDate), ct);
+            if (context.LocalDayUnreadable)
+            {
+                // DL-11 — NOT "week not writable": that answer makes the close clear the segment instants. The close
+                // logs this and keeps them; the next save of the week writes the row.
+                throw new InvalidOperationException("The local date cannot be determined; the timer draft was not recomputed.");
+            }
+
             if (TimesheetRules.WriteRefusal(context) is not null)
             {
                 // Submitted / approved / outside the window: the segments stay and are reported, no row is written.

@@ -21,7 +21,11 @@ public sealed class ExceptionHandlingBehavior<TRequest, TResponse> : IPipelineBe
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Unhandled HCM request exception for {RequestName}", typeof(TRequest).Name);
+            // Only the type name: the text of an error can repeat what a person entered.
+            _logger.LogError(
+                "Unhandled HCM request exception for {RequestName}. ErrorType={ErrorType}",
+                typeof(TRequest).Name,
+                ex.GetType().FullName);
             throw;
         }
     }

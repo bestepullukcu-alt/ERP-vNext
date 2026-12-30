@@ -84,6 +84,7 @@
   <data name="ActionVerb_Publish" xml:space="preserve"><value>发布</value></data>
   <data name="ActionVerb_Submit" xml:space="preserve"><value>提交</value></data>
   <data name="ActionVerb_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="ActionVerb_CancelAnyDraft" xml:space="preserve"><value>取消任意草稿</value></data>
   <data name="ActionVerb_Validate" xml:space="preserve"><value>验证</value></data>
   <data name="ActionVerb_Run" xml:space="preserve"><value>运行</value></data>
   <data name="ActionVerb_Execute" xml:space="preserve"><value>执行</value></data>
@@ -130,6 +131,7 @@
   <data name="ActionVerb_Invalidate" xml:space="preserve"><value>作废</value></data>
   <data name="ActionVerb_Investigate" xml:space="preserve"><value>调查</value></data>
   <data name="ActionVerb_Link" xml:space="preserve"><value>关联</value></data>
+  <data name="ActionVerb_LinkAccount" xml:space="preserve"><value>关联账户</value></data>
   <data name="ActionVerb_Lookup" xml:space="preserve"><value>查询</value></data>
   <data name="ActionVerb_LookupValidation" xml:space="preserve"><value>校验引用</value></data>
   <data name="ActionVerb_Migrate" xml:space="preserve"><value>迁移</value></data>

@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text;
 using System.Text.Json;
+using Diten.HcmService.Application.Common;
 using Diten.HcmService.Infrastructure.ReferenceValidation;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
@@ -18,6 +19,7 @@ public sealed class GatewayReferenceValidationClientTests
         {
             Content = JsonContent(new
             {
+                isSuccessful = true,
                 data = new
                 {
                     results = new[]
@@ -79,7 +81,26 @@ public sealed class GatewayReferenceValidationClientTests
         Assert.Equal(expectedReasonCode, result.ReasonCode);
     }
 
-    private static GatewayReferenceValidationClient CreateClient(RecordingHandler handler)
+    /// <summary>AC-1 — a provider is asked in the name of the verified tenant, whatever the caller sent as a header.</summary>
+    [Theory]
+    [InlineData("02510000-0000-0000-0000-0000000000aa")]
+    [InlineData(null)]
+    public async Task The_provider_gets_the_verified_tenant_and_never_the_header_of_the_caller(string? verified)
+    {
+        var handler = new RecordingHandler(new HttpResponseMessage(HttpStatusCode.NotFound));
+        var tenant = new TenantContext();
+        if (verified is not null)
+        {
+            tenant.SetTenant(Guid.Parse(verified));
+        }
+
+        await CreateClient(handler, tenant).ValidatePersonAsync("02510000-0000-0000-0000-000000000001", CancellationToken.None);
+
+        Assert.Equal(1, handler.SendCount);
+        Assert.Equal(verified is null ? [] : [verified], handler.TenantHeaders);
+    }
+
+    private static GatewayReferenceValidationClient CreateClient(RecordingHandler handler, TenantContext? tenant = null)
     {
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
@@ -96,6 +117,7 @@ public sealed class GatewayReferenceValidationClientTests
             new HttpClient(handler),
             configuration,
             new HttpContextAccessor { HttpContext = httpContext },
+            tenant ?? new TenantContext(),
             NullLogger<GatewayReferenceValidationClient>.Instance);
     }
 
@@ -114,11 +136,13 @@ public sealed class GatewayReferenceValidationClientTests
         public int SendCount { get; private set; }
         public Uri? RequestUri { get; private set; }
         public string? RequestBody { get; private set; }
+        public string[] TenantHeaders { get; private set; } = [];
 
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             SendCount++;
             RequestUri = request.RequestUri;
+            TenantHeaders = request.Headers.TryGetValues("X-Tenant-Id", out var tenants) ? tenants.ToArray() : [];
             RequestBody = request.Content is null
                 ? null
                 : await request.Content.ReadAsStringAsync(cancellationToken);

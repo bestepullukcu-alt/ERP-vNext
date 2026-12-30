@@ -4,66 +4,132 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
-  <data name="CreateEmployeeDraftTitle" xml:space="preserve"><value>Çalışan Taslağı Oluştur</value></data>
-  <data name="WorkCenter" xml:space="preserve"><value>Çalışma Merkezi</value></data>
-  <data name="HcmBreadcrumb" xml:space="preserve"><value>HCM</value></data>
-  <data name="StartDraft" xml:space="preserve"><value>Taslağı Başlat</value></data>
-  <data name="Reload" xml:space="preserve"><value>Yenile</value></data>
-  <data name="PermissionDeniedWorkspace" xml:space="preserve"><value>Yetki reddedildi. Bu oturumda taslak çalışma alanı salt okunurdur.</value></data>
-  <data name="ProfileSection" xml:space="preserve"><value>Profil</value></data>
-  <data name="ProfileDescription" xml:space="preserve"><value>Çalışan taslağı için kimlik ve hassasiyet alanları.</value></data>
-  <data name="DraftOnly" xml:space="preserve"><value>Yalnızca taslak</value></data>
-  <data name="PersonReference" xml:space="preserve"><value>Kişi referansı</value></data>
-  <data name="LegalName" xml:space="preserve"><value>Yasal ad</value></data>
-  <data name="SensitivityLevel" xml:space="preserve"><value>Hassasiyet seviyesi</value></data>
-  <data name="SensitivityStandard" xml:space="preserve"><value>Standart</value></data>
-  <data name="SensitivityRestricted" xml:space="preserve"><value>Kısıtlı</value></data>
-  <data name="GovernmentIdentifierDisabled" xml:space="preserve"><value>Bu kapsamda resmi kimlik yakalama devre dışıdır.</value></data>
-  <data name="EmploymentSection" xml:space="preserve"><value>İstihdam</value></data>
-  <data name="EmploymentDescription" xml:space="preserve"><value>İstihdam sınıflandırması ve referans bağlantıları.</value></data>
+  <data name="FormCreateTitle" xml:space="preserve"><value>Yeni çalışan</value></data>
+  <data name="FormEditTitle" xml:space="preserve"><value>Çalışan taslağını düzenle</value></data>
+  <data name="EmployeesCrumb" xml:space="preserve"><value>Çalışanlar</value></data>
+  <data name="SaveDraft" xml:space="preserve"><value>Taslağı kaydet</value></data>
+  <data name="Leave" xml:space="preserve"><value>Vazgeç</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>Taslağı iptal et</value></data>
+  <data name="CancelDraftTitle" xml:space="preserve"><value>Bu taslak iptal edilsin mi?</value></data>
+  <data name="CancelDraftText" xml:space="preserve"><value>Kayıt geçmişte kalır. İptal edilen taslak düzenlenemez.</value></data>
+  <data name="CancelReason" xml:space="preserve"><value>İptal nedeni</value></data>
+  <data name="CancelReasonInvalid" xml:space="preserve"><value>3 ile 500 karakter arasında bir neden yazın.</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>Taslak kalsın</value></data>
+  <data name="UnsavedChangesTitle" xml:space="preserve"><value>Kaydedilmemiş değişiklikler</value></data>
+  <data name="UnsavedChangesText" xml:space="preserve"><value>Son kayıttan sonra yazdıklarınız kaybolacak.</value></data>
+  <data name="UnsavedChangesConfirm" xml:space="preserve"><value>Değişiklikleri at</value></data>
+  <data name="UnsavedChangesStay" xml:space="preserve"><value>Formda kal</value></data>
+  <data name="StepIdentity" xml:space="preserve"><value>Kimlik ve istihdam</value></data>
+  <data name="StepPlacement" xml:space="preserve"><value>Yerleşim ve sözleşme</value></data>
+  <data name="StepContact" xml:space="preserve"><value>Kişisel iletişim</value></data>
+  <data name="StepReview" xml:space="preserve"><value>Kontrol</value></data>
+  <data name="Next" xml:space="preserve"><value>İleri</value></data>
+  <data name="Previous" xml:space="preserve"><value>Geri</value></data>
+  <data name="Fix" xml:space="preserve"><value>Düzelt</value></data>
+  <data name="LegalEntity" xml:space="preserve"><value>Şirket</value></data>
+  <data name="StartDate" xml:space="preserve"><value>Başlangıç tarihi</value></data>
   <data name="WorkerType" xml:space="preserve"><value>Çalışan türü</value></data>
-  <data name="Select" xml:space="preserve"><value>Seç</value></data>
-  <data name="WorkerTypeEmployee" xml:space="preserve"><value>Çalışan</value></data>
-  <data name="WorkerTypeContingent" xml:space="preserve"><value>Geçici çalışan</value></data>
-  <data name="EmploymentType" xml:space="preserve"><value>İstihdam türü</value></data>
-  <data name="EmploymentTypeFullTime" xml:space="preserve"><value>Tam zamanlı</value></data>
-  <data name="EmploymentTypePartTime" xml:space="preserve"><value>Yarı zamanlı</value></data>
-  <data name="EmploymentTypeFixedTerm" xml:space="preserve"><value>Belirli süreli</value></data>
-  <data name="HireDate" xml:space="preserve"><value>İşe giriş tarihi</value></data>
-  <data name="OrganizationUnitReference" xml:space="preserve"><value>Organizasyon birimi referansı</value></data>
-  <data name="PositionReference" xml:space="preserve"><value>Pozisyon referansı</value></data>
-  <data name="LegalEntityReference" xml:space="preserve"><value>Tüzel kişilik referansı</value></data>
-  <data name="EvidenceOutOfSlice" xml:space="preserve"><value>Kanıt yükleme veya bağlama bu kapsamda değildir.</value></data>
-  <data name="ReferenceReviewSection" xml:space="preserve"><value>Referans İncelemesi</value></data>
-  <data name="ReferenceReviewDescription" xml:space="preserve"><value>Taslağı incelendi olarak işaretlemeden önce bağımlılıkları doğrulayın.</value></data>
-  <data name="ReviewOnly" xml:space="preserve"><value>Yalnızca inceleme</value></data>
-  <data name="SaveDraft" xml:space="preserve"><value>Taslağı Kaydet</value></data>
-  <data name="ValidateReferences" xml:space="preserve"><value>Referansları Doğrula</value></data>
-  <data name="ReviewDraft" xml:space="preserve"><value>Taslağı İncele</value></data>
-  <data name="DraftStatus" xml:space="preserve"><value>Taslak Durumu</value></data>
-  <data name="DraftState" xml:space="preserve"><value>Taslak Durumu</value></data>
-  <data name="Session" xml:space="preserve"><value>Oturum</value></data>
-  <data name="NotStarted" xml:space="preserve"><value>Başlatılmadı</value></data>
-  <data name="Version" xml:space="preserve"><value>Sürüm</value></data>
-  <data name="ETag" xml:space="preserve"><value>ETag</value></data>
-  <data name="SliceBoundary" xml:space="preserve"><value>Kapsam Sınırı</value></data>
-  <data name="SliceBoundaryDescription" xml:space="preserve"><value>Yalnızca inceleme. Gönderme, onay, aktivasyon, kanıt bağlama ve resmi kimlik yakalama bu MOD-0251 kapsamının dışındadır.</value></data>
-  <data name="AuthenticationRequired" xml:space="preserve"><value>Kimlik doğrulama gereklidir.</value></data>
-  <data name="Blocked" xml:space="preserve"><value>Engellendi</value></data>
-  <data name="DependencyUnavailable" xml:space="preserve"><value>Bir bağımlılık kullanılamıyor.</value></data>
-  <data name="DraftChangedReload" xml:space="preserve"><value>Taslak değişti. Taslağı yenileyip tekrar deneyin.</value></data>
-  <data name="DraftNotFound" xml:space="preserve"><value>Taslak veya referans bulunamadı.</value></data>
-  <data name="DraftReloaded" xml:space="preserve"><value>Taslak yenilendi.</value></data>
-  <data name="DraftReviewHasBlockers" xml:space="preserve"><value>Taslak incelemesinde engeller var.</value></data>
-  <data name="DraftReviewed" xml:space="preserve"><value>Taslak incelendi.</value></data>
+  <data name="FirstName" xml:space="preserve"><value>Ad</value></data>
+  <data name="MiddleName" xml:space="preserve"><value>İkinci ad</value></data>
+  <data name="LastName" xml:space="preserve"><value>Soyad</value></data>
+  <data name="DateOfBirth" xml:space="preserve"><value>Doğum tarihi</value></data>
+  <data name="WorkEmail" xml:space="preserve"><value>İş e-postası</value></data>
+  <data name="OrganizationUnit" xml:space="preserve"><value>Birim</value></data>
+  <data name="Position" xml:space="preserve"><value>Pozisyon</value></data>
+  <data name="Manager" xml:space="preserve"><value>Yöneticisi</value></data>
+  <data name="ContractType" xml:space="preserve"><value>Sözleşme türü</value></data>
+  <data name="ContractEndDate" xml:space="preserve"><value>Sözleşme bitişi</value></data>
+  <data name="WorkMode" xml:space="preserve"><value>Çalışma biçimi</value></data>
+  <data name="ProbationEndDate" xml:space="preserve"><value>Deneme süresi bitişi</value></data>
+  <data name="FirstHireDate" xml:space="preserve"><value>İlk işe giriş tarihi</value></data>
+  <data name="PersonalEmail" xml:space="preserve"><value>Kişisel e-posta</value></data>
+  <data name="MobilePhone" xml:space="preserve"><value>Cep telefonu</value></data>
+  <data name="WorkerPermanent" xml:space="preserve"><value>Kadrolu</value></data>
+  <data name="WorkerIntern" xml:space="preserve"><value>Stajyer</value></data>
+  <data name="ContractIndefinite" xml:space="preserve"><value>Süresiz</value></data>
+  <data name="ContractFixedTerm" xml:space="preserve"><value>Belirli süreli</value></data>
+  <data name="WorkFullTime" xml:space="preserve"><value>Tam zamanlı</value></data>
+  <data name="WorkPartTime" xml:space="preserve"><value>Yarı zamanlı</value></data>
+  <data name="DateOfBirthOnRecord" xml:space="preserve"><value>Kayıtta var</value></data>
+  <data name="NameLockedNote" xml:space="preserve"><value>Ad, eşleştirdiğiniz kişiden gelir ve burada değiştirilemez.</value></data>
+  <data name="PermissionRequired" xml:space="preserve"><value>{0} izni gerekli.</value></data>
+  <data name="NeedsCompany" xml:space="preserve"><value>Önce şirket seçin</value></data>
+  <data name="NeedsUnit" xml:space="preserve"><value>Önce birim seçin</value></data>
+  <data name="NeedsStart" xml:space="preserve"><value>Önce başlangıç tarihini girin</value></data>
+  <data name="SelectionRemoved" xml:space="preserve"><value>Seçilen değer artık uygun değil ve kaldırıldı: {0}.</value></data>
+  <data name="AssignedToSameEmail" xml:space="preserve"><value>bu iş e-postasına atanmış</value></data>
+  <data name="NoManager" xml:space="preserve"><value>Yöneticisi yok</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>Okunamadı</value></data>
+  <data name="LegalEntitySearching" xml:space="preserve"><value>Aranıyor…</value></data>
+  <data name="LegalEntityNoMatches" xml:space="preserve"><value>Eşleşen şirket yok</value></data>
+  <data name="NotEntered" xml:space="preserve"><value>Girilmedi</value></data>
+  <data name="SummaryTitle" xml:space="preserve"><value>Girilenler</value></data>
+  <data name="MissingTitle" xml:space="preserve"><value>Eksik zorunlu alanlar</value></data>
+  <data name="ErrorsTitle" xml:space="preserve"><value>Düzeltilmesi gerekenler</value></data>
+  <data name="ReviewReady" xml:space="preserve"><value>Hazır</value></data>
+  <data name="ReviewNotReady" xml:space="preserve"><value>Hazır değil</value></data>
+  <data name="Reason_notBeforeToday" xml:space="preserve"><value>Bugünden önce olmalı.</value></data>
+  <data name="Reason_beforeStart" xml:space="preserve"><value>Başlangıç tarihinden önce olamaz.</value></data>
+  <data name="Reason_beforeToday" xml:space="preserve"><value>Bugünden önce olamaz.</value></data>
+  <data name="Reason_afterStart" xml:space="preserve"><value>Başlangıç tarihinden sonra olamaz.</value></data>
+  <data name="Reason_mustBeEmpty" xml:space="preserve"><value>Bu sözleşme türünde boş olmalı.</value></data>
+  <data name="Reason_notReferenceable" xml:space="preserve"><value>Kullanılamaz.</value></data>
+  <data name="Reason_notOpen" xml:space="preserve"><value>Açık değil.</value></data>
+  <data name="Reason_occupied" xml:space="preserve"><value>Dolu.</value></data>
+  <data name="DependenciesTitle" xml:space="preserve"><value>Denetlenemeyenler</value></data>
+  <data name="Dependency_legalEntity" xml:space="preserve"><value>Şirket</value></data>
+  <data name="Dependency_timeZone" xml:space="preserve"><value>Şirketin saat dilimi</value></data>
+  <data name="Dependency_units" xml:space="preserve"><value>Birimler</value></data>
+  <data name="Dependency_positions" xml:space="preserve"><value>Pozisyonlar</value></data>
+  <data name="Dependency_assignments" xml:space="preserve"><value>Pozisyon atamaları</value></data>
+  <data name="SearchTemporary" xml:space="preserve"><value>Benzer kişi denetimi şu an yapılamadı. Taslağınız kayıtlı, biraz sonra yeniden deneyin.</value></data>
+  <data name="SearchLimitExceeded" xml:space="preserve"><value>Rehberde bu adla {0}'den çok kayıt var, denetim tamamlanamadı. Taslağınız kayıtlı. Destek ekibine bildirildi; sınır yükseltilince yeniden denetleyin.</value></data>
+  <data name="SearchLimitRecords" xml:space="preserve"><value>İK kayıtlarında bu bilgilerle eşleşen {0} kayıttan fazlası var, denetim tamamlanamadı. Taslağınız kayıtlı. Destek ekibine başvurun.</value></data>
+  <data name="SkipToReview" xml:space="preserve"><value>Kalanı sonra doldur, kontrole geç</value></data>
+  <data name="PersonSearchLimit" xml:space="preserve"><value>Eşleşen kayıt sayısı sınırı aştı; denetim tamamlanamadı, karar kaydedilmedi. Taslağınız kayıtlı. Destek ekibine başvurun.</value></data>
+  <data name="CandidatesTitle" xml:space="preserve"><value>Bu kişilerden biri mi?</value></data>
+  <data name="CandidateDifferent" xml:space="preserve"><value>Hayır, farklı bir kişi</value></data>
+  <data name="SaveDecision" xml:space="preserve"><value>Kararı kaydet</value></data>
+  <data name="ChooseCandidate" xml:space="preserve"><value>Önce seçeneklerden birini seçin.</value></data>
+  <data name="CandidateEmployee" xml:space="preserve"><value>Çalışan kaydı</value></data>
+  <data name="CandidateRequest" xml:space="preserve"><value>Açık işe alım isteği</value></data>
+  <data name="CandidateDirectory" xml:space="preserve"><value>Dizindeki kişi</value></data>
+  <data name="CandidateNotSelectable" xml:space="preserve"><value>Açık işi olduğu için seçilemez.</value></data>
+  <data name="MatchSameEmail" xml:space="preserve"><value>Aynı e-posta</value></data>
+  <data name="MatchSameNameAndBirthDate" xml:space="preserve"><value>Aynı ad soyad ve doğum tarihi</value></data>
+  <data name="MatchSameNameInDirectory" xml:space="preserve"><value>Aynı ad soyad</value></data>
+  <data name="StatusPendingStart" xml:space="preserve"><value>Başlangıcı bekliyor</value></data>
+  <data name="StatusActive" xml:space="preserve"><value>Aktif</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>İptal edildi</value></data>
+  <data name="StatusDraft" xml:space="preserve"><value>Taslak</value></data>
+  <data name="StatusPendingApproval" xml:space="preserve"><value>Onay bekliyor</value></data>
+  <data name="StatusInactive" xml:space="preserve"><value>Pasif</value></data>
+  <data name="DecisionRequired" xml:space="preserve"><value>Karar gerekiyor.</value></data>
+  <data name="DecisionSaved" xml:space="preserve"><value>Karar kaydedildi.</value></data>
+  <data name="DecisionSamePersonState" xml:space="preserve"><value>Aynı kişi olarak kaydedildi.</value></data>
+  <data name="DecisionDifferentPersonState" xml:space="preserve"><value>Farklı kişi olarak kaydedildi.</value></data>
+  <data name="DecisionSamePersonUnavailable" xml:space="preserve"><value>Eşleştirdiğiniz kişi artık seçilemiyor. Yeniden karar verin.</value></data>
   <data name="DraftSaved" xml:space="preserve"><value>Taslak kaydedildi.</value></data>
-  <data name="DraftStarted" xml:space="preserve"><value>Taslak başlatıldı.</value></data>
-  <data name="PermissionDenied" xml:space="preserve"><value>Yetki reddedildi.</value></data>
-  <data name="ReferenceFallback" xml:space="preserve"><value>referans</value></data>
-  <data name="ReferencesNotValidated" xml:space="preserve"><value>Referanslar doğrulanmadı.</value></data>
-  <data name="RequestFailed" xml:space="preserve"><value>İstek başarısız oldu.</value></data>
-  <data name="ReviewBlockersPrefix" xml:space="preserve"><value>İnceleme engelleri</value></data>
-  <data name="SearchSameTenantPerson" xml:space="preserve"><value>Aynı tenant içindeki kişiyi ara</value></data>
-  <data name="ValidationFailed" xml:space="preserve"><value>Doğrulama başarısız.</value></data>
-  <data name="Valid" xml:space="preserve"><value>Geçerli</value></data>
+  <data name="NothingToSave" xml:space="preserve"><value>Henüz kaydedilecek bir şey yok.</value></data>
+  <data name="DraftNotEditable" xml:space="preserve"><value>Bu istek artık taslak değil; değiştirilemez.</value></data>
+  <data name="Reload" xml:space="preserve"><value>Yenile</value></data>
+  <data name="DraftChangedReload" xml:space="preserve"><value>Taslak başka yerde değişti. Yenileyip tekrar deneyin.</value></data>
+  <data name="SimilarPersonListChanged" xml:space="preserve"><value>Benzer kişi listesi değişti. Yeniden bakıp karar verin.</value></data>
+  <data name="ConflictReload" xml:space="preserve"><value>Kayıt değiştiği için işlem yapılamadı. Yenileyip tekrar deneyin.</value></data>
+  <data name="ProtectedFieldUnreadable" xml:space="preserve"><value>Bu taslağın korumalı bir değeri okunamıyor. Taslağı iptal edip yenisini açın.</value></data>
+  <data name="ValidationFailed" xml:space="preserve"><value>Bazı değerler kabul edilmedi. Alanları denetleyin.</value></data>
+  <data name="AuthenticationRequired" xml:space="preserve"><value>Oturumunuz sona erdi. Yeniden giriş yapın.</value></data>
+  <data name="PermissionDenied" xml:space="preserve"><value>Bu işlem için yetkiniz yok.</value></data>
+  <data name="DraftNotFound" xml:space="preserve"><value>Böyle bir taslak bulunamadı.</value></data>
+  <data name="RequestFailed" xml:space="preserve"><value>İstek başarısız oldu. Tekrar deneyin.</value></data>
+  <data name="DependencyUnavailable" xml:space="preserve"><value>Bağlı bir servise ulaşılamıyor. Daha sonra tekrar deneyin.</value></data>
+  <data name="CheckUnreachable" xml:space="preserve"><value>Bu eksik sizden kaynaklanmıyor: bağlı bir servise ulaşılamıyor. Bilgi gelince yeniden kontrol edin.</value></data>
+  <data name="FieldRefused" xml:space="preserve"><value>Bu değer kabul edilmedi.</value></data>
+  <data name="FieldDateUnreadable" xml:space="preserve"><value>Bu tarih okunamadı. Takvimden seçin ya da yeniden yazın.</value></data>
+  <data name="DraftCancelled" xml:space="preserve"><value>Taslak iptal edildi.</value></data>
+  <data name="UnitNoMatches" xml:space="preserve"><value>Eşleşen birim yok</value></data>
+  <data name="PositionNoMatches" xml:space="preserve"><value>Eşleşen pozisyon yok</value></data>
+  <data name="DateLetterDay" xml:space="preserve"><value>gg</value></data>
+  <data name="DateLetterMonth" xml:space="preserve"><value>aa</value></data>
+  <data name="DateLetterYear" xml:space="preserve"><value>yyyy</value></data>
 </root>

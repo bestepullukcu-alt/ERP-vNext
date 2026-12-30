@@ -1,0 +1,20 @@
+@*
+    ONE READ-ONLY FIELD — icon, name, value (the shared backbone-preview-* classes; no style of its own). The value is
+    written as text. This file produces NO text of its own; the empty text arrives with the model.
+    The value's element carries the field's id: a page that writes the value in the browser finds it there.
+*@
+@model Diten.Web.Models.PreviewField.PreviewFieldViewModel
+@{
+    var href = Model.LinkHref;
+    var text = Model.HasValue ? Model.Value : Model.EmptyText;
+    var valueClass = Model.Multiline && Model.HasValue ? "backbone-preview-description" : "backbone-preview-value";
+    var hasSuffix = !string.IsNullOrWhiteSpace(Model.Suffix);
+}
+<div class="backbone-preview-field@(Model.HasValue ? "" : " backbone-preview-field-muted")@(Model.IsClosed ? " opacity-50" : "")" data-preview-field="@Model.Id">
+    <i class="bx @Model.Icon" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">@Model.Label</div>
+        @* The value's line has no white space of its own: a many-lined value keeps every break it has. *@
+        <div class="@valueClass"><span id="@Model.Id">@if (href is not null){<a class="text-break" dir="ltr" href="@href" target="_blank" rel="noopener noreferrer">@text</a>}else{@text}</span>@if (hasSuffix){<span class="backbone-preview-label ms-1">@Model.Suffix</span>}</div>
+    </div>
+</div>

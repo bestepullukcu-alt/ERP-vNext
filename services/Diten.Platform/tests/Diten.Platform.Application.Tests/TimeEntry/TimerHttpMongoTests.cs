@@ -1,10 +1,21 @@
 using System.Net;
+using System.Text;
+using System.Text.Json;
 using Diten.Platform.Application.Contracts;
 using Diten.Platform.Application.Features.TimeEntry;
+using Diten.Platform.Application.Features.TimeEntry.Adapters;
+using Diten.Platform.Application.Features.TimeEntry.Handlers.CommandHandlers;
+using Diten.Platform.Application.Features.WorkingHours;
+using Diten.Platform.Application.Tests.Persistence;
 using Diten.Platform.Domain.Entities.TimeEntry;
 using Diten.Platform.Domain.Enums.Tasks;
 using Diten.Platform.Domain.Enums.TimeEntry;
+using Diten.Platform.Domain.Repositories;
+using Diten.Platform.Infrastructure.Persistence.Repositories;
 using Diten.Platform.Infrastructure.Persistence.Schema;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using MongoDB.Bson;
 using MongoDB.Driver;
 using Xunit;
 using TimeEntryRow = Diten.Platform.Domain.Entities.TimeEntry.TimeEntry;
@@ -20,8 +31,21 @@ namespace Diten.Platform.Application.Tests.TimeEntry;
 [Trait("Category", "Mongo")]
 public sealed class TimerHttpMongoTests : TimerScenario
 {
+    private readonly ClockFaults _faults = new();
+    private readonly CapturedLogs _logs = new();
+    private readonly CallHook _segmentCalls = new();
+
     public TimerHttpMongoTests(TimeEntryMongoFixture fixture) : base(fixture)
     {
+    }
+
+    protected override void ConfigureHost(IServiceCollection services)
+    {
+        services.AddSingleton<ILoggerProvider>(_logs);
+        _faults.Wire(services);
+        services.AddScoped<TimerSegmentRepository>();
+        services.AddScoped<ITimerSegmentRepository>(sp =>
+            _segmentCalls.Wrap<ITimerSegmentRepository>(sp.GetRequiredService<TimerSegmentRepository>()));
     }
 
     // ── The hook: start ─────────────────────────────────────────────────────────────────────────────────────────
@@ -372,6 +396,264 @@ public sealed class TimerHttpMongoTests : TimerScenario
         await Task.CompletedTask;
     }
 
+    // ── DL-11 (CZ-7, CZ-8, CZ-11) — the person's local date cannot be known ─────────────────────────────────────
+
+    private const string TenantZone = "UTC";
+
+    /// <summary>T-51's world: the tenant on UTC, the person's company on Istanbul with its timer on. An unreadable zone
+    /// answers the tenant's, as the real provider does.</summary>
+    private async Task CompanyWorldAsync()
+    {
+        await SetTenantZoneAsync(TenantZone);
+        await EnableTimerAsync();
+        await Collection<LegalEntityTimeSetting>(PlatformCollections.TimeEntryLegalEntitySettings).UpdateOneAsync(
+            s => s.TenantId == Tenant && s.LegalEntityId == LegalEntity,
+            Builders<LegalEntityTimeSetting>.Update.Set(s => s.TimeZoneId, Zone));
+    }
+
+    [Fact]
+    public async Task CZ7_a_start_on_an_unreadable_zone_is_503_and_the_running_timer_keeps_running()
+    {
+        await CompanyWorldAsync();
+        Ok(await StartTimerAsync(category: Category));
+        var before = await ClockFaults.WrittenAsync(Fixture.Database);
+        Host.Clock.UtcNow = Wednesday.AddMinutes(10);
+        _faults.UnreadableAs = TenantZone;
+
+        var refused = await StartTimerAsync(TaskA);
+
+        ClockFaults.AssertRefused(refused);
+        Assert.Equal(before, await ClockFaults.WrittenAsync(Fixture.Database));
+        Assert.Equal(Category, Assert.Single(await SegmentsAsync(), s => s.IsRunning).CategoryCode);
+        _faults.Heal();
+        Ok(await StartTimerAsync(TaskA)); // the same request is a good one when the zone can be read
+    }
+
+    [Fact]
+    public async Task CZ7_an_undo_on_an_unreadable_zone_is_503_and_the_switched_to_timer_keeps_running()
+    {
+        await CompanyWorldAsync();
+        var token = await SwitchToTaskAsync();
+        var before = await ClockFaults.WrittenAsync(Fixture.Database);
+        _faults.UnreadableAs = TenantZone;
+
+        var refused = await UndoAsync(token);
+
+        ClockFaults.AssertRefused(refused);
+        Assert.Equal(before, await ClockFaults.WrittenAsync(Fixture.Database));
+        Assert.Equal(TaskA, Assert.Single(await SegmentsAsync(), s => s.IsRunning).TaskItemId);
+        _faults.Heal();
+        Ok(await UndoAsync(token));
+    }
+
+    [Theory]
+    [InlineData("start", "seat")]
+    [InlineData("start", "switch")]
+    [InlineData("undo", "seat")]
+    [InlineData("undo", "switch")]
+    public async Task CZ7_a_start_or_undo_whose_seat_or_switch_cannot_be_read_is_503_not_timer_off(string write, string fails)
+    {
+        await CompanyWorldAsync();
+        var token = await SwitchToTaskAsync();
+        var before = await ClockFaults.WrittenAsync(Fixture.Database);
+        _faults.Break(fails);
+
+        var refused = write == "start" ? await StartTimerAsync(category: Category) : await UndoAsync(token);
+
+        ClockFaults.AssertRefused(refused);
+        Assert.Equal(before, await ClockFaults.WrittenAsync(Fixture.Database));
+    }
+
+    [Fact]
+    public async Task CZ7_a_seat_read_that_fails_only_while_the_start_looks_at_the_running_timer_is_503()
+    {
+        await CompanyWorldAsync();
+        Ok(await StartTimerAsync(category: Category));
+        var before = await ClockFaults.WrittenAsync(Fixture.Database);
+        _faults.FailSeatReadsFrom(2); // the first is "may this person start?", the second is inside the pending-close look
+
+        var refused = await StartTimerAsync(TaskA);
+
+        ClockFaults.AssertRefused(refused);
+        Assert.Equal(2, _faults.SeatReads);
+        Assert.Equal(before, await ClockFaults.WrittenAsync(Fixture.Database));
+    }
+
+    [Fact]
+    public async Task CZ7_a_start_that_has_already_closed_the_running_timer_is_409_when_the_switch_then_cannot_be_read()
+    {
+        await CompanyWorldAsync();
+        Ok(await StartTimerAsync(category: Category));
+        var old = Assert.Single(await SegmentsAsync());
+        Host.Clock.UtcNow = Wednesday.AddMinutes(10);
+        var other = new TimerSegment
+        {
+            TenantId = Tenant, UserId = Person, CategoryCode = Category, StartedAtUtc = Host.Clock.UtcNow,
+            LocalDate = old.LocalDate, TimeZoneId = old.TimeZoneId, WeekKey = old.WeekKey,
+            StartSource = TimerStartSource.TimerControl, IsRunning = true, CreatedBy = Person.ToString()
+        };
+        // The first turn closes the running timer and loses its insert to a start made at the same moment; the second,
+        // looking at that other segment, cannot read the switch.
+        _segmentCalls.Before(nameof(ITimerSegmentRepository.TryStartAsync), _ => true, async () =>
+        {
+            await Collection<TimerSegment>(PlatformCollections.TimeEntryTimerSegments).InsertOneAsync(other);
+            _faults.SwitchReadFails = true;
+        });
+
+        var refused = await StartTimerAsync(TaskA);
+
+        Assert.True(refused.Status == HttpStatusCode.Conflict, refused.ToString());
+        Assert.Equal(TimeEntryReasonCodes.TimerConcurrencyConflict, refused.ReasonCode);
+        // Premise: the first start inserted once, this one tried once and lost.
+        Assert.Equal(2, _segmentCalls.CallsTo(nameof(ITimerSegmentRepository.TryStartAsync)));
+        var segments = await SegmentsAsync();
+        Assert.False(segments.Single(s => s.Id == old.Id).IsRunning);
+        Assert.Equal(other.Id, Assert.Single(segments, s => s.IsRunning).Id);
+        Assert.DoesNotContain(segments, s => s.TaskItemId == TaskA);
+        Assert.Equal(2, segments.Count);
+    }
+
+    [Fact]
+    public async Task CZ7_starting_a_task_on_an_unreadable_zone_succeeds_without_a_timer_and_leaves_the_old_one_running()
+    {
+        await CompanyWorldAsync();
+        Ok(await StartTimerAsync(category: Category));
+        var task = Guid.NewGuid();
+        await SeedTaskAsync(Tenant, task, lifecycle: TaskLifecycle.Planned);
+        _faults.UnreadableAs = TenantZone;
+
+        Ok(await TaskVerbAsync(task, "start"));
+
+        Assert.Equal(TaskLifecycle.InProgress, (await Collection<Domain.Entities.Tasks.TaskItem>(PlatformCollections.TaskItems)
+            .Find(t => t.Id == task).SingleAsync()).Lifecycle);
+        var segment = Assert.Single(await SegmentsAsync());
+        Assert.True(segment.IsRunning);
+        Assert.Equal(Category, segment.CategoryCode);
+    }
+
+    [Fact]
+    public async Task CZ8_a_timer_stops_on_an_unreadable_zone_its_instants_are_kept_and_the_next_save_writes_its_row()
+    {
+        await CompanyWorldAsync();
+        Ok(await StartTimerAsync(category: Category));
+        Host.Clock.UtcNow = Wednesday.AddMinutes(30);
+        _faults.UnreadableAs = TenantZone;
+
+        Ok(await StopTimerAsync());
+
+        var segment = Assert.Single(await SegmentsAsync());
+        Assert.False(segment.IsRunning);
+        Assert.Equal((Wednesday, Wednesday.AddMinutes(30)), (segment.StartedAtUtc!.Value, segment.StoppedAtUtc!.Value));
+        Assert.Null(segment.MinimisedAtUtc);
+        Assert.Empty(await TimerRowsAsync());
+
+        _faults.Heal();
+        await SaveFreshAsync(CurrentWeek); // the save recomputes the week's timer drafts first
+        Assert.Equal(30, Assert.Single(await TimerRowsAsync()).DurationMinutes);
+    }
+
+    [Theory]
+    [InlineData("seat")]
+    [InlineData("switch")]
+    public async Task CZ8_a_timer_stops_when_the_seat_or_the_switch_cannot_be_read_and_the_warning_names_only_the_segment(string fails)
+    {
+        await CompanyWorldAsync();
+        Ok(await StartTimerAsync(category: Category));
+        var running = Assert.Single(await SegmentsAsync());
+        Host.Clock.UtcNow = Wednesday.AddMinutes(30);
+        _logs.Clear();
+        _faults.Break(fails);
+
+        var stopped = await StopTimerAsync();
+
+        Ok(stopped);
+        Assert.Equal(running.Id, stopped.Data.GetProperty("stoppedSegmentId").GetGuid());
+        var timer = stopped.Data.GetProperty("timer");
+        Assert.True(timer.GetProperty("timerEnabled").GetBoolean()); // never "switched off" for something unread
+        Assert.Equal(JsonValueKind.Null, timer.GetProperty("running").ValueKind);
+        Assert.Equal(0, timer.GetProperty("closedAtMidnightYesterday").GetArrayLength());
+        Assert.False(Assert.Single(await SegmentsAsync()).IsRunning);
+
+        var line = Assert.Single(_logs.Starting("time-entry.timer.stop.read_failed"));
+        Assert.Equal(typeof(StopTimerHandler).FullName, line.Category);
+        Assert.Equal(LogLevel.Warning, line.Level);
+        Assert.Equal(running.Id, line.Values["SegmentId"]);
+        Assert.Equal(["SegmentId"], line.Values.Keys.Where(key => key != "{OriginalFormat}"));
+        Assert.DoesNotContain(Person.ToString(), line.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain(line.Values.Values, value => value?.ToString() == Person.ToString());
+        Assert.Null(line.Exception);
+    }
+
+    [Theory]
+    [InlineData("seat")]
+    [InlineData("switch")]
+    public async Task CZ8_the_timer_read_never_says_switched_off_when_the_seat_or_the_switch_cannot_be_read(string fails)
+    {
+        await CompanyWorldAsync();
+        _faults.Break(fails);
+
+        var read = await GetTimerAsync();
+
+        // Today's answer to an unhandled read failure is the error middleware's 400; never 200 with timerEnabled: false.
+        Assert.Equal(HttpStatusCode.BadRequest, read.Status);
+    }
+
+    [Fact]
+    public async Task CZ11_a_running_timer_closes_at_the_midnight_of_the_zone_it_started_in_whatever_the_company_says_now()
+    {
+        await CompanyWorldAsync();
+        var settings = Collection<LegalEntityTimeSetting>(PlatformCollections.TimeEntryLegalEntitySettings);
+        Ok(await StartTimerAsync(category: Category));
+
+        // The company's zone changes, and then the person moves to a company further west still (its timer is on).
+        await settings.UpdateOneAsync(s => s.TenantId == Tenant,
+            Builders<LegalEntityTimeSetting>.Update.Set(s => s.TimeZoneId, "Europe/Madrid"));
+        var westEntity = Guid.NewGuid();
+        var westUnit = Guid.NewGuid();
+        var westSeat = Guid.NewGuid();
+        await Collection<Domain.Entities.Organization.OrganizationUnit>(PlatformCollections.OrganizationUnits).InsertOneAsync(
+            new Domain.Entities.Organization.OrganizationUnit
+            {
+                Id = westUnit, TenantId = Tenant, Code = "U" + westUnit.ToString("N")[..6], Name = "West", LegalEntityId = westEntity
+            });
+        await Collection<Domain.Entities.Organization.Position>(PlatformCollections.Positions).InsertOneAsync(
+            new Domain.Entities.Organization.Position
+            {
+                Id = westSeat, TenantId = Tenant, Code = "P" + westSeat.ToString("N")[..8], Name = "West seat",
+                OrganizationUnitId = westUnit
+            });
+        await UnseatAllAsync(PersonSeat);
+        await SeatAsync(Person, westSeat);
+        await EnableTimerAsync(westEntity);
+        await settings.UpdateOneAsync(s => s.TenantId == Tenant && s.LegalEntityId == westEntity,
+            Builders<LegalEntityTimeSetting>.Update.Set(s => s.TimeZoneId, "America/Los_Angeles"));
+
+        // 21:30Z: past Istanbul's midnight (21:00Z), before Madrid's (22:00Z) and long before Los Angeles'.
+        Host.Clock.UtcNow = new DateTimeOffset(2026, 10, 7, 21, 30, 0, TimeSpan.Zero);
+        Ok(await GetTimerAsync());
+
+        var segment = Assert.Single(await SegmentsAsync());
+        Assert.False(segment.IsRunning);
+        Assert.Equal(TimerStopReason.LocalMidnight, segment.StopReason);
+        Assert.Equal(new DateTimeOffset(2026, 10, 7, 21, 0, 0, TimeSpan.Zero), segment.StoppedAtUtc);
+        Assert.Equal((new DateOnly(2026, 10, 7), "Europe/Istanbul"), (segment.LocalDate, segment.TimeZoneId));
+    }
+
+    private async Task<Guid> SwitchToTaskAsync()
+    {
+        Ok(await StartTimerAsync(category: Category));
+        var switched = await StartTimerAsync(TaskA);
+        Ok(switched);
+        return switched.Data.GetProperty("timer").GetProperty("running").GetProperty("switchToken").GetGuid();
+    }
+
+    private Task<ApiResult> UndoAsync(Guid token)
+        => Host.PostAsync("/api/v1/time-entry/timer/undo-switch", PersonToken(), new { switchToken = token });
+
+    private Task<List<TimeEntryRow>> TimerRowsAsync()
+        => Collection<TimeEntryRow>(PlatformCollections.TimeEntryEntries)
+            .Find(e => e.TenantId == Tenant && !e.IsDeleted && e.Source == TimeEntrySource.Timer).ToListAsync();
+
     // ── Audit ───────────────────────────────────────────────────────────────────────────────────────────────────
 
     [Fact]
@@ -390,5 +672,140 @@ public sealed class TimerHttpMongoTests : TimerScenario
         Assert.Equal(afterWrites, Host.Audit.Requests.Count(r => r.EntityType == "TimerSegment"));
         Assert.Single(await Collection<TimeEntryRow>(PlatformCollections.TimeEntryEntries)
             .Find(e => e.TenantId == Tenant && !e.IsDeleted).ToListAsync(), e => e.Source == TimeEntrySource.Timer);
+    }
+}
+
+/// <summary>
+/// DL-11 — what a test breaks, and only that. The person's ZONE is made "unreadable" the way the real provider says it
+/// (it never throws): the answer keeps the tenant's zone and names the source Unreadable. The SEAT and the SWITCH reads
+/// of the time module do throw — the provider reads the same setting, so a broken switch read also leaves the zone
+/// unreadable, as it would in production. Nothing is touched while no fault is set.
+/// </summary>
+internal sealed class ClockFaults
+{
+    private int _seatReads;
+    private int? _seatFailsFrom;
+
+    /// <summary>Null: the zone is read. Otherwise the tenant zone the provider falls back to.</summary>
+    public string? UnreadableAs { get; set; }
+
+    public bool SwitchReadFails { get; set; }
+
+    public int SeatReads => Volatile.Read(ref _seatReads);
+
+    public void FailSeatReadsFrom(int read)
+    {
+        Volatile.Write(ref _seatReads, 0);
+        _seatFailsFrom = read;
+    }
+
+    public void Break(string what)
+    {
+        if (what == "seat")
+        {
+            FailSeatReadsFrom(1);
+        }
+        else
+        {
+            SwitchReadFails = true;
+        }
+    }
+
+    public void Heal()
+    {
+        UnreadableAs = null;
+        SwitchReadFails = false;
+        _seatFailsFrom = null;
+    }
+
+    public void Wire(IServiceCollection services)
+    {
+        services.AddScoped<WorkingHoursProvider>();
+        services.AddScoped<IWorkingHoursProvider>(sp => new Hours(sp.GetRequiredService<WorkingHoursProvider>(), this));
+        services.AddScoped<OrgGatewayAdapter>();
+        services.AddScoped<ITimeEntryOrgGateway>(sp => new Org(sp.GetRequiredService<OrgGatewayAdapter>(), this));
+        services.AddScoped<LegalEntityTimeSettingRepository>();
+        services.AddScoped<ILegalEntityTimeSettingRepository>(sp =>
+            new Settings(sp.GetRequiredService<LegalEntityTimeSettingRepository>(), this));
+    }
+
+    public static void AssertRefused(ApiResult result)
+    {
+        Assert.True(result.Status == HttpStatusCode.ServiceUnavailable, result.ToString());
+        Assert.Equal(TimeEntryReasonCodes.LocalDayUnavailable, result.ReasonCode);
+    }
+
+    /// <summary>Everything a time-entry write could leave behind, as one text: "nothing written" is equality of two.</summary>
+    public static async Task<string> WrittenAsync(IMongoDatabase database)
+    {
+        var text = new StringBuilder();
+        foreach (var name in new[]
+                 {
+                     PlatformCollections.TimeEntryTimesheetWeeks, PlatformCollections.TimeEntryEntries,
+                     PlatformCollections.TimeEntrySuggestions, PlatformCollections.TimeEntryTimerSegments,
+                     PlatformCollections.WorkflowInstances, PlatformCollections.ApprovalTasks
+                 })
+        {
+            var documents = await database.GetCollection<BsonDocument>(name).Find(FilterDefinition<BsonDocument>.Empty).ToListAsync();
+            text.Append(name).Append(':').AppendJoin(';', documents.Select(d => d.ToString()).Order(StringComparer.Ordinal)).Append('\n');
+        }
+
+        return text.ToString();
+    }
+
+    private sealed class Hours(WorkingHoursProvider inner, ClockFaults faults) : IWorkingHoursProvider
+    {
+        public async Task<WorkingHoursResult> GetWorkingWindowsAsync(
+            Guid userId, DateOnly from, DateOnly to, CancellationToken ct = default)
+            => Answer(await inner.GetWorkingWindowsAsync(userId, from, to, ct));
+
+        public async Task<IReadOnlyDictionary<WorkingHoursRequest, WorkingHoursResult>> GetWorkingWindowsForManyAsync(
+            IReadOnlyCollection<WorkingHoursRequest> requests, CancellationToken ct = default)
+            => (await inner.GetWorkingWindowsForManyAsync(requests, ct)).ToDictionary(x => x.Key, x => Answer(x.Value));
+
+        private WorkingHoursResult Answer(WorkingHoursResult result)
+            => faults.UnreadableAs is { } zone
+                ? result with { TimeZone = TimeZoneInfo.FindSystemTimeZoneById(zone), ZoneSource = CompanyTimeZoneSource.Unreadable }
+                : result;
+    }
+
+    private sealed class Org(OrgGatewayAdapter inner, ClockFaults faults) : ITimeEntryOrgGateway
+    {
+        public Task<TimeEntryPrimarySeat?> PrimarySeatAsync(Guid userId, CancellationToken ct = default)
+        {
+            var read = Interlocked.Increment(ref faults._seatReads);
+            return faults._seatFailsFrom is { } first && read >= first
+                ? throw new InvalidOperationException("test: the seat could not be read")
+                : inner.PrimarySeatAsync(userId, ct);
+        }
+
+        public Task<TimeEntryPosition?> PositionAsync(Guid positionId, CancellationToken ct = default)
+            => inner.PositionAsync(positionId, ct);
+
+        public Task<IReadOnlyList<Guid>> HoldersOfAsync(Guid positionId, CancellationToken ct = default)
+            => inner.HoldersOfAsync(positionId, ct);
+    }
+
+    private sealed class Settings(LegalEntityTimeSettingRepository inner, ClockFaults faults) : ILegalEntityTimeSettingRepository
+    {
+        private T Read<T>(Func<T> read)
+            => faults.SwitchReadFails ? throw new InvalidOperationException("test: the setting could not be read") : read();
+
+        public Task<IReadOnlyList<LegalEntityTimeSetting>> ListAsync(CancellationToken ct = default) => inner.ListAsync(ct);
+
+        public Task<LegalEntityTimeSetting?> GetByLegalEntityIdAsync(Guid legalEntityId, CancellationToken ct = default)
+            => Read(() => inner.GetByLegalEntityIdAsync(legalEntityId, ct));
+
+        public Task<IReadOnlyList<LegalEntityTimeSetting>> ListByLegalEntityIdsAsync(
+            IReadOnlyCollection<Guid> legalEntityIds, CancellationToken ct = default)
+            => Read(() => inner.ListByLegalEntityIdsAsync(legalEntityIds, ct));
+
+        public Task<bool> AnyTimerEnabledAsync(CancellationToken ct = default) => inner.AnyTimerEnabledAsync(ct);
+
+        public Task<bool> TryCreateAsync(LegalEntityTimeSetting setting, CancellationToken ct = default)
+            => inner.TryCreateAsync(setting, ct);
+
+        public Task<bool> UpdateAsync(LegalEntityTimeSetting setting, int expectedVersion, CancellationToken ct = default)
+            => inner.UpdateAsync(setting, expectedVersion, ct);
     }
 }

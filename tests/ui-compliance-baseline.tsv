@@ -444,23 +444,8 @@ Governance/TenantSecuritySettings	CI-6	wwwroot/assets/js/Governance/TenantSecuri
 Governance/Users	CI-3	personalizationClient sends tenant header only for tenant users	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-4	developer-enablement
 Governance/Users	CI-7	wwwroot/assets/js/Governance/Users/index.js	1	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	management-governance
 Governance/Users	CI-10	wwwroot/assets/js/Governance/Users/index.js	1	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	management-governance
-HCM/Employees	CI-3	Data mode declared (data_mode in the module pack, data-dt-data-mode on the <table>)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
-HCM/Employees	CI-3	Index.cshtml has #offcanvasDetailsPreview	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
-HCM/Employees	CI-3	Selection column ↔ bulk JS	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
-HCM/Employees	CI-3	Selection column ↔ bulk bar	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
-HCM/Employees	CI-3	Shaped placeholder: shared _TableSkeleton partial	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
-HCM/Employees	CI-3	direct-gateway profile uses window.API service base	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
-HCM/Employees	CI-3	index.js calls bulk endpoint (.../bulk)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
-HCM/Employees	CI-3	index.js includes .js-quick-view selector	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
-HCM/Employees	CI-3	index.js uses DtDefaults.exportButtons(...)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
-HCM/Employees	CI-3	index.js uses event delegation (closest('.js-quick-view'))	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
-HCM/Employees	CI-3	index.js uses shared reload-with-toast lifecycle (DitenDataTable.reloadWithToast)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
-HCM/Employees	CI-3	index.js wires bulk delete trigger (#btnBulkDelete | .bulk-delete-btn | [data-bulk-action])	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
-HCM/Employees	CI-3	index.js wires bulk selection (getSelectedIds(...) or onBulkAction)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
-HCM/Employees	CI-3	index.js wires clear-selection (clearSelectionSelector or clearSelection())	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
-HCM/Employees	CI-3	personalizationClient sends tenant header only for tenant users	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-4	developer-enablement
-HCM/Employees	CI-9	wwwroot/assets/js/HCM/Employees/index.js:yok:savedView	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
-HCM/Employees	CI-10	wwwroot/assets/js/HCM/Employees/index.js	3	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
+HCM/Employees	CI-3	Compact _Form.cshtml matches Details.cshtml section/card map	-	sahip kararı (2026-12-25): form dört adım, profil dört bölüm, başlıkları bilerek farklı (MOD-0251 paket sürüm 9, Beklenen sapmalar DL-3, AC-76)	FU-14	human-capital-management
+HCM/Employees	CI-3	Server mode: export declared server-side (BL-452	-	sahip kararı (2026-12-25): dışa aktarma bilerek kapalı (MOD-0251 paket sürüm 9, Beklenen sapmalar DL-2, AC-15); açan iş BL-452	FU-14	human-capital-management
 HumanCapital/ApplicantIntake	CI-3	Compact reference has Edit.cshtml	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
 HumanCapital/ApplicantIntake	CI-3	_Filter.cshtml exists	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
 HumanCapital/ApplicantIntake	CI-4	wwwroot/assets/js/HumanCapital/ApplicantIntake/index.js	1	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
