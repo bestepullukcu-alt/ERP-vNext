@@ -36,15 +36,34 @@ const sharedWords = Object.fromEntries([...read("Resources", "SharedResource.tr.
   .matchAll(/<data name="(BackToList|Loading|SelectPlaceholder|NoViewPermission|AskManagerForPermission|ErrorOccurred)"[^>]*>\s*<value>([\s\S]*?)<\/value>/g)]
   .map(([, key, text]) => [key, text]));
 
+// The page's own short timers that have not run yet: while one is waiting, the page has not finished what it was told
+// to do. The waits of this file use the real timer, so they are not counted themselves.
+const realTimeout = window.setTimeout.bind(window);
+const realClearTimeout = window.clearTimeout.bind(window);
+const pageTimers = new Set();
+window.setTimeout = (fn, ms, ...args) => {
+  const id = realTimeout(() => { pageTimers.delete(id); fn(...args); }, ms);
+  if (!(ms > 1000)) pageTimers.add(id);
+  return id;
+};
+window.clearTimeout = (id) => { pageTimers.delete(id); realClearTimeout(id); };
+
 // The wait is measured on a clock that only goes forward (the wall clock of a machine can jump), and the condition is
 // looked at once more before giving up.
 const until = async (predicate, ms = 4000) => {
   const end = performance.now() + ms;
-  while (performance.now() < end) { if (predicate()) return; await new Promise((r) => setTimeout(r, 5)); }
+  while (performance.now() < end) { if (predicate()) return; await new Promise((r) => realTimeout(r, 5)); }
   if (predicate()) return;
   throw new Error("timed out");
 };
-const settle = () => new Promise((r) => setTimeout(r, 40));
+// At least 40 ms, and then as long as the page still has a timer of its own to run: on a busy machine a fixed wait ends
+// before the page does.
+const settle = async () => {
+  await new Promise((r) => realTimeout(r, 40));
+  await until(() => pageTimers.size === 0);
+};
+// A test ends only when its page has finished, so that nothing it left behind is sent to the next test's server.
+afterEach(settle);
 
 const ID = "6f9619ff-8b86-d011-b42d-00c04fc964ff";
 const COMPANY = "11111111-0000-4000-8000-000000000001";
