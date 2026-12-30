@@ -772,6 +772,57 @@ public sealed class MdmTestMongoTests
         AssertRecordOf(directory, pid);
     }
 
+    // The wait a start makes for its child's executable, on given readings (Linux CI once recorded the test host's path).
+    private const string HostPath = "/usr/share/dotnet/dotnet";
+    private static readonly TimeSpan Ample = TimeSpan.FromSeconds(30);
+
+    [Fact]
+    public async Task BL595_The_path_wait_reads_past_the_host_path_to_mongods()
+    {
+        var readings = new Queue<string?>([HostPath, null, HostPath, MongodPath]);
+
+        var path = await MdmTestMongo.OwnedMongod.OwnExecutablePathAsync(MongodPath, readings.Dequeue, () => false, Ample);
+
+        Assert.Equal(MongodPath, path);
+        Assert.Empty(readings);
+    }
+
+    [Fact]
+    public async Task BL595_The_path_wait_fails_by_name_when_only_the_host_path_is_read()
+    {
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(() => MdmTestMongo.OwnedMongod.OwnExecutablePathAsync(
+            MongodPath, () => HostPath, () => false, TimeSpan.FromMilliseconds(100)));
+
+        Assert.StartsWith(MdmTestMongo.ExecutablePathUnsettled + ":", error.Message);
+    }
+
+    [Fact]
+    public async Task BL595_The_path_wait_gives_no_path_for_a_child_that_exited()
+    {
+        Assert.Null(await MdmTestMongo.OwnedMongod.OwnExecutablePathAsync(MongodPath, () => null, () => true, Ample));
+    }
+
+    [SkippableFact]
+    public async Task BL595_The_path_wait_knows_a_linked_mongod_by_its_targets_name()
+    {
+        Skip.If(OperatingSystem.IsWindows(), "a symbolic link needs a privilege on Windows");
+        var scratch = NewScratch("linktest");
+        try
+        {
+            var target = Path.Combine(scratch, "mongod");
+            var link = Path.Combine(scratch, "mongod-pinned");
+            File.WriteAllText(target, string.Empty);
+            File.CreateSymbolicLink(link, target);
+
+            Assert.Equal(target,
+                await MdmTestMongo.OwnedMongod.OwnExecutablePathAsync(link, () => target, () => false, Ample));
+        }
+        finally
+        {
+            Directory.Delete(scratch, recursive: true);
+        }
+    }
+
     internal static void AssertRecordOf(string directory, int pid)
     {
         var record = MdmTestMongo.ReadOwner(directory);

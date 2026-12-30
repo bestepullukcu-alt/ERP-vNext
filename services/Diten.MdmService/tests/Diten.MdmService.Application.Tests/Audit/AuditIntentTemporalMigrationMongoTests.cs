@@ -910,12 +910,15 @@ public sealed class AuditIntentTemporalMongoFixture : IAsyncLifetime
                 owned._process.OutputDataReceived += (_, args) => owned.Capture(args.Data);
                 owned._process.ErrorDataReceived += (_, args) => owned.Capture(args.Data);
                 if (!owned._process.Start()) throw new InvalidOperationException("MDM_TEMPORAL_MONGO_START_FAILED");
+                // Read while the child is surely there: on an exited one it can throw and hide MDM_TEMPORAL_MONGO_EXITED.
+                var started = owned._process.StartTime;
                 owned._process.BeginOutputReadLine();
                 owned._process.BeginErrorReadLine();
-                var path = MdmTestMongo.Probe(owned._process.Id).Path;
+                // As the helper's own start: not the test host's path, which the OS can still report right after Start.
+                var path = await MdmTestMongo.OwnedMongod.OwnExecutablePathAsync(owned._process).ConfigureAwait(false);
                 if (path is null) Console.WriteLine($"OWNED_MDM_MONGO_RECORD_WITHOUT_PATH pid={owned._process.Id} (temporal)");
                 MdmTestMongo.WriteOwner(directory, new MdmTestMongo.OwnerRecord(owned._process.Id,
-                    owned._process.StartTime.ToUniversalTime(), Environment.ProcessId, hostStarted, path));
+                    started.ToUniversalTime(), Environment.ProcessId, hostStarted, path));
                 return owned;
             }
             catch (Exception original)

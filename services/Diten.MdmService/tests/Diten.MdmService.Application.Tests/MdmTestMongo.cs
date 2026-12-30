@@ -56,6 +56,8 @@ public static class MdmTestMongo
     /// <summary>FIX2 (5): a mongod is stopped only within this (strict) — plus the PID and the executable path.</summary>
     public static readonly TimeSpan StopTolerance = TimeSpan.FromSeconds(1);
     private const string ReplicaSetName = "mdm-owned";
+    internal const string ExecutablePathUnsettled = "OWNED_TEST_MONGO_EXECUTABLE_PATH_UNSETTLED";
+    private static readonly TimeSpan ExecutablePathTimeout = TimeSpan.FromSeconds(2);
 
     public sealed record Resolution(string? Executable, string? Failure);
 
@@ -480,8 +482,8 @@ public static class MdmTestMongo
                 owned._started = owned._process.StartTime;
                 owned._process.BeginOutputReadLine();
                 owned._process.BeginErrorReadLine();
-                // The executable as the OS reports it (the same reading the sweep's check makes).
-                var path = Probe(owned._process.Id).Path;
+                // The executable as the OS reports it (the same reading the sweep's check makes), once it is the child's.
+                var path = await OwnExecutablePathAsync(owned._process).ConfigureAwait(false);
                 // FIX3: a record without the path means a leftover of this mongod is never stopped (in doubt, Keep) —
                 // said by name, never silent.
                 if (path is null) Console.WriteLine($"OWNED_MDM_MONGO_RECORD_WITHOUT_PATH pid={owned._process.Id}");
@@ -514,6 +516,38 @@ public static class MdmTestMongo
                 throw;
             }
         }
+
+        // Right after Process.Start the OS can still report the test host's executable for the child (seen on Linux CI),
+        // and a leftover recorded with another path is never stopped. So: read until the path is mongod's — the started
+        // executable's file name, or that of the file it links to — for a short bounded time, then fail by name. A child
+        // that already exited is left to the readiness wait (its retry).
+        internal static Task<string?> OwnExecutablePathAsync(Process child) =>
+            OwnExecutablePathAsync(child.StartInfo.FileName, () => Probe(child.Id).Path, () => child.HasExited,
+                ExecutablePathTimeout);
+
+        // The rule alone, with the two readings of the child given (tested).
+        internal static async Task<string?> OwnExecutablePathAsync(
+            string executable, Func<string?> read, Func<bool> exited, TimeSpan timeout)
+        {
+            var target = File.Exists(executable) ? new FileInfo(executable).ResolveLinkTarget(returnFinalTarget: true) : null;
+            var deadline = DateTime.UtcNow + timeout;
+            while (true)
+            {
+                var path = read();
+                if (path is not null && (SameName(path, executable) || (target is not null && SameName(path, target.FullName))))
+                    return path;
+                if (exited()) return null;
+                if (DateTime.UtcNow >= deadline)
+                    throw new InvalidOperationException(
+                        $"{ExecutablePathUnsettled}: the child of {Path.GetFileName(executable)} still reads "
+                        + (path is null ? "no executable path." : $"{Path.GetFileName(path)}."));
+                await Task.Delay(20).ConfigureAwait(false);
+            }
+        }
+
+        private static bool SameName(string actual, string expected) =>
+            string.Equals(Path.GetFileName(actual), Path.GetFileName(expected),
+                OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
 
         private async Task WaitAsync(string connection, Func<IMongoDatabase, Task<bool>> ready)
         {
