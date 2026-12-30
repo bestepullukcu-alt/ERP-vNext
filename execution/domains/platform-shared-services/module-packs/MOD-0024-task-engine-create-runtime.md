@@ -1087,6 +1087,8 @@ anahtarı yok) üzerinden okunur/yazılır; ikisi birlikte ya da hiç, başlang�
 Sahip bu bölümün ek metnini 2026-12-25'te onayladı (iş defteri madde 126); bu sürümün onayı `execution/approvals/approvals.tsv` satırından okunur. Kapsam: madde D'deki dikiş kişinin şirketinin saatini kullanır. Ayar alanı, uç ve ekran MOD-0280-FU01 DL-11'dedir (§5.6) ve
 önce yazılır. Yazılmış `PlannedStartAt` ve `PlannedDate` değerleri yeniden yazılmaz. Dayanak: `docs/roadmap/plans/four-modules-prereq-drafts/o11-company-time-zone.md`.
 
+Kayıt notu (2026-12-30): `a8cbf441` sürümünün bir inceleme satırı ana dala onay aracının saydığı insan adımıyla gelmediği için onay bu sürümle yeniden alınır; kapsam, kural, yetki ve dilim değişmez.
+
 ### Sözleşme
 
 - `WorkingHoursResult` yalnız **ekleme** alır: `ZoneSource` = `LegalEntity`, `TenantSetting`, `TenantDefault`, `UtcFallback`, `Unreadable`. "Okunamadı"da `TimeZone` yine doludur (kiracınınki), ama gün yazan hiçbir çağıran onu kullanmaz.
