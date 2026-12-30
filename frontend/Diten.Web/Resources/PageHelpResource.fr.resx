@@ -3162,6 +3162,60 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Vérifiez le statut du brouillon avant de choisir une action. Le triage et l’orientation ne sont pas encore disponibles.</value>
   </data>
+  <data name="Help.EMPLOYEEMASTER.Purpose" xml:space="preserve">
+    <value>Retrouvez les salariés et les demandes d’embauche en cours, puis ouvrez le profil ou le résumé de l’un d’eux.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Audience" xml:space="preserve">
+    <value>Le personnel RH autorisé à consulter les dossiers des salariés de toute l’entreprise.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1Title" xml:space="preserve">
+    <value>Trouver l’enregistrement</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1" xml:space="preserve">
+    <value>Saisissez un nom ou un matricule dans la zone de recherche.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2Title" xml:space="preserve">
+    <value>Affiner la liste</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2" xml:space="preserve">
+    <value>Utilisez le bouton de filtre pour choisir une vue prédéfinie, un statut ou une unité.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3Title" xml:space="preserve">
+    <value>Ouvrir l’enregistrement</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3" xml:space="preserve">
+    <value>Le bouton en fin de ligne ouvre le profil d’un salarié ou le résumé d’une demande.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Purpose" xml:space="preserve">
+    <value>Préparez le dossier d’une nouvelle embauche sous forme de brouillon et voyez ce qui manque encore.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Audience" xml:space="preserve">
+    <value>Personnel RH autorisé à créer des brouillons d’embauche et à lire les dossiers des employés de toute l’entreprise.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1Title" xml:space="preserve">
+    <value>Identité</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1" xml:space="preserve">
+    <value>Choisissez la société, la date de début et le type de travailleur, puis saisissez le nom, la date de naissance et l’e-mail professionnel.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2Title" xml:space="preserve">
+    <value>Affectation</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2" xml:space="preserve">
+    <value>Choisissez l’unité d’organisation et le poste. Le responsable découle du poste.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3Title" xml:space="preserve">
+    <value>Enregistrer le brouillon</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3" xml:space="preserve">
+    <value>Utilisez « Enregistrer le brouillon » à tout moment. Un formulaire vide ne crée aucun brouillon et rien n’est envoyé en approbation depuis cette page.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4Title" xml:space="preserve">
+    <value>Vérification</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4" xml:space="preserve">
+    <value>Ouvrez la dernière étape pour voir ce qui manque et pour trancher sur les personnes qui semblent être la même.</value>
+  </data>
   <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>Définissez les types de congé et leurs règles.</value></data>
   <data name="Help.LEAVETYPES.Audience" xml:space="preserve"><value>Équipe des ressources humaines qui gère les congés</value></data>
   <data name="Help.LEAVETYPES.Step1Title" xml:space="preserve"><value>Créez un type de congé</value></data>

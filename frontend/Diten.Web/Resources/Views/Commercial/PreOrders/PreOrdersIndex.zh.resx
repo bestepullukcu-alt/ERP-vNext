@@ -488,7 +488,7 @@
     <value>租户设置要求每个订单都由经理审批。</value>
   </data>
   <data name="Need_soft" xml:space="preserve">
-    <value>有明细行超出软限额。</value>
+    <value>有明细行超出软限额或缺少信息。</value>
   </data>
   <data name="Approver_line" xml:space="preserve">
     <value>审批人：{0}</value>
@@ -707,7 +707,7 @@
     <value>租户设置：每个预订单都由经理审批。</value>
   </data>
   <data name="Why_me_soft" xml:space="preserve">
-    <value>有明细行超出软限额：</value>
+    <value>有明细行超出软限额或缺少信息：</value>
   </data>
   <data name="YouAreReportsTo" xml:space="preserve">
     <value>您是 {0} 的直属上级岗位（{1}）。</value>

@@ -16,6 +16,7 @@ public sealed class SubmitEmployeeDraftValidator : AbstractValidator<SubmitEmplo
 
         RuleFor(x => x.Request.IdempotencyKey)
             .NotEmpty()
-            .MaximumLength(200);
+            .MaximumLength(200)
+            .Must(FreeText.IsPlain).WithMessage(FreeText.Message);
     }
 }

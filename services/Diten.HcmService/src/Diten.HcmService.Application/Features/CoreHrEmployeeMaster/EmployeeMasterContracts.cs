@@ -2,76 +2,108 @@ using System.Text.Json.Serialization;
 
 namespace Diten.HcmService.Application.Features.CoreHrEmployeeMaster;
 
+/// <summary>A name that is read from another module, or why there is none. An empty name never stands for "none".</summary>
+public sealed record NamedValue(string State, string? Name = null)
+{
+    public const string Ok = "ok";
+    public const string None = "none";
+    public const string Forbidden = "forbidden";
+    public const string NotFound = "notFound";
+    public const string Unavailable = "unavailable";
+    public const string Removed = "removed";
+
+    public static NamedValue Of(string name) => new(Ok, name);
+}
+
 public sealed record EmployeeRegistryRowResponse(
-    Guid EmployeeId,
+    string Kind,
+    Guid Id,
     string EmployeeNumber,
-    Guid PersonId,
-    string DisplayName,
-    string WorkerType,
-    string EmploymentType,
-    Guid LegalEntityId,
-    string LegalEntityDisplayName,
-    string EmployeeStatus,
-    string SensitivityLevel,
-    DateOnly? HireDate,
-    DateTimeOffset UpdatedAt,
-    int Version,
-    [property: JsonPropertyName("etag")] string ETag,
-    EmployeeRowActions Actions);
+    string FullName,
+    NamedValue OrganizationUnit,
+    NamedValue Position,
+    NamedValue Manager,
+    DateOnly? StartDate,
+    string Status,
+    string ETag,
+    bool IsOwnDraft = false)
+{
+    public const string EmployeeKind = "employee";
+    public const string RequestKind = "request";
+}
 
 public sealed record EmployeeRegistrySearchResponse(
     IReadOnlyList<EmployeeRegistryRowResponse> Items,
-    int Page,
-    int PageSize,
-    long TotalCount);
+    long Total,
+    long FilteredTotal,
+    DirectoryStates Directory);
 
-public sealed record EmployeeRowActions(
-    bool CanView,
-    bool CanEditLegal,
-    bool CanEditEmployment,
-    bool CanChangeStatus,
-    bool CanAttachEvidence,
-    bool CanExport);
+/// <summary>Whether the two directories behind the names answered.</summary>
+public sealed record DirectoryStates(string OrganizationUnits, string Positions);
+
+/// <summary>
+/// The sensitive values, only in an answer to someone who may see them; an empty one was never entered. An answer without
+/// this object says that they are hidden.
+/// </summary>
+public sealed record EmployeeSensitiveResponse(DateOnly? DateOfBirth, string? PersonalEmail, string? MobilePhone);
 
 public sealed record EmployeeDetailResponse(
-    Guid EmployeeId,
     string EmployeeNumber,
-    Guid PersonId,
-    EmployeeLegalProfileResponse LegalProfile,
-    IReadOnlyList<EmploymentRecordResponse> EmploymentRecords,
-    string EmployeeStatus,
-    string SensitivityLevel,
-    bool SensitiveFieldsMasked,
-    int Version,
-    [property: JsonPropertyName("etag")] string ETag,
-    DateTimeOffset UpdatedAt);
-
-public sealed record EmployeeLegalProfileResponse(
-    string LegalFirstName,
-    string? LegalMiddleName,
-    string LegalLastName,
-    string? PreferredName,
-    DateOnly? DateOfBirth,
-    string? NationalityCode,
+    string FullName,
+    string FirstName,
+    string? MiddleName,
+    string LastName,
+    string Status,
+    DateOnly? StartDate,
+    string? WorkerType,
+    NamedValue LegalEntity,
+    NamedValue OrganizationUnit,
+    NamedValue Position,
+    NamedValue Manager,
     string? WorkEmail,
-    string? PersonalEmail,
-    string? Phone,
-    bool GovernmentIdentifierPresent);
-
-public sealed record EmploymentRecordResponse(
-    Guid EmploymentRecordId,
-    Guid LegalEntityId,
-    Guid OrganizationUnitId,
-    Guid PositionId,
-    DateOnly StartDate,
-    DateOnly? EndDate,
-    string ContractType,
-    string? ProbationStatus,
+    string? ContractType,
+    DateOnly? ContractEndDate,
+    string? WorkMode,
     DateOnly? ProbationEndDate,
-    string EmploymentStatus,
-    string ApprovalStatus,
-    int Version,
-    [property: JsonPropertyName("etag")] string ETag);
+    DateOnly? FirstHireDate,
+    bool SensitiveHidden,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] EmployeeSensitiveResponse? Sensitive);
+
+public sealed record EmployeeDraftSummaryResponse(
+    string FullName,
+    string RequestStatus,
+    NamedValue Owner,
+    NamedValue LegalEntity,
+    NamedValue OrganizationUnit,
+    NamedValue Position,
+    NamedValue Manager,
+    DateOnly? StartDate,
+    string? WorkerType,
+    string? ContractType,
+    DateOnly? ContractEndDate,
+    string? WorkMode,
+    string? WorkEmail,
+    DateTimeOffset? SubmittedAtUtc,
+    string ETag,
+    bool SensitiveHidden,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] EmployeeSensitiveResponse? Sensitive);
+
+/// <summary>One changed field. A hidden or a technical value has no old and no new value in the answer at all.</summary>
+public sealed record EmployeeHistoryChangeResponse(
+    string Field,
+    bool Hidden,
+    bool Reference,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? OldValue,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? NewValue);
+
+public sealed record EmployeeHistoryItemResponse(
+    DateTimeOffset OccurredAtUtc,
+    string Event,
+    NamedValue Actor,
+    string? Reason,
+    IReadOnlyList<EmployeeHistoryChangeResponse> Changes);
+
+public sealed record EmployeeHistoryResponse(IReadOnlyList<EmployeeHistoryItemResponse> Items, long Total);
 
 public sealed record EmployeeProfilePatchRequest(
     [property: JsonPropertyName("etag")] string ETag,

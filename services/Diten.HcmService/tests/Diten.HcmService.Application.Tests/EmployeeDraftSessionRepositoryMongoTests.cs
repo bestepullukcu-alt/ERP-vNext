@@ -1,3 +1,4 @@
+using Diten.HcmService.Application.Common;
 using Diten.HcmService.Application.Tests.TestInfrastructure;
 using Diten.HcmService.Domain.Entities;
 using Diten.HcmService.Domain.Repositories;
@@ -30,21 +31,30 @@ public sealed class EmployeeDraftSessionRepositoryMongoTests
         services.AddPersistence(configuration);
         await using var provider = services.BuildServiceProvider();
         var repository = provider.GetRequiredService<IEmployeeDraftSessionRepository>();
+        var unitOfWork = provider.GetRequiredService<IHcmUnitOfWork>();
         var mongoClient = provider.GetRequiredService<IMongoClient>();
         var database = provider.GetRequiredService<IMongoDatabase>();
 
         try
         {
             var tenantId = Guid.Parse("00000000-0000-0000-0000-000000000001");
+            var ownerUserId = Guid.Parse("00000000-0000-0000-0000-000000000002");
             var draftSession = new EmployeeDraftSession
             {
                 TenantId = tenantId,
+                OwnerUserId = ownerUserId,
                 SourceContext = "repository-test",
                 ClientReference = "client-1",
                 CreateIdempotencyKeyHash = "create-key"
             };
 
-            await repository.AddAsync(draftSession, CancellationToken.None);
+            await unitOfWork.ExecuteAsync(
+                async (_, token) =>
+                {
+                    await repository.AddAsync(draftSession, token);
+                    return true;
+                },
+                CancellationToken.None);
             var rawCollection = database.GetCollection<BsonDocument>("hcm_employee_draft_sessions");
             var rawDocument = await rawCollection.Find(Builders<BsonDocument>.Filter.Empty).FirstOrDefaultAsync();
             Assert.NotNull(rawDocument);
@@ -63,12 +73,14 @@ public sealed class EmployeeDraftSessionRepositoryMongoTests
             var crossTenant = await repository.GetByIdAsync(Guid.NewGuid(), draftSession.Id, CancellationToken.None);
             Assert.Null(crossTenant);
 
-            var idempotencyReplay = await repository.GetByCreateIdempotencyKeyAsync(tenantId, "create-key", CancellationToken.None);
+            var idempotencyReplay = await repository.GetByCreateIdempotencyKeyAsync(tenantId, ownerUserId, "create-key", CancellationToken.None);
             Assert.NotNull(idempotencyReplay);
             Assert.Equal(draftSession.Id, idempotencyReplay.Id);
 
-            loaded.Touch("save-key");
-            var replaced = await repository.ReplaceAsync(loaded, expectedVersion: 1, CancellationToken.None);
+            loaded.Touch("save-key", changedBy: null);
+            var replaced = await unitOfWork.ExecuteAsync(
+                (_, token) => repository.ReplaceAsync(loaded, expectedVersion: 1, token),
+                CancellationToken.None);
             Assert.True(replaced);
 
             var saved = await repository.GetByIdAsync(tenantId, draftSession.Id, CancellationToken.None);

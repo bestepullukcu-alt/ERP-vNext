@@ -4,31 +4,49 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
-  <data name="EmployeeMasterTitle" xml:space="preserve"><value>Реестр сотрудников</value></data>
-  <data name="PageDescription" xml:space="preserve"><value>Поиск строк сотрудников арендатора с безопасными полями реестра.</value></data>
-  <data name="ForbiddenState" xml:space="preserve"><value>У вас нет разрешения на поиск строк реестра сотрудников.</value></data>
-  <data name="DependencyError" xml:space="preserve"><value>Зависимость реестра сотрудников недоступна.</value></data>
-  <data name="EmptyState" xml:space="preserve"><value>Строки реестра сотрудников недоступны.</value></data>
-  <data name="FilteredEmptyState" xml:space="preserve"><value>Нет строк реестра сотрудников, соответствующих текущим фильтрам.</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>Загрузка реестра сотрудников...</value></data>
-  <data name="NoViewPermission" xml:space="preserve"><value>Нет доступа к просмотру</value></data>
-  <data name="EmployeeNumber" xml:space="preserve"><value>Номер сотрудника</value></data>
-  <data name="DisplayName" xml:space="preserve"><value>Отображаемое имя</value></data>
-  <data name="WorkerType" xml:space="preserve"><value>Тип работника</value></data>
-  <data name="EmploymentType" xml:space="preserve"><value>Тип занятости</value></data>
-  <data name="SensitivityLevel" xml:space="preserve"><value>Чувствительность</value></data>
-  <data name="LegalEntity" xml:space="preserve"><value>Юридическое лицо</value></data>
-  <data name="LegalEntityId" xml:space="preserve"><value>ID юридического лица</value></data>
-  <data name="HireDate" xml:space="preserve"><value>Дата найма</value></data>
-  <data name="UpdatedAt" xml:space="preserve"><value>Обновлено</value></data>
   <data name="Actions" xml:space="preserve"><value>Действия</value></data>
-  <data name="QuickView" xml:space="preserve"><value>Быстрый просмотр</value></data>
+  <data name="EmployeeMasterTitle" xml:space="preserve"><value>Сотрудники</value></data>
+  <data name="EmployeeNumber" xml:space="preserve"><value>Табельный номер</value></data>
+  <data name="EmptyState" xml:space="preserve"><value>Сотрудников пока нет.</value></data>
+  <data name="ErrorAccessRefused" xml:space="preserve"><value>В доступе к этим сведениям отказано.</value></data>
+  <data name="ErrorBadRequest" xml:space="preserve"><value>Запрос неверен. Измените поиск или фильтры и повторите.</value></data>
+  <data name="ErrorDependency" xml:space="preserve"><value>Нужная странице служба не ответила. Повторите позже.</value></data>
+  <data name="ErrorForbidden" xml:space="preserve"><value>У вас нет прав на просмотр этих сведений.</value></data>
+  <data name="ErrorGeneric" xml:space="preserve"><value>Не удалось прочитать сведения.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>Запись не найдена.</value></data>
+  <data name="ErrorProtectedUnreadable" xml:space="preserve"><value>Не удалось прочитать защищённое поле записи. Обратитесь к системному администратору.</value></data>
+  <data name="ErrorServer" xml:space="preserve"><value>Произошла ошибка. Повторите попытку.</value></data>
+  <data name="ErrorUnauthorized" xml:space="preserve"><value>Сеанс завершён. Войдите снова.</value></data>
+  <data name="ErrorUnavailable" xml:space="preserve"><value>Служба сейчас недоступна. Повторите позже.</value></data>
+  <data name="FilteredEmptyState" xml:space="preserve"><value>Нет записей, подходящих под поиск или фильтры.</value></data>
+  <data name="FullName" xml:space="preserve"><value>ФИО</value></data>
+  <data name="Manager" xml:space="preserve"><value>Руководитель</value></data>
+  <data name="NameForbidden" xml:space="preserve"><value>Нет прав на просмотр названия</value></data>
+  <data name="NameNotFound" xml:space="preserve"><value>Не найдено</value></data>
+  <data name="NameRemoved" xml:space="preserve"><value>Удалено</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>Не удалось прочитать название</value></data>
+  <data name="NumberOnApproval" xml:space="preserve"><value>Присваивается при согласовании</value></data>
+  <data name="OrganizationUnit" xml:space="preserve"><value>Подразделение</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Сотрудники и открытые заявки на приём</value></data>
+  <data name="Position" xml:space="preserve"><value>Должность</value></data>
+  <data name="QuickView" xml:space="preserve"><value>Открыть</value></data>
+  <data name="StartDate" xml:space="preserve"><value>Дата выхода</value></data>
+  <data name="StatusActive" xml:space="preserve"><value>Работает</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>Отменено</value></data>
   <data name="StatusDraft" xml:space="preserve"><value>Черновик</value></data>
-  <data name="StatusActive" xml:space="preserve"><value>Активен</value></data>
-  <data name="StatusInactive" xml:space="preserve"><value>Неактивен</value></data>
-  <data name="WorkerTypeEmployee" xml:space="preserve"><value>Сотрудник</value></data>
-  <data name="WorkerTypeContingent" xml:space="preserve"><value>Временный работник</value></data>
-  <data name="EmploymentTypeFullTime" xml:space="preserve"><value>Полная занятость</value></data>
-  <data name="EmploymentTypePartTime" xml:space="preserve"><value>Частичная занятость</value></data>
-  <data name="EmploymentTypeFixedTerm" xml:space="preserve"><value>Срочный договор</value></data>
+  <data name="StatusPendingApproval" xml:space="preserve"><value>Ожидает согласования</value></data>
+  <data name="StatusPendingStart" xml:space="preserve"><value>Ожидает выхода</value></data>
+  <data name="UnitFilterForbidden" xml:space="preserve"><value>Для фильтра по подразделению нужно право: platform.organization-units.read</value></data>
+  <data name="UnitFilterUnavailable" xml:space="preserve"><value>Не удалось прочитать список подразделений.</value></data>
+  <data name="UnnamedDraft" xml:space="preserve"><value>Черновик без имени</value></data>
+  <data name="ViewAll" xml:space="preserve"><value>Все</value></data>
+  <data name="ViewAwaitingMyApproval" xml:space="preserve"><value>Ждут моего согласования</value></data>
+  <data name="ViewFilter" xml:space="preserve"><value>Готовый вид</value></data>
+  <data name="ViewMyDrafts" xml:space="preserve"><value>Мои черновики</value></data>
+  <data name="ViewProfile" xml:space="preserve"><value>Открыть профиль</value></data>
+  <data name="ViewRequest" xml:space="preserve"><value>Открыть сводку заявки</value></data>
+  <data name="ViewStartingSoon" xml:space="preserve"><value>Скоро выходят</value></data>
+  <data name="NoManager" xml:space="preserve"><value>Нет руководителя</value></data>
+  <data name="NewEmployee" xml:space="preserve"><value>Новый сотрудник</value></data>
+  <data name="EditDraft" xml:space="preserve"><value>Изменить черновик</value></data>
 </root>
