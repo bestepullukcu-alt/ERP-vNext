@@ -42,8 +42,12 @@ public sealed class FileWatcherGuardTests
             using var client = factory.CreateClient();
             var environment = factory.Services.GetRequiredService<IWebHostEnvironment>();
 
-            AssertPolls("content root", environment.ContentRootFileProvider);
-            AssertPolls("web root", environment.WebRootFileProvider);
+            // Both roots are looked at before asserting, so a failure names every root that does not poll.
+            var notPolling = new List<string>();
+            if (!Polls("content root", environment.ContentRootFileProvider)) notPolling.Add("content root");
+            if (!Polls("web root", environment.WebRootFileProvider)) notPolling.Add("web root");
+
+            Assert.True(notPolling.Count == 0, $"A file provider does not poll: {string.Join(", ", notPolling)}.");
         }
         finally
         {
@@ -81,13 +85,13 @@ public sealed class FileWatcherGuardTests
         }
     }
 
-    private static void AssertPolls(string name, IFileProvider provider)
+    private static bool Polls(string name, IFileProvider provider)
     {
         var physical = PhysicalProviders(provider).ToList();
 
         Assert.True(physical.Count > 0, $"The {name} has no PhysicalFileProvider to check.");
         // Only UseActivePolling is read: once a provider has built its watcher, UsePollingFileWatcher returns false (PhysicalFileProvider.cs:91-94).
-        Assert.All(physical, p => Assert.True(p.UseActivePolling, $"A {name} provider does not poll."));
+        return physical.All(p => p.UseActivePolling);
     }
 
     private static IEnumerable<PhysicalFileProvider> PhysicalProviders(IFileProvider provider) => provider switch
