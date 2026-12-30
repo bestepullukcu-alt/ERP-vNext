@@ -66,9 +66,9 @@ public static class TimerRules
         => Math.Min(TimeEntryLimits.MaxRowMinutes, DraftMinutes((long)Math.Max(0, (endAt - startAt).TotalSeconds)));
 
     /// <summary>
-    /// DL-12 (D8-L) — did the meeting LAST longer than one row can hold? Such a meeting gives no suggestion. The length is
-    /// the elapsed time between the two instants (a night the clocks change counts its real hours), measured before any
-    /// rounding: exactly 16 hours is not over, one second more is.
+    /// DL-12 (D8-L) — is the meeting SCHEDULED for longer than one row can hold? Such a meeting gives no suggestion. The
+    /// length is the elapsed time between its scheduled start and end (a night the clocks change counts its real hours),
+    /// measured before any rounding: exactly 16 hours is not over, one second more is.
     /// </summary>
     public static bool LastsTooLongToSuggest(DateTimeOffset startAt, DateTimeOffset endAt)
         => endAt - startAt > TimeSpan.FromMinutes(TimeEntryLimits.MaxRowMinutes);

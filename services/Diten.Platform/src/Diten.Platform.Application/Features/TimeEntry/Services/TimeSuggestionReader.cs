@@ -49,8 +49,8 @@ public interface ITimeSuggestionReader
 /// MOD-0280-FU01 D8 — meeting suggestions, derived. A suggestion exists for every meeting the person ACCEPTED that is not
 /// cancelled, has ENDED, and started on a local day of the week up to today; its id is deterministic per (meeting,
 /// person) until the person decides, and the stored decision carries the same id after. Declined or pending invitations
-/// produce nothing (the meeting port does not return them). A meeting that lasted more than 16 hours gives none either,
-/// unless the person had already accepted it (D8-L).
+/// produce nothing (the meeting port does not return them). A meeting scheduled for more than 16 hours gives none
+/// either, unless the person had already accepted the SUGGESTION (D8-L).
 ///
 /// <para><b>No row is written by reading</b> — the pack's "created lazily when the week is read" is met by the
 /// deterministic id: the suggestion is addressable from the first read, and the row appears only when the person acts.</para>
