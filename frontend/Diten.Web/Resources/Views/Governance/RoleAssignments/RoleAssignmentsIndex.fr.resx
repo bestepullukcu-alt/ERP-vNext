@@ -84,7 +84,7 @@
   <data name="ActionVerb_Publish" xml:space="preserve"><value>Publier</value></data>
   <data name="ActionVerb_Submit" xml:space="preserve"><value>Soumettre</value></data>
   <data name="ActionVerb_Cancel" xml:space="preserve"><value>Annuler</value></data>
-  <data name="ActionVerb_CancelAnyDraft" xml:space="preserve"><value>Annuler n'importe quel brouillon</value></data>
+  <data name="ActionVerb_CancelAnyDraft" xml:space="preserve"><value>Annuler tout brouillon</value></data>
   <data name="ActionVerb_Validate" xml:space="preserve"><value>Valider</value></data>
   <data name="ActionVerb_Run" xml:space="preserve"><value>Exécuter</value></data>
   <data name="ActionVerb_Execute" xml:space="preserve"><value>Exécuter</value></data>

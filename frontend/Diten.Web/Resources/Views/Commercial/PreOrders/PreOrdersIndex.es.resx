@@ -488,7 +488,7 @@
     <value>La configuración del inquilino envía cada pedido al responsable.</value>
   </data>
   <data name="Need_soft" xml:space="preserve">
-    <value>Una línea supera un límite flexible.</value>
+    <value>Una línea supera un límite flexible o le falta información.</value>
   </data>
   <data name="Approver_line" xml:space="preserve">
     <value>Aprobador: {0}</value>
@@ -707,7 +707,7 @@
     <value>La configuración del inquilino: cada prepedido va al responsable.</value>
   </data>
   <data name="Why_me_soft" xml:space="preserve">
-    <value>Una línea supera un límite flexible:</value>
+    <value>Una línea supera un límite flexible o le falta información:</value>
   </data>
   <data name="YouAreReportsTo" xml:space="preserve">
     <value>Usted ocupa el puesto superior de {0} ({1}).</value>

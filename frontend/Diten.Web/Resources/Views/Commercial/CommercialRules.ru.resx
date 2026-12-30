@@ -85,6 +85,12 @@
   <data name="Rule.Reason.discount.not-allowed-quantity-mode" xml:space="preserve">
     <value>нет действующего прайс-листа, скидку ввести нельзя</value>
   </data>
+  <data name="Rule.destination.unknown" xml:space="preserve">
+    <value>Требуется согласование руководителя: страна аптеки неизвестна, правило для этой страны проверить не удалось</value>
+  </data>
+  <data name="Rule.Reason.destination.unknown" xml:space="preserve">
+    <value>страна аптеки неизвестна, правило для этой страны проверить не удалось</value>
+  </data>
   <data name="Rule.pre_order_request_invalid" xml:space="preserve">
     <value>Запрос недействителен.</value>
   </data>
