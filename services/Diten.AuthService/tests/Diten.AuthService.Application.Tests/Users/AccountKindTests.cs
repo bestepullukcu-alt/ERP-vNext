@@ -59,8 +59,9 @@ public sealed class AccountKindTests
     // MOD-0280-FU02 DL-0 (owner decision 2026-10-31) added the three HR leave read keys as the eleventh to thirteenth.
     // MOD-0360-FU01 DL-2.0 (AC-28, Auth owner decision 2026-11-24) added the two supplier-portal keys as the fourteenth and fifteenth.
     // MOD-0149-FU02 (K-VIS-4, OD-11, 2026-12-15) added crm.account.read-all and crm.contact.read-all as the sixteenth and seventeenth.
+    // MOD-0018-FU36 DL-1 (MOD-0251 Ö-6; owner decision A-4, 2026-12-24) added the three mod0251.employee keys as the eighteenth to twentieth.
     [Fact]
-    public void The_explicit_grant_only_set_is_exactly_the_seventeen_owner_decided_keys()
+    public void The_explicit_grant_only_set_is_exactly_the_twenty_owner_decided_keys()
     {
         Assert.True(ExplicitGrantOnlyPermissions.Keys.Contains("auth.users.account-kind.manage"));
         Assert.True(ExplicitGrantOnlyPermissions.Keys.Contains("AUTH.USERS.ACCOUNT-KIND.MANAGE")); // case-insensitive, like the catalog
@@ -80,9 +81,12 @@ public sealed class AccountKindTests
         Assert.True(ExplicitGrantOnlyPermissions.Keys.Contains("supplychain.supplier-portal.submit"));
         Assert.True(ExplicitGrantOnlyPermissions.Keys.Contains("crm.account.read-all"));
         Assert.True(ExplicitGrantOnlyPermissions.Keys.Contains("crm.contact.read-all"));
+        Assert.True(ExplicitGrantOnlyPermissions.Keys.Contains("mod0251.employee.read-tenant-wide"));
+        Assert.True(ExplicitGrantOnlyPermissions.Keys.Contains("mod0251.employee.cancel-any-draft"));
+        Assert.True(ExplicitGrantOnlyPermissions.Keys.Contains("mod0251.employee.link-account"));
         // Main sync (2026-10-11): the CT line's task-request key and main's two CRM read-all keys (VP-2). Main sync
         // 2026-10-14 (WP-LANE-MAIN-SYNC-03): main's crm.doctor-insights.read-all (cf3eab450) joins them — 10, each by name.
-        Assert.Equal(17, ExplicitGrantOnlyPermissions.Keys.Count);
+        Assert.Equal(20, ExplicitGrantOnlyPermissions.Keys.Count);
         Assert.False(ExplicitGrantOnlyPermissions.Keys.Contains("auth.users.lookup")); // lookup is an ORDINARY tenant key
     }
 

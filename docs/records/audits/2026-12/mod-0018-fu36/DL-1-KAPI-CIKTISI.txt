@@ -1,0 +1,18 @@
+MOD-0018-FU36 DL-1 — onay kapisi ciktisi (AC-14), 2026-12-30
+
+$ python3 scripts/pack_approval.py check <paket>   (HEAD = d3af080e9, ana dal 378729a3e icinde)
+PACK-APPROVAL v1 — execution/domains/platform-shared-services/module-packs/MOD-0018-FU36-employee-explicit-grant-permission-keys.md @ HEAD
+hesaplanan risk: HIGH
+  - ilk onay — paketin onaylı bir önceki sürümü yok
+whole_pack işareti — onay HIGH sayılır (yetkili ikinci kişi ve insan adımı)
+inceleme (CT-APR-02): gerekli — onaylı önceki sürüm yok (ilk onay ya da iptal sonrası)
+  - başka sürümlere 4 inceleme (UYGUN DEĞİL: 0) — bu sürüm için sayılmaz
+  - bu sürüm için 1 inceleme: claude UYGUN
+insan adımı: satırı ekleyen ali tufanoğlu, merge eden bestepullukcu-alt (378729a3e3d2) — git'ten türetildi; PR #629: açan gmg-erp, merge eden bestepullukcu-alt (GitHub)
+sonuç: onaylı — HIGH · onaylayan bestepullukcu-alt · 2026-12-29
+çıkış: 0
+
+--- surec sabotaji: paketin sonuna bir bosluk eklenmis kopya (dala girmeyen gecici commit), --ref ile
+PACK-APPROVAL v1 — execution/domains/platform-shared-services/module-packs/MOD-0018-FU36-employee-explicit-grant-permission-keys.md @ 9912aba456120375dfe9309bad3fa1cd8fbd08ff
+sonuç: paket onaydan sonra değişti (2 satır) — yeniden onay gerekli
+çıkış: 1
