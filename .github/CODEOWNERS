@@ -43,3 +43,8 @@
 /scripts/tests/                                          @gmg-10 @Bestepul @bestepullukcu-alt @GMG-ERP
 /.github/ci/                                             @gmg-10 @Bestepul @bestepullukcu-alt @GMG-ERP
 /scripts/ci_select_suites.py                             @gmg-10 @Bestepul @bestepullukcu-alt @GMG-ERP
+# MOD-0010-FU01 DL-1 (AC-68): the live release tool, the release notes and the CI guard change only with a code-owner
+# review. Same owner list; no new owner.
+/scripts/release/                                        @gmg-10 @Bestepul @bestepullukcu-alt @GMG-ERP
+/execution/release/yayin-notlari/                        @gmg-10 @Bestepul @bestepullukcu-alt @GMG-ERP
+/tests/architecture/TenantArchitecture.ArchitectureTests/CiServiceTestsGuardTests.cs @gmg-10 @Bestepul @bestepullukcu-alt @GMG-ERP

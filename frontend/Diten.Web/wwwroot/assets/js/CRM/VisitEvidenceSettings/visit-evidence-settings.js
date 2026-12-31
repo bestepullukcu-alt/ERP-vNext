@@ -492,19 +492,36 @@
     }
 
     // ── C1 — the effective rules of a rep ────────────────────────────────────────────────────────────────────
-    let repTimer = null;
-    function loadReps(q, selectId, selected) {
+    // WP-VW-W4-FIX-n — each box has its own last search: only its answer draws, and the rep already chosen stays listed and
+    // selected (the select always shows the rep that will be sent).
+    const repSearch = { 've-look': { timer: null, ask: 0 }, 've-nx-rep': { timer: null, ask: 0 } };
+    const dropRepSearch = selectId => { clearTimeout(repSearch[selectId].timer); return ++repSearch[selectId].ask; };
+    const pickedRep = selectId => (selectId === 've-look' ? state.look : state.nx ? state.nx.resourceId : '') || '';
+
+    function drawReps(selectId, reps, note) {
+        const s = el(selectId);
+        if (!s) { return; }
+        const picked = pickedRep(selectId);
+        const rows = !picked || reps.some(x => x.resourceId === picked) ? reps : [{ resourceId: picked, displayName: nameOf(picked) }].concat(reps);
+        s.innerHTML = '<option value="">' + esc(note || L.LookPlaceholder || '') + '</option>'
+            + rows.map(x => '<option value="' + esc(x.resourceId) + '"' + (x.resourceId === picked ? ' selected' : '') + '>' + esc(F.isolate(x.displayName)) + '</option>').join('');
+    }
+
+    function loadReps(q, selectId) {
+        const asked = dropRepSearch(selectId);
         return get('/policy/reps' + (q ? '?q=' + encodeURIComponent(q) : '')).then(r => {
             const reps = data(r) || [];
             reps.forEach(x => { state.repNames[x.resourceId] = x.displayName; });
-            if (!q) { state.reps = reps; }
-            const s = el(selectId);
-            if (s) {
-                s.innerHTML = '<option value="">' + esc(L.LookPlaceholder || '') + '</option>'
-                    + reps.map(x => '<option value="' + esc(x.resourceId) + '"' + (x.resourceId === selected ? ' selected' : '') + '>' + esc(F.isolate(x.displayName)) + '</option>').join('');
-            }
+            if (!q && r.ok) { state.reps = reps; }
+            if (asked === repSearch[selectId].ask) { drawReps(selectId, reps, r.ok ? '' : L.AddUnavailable); }
             return reps;
         });
+    }
+
+    function searchReps(selectId, text) {
+        dropRepSearch(selectId);
+        drawReps(selectId, [], L.LookSearching); // the names of the text before are gone at once
+        repSearch[selectId].timer = setTimeout(() => loadReps(text.trim(), selectId), 250);
     }
 
     function openLook(resourceId) {
@@ -817,7 +834,7 @@
         el('ve-nx-why').value = '';
         el('ve-nx-rep-search').value = '';
         show('ve-nx-error', false);
-        loadReps('', 've-nx-rep', '');
+        loadReps('', 've-nx-rep');
         renderNew();
         const d = drawer('ve-new-drawer'); if (d) { d.show(); }
     }
@@ -957,9 +974,9 @@
     on('ve-add-pick', 'change', e => { const ok = el('ve-add-confirm'); if (ok) { ok.disabled = !e.target.value; } });
     on('ve-add-confirm', 'click', confirmAdd);
     on('ve-history-scope', 'change', e => { state.historyFilter = e.target.value; if (state.tables.history) { state.tables.history.reload(); } });
-    on('ve-look-search', 'input', e => { clearTimeout(repTimer); const q = e.target.value.trim(); repTimer = setTimeout(() => loadReps(q, 've-look', state.look), 250); });
+    on('ve-look-search', 'input', e => searchReps('ve-look', e.target.value));
     on('ve-nx-rep', 'change', e => pickRep(e.target.value));
-    on('ve-nx-rep-search', 'input', e => { clearTimeout(repTimer); const q = e.target.value.trim(); repTimer = setTimeout(() => loadReps(q, 've-nx-rep', state.nx ? state.nx.resourceId : ''), 250); });
+    on('ve-nx-rep-search', 'input', e => searchReps('ve-nx-rep', e.target.value));
     on('ve-nx-from', 'change', e => { state.nx.startDate = e.target.value; el('ve-nx-to').min = e.target.value; renderNew(); });
     on('ve-nx-to', 'change', e => { state.nx.endDate = e.target.value; renderNew(); });
     on('ve-nx-why', 'input', e => { state.nx.reason = e.target.value; renderNew(); });
@@ -989,7 +1006,7 @@
         openException: (id, options) => openException(id, options)
     };
 
-    loadReps('', 've-look', '');
+    loadReps('', 've-look');
     loadPolicy();
     loadExceptions();
     renderTree();

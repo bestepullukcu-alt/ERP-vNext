@@ -3,6 +3,7 @@ using Diten.Platform.Application.Contracts;
 using Diten.Platform.Application.Features.Meetings.Services;
 using Diten.Platform.Application.Features.Notifications;
 using Diten.Platform.Application.Features.Notifications.Services;
+using Diten.Platform.Application.Features.WorkingHours;
 using Diten.Platform.Common.Tenancy;
 using Diten.Platform.Domain.Entities.Meetings;
 using Diten.Platform.Infrastructure.Settings;
@@ -47,19 +48,22 @@ public sealed class MeetingInviteMailer : IMeetingInviteMailer
     private readonly ITenantContext _tenantContext;
     private readonly AuthServiceOptions _authServiceOptions;
     private readonly ILogger<MeetingInviteMailer> _logger;
+    private readonly IWorkingHoursProvider _workingHours;
 
     public MeetingInviteMailer(
         INotificationEventDispatchAdapter notifications,
         ITaskNotificationRecipientResolver recipients,
         ITenantContext tenantContext,
         IOptions<AuthServiceOptions> authServiceOptions,
-        ILogger<MeetingInviteMailer> logger)
+        ILogger<MeetingInviteMailer> logger,
+        IWorkingHoursProvider workingHours)
     {
         _notifications = notifications;
         _recipients = recipients;
         _tenantContext = tenantContext;
         _authServiceOptions = authServiceOptions.Value;
         _logger = logger;
+        _workingHours = workingHours;
     }
 
     public Task<MeetingInviteDeliveryResult> SendInviteAsync(
@@ -180,7 +184,9 @@ public sealed class MeetingInviteMailer : IMeetingInviteMailer
                 ? resolved
                 : resolved.Where(r => r.UserId != meeting.OrganizerUserId).ToList();
 
-            var variables = BuildVariables(meeting, meetingTypeName, organizerName);
+            // S29 — the zone is read once per operation, and only when mail is going to be sent.
+            var zone = await ReadOrganizerZoneAsync(eventCode, meeting, ct);
+            var variables = BuildVariables(meeting, meetingTypeName, organizerName, zone);
 
             var othersResult = otherRows.Count > 0
                 ? await DispatchGroupAsync(eventCode, meeting.Id, otherRows, variables, icsAttachment, ct)
@@ -297,12 +303,47 @@ public sealed class MeetingInviteMailer : IMeetingInviteMailer
     private string MeetingDeepLink(Guid meetingId)
         => $"{_authServiceOptions.FrontendBaseUrl.TrimEnd('/')}/Meetings/{meetingId}";
 
-    private Dictionary<string, object?> BuildVariables(Meeting meeting, string meetingTypeName, string organizerName) => new()
+    /// <summary>S29 — the organizer's zone, as <see cref="IWorkingHoursProvider"/> answers it in the request's tenant;
+    /// only the zone and where it came from are read from the answer, so the start's UTC day is enough. An answer that
+    /// says the zone is <see cref="CompanyTimeZoneSource.Unreadable"/> still carries one: the times are written in it and
+    /// one warning line says so. A provider that fails neither stops the mail nor the write behind it (K12): the times
+    /// are then written in UTC with the same line, without the exception object or its message.</summary>
+    private async Task<TimeZoneInfo> ReadOrganizerZoneAsync(string eventCode, Meeting meeting, CancellationToken ct)
+    {
+        var day = DateOnly.FromDateTime(meeting.StartAt.UtcDateTime);
+        try
+        {
+            var hours = await _workingHours.GetWorkingWindowsAsync(meeting.OrganizerUserId, day, day, ct);
+            if (hours.ZoneSource == CompanyTimeZoneSource.Unreadable)
+            {
+                WarnZoneUnreadable(eventCode, meeting.Id, "<none>");
+            }
+
+            return hours.TimeZone;
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            WarnZoneUnreadable(eventCode, meeting.Id, ex.GetType().Name);
+            return TimeZoneInfo.Utc;
+        }
+    }
+
+    private void WarnZoneUnreadable(string eventCode, Guid meetingId, string exceptionType)
+        => _logger.LogWarning(
+            "meeting.invite.zone_unreadable EventCode={EventCode} MeetingId={MeetingId} TenantId={TenantId} ExceptionType={ExceptionType}",
+            eventCode, meetingId, _tenantContext.TenantId, exceptionType);
+
+    private Dictionary<string, object?> BuildVariables(
+        Meeting meeting, string meetingTypeName, string organizerName, TimeZoneInfo zone) => new()
     {
         ["MeetingTitle"] = meeting.Title,
         ["MeetingType"] = meetingTypeName,
-        ["StartAt"] = meeting.StartAt.ToString("yyyy-MM-dd HH:mm"),
-        ["EndAt"] = meeting.EndAt.ToString("yyyy-MM-dd HH:mm"),
+        ["StartAt"] = MeetingMailTimeFormatter.Format(meeting.StartAt, zone),
+        ["EndAt"] = MeetingMailTimeFormatter.Format(meeting.EndAt, zone),
         ["Organizer"] = organizerName,
         ["Location"] = meeting.Location ?? string.Empty,
         ["MeetingUrl"] = MeetingDeepLink(meeting.Id)

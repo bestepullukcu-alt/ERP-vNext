@@ -156,6 +156,28 @@ public sealed class HttpWorkItemBridgeTests
             Assert.Single(board.UnavailableSources).ReasonCode);
     }
 
+    /// <summary>
+    /// MOD-0024-FU01 AC-2 / AC-16a, on the wire: what a remote module writes in <c>tab</c> and <c>segment</c> does not
+    /// survive; the <c>updatedAt</c> it sends does, unchanged, and is absent when it sends none.
+    /// </summary>
+    [Fact]
+    public async Task A_remote_items_tab_is_decided_here_and_its_updatedAt_is_passed_through()
+    {
+        var updatedAt = new DateTimeOffset(2026, 11, 20, 9, 30, 0, TimeSpan.FromHours(3));
+        var silent = await Board(
+            Reply(HttpStatusCode.OK, Projection("alpha", "remote-1")), budget: TimeSpan.FromSeconds(30));
+        var telling = await Board(
+            Reply(HttpStatusCode.OK, Projection("alpha", "remote-1").Replace(
+                "\"id\":\"remote-1\"",
+                "\"id\":\"remote-1\",\"tab\":\"history\",\"segment\":\"bekleyen\",\"updatedAt\":\"2026-11-20T09:30:00+03:00\"")),
+            budget: TimeSpan.FromSeconds(30));
+
+        var before = silent.Items.Single(i => i.Id == "remote-1");
+        var after = telling.Items.Single(i => i.Id == "remote-1");
+        Assert.Equal(("islerim", "aktif", null), (before.Tab, before.Segment, before.UpdatedAt));
+        Assert.Equal(("islerim", "aktif", updatedAt), (after.Tab, after.Segment, after.UpdatedAt));
+    }
+
     // ── (c) A REMOTE TIMEOUT IS THE SAME, WITH ITS OWN REASON ─────────────────
 
     /// <summary>

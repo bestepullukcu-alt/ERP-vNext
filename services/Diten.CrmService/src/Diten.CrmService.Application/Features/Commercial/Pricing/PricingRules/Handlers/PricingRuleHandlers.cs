@@ -634,10 +634,27 @@ public sealed class PricingRuleQueryHandlers :
             return PricingCommon.Invalid<PricingTrialDto>("The destination country is a two-letter code.");
         }
 
-        if (input.DistributorAccountId is { } distributorId
-            && (await PricingRuleDistributor.CheckAsync<PricingTrialDto>(_sellers, tenantId, distributorId, ct)).Refusal is { } distributorRefusal)
+        Guid? mainDistributorId = null;
+        if (input.DistributorAccountId is { } distributorId)
         {
-            return distributorRefusal;
+            if ((await PricingRuleDistributor.CheckAsync<PricingTrialDto>(_sellers, tenantId, distributorId, ct)).Refusal is { } distributorRefusal)
+            {
+                return distributorRefusal;
+            }
+
+            // §4.2 (S-X): a sub-distributor without a rule of its own gets its main distributor's, as an order through it does
+            var sellers = await _sellers.ResolveCandidatesAsync(tenantId, distributorId, ct);
+            if (sellers.Seller.Outcome == SellerResolutionOutcome.Unavailable)
+            {
+                return PricingCommon.AccountsUnavailable<PricingTrialDto>();
+            }
+
+            if (!sellers.Seller.IsFound)
+            {
+                return PricingRuleDistributor.Invalid<PricingTrialDto>(); // gone since the check above: never "no main distributor"
+            }
+
+            mainDistributorId = SellerCandidate.MainDistributorOf(sellers.Candidates);
         }
 
         var country = PricingCommon.Clean(input.CountryCode)?.ToUpperInvariant();
@@ -660,7 +677,7 @@ public sealed class PricingRuleQueryHandlers :
         var (day, segment) = (input.AsOf ?? PricingCommon.Today(_clock), PricingCommon.Clean(input.PharmacySegmentCode));
         var result = await _evaluator.EvaluateAsync(new EvaluationRequest(tenantId, legalEntityId, country, day, tier, segment,
             lines.Select((l, i) => new EvaluationLine(i + 1, l.SkuId!.Value, l.Quantity!.Value, l.Mf is null ? null : new MfInput(l.Mf.Buy, l.Mf.Free),
-                l.DiscountPct)).ToList(), destination, input.DistributorAccountId), ct);
+                l.DiscountPct)).ToList(), destination, input.DistributorAccountId, MainDistributorAccountId: mainDistributorId), ct);
         return Response<PricingTrialDto>.Success(PricingTrialDto.Of(result,
             destination is null ? PricingTrialStates.NotSelected : PricingTrialStates.Selected,
             input.DistributorAccountId is not null ? PricingTrialStates.Selected

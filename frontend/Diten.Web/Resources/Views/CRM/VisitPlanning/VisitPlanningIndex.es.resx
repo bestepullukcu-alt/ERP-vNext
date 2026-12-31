@@ -863,4 +863,5 @@
   <data name="OtherDoctorsHeading" xml:space="preserve">
     <value>Otros médicos</value>
   </data>
+  <data name="AccountsReadFailed" xml:space="preserve"><value>No se pudieron leer las cuentas; inténtelo más tarde.</value></data>
 </root>

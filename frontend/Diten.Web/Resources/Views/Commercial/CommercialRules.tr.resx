@@ -193,6 +193,9 @@
   <data name="Rule.pre_order_settings_invalid" xml:space="preserve">
     <value>Ayarları kontrol edin: bir değer izin verilen aralığın dışında.</value>
   </data>
+  <data name="Rule.pre_order_price_source_not_enabled" xml:space="preserve">
+    <value>Distribütörün fiyat listesiyle fiyatlama sunucuda henüz açılmadı. Hiçbir ayar kaydedilmedi.</value>
+  </data>
   <data name="Rule.pre_order_prefix_locked" xml:space="preserve">
     <value>Bu şirketin öneki bir sipariş numaralandırdı; değiştirilemez ya da silinemez.</value>
   </data>

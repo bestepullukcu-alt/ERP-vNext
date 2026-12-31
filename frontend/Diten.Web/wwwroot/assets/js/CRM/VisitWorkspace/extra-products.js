@@ -85,9 +85,10 @@
         function search() {
             const q = node('search').value.trim();
             clearTimeout(state.timer);
+            const asked = ++state.asked; // WP-VW-W4-FIX-n — also a too short text: an answer on its way draws nothing
             state.note = '';
-            if (q.length < 2) { state.results = []; render(); return; }
-            const asked = ++state.asked;
+            state.results = []; render(); // the rows of the text before are gone at once
+            if (q.length < 2) { return; }
             state.timer = setTimeout(() => getJson(o.searchUrl + '?search=' + encodeURIComponent(q) + '&pageSize=20').then(r => {
                 if (asked !== state.asked) { return; } // a newer search is on its way
                 const body = r.body && r.body.data !== undefined ? r.body.data : r.body;
@@ -124,6 +125,7 @@
             set: (chips, unplanned) => {
                 state.chips = (chips || []).slice();
                 if (unplanned !== undefined) { state.unplanned = !!unplanned; }
+                clearTimeout(state.timer); state.asked++; // WP-VW-W4-FIX-n
                 state.results = []; state.note = '';
                 node('search').value = '';
                 render();

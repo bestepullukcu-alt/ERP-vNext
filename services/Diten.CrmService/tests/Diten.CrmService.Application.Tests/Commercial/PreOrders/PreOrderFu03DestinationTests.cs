@@ -182,8 +182,9 @@ public sealed class PreOrderFu03DestinationTests : PreOrderTestBase
         var preview = Ok(await Preview(null));
 
         Assert.Equal((General, 0, false), (KeyOf(preview.Lines[0].RuleKey), preview.Lines[0].Findings.Count, preview.ApprovalRequired));
-        Assert.Equal(JsonSerializer.Serialize(today), JsonSerializer.Serialize(preview));
-        Assert.Equal(JsonSerializer.Serialize(today), JsonSerializer.Serialize(Ok(await Preview(null, AzDepot)) with { Distributor = null }));
+        Assert.Equal((PreviewRuleStates.Final, PreviewRuleStates.PharmacyRequired), (today.RuleState, preview.RuleState));   // DL-3 (AC-24) says what is missing
+        Assert.Equal(JsonSerializer.Serialize(today), JsonSerializer.Serialize(preview with { RuleState = today.RuleState }));
+        Assert.Equal(JsonSerializer.Serialize(today), JsonSerializer.Serialize(Ok(await Preview(null, AzDepot)) with { Distributor = null, RuleState = today.RuleState }));
     }
 
     [Fact]

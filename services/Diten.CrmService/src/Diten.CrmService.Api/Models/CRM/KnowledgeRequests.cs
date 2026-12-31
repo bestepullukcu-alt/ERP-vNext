@@ -30,7 +30,8 @@ public sealed record CreateKnowledgeContentRequest(
     string? Source = null,
     IReadOnlyList<string>? Tags = null,
     IReadOnlyList<KnowledgeExternalReferenceInput>? ExternalReferences = null,
-    IReadOnlyList<KnowledgeContentClaimRefInput>? ClaimRefs = null);
+    IReadOnlyList<KnowledgeContentClaimRefInput>? ClaimRefs = null,
+    string? HcpFacingSetting = null);
 
 public sealed record UpdateKnowledgeContentRequest(
     string ContentTitle,
@@ -56,7 +57,9 @@ public sealed record UpdateKnowledgeContentRequest(
     string? Source = null,
     IReadOnlyList<string>? Tags = null,
     IReadOnlyList<KnowledgeExternalReferenceInput>? ExternalReferences = null,
-    IReadOnlyList<KnowledgeContentClaimRefInput>? ClaimRefs = null);
+    IReadOnlyList<KnowledgeContentClaimRefInput>? ClaimRefs = null,
+    string? HcpFacingSetting = null,
+    bool RepinFileVersion = false);
 
 public sealed record CreateSubjectRequest(
     string SubjectCode,

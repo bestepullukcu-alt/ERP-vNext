@@ -39,7 +39,7 @@ public sealed record PreOrderCompanyPrefixInput(Guid? LegalEntityId, string? Pre
 
 public sealed record PreOrderSettingsInput(
     string? ApprovalMode, int? ApprovalLinkTtlHours, IReadOnlyList<PreOrderCountryTierInput>? PriceTierByCountry, int? TransmissionRetryMax,
-    IReadOnlyList<PreOrderCompanyPrefixInput>? CompanyPrefixes, int? ExpectedVersion = null);
+    IReadOnlyList<PreOrderCompanyPrefixInput>? CompanyPrefixes, int? ExpectedVersion = null, string? PriceSource = null);
 
 // ── DTOs ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -47,14 +47,30 @@ public sealed record PreOrderSettingsInput(
 public sealed record PreOrderAbilities(bool Edit, bool Submit, bool Decide, bool Cancel, bool Copy, bool RecordDepotResponse, bool RetryTransmission,
     bool Withdraw);
 
+/// <summary>MOD-0156-FU03 §4.2.1 — an order's line as it is sent out: the stored line without who bears its cost.</summary>
+public sealed record PreOrderLineDto(
+    int LineNo, Guid SkuId, string SkuLevel, PreOrderSkuSnapshot Sku, int Quantity, PreOrderMf? Mf, int FreeQuantity, decimal? DiscountPct,
+    decimal? UnitPrice, decimal? VatRate, decimal? NetAmount, decimal? VatAmount, decimal? MfRatioPct, decimal? CombinedDiscountPct, string Outcome,
+    IReadOnlyList<PreOrderFinding> Findings, PreOrderRuleRefDto? RuleRef);
+
+public sealed record PreOrderRuleRefDto(Guid RuleKey, int RuleVersion);
+
 public sealed record PreOrderDto(
     Guid Id, string Code, string Status, string Fulfilment, string PriceMode, PreOrderSeller Seller, string CountryCode, string LocalCurrencyCode,
     string? Currency, PreOrderParty Pharmacy, PreOrderParty? Depot, PreOrderRep Rep, Guid? VisitId, DateOnly? RequestedDeliveryDate,
-    string? Note, IReadOnlyList<PreOrderLine> Lines, PreOrderTotals? Totals, PreOrderFxSnapshot? Fx, PreOrderPriceSnapshot? Price,
+    string? Note, IReadOnlyList<PreOrderLineDto> Lines, PreOrderTotals? Totals, PreOrderFxSnapshot? Fx, PreOrderPriceDto? Price,
     PreOrderEvaluationSnapshot? Evaluation, PreOrderApprovalRequirement? ApprovalRequirement, PreOrderSignature? Signature,
     PreOrderApproval? Approval, PreOrderTransmissionDto? Transmission, PreOrderCancellation? Cancellation, PreOrderDepotResponse? DepotResponse,
     Guid? CopiedFromPreOrderId, int SubmissionNo, IReadOnlyList<PreOrderEvent> Events, string? CreatedBy, DateTimeOffset CreatedAt,
-    DateTimeOffset? UpdatedAt, int Version, PreOrderAbilities Can, PreOrderDistributor? Distributor = null, string? DestinationCountryCode = null);
+    DateTimeOffset? UpdatedAt, int Version, PreOrderAbilities Can, PreOrderDistributor? Distributor = null, string? DestinationCountryCode = null,
+    string? PriceSource = null);
+
+/// <summary>The list a submission was priced from. The fields after <see cref="Tier"/> (MOD-0168-FU02) are null for our own list and for an
+/// order from before FU02. <see cref="MainDistributorList"/> = the main distributor's list; when that account is outside the rep's countries
+/// its id and name are null and the list's name is empty for every reader (owner decision, question 26).</summary>
+public sealed record PreOrderPriceDto(
+    Guid PriceListId, int PriceListVersion, string Name, string Kind, DateOnly ValidFrom, string Tier, Guid? SellerAccountId, string? SellerAccountName,
+    DateOnly? ValidTo, bool? Expired, bool? MainDistributorList);
 
 /// <summary>The transmission as a client reads it; how the pharmacy copy was written stays inside (MOD-0168-FU02 §4.7).</summary>
 public sealed record PreOrderTransmissionDto(
@@ -73,11 +89,12 @@ public sealed record PreOrderApproverPreview(bool Available, string Resolution, 
     IReadOnlyList<PreOrderLineManager> Managers);
 
 /// <summary>Screen A's "from the system 🔒" strip (K-O4) + the approver preview. <see cref="Distributor"/> (MOD-0168-FU02) = who
-/// sells through the asked depot; null when no depot was asked.</summary>
+/// sells through the asked depot; null when no depot was asked. <see cref="PriceState"/>: <see cref="PreOrderPriceStates"/>;
+/// <see cref="MainDistributorList"/>: <see cref="PreOrderPriceDto"/>.</summary>
 public sealed record PreOrderContextDto(
     Guid LegalEntityId, string LegalEntityCode, string LegalEntityName, string? CompanyPrefix, string CountryCode, string LocalCurrencyCode,
     string PriceMode, string? Currency, PriceListRef? PriceList, string Tier, string ApprovalMode, PreOrderApproverPreview Approver,
-    PreOrderDistributor? Distributor = null);
+    PreOrderDistributor? Distributor = null, string PriceState = PreOrderPriceStates.None, bool MainDistributorList = false);
 
 // MOD-0168-FU01 §4.1 — the two pickers of the order form.
 
@@ -115,11 +132,13 @@ public sealed record PreOrderPreviewLineDto(
 public sealed record PreOrderPreviewDto(
     string Mode, string? Currency, PriceListRef? PriceList, string Tier, string Outcome, IReadOnlyList<PreOrderPreviewLineDto> Lines,
     EvaluationTotals? Totals, PreOrderFxSnapshot? Fx, bool ApprovalRequired, IReadOnlyList<string> ApprovalReasons, string RuleSetFingerprint,
-    PreOrderDistributor? Distributor = null);
+    PreOrderDistributor? Distributor = null, string PriceState = PreOrderPriceStates.None, bool MainDistributorList = false,
+    string RuleState = PreviewRuleStates.Final);
 
 public sealed record PreOrderSettingsDto(
     string ApprovalMode, int ApprovalLinkTtlHours, IReadOnlyList<PreOrderCountryTier> PriceTierByCountry, int TransmissionRetryMax,
-    IReadOnlyList<PreOrderCompanyPrefix> CompanyPrefixes, int Version, string? UpdatedBy, DateTimeOffset? UpdatedAt, bool IsDefault);
+    IReadOnlyList<PreOrderCompanyPrefix> CompanyPrefixes, int Version, string? UpdatedBy, DateTimeOffset? UpdatedAt, bool IsDefault,
+    string PriceSource);
 
 public sealed record PreOrderApprovalLinkDto(string State, DateTimeOffset ExpiresAt, Guid PreOrderId, PreOrderDto? PreOrder);
 
@@ -227,9 +246,19 @@ public static class PreOrderMapping
 {
     public static PreOrderDto ToDto(PreOrder o, PreOrderAbilities can)
         => new(o.Id, o.Code, o.Status, o.Fulfilment, o.PriceMode, o.Seller, o.CountryCode, o.LocalCurrencyCode, o.Currency, o.Pharmacy, o.Depot,
-            o.Rep, o.VisitId, o.RequestedDeliveryDate, o.Note, o.Lines, PreOrderTotalsReading.Of(o), o.Fx, o.Price, o.Evaluation, o.ApprovalRequirement, o.Signature,
+            o.Rep, o.VisitId, o.RequestedDeliveryDate, o.Note, o.Lines.Select(ToDto).ToList(), PreOrderTotalsReading.Of(o), o.Fx, ToDto(o.Price), o.Evaluation, o.ApprovalRequirement, o.Signature,
             o.Approval, ToDto(o.Transmission), o.Cancellation, o.DepotResponse, o.CopiedFromPreOrderId, o.SubmissionNo, o.Events, o.CreatedBy,
-            o.CreatedAt, o.UpdatedAt, o.Version, can, o.Distributor, o.DestinationCountryCode);
+            o.CreatedAt, o.UpdatedAt, o.Version, can, o.Distributor, o.DestinationCountryCode,
+            o.SubmissionNo > 0 ? o.PriceSource ?? PreOrderPriceSources.OwnList : null);
+
+    private static PreOrderPriceDto? ToDto(PreOrderPriceSnapshot? p)
+        => p is null ? null
+            : new(p.PriceListId, p.PriceListVersion, p.SellerHidden == true ? string.Empty : p.Name, p.Kind, p.ValidFrom, p.Tier, p.SellerHidden == true ? null : p.SellerAccountId,
+                p.SellerHidden == true ? null : p.SellerAccountName, p.ValidTo, p.Expired, p.Expired is null ? null : p.MainDistributorList == true);
+
+    private static PreOrderLineDto ToDto(PreOrderLine l)
+        => new(l.LineNo, l.SkuId, l.SkuLevel, l.Sku, l.Quantity, l.Mf, l.FreeQuantity, l.DiscountPct, l.UnitPrice, l.VatRate, l.NetAmount, l.VatAmount,
+            l.MfRatioPct, l.CombinedDiscountPct, l.Outcome, l.Findings, l.RuleRef is { } rule ? new PreOrderRuleRefDto(rule.RuleKey, rule.RuleVersion) : null);
 
     private static PreOrderTransmissionDto? ToDto(PreOrderTransmission? t)
         => t is null ? null : new(t.Attempts, t.LastStatus, t.TransmittedAt, t.DepotDocumentRef, t.PharmacyCopyRef, t.NextAttemptAtTicks);
@@ -243,7 +272,7 @@ public static class PreOrderMapping
 
     public static PreOrderSettingsDto ToDto(PreOrderSettings s, bool isDefault)
         => new(s.ApprovalMode, s.ApprovalLinkTtlHours, s.PriceTierByCountry, s.TransmissionRetryMax, s.CompanyPrefixes, s.Version, s.UpdatedBy,
-            s.UpdatedAt, isDefault);
+            s.UpdatedAt, isDefault, PreOrderPriceSources.Of(s));
 
     public static PreOrderFindingDto ToDto(PreOrderFinding f) => new(f.Code, f.Severity, f.Params);
 }

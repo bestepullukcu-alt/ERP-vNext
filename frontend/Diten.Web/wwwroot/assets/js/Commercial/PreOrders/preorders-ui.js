@@ -17,10 +17,11 @@
     const fmt = (t, args) => (args || []).reduce((x, v, i) => x.split('{' + i + '}').join(String(v)), String(t || ''));
     const T = (key, ...args) => fmt(L()[key] || '', args);
     /** A template whose {n} slots are DATA: each escaped + isolated, the words around them escaped. */
-    const Th = (key, ...args) => String(L()[key] || '').split(/(\{\d+\})/).map((p) => {
+    const fillHtml = (template, args) => String(template || '').split(/(\{\d+\})/).map((p) => {
         const m = /^\{(\d+)\}$/.exec(p);
         return m ? bidi(args[Number(m[1])] == null ? '' : args[Number(m[1])]) : esc(p);
     }).join('');
+    const Th = (key, ...args) => fillHtml(L()[key], args);
     const dtf = (o) => { try { return new Intl.DateTimeFormat(dateCulture(), o); } catch (e) { return new Intl.DateTimeFormat('en-GB', o); } };
     const day = (v) => {
         if (!v) return '';
@@ -222,13 +223,22 @@
     const skuFactsText = (sku) => C.skuFacts(sku).map((p) => (p.pack ? (C.num(p.value, culture(), 2) + (p.unit ? ' ' + p.unit : '')) : (p.key ? T(p.key, p.value) : p.value))).join(' · ');
 
     /**
+     * The list · its tier · valid from. The CRM leaves the name empty when the rep may not know whose list it is
+     * (MOD-0168-FU02): then the name's place and its separator are left out.
+     */
+    const priceListHtml = (list, tier) => {
+        const text = String(L().PriceSource || '');
+        const tierText = L()['Tier_' + String(tier || '').replace(/-/g, '_')] || tier || '';
+        return fillHtml(list.name ? text : text.replace('{0} · ', ''), [list.name, tierText, day(list.validFrom)]);
+    };
+
+    /**
      * V-2 — where the price comes from: the list · its tier · valid from · the line's VAT rate (the CRM's), as words.
      * `list` = the order's price snapshot or the preview's list; `tier` its tier code.
      */
     const priceSourceHtml = (list, tier, vatRate) => {
         if (!list) return '';
-        const tierText = L()['Tier_' + String(tier || '').replace(/-/g, '_')] || tier || '';
-        return Th('PriceSource', list.name || '', tierText, day(list.validFrom)) + (vatRate != null ? ' · ' + esc(T('TotalVatRate', pct(vatRate))) : '');
+        return priceListHtml(list, tier) + (vatRate != null ? ' · ' + esc(T('TotalVatRate', pct(vatRate))) : '');
     };
 
     /**
@@ -413,7 +423,7 @@
         errorText: errorText, statusBadge: statusBadge, outcomeBadge: outcomeBadge, depotResponseBadge: depotResponseBadge, findingHtml: findingHtml,
         facts: facts, linesTable: linesTable, totals: totals, timelineHtml: timelineHtml, trailHtml: trailHtml, askReason: askReason, toast: toast,
         formLineHtml: formLineHtml, lineResult: lineResult, stateHtml: stateHtml, detailCards: detailCards, whyHtml: whyHtml, limitsTable: limitsTable, historyHtml: historyHtml,
-        lineHeadHtml: lineHeadHtml, lineCells: lineCells, skuFactsText: skuFactsText, priceSourceHtml: priceSourceHtml,
+        lineHeadHtml: lineHeadHtml, lineCells: lineCells, skuFactsText: skuFactsText, priceSourceHtml: priceSourceHtml, priceListHtml: priceListHtml,
         confirm: confirm, flashToast: flashToast, takeFlashToast: takeFlashToast
     };
     root.PreOrdersUi = api;

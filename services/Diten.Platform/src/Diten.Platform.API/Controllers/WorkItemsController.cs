@@ -79,7 +79,8 @@ public sealed class WorkItemsController : CustomBaseController
     /// BL-023 — <c>?scope=team</c> lists the caller's SUBORDINATES' own work instead of their own.
     ///
     /// <para>A query parameter rather than a second endpoint, because it is the same question about a different
-    /// owner. An unrecognised value binds to <see cref="WorkItemScope.Self"/>, which is the fail-safe direction.</para>
+    /// owner. Left out, it is <see cref="WorkItemScope.Self"/>. An unrecognised value is not read as either: model binding
+    /// refuses it with 400 before the query is sent.</para>
     ///
     /// <para><b>Login-only (DCP-004 "Decision amendment 2026-09-15", BL-410).</b> Every signed-in tenant user has a
     /// personal inbox; the tenant-route actor check (BL-413, <c>TenantResolutionMiddleware</c>) is what makes the
@@ -98,6 +99,58 @@ public sealed class WorkItemsController : CustomBaseController
 
         var response = await _mediator.Send(
             new GetMyWorkItemsQuery(isPlatformActor, GrantedActionPermissions(isPlatformActor), CorrelationId, scope),
+            ct);
+        return CreateActionResultInstance(response);
+    }
+
+    /// <summary>
+    /// MOD-0024-FU01 — ONE PAGE of the same list, filtered: <c>tab</c>, <c>status</c>, <c>segment</c>,
+    /// <c>slaRiskOnly</c>, <c>dueBefore</c>, up to 25 items, and an opaque <c>cursor</c> for the next page.
+    ///
+    /// <para>The filters are bound as TEXT on purpose. Bound as typed values, a malformed one would be answered by the
+    /// framework before the query exists, without a reason code; <c>GetMyWorkItemPageValidator</c> reads them and names
+    /// what it refuses. <c>scope</c> stays bound as it is on the list, so both answer an unknown value alike.</para>
+    ///
+    /// <para><b>Login-only</b> for the list's reason: it is the caller's own board, and nothing in the query string can
+    /// name anybody else's.</para>
+    /// </summary>
+    [HttpGet("mine/page")]
+    [LoginOnly("One page of the caller's own work items; the filters narrow the caller's list and cannot name another subject.")]
+    public async Task<IActionResult> GetMinePage(
+        CancellationToken ct,
+        [FromQuery] WorkItemScope scope = WorkItemScope.Self,
+        [FromQuery] string? tab = null,
+        [FromQuery] string? status = null,
+        [FromQuery] string? segment = null,
+        [FromQuery] string? slaRiskOnly = null,
+        [FromQuery] string? dueBefore = null,
+        [FromQuery] string? pageSize = null,
+        [FromQuery] string? cursor = null)
+    {
+        var isPlatformActor = IsPlatformActor(User);
+
+        var response = await _mediator.Send(
+            new GetMyWorkItemPageQuery(
+                isPlatformActor, GrantedActionPermissions(isPlatformActor), CorrelationId, scope,
+                tab, status, segment, slaRiskOnly, dueBefore, pageSize, cursor),
+            ct);
+        return CreateActionResultInstance(response);
+    }
+
+    /// <summary>
+    /// MOD-0024-FU01 — the same list, COUNTED: per tab, segment, status and SLA state, and how many the reader snoozed.
+    /// Login-only for the list's reason; it answers about the caller's own board only.
+    /// </summary>
+    [HttpGet("mine/summary")]
+    [LoginOnly("Counts of the caller's own work items; the caller cannot name another subject.")]
+    public async Task<IActionResult> GetMineSummary(
+        CancellationToken ct,
+        [FromQuery] WorkItemScope scope = WorkItemScope.Self)
+    {
+        var isPlatformActor = IsPlatformActor(User);
+
+        var response = await _mediator.Send(
+            new GetMyWorkItemSummaryQuery(isPlatformActor, GrantedActionPermissions(isPlatformActor), CorrelationId, scope),
             ct);
         return CreateActionResultInstance(response);
     }

@@ -9,17 +9,22 @@ namespace Diten.Platform.Application.Features.HumanCapital.SelfRegistration;
 /// by <c>DitenHcmService</c> (port 5060) with its own <c>mod0251.*</c> permission namespace, so it carries its own
 /// ModuleCode <c>HCM-EMPLOYEE-MASTER</c> rather than folding into the Human Capital catalog entry. <c>IModuleManifestProvider</c>
 /// yields one document per provider, so a separate provider is the only way to register a second ModuleCode.</para>
-/// <para>The single page mirrors the Diten.Web <c>Route("HCM/Employees")</c> controller; its read permission and its
-/// draft-authoring action are the verbatim keys the DitenHcmService <c>EmployeesController</c> /
-/// <c>EmployeeDraftsController</c> <c>[HasPermission]</c> enforce. Only the employee-master list page is registered —
-/// the smoke-fixture/draft-submit endpoints are not navigation surfaces. Entitlement + RBAC grant (WP-C) and the
-/// seven-language <c>Nav.Page.*</c> labels (WP-D) are separate work packages.</para>
+/// <para>There is one page, the employee list of the Diten.Web <c>Route("HCM/Employees")</c> controller, and it is the only
+/// employee link of the sidebar. Its key is <c>read-tenant-wide</c>, which nobody gets automatically: until a person grants
+/// it, nobody sees the link. The sidebar looks at this one key; the list itself also asks for <c>search</c>.</para>
+/// <para>The keys of the list, the profile and the draft are declared as ACTIONS, so that the entitlement sync still hands
+/// them out: a key that leaves the manifest no longer reaches the tenant's Admin role. They are the verbatim ones the
+/// DitenHcmService controllers enforce. No page whose address ends in <c>/Create</c> is declared: the menu query would
+/// publish it as the module's "add new" address even when it is hidden.</para>
 /// </summary>
 public sealed class HcmEmployeeMasterManifestProvider : IModuleManifestProvider
 {
-    // Verbatim keys enforced by DitenHcmService (EmployeesController.ViewPermission / EmployeeDraftsController.DraftPermission).
-    private const string EmployeeView = "mod0251.employee.view";
+    // Verbatim key of the AuthService list of explicit-grant-only permissions.
+    private const string EmployeeReadTenantWide = "mod0251.employee.read-tenant-wide";
+    // Verbatim keys enforced by DitenHcmService (EmployeeDraftsController, EmployeesController).
     private const string EmployeeCreateDraft = "mod0251.employee.create_draft";
+    private const string EmployeeView = "mod0251.employee.view";
+    private const string EmployeeSearch = "mod0251.employee.search";
 
     public ModuleManifestDocument GetManifest() =>
         new(
@@ -33,9 +38,11 @@ public sealed class HcmEmployeeMasterManifestProvider : IModuleManifestProvider
             SortOrder: 75,
             Pages:
             [
-                new ModuleManifestPage("EMPLOYEE_MASTER", "Employee Master", "/HCM/Employees", EmployeeView, null, true, "List", 10,
+                new ModuleManifestPage("EMPLOYEE_MASTER", "Employee Master", "/HCM/Employees", EmployeeReadTenantWide, null, true, "List", 10,
                 [
-                    new ModuleManifestAction("CREATE_DRAFT", "New Employee Draft", EmployeeCreateDraft, "Toolbar", 10, false, true, false)
+                    new ModuleManifestAction("CREATE_DRAFT", "New Employee Draft", EmployeeCreateDraft, "Toolbar", 10, false, true, false),
+                    new ModuleManifestAction("VIEW_PROFILE", "View Employee Profile", EmployeeView, "RowAction", 20, false, false, true),
+                    new ModuleManifestAction("SEARCH", "Search Employees", EmployeeSearch, "Toolbar", 30, false, true, false)
                 ])
             ],
             Icon: "bx-id-card",

@@ -143,32 +143,58 @@ public sealed class PreOrderParts
     }
 
     /// <summary>MOD-0168-FU02 §4.1 — who sells through this depot (a depot <see cref="DepotAsync{T}"/> accepted), as the snapshot the
-    /// order keeps. The one answer of the shared <see cref="SellerResolver"/>: unreadable accounts or links are 503, never "the
-    /// depot sells itself"; parents that do not end (a cycle) make the depot unusable, 400.</summary>
-    public async Task<(PreOrderDistributor? Distributor, Response<T>? Error)> DistributorAsync<T>(Guid tenantId, Guid depotAccountId, CancellationToken ct)
+    /// order keeps, and — only when the tenant prices from the distributor's list (§4.2) — whose lists the order may use. The one answer
+    /// of the shared <see cref="SellerResolver"/>: unreadable accounts or links are 503, never "the depot sells itself" and never "no
+    /// list"; parents that do not end (a cycle) make the depot unusable, 400.</summary>
+    public async Task<(PreOrderSellingSide? Side, Response<T>? Error)> SellingSideAsync<T>(Guid tenantId, Guid depotAccountId, string priceSource,
+        CancellationToken ct)
     {
-        var resolution = await _sellers.ResolveAsync(tenantId, depotAccountId, ct);
+        var withLists = priceSource == PreOrderPriceSources.SellerList ? await _sellers.ResolveCandidatesAsync(tenantId, depotAccountId, ct) : null;
+        var resolution = withLists?.Seller ?? await _sellers.ResolveAsync(tenantId, depotAccountId, ct);
         if (resolution.Outcome == SellerResolutionOutcome.Unavailable)
         {
             return (null, PreOrderResults.ContextUnavailable<T>("The depot's distributor"));
         }
 
         return resolution.Distributor is not { } account
-            ? (null, PreOrderResults.Fail<T>(PreOrderErrors.DepotInvalid, "No distributor can be found above the depot: check its parent accounts.", 400))
-            : (new PreOrderDistributor
+            ? (null, NoDistributor<T>())
+            : (new PreOrderSellingSide(new PreOrderDistributor
             {
                 AccountId = account.Id, Name = account.AccountName, AccountCode = account.AccountCode, Address = account.AddressLine,
                 CountryCode = Country(account)
-            }, null);
+            }, resolution.Account?.CountryRef, withLists?.Candidates, withLists?.MainDistributor?.CountryRef), null);
     }
+
+    /// <summary>MOD-0156-FU03 §4.2 (S-X) — the main distributor of who sells (null = none): its rules are candidates after the seller's own.
+    /// Unreadable accounts or links are 503 and a distributor that is no longer found is 400, never "no main distributor". When the lists were
+    /// asked for (MOD-0168-FU02) the answer came with them: the links are not read again.</summary>
+    public async Task<(Guid? MainDistributorAccountId, Response<T>? Error)> MainDistributorAsync<T>(Guid tenantId, PreOrderSellingSide side,
+        CancellationToken ct)
+    {
+        if (side.Candidates is { } known)
+        {
+            return (SellerCandidate.MainDistributorOf(known), null);
+        }
+
+        var resolution = await _sellers.ResolveCandidatesAsync(tenantId, side.Distributor.AccountId, ct);
+        return resolution.Seller.Outcome switch
+        {
+            SellerResolutionOutcome.Unavailable => (null, PreOrderResults.ContextUnavailable<T>("The distributor's main distributor")),
+            SellerResolutionOutcome.Found => (SellerCandidate.MainDistributorOf(resolution.Candidates), null),
+            _ => (null, NoDistributor<T>())
+        };
+    }
+
+    private static Response<T> NoDistributor<T>()
+        => PreOrderResults.Fail<T>(PreOrderErrors.DepotInvalid, "No distributor can be found above the depot: check its parent accounts.", 400);
 
     /// <summary>The same for a depot nobody checked in this request (context, preview, the signature of a draft from before FU02):
     /// the order's own depot check first — the rep's countries included (AC-41) — then its distributor.</summary>
-    public async Task<(PreOrderDistributor? Distributor, Response<T>? Error)> DistributorOfDepotAsync<T>(Guid tenantId, Guid depotAccountId, PreOrderRepScope scope,
-        CancellationToken ct)
+    public async Task<(PreOrderSellingSide? Side, Response<T>? Error)> SellingSideOfDepotAsync<T>(Guid tenantId, Guid depotAccountId, PreOrderRepScope scope,
+        string priceSource, CancellationToken ct)
     {
         var (_, depotError) = await DepotAsync<T>(tenantId, depotAccountId, scope, ct);
-        return depotError is not null ? (null, depotError) : await DistributorAsync<T>(tenantId, depotAccountId, ct);
+        return depotError is not null ? (null, depotError) : await SellingSideAsync<T>(tenantId, depotAccountId, priceSource, ct);
     }
 
     /// <summary>The account's country as it is stored there; a blank one is no country.</summary>
@@ -267,11 +293,13 @@ public sealed class PreOrderCommandHandlers :
     private readonly IPreOrderCodeSequenceRepository _sequences;
     private readonly IVisitEvidenceStore _evidence;
     private readonly IPreOrderSettingsHistoryRepository _settingsHistory;
+    private readonly IPreOrderPriceSourceSettings? _priceSource;
 
     public PreOrderCommandHandlers(PreOrderContext context, PreOrderParts parts, PreOrderPricing pricing, PreOrderApprovalService approval,
         PreOrderTransmissionService transmission, IPreOrderNotifier notifier, IPreOrderCodeSequenceRepository sequences, IVisitEvidenceStore evidence,
-        IPreOrderSettingsHistoryRepository settingsHistory)
+        IPreOrderSettingsHistoryRepository settingsHistory, IPreOrderPriceSourceSettings? priceSource = null)
     {
+        _priceSource = priceSource; // none = the gate is closed
         _settingsHistory = settingsHistory;
         _c = context;
         _parts = parts;
@@ -402,7 +430,7 @@ public sealed class PreOrderCommandHandlers :
     }
 
     /// <summary>The draft's editable part from the input (full replace): pharmacy, depot, date, note, visit, lines; the price
-    /// mode follows the seller's list in force today (a discount in quantity mode is 400). <paramref name="caller"/> = the
+    /// mode follows the list the order would use today, <see cref="PreOrderPriceBasis"/> (a discount in quantity mode is 400). <paramref name="caller"/> = the
     /// caller's seller context when it was already read (MOD-0168-FU02 §4.3: their countries).</summary>
     private async Task<Response<PreOrderDto>?> FillAsync(PreOrder order, PreOrderInput input, PreOrderLegalEntity seller, PreOrderSellerContext? caller,
         Guid tenantId, CancellationToken ct)
@@ -419,8 +447,9 @@ public sealed class PreOrderCommandHandlers :
             return pharmacyError;
         }
 
+        var settings = await _c.SettingsAsync(tenantId, ct);
         PreOrderParty? depot = null;
-        PreOrderDistributor? distributor = null;
+        PreOrderSellingSide? side = null;
         if (input.DepotAccountId is { } depotId)
         {
             var (party, depotError) = await _parts.DepotAsync<PreOrderDto>(tenantId, depotId, scope!, ct);
@@ -430,15 +459,14 @@ public sealed class PreOrderCommandHandlers :
             }
 
             depot = party;
-            (distributor, var distributorError) = await _parts.DistributorAsync<PreOrderDto>(tenantId, depotId, ct);
+            (side, var distributorError) = await _parts.SellingSideAsync<PreOrderDto>(tenantId, depotId, PreOrderPriceSources.Of(settings), ct);
             if (distributorError is not null)
             {
                 return distributorError;
             }
         }
 
-        var settings = await _c.SettingsAsync(tenantId, ct);
-        var mode = await _pricing.ModeAsync(tenantId, seller, _c.Today, PreOrderContext.TierFor(settings, seller.CountryCode), ct);
+        var mode = await _pricing.ModeAsync(tenantId, seller, _c.Today, PreOrderPriceBasis.Of(settings, seller.CountryCode, side), ct);
         var lineInputs = input.Lines ?? Array.Empty<PreOrderLineInput>();
         if (mode.Mode != PricingModes.Priced && lineInputs.Any(l => l.DiscountPct is not null))
         {
@@ -458,7 +486,7 @@ public sealed class PreOrderCommandHandlers :
 
         order.Pharmacy = pharmacy;
         order.Depot = depot;
-        order.Distributor = distributor;
+        order.Distributor = side?.Distributor;
         order.RequestedDeliveryDate = input.RequestedDeliveryDate;
         order.Note = PreOrderResults.Clean(input.Note);
         order.VisitId = input.VisitId is { } visit && visit != Guid.Empty ? visit : null;
@@ -506,11 +534,14 @@ public sealed class PreOrderCommandHandlers :
                 return scopeError;
             }
 
-            (filled, var distributorError) = await _parts.DistributorOfDepotAsync<PreOrderDto>(order.TenantId, depot.AccountId, scope!, ct);
+            // no price here: only who sells
+            var (side, distributorError) = await _parts.SellingSideOfDepotAsync<PreOrderDto>(order.TenantId, depot.AccountId, scope!, PreOrderPriceSources.OwnList, ct);
             if (distributorError is not null)
             {
                 return distributorError;
             }
+
+            filled = side!.Distributor;
         }
 
         ContentArtifactStoreResult stored;
@@ -595,15 +626,18 @@ public sealed class PreOrderCommandHandlers :
             return depotError;
         }
 
-        var (distributor, distributorError) = await _parts.DistributorAsync<PreOrderDto>(tenantId, order.Depot.AccountId, ct);
+        var settings = await _c.SettingsAsync(tenantId, ct);
+        var (side, distributorError) = await _parts.SellingSideAsync<PreOrderDto>(tenantId, order.Depot.AccountId, PreOrderPriceSources.Of(settings), ct);
         if (distributorError is not null)
         {
             return distributorError;
         }
 
+        var distributor = side!.Distributor;
+
         // MOD-0168-FU02 (S-Y): the depot's parent changed since the pharmacist signed — another company would sell. The draft keeps
         // the new distributor, loses the signature and is not sent (a draft from before FU02 has no distributor to compare)
-        if (order.Distributor is { } signedFor && signedFor.AccountId != distributor!.AccountId)
+        if (order.Distributor is { } signedFor && signedFor.AccountId != distributor.AccountId)
         {
             var draftVersion = order.Version;
             var draftBefore = PreOrderChanges.DraftSnapshot.Of(order);
@@ -630,11 +664,17 @@ public sealed class PreOrderCommandHandlers :
             return linesError;
         }
 
-        var settings = await _c.SettingsAsync(tenantId, ct);
-        var tier = PreOrderContext.TierFor(settings, order.CountryCode);
+        var (mainDistributorId, mainError) = await _parts.MainDistributorAsync<PreOrderDto>(tenantId, side, ct);
+        if (mainError is not null)
+        {
+            return mainError;
+        }
+
+        var basis = PreOrderPriceBasis.Of(settings, order.CountryCode, side);
         var today = _c.Today;
         var destination = PreOrderDestination.Of(pharmacy!.CountryCode);
-        var result = await _pricing.EvaluateAsync(tenantId, order.Seller.LegalEntityId, order.CountryCode, today, tier, fresh!, destination, ct);
+        var result = await _pricing.EvaluateAsync(tenantId, order.Seller.LegalEntityId, order.CountryCode, today, basis, fresh!, destination,
+            distributor.AccountId, mainDistributorId, ct);
         if (result.Mode != PricingModes.Priced && fresh!.Any(l => l.DiscountPct is not null))
         {
             return PreOrderResults.Fail<PreOrderDto>(PreOrderErrors.DiscountNotAllowed, "No price list is in force: remove the discounts.", 400);
@@ -664,18 +704,18 @@ public sealed class PreOrderCommandHandlers :
         order.Distributor = distributor;
         order.Lines = fresh!;
         PreOrderPricing.Apply(order, result);
-        order.Price = result.PriceList is { } list
-            ? new PreOrderPriceSnapshot { PriceListId = list.Id, PriceListVersion = list.Version, Name = list.Name, Kind = list.Kind, ValidFrom = list.ValidFrom, Tier = tier }
-            : null;
-        order.Evaluation = new PreOrderEvaluationSnapshot { Outcome = result.Outcome, EvaluatedAt = now, RuleSetFingerprint = result.RuleSetFingerprint, Tier = tier };
+        order.Price = basis.Snapshot(result.PriceList, scope!);
+        order.PriceSource = basis.FromSeller ? basis.Source : null; // MOD-0168-FU02 — our own list is the default and is not written
+        order.Evaluation = new PreOrderEvaluationSnapshot { Outcome = result.Outcome, EvaluatedAt = now, RuleSetFingerprint = result.RuleSetFingerprint, Tier = basis.Tier };
         order.Fx = await _pricing.FxAsync(tenantId, order.Seller.LegalEntityId, order.Currency, order.LocalCurrencyCode, order.Totals?.Gross, today, ct);
         order.SubmissionNo++;
-        PreOrderStateMachine.Append(order, PreOrderEventTypes.Submitted, _c.CallerText, now,
-            new Dictionary<string, string?>
-            {
-                ["outcome"] = result.Outcome, ["submission"] = order.SubmissionNo.ToString(),
-                [PreOrderChanges.Distributor] = distributor!.AccountId.ToString("D") // MOD-0168-FU02 §21
-            });
+        var submitted = new Dictionary<string, string?>
+        {
+            ["outcome"] = result.Outcome, ["submission"] = order.SubmissionNo.ToString(),
+            [PreOrderChanges.Distributor] = distributor.AccountId.ToString("D") // MOD-0168-FU02 §21
+        };
+        PreOrderChanges.AddPrice(submitted, order);
+        PreOrderStateMachine.Append(order, PreOrderEventTypes.Submitted, _c.CallerText, now, submitted);
 
         // D1: always → the manager; auto-within-limits → only a soft finding needs the manager
         var reasons = new List<string>();
@@ -927,8 +967,21 @@ public sealed class PreOrderCommandHandlers :
             return sellerError;
         }
 
+        // MOD-0168-FU02 §4.2: priced from the distributor's list, the discounts live or die with the list of the source's depot. A depot that
+        // cannot be used is refused by the create below, with its own answer; one nobody could read is 503 here
+        var settings = await _c.SettingsAsync(tenantId, ct);
+        PreOrderSellingSide? side = null;
+        if (PreOrderPriceSources.Of(settings) == PreOrderPriceSources.SellerList && source.Depot is { } depot)
+        {
+            (side, var sideError) = await _parts.SellingSideAsync<PreOrderDto>(tenantId, depot.AccountId, PreOrderPriceSources.SellerList, ct);
+            if (sideError is { StatusCode: 503 })
+            {
+                return sideError;
+            }
+        }
+
         var mode = await _pricing.ModeAsync(tenantId, seller!.LegalEntity, _c.Today,
-            PreOrderContext.TierFor(await _c.SettingsAsync(tenantId, ct), seller.LegalEntity.CountryCode), ct);
+            PreOrderPriceBasis.Of(settings, seller.LegalEntity.CountryCode, side), ct);
         if (mode.Mode != PricingModes.Priced)
         {
             input = input with { Lines = input.Lines!.Select(l => l with { DiscountPct = null }).ToList() };
@@ -1038,6 +1091,15 @@ public sealed class PreOrderCommandHandlers :
             return PreOrderResults.Stale<PreOrderSettingsDto>();
         }
 
+        // MOD-0168-FU02 §4.2: the gate stops the choice only, before any field is changed; a stored seller-list may be sent back as it is
+        var priceSource = request.Input.PriceSource?.Trim().ToLowerInvariant();
+        if (priceSource == PreOrderPriceSources.SellerList && PreOrderPriceSources.Of(settings) != PreOrderPriceSources.SellerList
+            && _priceSource?.SellerListSelectionEnabled != true)
+        {
+            return PreOrderResults.Fail<PreOrderSettingsDto>(PreOrderErrors.PriceSourceNotEnabled,
+                "Pricing from the distributor's list cannot be chosen on this server yet.", 400);
+        }
+
         if (request.Input.CompanyPrefixes is { } prefixes)
         {
             var next = prefixes.ToDictionary(p => p.LegalEntityId!.Value, p => p.Prefix!.Trim());
@@ -1075,6 +1137,11 @@ public sealed class PreOrderCommandHandlers :
         {
             settings.PriceTierByCountry = tiers.Select(t => new PreOrderCountryTier { CountryCode = t.CountryCode!.Trim().ToUpperInvariant(), Tier = t.Tier!.Trim().ToLowerInvariant() })
                 .ToList();
+        }
+
+        if (priceSource is not null)
+        {
+            settings.PriceSource = priceSource == PreOrderPriceSources.SellerList ? priceSource : null; // the default is not written
         }
 
         settings.UpdatedAt = _c.Now;

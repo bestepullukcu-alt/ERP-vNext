@@ -21,6 +21,9 @@ public static class PreOrderChanges
     public const string Code = "code";
     public const string BinaryRef = "binaryRef";
     public const string SignerName = "signerName";
+    public const string PriceSource = "priceSource";
+    public const string PriceList = "priceList";
+    public const string PriceListValidTo = "priceListValidTo";
 
     public const string OldSuffix = ".old";
     public const string NewSuffix = ".new";
@@ -65,6 +68,20 @@ public static class PreOrderChanges
             [Lines] = LinesText(order.Lines)
         };
 
+    /// <summary>MOD-0168-FU02 §21 — the <c>submitted</c> event of an order priced from a distributor's list: that it was, which list and the
+    /// list's last day (null = no list / open). Never whose list: the rep reads the events. An order priced from our own list adds nothing.</summary>
+    public static void AddPrice(Dictionary<string, string?> payload, PreOrder order)
+    {
+        if (order.PriceSource is not { } source)
+        {
+            return;
+        }
+
+        payload[PriceSource] = source;
+        payload[PriceList] = order.Price?.PriceListId.ToString("D");
+        payload[PriceListValidTo] = order.Price?.ValidTo?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+    }
+
     /// <summary>The <c>signature-cleared</c> event's payload: which signature was removed (its content id and the name of
     /// the signer — never the image).</summary>
     public static Dictionary<string, string?> SignatureClearedPayload(PreOrderSignature signature)
@@ -87,7 +104,8 @@ public static class PreOrderChanges
         ("approvalLinkTtlHours", s.ApprovalLinkTtlHours.ToString(CultureInfo.InvariantCulture)),
         ("transmissionRetryMax", s.TransmissionRetryMax.ToString(CultureInfo.InvariantCulture)),
         ("priceTierByCountry", Empty(string.Join(",", s.PriceTierByCountry.OrderBy(t => t.CountryCode, StringComparer.Ordinal).Select(t => $"{t.CountryCode}={t.Tier}")))),
-        ("companyPrefixes", Empty(string.Join(",", s.CompanyPrefixes.OrderBy(p => p.LegalEntityId).Select(p => $"{p.LegalEntityId:D}={p.Prefix}"))))
+        ("companyPrefixes", Empty(string.Join(",", s.CompanyPrefixes.OrderBy(p => p.LegalEntityId).Select(p => $"{p.LegalEntityId:D}={p.Prefix}")))),
+        (PriceSource, PreOrderPriceSources.Of(s))
     ];
 
     /// <summary>The settings fields whose value differs (old → new), in the fixed order.</summary>

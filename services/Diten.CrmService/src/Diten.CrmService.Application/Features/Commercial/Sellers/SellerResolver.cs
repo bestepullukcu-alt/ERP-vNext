@@ -37,7 +37,8 @@ public sealed record SellerResolution(SellerResolutionOutcome Outcome, AccountEn
 /// <summary>MOD-0156-FU04 §4.3 — the accounts whose price lists an order through the asked account may use, in order: the account, its
 /// distributor when it is a depot, the main distributor as a fallback. Empty unless <see cref="Seller"/> is found: the caller refuses
 /// the account then, it does not evaluate with no candidate.</summary>
-public sealed record SellerCandidateResolution(SellerResolution Seller, IReadOnlyList<SellerCandidate> Candidates);
+/// <param name="MainDistributor">The account behind the fallback candidate; null without one.</param>
+public sealed record SellerCandidateResolution(SellerResolution Seller, IReadOnlyList<SellerCandidate> Candidates, AccountEntity? MainDistributor = null);
 
 /// <summary>
 /// MOD-0156-FU04 §4.1.1 — the ONE answer to "who sells through this account" (price lists, pricing rules, pre-orders, the
@@ -109,6 +110,7 @@ public sealed class SellerResolver
             if (await MainDistributorAsync(tenantId, distributor.Id, cancellationToken) is { Account: { } main, Distributor: { } sellsForMain })
             {
                 candidates.Add(new SellerCandidate(main.Id, sellsForMain.Id, Fallback: true));
+                return new SellerCandidateResolution(seller, candidates, main);
             }
 
             return new SellerCandidateResolution(seller, candidates);
@@ -202,7 +204,7 @@ public sealed class SellerResolver
     private async Task<HashSet<Guid>> LinkedAsync(Guid tenantId, IReadOnlyCollection<Guid> ids, CancellationToken ct)
         => (await ActiveLinksAsync(tenantId, ids, ct)).Select(r => r.SourceAccountId).ToHashSet();
 
-    /// <summary>The sub-distributor links active today that name one of these accounts on either side.</summary>
+    /// <summary>The sub-distributor links active today that start at one of these accounts.</summary>
     private async Task<IReadOnlyList<RelationshipEntity>> ActiveLinksAsync(Guid tenantId, IReadOnlyCollection<Guid> ids, CancellationToken ct)
     {
         if (ids.Count == 0)
@@ -211,8 +213,8 @@ public sealed class SellerResolver
         }
 
         var now = _clock.GetUtcNow();
-        return (await _relationships.ListByAccountIdsAsync(tenantId, ids, ct))
-            .Where(r => r.TenantId == tenantId && !r.IsDeleted && IsActive(r, now)
+        return (await _relationships.ListBySourceAccountIdsAsync(tenantId, ids, SubDistributorRelationship, ct))
+            .Where(r => r.TenantId == tenantId && !r.IsDeleted && IsActive(r, now) && ids.Contains(r.SourceAccountId)
                         && string.Equals(r.RelationshipType?.Trim(), SubDistributorRelationship, StringComparison.OrdinalIgnoreCase))
             .ToList();
     }

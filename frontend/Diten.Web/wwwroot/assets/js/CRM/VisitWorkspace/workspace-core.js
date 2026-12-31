@@ -326,6 +326,12 @@
 
     const visitKey = v => v.plannedVisitId || v.previewKey;
 
+    /** WP-VW-W4-FIX-n — the institution written beside a target's name: none when it is the same name (a pharmacy visit). */
+    const accountBeside = (target, account) => {
+        const name = String(account || '').trim();
+        return name === String(target || '').trim() ? '' : name;
+    };
+
     /** A visit → a DitenCalendar event (zone UTC: the CRM times are wall clock). No time ⇒ an all-day card. WP-VW-W2
      *  (WEB-b) — editable (dragged to another day / time) only when the host says so: a draft visit in Plan mode. */
     const eventOf = (v, editable) => {
@@ -454,7 +460,7 @@
         const labels = L || {};
         return (week && Array.isArray(week.unplaced) ? week.unplaced : []).map(u => ({
             name: u.displayName || '—',
-            account: u.accountDisplayName || '',
+            account: accountBeside(u.displayName, u.accountDisplayName),
             reason: labels[pinKey(u.reason)] || labels['Reason_' + u.reason] || labels.UnplacedReasonOther || ''
         }));
     };
@@ -515,7 +521,7 @@
             // W2 closing (CT): a TINY card shows the start only, so the name keeps the room (the full range is the title)
             shortTime: (v && v.startTime) || '',
             name: (v && v.targetDisplayName) || '—',
-            account: (v && v.accountDisplayName) || '',
+            account: accountBeside(v && v.targetDisplayName, v && v.accountDisplayName),
             chips: ((v && v.plannedContent) || []).map((x, i) => ({ name: productLabel(x), promo: isPromo(x, i) })),
             pinned: !!(v && v.isPinned),
             unplanned: !!(v && v.source === 'unplanned'),
@@ -827,7 +833,7 @@
         STATUSES, statusStyle, countdown, showsCountdown, layoutFor, PHONE_MAX, actionsFor, noteState, canSave,
         saveNotDone, ERROR_CODES, errorKey, errorText, productLabel, contentRoles, noContentReason, journeyBadge, filterVisits, loadFilters,
         saveFilters, FILTER_KEY, addDays, mondayOf, weekWindow, isWeekend, weekRange, monthGrid, showWeekend, capacity, reopenOk, REOPEN_MIN, lastReportOf, visitKey,
-        eventOf, unplannedBody, isLight, endTimeOf, UNPLANNED_MINUTES, UNPLANNED_MAX_PRODUCTS,
+        eventOf, accountBeside, unplannedBody, isLight, endTimeOf, UNPLANNED_MINUTES, UNPLANNED_MAX_PRODUCTS,
         canPlanWeek, PIN_STEP, roundToStep, pinFromDrop, pinsWith, PIN_CODES, pinKey, pinText, pinMoveCode,
         dragItem, parseDragItem, accountOptions, unplacedRows, sessionVersionOf, weekStateOfSession,
         compactCard, tinyCard, cardModel, stepMinutes, estimate, monthCell, DIALOG_TABS, dialogTabs, dayHead, LEGEND, productDistribution, alertFor, isPromo,

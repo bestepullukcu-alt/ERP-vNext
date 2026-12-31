@@ -34,6 +34,26 @@ public sealed class KnowledgePathRevisionRepository : IKnowledgePathRevisionRepo
         return rows.OrderBy(x => x.RevisionNumber).ToList();
     }
 
+    public async Task<IReadOnlyList<KnowledgePathReleaseStepFiles>> ListReleaseStateStepFilesAsync(
+        Guid tenantId, CancellationToken cancellationToken)
+    {
+        var rows = await _collection
+            .Find(Tenant(tenantId)
+                & Builders<KnowledgePathRevision>.Filter.Eq(x => x.Status, KnowledgePathRevisionStatuses.Approved)
+                & Builders<KnowledgePathRevision>.Filter.Ne(x => x.ReleaseState, null))
+            .Project<KnowledgePathRevision>(Builders<KnowledgePathRevision>.Projection
+                .Include(x => x.PathId)
+                .Include(x => x.ReleaseState)
+                .Include(x => x.ReviewRound.SubmittedAt)
+                .Include(x => x.Snapshot.Steps))
+            .ToListAsync(cancellationToken);
+
+        return rows.Select(row => new KnowledgePathReleaseStepFiles(
+            row.PathId, row.ReleaseState!.State, row.ReleaseState.At, row.ReviewRound.SubmittedAt,
+            row.Snapshot.Steps.Select(step => new KnowledgePathReleaseStepFile(
+                step.ContentId, step.FileVersionId, step.FileVersionRecorded, step.Url, step.FileRef)).ToList())).ToList();
+    }
+
     public async Task InsertAsync(KnowledgePathRevision entity, CancellationToken cancellationToken)
         => await _collection.InsertOneAsync(entity, cancellationToken: cancellationToken);
 

@@ -48,6 +48,32 @@ public sealed class CrmCentralAuditDeclarationTests
         "SaveVisitReportV2DraftCommand", "SubmitVisitReportV2Command", "AmendVisitReportV2Command"
     ];
 
+    /// <summary>MOD-0162-FU06 (AC-20) — the five content write commands leave the known debt.</summary>
+    public static TheoryData<string, string> KnowledgeContentCommandMetadata() => new()
+    {
+        { "CreateKnowledgeContentCommand", "Create" },
+        { "UpdateKnowledgeContentCommand", "Update" },
+        { "ArchiveKnowledgeContentCommand", "LifecycleTransition" },
+        { "CreateContentVariantCommand", "Create" },
+        { "MarkTranslationAssessedCommand", "Update" }
+    };
+
+    [Theory]
+    [MemberData(nameof(KnowledgeContentCommandMetadata))]
+    public void Each_knowledge_content_command_declares_a_crm_record_platform_can_file(string name, string operation)
+    {
+        var type = Assert.Single(typeof(CrmCentralAudit).Assembly.GetTypes(), t => t.Name == name);
+        Assert.True(typeof(ICentralAuditDeclaration).IsAssignableFrom(type), $"{name} carries no ICentralAuditDeclaration");
+
+        var metadata = ((ICentralAuditDeclaration)RuntimeHelpers.GetUninitializedObject(type)).CentralAudit;
+
+        Assert.Equal(CrmCentralAudit.Category, metadata.Category);
+        Assert.Equal(operation, metadata.Operation);
+        Assert.Equal("KnowledgeContent", metadata.EntityType);
+        Assert.Equal(CrmCentralAudit.SourceModule, metadata.SourceModule);
+        Assert.True(CentralAuditPlatformValues.IsKnown(metadata));
+    }
+
     public static TheoryData<string> Commands()
     {
         var data = new TheoryData<string>();

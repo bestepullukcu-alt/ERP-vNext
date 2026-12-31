@@ -1,0 +1,523 @@
+[
+  {
+    "name": "finished by status alone",
+    "rules": [
+      "tab-1-status"
+    ],
+    "item": {
+      "workIntent": "approval",
+      "normalizedStatus": "Done",
+      "taskLifecycle": "notApplicable",
+      "admissionState": "notApplicable"
+    },
+    "tab": "history",
+    "segment": null
+  },
+  {
+    "name": "cancelled by status alone",
+    "rules": [
+      "tab-1-status"
+    ],
+    "item": {
+      "workIntent": "approval",
+      "normalizedStatus": "Cancelled",
+      "taskLifecycle": "notApplicable",
+      "admissionState": "notApplicable"
+    },
+    "tab": "history",
+    "segment": null
+  },
+  {
+    "name": "finished by lifecycle while the status still reads Pending",
+    "rules": [
+      "tab-1-lifecycle"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "Done",
+      "admissionState": "admitted"
+    },
+    "tab": "history",
+    "segment": null
+  },
+  {
+    "name": "cancelled by lifecycle while the status still reads InProgress",
+    "rules": [
+      "tab-1-lifecycle"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "InProgress",
+      "taskLifecycle": "Cancelled",
+      "admissionState": "admitted"
+    },
+    "tab": "history",
+    "segment": null
+  },
+  {
+    "name": "finished by lifecycle while the status still reads Waiting",
+    "rules": [
+      "tab-1-lifecycle"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Waiting",
+      "taskLifecycle": "Done",
+      "admissionState": "admitted"
+    },
+    "tab": "history",
+    "segment": null
+  },
+  {
+    "name": "an ordinary finished task",
+    "rules": [
+      "tab-1-status",
+      "tab-1-lifecycle"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Done",
+      "taskLifecycle": "Done",
+      "admissionState": "admitted"
+    },
+    "tab": "history",
+    "segment": null
+  },
+  {
+    "name": "raised by the reader, held by somebody else",
+    "rules": [
+      "tab-2"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "InProgress",
+      "taskLifecycle": "InProgress",
+      "admissionState": "admitted",
+      "viewerRelation": "initiator"
+    },
+    "tab": "baslattiklarim",
+    "segment": null
+  },
+  {
+    "name": "raised by the reader, parked by the holder",
+    "rules": [
+      "tab-2"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Waiting",
+      "taskLifecycle": "Waiting",
+      "admissionState": "admitted",
+      "viewerRelation": "initiator"
+    },
+    "tab": "baslattiklarim",
+    "segment": null
+  },
+  {
+    "name": "waiting in a queue to be claimed",
+    "rules": [
+      "tab-3"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "Open",
+      "admissionState": "pendingClaim"
+    },
+    "tab": "havuz",
+    "segment": null
+  },
+  {
+    "name": "offered and not answered",
+    "rules": [
+      "tab-3"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "Open",
+      "admissionState": "pendingOffer"
+    },
+    "tab": "havuz",
+    "segment": null
+  },
+  {
+    "name": "assigned and not accepted yet",
+    "rules": [
+      "tab-4"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "Open",
+      "admissionState": "pendingAcceptance"
+    },
+    "tab": "inbox",
+    "segment": null
+  },
+  {
+    "name": "a pending approval is decided on the spot",
+    "rules": [
+      "tab-5"
+    ],
+    "item": {
+      "workIntent": "approval",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "notApplicable",
+      "admissionState": "notApplicable"
+    },
+    "tab": "inbox",
+    "segment": null
+  },
+  {
+    "name": "a pending review is decided on the spot",
+    "rules": [
+      "tab-5"
+    ],
+    "item": {
+      "workIntent": "review",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "notApplicable",
+      "admissionState": "notApplicable"
+    },
+    "tab": "inbox",
+    "segment": null
+  },
+  {
+    "name": "a pending issue is decided on the spot",
+    "rules": [
+      "tab-5"
+    ],
+    "item": {
+      "workIntent": "issue",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "notApplicable",
+      "admissionState": "notApplicable"
+    },
+    "tab": "inbox",
+    "segment": null
+  },
+  {
+    "name": "a pending exception is decided on the spot",
+    "rules": [
+      "tab-5"
+    ],
+    "item": {
+      "workIntent": "exception",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "notApplicable",
+      "admissionState": "notApplicable"
+    },
+    "tab": "inbox",
+    "segment": null
+  },
+  {
+    "name": "a pending meetingInvite is decided on the spot",
+    "rules": [
+      "tab-5"
+    ],
+    "item": {
+      "workIntent": "meetingInvite",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "notApplicable",
+      "admissionState": "notApplicable"
+    },
+    "tab": "inbox",
+    "segment": null
+  },
+  {
+    "name": "a pending inquiry is decided on the spot",
+    "rules": [
+      "tab-5"
+    ],
+    "item": {
+      "workIntent": "inquiry",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "notApplicable",
+      "admissionState": "notApplicable"
+    },
+    "tab": "inbox",
+    "segment": null
+  },
+  {
+    "name": "a parked task",
+    "rules": [
+      "tab-6",
+      "segment-1"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Waiting",
+      "taskLifecycle": "Waiting",
+      "admissionState": "admitted"
+    },
+    "tab": "islerim",
+    "segment": "bekleyen"
+  },
+  {
+    "name": "a planned task",
+    "rules": [
+      "tab-6",
+      "segment-2"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "Planned",
+      "admissionState": "admitted"
+    },
+    "tab": "islerim",
+    "segment": "planli"
+  },
+  {
+    "name": "a task in progress",
+    "rules": [
+      "tab-6",
+      "segment-3"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "InProgress",
+      "taskLifecycle": "InProgress",
+      "admissionState": "admitted"
+    },
+    "tab": "islerim",
+    "segment": "aktif"
+  },
+  {
+    "name": "an accepted task nobody has started",
+    "rules": [
+      "tab-6",
+      "segment-3"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "Open",
+      "admissionState": "admitted"
+    },
+    "tab": "islerim",
+    "segment": "aktif"
+  },
+  {
+    "name": "an approval that is no longer pending",
+    "rules": [
+      "tab-6",
+      "segment-3"
+    ],
+    "item": {
+      "workIntent": "approval",
+      "normalizedStatus": "InProgress",
+      "taskLifecycle": "notApplicable",
+      "admissionState": "notApplicable"
+    },
+    "tab": "islerim",
+    "segment": "aktif"
+  },
+  {
+    "name": "an exception waiting on somebody",
+    "rules": [
+      "tab-6",
+      "segment-1"
+    ],
+    "item": {
+      "workIntent": "exception",
+      "normalizedStatus": "Waiting",
+      "taskLifecycle": "notApplicable",
+      "admissionState": "notApplicable"
+    },
+    "tab": "islerim",
+    "segment": "bekleyen"
+  },
+  {
+    "name": "a plan date alone does not make a task planned (OQ-5)",
+    "rules": [
+      "tab-6",
+      "segment-3"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "Open",
+      "admissionState": "admitted",
+      "executionState": "notStarted",
+      "plannedDate": "2026-11-20T09:00:00+00:00"
+    },
+    "tab": "islerim",
+    "segment": "aktif"
+  },
+  {
+    "name": "finished work the reader raised is history",
+    "rules": [
+      "order-1-2"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Done",
+      "taskLifecycle": "Done",
+      "admissionState": "admitted",
+      "viewerRelation": "initiator"
+    },
+    "tab": "history",
+    "segment": null
+  },
+  {
+    "name": "finished by lifecycle, raised by the reader",
+    "rules": [
+      "order-1-2"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "Done",
+      "admissionState": "admitted",
+      "viewerRelation": "initiator"
+    },
+    "tab": "history",
+    "segment": null
+  },
+  {
+    "name": "cancelled while it was still in the queue",
+    "rules": [
+      "order-1-3"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Cancelled",
+      "taskLifecycle": "Cancelled",
+      "admissionState": "pendingClaim"
+    },
+    "tab": "history",
+    "segment": null
+  },
+  {
+    "name": "cancelled before it was accepted",
+    "rules": [
+      "order-1-4"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Cancelled",
+      "taskLifecycle": "Cancelled",
+      "admissionState": "pendingAcceptance"
+    },
+    "tab": "history",
+    "segment": null
+  },
+  {
+    "name": "a review closed by lifecycle while its status reads Pending",
+    "rules": [
+      "order-1-5"
+    ],
+    "item": {
+      "workIntent": "review",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "Done",
+      "admissionState": "notApplicable"
+    },
+    "tab": "history",
+    "segment": null
+  },
+  {
+    "name": "raised by the reader and still in a queue",
+    "rules": [
+      "order-2-3"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "Open",
+      "admissionState": "pendingClaim",
+      "viewerRelation": "initiator"
+    },
+    "tab": "baslattiklarim",
+    "segment": null
+  },
+  {
+    "name": "raised by the reader and not accepted by the holder",
+    "rules": [
+      "order-2-4"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "Open",
+      "admissionState": "pendingAcceptance",
+      "viewerRelation": "initiator"
+    },
+    "tab": "baslattiklarim",
+    "segment": null
+  },
+  {
+    "name": "a pending issue the reader raised",
+    "rules": [
+      "order-2-5"
+    ],
+    "item": {
+      "workIntent": "issue",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "notApplicable",
+      "admissionState": "notApplicable",
+      "viewerRelation": "initiator"
+    },
+    "tab": "baslattiklarim",
+    "segment": null
+  },
+  {
+    "name": "a pending review still in a queue",
+    "rules": [
+      "order-3-5"
+    ],
+    "item": {
+      "workIntent": "review",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "Open",
+      "admissionState": "pendingClaim"
+    },
+    "tab": "havuz",
+    "segment": null
+  },
+  {
+    "name": "a queued item that is waiting",
+    "rules": [
+      "order-3-6"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Waiting",
+      "taskLifecycle": "Waiting",
+      "admissionState": "pendingClaim"
+    },
+    "tab": "havuz",
+    "segment": null
+  },
+  {
+    "name": "an unaccepted task that is already planned",
+    "rules": [
+      "order-4-6"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Pending",
+      "taskLifecycle": "Planned",
+      "admissionState": "pendingAcceptance"
+    },
+    "tab": "inbox",
+    "segment": null
+  },
+  {
+    "name": "waiting wins over planned",
+    "rules": [
+      "order-segment-1-2"
+    ],
+    "item": {
+      "workIntent": "task",
+      "normalizedStatus": "Waiting",
+      "taskLifecycle": "Planned",
+      "admissionState": "admitted"
+    },
+    "tab": "islerim",
+    "segment": "bekleyen"
+  }
+]

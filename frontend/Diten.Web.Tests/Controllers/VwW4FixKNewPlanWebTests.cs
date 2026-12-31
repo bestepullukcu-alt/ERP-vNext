@@ -45,12 +45,13 @@ public sealed class VwW4FixKNewPlanWebTests
         Assert.True(after.GetProperty("errorShown").GetBoolean());
         Assert.Equal(Resx("tr")[Key], after.GetProperty("error").GetString());
 
-        // the periods are read again: the refused one is gone, the next one can be saved
+        // the periods are read again: the refused one is gone. The next one has not begun, so it is offered but not chosen
+        // for the person (MOD-0155-FU10 DL-3) and the save button waits for a choice
         Assert.Equal(1, before.GetProperty("periodReads").GetInt32());
         Assert.Equal(2, after.GetProperty("periodReads").GetInt32());
         Assert.Equal(new[] { "p2" }, Strings(after.GetProperty("offered")));
-        Assert.Equal("p2", after.GetProperty("selected").GetString());
-        Assert.False(after.GetProperty("saveDisabled").GetBoolean());
+        Assert.Equal(string.Empty, after.GetProperty("selected").GetString());
+        Assert.True(after.GetProperty("saveDisabled").GetBoolean());
 
         // the drawer stays open and nobody is sent away
         Assert.Equal((1, 0), (r.GetProperty("shown").GetInt32(), r.GetProperty("hidden").GetInt32()));
@@ -74,7 +75,7 @@ public sealed class VwW4FixKNewPlanWebTests
 
     // E4 F-2: the refusal stays on the screen until the person makes another choice, then it goes
     [Theory]
-    [InlineData("notopen", "vp-np-country")]
+    [InlineData("other", "vp-np-period")]
     [InlineData("notopen", "vp-np-period")]
     [InlineData("notfound", "vp-np-period")]
     [InlineData("other", "vp-np-week")]

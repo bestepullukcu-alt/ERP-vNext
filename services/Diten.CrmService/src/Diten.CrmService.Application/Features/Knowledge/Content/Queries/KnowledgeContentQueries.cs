@@ -17,6 +17,12 @@ public sealed record ListKnowledgeContentQuery(
     Guid? CampaignId = null,
     DateTimeOffset? EffectiveAt = null,
     string? Search = null,
-    bool IncludeArchived = true) : IRequest<Response<KnowledgeContentListDto>>;
+    bool IncludeArchived = true,
+    // MOD-0162-FU06 — all optional; absent = the list as before (for a content author).
+    string? ProductIds = null,
+    int? Page = null,
+    int? PageSize = null,
+    DateTimeOffset? UpdatedSince = null,
+    bool? FilePinned = null) : IRequest<Response<KnowledgeContentListDto>>;
 
 public sealed record GetKnowledgeContentQuery(Guid ContentId) : IRequest<Response<KnowledgeContentDto>>;

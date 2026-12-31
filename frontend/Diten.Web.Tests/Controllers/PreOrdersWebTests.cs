@@ -1197,6 +1197,31 @@ process.stdout.write(JSON.stringify({
         Assert.Equal(20, r.GetProperty("products")[1].GetProperty("quantity").GetInt32());
     }
 
+    /// <summary>MOD-0168-FU02 (question 26) — the list's name is empty when the rep may not know whose list it is: no empty slot, no separator
+    /// before the tier, in every language; a named list reads as before.</summary>
+    [Fact]
+    public void Fu02_a_price_list_without_a_name_leaves_no_gap_in_the_price_source()
+    {
+        Assert.Contains("isPriced() && list ? U.priceListHtml(list, tier) : ''", Script("form.js"));
+        if (RunNode("process.stdout.write('ok')") is null) return;
+        foreach (var culture in new[] { "", "en", "tr", "fr", "es", "zh", "ar", "ru" })
+        {
+            var words = Page(culture);
+            var node = RunNode(Ui() + "globalThis.L10n = " + JsonSerializer.Serialize(new Dictionary<string, string>
+            {
+                ["PriceSource"] = words["PriceSource"], ["Tier_depot"] = words["Tier_depot"], ["TotalVatRate"] = words["TotalVatRate"]
+            }) + "; globalThis.document = { documentElement: { lang: 'en' }, getElementById: () => null };" + @"
+const text = (h) => h.replace(/<[^>]+>/g, '');
+const of = (name) => [text(U.priceListHtml({ name: name, validFrom: '2026-10-01' }, 'depot')), text(U.priceSourceHtml({ name: name, validFrom: '2026-10-01' }, 'depot', 10))];
+process.stdout.write(JSON.stringify([...of(''), ...of('KONSET <1>')]));")!;
+            var said = JsonSerializer.Deserialize<string[]>(node)!;
+            var before = words["PriceSource"].Split("{0}")[0];
+            Assert.All(said[..2], s => Assert.StartsWith(before + words["Tier_depot"] + " · ", s));
+            Assert.All(said[2..], s => Assert.StartsWith(before + "KONSET &lt;1&gt; · " + words["Tier_depot"] + " · ", s));
+            Assert.All(said, s => Assert.DoesNotMatch("undefined|null|\\{|· +·", s));
+        }
+    }
+
     [Fact]
     public void P25_screen_c_draws_the_crm_s_six_months_the_effective_trend_and_month_orders_amount_effective_with_no_arithmetic_of_its_own()
     {

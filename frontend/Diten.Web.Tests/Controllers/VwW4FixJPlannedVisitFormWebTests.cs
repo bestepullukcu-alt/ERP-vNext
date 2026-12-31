@@ -30,10 +30,10 @@ public sealed class VwW4FixJPlannedVisitFormWebTests
             AssertPosted(s, J1, S1, "strategy");
         }
 
-        // the names cannot be read either: the id is written, the values still go
+        // the names cannot be read either: "unknown" is written, never the id; the values still go
         var noNames = r.GetProperty("noNames");
-        AssertField(noNames, "journey", J1, J1, disabled: true);
-        AssertField(noNames, "stage", S1, S1, disabled: true);
+        AssertField(noNames, "journey", J1, "Unknown", disabled: true);
+        AssertField(noNames, "stage", S1, "Unknown", disabled: true);
         AssertPosted(noNames, J1, S1, "strategy");
 
         // a new visit has nothing to keep: empty and closed

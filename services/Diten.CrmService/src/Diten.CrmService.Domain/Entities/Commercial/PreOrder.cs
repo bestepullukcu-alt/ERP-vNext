@@ -46,6 +46,11 @@ public sealed class PreOrder : EntityBase
     public PreOrderTotals? Totals { get; set; }
     public PreOrderFxSnapshot? Fx { get; set; }
     public PreOrderPriceSnapshot? Price { get; set; }
+
+    /// <summary>MOD-0168-FU02 §4.2 — whose list the last submission was priced from (<see cref="PreOrderPriceSources"/>). Null = our
+    /// company's (never written), or not submitted yet.</summary>
+    public string? PriceSource { get; set; }
+
     public PreOrderEvaluationSnapshot? Evaluation { get; set; }
     public PreOrderApprovalRequirement? ApprovalRequirement { get; set; }
     public PreOrderSignature? Signature { get; set; }
@@ -207,6 +212,11 @@ public sealed class PreOrderRuleRef
 {
     public Guid RuleKey { get; set; }
     public int RuleVersion { get; set; }
+
+    /// <summary>MOD-0156-FU03 §4.2.1 — who bears the cost of the line's discount and free boxes (<see cref="PricingCostBearers"/>),
+    /// copied from the rule at the submission; never changed afterwards and never in a response. Null = not recorded (an order from
+    /// before the change).</summary>
+    public string? CostBearer { get; set; }
 }
 
 public sealed class PreOrderTotals
@@ -243,6 +253,24 @@ public sealed class PreOrderPriceSnapshot
     public string Kind { get; set; } = string.Empty;
     public DateOnly ValidFrom { get; set; }
     public string Tier { get; set; } = string.Empty;
+
+    // MOD-0168-FU02 §4.2 — only for a distributor's list; null on every other order, one from before FU02 included
+
+    /// <summary>Whose list it was.</summary>
+    public Guid? SellerAccountId { get; set; }
+    public string? SellerAccountName { get; set; }
+
+    /// <summary>The list's own last day; null = open.</summary>
+    public DateOnly? ValidTo { get; set; }
+
+    /// <summary>That day had passed at the submission.</summary>
+    public bool? Expired { get; set; }
+
+    /// <summary>True = the main distributor's list (neither the depot nor its distributor had one).</summary>
+    public bool? MainDistributorList { get; set; }
+
+    /// <summary>True = the owner is not of one of the rep's countries: no response names it, this record does (owner decision, question 26).</summary>
+    public bool? SellerHidden { get; set; }
 }
 
 public sealed class PreOrderEvaluationSnapshot

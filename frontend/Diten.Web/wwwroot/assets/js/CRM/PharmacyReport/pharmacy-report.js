@@ -64,7 +64,7 @@
     const state = {
         prefill: null, body: null, version: 0, reportId: null, status: null, step: 'general', mode: 'draft',
         editing: false, dirty: false, savedAt: null, serverMissing: null, tried: false,
-        gskus: [], gskuNames: {}, gskuProducts: {}, gskuError: null, gskuResults: [], contactNames: {}, contactResults: [],
+        gskus: [], gskuNames: {}, gskuProducts: {}, gskuError: null, gskuResults: [], gskuNote: '', contactNames: {}, contactResults: [], contactNote: '',
         proposalOpen: false, proposalErrors: {}, fixReason: '', photoUrl: null, busy: false, target: null, reimbursement: [],
         qtyErrors: {} // W4-FIX-f — gskuId → { text } of a refused stock quantity (kept over a redraw; its value is null)
     };
@@ -239,8 +239,14 @@
         if (!writable()) { return ''; }
         if (state.gskuError) { return '<div class="ph-alert ph-alert-info"><i class="bx bx-info-circle"></i> ' + esc(state.gskuError) + '</div>'; }
         return '<div class="ph-picker"><input type="search" class="ph-input" id="ph-gsku-q" data-act="gsku-q" placeholder="' + esc(L.GskuSearch) + '" aria-label="' + esc(L.GskuSearch) + '" autocomplete="off" />'
-            + '<div class="ph-results">' + state.gskuResults.map(g => '<button type="button" class="ph-result" data-act="gsku-add" data-id="' + esc(g.id) + '"><i class="bx bx-plus"></i> ' + F.bidi(gskuName(g.id)) + '</button>').join('') + '</div></div>';
+            + '<div class="ph-results" id="ph-gsku-results">' + gskuResultsHtml() + '</div></div>';
     }
+
+    const searchNote = text => (text ? '<span class="ph-sub" role="status">' + esc(text) + '</span>' : '');
+    const gskuResultsHtml = () => state.gskuResults.map(g => '<button type="button" class="ph-result" data-act="gsku-add" data-id="' + esc(g.id) + '"><i class="bx bx-plus"></i> ' + F.bidi(gskuName(g.id)) + '</button>').join('') + searchNote(state.gskuNote);
+    // W4-FIX-c (G-10) — a same-named doctor is told apart by the specialty label, the institution and the city
+    const contactResultsHtml = () => state.contactResults.map(c => { const more = C.contactDetail(c); return '<button type="button" class="ph-result" data-act="contact-add" data-id="' + esc(c.id) + '" data-name="' + esc(c.name) + '"><i class="bx bx-plus"></i> <span class="ph-col"><span>' + F.bidi(c.name || short(c.id)) + '</span>'
+        + (more ? '<span class="ph-result-sub">' + F.bidi(more) + '</span>' : '') + '</span></button>'; }).join('') + searchNote(state.contactNote);
 
     /** W4-FIX-f — the optional stock quantity: the sales box's control; read-only an empty one reads "—". */
     function qtyBox(r) {
@@ -341,10 +347,7 @@
             + rec.linkedContactIds.map(id => '<span class="ph-chip-btn active">' + F.bidi(state.contactNames[id] || short(id))
                 + (writable() ? ' <button type="button" class="ph-chip-x" data-act="contact-rm" data-id="' + esc(id) + '" aria-label="' + esc(L.RemoveRow) + '"><i class="bx bx-x"></i></button>' : '') + '</span>').join('')
             + (rec.linkedContactIds.length ? '' : '<span class="ph-sub">' + esc(L.NoLinked) + '</span>') + '</div>'
-            + (writable() && perms.contacts ? '<div class="ph-picker"><input type="search" class="ph-input" id="ph-contact-q" data-act="contact-q" placeholder="' + esc(L.DoctorSearch) + '" aria-label="' + esc(L.DoctorSearch) + '" autocomplete="off" /><div class="ph-results">'
-                // W4-FIX-c (G-10) — a same-named doctor is told apart by the specialty label, the institution and the city
-                + state.contactResults.map(c => { const more = C.contactDetail(c); return '<button type="button" class="ph-result" data-act="contact-add" data-id="' + esc(c.id) + '" data-name="' + esc(c.name) + '"><i class="bx bx-plus"></i> <span class="ph-col"><span>' + F.bidi(c.name || short(c.id)) + '</span>'
-                    + (more ? '<span class="ph-result-sub">' + F.bidi(more) + '</span>' : '') + '</span></button>'; }).join('') + '</div></div>' : '')
+            + (writable() && perms.contacts ? '<div class="ph-picker"><input type="search" class="ph-input" id="ph-contact-q" data-act="contact-q" placeholder="' + esc(L.DoctorSearch) + '" aria-label="' + esc(L.DoctorSearch) + '" autocomplete="off" /><div class="ph-results" id="ph-contact-results">' + contactResultsHtml() + '</div></div>' : '')
             + '<div class="ph-h">' + esc(L.TrainingTitle) + '</div>'
             + '<label class="ph-check"><input type="checkbox" data-act="trained"' + (tr.given ? ' checked' : '') + dis() + '> ' + esc(L.TrainingGiven) + '</label>'
             + tr.requests.map((r, i) => '<div class="ph-line"><select class="ph-input ph-grow" data-act="req-type" data-idx="' + i + '" aria-label="' + esc(L.RequestType) + '"' + dis() + '><option value="">' + esc(L.RequestType) + '</option>'
@@ -522,33 +525,43 @@
         });
     }
 
-    let gskuTimer = null;
+    // WP-VW-W4-FIX-n — both searches: the rows of the text before are gone at once, only the last search's answer draws and a
+    // pick drops the answer still on its way; a failed read says so (it is not "nothing found").
+    let gskuTimer = null, gskuAsk = 0;
+    function dropGskuSearch(note) { clearTimeout(gskuTimer); state.gskuResults = []; state.gskuNote = note || ''; return ++gskuAsk; }
     function searchGskus(q) {
-        clearTimeout(gskuTimer);
         const text = String(q || '').trim();
-        if (text.length < 2) { state.gskuResults = []; render(); return; }
+        const asked = dropGskuSearch(text.length < 2 ? '' : L.Searching);
+        const box = el('ph-gsku-results'); if (box) { box.innerHTML = gskuResultsHtml(); }
+        if (text.length < 2) { return; }
         gskuTimer = setTimeout(() => send('GET', '/lookups/gskus?q=' + encodeURIComponent(text)).then(r => {
+            if (asked !== gskuAsk) { return; }
             const d = data(r);
             const have = {};
             state.body.pharmacy.stock.forEach(x => { have[x.gskuId] = true; });
             state.gskuResults = Array.isArray(d) ? d.filter(g => !have[g.id]).slice(0, 10) : [];
             (Array.isArray(d) ? d : []).forEach(g => { state.gskuNames[g.id] = (g.productName ? g.productName + ' · ' : '') + (g.code || short(g.id)) + (g.pack ? ' (' + g.pack + ')' : ''); if (g.productId) { state.gskuProducts[g.id] = g.productId; } });
+            state.gskuNote = !Array.isArray(d) ? L.SearchFailed : state.gskuResults.length ? '' : L.SearchNone;
             renderStock();
-            const input = el('ph-gsku-q'); if (input) { input.value = text; if (input.focus) { input.focus(); } }
+            const input = el('ph-gsku-q'); if (input) { input.value = String(q); if (input.focus) { input.focus(); } }
         }), 250);
     }
 
-    let contactTimer = null;
+    let contactTimer = null, contactAsk = 0;
+    function dropContactSearch(note) { clearTimeout(contactTimer); state.contactResults = []; state.contactNote = note || ''; return ++contactAsk; }
     function searchContacts(q) {
-        clearTimeout(contactTimer);
         const text = String(q || '').trim();
-        if (text.length < 2) { state.contactResults = []; return; }
+        const asked = dropContactSearch(text.length < 2 ? '' : L.Searching);
+        const box = el('ph-contact-results'); if (box) { box.innerHTML = contactResultsHtml(); }
+        if (text.length < 2) { return; }
         contactTimer = setTimeout(() => send('GET', '/lookups/contacts?q=' + encodeURIComponent(text)).then(r => {
+            if (asked !== contactAsk) { return; }
             const d = data(r);
             const have = state.body.pharmacy.recommendation.linkedContactIds;
             state.contactResults = Array.isArray(d) ? d.filter(c => have.indexOf(c.id) < 0) : [];
+            state.contactNote = !Array.isArray(d) ? L.SearchFailed : state.contactResults.length ? '' : L.SearchNone;
             renderMarket();
-            const input = el('ph-contact-q'); if (input) { input.value = text; if (input.focus) { input.focus(); } }
+            const input = el('ph-contact-q'); if (input) { input.value = String(q); if (input.focus) { input.focus(); } }
         }), 250);
     }
 
@@ -577,7 +590,7 @@
             case 'trend': { const r = row(p.sales, gsku); if (r) { r.trendCode = r.trendCode === val ? null : val; } break; }
             case 'shelf': p.shelf.positionCode = p.shelf.positionCode === val ? null : val; break;
             case 'photo': { const input = el('ph-photo-input'); if (input && input.click) { input.click(); } return; }
-            case 'gsku-add': b.pharmacy = C.addGsku(p, t.getAttribute('data-id'), light()); state.gskuResults = []; ensureCompetitors(); break;
+            case 'gsku-add': b.pharmacy = C.addGsku(p, t.getAttribute('data-id'), light()); dropGskuSearch(); ensureCompetitors(); break;
             case 'gsku-rm': b.pharmacy = C.removeGsku(p, t.getAttribute('data-id')); delete state.qtyErrors[t.getAttribute('data-id')]; break;
             case 'comp': { const item = C.competitorOptions(state.prefill).find(x => x.id === t.getAttribute('data-id')); if (item) { b.pharmacy = C.toggleCompetitor(p, item); } break; }
             case 'no-comp': b.pharmacy = C.setNoCompetitor(p, !p.noCompetitor); break;
@@ -597,7 +610,7 @@
             case 'contact-add': {
                 const id = t.getAttribute('data-id');
                 if (id && p.recommendation.linkedContactIds.indexOf(id) < 0) { p.recommendation.linkedContactIds.push(id); state.contactNames[id] = t.getAttribute('data-name') || ''; }
-                state.contactResults = [];
+                dropContactSearch();
                 break;
             }
             case 'contact-rm': p.recommendation.linkedContactIds = p.recommendation.linkedContactIds.filter(x => x !== t.getAttribute('data-id')); break;

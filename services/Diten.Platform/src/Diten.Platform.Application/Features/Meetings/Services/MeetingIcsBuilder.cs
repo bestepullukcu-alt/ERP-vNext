@@ -76,6 +76,17 @@ public static class MeetingIcsBuilder
         lines.Add(OrganizerLine(organizer));
         lines.AddRange(attendees.Select(a => AttendeeLine(a, eventType)));
 
+        // S29 — a live event carries a 15-minute reminder and turns "propose new time" off; a cancel carries neither.
+        if (eventType != MeetingIcsEventType.Cancel)
+        {
+            lines.Add("X-MICROSOFT-DISALLOW-COUNTER:TRUE");
+            lines.Add("BEGIN:VALARM");
+            lines.Add("ACTION:DISPLAY");
+            lines.Add($"DESCRIPTION:{EscapeText(meeting.Title)}");
+            lines.Add("TRIGGER:-PT15M");
+            lines.Add("END:VALARM");
+        }
+
         lines.Add("END:VEVENT");
         lines.Add("END:VCALENDAR");
 

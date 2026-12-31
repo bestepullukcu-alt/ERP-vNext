@@ -921,6 +921,7 @@
     const selectedPharmacies = {}; // pharmacyId -> {id, name} — flat set; written to selectedPharmacyIds on save
     const relatedByAccount = {};   // accountId -> [{id, name, relType}] linked pharmacies (cached)
     let activeAccountId = null;
+    let docLoading = false; // WP-VW-W4-FIX-n (N-1) — the open institution's doctors are still on their way
     let docList = []; // WP-VP-4J — the open institution's doctors under the quick filter (the plain table's rows)
     let docTerm = ''; // the doctor search term (Turkish-insensitive)
     let paintExtraBulk = () => { }; // WP-VP-4L — set once the extra-visit writer is wired (below)
@@ -1004,7 +1005,7 @@
     // while scrolling). The plan's institutions come first (a bar on the leading edge), an out-of-territory one with its
     // badge. A click opens the account's doctors; ticking a doctor of an account outside the plan adds the account. ──
     const ACCOUNT_PAGE = 50;
-    const accList = { term: '', page: 0, total: null, items: [], loading: false, done: false };
+    const accList = { term: '', page: 0, total: null, items: [], loading: false, done: false, failed: false, ask: 0 };
     const accountActive = {}; // accountId -> its active doctors (my-accounts activeContactCount), until its doctors load
     const cityOnly = a => (a.cityRef ? cityLabel(a.cityRef) : String(a.city || '').split(' · ')[0]);
     // WP-VP-4I (6) — the account card as the mockup draws it: the name, the type badge at the far end (clinic indigo,
@@ -1040,17 +1041,19 @@
         const rows = inPlan.concat(rest);
         host.innerHTML = rows.map(accountRow).join('') +
             (accList.loading ? '<div class="small text-muted p-2">' + esc(L.Loading || '…') + '</div>' : '') +
-            (!rows.length && !accList.loading ? '<div class="small text-muted p-2">' + esc(L.NoAccountsFound || '') + '</div>' : '');
+            (accList.failed ? '<div class="small text-danger p-2" role="alert">' + esc(L.AccountsReadFailed || '') + '</div>' : '') +
+            (!rows.length && !accList.loading && !accList.failed ? '<div class="small text-muted p-2">' + esc(L.NoAccountsFound || '') + '</div>' : '');
         setText('vp-accounts-count', String(accList.total != null ? Math.max(accList.total, inPlan.length) : targetAccounts.length));
     };
     const loadAccountPage = () => {
         if (accList.loading || accList.done) return Promise.resolve();
         accList.loading = true;
-        const term = accList.term, next = accList.page + 1;
+        const term = accList.term, next = accList.page + 1, asked = accList.ask;
         renderAccountList();
         return api('/my-accounts?search=' + encodeURIComponent(term) + '&page=' + next + '&pageSize=' + ACCOUNT_PAGE).then(r => {
-            if (term !== accList.term) return; // a newer search took over
-            const d = (r.ok && r.body && r.body.data) || {};
+            if (asked !== accList.ask) return; // a newer search took over
+            if (!r.ok) { accList.failed = accList.done = true; return; }
+            const d = (r.body && r.body.data) || {};
             const raw = Array.isArray(d.items) ? d.items : [];
             const rows = raw.map(x => ({ id: x.accountId || x.id, name: accName(x), type: accType(x), city: accCity(x), cityRef: accCityRef(x), lat: accLat(x), lng: accLng(x), out: false }))
                 .filter(x => x.id && (!x.type || CLINIC_TYPES.indexOf(String(x.type).toLowerCase()) > -1));
@@ -1060,10 +1063,17 @@
             accList.page = next;
             accList.total = d.totalCount != null ? Number(d.totalCount) : accList.items.length;
             accList.done = raw.length < ACCOUNT_PAGE;
-        }).catch(() => { accList.done = true; }).then(() => { accList.loading = false; renderAccountList(); });
+        }).catch(() => { if (asked === accList.ask) { accList.failed = accList.done = true; } })
+            .then(() => { if (asked === accList.ask) { accList.loading = false; renderAccountList(); } });
+    };
+    // WP-VW-W4-FIX-n — a new text: the rows of the one before are gone at once and its answer draws nothing (it also no longer
+    // holds "loading" back, which kept the new search from being sent)
+    const dropAccounts = term => {
+        accList.ask++;
+        accList.term = term; accList.page = 0; accList.items = []; accList.done = false; accList.failed = false; accList.total = null;
     };
     const searchAccounts = term => {
-        accList.term = term; accList.page = 0; accList.items = []; accList.done = false; accList.total = null;
+        dropAccounts(term); accList.loading = false;
         return loadAccountPage();
     };
     const buildAccountsDt = () => renderAccountList(); // WP-VP-4H — the list replaced the accounts DataTable
@@ -1181,7 +1191,7 @@
         const hint = el('vp-contacts-hint');
         const shown = plan.length + rows.length;
         if (hint) {
-            hint.textContent = shown ? '' : (activeAccountId ? (L.NoDoctorsForFilter || '—') : (L.PickAccountForContacts || '—'));
+            hint.textContent = shown ? '' : (activeAccountId ? ((docLoading ? L.Loading : L.NoDoctorsForFilter) || '—') : (L.PickAccountForContacts || '—'));
             hint.classList.toggle('d-none', shown > 0);
         }
         // WP-VP-4H (6) — "Select all (N)": the selectable doctors the filters show (4M: the others; the plan ones are in).
@@ -1200,6 +1210,7 @@
             if (cb.checked) {
                 const c = findDoctor(activeAccountId, cid);
                 if (!canEditTargets() || (c && c.blocked)) { cb.checked = false; return; } // consent blocked: never a target
+                if (!c) { cb.checked = false; return; } // WP-VW-W4-FIX-n (N-1) — not a doctor of the open institution
                 selectedContacts[k] = { contactId: cid, accountId: activeAccountId, accountContactLinkId: (c && c.linkId) || null };
                 ensureInPlan(activeAccountId);
             } else { delete selectedContacts[k]; }
@@ -1322,6 +1333,7 @@
         const host = el('vp-pharmacies'); if (!host) return;
         host.innerHTML = '<div class="text-muted small">' + esc(L.Loading || '…') + '</div>';
         fetchRelatedPharmacies(accountId).then(list => {
+            if (accountId !== activeAccountId) return; // WP-VW-W4-FIX-n (N-1)
             if (!list.length) { host.innerHTML = '<div class="text-muted small py-3 text-center">' + esc(L.NoLinkedPharmacies || 'No linked pharmacies.') + '</div>'; return; }
             const row = p => {
                 const on = !!selectedPharmacies[p.id];
@@ -1424,7 +1436,7 @@
         drawDoctors();
     };
     const selectAllDoctors = () => {
-        if (!activeAccountId) return;
+        if (!activeAccountId || docLoading) return; // WP-VW-W4-FIX-n (N-7) — nothing to select yet: the institution alone is not chosen either
         if (!canEditTargets()) return;
         visibleDoctors().forEach(row => { // "select all" follows the quick filter, the search and the specialties
             if (row.blocked) return; // consent blocked: never a target
@@ -1458,25 +1470,39 @@
         paintMeta();
         const s = el('vp-doctor-search'); if (s) s.value = '';
         docTerm = '';
+        // WP-VW-W4-FIX-n (N-1) — the institution before leaves the table at once: its doctors must not be ticked for this one;
+        // from here on only the OPEN institution's answers draw anything
+        docLoading = true;
+        renderSpecialtyPills([]);
+        renderDoctorTable([]);
+        setText('vp-doctors-count', ''); setText('vp-pharm-count', '');
+        document.querySelectorAll('#vp-quick-filters .vp-quick-count').forEach(n => { n.textContent = ''; });
+        repaintQuickCounts(); // known already: at once
         fetchAccountDoctors(accountId, 'all').then(all => {
+            paintAccountStats();
+            if (accountId !== activeAccountId) return;
             setText('vp-doctors-count', String(all.length));
-            meta.docs = all.length; paintMeta(); paintAccountStats();
+            meta.docs = all.length; paintMeta();
             // WP-VP-4H (6) — counted quick filters: "Due this week (8)", "Never visited (3)", "All (16)".
             // WP-VP-4M (4) — the plan doctors come from this "all" read: redraw so they head the table.
-            if (accountId === activeAccountId) drawDoctors();
+            drawDoctors();
         });
         loadDoctorTable(accountId);
-        fetchRelatedPharmacies(accountId).then(list => { setText('vp-pharm-count', String(list.length)); meta.ph = list.length; paintMeta(); });
+        fetchRelatedPharmacies(accountId).then(list => { if (accountId !== activeAccountId) return; setText('vp-pharm-count', String(list.length)); meta.ph = list.length; paintMeta(); });
         renderPharmacies(accountId);
         refreshTargetsUi();
     };
 
     // The doctor table of one account under the active quick filter (the search term stays applied).
-    const loadDoctorTable = accountId => fetchAccountDoctors(accountId, activeQuick).then(list => {
-        if (accountId !== activeAccountId) return;
-        renderSpecialtyPills(list);
-        renderDoctorTable(list);
-    });
+    const loadDoctorTable = accountId => {
+        const quick = activeQuick;
+        return fetchAccountDoctors(accountId, activeQuick).then(list => {
+            if (accountId !== activeAccountId || quick !== activeQuick) return; // another institution / quick filter since
+            docLoading = false;
+            renderSpecialtyPills(list);
+            renderDoctorTable(list);
+        });
+    };
     // WP-VP-4M (4, 5) — the counts: the server's quickCounts of the selected week when it sends them (4M-BE), else counted
     // from the "all" read as before; either way WITHOUT the plan doctors (they are always shown, above the filter).
     const paintQuickCounts = (all, server) => {
@@ -1835,6 +1861,7 @@
     el('vp-acc-search')?.addEventListener('input', function () {
         const term = (this.value || '').trim();
         clearTimeout(accSearchTimer);
+        dropAccounts(term); accList.loading = true; renderAccountList(); // WP-VW-W4-FIX-n
         accSearchTimer = setTimeout(() => searchAccounts(term), 300);
     });
     el('vp-selection-chips')?.addEventListener('click', e => {
