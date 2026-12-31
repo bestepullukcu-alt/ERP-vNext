@@ -137,13 +137,13 @@ window.HcmEmployeeRegistry = (function () {
         let status = 0;
         try {
             const response = await fetch(`${endpoint}/organization-units`, { method: 'GET', headers: getAuthHeaders() });
-            status = response.status;
+            status = U.statusOf(response);
             const payload = U.parse(await response.text());
             if (!response.ok || !Array.isArray(payload?.data)) throw new Error('units');
             fillSelect(document.getElementById('filterUnit'), payload.data.map((unit) => ({ value: unit.id, text: unit.name })));
         } catch (error) {
             if (status === 403) unitMessage(L().NameForbidden, L().AskManagerForPermission);
-            else unitMessage(L().UnitFilterUnavailable);
+            else unitMessage(status === 401 ? U.errorText(status) : L().UnitFilterUnavailable);
         }
     };
 
@@ -199,7 +199,9 @@ window.HcmEmployeeRegistry = (function () {
     const listFailed = (xhr) => {
         // The extra request came back with no list: the next one the reader asks for starts again.
         askedAgain = false;
-        showError(U.errorText(xhr?.status || 0, xhr?.responseJSON || U.parse(xhr?.responseText)));
+        // The table's request does not say where it ended; a page in place of the list is the sign-in page.
+        const signIn = xhr?.status === 200 && /^\s*</.test(xhr.responseText || '');
+        showError(U.errorText(signIn ? 401 : xhr?.status || 0, xhr?.responseJSON || U.parse(xhr?.responseText)));
         return false;
     };
 

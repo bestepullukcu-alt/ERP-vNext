@@ -105,7 +105,7 @@ const mount = async ({ list = () => ok(page), units = UNITS, canView = true, can
   const fetched = [];
   ctx.fetch = async (url, init) => {
     fetched.push({ url: String(url), headers: init?.headers });
-    return { ok: units.status === 200, status: units.status, text: async () => units.body };
+    return { ok: units.status === 200, status: units.status, redirected: !!units.redirected, url: units.url || "", text: async () => units.body };
   };
   ctx.HcmWindow = pageWindow;
   run("wwwroot/assets/js/HCM/Employees/employee-ui.js");
@@ -544,6 +544,18 @@ describe("HCM employee list", () => {
       expect(message.classList.contains("d-none")).toBe(false);
       expect(document.querySelector("#filterUnit").closest(".filter-chip").classList.contains("d-none")).toBe(true);
     });
+
+  it("says that the session is over when the list or its units end on the sign-in page", async () => {
+    const page = { status: 200, redirected: true, url: "http://localhost/account/login?ReturnUrl=%2F", body: "\n<!DOCTYPE html><html></html>" };
+    await mount({ units: page });
+    const units = document.getElementById("hcm-unit-filter-message");
+    await until(() => units.textContent !== "");
+    expect(units.textContent).toBe("L:ErrorUnauthorized");
+
+    await mount({ list: () => page });
+    await until(() => errorBox().textContent !== "");
+    expect(errorBox().textContent).toBe("L:ErrorUnauthorized");
+  });
 
   it.each([
     [500, ["HCM_PROTECTED_FIELD_UNREADABLE"], "L:ErrorProtectedUnreadable"],

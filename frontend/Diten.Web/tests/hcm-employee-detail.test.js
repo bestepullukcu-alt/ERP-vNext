@@ -680,6 +680,14 @@ describe("HCM request summary: cancelling by the process owner (AC-24, Ek-10)", 
     expect(button().disabled).toBe(false);
   });
 
+  it("says that the session is over in the profile and in the history", async () => {
+    await mount("details", () => ({ ...signIn, url: "http://admin.localhost/platform/login" }));
+    expect(document.getElementById("hcm-detail-error").textContent).toBe("L:ErrorUnauthorized");
+    await start((url) => (url.includes("/history") ? signIn : ok(summary("Draft"))), { canCancel: true });
+    await until(() => document.querySelector("#hcm-request-history [data-history-error], #hcm-request-history [data-error]")?.textContent === "L:ErrorUnauthorized"
+      || document.getElementById("hcm-request-history").textContent.includes("L:ErrorUnauthorized"));
+  });
+
   it("says that the session is over where the summary cannot be read", async () => {
     await start(() => signIn, { canCancel: true });
     expect(document.getElementById("hcm-request-error").textContent).toBe("L:ErrorUnauthorized");
