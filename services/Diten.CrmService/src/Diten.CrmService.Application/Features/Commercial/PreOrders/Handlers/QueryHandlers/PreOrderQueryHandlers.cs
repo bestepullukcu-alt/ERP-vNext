@@ -148,32 +148,33 @@ public sealed class PreOrderQueryHandlers :
         }
 
         // MOD-0168-FU02: an asked depot passes the order's own check, the rep's countries included (AC-41); none asked, none checked
-        PreOrderDistributor? distributor = null;
+        var settings = await _c.SettingsAsync(tenantId, ct);
+        PreOrderSellingSide? side = null;
+        PreOrderRepScope? scope = null;
         if (request.DepotAccountId is { } depotId)
         {
-            var (scope, scopeError) = await _parts.Reps.ScopeAsync<PreOrderContextDto>(tenantId, seller, ct);
+            (scope, var scopeError) = await _parts.Reps.ScopeAsync<PreOrderContextDto>(tenantId, seller, ct);
             if (scopeError is not null)
             {
                 return scopeError;
             }
 
-            (distributor, var depotError) = await _parts.DistributorOfDepotAsync<PreOrderContextDto>(tenantId, depotId, scope!, ct);
+            (side, var depotError) = await _parts.SellingSideOfDepotAsync<PreOrderContextDto>(tenantId, depotId, scope!, PreOrderPriceSources.Of(settings), ct);
             if (depotError is not null)
             {
                 return depotError;
             }
         }
 
-        var settings = await _c.SettingsAsync(tenantId, ct);
         var le = seller!.LegalEntity;
-        var tier = PreOrderContext.TierFor(settings, le.CountryCode);
-        var mode = await _pricing.ModeAsync(tenantId, le, _c.Today, tier, ct);
+        var basis = PreOrderPriceBasis.Of(settings, le.CountryCode, side);
+        var mode = await _pricing.ModeAsync(tenantId, le, _c.Today, basis, ct);
         var managers = await _approval.ApproversOfAsync(_c.CallerId!.Value, ct);
         return Response<PreOrderContextDto>.Success(new PreOrderContextDto(le.Id, le.Code, le.Name, seller.Prefix, le.CountryCode.ToUpperInvariant(),
             le.BaseCurrencyCode.ToUpperInvariant(), mode.Mode == PricingModes.Priced ? PreOrderPriceModes.Priced : PreOrderPriceModes.Quantity,
-            mode.PriceList?.Currency, mode.PriceList, tier, settings.ApprovalMode,
+            mode.PriceList?.Currency, basis.ForRep(mode.PriceList, scope), basis.Tier, settings.ApprovalMode,
             new PreOrderApproverPreview(managers.Available, managers.Resolution, managers.PositionCode, managers.PositionName, managers.Managers),
-            distributor));
+            side?.Distributor, basis.StateOf(mode.PriceList), basis.IsMainDistributors(mode.PriceList)));
     }
 
     public async Task<Response<PreOrderPreviewDto>> Handle(PreviewPreOrderQuery request, CancellationToken ct)
@@ -197,11 +198,13 @@ public sealed class PreOrderQueryHandlers :
 
         // MOD-0168-FU02 §4.3: a given pharmacy and a given depot pass the order's own checks (AC-41); without them nothing is checked.
         // The depot brings the distributor the order would keep (§4.1)
-        PreOrderDistributor? distributor = null;
+        var settings = await _c.SettingsAsync(tenantId, ct);
+        PreOrderSellingSide? side = null;
+        PreOrderRepScope? scope = null;
         var destination = PreOrderDestination.None;
         if (request.Input is { } asked && (asked.PharmacyAccountId is not null || asked.DepotAccountId is not null))
         {
-            var (scope, scopeError) = await _parts.Reps.ScopeAsync<PreOrderPreviewDto>(tenantId, seller, ct);
+            (scope, var scopeError) = await _parts.Reps.ScopeAsync<PreOrderPreviewDto>(tenantId, seller, ct);
             if (scopeError is not null)
             {
                 return scopeError;
@@ -220,7 +223,7 @@ public sealed class PreOrderQueryHandlers :
 
             if (asked.DepotAccountId is { } depotId)
             {
-                (distributor, var depotError) = await _parts.DistributorOfDepotAsync<PreOrderPreviewDto>(tenantId, depotId, scope!, ct);
+                (side, var depotError) = await _parts.SellingSideOfDepotAsync<PreOrderPreviewDto>(tenantId, depotId, scope!, PreOrderPriceSources.Of(settings), ct);
                 if (depotError is not null)
                 {
                     return depotError;
@@ -234,10 +237,9 @@ public sealed class PreOrderQueryHandlers :
             return linesError;
         }
 
-        var settings = await _c.SettingsAsync(tenantId, ct);
         var le = seller!.LegalEntity;
-        var tier = PreOrderContext.TierFor(settings, le.CountryCode);
-        var result = await _pricing.EvaluateAsync(tenantId, le.Id, le.CountryCode, _c.Today, tier, built!, destination, ct);
+        var basis = PreOrderPriceBasis.Of(settings, le.CountryCode, side);
+        var result = await _pricing.EvaluateAsync(tenantId, le.Id, le.CountryCode, _c.Today, basis, built!, destination, ct);
         if (result.Mode != PricingModes.Priced && built!.Any(l => l.DiscountPct is not null))
         {
             return PreOrderResults.Fail<PreOrderPreviewDto>(PreOrderErrors.DiscountNotAllowed, "No price list is in force: a discount cannot be entered.", 400);
@@ -256,11 +258,13 @@ public sealed class PreOrderQueryHandlers :
 
         var fx = await _pricing.FxAsync(tenantId, le.Id, result.Mode == PricingModes.Priced ? result.Currency : null, le.BaseCurrencyCode.ToUpperInvariant(),
             result.Totals?.Gross, _c.Today, ct);
-        return Response<PreOrderPreviewDto>.Success(new PreOrderPreviewDto(result.Mode, result.Currency, result.PriceList, tier, result.Outcome,
+        return Response<PreOrderPreviewDto>.Success(new PreOrderPreviewDto(result.Mode, result.Currency, basis.ForRep(result.PriceList, scope), basis.Tier,
+            result.Outcome,
             result.Lines.Select(l => new PreOrderPreviewLineDto(l.LineNo, l.SkuId, l.Outcome, l.UnitPrice, l.VatRate, l.NetAmount, l.VatAmount, l.FreeQuantity,
                 l.MfRatioPct, l.CombinedDiscountPct, l.Findings.Select(f => PreOrderMapping.ToDto(PreOrderPricing.Finding(f))).ToList(), l.Rule?.RuleKey,
                 l.Rule?.RuleVersion)).ToList(),
-            result.Totals, fx, reasons.Count > 0, reasons, result.RuleSetFingerprint, distributor));
+            result.Totals, fx, reasons.Count > 0, reasons, result.RuleSetFingerprint, side?.Distributor, basis.StateOf(result.PriceList),
+            basis.IsMainDistributors(result.PriceList)));
     }
 
     public async Task<Response<PreOrderPharmacyHistoryDto>> Handle(GetPharmacyOrderHistoryQuery request, CancellationToken ct)

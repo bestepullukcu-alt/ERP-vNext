@@ -119,6 +119,8 @@ public static class DependencyInjection
         services.AddSingleton<Application.Features.Commercial.Pricing.IPricingScopedRuleSettings, Commercial.ConfigurationPricingScopedRuleSettings>();
         // WP-VW-W6 W6-BE-a — MOD-0168: MDM (seller legal entity, SKUs) and Platform line managers through the Gateway with the
         // caller's token; the e-mail events and the depot transmission stay unwired until W6-BE-c (log line / "deferred").
+        // MOD-0168-FU02 — the gate of choosing the distributor's price list; closed unless set to true.
+        services.AddSingleton<Application.Features.Commercial.PreOrders.IPreOrderPriceSourceSettings, Commercial.ConfigurationPreOrderPriceSourceSettings>();
         services.AddHttpClient<Application.Features.Commercial.PreOrders.IPreOrderMdmDirectory, Commercial.MdmPreOrderDirectory>();
         services.AddHttpClient<Application.Features.Commercial.PreOrders.IPreOrderLineManagerReader, Commercial.PlatformPreOrderLineManagerReader>();
         // WP-VW-W6 W6-BE-c1 — the seven pre-order e-mails through the Platform's internal dispatch (the W5 client), the links,
