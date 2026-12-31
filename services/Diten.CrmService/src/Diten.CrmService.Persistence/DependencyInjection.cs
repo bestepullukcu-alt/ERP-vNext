@@ -1580,7 +1580,11 @@ public static class DependencyInjection
         Map<Domain.Entities.Commercial.PreOrderSkuSnapshot>(_ => { });
         Map<Domain.Entities.Commercial.PreOrderMf>(_ => { });
         Map<Domain.Entities.Commercial.PreOrderFinding>(_ => { });
-        Map<Domain.Entities.Commercial.PreOrderRuleRef>(map => map.GetMemberMap(r => r.RuleKey).SetSerializer(stringGuid));
+        Map<Domain.Entities.Commercial.PreOrderRuleRef>(map =>
+        {
+            map.GetMemberMap(r => r.RuleKey).SetSerializer(stringGuid);
+            map.GetMemberMap(r => r.CostBearer).SetIgnoreIfNull(true); // MOD-0156-FU03 — an order from before it is stored as before
+        });
         Map<Domain.Entities.Commercial.PreOrderTotals>(_ => { });
         Map<Domain.Entities.Commercial.PreOrderFxSnapshot>(map => map.GetMemberMap(f => f.RateDate).SetSerializer(dateOnlyString));
         Map<Domain.Entities.Commercial.PreOrderPriceSnapshot>(map =>

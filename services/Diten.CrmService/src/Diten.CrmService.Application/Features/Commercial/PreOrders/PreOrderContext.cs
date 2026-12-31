@@ -228,11 +228,16 @@ public sealed class PreOrderPricing
         => _resolver.ResolveAsync(tenantId, seller.Id, seller.CountryCode, today, basis.Tier, Array.Empty<Guid>(), ct, basis.Candidates);
 
     public Task<EvaluationResult> EvaluateAsync(Guid tenantId, Guid legalEntityId, string countryCode, DateOnly today, PreOrderPriceBasis basis,
-        IReadOnlyList<PreOrderLine> lines, PreOrderDestination destination, CancellationToken ct)
+        IReadOnlyList<PreOrderLine> lines, PreOrderDestination destination, Guid? distributorAccountId, Guid? mainDistributorAccountId, CancellationToken ct)
         => _evaluator.EvaluateAsync(new EvaluationRequest(tenantId, legalEntityId, countryCode, today, basis.Tier,
             null, // §20.3 AÇIK-5: the first release has no pharmacy segment
             lines.Select(l => new EvaluationLine(l.LineNo, l.SkuId, l.Quantity, l.Mf is { } mf ? new MfInput(mf.Buy, mf.Free) : null, l.DiscountPct))
-                .ToList(), destination.CountryCode, DestinationUnknown: destination.Unknown, SellerCandidates: basis.Candidates), ct);
+                .ToList(), destination.CountryCode, distributorAccountId, destination.Unknown, basis.Candidates, mainDistributorAccountId), ct);
+
+    /// <summary>MOD-0156-FU03 §4.3.1 — whether a preview without a pharmacy or a depot already has the rules of the submission.</summary>
+    public Task<string> RuleStateAsync(Guid tenantId, Guid legalEntityId, DateOnly today, IReadOnlyList<PreOrderLine> lines, bool hasPharmacy, bool hasDepot,
+        CancellationToken ct)
+        => _evaluator.PreviewRuleStateAsync(tenantId, legalEntityId, today, null, lines.Select(l => l.SkuId).Distinct().ToList(), hasPharmacy, hasDepot, ct);
 
     /// <summary>The evaluated numbers onto the order's lines + totals (copied, never recomputed).</summary>
     public static void Apply(PreOrder order, EvaluationResult result)
@@ -254,7 +259,14 @@ public sealed class PreOrderPricing
             line.CombinedDiscountPct = evaluated.CombinedDiscountPct;
             line.Outcome = evaluated.Outcome;
             line.Findings = evaluated.Findings.Select(Finding).ToList();
-            line.RuleRef = evaluated.Rule is { } rule ? new PreOrderRuleRef { RuleKey = rule.RuleKey, RuleVersion = rule.RuleVersion } : null;
+            line.RuleRef = evaluated.Rule is { } rule
+                ? new PreOrderRuleRef
+                {
+                    RuleKey = rule.RuleKey, RuleVersion = rule.RuleVersion,
+                    // MOD-0156-FU03 §4.2.1: an order our company sells itself has no distributor to charge, whatever the rule says
+                    CostBearer = order.Distributor is null ? PricingCostBearers.OwnCompany : rule.CostBearer
+                }
+                : null;
         }
 
         order.PriceMode = result.Mode == PricingModes.Priced ? PreOrderPriceModes.Priced : PreOrderPriceModes.Quantity;

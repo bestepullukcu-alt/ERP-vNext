@@ -201,6 +201,7 @@ public sealed class PreOrderQueryHandlers :
         var settings = await _c.SettingsAsync(tenantId, ct);
         PreOrderSellingSide? side = null;
         PreOrderRepScope? scope = null;
+        Guid? mainDistributorId = null;
         var destination = PreOrderDestination.None;
         if (request.Input is { } asked && (asked.PharmacyAccountId is not null || asked.DepotAccountId is not null))
         {
@@ -228,6 +229,12 @@ public sealed class PreOrderQueryHandlers :
                 {
                     return depotError;
                 }
+
+                (mainDistributorId, var mainError) = await _parts.MainDistributorAsync<PreOrderPreviewDto>(tenantId, side!, ct);
+                if (mainError is not null)
+                {
+                    return mainError;
+                }
             }
         }
 
@@ -239,7 +246,8 @@ public sealed class PreOrderQueryHandlers :
 
         var le = seller!.LegalEntity;
         var basis = PreOrderPriceBasis.Of(settings, le.CountryCode, side);
-        var result = await _pricing.EvaluateAsync(tenantId, le.Id, le.CountryCode, _c.Today, basis, built!, destination, ct);
+        var result = await _pricing.EvaluateAsync(tenantId, le.Id, le.CountryCode, _c.Today, basis, built!, destination, side?.Distributor.AccountId,
+            mainDistributorId, ct);
         if (result.Mode != PricingModes.Priced && built!.Any(l => l.DiscountPct is not null))
         {
             return PreOrderResults.Fail<PreOrderPreviewDto>(PreOrderErrors.DiscountNotAllowed, "No price list is in force: a discount cannot be entered.", 400);
@@ -258,13 +266,14 @@ public sealed class PreOrderQueryHandlers :
 
         var fx = await _pricing.FxAsync(tenantId, le.Id, result.Mode == PricingModes.Priced ? result.Currency : null, le.BaseCurrencyCode.ToUpperInvariant(),
             result.Totals?.Gross, _c.Today, ct);
+        var ruleState = await _pricing.RuleStateAsync(tenantId, le.Id, _c.Today, built!, request.Input?.PharmacyAccountId is not null, side is not null, ct);
         return Response<PreOrderPreviewDto>.Success(new PreOrderPreviewDto(result.Mode, result.Currency, basis.ForRep(result.PriceList, scope), basis.Tier,
             result.Outcome,
             result.Lines.Select(l => new PreOrderPreviewLineDto(l.LineNo, l.SkuId, l.Outcome, l.UnitPrice, l.VatRate, l.NetAmount, l.VatAmount, l.FreeQuantity,
                 l.MfRatioPct, l.CombinedDiscountPct, l.Findings.Select(f => PreOrderMapping.ToDto(PreOrderPricing.Finding(f))).ToList(), l.Rule?.RuleKey,
                 l.Rule?.RuleVersion)).ToList(),
             result.Totals, fx, reasons.Count > 0, reasons, result.RuleSetFingerprint, side?.Distributor, basis.StateOf(result.PriceList),
-            basis.IsMainDistributors(result.PriceList)));
+            basis.IsMainDistributors(result.PriceList), ruleState));
     }
 
     public async Task<Response<PreOrderPharmacyHistoryDto>> Handle(GetPharmacyOrderHistoryQuery request, CancellationToken ct)
