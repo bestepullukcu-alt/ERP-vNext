@@ -1,0 +1,52 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/agent-work-items/0f040000-0000-4000-8000-000000000006",
+    "query": {}
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "data": {
+        "contract_version": "1.1",
+        "item": {
+          "task_type": null,
+          "due_at": null,
+          "start_at": null,
+          "planned_at": null,
+          "owner_key": "0f040000-0000-4000-8000-0000000000a1",
+          "proposed_assignee_key": null,
+          "pool_key": null,
+          "reviewer_key": null,
+          "checklist": {
+            "open": 0,
+            "done": 0,
+            "blocking_open": 0
+          },
+          "subtasks": {
+            "open": 0,
+            "done": 0
+          },
+          "edited_by_person": false,
+          "id": "0f040000-0000-4000-8000-000000000006",
+          "state": "cancelled",
+          "priority": "medium",
+          "title": "İptal edilmiş uydurma iş",
+          "created_at": "2026-12-04T10:00:00+00:00",
+          "updated_at": "2026-12-04T10:00:00+00:00",
+          "description": null,
+          "estimate_hours": null,
+          "review_required": false,
+          "completed_at": null,
+          "cancelled_at": "2026-12-12T13:45:00+00:00",
+          "version": 2
+        }
+      },
+      "statusCode": 200,
+      "isSuccessful": true,
+      "errors": [],
+      "reason_code": null,
+      "correlation_id": null
+    }
+  }
+}
