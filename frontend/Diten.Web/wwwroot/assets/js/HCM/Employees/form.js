@@ -848,6 +848,8 @@
         window.HcmEmployeeUi.paint(badge, awaited || !saved ? 'bg-label-warning' : BADGES[decision] ? 'bg-label-danger' : 'bg-label-success');
 
         const step = blocked ? BADGES[blocked] : awaited ? 'DecisionNeeded' : '';
+        // This step has no field to count; its empty count place would only push the mark to the side.
+        form.querySelectorAll('[data-required-section-badge="review"]').forEach((place) => show(place, false));
         form.querySelectorAll('[data-step-status="review"]').forEach((mark) => {
             mark.textContent = step ? t(step) : '';
             show(mark, !!step);

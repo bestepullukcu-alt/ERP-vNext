@@ -2222,6 +2222,10 @@ describe("hiring form: its steps, its warnings and its cancellation (DL-10)", ()
     expect(warning().textContent).toContain(words.SimilarFound.replace("{0}", "1"));
     expect(warning().querySelector(".alert").classList.contains("alert-warning")).toBe(true);
     expect(marks().map((mark) => mark.textContent)).toEqual([words.DecisionNeeded, words.DecisionNeeded, words.DecisionNeeded]);
+    // The empty count place before the mark is not drawn, so the mark stands in line with those of the other steps.
+    const places = [...document.querySelectorAll('[data-required-section-badge="review"]')];
+    expect(places).toHaveLength(2);
+    expect(places.every((place) => place.textContent === "" && place.classList.contains("d-none"))).toBe(true);
 
     await click('[data-similar-warning] [data-step-move="review"]');
     expect(atStep()).toBe("review");
