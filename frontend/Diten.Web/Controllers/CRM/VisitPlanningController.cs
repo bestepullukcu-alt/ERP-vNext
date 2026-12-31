@@ -192,9 +192,10 @@ public sealed class VisitPlanningController : Controller
 
     // ---------------- read-only picker passthroughs (those masters are never touched) ----------------
 
+    // MOD-0155-FU10 DL-3 (K-FU10-15) — the rep's own period read (crm.visit-plan.read; six fields, no scope, no parameter).
     [HttpGet("api/cycle-periods")]
     public Task<IActionResult> CyclePeriods(CancellationToken ct)
-        => ProxyAsync(HttpMethod.Get, $"/api/crm/cycle-periods{Request.QueryString}", null, ReadPermission, ct);
+        => ProxyAsync(HttpMethod.Get, "/api/crm/visit-plan/cycle-periods", null, ReadPermission, ct);
 
     [HttpGet("api/accounts")]
     public Task<IActionResult> Accounts(CancellationToken ct)
@@ -302,12 +303,6 @@ public sealed class VisitPlanningController : Controller
     public Task<IActionResult> MyAccountDoctors(Guid accountId, CancellationToken ct)
         => ProxyAsync(
             HttpMethod.Get, $"/api/crm/visit-plan/my-accounts/{accountId}/doctors{Request.QueryString}", null, ReadPermission, ct);
-
-    // Cycle-period scope options — its resolved COUNTRY_CODES `countries` list feeds the Country dropdown, so the codes
-    // match the periods' CountryScope exactly. Degrades to an empty picker if it refuses.
-    [HttpGet("api/scope-options")]
-    public Task<IActionResult> ScopeOptions(CancellationToken ct)
-        => ProxyAsync(HttpMethod.Get, $"/api/crm/cycle-periods/scope-options{Request.QueryString}", null, ReadPermission, ct);
 
     // WP-VP-2 (B-1, K-1) — the rep is the signed-in user: no user-directory proxy, no picker. The form shows who it is
     // from resources/me (resourceId + displayName); CRM writes the caller as the plan's resource.

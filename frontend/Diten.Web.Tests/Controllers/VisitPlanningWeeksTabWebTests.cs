@@ -257,12 +257,12 @@ public sealed class VisitPlanningWeeksTabWebTests
         Assert.Contains("(!name || looksLikeMail(name)) && me && me.displayName", rep);
         // 3 · one lock band (the header's); the route adds none when the page skeleton is there
         Assert.Contains("if (locked && !band && !page) {", Script("details.js"));
-        // 4 · the country is read-only from the open periods' countries; a choice only when several
-        var country = Between(newPlan, "const renderCountry = () => {", "\n    };");
-        Assert.Contains("const list = periodCountries();", country);
-        Assert.Contains("if (list.length > 1) {", country);
-        Assert.DoesNotContain("countries.map(c =>", country);
-        Assert.Contains("p.scopeType === 'country' && p.country", newPlan);
+        // 4 · MOD-0155-FU10 DL-3 — no country at all: every open period is offered, chosen for the person only when alone
+        var render = Between(newPlan, "const renderPeriods = () => {", "\n    };");
+        Assert.Contains("const list = openPeriods(periods, today());", render);
+        Assert.Contains("sel.value = current ? current.id : '';", render);
+        Assert.DoesNotContain("scopeType", newPlan);
+        Assert.DoesNotContain("renderCountry", newPlan);
         // 5 · no "Delete empty drafts" when no plan is an empty draft (an approved week makes a plan non-empty)
         Assert.Contains("!(Number(s.approvedWeekCount) > 0)", Between(Script("index.js"), "const isEmptyDraft = s =>", "\n"));
         Assert.Contains("box.classList.toggle('d-none', empty.length === 0);", Script("index.js"));
