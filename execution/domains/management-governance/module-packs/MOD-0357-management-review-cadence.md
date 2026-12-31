@@ -55,6 +55,22 @@ form_field_count: 11
 > WP or a queue row. The review of `dfa344a1…` (`docs/records/reviews/MOD-0357/2026-12-25-dfa344a1.md`, KOŞULLU, F-68 to
 > F-82) is worked into this text. So is the review of `b9ebe137…` (`2026-12-25-b9ebe137.md`, KOŞULLU, F-83 to F-89); the
 > text after those fixes has not been reviewed.
+>
+> **Revision R3 (2026-12-28): draft, not approved.** R3 merges the first part of addendum B (**B1 v0.12**,
+> `execution/domains/management-governance/work-packs/meetings/MOD-0357-PACK-ADDENDUM-2027-01-B1.md@15695413a`, sha256
+> `d6c8f904…`) into this pack and nothing else: slices **S52, S38, S53, S39, S43, S50** and part 1 of the shared agenda
+> row (§24.46 to §24.53), their rules (§24.6), order and hours (§24.7), decisions (§24.41), permissions (§24.42) and the
+> sentences they change (§24.54). One condition of B1 is changed: the
+> 7-language texts are not in §24.45; they are written and reviewed in the work texts (§24.44), and the approval of this
+> text covers that change. The notes that reconcile R3 with older sentences are in §24.54.8. The approval row for the text **before** R3 (SHA-256 `60a07e60…`) does not cover this
+> text. **This text needs its own independent review and owner approval before any code of these slices**; the rows of
+> §24.46.2 also wait for the second approver. Nothing in R3 authorizes code, a WP or a queue row.
+>
+> **Revision R4 (2026-12-31): draft, not approved.** R4 adds slice **S51**, the five work texts of **S37**, the screen changes the owner
+> decided on the drawing, and the closing of the file export (§24.56 to §24.59), with their order, hours, permissions and
+> delivery rows. Where R4 and an older sentence disagree, R4 applies. The decision-approval flow, tasks and meetings waiting for a
+> decider's approval, and time per agenda item are **not** in this pack. **Bu sürüm Liste (takvimiyle), Oluştur, Düzenle, Ayrıntı ve Tutanak ekranlarını ve onların sunucu, posta ve ortak parça işlerini kapsar;** Tür, Seri ve
+> Rapor ekranlarının kuralları ikinci sürümdedir, satır satır listesi §24.60'tadır. It needs its own independent review and both approvals before any code.
 
 ---
 
@@ -209,7 +225,8 @@ Commands (Minutes): `SaveMinutesDraft`, `PublishMinutes`, `CorrectPublishedMinut
 Commands (bridge): `CreateTaskFromMeeting` (delegates to `CreateTaskItemCommand` — see §7), `LinkExistingTask`,
 `ScheduleReviewMeetingForTask` (the receiving side of MOD-0024's `scheduleReviewMeeting` action — see §7).
 Commands (MeetingType): `CreateMeetingType`, `UpdateMeetingType`, `DeleteMeetingType`.
-Queries: `GetMeetingList` (upcoming/past + filters — see §9 DataTable), `GetMeetingById`,
+Queries: `GetMeetingList` (server-paged: search, filters, sort and counts over the meetings the caller may see — see §9
+DataTable; R3, S53), `GetMeetingById`,
 `GetMeetingMinutes`, `GetLinkedTasks`, `GetMeetingTypeList`, `GetMeetingTypeById`.
 
 ### Providers / services
@@ -348,7 +365,8 @@ own config says is required before that boundary may be crossed.
   `_IndexL10n` + `MeetingsIndex.cs`
 - `frontend/Diten.Web/Views/Meetings/{MeetingTypes,MinutesEditor}/**` — the two Compact-shaped satellite
   screens (meeting-type settings list; the minutes editor, its own page, not a tab per §"2a. TAB ≠ PAGE")
-- `wwwroot/assets/js/Meetings/{index.js,index.l10n.js,form.js,minutes-editor.js,types/*.js}`
+- `wwwroot/assets/js/Meetings/{index.js,index.l10n.js,form.js,meeting-form.js,minutes-editor.js,types/*.js}`
+  (`meeting-form.js`: R3, S52)
 - `Resources/Views/Meetings/MeetingsIndex.{en,tr,fr,es,zh,ar,ru}.resx` (+ one resx set per satellite screen)
 - `wwwroot/assets/css/backbone-custom.css` — only if needed, `.meeting-*`-scoped classes (FG-003)
 - Task Center (`WorkCenterNext`) — **no file changes**: MOD-0357 enters through the fourth
@@ -420,7 +438,9 @@ own config says is required before that boundary may be crossed.
 5. Idempotency (K11): both meeting creation and meeting→task creation compute a key via
    `IMeetingIdempotencyKeyResolver`, the same `ResolveIdempotencyKey` pattern the BRD reference-data
    ingestion already uses — a resubmitted create (double-click, retried request) is answered with the
-   FIRST result, not a duplicate row.
+   FIRST result, not a duplicate row. *(R3, S43 [K10], once in force: only while the first record is still valid; otherwise
+   the next key, 21 with the first, opens a new record. Paths that do not turn the option on keep this sentence. The
+   second approver answered yes on 29 December (§24.46.2); until R4 is approved and its slice is merged the sentence before this note stays in force.)*
 6. Partial success is visible, never a silent all-or-nothing (K12): creating a meeting, opening a linked
    task, and sending an invite are three separate outcomes on the wire — a failed invite email must not roll
    back a created meeting, and the response tells the caller which of the three happened.
@@ -437,13 +457,15 @@ own config says is required before that boundary may be crossed.
 - Routes: `/Meetings`, `/Meetings/Create`, `/Meetings/{id}`, `/Meetings/{id}/Edit`,
   `/Meetings/{id}/Minutes` (its own route — a minutes editor is not a tab of the detail page, per
   self-registration §2a: it is reached from the detail page but is a distinct route/page), `/Meetings/Types`,
-  `/Meetings/Types/Create`, `/Meetings/Types/{id}/Edit`.
-- Manifest pages declare **`IsNavigationVisible: true`** for the top-level `/Meetings` list only (the
+  `/Meetings/Types/Create`, `/Meetings/Types/{id}/Edit` (in code: `/Meetings/MeetingTypes…`, `/Meetings/Series…` and
+  `/Meetings/Report`; §24.23 item 6).
+- Manifest pages declare **`IsNavigationVisible: true`** for the top-level `/Meetings` list (the
   module's own nav entry — unlike MOD-0024, which is deliberately hidden behind the Task Center; MOD-0357
-  is a first-class tenant screen, not a personal-work aggregator). `/Meetings/Types` is
-  `IsNavigationVisible: false` (reached from the list's settings entry, per §2a).
-- DataTable list (`/Meetings`): upcoming/past segment, filters for meeting type, organizer, "I am an
-  attendee", date range, and linked-task presence — per the WP's own field list.
+  is a first-class tenant screen, not a personal-work aggregator) and, since R3 [K29a], for `/Meetings/MeetingTypes`
+  (today's address), `/Meetings/Series` and the report. When it is measured that the two pages are reached from the
+  menu, the two buttons on the list page go (S38-20).
+- DataTable list (`/Meetings`): no upcoming/past segment (R3); filters for status, meeting type, organizer, "I am an
+  attendee", linked-task presence, date range and "waiting for my response" [K21].
 
 ---
 
@@ -510,7 +532,8 @@ compact` (module-pack-standard.md §5) — no deviation is requested here, unlik
 ## 13. Failure Path to Verify
 
 - **Duplicate meeting create (retried request)**
-  - Expected: 200/201 with the SAME meeting id as the first attempt — no second row (K11)
+  - Expected: 200/201 with the SAME meeting id as the first attempt — no second row (K11). *(R3, S43 [K10], once in
+    force: only while the first record is still valid; a stale record gives a new id. The second approver answered yes on 29 December (§24.46.2); until R4 is approved and its slice is merged the sentence before this note stays in force.)*
 - **Duplicate meeting→task create (retried request)**
   - Expected: same task id returned, no second `RecordLink` row (K11)
 - **Invite could not be sent (SMTP/adapter failure)**
@@ -621,7 +644,8 @@ MOD-0024's own equivalent gap was.
 ### K2 — meeting-born task is a normal task
 - [ ] Creating a task from an agenda line / a decision goes through `CreateTaskItemCommand` and is refused
       exactly when an ordinary create would be (out-of-scope assignee, missing title) — same reason codes,
-      no new ones invented for this path.
+      no new ones invented for this path. **R4:** a decision adds its own refusals before the create, among them
+      `MEETING_DECISION_ALREADY_HAS_TASK` (§24.56); the create itself still answers with its ordinary codes.
 - [ ] The task carries no meeting-specific field; its closure record is authored solely by whoever completes
       the task, never pre-filled from the meeting.
 - [ ] Quick entry (title + person + date) produces a task identical in shape to one made through the full
@@ -639,14 +663,15 @@ MOD-0024's own equivalent gap was.
 
 ### K4 — minutes
 - [ ] A draft minutes version is freely editable; publishing requires `ExpectedVersion`, a meeting that has started, and at
-      least one decision or attendance mark, and locks the row (S36).
+      least one decision, attendance mark or note (R4, §24.57 P2), and locks the row (S36).
 - [ ] Editing a published version directly is refused (409); the only path is `CorrectPublishedMinutes`,
       which requires `CorrectionReason` and produces a NEW version row, leaving the prior one intact and
       readable.
 - [ ] A decision row never gains a `TaskId`-shaped field — it is text plus an optional `RecordLinkId`
       pointing at the task it produced, if any.
 - [ ] A task opened after minutes publish is flagged distinctly (e.g. `CreatedAfterMinutesPublished: true`
-      on the `RecordLink`) so the UI can label it "added later" — per ADR-003 §5.
+      on the `RecordLink`) so the UI can label it "added later" — per ADR-003 §5. **R4:** the flag stays; the label is not drawn on a task opened from a
+      decision, because every such task is opened after publish. It stays on tasks tied to no decision.
 
 ### K5 — invitation
 - [ ] `RespondToInvitation` accepts exactly `Accept | Decline`; there is no third "maybe" state in this
@@ -712,7 +737,9 @@ MOD-0024's own equivalent gap was.
       pre-review 3 F-58: a retry sent after the first call has answered returns the same meeting as above. Two
       identical creates that run at the same moment, before either has answered (a double click), give one 201 and
       one 409 `MEETING_CONCURRENCY_CONFLICT` ("reload and retry"); the retry of the second answers 200 with the first
-      one's meeting, so there is still one meeting. Today both answer success with the same id. S25-7.)*
+      one's meeting, so there is still one meeting. Today both answer success with the same id. S25-7.)* *(R3, S43
+      [K10], once in force: the row holds while the first record is still valid; the task row below does not change. The
+      second approver answered yes on 29 December (§24.46.2); until R4 is approved and its slice is merged the sentence before this note stays in force.)*
 - [ ] A meeting→task create retried the same way returns the same task id and the same `RecordLink` id.
 
 ### K12 — partial success is visible
@@ -898,7 +925,7 @@ own shape (§9: nav-visible children of the top-level list, each its own route, 
 
 | Route | Purpose | Nav |
 |---|---|---|
-| `/Meetings/Report` | The report screen: filter bar (period, type, organizer — same three the owner named), a summary tile row (meeting count, attendance rate, decision count, open/overdue action count — same "tile row" shape as `/Tasks/WorkReport`'s four tiles, `MOD-0024-task-closure-and-reporting.md` §11 Faz 5b), the filtered meeting list, a Decisions section, and the Action Register (open + overdue, sortable by meeting/due date/assignee) | `IsNavigationVisible: true`, `ParentPageCode: MEETINGS`, `PageType: "List"` — same manifest shape as `PageMeetingTypes`/`PageMeetingSeries` in `MeetingManifestProvider.cs` |
+| `/Meetings/Report` | The report screen: filter bar (period, type, organizer — same three the owner named), a summary tile row (meeting count, attendance rate, decision count, open/overdue action count — same "tile row" shape as `/Tasks/WorkReport`'s four tiles, `MOD-0024-task-closure-and-reporting.md` §11 Faz 5b), the filtered meeting list, a Decisions section, and the Action Register (open + overdue, sortable by meeting/due date/assignee) | `IsNavigationVisible: true`, `ParentPageCode: MEETINGS`, `PageType: "List"` — same manifest shape as `PageMeetingTypes`/`PageMeetingSeries` in `MeetingManifestProvider.cs` *(R3, S38 Ö6: from S38 on the Types, Series and Report pages have no parent page, once the measurement in S38 allows it)* |
 
 No offcanvas, no create/edit form — this is `golden_reference: compact`'s reporting exception the same way
 MOD-0024's own work-report pack sets `golden_reference: none` (frontmatter, this pack's own line 7 stays
@@ -1025,7 +1052,7 @@ them into one file — MOD-0024's own export never mixes grains either, and a "t
 aksiyon satırı" CSV would need three different column sets fighting for one header row.
 
 Decisions carried over from BL-346, applied identically here: same permission as the screen (no separate
-`.export` key — Option A/B above already covers read; export needs nothing beyond it), 50 000-row refusal
+`.export` key — Option A/B above already covers read; **R4:** this no longer holds for export, which waits for its own key `platform.meetings.export`, §24.59), 50 000-row refusal
 (`MEETING_REPORT_EXPORT_TOO_LARGE`, same posture as `WORK_REPORT_EXPORT_TOO_LARGE` — refuse, never silently
 truncate), UTF-8 BOM, invariant-culture numbers, English column headers, a localized filename prefix
 (`toplanti-raporu_…` / `meeting-report_…`), the `Content-Disposition`/row-count header pair proxied through
@@ -1140,7 +1167,7 @@ required pair, authored by integration-agent, **not** here, once this slice is `
 ### 23.13 Open questions (owner / Quality decision, numbered)
 
 **Decisions recorded 2026-09-15 (owner accepted all CT recommendations):**
-1. Permission model: **Option A** — reuse `platform.meetings.read` / `platform.meetings.read-all`; no new key. Option B stays available as an additive change if a report-only role is ever needed.
+1. Permission model: **Option A** — reuse `platform.meetings.read` / `platform.meetings.read-all`; no new key. *(R4: for reading only; the file export waits for `platform.meetings.export`, §24.59.)* Option B stays available as an additive change if a report-only role is ever needed.
 2. "Last carried to" column: **yes** — the Action Register shows origin meeting AND the continuation the open action currently sits on (secondary, non-attributing column).
 3. Draft-minutes decisions: **no** — only published minutes versions feed the report.
 4. Action Register grid: **DataTable v2** (same standard as the work report).
@@ -1201,6 +1228,9 @@ visibility, export retention), §23.13 raises the question rather than assuming 
 | R1 fix round 8 (review 09) | 2026-10-29 | Fixes the four findings of independent review 09 (`docs/records/reviews/MOD-0357/2026-10-29-0e730d97-codex.md`, Codex, KOŞULLU, 0 ENGEL, four ORTA: F-54 to F-57). Every claim was checked against the code first; none is disputed. See the "Review 09 disposition" table below. A meeting create and a type-changing update write the type's document in one Platform transaction with the meeting, so they serialise with a flag change, and the closing stamp becomes a backstop (S15-11, R1-D5, F-54). A replay is resolved before the command runs, by a new command factory, so its audit record names the real meeting under its own replay event, and a lost race answers 409 (S25-7, S26-4, §25, F-55). The follow-up carries its lines first and writes its link last, the carry skips lines already carried, and a partial unique index on carried lines guards it (S28-10, §24.4, F-56). Attendee add, remove, role change and the reassignment's organizer row move the meeting's `Version` in one transaction, and the attendance check runs inside the publish and correct transactions (S16-8, S27-9, F-57); `AddMeetingAttendeesCommand` therefore moves to path `a` in S16. §24.3 (R1-D5), §24.4, §24.5, §24.7 (S28, S25, S15 and S16 estimates, S16 and S27 dependencies, total 29 to 36), §24.10, §24.11, §24.22 (findings list and four new approval items), §24.27, §24.28, §24.29, §24.30, §24.31, §25 and §26 (DL-15, DL-16, DL-25, DL-27, DL-28) follow. **Outside §24 to §26:** the header note (`reviews.tsv` now holds review rows 01 to 06 and 09). Two stale texts are fixed: the §24 band no longer says that review 01's SHA needs "its own review row" (each review row names its SHA; the latest is review 09's), and the duplicated "If Q27 is answered B, one more slice…" sentence in §24.7 is now stated once, with the current total (32 to 40). | `module-pack-author` subagent working for CT · Toplantılar. **Model · effort requested (SOP §17.1 r5): Opus · high.** Used: `claude-opus-5-5`. The effort level is set by the dispatcher and cannot be measured from inside the session. | "Kaydet ve düzelt (Önerilen)" (owner, 2026-10-29), sent through CT · Toplantılar, with this button text: "Özeti doğrulanmış metin bulgu dosyası olarak commit edilir …, onay satırı eklenir; yazar alt ajanı F-54…F-57'yi pakete yazar, commit edilir. Push/PR yok." Draft only, this pack file only. |
 | R1 fix round 9 (pre-review 3) | 2026-10-29 | Handles the seven findings of pre-review 3 (S-93), F-58 to F-64, at SHA `8f6d3937…`. Every claim was checked against the code first; none is disputed (F-60's second half is answered by measurement, not by a new mechanism). A pre-review is not a formal review and has no `reviews.tsv` row. See the "Pre-review 3 disposition" table below. The round takes the smallest fix for each finding and adds no new mechanism. The handler gets no fallback for a command built without the factory; the 19 hand-built test constructions are rewritten through it, three of them named because they would go red otherwise, and the §16 K11 box states the double-click answer (S25-7, F-58). The follow-up re-sequences before it writes its link, with two cut rows (S25-8, S28-10, F-59). The type write guard gains a rule that every attempt starts from its own reads and two race rows in which the first attempt loses and the rerun stores the current flag (S15-11, F-60). The attendee add and the role change name their meeting in the audit record (§25, S16-8, F-61). `MeetingWriteToken` joins the reflection test and the claim gets a cross-tenant row (§24.4, S15-11, S28-10, F-62). A transactional MongoDB in every environment is a measured prerequisite before S15 and S16 (§24.26 (c), F-63). The two-completions answer is one 200 and one 409 everywhere (F-64). The S15 files list names the executor, its interface and the fault probe by path. **Outside §24 to §26** (allowed because F-58 requires it, as rounds 4 and 7 did for K11): the §16 K11 box. §24.4, §24.7 (S15 and S16 dependencies; estimates and total unchanged, 29 to 36), §24.10, §24.11, §24.22 (findings list; no new approval item), §24.26, §24.27, §24.28, §24.31, §25 and §26 (DL-15, DL-16, DL-25) follow. | `module-pack-author` subagent working for CT · Toplantılar. **Model · effort requested (SOP §17.1 r5): Opus · high.** Used: `claude-opus-5-5`. The effort level is set by the dispatcher and cannot be measured from inside the session. | "Düzelt, sonra Codex (Önerilen)" (owner, 2026-10-29), sent through CT · Toplantılar, with this button text: "Yazar alt ajanı F-58…F-64'ü pakete yazar, commit edilir, yeni ZIP ve istek üretilir, ön inceleme 4 yapılmaz." Draft only, this pack file only. |
 | R2 (addendum merge) | 2026-12-25 | Scope for 10 January 2027: new slices **S29 to S37** (§24.32 to §24.40) with their order, hours and cut order (§24.7), shared rules and the invitation result rule (§24.6), DL-29 to DL-37 (§26), and §24.41 to §24.45. **Changed earlier rules:** R1-D11 (one new key from S30), R1-D12 (S35 deferral), R1-D15 (managing is narrower than writing), the §24.6 permissions table, the §24.7 order (S29 to S37 run directly after S28; S13 and later move nine places down), §24.1 (hand entry of four to six types), §24.2 (Google Meet link), one §24.30 line (`.ics` `RSVP` before S35), §25 (`UpdateMeetingCommand` row and one note), §2, §5, §6, §13, §14 and §16 (K4, K5, K9, governance box). One moved test path in §24.25 is corrected. No other text of S13 to S28 changes. S15 and S16 are not in the 10 January release. Source: the addendum (§24.41). | Subagent working for CT · Toplantılar. Model: `claude-sonnet-5-6`. The effort level is set by the dispatcher and cannot be measured from inside the session. | Instruction of CT · Toplantılar: work addendum version 5 into this pack after S28 closed. The owner decisions behind the content are in §24.41. No owner approval of this text exists. |
+| R3 (addendum B1 merge) | 2026-12-28 | First part of addendum B (B1 v0.12): new slices **S52, S38, S53, S39, S43, S50** and part 1 of the shared agenda row (§24.46 to §24.53) with their shared rules (§24.6), order and hours (§24.7), decisions (§24.41), permissions (§24.42), open measurements (§24.44), changed sentences (§24.54), the visibility evidence test (§24.55) and delivery slices DL-38, DL-39, DL-43, DL-50, DL-52, DL-53 (§26). Sentences changed in place: §3, §5, §8, §9, §13, §16, §24.7, §24.23, §24.24, §24.25, §24.28, §24.31, §24.36, §24.43 (listed in §24.54 and in the changed-rows table of §24.7; reconciling notes also in §23.2, §24.3, §24.6, §24.26, §24.44, §25 and §26, §24.54.8). The B1 text is in Turkish; its section references were renumbered, one condition changed (the 7-language texts, §24.44), and the reconciling notes are listed in §24.54.8. | CT · Toplantılar, under the rules of `module-pack-author`; merged by script. Used: `claude-opus-5-6`. | Relayed by CT · 4Modul (28 December 2026): work B1 v0.12 into a draft of the pack, no other change, no approval row. |
+| R4 (drawing decisions) | 2026-12-31 | New: S51 (§24.56, DL-51), S37 P1 to P5 (§24.57), screen changes (§24.58), S53 P2 closes the file export and the permitted export becomes S53 P3 (§24.59); the first version is limited to the list, create, edit, detail and minutes screens, and the type, series and report rules move to the second version (§24.60). Changed in place: §23.13/1, §24.7, §24.39, §24.40, §24.42, §24.46.2, §24.48, §24.49, §26. | CT · Toplantılar; merged by script from the reviewed work texts. Used: `claude-opus-5-6`. | Relayed by CT · 4Modul (30 and 31 December 2026): the drawings are accepted for now, the pack is split and the first version covers the list, create, edit, details and minutes screens (§24.60). Draft only; no approval row. |
+| R4.1 (file export closed first) | 2026-12-31 | Only S53 P2 (§24.59) moves from the second version into its own small step that waits for no other slice. Changed: §24.7 (its order sentence), §24.48 (the first-version limit sentence), §24.49 (S53-12 and the P1 files sentence), §24.59, §24.60 (rule a, IS-6, IS-20), DL-38 and DL-53 (§26). No other rule changes. | CT · Toplantılar. Used: `claude-opus-5-6`. | Asked by CT · 4Modul (31 December 2026) after the second approver's condition. Draft only; no approval row. |
 | R2 fix round 1 (review of `dfa344a1…`) | 2026-12-25 | F-68 to F-82 of `docs/records/reviews/MOD-0357/2026-12-25-dfa344a1.md`, each checked against the code at `cd77542f7` first; none is disputed. A sweep of S29 to S37 for the same classes added more: the wording of `meetingAlreadyExists` and `followUpAttendeesCarried`, the sentence of a failed read on the detail and minutes screens, the confirmation of a warning in the follow-up dialog, and S36's stated limit for a publish or correct without a transaction. New rules 11 and 12 (§24.6), one new reason code (`MEETING_WRITE_NOT_CONFIRMED`) and one new key, four reworded texts, new acceptance lines in S31, S33, S35 and S36. In S28 (§24.31) and §24.25 only "before S34" notes are added; §24.23 item 4 gets a closing note. | Subagent working for CT · Toplantılar. Model: `claude-sonnet-5-6`. The effort level is set by the dispatcher and cannot be measured from inside the session. | Instruction of CT · Toplantılar after the review. No owner approval of this text exists. |
 | R2 fix round 2 (review of `b9ebe137…`) | 2026-12-25 | F-83 to F-89 of `docs/records/reviews/MOD-0357/2026-12-25-b9ebe137.md`: measured rows S35-1 (extended), S35-11 and S35-12; one note in S15-11; the executor's failures that stay 500 (§13, §24.38); one sentence per failed read on the three pages (§24.34, §24.39); S36's known limit with its two conditions; the reviewer's hour estimate (§24.7). No new code, key or text. | Subagent working for CT · Toplantılar. Model: `claude-sonnet-5-6`. The effort level is set by the dispatcher and cannot be measured from inside the session. | Instruction of CT · Toplantılar after the review. No owner approval of this text exists. |
 
@@ -1413,7 +1443,7 @@ in, and none is disputed):
 | R1-D9 | **Participants by position.** The subtype stores position ids. The create form resolves them to the **current holders** through the attendee eligibility the module already uses (`MeetingEligibility.EligibleUserIdsAsync` → `GetTaskAssignmentPersonLookupQuery(Decision)`, whose rows carry `PositionId`). No new directory seam is added. Person-dependent roles ("Line Manager / Employee") are not stored as rules. The subtype carries a free-text `ParticipantSelectionHint` that is shown next to the picker. A series created by Repeat stores the resolved people (a snapshot, as `MeetingSeries.AttendeeUserIds` does today). | §5.6 item 2 and §5.7 "Davet pozisyon bazlı". Re-resolving positions for each series instance is follow-up Q10. |
 | R1-D10 | **Honest flags through one server switch.** A single constant set (`MeetingCapabilities`) says which flag effects are active. The UI renders "not yet active" from it, and the slice that makes an effect active changes the constant. | The display cannot drift from the code. Pre-load item 4 can ship first (A4 in the work list). |
 | R1-D11 | **No new permission key in S13–S28.** Main-type CRUD, the importer and the positions lookup use `platform.meetings.types-manage`. One exception from S30 (owner decision, 25 December 2026): `platform.meetings.manage-all`, a module-owned domain action (PKS-001 §5). The auto-fill lookups use `platform.meetings.create` / `.read`. Repeat uses `platform.meetings.series-manage` (Q9). | The brief says no new permission family. Every endpoint is mapped in §24.6. |
-| R1-D12 | **Audit.** New commands use path `a`. An existing **non-minutes** command that an R1 slice changes **in what it writes or records** moves to path `a` in that same slice, and its line leaves the known-debt list, which only shrinks. **Access-check-only rule (review 01, F-2):** a change that only adds a refusal (S28's visibility check) and changes neither the data the command writes nor what its event would carry does **not** trigger the move. Such a command stays where it is, and §25 names the slice that adds the check. **Stated deferral (review 04 F-28 b; R1 fix round 4).** S28 also makes three changes that are **not** access-check-only, because they write differently: the sweep's unchained fallback in `GenerateDueMeetingSeriesCommand` (S28-11: a different write in the same call; the pointer moves to a meeting made by the first-instance create); the follow-up completion in `ScheduleFollowUpMeetingCommand` (S28-10, review 03 F-24); and the scheduler added as an `Accepted` attendee (S28-10, owner answer Q25), which `ScheduleFollowUpMeetingCommand` asks for and `CreateMeetingCommand` writes through its command-only `PreAcceptedUserId` parameter. None of the three commands moves in S28, because all three of these conditions hold. (1) The command has no event in S28, because no meeting audit row can be written before S25 (category Q13, shared mirror Q23). (2) A named later R1 slice moves it to path `a`, and its event then records the change: `GenerateDueMeetingSeriesCommand` in S21 with the outcome `created-unchained`; `ScheduleFollowUpMeetingCommand` in S25 with `SchedulerAddedAsAttendee`, and `CreateMeetingCommand` in S25 with `PreAcceptedUserId` (§25; tested in S25-7). **How the event gets these values (review 05 F-30).** `AuditBehavior` asks the command for its metadata before the handler runs (`AuditBehavior.cs:47, 143`), so a fact only the handler knows (the outcome, `SchedulerAddedAsAttendee`, the id of the meeting that answered) cannot come from the command's own fields. The new meeting's id is the exception: it is generated on the command, because the record's `EntityId` is fixed with the plan (S25-7, pre-review 1 F-42). It comes from S25's post-handler carrier `MeetingAuditFacts`, which the handler fills and `AuditBehavior` reads when it builds the record after the handler (`:74-80`, `:179-180`, `:268-290`). S25-7 measures this through the real `AuditBehavior` before any command relies on it. `PreAcceptedUserId` needs no carrier: it is a field of the `CreateMeetingCommand` the follow-up handler sends. If the S25-7 measurement fails, the slice stops and reports. The carried facts then leave the events (§25 says which), and this deferral rests on conditions (1) and (3) alone: the commands are still moved and audited, but the event no longer says which branch ran. (3) By today's code, the change writes no new kind of data. The fallback writes the claim and the pointer that the sweep writes today, and it creates the meeting through `CreateMeetingCommand` as a first instance does, with no link and no carried line. The completion writes the follow-up link and the carried lines that a follow-up writes today. The scheduler's row is an attendee row, which `CreateMeetingCommand` writes today for any attendee a follow-up request names (`MeetingFollowUpCommandHandlers.cs:90`), with the `Accepted` response it already writes for the organizer's row (`MeetingCommandHandlers.cs:157-167`). A change that fails any of the three conditions moves its command in its own slice. **S35 deferral (owner decision, 25 December 2026).** S35 makes `UpdateMeetingCommand` also reset attendee response rows to `Pending` on a time change. It does not move to path `a` in S35: no meeting audit row can be written before S25. It moves in S15, as §25 names, and from then its record carries the number of reset responses. Condition (3) is met only in part: the response value is one that another command writes. The publish and correct minutes commands are K2 class and stay in known debt (Q14). Details in §25. | AUD-001 §10.1 transition rule and §4.4. AUD-001 only requires the debt list not to grow. This rule keeps the security slice S28 small and still moves every command whose recorded content changes, at the latest in the slice that §25 names for it. The stated deferral adds no debt line: the three commands are already on the list (L118, L156, L76), and they leave it in S21 and S25. |
+| R1-D12 | **Audit.** New commands use path `a`. An existing **non-minutes** command that an R1 slice changes **in what it writes or records** moves to path `a` in that same slice, and its line leaves the known-debt list, which only shrinks. **Access-check-only rule (review 01, F-2):** a change that only adds a refusal (S28's visibility check) and changes neither the data the command writes nor what its event would carry does **not** trigger the move. Such a command stays where it is, and §25 names the slice that adds the check. **Stated deferral (review 04 F-28 b; R1 fix round 4).** S28 also makes three changes that are **not** access-check-only, because they write differently: the sweep's unchained fallback in `GenerateDueMeetingSeriesCommand` (S28-11: a different write in the same call; the pointer moves to a meeting made by the first-instance create); the follow-up completion in `ScheduleFollowUpMeetingCommand` (S28-10, review 03 F-24); and the scheduler added as an `Accepted` attendee (S28-10, owner answer Q25), which `ScheduleFollowUpMeetingCommand` asks for and `CreateMeetingCommand` writes through its command-only `PreAcceptedUserId` parameter. None of the three commands moves in S28, because all three of these conditions hold. (1) The command has no event in S28, because no meeting audit row can be written before S25 (category Q13, shared mirror Q23). (2) A named later R1 slice moves it to path `a`, and its event then records the change: `GenerateDueMeetingSeriesCommand` in S21 with the outcome `created-unchained`; `ScheduleFollowUpMeetingCommand` in S25 with `SchedulerAddedAsAttendee`, and `CreateMeetingCommand` in S25 with `PreAcceptedUserId` (§25; tested in S25-7). **How the event gets these values (review 05 F-30).** `AuditBehavior` asks the command for its metadata before the handler runs (`AuditBehavior.cs:47, 143`), so a fact only the handler knows (the outcome, `SchedulerAddedAsAttendee`, the id of the meeting that answered) cannot come from the command's own fields. The new meeting's id is the exception: it is generated on the command, because the record's `EntityId` is fixed with the plan (S25-7, pre-review 1 F-42). It comes from S25's post-handler carrier `MeetingAuditFacts`, which the handler fills and `AuditBehavior` reads when it builds the record after the handler (`:74-80`, `:179-180`, `:268-290`). S25-7 measures this through the real `AuditBehavior` before any command relies on it. `PreAcceptedUserId` needs no carrier: it is a field of the `CreateMeetingCommand` the follow-up handler sends. If the S25-7 measurement fails, the slice stops and reports. The carried facts then leave the events (§25 says which), and this deferral rests on conditions (1) and (3) alone: the commands are still moved and audited, but the event no longer says which branch ran. (3) By today's code, the change writes no new kind of data. The fallback writes the claim and the pointer that the sweep writes today, and it creates the meeting through `CreateMeetingCommand` as a first instance does, with no link and no carried line. The completion writes the follow-up link and the carried lines that a follow-up writes today. The scheduler's row is an attendee row, which `CreateMeetingCommand` writes today for any attendee a follow-up request names (`MeetingFollowUpCommandHandlers.cs:90`), with the `Accepted` response it already writes for the organizer's row (`MeetingCommandHandlers.cs:157-167`). A change that fails any of the three conditions moves its command in its own slice. **S35 deferral (owner decision, 25 December 2026).** S35 makes `UpdateMeetingCommand` also reset attendee response rows to `Pending` on a time change. It does not move to path `a` in S35: no meeting audit row can be written before S25. It moves in S15, as §25 names, and from then its record carries the number of reset responses. Condition (3) is met only in part: the response value is one that another command writes. The publish and correct minutes commands are K2 class and stay in known debt (Q14). Details in §25. **S43 (R3).** S43 changes what `CreateMeetingCommand` writes (a stale record gives a new meeting) before S25. **Stated deferral (R4):** S43 writes no new event and does not move the command; `CreateMeetingCommand` moves to path `a` in S25 (§25). A version that carries S43 goes live only with the audit record of meeting creation in place (second approver's condition, 29 December 2026). | AUD-001 §10.1 transition rule and §4.4. AUD-001 only requires the debt list not to grow. This rule keeps the security slice S28 small and still moves every command whose recorded content changes, at the latest in the slice that §25 names for it. The stated deferral adds no debt line: the three commands are already on the list (L118, L156, L76), and they leave it in S21 and S25. |
 | R1-D13 | **Preparation never blocks (binding once this revision is approved).** Preparation tasks and their status **never block** creating, holding, rescheduling, cancelling or publishing a meeting, and never block anything on the task side. A failed preparation line never undoes the meeting (K12). Rescheduling a meeting **does not move** a preparation task's due date. The task owners are notified as K7 states (§16), and the task itself is not changed. | ADR-003 §4 "Bağ asla örtük engel değildir" (the one exception is the task type's `reviewMeetingPolicy`, which is not touched here). ADR-003 §5 "erteleme/iptal: bağlı görev sahiplerine bildirim, görev değişmez". |
 | R1-D14 | **Required is the default.** `MeetingAttendee.IsOptional = false` means required. Every row written before R1 is required. The organizer is always required, also after a reassignment: the new organizer then has exactly one required, `Accepted` row (S27-8, review 06 F-36). Optional only changes the label on screens and the `.ics` `ROLE`, plus the attendance-mandatory rule in Q19. It never changes who may see the meeting (D3). | RFC 5545 `ROLE=REQ-PARTICIPANT` / `OPT-PARTICIPANT` (the `.ics` default is REQ). An additive field leaves the existing rows unchanged. |
 | R1-D15 | **Writes follow reads (S28).** A caller may change an existing meeting only if `MeetingEligibility.CanView` admits them: organizer, attendee or `read-all` holder, and from S15, never a non-participant of a confidential meeting. On an existing meeting named by id, everyone else gets **that handler's own not-found answer (404)**, the same answer it gives for a missing meeting, with no metadata (S28-1). On the create path, where no existing meeting is named, a caller the create replay or a follow-up collision must not reach gets **409 `MEETING_CREATE_CONFLICT`** with one fixed body instead (S28-10; review 03 F-22). One helper does the check for every write handler. The same rule covers a meeting reached **indirectly**: the create path's idempotent replay, a follow-up that lands on an existing meeting, the target of a follow-up's own idempotency link (review 06 F-35), the `FollowUpOfMeetingId` of a new meeting, and the meeting a series adopts (S28-10, S28-11). There is **no bypass** (review 02 F-13). The series sweep, which has no user, carries an explicit system-origin marker that names an **acting identity**, the series organizer. `CanView` is applied with that identity (organizer or attendee only, no `read-all`). The marker is never inferred from an empty user id, and a source-scan test lists the one file that creates it. When the series organizer cannot view the chain source, the sweep still makes the occurrence, as a plain **unchained** meeting that carries nothing from the source, and moves its chain pointer on, so a legitimate organizer hand-over never stops a series (S28-11; review 03 F-18). The existing permission keys still apply on top. **Managing is narrower than writing (S30).** `UpdateMeeting`, `CancelMeeting`, `ReassignMeetingOrganizer`, `AddMeetingAttendees`, `RemoveMeetingAttendee`, `AddAgendaItem`, `UpdateAgendaItem`, `DeleteAgendaItem` and `ReorderAgenda` also require the caller to be the organizer or to hold `platform.meetings.manage-all`. A caller who can view but cannot manage gets 403 `MEETING_MANAGE_NOT_ALLOWED` and nothing is written. Order: view (404), manage (403), state (409), field (400). The other write handlers keep the view rule only. S27's role change (`PUT {id}/attendees/{userId}/role`) joins the managed commands when it is built. The series sweep is unchanged. | Review 01 F-1, measured: `CanView` is defined at `MeetingCommandHandlers.cs:63-64` and called only by query handlers. `AddMeetingAttendeesHandler` (`:429-503`) and `ReassignMeetingOrganizerHandler` (`:359-426`) check only existence and editability, so a non-participant with `update` can add themselves to any meeting by id and then read it. Review 02 F-11 and F-13, measured: the create key has no caller (`MeetingIdempotencyKeyResolver.cs:9-22`), and a series edit rewrites its organizer and attendees with no relation check (`MeetingSeriesCommandHandlers.cs:167-181`). |
@@ -1608,7 +1638,8 @@ languages (`tests/meetings-reason-code-bridge.test.js` must stay green).
     `Middleware/GlobalExceptionHandler.cs`, which is not changed: it is not one of this module's files. "Nothing is
     written" holds when the transaction did not commit; when the commit result cannot be established, the outcome is
     unknown. The first of S35, S15, S16 and S27 to be built adds the code and its texts (§24.45). This rule binds over
-    those slice texts; they are not rewritten.
+    those slice texts; they are not rewritten. **R4:** S50 P1 also uses a Platform transaction and comes before them, but
+    does not add this answer: when the transaction is not available the request ends with the general error, nothing is written and no mail goes (§24.53).
 
 **Invitation result rule (S33 and S34).**
 
@@ -1626,13 +1657,59 @@ languages (`tests/meetings-reason-code-bridge.test.js` must stay green).
 | Someone was skipped | `attendeesSkipped` with their names |
 | `Failed` | `inviteMailFailed` |
 | `Reason = "PAST_MEETING"` | `pastDateSavedNoInvite` |
-| `Sent` and `Failed` both false, with no other reason (there is nobody to mail, `MeetingInviteMailer.cs:140`) | only "saved" |
+| `Sent` and `Failed` both false, with no other reason (there is nobody to mail, `MeetingInviteMailer.cs:140`) | only "saved"; on the create form, when the meeting has no attendees, also once the notice that no invitation went (R3 [K30], S39-26) |
 
 The rule lives in one file, `Meetings/invite-outcome.js` (new). A double click sends no second request. Accepted limit:
 the absence of `Failed` shows that the mail was queued; a mail that does not arrive later shows with the badge on the
 detail page. This rule does not cover, in this release: the review meeting from the Task Center
 (`MeetingTaskBridgeCommandHandlers.cs:470-489`), the organizer-change mail (`MeetingCommandHandlers.cs:469`) and the
 series generation.
+
+**R3 kuralları** (S52, S38, S53, S39, S43, S50 ve ortak gündem satırı için; B1 §3, kısaltmalar §24.46.3).
+
+1. §24.6 her dilimde geçerlidir: Golden Reference Compact, `_LayoutTenantShell`, dosya başına bir açık tip, `TenantId`
+   sunucuda, yetkisize sayfa iskeleti yok ve yönlendirme yok (UAS-001), her yeni uç için ayrı web vekil eylemi, açık yolla stage.
+2. **Dil:** her yeni metin en, tr, fr, es, zh, ar, ru. JavaScript'in okuduğu metin resx'e **ve** ilgili `_IndexL10n.cshtml`
+   yüküne yazılır. Yeni neden kodu aynı dilimde `PA/MeetingModels.cs`, `J/api.js`, resx ve `_IndexL10n` içine girer.
+3. **İki şeridin ortak dosyaları:** `J/api.js`, neden kodu sabitleri, `V/_IndexL10n.cshtml` ve 7 `MeetingsIndex` resx'inde
+   yeni satır **sona eklenmez**; ilgili anahtarların yanına yazılır. S44 ve S46'nın kodları `J/api.js`'te kendi bölümündedir;
+   `:78-82` tutanak bölümü S36 ve S37'nindir.
+4. **Kanıt:** her koruma için bir sabotaj: üretim kodundan kaldırılır, adı yazılan test kırmızı olur, geri konur. Sabotajı
+   olmayan kabul satırı **(davranış)** ya da **(elle)** diye işaretlidir.
+5. **Teslim ölçütü (her dilimde, "TÖ"):** (a) plandan ve bilinen hatalardan habersiz **yeni** bir denetçi, sahibe göstermeden
+   önce ekranı gezer (yalnız okur); **telefon ve Arapça (sağdan sola) zorunlu maddelerdir**; listeleri açar, düğmelerin
+   üzerine gelir ve aslıyla ölçer; bulgu sayısı kaydedilir, her bulgu
+   gerekçeyle kabul ya da ret alır; (b) altın referans sayfasıyla ve onaylanan ekran taslağıyla **yan yana görüntü**: açık ve
+   koyu tema, 1440 ve 390, Türkçe ve Arapça.
+6. **Ekran taslağı:** sahip taslağı onaylamadan S39'un [K2] kodu yazılmaz (kabul edilen çizim: Liste için taslak `0ef7a1d3b`, Oluştur ve Düzenle için gezi
+   kaydındaki kabuller; çizim kabulüdür, paket onayı değildir; iki tür çizimi [K2]'nin dışındadır). S42 ekran taslağının 1. tasarımıyla yazılır [K26].
+7. **Yardım (UXH-001):** yeni sayfa ya da panel ekleyen dilim "?" yardımını **aynı dilimde** yazar; ekranı değiştiren dilim var
+   olan yardımı günceller. Bugünkü yedi sayfanın yardımı (`Paket` S13) 10 Ocak'tan sonra, "Sonra" listesinin başındadır.
+8. **Başka modül:** §24.42'de izin verilmemiş satıra dokunulmaz.
+9. **Yerleşim ve sınıflar:** sayfaya özel CSS ve satır içi stil yoktur. Taslak HTML ürün kodu değildir; satır içi stili ve stil
+   bloğu koda taşınmaz. Kullanılacak sistem sınıfları ve ortak parçalar:
+   - form yerleşimi `row g-4`, `col-12 col-lg-8` ve `col-12 col-lg-4`; telefonda sıra DOM sırasıdır; kartlar arası 16 piksel;
+   - kart açıklaması `card-section-title mb-1` + `card-section-desc mb-4`; form kartlarında başlık–içerik boşluğu eşittir (elle
+     ölçülür); başlık altı `mb-3`;
+   - gündemde ekleme çizgisi `border-top mt-4 pt-2`; kalem düğmesi `.diten-checkitem-btn`; "Daha fazla" oku
+     `.task-collapse-chevron` (`--open`); açıklama metni `.backbone-preview-description`; ayrıntı kartı
+     `.backbone-preview-section`; seçim düğmeleri `.diten-view-toggle`; alan ve simge `.diten-field`;
+   - tarih `DitenDateField`; kişi araması `DitenPeopleSearch.options`;
+   - pencere `showConfirm` (birden çok alanlıda `subtextHtml` + `didOpen`). **Yeni doğrudan `Swal.fire` çağrısı yazılmaz.**
+     Bilinen borç üç çok alanlı doğrudan penceredir; 10 Ocak'a kadar `Swal.fire` yapıları kalır, yalnız
+     `J/task-from-meeting-dialog.js` penceresi S45'te kalkar. `J/follow-up-dialog.js`'in içeriğini S34, S44 ve S49 da değiştirir
+     (yapı aynı kalır); üçüncüsü `J/minutes-editor.js`'tedir.
+
+   Sistemde karşılığı olmayan görünüm ortak dosya işidir ve §24.42'de ayrı satırdır.
+10. **Kural teslim ölçütü (KÖ)** — her dilimde kabul ölçütüdür; §24.7'deki onaylı dilimlerin iş metnine de yazılır:
+    - KÖ-1 — Giriş `@orchestrator`'dır. İş metni `AGENTS.md` §6.1'in **Daima**, **Backend / handler**, **Ekran / sayfa**,
+      **Kullanıcıya görünen metin** ve **Yetki, izin, lookup** satırlarındaki dosyaları tek tek okutur; ekran işinde ayrıca
+      `.antigravity/agents/frontend-ui-ux.md` ve ilgili şablon. Okumalar **kod başlamadan** oturum kaydından ölçülür.
+    - KÖ-2 — Kod denetçisi kural tablosu verir: `kural | dosya:satır | uyuyor / uymuyor / ilgisiz`. Ekran satırları: satır içi
+      stil, ortak sınıf ve parçalar, Select2 ve tarih seçici, zorunlu işareti, 7 dil, yetkisiz görünüm, koyu tema, kontrast,
+      klavye, yardım metni. Sunucu satırları: kiracı ayrımı ve 404, yetki, silme, handler ve repository, yanıt biçimi, Mongo
+      dizinleri, denetim kaydı, veri kapsamı, rota ve portlar.
+    - KÖ-3 — PR'dan önce `ui-compliance` ve bütün web vitest koşar.
 
 ### 24.7 Slice order and estimates
 
@@ -1645,14 +1722,14 @@ Prompt counts are **estimates** (one prompt ≈ one development session). They a
 | 3 | S30 | Manage rule and `manage-all` | 5–7 / 5–8 hours | S28; §24.42 permissions 1 and 4 | DL-30 |
 | 4 | S31 | Buttons by right and the response bar | 4–7 / 4–7 hours | S30; §24.42 permission 3; CT · 4Modul told | DL-31 |
 | 5 | S32 | Open Google Meet and clickable Location | 2–3 / 2–4 hours | S31 | DL-32 |
-| 6 | S33 | Invitations to the right people | 5.5–9 / 7–9.5 hours | S29, S31; S28-10 | DL-33 |
+| 6 | S33 | Invitations to the right people | 5.5–9 / 7–9.5 hours | S29, S31; S28-10. **R3:** the screen half also follows S52 and S39, and waits for the S43 decision under the delay rule of "R3 sırası" (§24.7). | DL-33 |
 | 7 | S34 | Follow-up keeps the people | 2–3 / 2–3 \* hours | S33; S28 | DL-34 |
 | 8 | S35 | Ask again when the time changes | 3–5 / 4–6 hours | S29, S31, S33; the environment prerequisite of §24.26 (c), measured by the CT | DL-35 |
 | 9 | S36 | Publish saves first; no early or empty minutes | 3–5 / 3–5 hours | S30 (`Meetings/api.js`); §24.42 permission 2 | DL-36 |
 | 10 | S37 | Correct published minutes (small form) | 2–4 / 2–4 \* hours | S36 | DL-37 |
 | 11 | S13 | Page help and Meetings tour | 2 (estimate) | — | DL-13 |
 | 12 | S14 | Honest display of the type flags | 1 (estimate) | — | DL-14 |
-| 13 | S25 | Agenda at create (today's type template) | 1–2 (estimate; 1 before fix round 8, which adds the command factory that resolves the replay before the command runs, its six construction sites and the replay audit rows, review 09 F-55) | S25 does not start until Q23 is answered; yes → the shared mirror gets `["Meetings"] = 18` (written by this CT after the owner's explicit XMC-001 answer, reviewed by the library owner, per card S-90 §7c); no → `PlatformConfiguration` is used and Q13 is reopened. S25 also does not start until Q28 is answered (whether a meeting audit row writes content values on a non-confidential meeting; §24.25 Q28; pre-review 2 F-47). S28 (S25-6's retry rule is S28-10). S18's mandatory lines join whenever S18 lands (not a hard dependency). | DL-25 |
+| 13 | S25 | Agenda at create (today's type template) | 1–2 (estimate; 1 before fix round 8, which adds the command factory that resolves the replay before the command runs, its six construction sites and the replay audit rows, review 09 F-55) | S25 does not start until Q23 is answered; yes → the shared mirror gets `["Meetings"] = 18` (written by this CT after the owner's explicit XMC-001 answer, reviewed by the library owner, per card S-90 §7c); no → `PlatformConfiguration` is used and Q13 is reopened. S25 also does not start until Q28 is answered (whether a meeting audit row writes content values on a non-confidential meeting; §24.25 Q28; pre-review 2 F-47). S28 (S25-6's retry rule is S28-10). S18's mandatory lines join whenever S18 lands (not a hard dependency). **R3:** S25 also waits for S52, S39 and part 1 of the shared agenda row (§24.51), and for S43 under the delay rule of "R3 sırası" (§24.7). Q23 and Q28 are answered (§24.54.3). | DL-25 |
 | 14 | S15 | Confidential meeting type | 4–5 (estimate; 4 before fix round 8, which puts the create and the type-changing update into a Platform transaction with the type write guard and replaces the race rows, review 09 F-54; 2 before fix round 5, which adds the type stamp in a Platform transaction, review 06 F-34, and the confidential read audit, F-37; fix round 6 adds the closing stamp and its race test, the withheld write responses and the report placeholder, the names-only audit rows and the dialog filter, pre-review 1 F-38, F-40, F-43 and F-45, 3–4; fix round 7 adds the series visibility rule on four series handlers with its matrix and sweep rows, the moved-out race variant and the four stale-edit rows, and the dialog title, pre-review 2 F-46, F-48, F-52 and F-53; fix round 9's two race rows, the cross-tenant claim row and the reflection name fit in the 4–5, pre-review 3 F-60 and F-62) | The environment prerequisite of §24.26 (c), measured by the CT (pre-review 3 F-63); S28 (the write guard it extends); S25 (`CreateMeetingCommand` already on path `a`; the audit carrier); S15 does not start until Q27 is answered (the K2 class of writes on a confidential meeting; A → as written; B → a slice that moves the meeting content commands to the in-transaction path comes first; C → S15 waits for that path, §24.25 Q27); S15-12 does not start until Q26 is answered (yes → the shared read-audit writer; no → the module-local writer, §24.25 Q26) | DL-15 |
 | 15 | S16 | Mandatory attendance before publishing | 1–2 (estimate; 1 before fix round 8, which moves the check into the publish and correct transactions, puts the attendee add and remove into a transaction that writes the meeting, and adds the race rows, review 09 F-57) | S14 (switch flip only); S28 (its failure path's 404 for a caller who cannot view the meeting); S25 (`AddMeetingAttendeesCommand` moves to path `a` in S16 and records the added ids through the audit carrier; review 09 F-57); the environment prerequisite of §24.26 (c), measured by the CT (pre-review 3 F-63) | DL-16 |
 | 16 | S17 | Note and outcome per agenda item | 2 (estimate) | S28 (its failure path's 404 for a caller who cannot view the meeting) | DL-17 |
@@ -1701,7 +1778,8 @@ texts are §24.8 to §24.19 (S13 to S24), §24.28 to §24.30 (S25 to S27) and §
 **S29 to S37 (R2): lanes, hours and what is cut if time runs out.** The estimates of these slices are in **hours**
 ("author / reviewer"; \* = the reviewer gave no number and the author's is written). The prompt total above covers S13 to
 S28 only. S29 can run beside the others and finishes before S33 starts. All slices except S29 write the same files
-(`MeetingCommandHandlers.cs`, `Meetings/form.js`, `MeetingModels.cs`, the language files): they run in **one lane**. Every
+(`MeetingCommandHandlers.cs`, `Meetings/form.js`, `MeetingModels.cs`, the language files): they run in **one lane** (R3: the work of R3, S33's screen half and S25 included,
+runs in the two lanes of "R3 sırası" below). Every
 slice with a web test also needs permission 4 of §24.42 (first in S30).
 
 | Work | Author | Reviewer |
@@ -1749,7 +1827,83 @@ not a measurement; the numbers above are left as they are.
 
 A cut item joins the later scope of the January draft, after its work that re-opens a cancelled record. **Not cut:** S28,
 S30, the button part of S31, S33 and the invitation result rule, S37, S29, and S36's empty-minutes and textless-decision
-rules.
+rules. **R3 [K4]:** the owner agreed on 28 December that S35 is done only if time remains; S34 and S37 are looked at again
+on 31 December.
+
+**R3 sırası ve onaylı dilimlerin değişen satırları** (B1 §4). R3'ün işlerinde sıra budur; yukarıdaki R1 ve R2 sırası öteki dilimler için kalır.
+
+| Şerit | Sıra | Bağlılık |
+|---|---|---|
+| A Liste ve Form | S52 → S38 (önce form, rapor, menü, Türler ve Seriler; sonra Toplantılar listesi) → S39 → S33 ekran → S25 | Toplantılar listesi S53 P1'i bekler |
+| B Sunucu ve ortak | S53 P1 → S43 → S50 P1 → S53 P2 → ortak gündem satırı 1 → S39'un açılış listesinin sunucu yarısı | S43 ve S50 P1 aynı dosyaya yazar, sırayla gider; açılış listesinin sunucu yarısı S53'ün `QH/MeetingQueryHandlers.cs` değişikliğinden sonradır |
+
+- Ortak dosyada aynı anda tek yazar vardır. `CH/MeetingCommandHandlers.cs`, S25 başlayana kadar B şeridinindir; `V/Details.cshtml`
+  A şeridinindir. `J/index.js` ve `J/calendar.js` hep A şeridinindir (P2'nin düğme satırı da).
+- `PA/MeetingModels.cs` ve `QH/MeetingQueryHandlers.cs` tek yazar sırasıyla yazılır: S53 P1 → S38'in yanıt alanı [K21] → S53 P2 →
+  S39'un açılış listesi.
+- **Birleşme noktaları.** A şeridi Toplantılar listesine başlamadan S53 P1'in denetlenmiş commit'ini alır; S53 P2'den önce B şeridi S38'in
+  commit'ini alır. A şeridi B'nin denetlenmiş commit'ini şu işlerden önce yeniden alır: P2'nin düğme satırı (S53 P2), S39'un açılış listesi
+  ekranı, S33'ün ekranı (S43) ve S25 (S43, ortak gündem satırı). P2 kesilirse sıra P2'siz sürer. Kule yapar, yalnız yerelde, ilgili testler yeşilken; ikinci şerit sözüyle birlikte istenir.
+- **Taban `256547923`'tür** (S33 P1'in ucu; S31 ve S32 içindedir). S36 beklenmez: dört ekran dosyası iki dalda aynıdır ve bu parça
+  tutanağa yazmaz. Bu yüzden iki yerel dalın birleştirilmesi (Ek B [K20]) **bu parçanın başlama koşulu değildir**; S36 ile sonraki
+  birleşme `PA/MeetingModels.cs`, `J/api.js`, `V/_IndexL10n.cshtml`, resx dosyaları ve
+  `MeetingReadVersionRaceMongoTests.cs`'te çakışabilir.
+- **S25, S43 ile ortak satırın 1. parçasını bekler;** S33'ün ekran yarısı S43'ün kararını bekler (S33-8'in durum sayısı değişir).
+  Sahip [K10]'a evet dedi (28 Aralık); ikinci onaylayanın yanıtı gecikirse ya da "hayır" olursa beklenmez: S33'ün ekranı dört durumla öne geçer, S25 bugünkü tekrar kuralını kullanır ve sırası ölçülür. (R4: yanıt geldi, evet; §24.46.2. Bu yedek yol kullanılmaz.)
+- B şeridi S53 P1 ile başlar ([K18] "evet"). S43 ve S50 P1'in beklediği ikinci onaylayan yanıtı geldi: evet (§24.46.2).
+- Şerit sayısı ve sohbet açma bu ekin konusu değildir; ayrı sahip sözüdür.
+
+| Dilim (`Paket`) | Değişen satır | Kaynağı |
+|---|---|---|
+| S25 (§24.28) | Komut fabrikası S43'ün "geçerli kayıt" kuralını kullanır [K10]. Gündem kartı oluşturma formunda sol sütunda "Ne zaman" ile "Açıklama" arasındadır. **Tür değişince yalnız eski türden gelen ve dokunulmamış maddeler değişir**; elle yazılan ya da düzeltilen kalır, soru sorulmaz (paketteki S25-1'in "the form asks before replacing it" cümlesinin yerine geçer). Satırlar ortak satırın 1. parçasıyla çizilir. Ekleme kutusunda yazılı kalan madde Kaydet'te eklenir (S25-E5). Kart açıklaması: "Tür seçince o türün gündemi buraya gelir. Kendi yazdığınız maddeler silinmez." (S25-E7, yedi dil). **Düzenle sayfasında gündem bu parçada yoktur** (Ek B [K13], süre kalırsa); paketteki "On Edit, the list is not shown" cümlesi o zamana kadar geçerlidir | S39, ortak satır 1, S43 |
+| S33 ekran (§24.36) | S43 onaylıysa S33-8 iki durumdur (§24.54.1) [K10]. Katılımcısız kayıttan sonra bir kez "davet gitmedi" bildirimi çıkar; S33-10'un "A meeting with no attendees mentions no invitation" cümlesi buna göre değişir [K30]. **S33 P1 (sunucu yarısı) yerelde yazıldı ve denetlendi** (`256547923`; ana dalda değil); ekran yarısı [K10]'dan sonra yazılır. P1'in pakete eklenecek metni: (1) postadan önceki "hâlâ katılımcı mı" karşılaştırması katılımcı satırının kimliğiyle yapılır; (2) ekleme yarıda kalırsa hata yolunda tek uyarı satırı yazılır (yalnız sayı ve kod; kişi, başlık ve hata metni yok); (3) bilinen sınırlar (§24.54.5). Ekran yarısı Oluştur'da `J/meeting-form.js`'e, Ayrıntı'da `J/form.js`'e yazar; davet sonucunu yazan ortak betik ikisinden önce yüklenir. Kişi aramasının yetkisi (S33-7, Ek B [K16]) bu ekte değişmez | S39, S43, S52 |
+
+- S25-E5 sabotajı: kutu okunmaz → kırmızı. S25-E7 sabotajı: açıklama kaldırılır → kırmızı.
+
+**R3 saatleri** (B1 §9). Saatler tahmindir: iş metni, inceleme, kod ve denetim içindedir; test sırası ve karar beklemesi değildir.
+
+| İş | Alt | Orta | Üst |
+|---|---|---|---|
+| S52 form betiğini ayırma | 1,5 | 2 | 3 |
+| S38 Liste, süzgeç, durum | 17,5 | 22,8 | 28 |
+| S53 P1 sayfalı listenin sunucu yarısı | 8 | 10,75 | 13,5 |
+| S53 P2 Excel, CSV, Yazdır ve PDF | 2,5 | 3,2 | 4 |
+| S39 Form sırası ve süre (açılış listesi ve "zaten yapıldı" anahtarı [K31] +2–3,5 ile) | 13,75 | 17,85 | 22 |
+| S50 P1 kişiyi yeniden çıkarma | 3,5 | 4,5 | 5,5 |
+| S43 iptal edilenin yerine yenisi | 3,75 | 4,6 | 5,5 |
+| Ortak gündem satırı 1 | 1,75 | 2,4 | 3 |
+| S25 oluştururken gündem | 3,25 | 4 | 4,75 |
+| S33 davetin ekranı | 2 | 3 | 4 |
+| **Toplam** | **57,5** | **75,1** | **93,25** |
+
+Dört küçük form parçası [K4] "süre kalırsa"dır (sahip evet dedi, 28 Aralık); onlarsız S39 1,5–3 saat (orta 2,25) düşer ve orta toplam 72,85 olur. S43 yapılmazsa orta toplam 70,5'tir. S53'ün saatleri kaba tahmindir. [K30]'un 0,25–0,5 saati toplamda yoktur. Gönderme,
+dal birleştirme, tam koşu sırası ve inceleme ret turları toplamda yoktur. S52, S33'ün ekranı ve ortak paylar kaba tahmindir.
+
+**R4 sırası ve saatleri.** B şeridi: S53 P1 → S43 → S50 P1 → S39'un açılış listesinin sunucu yarısı; S53 P2 (R4.1) hiçbir dilimi
+beklemez: güncel ana daldan ayrı dalda yazılır ve kendi PR'ıyla girer; aynı dosyalara yazan işler onun denetlenmiş commit'ini aldıktan sonra o dosyalara dokunur, onlar önce commit'lendiyse birleştirmeyi kule yapar. R3 sırasında "S53 P2" geçen cümleler S53 P3 içindir; bu adımı bağlamaz, `J/index.js`'teki `exportPermitted` satırını S53 P2 yazar. Ortak gündem satırı A şeridindedir (aşağıda) ve kendi PR'ıyla ana dala girer; R3 sırasının onu B şeridinde sayan cümleleri bu sürümde geçerli değildir.
+S36 → S51 → S37 P1 → P2 → P3 → P4 → P5. S51 başlamadan S36 dalı, Liste/Form şeridinin son denetlenmiş commit'iyle (S33 P1 dahil) yerelde birleşir (ayrı söz).
+Ayrıntı sayfasının ve Tutanak'ın dosyalarında aynı anda tek yazar vardır. **İlk sürümde sıra (§24.60; şerit adı değil, bağımlılık bağlar):** S52 → S38'in Oluştur,
+Düzenle ve Ayrıntı yarısı → (S53 P1 de bitince) S38'in Toplantılar listesi → tablodan yanıt → S39 → S33 ekran → S25. Ortak gündem satırı hiçbirini beklemez,
+S25'ten önce biter. S43, S53 P1 ile aynı anda yürüyebilir; `API/Controllers/MeetingsController.cs`'e yalnız S53 P1'in denetlenmiş commit'ini aldıktan sonra yazar.
+**Ortak yazılan dosyalar:** `CH/MeetingTaskBridgeCommandHandlers.cs` için sıra S43 → S51 → S37 P3'tür. `J/task-from-meeting-dialog.js`, `PA/MeetingModels.cs` ve
+`QH/MeetingQueryHandlers.cs` dosyalarına S38, S39, S25, S51 ve S37 tek tek yazar; son ikisinde ilk yazan S53 P1'dir. S50 P1, S53 P1'in denetlenmiş commit'ini
+almadan depo dosyalarına yazmaz. R3 sırasının "S53 P1 → S38 → S53 P2 → S39" cümlesi bu sürümde geçerli değildir. Sıradaki iş, önceki işin denetlenmiş commit'ini almadan bu dosyalara dokunmaz. Yukarıdaki R3 sırasının "önce form, rapor, menü,
+Türler ve Seriler" cümlesi bu sürümde geçerli değildir. S38'in ve bildirimlerin saatleri iki sürümün toplamıdır, ayrıca bölünmedi.
+
+| İş | Saat (kaba tahmin) |
+|---|---|
+| S51 | 6–10,25 |
+| S37 P1 ekleri (sürüm denetimi, fark, eski sürüm, pencere cümleleri) | 4,5–7,25 |
+| S37 P2 Notlar | 3–5,5 |
+| S37 P3 Kararlar ve karardan görev; görev satırı ayrıca 1–2 | 2,75–4,75 |
+| S37 P4 Katılım | 3,5–4,75 |
+| S37 P5 Toplantı Bilgileri kartı | 0,5–1 |
+| S38 ve S39 ekran ekleri (§24.58) | 3,75–7 |
+| Bildirimler (S38 P2); geçmiş çizgisi (ortak parça ve S37 P1); telefonda ikinci düğme çifti (S37 P3, S38 P2) | 7–10,75 |
+| S53 P2 kapatma | 1,5–3 |
+| **Toplam** (görev satırı dahil) | **33,5–56,25** |
+
+Saatler R3 tablosuna eklenir; R3'ün "S53 P2" satırı (2,5 / 3,2 / 4) düşer. Gönderme, birleştirme, test sırası ve ret turları yoktur.
 
 ### 24.8 S13 — Page help and Meetings tour
 
@@ -3146,7 +3300,9 @@ integration-agent owned; R1 does not touch it.
    ready-for-dev"), but the frontmatter has none. No Meetings `_DataTable.cshtml` declares `data-dt-data-mode`. R1
    does not edit the frontmatter (unmeasured screens are not written, §3). It proposes that the CT adds a
    `screens:` block after measuring: `Meetings` (server), `MeetingTypes` (client, measured maximum),
-   `MeetingSeries` (client or server, measured), and from S20 `MeetingTypeCategories` (client, 100).
+   `MeetingSeries` (client or server, measured), and from S20 `MeetingTypeCategories` (client, 100). **R3 [K18]:**
+   `Meetings` is `data_mode: server`; `MeetingTypes` and `MeetingSeries` are `data_mode: client` with
+   `data_mode_max_rows: 200` (proposal).
 8. **Repo-scope paths.** §5 names `Configurations/MongoDbIndexConfigurations.cs`. The meeting indexes are actually in
    `Persistence/Schema/PlatformSchemaManifest.Meetings.cs`. The mailer `Infrastructure/Services/MeetingInviteMailer.cs`
    is not listed in §5.
@@ -3180,7 +3336,9 @@ integration-agent owned; R1 does not touch it.
   (`PlatformSchemaManifest.Meetings.cs:131-136`) refuses the **second** soft delete of a name that was deleted,
   re-created and deleted again. The `meeting_series` index has the same shape (`:180-185`). The fix is the partial
   index S19 uses for main types. It is a schema change on an existing collection, so it is a **DL-1 correction** with
-  its own WP row: drop and create the index, plus a re-create-and-delete test. R1 does not change it.
+  its own WP row: drop and create the index, plus a re-create-and-delete test. R1 does not change it. **R3 [K17]:** this
+  item is handled in DL-50 (S50). P1 changes only the attendee index; the type and series indexes stay as they are until
+  P2. The second approver answered yes on 29 December (§24.46.2); until R4 is approved and its slice is merged the sentence before this note stays in force.
 - **Server fallback suffix of a follow-up title (known deviation, pre-review 2 F-53).** `ScheduleFollowUpMeetingHandler`
   names a follow-up with no title "{source title} (devam)" (`MeetingFollowUpCommandHandlers.cs:79`; for a confidential
   source "{subtype name} (devam)", S15-10), a fixed Turkish word. From S15 the dialog always sends a localized title,
@@ -3304,6 +3462,8 @@ answer, reviewed by the library owner, per card S-90 §7c); no → `PlatformConf
 
 **Questions from review 01 (2026-10-27). Q24 is answered (owner, "duzelt-2"; see the Q24 row of the table above).
 Q23 is still open. The text below is kept as asked:**
+**R3: answered (owner, 29 October 2026; `docs/roadmap/plans/meetings-mod0357-work-list-2026-10-27.md:336-348`): Q23 yes; the library owner's review stays a condition.** Every sentence of this
+pack that says Q23 or Q28 is open, or that S25 waits for them, is read with these answers.
 
 23. **Q23 — Shared audit mirror (XMC-001, AGENTS §4).** May the first slice that writes a meeting audit row (S25)
     add `["Meetings"] = 18` to `CentralAuditPlatformValues.cs` in `Diten.Building.Blocks`, together with
@@ -3437,8 +3597,8 @@ instruction):**
     typed into a title, a location or an agenda line is written as a value, as it is shown on screens and in mails
     today. **Affected rows:** `CreateMeetingCommand` and `ScheduleFollowUpMeetingCommand` (S25), `UpdateMeetingCommand`
     (S15), `UpdateAgendaItemCommand` and `DeleteAgendaItemCommand` (S18), `AddAgendaItemCommand` (S27); the S15-7
-    test and the slices' audit tests assert the chosen form. **S25 does not start until Q28 is answered**, because it
-    writes the first such row; the later slices follow the answer. **Estimate:** no change under any answer.
+    test and the slices' audit tests assert the chosen form. **R3: answered (owner, 29 October 2026; `docs/roadmap/plans/meetings-mod0357-work-list-2026-10-27.md:336-348`): Q28 (C): on a non-confidential meeting `Description` by field name only; `Title`, `Location` and agenda `Text` with the value before and after.** S25 writes the first such row; the later slices
+    follow the answer. **Estimate:** no change under any answer.
 
 ### 24.26 Live-use readiness (operating card §6.1, S-89)
 
@@ -3470,7 +3630,7 @@ entry**, and asks the business questions one at a time (card §6.1 item 2). Part
 | Default participant positions for each subtype | same | HR / organization manager (role → position mapping) |
 | Optional recurring series | `/Meetings/Series` or Repeat on create (S23) | Organizers |
 
-**(c) Environment prerequisite (pre-review 3 F-63; measured by the CT before S35, S15 or S16 starts).** From S35 a time
+**(c) Environment prerequisite (pre-review 3 F-63; measured by the CT before S35, S15, S16 or, since R3, S50 P1 starts).** From S35 a time
 change of a meeting (when it resets responses, §24.38), from S15 a meeting
 create and a type-changing update, from S16 an attendee add or remove, and from S27 a role change run in a Platform
 transaction and answer 503 without one (S35-10, S15-11, S16-8, S27-9; §24.6 rule 12). So the Platform MongoDB of **every** environment the
@@ -3565,7 +3725,7 @@ Help and tour on these screens are measured by the CT (S13; S20 and S24 for the 
 ### 24.28 S25 — Agenda at create (today's type template)
 
 **Status: draft / not approved.** Owner "ekle-uc" (2026-10-27). Plan §5.5 question 1 ("davet e-postası
-gündemsiz gidiyor"). R1-D6.
+gündemsiz gidiyor"). R1-D6. **Changed by R3:** the S25 row of "R3 sırası" (§24.7), with S25-E5 and S25-E7.
 
 **Measured today (@826150ef4).**
 - `CreateMeetingRequest` has no agenda field (`MeetingModels.cs:143-152`).
@@ -3594,8 +3754,8 @@ with the meeting, so the invitation is sent for a meeting that already has its a
   runs and builds every `CreateMeetingCommand` and `ScheduleFollowUpMeetingCommand` (S25-7, review 09 F-55). Its
   callers change: `API/Controllers/MeetingsController.cs` (`:42`, `:201`), `GenerateDueMeetingSeriesHandler.cs`
   (`:160`, `:182`), `MeetingFollowUpCommandHandlers.cs` (`:92`) and `MeetingTaskBridgeCommandHandlers.cs` (`:468`).
-- `Views/Meetings/_Form.cshtml`, `Create.cshtml`, `form.js` (agenda list; remove the `?prefillAgenda=1` redirect and
-  reader).
+- `Views/Meetings/_Form.cshtml`, `Create.cshtml`, `meeting-form.js` (agenda list; remove the `?prefillAgenda=1` redirect; R3, S52),
+  `form.js` (remove its reader).
 - resx in 7 languages; the `MEETINGCREATE` and `MEETINGDETAIL` help.
 - `tests/architecture/audit-ledger/Diten.Platform.md`: remove `CreateMeetingCommand` (L76) and
   `ScheduleFollowUpMeetingCommand` (L156).
@@ -3608,8 +3768,8 @@ with the meeting, so the invitation is sent for a meeting that already has its a
 
 **Acceptance criteria**
 - [ ] S25-1 — On Create, choosing a type fills an editable agenda list from that type's `AgendaTemplate` (the
-      existing `lookups/types` already returns it). If the user changes the type after editing the list, the form asks
-      before replacing it. On Edit, the list is not shown; the agenda keeps being edited on the detail page as today.
+      existing `lookups/types` already returns it). When the user changes the type, only the untouched lines of the old
+      type change; lines written or corrected by hand stay and nothing is asked (R3). On Edit, the list is not shown; the agenda keeps being edited on the detail page as today.
 - [ ] S25-2 — `CreateMeetingRequest.AgendaItems` (≤ 50 lines, each trimmed and ≤ 500) follows R1-D6: `null` means
       the server applies the type's template, `[]` means none, a list means exactly those lines. Lines are written in
       the same `isNew` block as the attendee rows and **before** `SendInviteAsync`. A test asserts the order of the
@@ -3780,15 +3940,15 @@ stay (K12, existing). No `create` → no Create button (UAS-001).
 **Tests.** Handler tests for `null`, `[]` and a list; write-order test (agenda before the invite); retry test;
 follow-up, series and Task Center review-meeting template tests (S25-5); the six S25-7 replay audit rows and the
 factory scan (review 09 F-55); the 19 hand-built test constructions rewritten through the factory and the S25-8
-cut rows (pre-review 3 F-58, F-59); JS tests (list editing, type-change confirm, no prefill parameter). Sabotage:
+cut rows (pre-review 3 F-58, F-59); JS tests (list editing, a type change replaces only the untouched lines (R3), no prefill parameter). Sabotage:
 move the agenda write after `SendInviteAsync`, then the order test is red. Re-add the client prefill after create,
 then the double-application test is red. Skip the re-sequencing pass, then the S25-8 test is red (duplicate
-`SortOrder`). Snapshot the carrier in `GetAuditMetadata()`, then the S25-7 carrier measurement is red. **L10n:** 7 languages (list labels, confirm text, help). **Permissions:**
+`SortOrder`). Snapshot the carrier in `GetAuditMetadata()`, then the S25-7 carrier measurement is red. **L10n:** 7 languages (list labels, card description (R3), help). **Permissions:**
 `platform.meetings.create` (unchanged). **Tenant isolation:** agenda rows take the meeting's tenant on the server
 (`TenantRepository`). **Depends on:** S25 does not start until Q23 is answered; yes → the shared mirror gets
 `["Meetings"] = 18` (written by this CT after the owner's explicit XMC-001 answer, reviewed by the library owner, per
-card S-90 §7c); no → `PlatformConfiguration` is used and Q13 is reopened. S25 also does not start until Q28 is answered (pre-review 2 F-47). S28 (S25-6 relies on S28-10). No other
-slice: it uses today's `AgendaTemplate`, and S18 joins when it lands. **Estimate:** 1–2 prompts (with the follow-up re-sequencing it may need a second;
+card S-90 §7c); no → `PlatformConfiguration` is used and Q13 is reopened. S25 also does not start until Q28 is answered (pre-review 2 F-47). **R3: both are answered (Q23 yes, Q28 C; §24.54.3), so this condition is met; the library owner's review is written into S25's work text.** S28 (S25-6 relies on S28-10). No other
+R1 slice: it uses today's `AgendaTemplate`, and S18 joins when it lands. **R3:** S25 also waits for S52, S39 and part 1 of the shared agenda row (§24.51), and for S43 under the delay rule of "R3 sırası" (§24.7). **Estimate:** 1–2 prompts (with the follow-up re-sequencing it may need a second;
 fix round 8 adds the command factory, its six construction sites and the replay audit rows, review 09 F-55; the
 test rewrites and the two cut rows of fix round 9, pre-review 3 F-58 and F-59, fit in the 2). **Evidence:** E5 (E4 before fix round 7; the S25-5 review-meeting row crosses MOD-0024's task write gate, §26 DL-25).
 
@@ -4539,10 +4699,14 @@ stops showing the titles of meetings the reader may not see.
         nothing else: no id and no field. Nothing is written on that branch (no attendee row, agenda line,
         preparation line, series or mail). (From S25 the replay is resolved before the command runs, so that its
         audit record names the real meeting, and from S15 the insert runs in a Platform transaction; S25-7 and
-        S15-11, review 09 F-55 and F-54. The rules of this bullet apply unchanged to the meeting so resolved.)
+        S15-11, review 09 F-55 and F-54. The rules of this bullet apply unchanged to the meeting so resolved.) *(R3, S43
+        [K10], once in force: this bullet holds only for a **valid** record; a stale one gives everyone a new meeting,
+        201. The second approver answered yes on 29 December (§24.46.2); until R4 is approved and its slice is merged the sentence before this note stays in force.)*
       - **Why 409 with a fixed body.** A refusal cannot hide that some meeting matches the five values: the caller
         chose all five, and any answer other than 201 tells them so. The fixed body makes sure it tells them nothing
-        more, and it is the same body whether the existing meeting is confidential or not, and cancelled or not. A
+        more, and it is the same body whether the existing meeting is confidential or not, and cancelled or not *(R3, S43
+        [K10], once in force: a cancelled record no longer gives 409, except when all 21 keys are stale; the
+        confidentiality sentence stays)*. A
         404 was rejected: a create request names no existing resource, so 404 would be a new and confusing meaning
         for this endpoint. A 409 is the answer the module already gives for "conflicts with existing data" (for example
         `MEETING_TYPE_NAME_DUPLICATE`). Putting the caller into the key was rejected too. It would change K11 for two
@@ -5272,7 +5436,7 @@ into Location is written to the audit record too.
 ### 24.36 S33 — Invitations to the right people
 
 **Status: draft / not approved.** Owner decision 3 (§24.41); inviting the added person and the search permission are
-proposals of this revision, settled by its approval.
+proposals of this revision, settled by its approval. **Changed by R3:** the S33 row of "R3 sırası" (§24.7) and §24.54.5.
 
 **What the user gets.** A person added later receives an invitation; an invitation that does not go is said; no mail goes
 for an ended meeting.
@@ -5289,11 +5453,18 @@ a new `TryCreateAsync` path: when the unique index refuses, it returns `false`, 
 attendee" and is not mailed (the exception is caught only in the repository; the rule of the agenda repository in the
 same file, `MeetingRepositories.cs:374-388`). The screens follow the invitation result rule (§24.6). The clock is the
 server's. `pastDateWarning` shows on the create form only: a move of an existing meeting into the past can still send a
-change mail, so "no invitation is sent" would not tell the whole of it there.
+change mail, so "no invitation is sent" would not tell the whole of it there. **R3 [K31]:** the warning shows only for a
+meeting that ended today and is entered without the switch; an earlier day is entered with the switch "Bu toplantı zaten
+yapıldı" (S39).
+
+**Added by R3 for the server half (P1).** Before the mail, "still an attendee" is compared by the id of the attendee row.
+When an add is cut off half way, the error path writes one warning line (a count and a code only; no person, title or
+error text). The known limits are in §24.54.5.
 
 **Files / areas.** `MeetingCommandHandlers.cs`, `MeetingModels.cs`, `MeetingInviteMailer.cs`, `IMeetingInviteMailer.cs`,
 `Diten.Platform.API/Controllers/MeetingsController.cs`, `Views/Meetings/_Form.cshtml`, `Views/Meetings/Create.cshtml`,
-`Views/Meetings/Edit.cshtml`, `Views/Meetings/Details.cshtml`, `Views/Meetings/_IndexL10n.cshtml`, `Meetings/form.js`,
+`Views/Meetings/Edit.cshtml`, `Views/Meetings/Details.cshtml`, `Views/Meetings/_IndexL10n.cshtml`, `Meetings/form.js`
+(detail page) and `Meetings/meeting-form.js` (create; R3, S52),
 `Meetings/invite-outcome.js` (new; loaded before `Meetings/form.js` and `follow-up-dialog.js`), `MeetingsIndex.*.resx`,
 `IMeetingRepositories.cs`, `MeetingRepositories.cs`, `MeetingS2TestDoubles.cs` and tests. The existing
 `[HasAnyPermission]` is only used (`Diten.Platform.API/Security/HasAnyPermissionAttribute.cs:16`).
@@ -5334,11 +5505,13 @@ and is not turned into a name.
 - [ ] S33-7 — A holder of only `create` or only `update` can search; one with neither gets 403.
 - [ ] S33-8 — In these four cases the response is 200, a warning shows, "saved" does not show, the page does not change,
       the form stays filled and a button opens the old record: an old record that was cancelled; an old record whose time
-      changed; the same data with one more person; the same data with a different place.
+      changed; the same data with one more person; the same data with a different place. *(R3, S43 [K10], once in force: the
+      first two cases give 201, a new meeting and an invitation; the last two stay. The second approver has not answered yet; until the answer is yes the sentence before this note stays in force and no code is written.)*
 - [ ] S33-9 — When one of two people has no address, the other is mailed; the screen (on create and on add) says the
       missing person's name and does not say "invitation sent"; when the only person has no address, the name is said too;
       on an ended meeting it says `pastDateSavedNoInvite`.
-- [ ] S33-10 — Pressing Save twice sends one request. A meeting with no attendees mentions no invitation.
+- [ ] S33-10 — Pressing Save twice sends one request. After a meeting with no attendees is saved, the notice that no
+      invitation went shows once (R3 [K30], S39-26).
 - [ ] S33-11 — (behaviour) The edit and detail pages open with the new script and save.
 - [ ] S33-12 — A create with one skipped person shows the name, and the browser moves to the detail page only after the
       message is confirmed.
@@ -5372,12 +5545,12 @@ for the confirmation → S33-12.
 `MeetingS2TestDoubles.cs:91`. As long as the mail sender's contract does not change, `MeetingS2TestDoubles.cs:432` does not
 change. No test was seen to break by behaviour.
 
-**Depends on:** S29, S31; S28-10. **Evidence:** E5. **Estimate:** 5.5–9 / 7–9.5 hours.
+**Depends on:** S29, S31; S28-10. **R3:** the screen half also follows S52 and S39, and waits for the S43 decision under the delay rule of "R3 sırası" (§24.7). **Evidence:** E5. **Estimate:** 5.5–9 / 7–9.5 hours.
 
 **Known limits.** The cancel mail also goes for a past meeting. An update of time or place, a cancel, a removal and a
 change of organizer answer with no body, so the screen cannot say that their mail did not go; the badge on the detail page
 shows only a mail that was queued and failed for good. There is no resend button. A cancelled meeting cannot be
-opened again with the same data; it is only said. In a late series generation no invitation goes for an occurrence that
+opened again with the same data; it is only said *(R3, S43 [K10]: this limit goes once S43 is in force)*. In a late series generation no invitation goes for an occurrence that
 has already ended. §3's condition that the organizer is reassigned before the meeting starts is not part of this slice.
 
 ### 24.37 S34 — Follow-up keeps the people
@@ -5579,7 +5752,7 @@ row with a decider selected and empty text stops the save and is shown; a comple
 `Views/Meetings/_IndexL10n.cshtml`, `Views/Meetings/MinutesEditor/_IndexL10n.cshtml`, `MeetingsIndex.*.resx`,
 `MinutesEditorIndex.*.resx`, tests; with permission `TimeEntry/TimesheetNotificationHttpMongoTests.cs`.
 
-**Contract.** Request and response do not change. Order of `POST /{id}/minutes/publish`: view 404, cancelled 409, not
+**Contract.** Request and response do not change *(R4: the decision row carries its link, §24.56; empty minutes also count the note, §24.57 P2)*. Order of `POST /{id}/minutes/publish`: view 404, cancelled 409, not
 started 409 `MEETING_MINUTES_NOT_STARTED`, no draft 400
 `MEETING_MINUTES_EMPTY`, published 409, empty 400 `MEETING_MINUTES_EMPTY`, version 409. The correction endpoint: reason
 400, foreign person 400, decision without text 400, not published 409, then empty 400. The clock comes from `TimeProvider`
@@ -5643,6 +5816,8 @@ slice adds the same catch (§24.6 rule 12) to `PublishMinutesHandler` and `Corre
 
 ### 24.40 S37 — Correct published minutes (small form)
 
+**R4:** §24.56 ve §24.57 bu bölümü tamamlar; çelişkide onlar geçerlidir.
+
 **Status: draft / not approved.** A proposal of this revision, settled by its approval.
 
 **What the user gets.** "Correct" changes the published content, as a new version.
@@ -5662,7 +5837,7 @@ dialog.
 `Views/Meetings/MinutesEditor/_Decisions.cshtml`, `Views/Meetings/MinutesEditor/_IndexL10n.cshtml`,
 `MinutesEditorIndex.*.resx`, `frontend/Diten.Web/tests/minutes-editor-correct.test.js` (new).
 
-**Contract.** The server does not change: `POST /{id}/minutes/correct` 201, a new version. **Permissions.** Unchanged
+**Contract.** `POST /{id}/minutes/correct` 201, a new version. *(R4: the request gains fields and the server gains refusals, §24.56 and §24.57.)* **Permissions.** Unchanged
 (`minutes-publish`). **Tenant isolation.** Unchanged.
 **L10n.** `correctMode`, `correctCancel`, `correctDecisionRequired`, `correctNothingChanged`.
 
@@ -5691,8 +5866,7 @@ completely empty added row is treated as an emptied decision → S37-3.
 **Depends on:** S36. **Evidence:** E4 + persistence L3. **Estimate:** 2–4 / 2–4 * hours (\* the reviewer gave no number; the
 author's is written).
 
-**Known limits.** No deleting, reordering or version check of decisions: when two people correct at the same time, the last
-one wins (left to the later scope of the January draft).
+**Known limits.** No deleting or reordering of published decisions. *(R4: the version check and the merge of two corrections are in §24.57 P1.)*
 
 ### 24.41 Owner decisions and sources for the 10 January 2027 release (S29 to S37)
 
@@ -5758,6 +5932,48 @@ form only (S33); added rows of a correction can be removed (S37); one sentence p
 | S36 | OC-13 |
 | S37 | OC-14a |
 
+**R3 karar soruları** (B1 §8). Buradaki "verildi" sözleri tek tek soruların yanıtıdır; paket onayı, kod, yeni sohbet, kuyruk, push, PR,
+birleştirme ya da canlı izni değildir.
+
+Yalnız bu parçanın soruları. Son sütundaki "Ek B §…" ve kalan Ek B satırları o belgededir.
+
+**Bu parça için yanıtlanmış sayılanlar:** 2 (Oluştur ve Düzenle çizimi; sahip kabul etti, gezi kaydı) · 3 (sıra; S33'ün sunucu
+yarısı yazıldığı için sorunun konusu kalmadı) · 5 (paralel kod; 28 Aralık, CT · 4Modul aktardı: «Gerekiyorsa 3-5 sohbet açsın.»).
+
+| No | Soru | Sahip | İkinci onaylayan | Kule önerisi | Saat | Geçtiği yerler | "Hayır" gelirse |
+|---|---|---|---|---|---|---|---|
+| 4 | “Süre kalırsa” grubu şu olsun mu: "Tam ekran" düğmesi, tablodan iptal, bağlı kararı silerken sorma, "Daha fazla"nın açılıp kapanması (alanlar açık durur), S40, S47, S25 eki, S38 eki, çakışma sorusu, S46, S35 (onaylı pakettedir, ertelenmesi sizin sözünüzü ister), S49, S48, S50 P2, S44, S41 P2 ve S39'un kalan üç küçük parçası? S34 ve S37 şimdi kesilmeyip 31 Aralık'ta gerçek sürelerle bakılsın mı? (Son iki cümle CT · 4Modul'ün önerisidir; saat kaydı §17.) (S26 sizin açık sözünüz olmadan çıkmaz. S42 ve açılış listesi 27 Aralık'ta "mutlaka"ya geçti; S34 listede kalır. "Mutlaka" grubunun orta değeri, tahmin edilmeyen satırlar hariç, üç küçük parça "süre kalırsa"ya alınınca yaklaşık 108,8, alınmazsa 110,5 saattir; 90 saatlik sınırın 18,8–20,5 saat üstündedir; kesme kararı sizindir.) | verildi: evet (28 Aralık, CT · 4Modul aktardı; S35 dahil). Soru o günkü saatlerle soruldu; güncel saatler §24.7'dedir | — | Evet | 0 (yalnız sıra); çıkabilecek: 1,1–2,25 · 2–3 · 4,75–9 | §24.46.1; §24.7; §24.50 S39 dört parça (S39-5, S39-9, S39-15, S39-17, S39-19); S40, S42, S44, S46–S49 durum satırları; §24.7 | Yalnız sıra ve kesme cümleleri yeniden yazılır |
+| 6a | Kişi kutusu açılınca, siz yazmadan, kendi şirketinizden en çok 20 kişi görünsün mü? | verildi (27 Aralık): evet, "mutlaka" | verildi (26 Aralık, aktarma; sözü Ek B §11 satır 15'te) | Yanıtlandı: evet | 2–3,5 (kaba) | §24.46.1; §24.7 sıra; §24.50 S39 kişi kutusu ve metin listesi, S39-27, S39-28, S39-29, S39-30; S41 arama, S41-9; §24.42 izin 14 ve 17; Ek B §8 (yorum 24 ve 30); §24.7; Ek B §10.6 A; Ek B §11 satır 15; "Sonra" 9 | — (yanıt "evet"). `.antigravity` izni gelmezse açılış listesinin kodu yazılmaz |
+| 10 | İptal ettiğiniz ya da saatini değiştirdiğiniz toplantının yerine aynı bilgilerle yenisi açılabilsin mi? | verildi: evet (28 Aralık, CT · 4Modul aktardı: «Tamam, okey») | gerekli | Evet | 3,5–5 (+0,25–0,5) | §24.46.1; §24.7 S25 ve S33 satırları ile sıra; §24.52 S43; S46 "S43'e bağlılık" ve S46-8; S49 bağımlılığı; §24.54.1; §24.7 | S43 düşer; §24.54.1'in sağ sütunu yürürlüğe girmez; S33 dört durumuyla kalır; S25 bugünkü tekrar kuralını kullanır; S46'da köprü iptal edilmiş toplantı sonucunu 409 ile reddeder ve eski bağı kaldırmaz |
+| 17 | Kişi, tür ve seri her seferinde aynı biçimde çıkarılıp yeniden eklenebilsin mi? (İlk yarı mutlaka, ikinci yarı süre kalırsa; geçiş ve geri dönüş koşulları iş metnindedir ve onaydan önce ikinci onaylayana yazılır.) | verildi: evet (28 Aralık, CT · 4Modul aktardı: «Tabii düzelsin bu.») | gerekli, bekliyor | Evet | P1 3,25–5 (+0,25–0,5); P2 2–3 (+0,25–0,5) | §24.7; §24.53 S50 (S50-1–S50-8); §24.54.4; §24.42 izin 13; Ek B §11 satır 10 | S50 düşer; bu satırlar yürürlüğe girmez |
+| 18 | Liste sunucudan sayfa sayfa gelsin; bitiş yaklaşık bir gün kaysın mı? (Türler ve Seriler kısa listedir, bugünkü gibi kalır.) | verildi: evet (28 Aralık, CT · 4Modul aktardı: «Okey»; bitişin bir gün kayması dahil) | sayıların kapsamı için bilgi; P2'nin denetim kaydı için yanıt gerekli | Evet | +11–18,5 (orta 14,75) | §24.46.1; §26 DL-53; §24.7; §24.49 S53, S38; §24.54.6; §24.7 | S38'in liste kısmı yazılamaz; liste kuralı için başka yol sorulur |
+| 21 | Tablodan davete "Kabul Et / Reddet" ile yanıt verilsin, "yanıtımı bekleyenler" süzülsün ve çakışma (tabloda, listede, ayrıntıda) sorulsun mu? | verildi: evet (28 Aralık, CT · 4Modul aktardı); "Yanıtımı bekleyenler" süzgeci liste açılışında kapalı gelir | — | Evet (tablo ve süzgeç mutlaka; çakışma sorusu süre kalırsa) | 3,5–5; çakışma sorusu 1–1,5 | §24.46.1; §24.7 sıra; §24.48 S38 tablodan yanıt, S38-17, S38-18, S38-23, S38-28–S38-31; S48-7, S48-11; S42 çakışma sorusu, S42-13; §24.7 | Bu satırlar ve düğmeler düşer |
+| 23 | Süzgeçte seçilen son gün takvimde de dahil olsun mu? | verildi: evet (28 Aralık, CT · 4Modul aktardı) | — | Evet | ayrıca ölçülmedi (S38'in içinde) | §24.48 S38-16 | Takvim bugünkü kuralında kalır; aynı süzgeç iki görünümde farklı sonuç verebilir |
+| 30 | Katılımcı eklemeden kaydedince bir kez "davet gitmedi" bildirimi çıksın mı? | verildi: evet (28 Aralık, CT · 4Modul aktardı) | — | Evet | 0,25–0,5 (kaba) | §24.50 S39, S39-26; §24.54.5 S33-10 | Bu satırlar düşer |
+| 31 | Geçmiş günler takvimde kapalı olsun, yapılmış toplantı "Bu toplantı zaten yapıldı" anahtarıyla mı yazılsın? | verildi, **koşullu** (28 Aralık, CT · 4Modul aktardı): geçmiş toplantı katılımcısı, notu ve tutanağıyla girilebilirse evet. Koşul B1 S39-33–S39-39'dadır | — | Evet | +2–3,5 (kaba; §24.7 toplamındadır) | §24.50 S39 "Geçmiş gün" | Onaylı paketteki uyarı kalır; geçmiş gün sorusuz seçilir |
+| 32 | İki görünüm için yazılı istisna verilsin mi: simgesiz açıklama kutusu ve telefonda altta ikinci Vazgeç/Kaydet? | verildi: evet (28 Aralık, CT · 4Modul aktardı) | — | Evet | 0 | §24.50 S39 istisna, S39-7 | İkisi de standart kalıpla yapılır |
+| 34 | Tutanak bekleyen eski toplantılar en üstte dursun mu? | verildi: evet (28 Aralık, CT · 4Modul aktardı) | — | Evet (yapılacak iş öne çıkar; taslakta böyle çizili) | 0 (yalnız sıra) | §24.48 S38 açılış görünümü, S38-2, Known limits | Sıra yeniden konuşulur; S38-2 ve sıra satırları yeniden yazılır |
+| 35 | Takvim, listenin açılış Durum süzgecini uygulamasın mı? (Uygularsa geçmiş günlerde tamamlanmış toplantılar görünmez.) | verildi: evet (28 Aralık, CT · 4Modul aktardı) | — | Evet | ayrıca ölçülmedi (S38'in liste eklerinin içinde) | §24.48 S38 takvim satırı, S38-16, S38-43 | Takvim de açılış süzgecini uygular (taslaktaki gibi); S38-43 ve sabotaj zz düşer, S38-16'nın Durum ayrımı kalkar |
+| 36 | Üç önerimiz uygun mu: "Katılımcıyım" sütunu kapalı başlasın; Düzenleyen baş harf dairesiyle yazılsın; Türler ve Seriler listelerinde de "Görünümü Kaydet" olsun? | verildi: evet (28 Aralık, CT · 4Modul aktardı): «Golden'da zaten böyle olmalı.» | — | Evet | ayrıca ölçülmedi (S38'in liste eklerinin içinde) | §24.48 S38 sütunlar, S38-36, S38-39, S38-42 | Reddedilen parça düşer: "Katılımcıyım" açık başlar; yalnız ad yazılır; Türler ve Seriler için ortak listenin zorunlu düğme kuralıyla birlikte yeniden konuşulur |
+| 37a | "Ne" kartında açıklama, Açıklama kutusunda yeni örnek yazı olsun mu? (37'nin Düzenle'deki Gündem kartı yarısı kalan Ek B'dedir.) | verildi: evet (28 Aralık, CT · 4Modul aktardı) | — | Evet | S39'un içinde (ayrıca ölçülmedi) | §24.50 S39 kart açıklamaları, S39-32 | İki metin yazılmaz; S39-32 ve sabotaj (nn) düşer |
+| 29a | Bu parçayı (B1) onaylıyor musunuz? (Bağımsız incelemeden sonra sorulur.) | gerekli | — | Evet | §24.7 | bütün belge | Hiçbir yeni iş yazılmaz; onaylı paket sürer |
+
+21'in çakışma sorusu yarısı ve 4'ün saydığı işler (S39'un dört küçük parçası dışında) yalnız söz için buradadır; kodları bu
+parçada değildir. [K6a] yanıtlandı, kural metninin izni (14) ayrıdır.
+
+**İkinci onaylayana giden üç konu:** [K10] (S43), [K17] (S50 P1; geçiş ve geri dönüş koşulları onaydan önce ona yazılır) ve [K18]'in
+P2'si (dışa aktarma denetim kaydına girsin mi).
+[K6a]'nın sözü 26 Aralık'ta geldi (CT · 4Modul aktardı).
+
+**R3 önerileri** (B1 §8.1; bu sürüm onaylanırsa geçerlidir).
+
+| No | Öneri |
+|---|---|
+| Ö3 | Rapor CSV'sinde saat şirket saatidir, kişi adı yazılmaz |
+| Ö4 | Gündem maddesi silinmeden önce onay sorulur |
+| Ö5 | Tutanağı hiç yazılmamış eski toplantılar "Tutanak bekliyor" görünür; listenin açılış süzgecine girerler, bildirim gitmez |
+| Ö6 | Menüde Toplantılar tek giriş olur |
+
 ### 24.42 Permissions in other modules (XMC-001) for S29 to S37
 
 | No | Place | Why | Slice | State |
@@ -5773,6 +5989,25 @@ form only (S33); added rows of a correction can be removed (S37); one sentence p
 Source: `docs/records/audits/2026-12/mod-0357-owner-permissions-2026-12-25.md@2c8c6187b`. The permissions are only for
 the Meetings work and the places written. They are not pack approval, push, pull request, merge or go-live, and they do
 not cover other files of the same modules.
+
+**R3 izinleri** (B1 §7). 1 ve 20'deki "Ek B onayı" burada bu sürümün (R3) onayıdır.
+
+Numaralar Ek B §7 ile aynıdır. **1 ve 20 verildi** (27 Aralık 2026); kodları bu ekin onayından sonra başlar. Ötekiler verilmiş
+değildir. İzin 13 kalan Ek B'nin üç adını da kapsayacak biçimde bir kez istenebilir; bu parça yalnız katılımcı dizininin adını kullanır.
+
+| No | Dosya | Satır | Neden | Dilim | Söz gelmezse |
+|---|---|---|---|---|---|
+| 1 | `frontend/Diten.Web/wwwroot/assets/js/shared/diten-checkitem.js` (`origin/main` ile aynı) ve testi | `row` son ekleme `:250-272`; `addRow` `:390` | Ortak satırın 1. parçası: düzey ve kanıtı gizleme, yerinde metin düzeltme, düzeltilemez satır, ekleme etiketi; seçenek verilmezse çıktı aynı. **İzin verildi** (27 Aralık, CT · 4Modul aktardı; Ek B onayından önce kod yok) | Ortak satır 1, S25, S40 | — |
+| 13 | Platform açılış bakımı (`PlatformSchemaMigrations.cs`) [K17] | iki parçada toplam dört ad (P1 bir, P2 üç) | Dört toplantı dizini yeni tanımıyla kurulur | S50 | S50 yapılmaz |
+| 14 | `SEC-002` kuralı (`.antigravity`) [K6][K6a] | yeri iş metninde ölçülür | Kişi aramasının kapsamı ve açılış listesi kuralla uyumlu olur; biçimi ikinci onaylayanla kararlaştırılır; **sahibin ayrı izni** | S39, S41 | Şirketler arası arama [K6] ve açılış listesinin kodu [K6a] yazılmaz |
+| 17 | `WJ/shared/diten-people-search.js` ve testi [K6a] | `options` `:75-113` | **Yalnız** sayfanın kendi kutu ayarı yetmezse: açılış listesi için `options`'a seçenek; verilmezse davranış aynı. **Sahipten ayrıca istenecek** | S39, S41 | Dosya değişmez; açılış listesi sayfanın kendi ayarıyla kurulur |
+| 18 (**R4: gerekmez**, §24.58) | `WJ/diten-datatable.js` (ortak) ve `JT/list-factory-state.test.js` | `baseline()` `:426-428`; `:1017`, `:1158`, `:1173` | Toplantılar listesinin açılış süzgeci için `savedView.baseFilters` seçeneği; verilmezse davranış aynı. **Sahipten ayrıca istenecek** | S38 | Açılış süzgeci yazılmaz (liste süzgeçsiz açılır); Görünümü Kaydet ve sıra yazılır. Düşer ya da değişir: S38-12'nin açılış yarısı, S38-14'ün açılış ve "Sıfırla" rozeti, S38-16'nın Durum ayrımı, S38-43, sabotaj qq, rr, uu, zz. S38-38 kalır |
+| 20 | `frontend/Diten.Web/Views/Shared/` altında yeni dosya (adı iş metninde) | yeni | Ortak görünüm düğmesi: Tablo, Liste, Takvim. **Verildi; kod Ek B onayından sonra** (sahip, 27 Aralık, CT · 4Modul aktardı; gezi kaydı "Toplantılarım / Ekibim"). Organizasyon Birimleri ve CRM Dönemler'in geçişi ayrı iştir (BL-691) | S38, S48 | Düğme bugünkü yerinde ve biçiminde kalır |
+| 21 (**R4: gerekmez**; MOD-0286-FU04 DL-2 yapar) | `WJ/diten-datatable.js` (ortak) `renderActions` ve testi | `:73` | Kırmızı satırın üstüne çizgi. CT · 4Modul bu değişikliği Destek'in toplu işinde planlıyor. **Sahipten ayrıca istenecek** | S38 | Çizgi çizilmez; sıra ve simgeler yazılır |
+| 22 | `WJ/shared/diten-history.js` ve `JT/shared-history-line.test.js` (R4) | yeni | Ortak geçmiş çizgisi; Çalışan da kullanır. **Sahipten ayrıca istenecek** | S37 P1 | Sürüm Geçmişi bugünkü biçimiyle kalır |
+| 23 | Time Entry (MOD-0280): `TimeEntry/TimesheetNotificationHttpMongoTests.cs`, yalnız `CorrectMinutesAsync` (R4) | `:236`, `:239`, yardımcı `:485-490` | Aynı tutanağı iki kez düzeltir; ikinci düzeltme artık sürüm numarası ister. İddia ve senaryo değişmez. **Verildi** (sahip, 29 Aralık, CT · 4Modul aktardı) | S37 P1 | S37 P1 gönderilmez |
+
+S25'in ortak denetim aynası satırı önceki izin kayıtlarındadır; iş metninde yeniden doğrulanır.
 
 ### 24.43 Before go-live on 10 January 2027 (outside the code), and the limits of that release
 
@@ -5793,8 +6028,10 @@ not cover other files of the same modules.
 9. The live data load path (including type and role records, ledger item 109) is not settled yet.
 10. It is tried that the new permission reaches the administrator role of existing tenants by itself.
 11. The live Platform database accepts transactions (the measurement of §24.26 (c)). Without them a time change that
-    resets responses answers 503 (S35) and, in this version, a publish or correct answers 500 (S36). This is measured before go-live even if
+    resets responses answers 503 (S35) and, in this version, a publish or correct (S36) and the removal of a person (S50 P1) answer 500. This is measured before go-live even if
     S35 leaves the release.
+12. S53 P2 (§24.59) is merged. No version of this pack goes live without it.
+13. A version that carries S43 goes live only after the audit record of meeting creation (S25) is merged (§24.3 R1-D12).
 
 **Limits of the 10 January 2027 release** (S15 to S18 and S26 are not in it, §24.7):
 
@@ -5803,7 +6040,8 @@ not cover other files of the same modules.
 - An invitee cannot remove themself; they answer "I cannot attend". The responses of a meeting whose time
   is corrected into the past are not reset. Both are owner decisions (§24.41).
 - A person who is asked again does not see that meeting in the timesheet suggestion until they answer.
-- A cancelled meeting cannot be opened again with the same title and time; the cancel mail gives no reason; a time change
+- A cancelled meeting cannot be opened again with the same title and time *(R3, S43 [K10]: this limit goes once S43 is in
+  force)*; the cancel mail gives no reason; a time change
   is not written to the audit record for now (the owner accepted the deferral).
 - Manual mail trials are not in any hour estimate (§24.7).
 
@@ -5812,7 +6050,7 @@ not cover other files of the same modules.
 **Not decided. None of these is a precondition of S29 to S37.**
 
 1. The other decisions of the January scope draft (its items 5, 6, 8, 10, 11, 12, 14, 15 and 16) and Q23 and Q28 of
-   §24.25 belong to later scope. The questions on removing oneself and on a time moved into the past are answered
+   §24.25 belong to later scope. (R3: Q23 and Q28 are answered, §24.54.3.) The questions on removing oneself and on a time moved into the past are answered
    (§24.41).
 2. Whether the pack work counts inside the 60 hours. The draft assumed it does; this revision writes the same.
 3. S21 and S22 say "tenant time zone" (§24.27); they are later scope and this revision does not change them. Whether
@@ -5833,6 +6071,16 @@ not cover other files of the same modules.
 - Whether the tests of the Auth service and of other services are affected by the new key.
 - The number of types, of duplicate agenda rows and of people without an address in live.
 - The hours are estimates; there is no measured speed.
+
+**R3'te ölçülmeyenler** (B1 §10).
+
+- Ekran, servis ve test davranışlarının tamamı (kod okundu, koşulmadı).
+- S52'nin kıracağı testler; menü değişikliğinin var olan şirketlerin sayfa kayıtlarına etkisi.
+- Yeni metinlerin yedi dildeki karşılıkları; B1 bunların pakete işlenmeden önce §24.45 biçiminde eklenmesini istiyordu;
+  bu sürümde yoktur. S38, S39, S25 ve S33 ekranının iş metnine o biçimde yazılır, orada bağımsız incelenir; yedi dil tamamlanmadan o iş
+  bitmez.
+- S53: bugünkü yavaşlama noktası; saat diliminin adreste taşınması.
+- S38'in P1, P2 ve P3 iş metinleri bu parçaya göre yenilenmedi.
 
 ### 24.45 User-visible texts of S30 to S37 (7 languages)
 
@@ -5937,6 +6185,1431 @@ review of `dfa344a1…` and are proposals too: `inviteMailFailed`, `meetingAlrea
 
 ---
 
+### 24.46 R3 — nasıl okunur, ne verir, neyi bekler
+
+**Status: draft / not approved.** B1 v0.12'nin metni taşındı; bölüm numaraları bu paketinkilere çevrildi. Bir koşul değişti
+(yedi dil, §24.44); eski metinle uyum için eklenen notlar §24.54.8'dedir. **Ek B ile çelişirse bu dilimlerde bu paket geçerlidir.** Okunan kod:
+`256547923` ve `21d4121b2`; satır numaraları iş metninde yeniden ölçülür. R3 metninde "bu parça", "bu ek" ve "B1" bu revizyondur. "Ek B" ve "kalan Ek B",
+`execution/domains/management-governance/work-packs/meetings/MOD-0357-PACK-ADDENDUM-2027-01-B.md` belgesidir: onaylı değildir ve
+bu paketin parçası değildir; ona gönderme "bu revizyonun dışında" demektir. "Saat kaydı" ve "gezi kaydı" sırasıyla
+`docs/records/audits/2026-12/mod-0357-saat-hesabi-2026-12-26.md` ve
+`docs/records/audits/2026-12/mod-0357-sahip-gezisi-2026-12-26.md` kayıtlarıdır. `[K<n>]`, §24.41'in R3 tablosundaki ya da
+üstündeki "yanıtlanmış" listesindeki sorudur; orada olmayan numara (K6, K12, K13, K16, K20, K22, K26, K27, K33) Ek B'nin sorusudur.
+İşaret kararın verildiğini göstermez.
+
+#### 24.46.1 Sahip için bir sayfa
+
+**R4:** bu sayfa R3 parçasını anlatır. Bu sürümde ayrıca tutanağı düzeltme, Notlar, karar–görev bağı ve kararların ekranı vardır (S51, S37 P1–P5; §24.56, §24.57). Tür, Seri ve
+Rapor ekranlarının değişiklikleri ikinci sürümdedir (§24.60). Aşağıdaki "olmayanlar" ve saat bu notla okunur; saatler §24.7'dedir.
+
+**Bu parça önerildiği gibi onaylanırsa kullanıcı ne görür**
+
+- Toplantılar listesi açılışta planlanan, süren ve tutanak bekleyen toplantıları gösterir; tarih tek sütundadır; listenin görünümü
+  kaydedilebilir.
+- Liste sayfa sayfa gelir; toplantı çoğalınca açılışı yavaşlamaz [K18]. Arama ad ve türe bakar; düzenleyen süzgeçten seçilir.
+- Süren toplantı "Sürüyor", bitmiş ve tutanağı olmayan "Tutanak bekliyor" görünür.
+- Davetli, listeden "Kabul Et" ya da "Reddet" ile yanıt verir ve yanıtını bekleyenleri süzer [K21].
+- Oluşturma formu "ne, ne zaman, kim, nerede" sırasıyla gelir; süre seçilir, bitiş hesaplanır.
+- Kişi kutusu, yazmadan, kendi şirketinizden en çok 20 kişi gösterir [K6a].
+- Toplantı oluştururken gündem yazılır; davet gündemi hazır toplantı için gider (S25, onaylı pakette).
+- Kaydettikten sonra davetin kime gittiği görünür (S33'ün ekran yarısı, onaylı pakette).
+- İptal edilen ya da saati değişen toplantı aynı bilgilerle yeniden açılır [K10].
+- Toplantıdan çıkarılan kişi yeniden eklenip yeniden çıkarılabilir [K17].
+
+**Bu parçada olmayanlar** (kalan Ek B): Açıklama'nın biçimli yazısı (28 Aralık; bu parçada düz metin kalır), Ayrıntı sayfasının yeni düzeni, katılımcı satırları, ortak görev formu, hazırlık görevleri,
+tutanak düzeltme, karar ve görev bağı, devam toplantısı, rapor, şirketler arası kişi araması [K6], "süre kalırsa" işleri [K4].
+
+**Saat:** bu parçada orta tahmin yaklaşık **75 saat** (alt 57,5, üst 93,25; §24.7). Koşuyla ölçülmedi.
+
+#### 24.46.2 Yanıt gelmeden kod yok
+
+**R4:** ikinci onaylayanın [K10], [K16], [K17] ve [K18] yanıtları 29 Aralık'ta geldi: evet (kaydı depo dışındadır). Aşağıdaki tablo, [K6a] satırı
+dışında geçmiş kaydıdır. Aynı yanıtla kesinleşecek denen üç konunun sonucu: S43'ün denetim kaydı §24.3 R1-D12'de, S50 P1'in işlem yanıtı ile geçiş ve geri dönüş koşulları §24.53'tedir. [K6a] için: o satır `.antigravity` kural metni için sahibin ayrı iznini bekler.
+Yanıtlar paket onayı değildir. R4'ün kendisi iki onay da gelmeden yazılmaz.
+§24.36'daki S33-8 notunun ve §24.41'in [K10], [K17], [K18] satırlarının "yanıt bekleniyor" sözleri de geçmiş kaydıdır; o iki bölümün metni bilerek değiştirilmedi,
+geçerli olan bu paragraftır.
+
+| Karar | Bekleyen satırlar | Yanıt gelene kadar geçerli olan |
+|---|---|---|
+| [K10] | S43'ün tamamı (§24.52, DL-43); §24.54.1'in sağ sütunu; §24.7'deki S25 ve S33 satırlarının [K10] cümleleri. Aynı yanıtla birlikte kesinleşir: S43'ün denetim kaydı yolu (§24.3 R1-D12) | S28-10 ve S33-8'in bugünkü cümleleri; §24.7'nin gecikme kuralı |
+| [K17] | S50 P1'in tamamı (§24.53, DL-50); §24.54.4. Aynı yanıtla birlikte kesinleşir: geçiş ve geri dönüş koşulları ile işlem kullanılamadığında verilecek yanıt (§24.6 kural 12) | Katılımcı dizini bugünkü gibi kalır |
+| 14'ün kural metni ([K6a]) | S39'un açılış listesi (S39-27 – S39-30). [K6a]'nın kendisi yanıtlandı; bekleyen, `.antigravity` kural metninin biçimi (ikinci onaylayan) ve sahibin ayrı iznidir (§24.42 izin 14) | Kişi kutusu iki harften sonra arar, açılış listesi yoktur |
+| [K18]'in P2'si | S53 P2 (S53-10, S53-11; S38-23 ve S38-1 ile S38-41'in dosya yarıları): dışa aktarmanın denetim kaydı | S53'ün P2 yokken geçerli hâli (S53-12) |
+| [K16] | S33-7: kişi aramasının yetkisi (Ek B). Bu revizyon S33-7'yi değiştirmez | Bugünkü kod: arama yalnız `create` yetkisiyle yapılır. S33-7'nin "`create` or `update`" yarısı yanıttan önce yazılmaz; cümlesi değişmez |
+
+Yanıt, karar kaydına ve iş metnine yazılır. Yanıt bu paketin bir cümlesini ya da kabul satırını değiştiriyorsa o satırın kodu, paketin
+yeni sürümü incelenip onaylanmadan başlamaz.
+
+#### 24.46.3 Kısaltmalar
+
+**Kısaltmalar** (yollar depo kökünden):
+
+| Kısaltma | Yol |
+|---|---|
+| `Paket` | `execution/domains/management-governance/module-packs/MOD-0357-management-review-cadence.md` |
+| `PA/` | `services/Diten.Platform/src/Diten.Platform.Application/Features/Meetings/` |
+| `CH/` / `QH/` | `PA/Handlers/CommandHandlers/` / `PA/Handlers/QueryHandlers/` |
+| `TF/` / `TE/` | `services/Diten.Platform/src/Diten.Platform.Application/Features/Tasks/` (MOD-0024) / `…/Features/TimeEntry/` |
+| `API/` / `INF/` / `DOM/` | `services/Diten.Platform/src/Diten.Platform.API/` / `…Infrastructure/` / `…Domain/` |
+| `J/` / `V/` / `R/` | `frontend/Diten.Web/wwwroot/assets/js/Meetings/` / `frontend/Diten.Web/Views/Meetings/` / `frontend/Diten.Web/Resources/Views/Meetings/` |
+| `WJ/` | `frontend/Diten.Web/wwwroot/assets/js/` |
+| `T/` / `JT/` | `services/Diten.Platform/tests/Diten.Platform.Application.Tests/` / `frontend/Diten.Web/tests/` |
+
+Kısaltma `J/meeting-form.js`: `frontend/Diten.Web/wwwroot/assets/js/Meetings/meeting-form.js` (S52 ile gelir).
+
+**Plan hizalaması** (module-pack-standard §16). R3'ün altı dilimi için plan yetenek kimliği: `plan kimliği yok`; plan MVP: `plan
+satırı yok` (yazana plan satırı verilmedi). §26'nın sütunları eski satırlar için geriye dönük değişmez.
+
+### 24.47 S52 — Split the meeting form script
+
+**Status: draft / not approved.** İç düzen işidir; kullanıcı fark görmez.
+
+**What the user gets.** Yeni bir şey yok. Form ve Ayrıntı işleri aynı anda, aynı dosyaya yazmadan yürüyebilir.
+
+**Behaviour.** `J/form.js` (750 satır, `256547923`) bugün üç sayfanın kodudur. Oluştur ve Düzenle'nin yaklaşık 160 satırı yeni
+`J/meeting-form.js`'e **aynen** taşınır; Ayrıntı `J/form.js`'te kalır. Ortak üç yardımcı (`peopleSearchSettings`, `initSelect2`,
+`readFailureMessage`) `J/form.js`'te kalır ve tek bir ad altında verilir; kopyalanmaz. Oluştur ve Düzenle önce `J/form.js`'i, sonra
+yeni betiği yükler; Ayrıntı yalnız `J/form.js`'i.
+
+**Files / areas.** `J/form.js`, `J/meeting-form.js` (yeni), `V/Create.cshtml`, `V/Edit.cshtml`, `JT/meetings-form-split.test.js`
+(yeni) ve dosya yolunu okuyan beş Toplantılar testi. `V/Details.cshtml` değişmez. Başka modülün testi değişmek zorundaysa iş durur ve
+izin ayrıca sorulur.
+
+**Contract / Permissions / Tenant isolation / L10n.** Hiçbiri değişmez; yeni metin yoktur.
+
+**Acceptance criteria**
+- [ ] S52-1 — Kaydet, ret ve yönlendirme ile Düzenle'nin dolu açılışını ölçen testler **taşımadan önce** yazılır ve eski kodda
+      yeşildir; taşımadan sonra değişmeden yeniden yeşildir. Bugün bu yolları ölçen test yoktur.
+- [ ] S52-2 — Taşınan kod harfi harfine aynıdır (karşılaştırma komutu iş metnindedir); tek istisna, artık başka dosyada olan işlevi
+      gösteren bir yorum satırıdır. Var olan testte yalnız dosya yolu değişir; "yazılmaz" diyen denetimler iki dosyada da koşar;
+      beklenti gevşetilmez, test silinmez.
+- [ ] S52-3 — Oluştur ve Düzenle iki betiği doğru sırayla yükler; konsol hatası yoktur. Ayrıntı yeni betiği yüklemez.
+- [ ] S52-4 — Üç ortak yardımcının her biri `J/form.js` ile `J/meeting-form.js`'in toplamında bir kez, `J/form.js`'te tanımlıdır
+      (Türler ve Seriler formlarının kendi yardımcıları bu işin konusu değildir).
+
+**Tests.** Sabotaj: (a) yeni betiğin satırı kaldırılır → S52-3; (b) taşınan bir olay bağlaması silinir → S52-1; (c) bir yardımcı ikinci
+dosyaya kopyalanır → S52-4. Öteki sabotajlar iş metnindedir.
+
+**Existing tests that break.** `meetings-attendee-search`, `meetings-response-bar`, `meetings-calendar-view`, `meetings-att-fix1` ve
+`MeetingEditAccessTests.cs` (yalnız yol). Okundu, koşulmadı.
+
+**Teslim ölçütü:** KÖ; ekran değişmediği için TÖ yerine üç sayfanın önce ve sonra yan yana görüntüsü. **Depends on:** S33 P1'in
+ucu (`256547923`). **Evidence:** E3. **Estimate:** 1,5–3 saat (kaba).
+
+**Known limits.** Dosyanın içindeki kod iyileştirilmez; bulunan kusur ayrı satır olur.
+
+### 24.48 S38 — List and form fixes with computed status
+
+**Status: draft / not approved.** [K29a][K3]; Ö3–Ö6.
+
+**What the user gets.** Üç liste, dışa aktarma, süzgeç, form ve rapor düzelir; süren ve tutanak bekleyen toplantı ayırt edilir.
+Tablodan davete yanıt verir ve yanıtını bekleyenleri süzer [K21].
+
+**Behaviour.**
+- **İlk sürümün sınırı (§24.60):** bu dilimde Türler, Seriler ve Rapor için yazılan her şey ikinci sürümdedir; ilk sürüm o üç ekranın
+  dosyalarına (`J/types/`, `J/series/`, `J/Report/` ve görünümleri) ve menü kaydına dokunmaz; tek istisna S53 P2'nin satırlarıdır (§24.59).
+- Toplantılar, Türler ve Seriler listeleri `createCrudTable` yerine ortak `createList` ile kurulur
+  (örnek `WJ/DevEnablement/GoldenReferenceCompact/index.js`). `exportColumns` ve `colvisColumns` açıkça verilir. İlk sıralama
+  liste liste verilir, ortak kurulumun varsayılanına bırakılmaz (`WJ/dt-defaults.js:587`): **Toplantılar**
+  başlangıca göre artan; **Türler** Ad, A→Z; **Seriler** Ad, A→Z.
+- **Toplantılar listesi sunucudan sayfa sayfa gelir** [K18]: sayfalama, arama, süzgeç, sıra, sayılar ve dışa aktarma S53'tedir. S38
+  listeyi baştan sunucu modunda kurar; tarayıcı süzgeci yazılmaz. Aşağıda süzgeç için söylenenler ekranın gösterdiği ve gönderdiğidir.
+  **Türler ve Seriler "sınırlı liste" sayılır** (`data_mode: client`; üst sınır pakete yazılır, öneri 200 satır).
+- **Tablodan davete yanıt** [K21]. Davetli, satırda kendi yanıtını görür; "Kabul Et" (yeşil) ve "Reddet" (kırmızı) ile
+  yanıtlar. Düğmeler ayrıntı sayfasındaki yanıt çubuğuyla aynı koşulda çizilir (davetli; toplantı planlanmış ve bitmemiş) ve
+  aynı uca gider: **bitiş anında ve sonrasında yanıt yoktur**, sunucu da reddeder. Yanıtlanmış satırda bitişe kadar yanıt
+  değiştirilebilir. İstek sürerken satırın düğmeleri kapalıdır; yanıttan sonra satır ve süzgeç yenilenir; düğmenin erişilebilir
+  adı toplantıyı söyler; ret gelirse neden söylenir. Çakışma sorusu burada ayrı iş değildir: S42'deki ortak sorudur ve [K21]'in
+  "süre kalırsa" yarısıdır; o gelene kadar tabloda, liste görünümünde ve ayrıntıda bugünkü davranış kalır.
+- **"Yanıtımı bekleyenler" süzgeci** [K21]: yalnız kendi yanıtı beklenen **ve yanıtı hâlâ verilebilen** toplantılar.
+- **Toplantı Türleri ve Toplantı Serileri düğmeleri kalkar** (26 Aralık gezisi, yorum 2; ek onayına bağlı [K29a]): iki sayfa
+  menüden açılır. İki sayfaya menüden ulaşıldığı iş metninde ölçülür; ulaşılamıyorsa düğmeler kalkmaz ve bildirilir.
+- **Gezinin küçük satırları:** süzgeçte olmayan gün başka güne çevrilmez, silinirken yazıyla
+  söylenir ve süzgeç kapanmaz; dışa aktarmada durum ile kişinin yanıtı ayrı okunur [K21]; telefonda satırın "Detaylar"
+  penceresinden açılan işlem önce o pencereyi kapatır; "Geri" bakılan görünüme, süzgece ve sayfaya döner.
+- **Durum süzgeci eklenir:** `V/_Filter.cshtml`'e bir alan (Planlandı, Sürüyor, Tutanak bekliyor, Tamamlandı,
+  İptal edildi) ve isteğe yazılan süzgeç değeri (sıfırlama dahil). Süzgeçte çoklu kutunun yer tutucusu görünür, tarih alanları ortak tarih
+  seçicidir.
+- **Görünüm düğmesi** (sahip Liste'yi kabul etti: «Tamam, harika oldu. Liste bitti.»; gezi kaydı "Liste üst satırı" ve
+  "Görünüm düğmesinin rengi"): Tablo, Liste ve Takvim yeni ortak parçadır (sahip: «Evet, parça yap»; dosya izni §24.42 izin 20).
+  Başlık satırının sağında durur. 992 piksel ve üstünde yalnız simge vardır: düğme 38 × 38, simge 16 piksel (temanın
+  `icon-xs` sınıfı); her düğmenin erişilebilir adı ve ipucu vardır. Seçili olan mavi, ötekiler gridir. Tablette simge ve yazı
+  birliktedir. Telefonda yazı, yanında "Ekibim" menüsü yoksa görünür; o menü 10 Ocak'tan sonradır (BL-689) ve canlıda
+  çizilmez, bu yüzden bu sürümde telefonda yazı vardır. Dar ekranda başlık iki satırdır, düğmeler ikinci satırda sağdadır.
+  Liste görünümü S48 ile gelir; o gelene kadar iki düğme çizilir.
+- **Dönem süzgeci kalkar** (sahip, 27 Aralık akşamı: «Anlamadım ama kaldır. Senin önerilerine göre yapalım.»; gezi kaydı
+  "Liste, ikinci bakış", `1c60dcb13`): Durum ve tarih kutuları aynı işi görür. `V/_Filter.cshtml`'den "Yaklaşan / geçmiş"
+  alanı (`#filterSegment`), `J/index.js`'ten `segment` (başlangıç değeri, uygula, sıfırla,
+  kutu kurulumu), `V/_IndexL10n.cshtml`'den ve yedi `MeetingsIndex` resx'inden `Segment`, `SegmentUpcoming`, `SegmentPast`
+  kalkar. Sıfırlama öteki iki çoklu kutunun boş değerini bugün bu alandan alır (`J/index.js:149`); o satır da değişir.
+  Takvimin kendi dönem kuralı yoktur; aynı süzgeci okur, alan orada da kalkar.
+  Paketin satır 212 ve 445 cümleleri §24.54.6'dadır. **Raporun dönemi ayrı şeydir, değişmez.** Main'de (`1a4a09d44`; anılan satırlar `21d4121b2` ile aynı) bu süzgeci anlatan
+  yardım metni ve ona bağlı Toplantılar testi aramada bulunmadı (koşulmadı).
+  - **Eski değer** (koddan okundu, çalıştırılmadı): bugünkü liste görünüm kaydetmez (`J/index.js:4-5`, `stateSave: false`),
+    yani main'in kodundan kalmış kayıtlı değer beklenmez; sayfa adresten yalnız `view` okur (`J/calendar.js:59`),
+    `?segment=past` yok sayılır. `createList`'in kayıtlı görünümü yalnız sayfanın bildirdiği süzgeç alanlarını alır
+    (`WJ/diten-datatable.js` `normalizeFilters` `:359`, `fromSavedRecord` `:435`): `segment` bildirilmezse kayıttaki eski
+    değer düşer, rozete ve "değişti mi" karşılaştırmasına girmez, liste hata vermez.
+- **Süzgeç taslaktaki gibidir** (27 Aralık liste gezisi; taslak `0ef7a1d3b`): "Katılımcıyım" ve "Bağlı Görev" anahtar yerine
+  öteki süzgeçler gibi tekli seçim kutusudur (boş, Evet, Hayır). "Hayır" da süzer ve takvimde de uygulanır
+  (S53-9; bugün takvim sunucuya yalnız "Evet"i yollar, `J/calendar.js:95-96`).
+  Tarih kutuları ortak takvim ikonuyla (`.diten-field`) gelir; yazı boyu, kalınlığı ve yüksekliği öteki kutularla aynıdır.
+- **Liste sayfası onaylandı** (gezi kaydı "Liste, ikinci bakış"): sahip Toplantılar tablo görünümünü onayladı («Eğer
+  kalmadıysa o zaman liste sayfasını onaylıyorum»). Takvim, Liste görünümü ve Kanban tasarımı sonraya kaldı. Paket ya da kod
+  onayı değildir.
+- **Açılış görünümü** (sahip, 27 Aralık: «Evet, bitmemişler. Önerine katılıyorum»; gezi kaydı "Liste, sahibin yanıtları",
+  `2bbd4c2a7`): Toplantılar listesi **planlanan, süren ve tutanak bekleyen** toplantıları gösterir, başlangıca göre artan
+  açılır. Artan sırada tutanağı yazılmamış eski toplantılar listenin en üstüne gelir [K34]. Süzgeç rozeti bunu sayar. **R4 (§24.58):** açılışta Durum kutusu boş görünür ve bu üç durumu gösterir; hepsi için "Hepsi" seçilir. "Sıfırla" bu açılış hâline döner: süzgeç, arama,
+  sütunlar (görünürlük ve yer) ve sıra.
+  - **Takvim** (sahip evet dedi, 28 Aralık): takvim bu varsayılanı uygulamaz, geçmiş günler boş görünmesin diye. Durum kutusu
+    açılış değerindeyken takvim durum süzmez; kullanıcı başka bir seçim yaparsa takvim de onu uygular [K35]. Takvim iptal
+    edilmiş toplantıyı çizmez (`J/calendar.js:18, 36, 120`). Taslak bunu göstermiyor; taslakta takvim açılış süzgecini
+    uygular.
+- **Tek "Tarih" sütunu** (sahip: «tek sütun yapalım bunu»): aynı günse "10.01.2027 11:30 – 12:00", günler farklıysa iki tarih
+  iki satırda. Sıralama başlangıca göredir. Tarih süzgeci iki kutu kalır (başlangıç, bitiş). Dosyada (CSV, Excel) Başlangıç ve
+  Bitiş **iki sütun** kalır. Yazdır ve PDF satırlarını sunucunun dosyasından alır (`WJ/diten-datatable.js:1315-1323`), bu yüzden onlarda da iki
+  sütundur; ortak dosya değişmez.
+- **Sütunlar** [K36]: "Bağlı Görev" (sahip: «Tamam, okey»; akşam kapalı hâlini gördü, beğendi) ve "Katılımcıyım" (sahip evet
+  dedi, 28 Aralık) kapalı başlar, sütun menüsünden açılır. **Düzenleyen**, ortak baş harf dairesi ve adla çizilir (`WJ/shared/diten-person-picker.js`,
+  `DitenPersonPicker`, değişmez); fotoğraf yok (öneri; onaylanan taslakta baş harf dairesi çizili, ayrı söz yok).
+- **Görünümü Kaydet** (sahip Toplantılar listesinde düğmeyi gördü, beğendi; `dt-save-filter-btn`; ortak liste kuralında zorunlu: `.antigravity/agents/frontend-ui-ux.md:88`,
+  `.antigravity/rules/frontend-datatable-template.md:24`): Toplantılar listesi `createList`'e `savedView` ile kurulur (örnek
+  `WJ/DevEnablement/GoldenReferenceCompact/index.js:100-118`). Süzgeç, sütun, sıra ya da arama kayıtlı görünümden (yoksa
+  açılış hâlinden) ayrılınca düğme çıkar; kaydedince kaybolur; sayfa yeniden açılınca kayıtlı görünüm gelir. "Sıfırla"
+  kayıtlı görünüme değil **açılış hâline** döner. "Geri" ile dönünce bakılan durum kayıtlı görünümden önce gelir;
+  kayıtlıdan (yoksa açılış hâlinden) farklıysa düğme görünür. Takvim süzgeçleri ortak kurulumdan okur (`appliedFilters`).
+  - **Kodda ölçüldü** (`WJ/diten-datatable.js`): ortak kurulum açılış hâlinde bütün süzgeçleri boş sayar
+    (`createViewState` içindeki `baseline()`, `:426-428`); "değişti mi" karşılaştırması, "Sıfırla" ve ilk uygulama
+    (`:1017`, `:1158`, `:1173`) buna dayanır. Dolu bir açılış süzgeci sayfadan verilemez: sayfa sonradan seçtirirse düğme açılışta
+    görünür ve "Sıfırla" süzgeci boşaltır. **Ortak dosya değişmeden yapılamaz;** verilmezse davranışı aynı kalan bir seçenek
+    (`savedView.baseFilters`) gerekirdi. **R4:** gerekmez; açılış süzgeci §24.58'deki gibi, Durum kutusu boşken sunucudan istenir ve izin 18
+    düşer. Önceki metin: (§24.42 izin 18, sahipten ayrıca istenecek). İzin gelmezse açılış süzgeci yazılmaz (liste
+    süzgeçsiz açılır); Görünümü Kaydet ve sıra yazılır. O zaman düşen ve değişen satırlar: S38-12'nin açılış yarısı;
+    S38-14'ün açılış ve "Sıfırla" rozeti; S38-16'nın Durum ayrımı; S38-43'ün tamamı; qq, rr, uu ve zz sabotajları. S38-38
+    kalır.
+  - **(ikinci sürüm, §24.60)** **Türler ve Seriler listeleri kapsamdadır** [K36] (sahip evet dedi, 28 Aralık): aynı `createList` kurulumu düğmeyi çizer ve kural onu
+    zorunlu kılar. Her biri kendi `pageKey`'iyle kaydeder; açılış hâli süzgeçsiz ve Ad artandır; ortak dosya seçeneği
+    istemez.
+- **Satır menüsündeki "Düzenle"** yalnız düzenleyebilene çizilir: güncelleme izni ve toplantının düzenleyeni ya da
+  `manage-all` sahibi; platform aktörü de kabul edilir (satırın `canManage` değeri, `PA/Services/MeetingWriteAccess.cs`,
+  `CanManage`). `createList`'e geçişte bu koşul korunur. İptal edilmiş ve tamamlanmış toplantının satırında "Düzenle" yoktur
+  (S31'in kuralıyla aynı).
+- **Satır menüsünün sırası** (sahip: «Reddet en altta olması gerekmez mi?»; taslağı görüp kabul etti): Düzenle, Kabul Et,
+  çizgi, Reddet. "Başka saat öner" geldiğinde Kabul Et'in altına girer. Menüde yalnız kırmızı satır varsa çizgi yoktur. Simgeler `bx-check-circle` ve `bx-x-circle`'dır. Ortak satır menüsü
+  (`WJ/diten-datatable.js:73`, `renderActions`) çizgi çizmez; çizgi §24.42 izin 21'e bağlıdır, gelmezse yalnız sıra ve simgeler
+  yazılır.
+- 401'de oturum yenileme korunur; Türler ve Seriler'de kesilen küme söylenir.
+- Türkçe ekranda sütun menüsünün adı Toplantılar sayfasının verdiği metindir. Rapor tabloyu ortak kurulumla açar; "entries per
+  page" ve ikinci arama kutusu çıkmaz (`J/Report/index.js:145`).
+- **KALAN:** "Copy to clipboard" İngilizce kalır. Metni ortak dosyadadır (`WJ/dt-defaults.js`, dil eşlemesi `:842-862`);
+  bu dilim o dosyaya dokunmaz.
+- Formda yer tutucular; boş "Devamı olduğu toplantı" seçim çağrısı yazar (S39'da yerini "Devam toplantısı değil" seçeneği
+  alır); tarih biçimi listeyle aynıdır; boş zorunlu alan
+  işaretlenir, iletisi altında durur, odak ilk boş alana gider. Tarihsiz görevde alanın adını söyleyen ileti çıkar ve istek
+  gitmez (S45 bu pencereyi sonra değiştirir). "Ekle" kişi seçilince görünür kalır; ayrıntı 390'da, rapor 1440'ta yana taşmaz.
+- Gündem silme düğmesinin erişilebilir adı vardır; silmeden önce ortak onay penceresi (`showConfirm`) açılır (Ö4).
+- **(S53 P3 ile, ikinci sürümden sonra; §24.60)** Rapor CSV'sinde saat şirket saatidir; kişi adı yazılmaz, kimlik numarası kalır (Ö3). **JSON dışa aktarma değişmez:** aynı
+  satırlardan yazılır (`PA/Services/MeetingReportExportSerializer.cs`, `ToJson`), saat ofsetli kalır, kişi adı taşımaz; dönüşüm
+  yalnız CSV sütununda yapılır. Saat dilimi dışa aktaran kullanıcı için `Features/WorkingHours/IWorkingHoursProvider`'dan **bir
+  kez** okunur (örnek okuma `INF/Services/MeetingInviteMailer.cs:310-316`); okunamazsa CSV UTC yazar.
+- **(ikinci sürüm, §24.60)** Menü: Toplantılar manifesti tek giriş olur; Türler, Seriler ve Rapor sayfaları üst sayfasızdır (Ö6). **Önce ölçülür:**
+  var olan şirketlerin sayfa kayıtları yeniden kayıtta güncelleniyor mu, yetki anahtarları ve yardım bağları aynı kalıyor mu;
+  güncellenmiyorsa menü parçası durur ve bildirilir.
+- **Hesaplanan durum:** Planlandı ve `StartAt <= şimdi < EndAt` → "Sürüyor"; Planlandı ve `EndAt <= şimdi` →
+  "Tutanak bekliyor". Ekranda kural tek dosyadadır (`J/meeting-status.js`, yeni; takvim ve ayrıntı). Listenin süzgeci
+  ve satırı aynı kuralı sunucuda hesaplar (S53-3); iki taraf aynı örnek tablosuyla ölçülür. Saklanan `MeetingLifecycle` değişmez. Tutanağı hiç yazılmamış eski toplantılar da "Tutanak bekliyor" görünür (Ö5);
+  listenin açılış süzgecine girerler, bildirim gitmez.
+- **Hesaplanan durumdan etkilenmeyen okuyucular** saklanan durumu okumaya devam eder: iş takvimi
+  (`CalendarMeetingReader.cs:57`), Görev Merkezi davet kartı ve sayacı (`MeetingWorkItemProvider.cs:79`,
+  `GetMyWorkCalendarHandler.cs:170`), gözden geçirme kapısı (`ReviewMeetingGateReader.cs:105`), zaman önerileri
+  (`MeetingGatewayAdapter.cs:43`, `TimeSuggestionReader.cs:80`).
+
+**Files / areas.** **(İlk sürüm `J/types/`, `J/series/`, `J/Report/`, onların görünümleri ve metinleri, `MeetingManifestProvider.cs`,
+`MeetingReportQueryHandlers.cs` ve `MeetingReportExportSerializer.cs` dosyalarına yazmaz; ikinci sürüm, §24.60.)** `J/index.js`, `J/types/index.js`, `J/series/index.js`, `J/Report/index.js`, `J/form.js`, `J/calendar.js`,
+`J/task-from-meeting-dialog.js`, `J/meeting-status.js` (yeni), `J/meeting-date.js` (yeni; tek, dile göre yerel, saniyesiz tarih biçimi), `J/series/form.js`, `V/` altında ilgili sayfalar, `R/` resx dosyaları,
+`V/_Filter.cshtml`, `V/Index.cshtml`, `V/_DataTable.cshtml`,
+`PA/MeetingModels.cs`, `QH/MeetingQueryHandlers.cs` (liste satırının yanıt alanı [K21]; S53 P1'den sonra),
+`PA/SelfRegistration/MeetingManifestProvider.cs`, `QH/MeetingReportQueryHandlers.cs` (dışa aktarma işleyicisi),
+`PA/Services/MeetingReportExportSerializer.cs` ve testleri, `T/Meetings/MeetingVisibilityScopeHttpMongoTests.cs` (yeni, §24.55).
+Yalnız izinle: `WJ/diten-datatable.js` ve `JT/list-factory-state.test.js` (§24.42 izin 18);
+`renderActions` (§24.42 izin 21). Yeni ortak görünüm düğmesi (§24.42 izin 20).
+
+**Contract.** Bu dilimde yeni uç yok (sayfalı okuma S53'tedir). `MeetingListItemDto`'nun sonuna varsayılanlı bir alan: çağıranın kendi yanıtı [K21]. `CanManage`
+satırda zaten vardır. CSV'nin sütun adları aynı kalır, saat değeri şirket saatine döner. Liste görünümü var olan kişiselleştirme
+yoluyla, kullanıcıya özel saklanır (`WJ/personalization-client.js`); yeni uç yok.
+**Permissions.** Yeni anahtar yok. Yanıt, yanıt ucunun kuralıdır.
+**Tenant isolation.** Değişmez; yeni alan yalnız çağıranın görebildiği satırlarda döner; dışa aktarma ekrandakiyle aynı
+görünürlüğü kullanır.
+**L10n.** `statusInProgress`, `statusAwaitingMinutes`, `statusFilter`, `errorDueDateRequired`, `deleteAgendaConfirm`, yer tutucu metinleri,
+`ColumnVisibility`, `SaveView`, "Tarih" sütunu; satır düğmelerinin toplantı adını taşıyan erişilebilir adları, yanıt düğmeleri, kendi yanıtı, "Yanıtımı bekleyenler" ve okunamayan süzgeç günü
+metinleri (adları iş metninde). Kalkan anahtarlar: `Segment`, `SegmentUpcoming`, `SegmentPast` (rapor anahtarları kalır).
+
+**Acceptance criteria**
+- [ ] S38-1 — **(İlk sürümde yalnız Toplantılar listesi ve sütun menüsü; kalanı ikinci sürüm, §24.60)** (Dosya yarısı S53 P3'tedir, R4.) Dışa aktarılan dosyada boş ilk sütun ve İşlemler yoktur, Başlık vardır; sütun menüsü sütunları listeler; gizlenen
+      sütun dosyaya yazılmaz. Üç listede.
+- [ ] S38-2 — **(İlk sürümde yalnız Toplantılar; kalanı ikinci sürüm, §24.60)** [K34] İlk sıralama: Toplantılar başlangıca göre artan; Türler Ad artan; Seriler Ad artan.
+- [ ] S38-3 — (elle) Süzgeç, tarih seçici, Arapça görünüm ve Liste/Takvim düğmesi.
+- [ ] S38-4 — **(İlk sürümde yalnız Toplantılar listesi; kalanı ikinci sürüm, §24.60)** Türkçe ekranda "Search", "entries per page" ve "Column Visibility" yoktur. **Kalan:** "Copy to clipboard".
+- [ ] S38-5 — **(İlk sürümde yalnız 401 yarısı, Toplantılar listesinde; kalanı ikinci sürüm, §24.60)** 401'de oturum yenilenir; Türler ve Seriler'de küme kesilirse söylenir (Toplantılar'ın sayfalaması S53-1'dedir).
+- [ ] S38-6 — Boş zorunlu alan işaretlenir ve odak oraya gider; tarihsiz görevde istek gitmez ve alan adı söylenir.
+- [ ] S38-7 — **(İlk sürümde yalnız 390'daki ayrıntı ve "Ekle"; kalanı ikinci sürüm, §24.60)** (elle) 390'da ayrıntı ve 1440'ta rapor yana taşmaz; "Ekle" görünür kalır.
+- [ ] S38-8 — Gündem silme onaysız istek göndermez; düğmenin adı vardır.
+- [ ] S38-9 — **(S53 P3 ile, ikinci sürümden sonra; §24.60)** (R4) Rapor CSV'sinde saat şirket saatidir ve kişi adı yoktur; JSON dışa aktarma bugünküyle aynıdır.
+- [ ] S38-10 — **(ikinci sürüm, §24.60)** Menüde Toplantılar bir kez görünür; yetki anahtarları ve yardım bağları aynı kalır.
+- [ ] S38-11 — Sabit saatle: başlamadan bir saniye önce "Planlandı", başlangıç anında "Sürüyor", bitiş anında "Tutanak
+      bekliyor"; iptal ve tamamlanmış değişmez; liste, takvim, ayrıntı ve süzgeç aynı sonucu verir.
+- [ ] S38-12 — Durum süzgeci beş değeri ayırır ve öteki süzgeçlerle birlikte çalışır; Durum kutusu boşken (açılışta da) planlanan,
+      süren ve tutanak bekleyen görünür, tamamlanmış ve iptal edilmiş görünmez; "Hepsi" seçilince hepsi görünür, 401'den sonra
+      yinelenen istekte de `status` yoktur (R4).
+- [ ] S38-13 — Görünürlük kanıt testi (§24.55) yeşildir: aynı yetkili iki kullanıcıdan biri ötekinin toplantısını listede,
+      ayrıntıda ve raporda görmez.
+- [ ] S38-14 — Süzgeç uygulanınca süzgeç düğmesi ortak kalıptaki sayı rozetini taşır; açılışta ve "Sıfırla"dan sonra rozet
+      1'dir (açılıştaki Durum daraltması). "Hepsi" seçiliyken de 1'dir (Durum kutusu doludur); tür de seçilince 2 olur. Sütun gizlenince ve taşınınca sayı
+      değişmez.
+- [ ] S38-15 — Tarih süzgecinde seçilen ilk ve son gün dahildir. Gün sınırı, listedeki saatlerin gösterildiği saat dilimidir
+      (kullanıcının tarayıcısı): ilk gün 00:00 dahil, son günün ertesi günü 00:00 hariç. Bu satır tablonundur; rapor bu satırda
+      değildir. Saat dilimi sabit testte: son gün 23:59 görünür, ertesi gün 00:00 görünmez, ilk gün 00:00 görünür.
+- [ ] S38-16 — [K23] Takvimde de seçilen son gün dahildir; liste ile takvim aynı süzgeçte aynı toplantıları gösterir
+      (S53-5). Ayrımlar: Durum'un açılış değeri (S38-43) [K35] ve takvimin çizmediği iptal edilmiş
+      (`J/calendar.js:18, 36, 120`) ve kişinin reddettiği toplantı (`J/calendar.js:18, 124`). Takvimin görünümü değişmez.
+- [ ] S38-17 — [K21] Davetli, planlanmış ve bitmemiş toplantının satırında yanıtını görür ve "Kabul Et" ya da "Reddet" ile
+      yanıtlar; düzenleyene, davetli olmayana, iptal edilmiş ve tamamlanmış toplantıda ve **bitiş anında ve sonrasında** düğme
+      çizilmez, yanıt gitmez.
+- [ ] S38-18 — [K21] "Yanıtımı bekleyenler" süzgeci yalnız kendi yanıtı beklenen ve yanıtı hâlâ verilebilen toplantıları
+      gösterir; öteki süzgeçlerle birlikte çalışır, sıfırlanınca boşalır ve açık gelmez.
+- [ ] S38-20 — Toplantılar sayfasında "Toplantı Türleri" ve "Toplantı Serileri" düğmeleri yoktur; yetkili kullanıcı iki sayfayı
+      menüden açar.
+- [ ] S38-23 — [K21] (S53 P3 ile, R4) Dışa aktarılan dosyada durum ile kişinin yanıtı ayrı okunur, bitişik çıkmaz.
+- [ ] S38-24 — Toplantılar süzgecinde "Yaklaşan / geçmiş" (Dönem) alanı yoktur; adreste ya da kayıtlı görünümde kalan eski
+      dönem değeri yok sayılır: liste hata vermez, satır gizlemez, süzgeç rozeti onu saymaz ve "Görünümü Kaydet" bu yüzden
+      çıkmaz.
+- [ ] S38-25 — Süzgeçte olmayan bir gün başka güne çevrilmez; alan silinirken yazıyla söylenir ve süzgeç kapanmaz.
+- [ ] S38-26 — (elle) Telefonda satırın "Detaylar" penceresinden açılan işlem önce o pencereyi kapatır.
+- [ ] S38-27 — "Geri" bakılan görünüme, süzgece ve sayfaya döner.
+- [ ] S38-28 — [K21] Yanıt isteği yoldayken aynı satırda ikinci basış istek üretmez.
+- [ ] S38-29 — [K21] Yanıttan sonra satır ve süzgeç yenilenir; yanıtlanan toplantı "Yanıtımı
+      bekleyenler"den çıkar.
+- [ ] S38-30 — [K21] Satır düğmesinin erişilebilir adı toplantının başlığını taşır.
+- [ ] S38-31 — [K21] Yanıtlanmış satırda bitişe kadar öteki yanıt verilebilir.
+- [ ] S38-33 — Satır menüsünde "Düzenle" yalnız güncelleme izni olan düzenleyene, `manage-all` sahibine ya da platform
+      aktörüne (`CanManage`) çizilir; güncelleme izni olmayan düzenleyende, izni olup toplantıyı yönetmeyen kişide ve iptal
+      edilmiş ya da tamamlanmış toplantının satırında yoktur.
+- [ ] S38-34 — "Katılımcıyım" ve "Bağlı Görev" süzgeçleri boş, Evet, Hayır seçenekli tekli seçim kutusudur; Evet ve Hayır iki
+      kümeyi ayırır, sıfırlanınca boşalır; liste ve takvim aynı sonucu verir (S38-16'daki ayrımlarla: iptal edilen ve kişinin
+      reddettiği toplantı takvimde çizilmez, `J/calendar.js:18, 124`).
+- [ ] S38-35 — Tarih süzgeci kutuları `.diten-field` içinde takvim ikonu taşır. (elle) Yazı boyu, kalınlığı ve yüksekliği
+      öteki kutularla aynıdır.
+- [ ] S38-36 — [K36] "Bağlı Görev" ve "Katılımcıyım" sütunları açılışta gizlidir, sütun menüsünden açılır.
+- [ ] S38-37 — "Sıfırla" süzgeci, aramayı, sütunların görünürlüğünü ve yerini ve sırayı açılış hâline döndürür; kayıtlı görünüm
+      varken de kayıtlı görünüme dönmez.
+- [ ] S38-38 — Toplantılar listesinde açılışta "Görünümü Kaydet" görünmez; süzgeç, sütun, sıra ya da arama değişince çıkar,
+      kaydedince kaybolur; sayfa yeniden açılınca kayıtlı görünüm gelir. "Geri" ile dönünce bakılan durum gelir; kayıtlıdan
+      farklıysa düğme görünür.
+- [ ] S38-39 — **(ikinci sürüm, §24.60)** [K36] Türler ve Seriler listelerinde sütun, sıra ya da arama değişince "Görünümü Kaydet" çıkar, kaydedince kaybolur;
+      sayfa yeniden açılınca kayıtlı görünüm gelir.
+- [ ] S38-40 — Tablo tek "Tarih" sütunu gösterir: aynı günse gün, başlangıç ve bitiş saati; günler farklıysa iki tarih;
+      sıralama başlangıca göredir.
+- [ ] S38-41 — Tarih süzgeci iki kutudur; CSV ve Excel dosyasında Başlangıç ve Bitiş iki ayrı sütundur (S53 P3 ile, R4); Yazdır ve PDF'te
+      de iki sütundur; "Tarih" sütunu gizlenince dosyada da yoktur.
+- [ ] S38-42 — [K36] Düzenleyen sütunu baş harf dairesi ve adı gösterir; fotoğraf için istek gitmez.
+- [ ] S38-44 — Görünüm düğmesinde seçili görünüm ekran okuyucuya da bildirilir (`aria-pressed`); yalnız simge görünen genişlikte
+      her düğmenin erişilebilir adı vardır. (elle) 1440, 768 ve 375 pikselde ölçüler yukarıdaki gibidir, yana taşma yoktur.
+- [ ] S38-45 — Satır menüsünde kırmızı satır (Reddet) en alttadır. İzin 21 gelirse üstünde çizgi
+      vardır, menüde yalnız kırmızı satır varsa yoktur; izin gelmezse çizgi yarısı ve sabotajı düşer.
+- [ ] S38-43 — [K35] Açılışta takvim geçmiş günlerin tamamlanmış toplantılarını da gösterir; kullanıcı Durum'u değiştirince
+      takvim listeyle aynı süzer (S38-16'daki ayrımlarla: iptal edilen ve kişinin reddettiği toplantı takvimde çizilmez,
+      `J/calendar.js:18, 124`).
+
+**Failure paths.** Saat dilimi okunamazsa CSV UTC yazar ve sütun değeri bunu belli eder. Liste okunamazsa bugünkü
+panel çıkar.
+
+**Tests.** JS liste, form ve durum testleri; manifest, CSV ve görünürlük HTTP testleri. Sabotaj: (a) `exportColumns`'a İşlemler eklenir → S38-1
+kırmızı; (b) `colvisColumns`'tan Başlık çıkarılır → S38-1 (liste hiç verilmezse ortak kod `exportColumns`'a düşer ve menü aynı kalır); (c) her listenin (ilk sürümde yalnız Toplantılar'ın) sıralama seçeneği ayrı ayrı kaldırılır → S38-2; (d) `ColumnVisibility` metni
+verilmez → S38-4; (e) **(ikinci sürüm, §24.60)** kesilme uyarısı kaldırılır → S38-5; (e2) Toplantılar listesinde 401'de oturum yenileme kaldırılır → S38-5; (f) zorunlu alan işaretlemesi kaldırılır → S38-6;
+(g) tarih denetimi kaldırılır → S38-6; (h) onay adımı atlanır → S38-8; (i) (S53 P3 ile) şirket saati dönüşümü kaldırılır → S38-9;
+(j) **(ikinci sürüm, §24.60)** manifestteki üst sayfa geri konur → S38-10; (k) sınır `<=` yerine `<` yapılır → S38-11; (l) süzgeç kendi durum kuralını
+kullanır → S38-11; (m) Durum isteğe yazılmaz → S38-12; (n) (S53 P3 ile) saat dönüşümü satır nesnesine uygulanır
+(JSON da değişir) → S38-9; (o) `CanView`'deki düzenleyen ya da katılımcı koşulu kaldırılıp herkese açılır → S38-13;
+(p) rozet güncellemesi kaldırılır → S38-14; (r) saat dilimi isteğe yazılmaz → S38-15 (sınırın hesabı S53-14'tedir); (u) takvim kendi tarih
+kuralını kullanır → S38-16; (v) düğme davetli olmayan satıra çizilir → S38-17; (w) "Yanıtımı bekleyenler"
+isteğe yazılmaz → S38-18; (z) iki
+düğme geri konur → S38-20; (bb) yanıt durum sütunuyla birleştirilir → S38-23; (cc) dönem
+alanı geri konur → S38-24; (dd) olmayan gün sonraki güne çevrilir → S38-25; (ee) "Geri" süzgeci
+sıfırlar → S38-27;
+(ff) bitiş koşulu bitiş anını da açık sayar → S38-17; (gg) süzgeç bitmiş toplantıyı da alır → S38-18; (hh) istek sürerken
+düğme açık kalır → S38-28; (ii) yanıttan sonra liste yenilenmez → S38-29; (jj) düğme adı sabit yazılır → S38-30; (kk)
+yanıtlanmış satırda düğmeler gizlenir → S38-31; (mm)
+"Düzenle" `canManage` koşulu olmadan çizilir → S38-33; (nn) "Hayır" seçimi boş sayılır → S38-34; (oo) tarih kutusundan ikon
+kaldırılır → S38-35; (pp) "Bağlı Görev" ya da "Katılımcıyım" sütunu açık başlatılır → S38-36; (qq) açılış süzgeci verilmez →
+S38-12; (rr) rozet açılışta gizlenir → S38-14; (ss) "Sıfırla" süzgeci boşaltır ya da kayıtlı görünüme döner → S38-37; (tt)
+`savedView` verilmez → S38-38; (uu) "değişti mi" karşılaştırması boş süzgece göre yapılır → S38-38; (vv) **(ikinci sürüm, §24.60)** Türler ya da Seriler
+`savedView`'siz kurulur → S38-39; (ww) farklı günlü toplantıda bitiş günü yazılmaz → S38-40; (xx) dosyaya tek "Tarih" sütunu
+yazılır → S38-41; (yy) dairenin yerine yalnız ad yazılır → S38-42; (zz) takvim Durum'un açılış değerini uygular → S38-43; (aaa) Yazdır ve
+PDF'te Bitiş yazılmaz → S38-41; (bbb) "Geri"de kayıtlı görünüm bakılan duruma üstün gelir → S38-38; (ccc) baş harf
+yerine fotoğraf istenir → S38-42; (ddd) "Sıfırla" aramayı geri almaz → S38-37; (eee) "Sıfırla" sütunların yerini geri almaz →
+S38-37; (fff) "Sıfırla" sırayı geri almaz → S38-37; (ggg) takvim "Hayır" seçimini uygulamaz → S38-34; (hhh) iptal edilmiş ya
+da tamamlanmış satırda "Düzenle" çizilir → S38-33; (iii) `createList`
+süzgeç alanlarında `segment` bırakılır (kayıtlı eski değer uygulanır) → S38-24; (jjj) simge düğmesinin adı ya da `aria-pressed` kaldırılır → S38-44;
+(kkk) "Reddet" ortaya alınır ya da tek kırmızı satırın üstüne çizgi konur → S38-45.
+
+**Existing tests that break** (okundu, koşulmadı): `createCrudTable` taklidiyle kurulu `meetings-att-fix1`, `meetings-att-fix2`,
+`meetings-response-bar`, `meetings-calendar-view`, `meeting-report-screen` JS testleri uyarlanır; `T/Meetings/MeetingManifestProviderTests.cs` beklentisi değişir. CSV değer
+testlerine etkisi ölçülmedi.
+
+**Teslim ölçütü:** TÖ ve KÖ. Referans: GoldenReferenceCompact liste ve oluşturma sayfaları.
+**Depends on:** S32; S52; Toplantılar listesi için S53 P1; açılış süzgeci için ortak dosya izni gerekmez (R4, §24.58). **Evidence:** E4. **Estimate:** **17,5–28 saat** (orta 22,8); dosya işi düşüldü, liste ve takvimin sunucu moduna geçişi eklendi, çıkarılan [K12] ve [K22] sayılmadı.
+Önceki dağılım (18,25–29) yalnız kaynağı gösterir: üç iş metni (saat kaydı
+§12) 14,75–22,75: P1 listeler, süzgeç ve durum 6,75–11; P2 form, ayrıntı, rapor ve menü 3,25–4,75; P3 tablodan yanıt ve
+"Yanıtımı bekleyenler" [K21] 3,5–5. Liste ekleri 3,5–6,25 (kaba, bu ekin tahmini): S38-33–S38-36 0,75–1,25; açılış görünümü,
+takvim ayrımı ve ortak seçenek 1–1,75; tek "Tarih" sütunu ve iki dosya sütunu 0,75–1,5; Görünümü Kaydet (üç liste) 0,75–1,25;
+baş harf dairesi ve kapalı sütun 0,25–0,5. Ekler P1'in konusudur; P1'in metni yenilenir ve yeniden incelenir.
+Üç metin aynı dalda, sıra
+P1 → P2 → P3; her biri ayrı denetlenir ve ayrı commit'lenir.
+
+**Known limits.** Artan sırada, tutanağı yazılmamış eski toplantılar listenin başına gelir [K34]. Raporun gün sınırı ve dosya adındaki gün bu dilimde değişmez (`J/Report/index.js:65-68`; "Sonra" 14).
+Süzgecin saat dilimi tarayıcınınkidir; şirket saat dilimiyle farkı bu dilimin konusu değildir. Tutanak ekranındaki tarih
+biçimi S36 ve S37'nindir, bu dilimde değişmez. Takvimin tasarımı dışarıdadır; takvimin dil ve hafta başlangıcı ayarı üründe
+**ölçülmedi** (denetim 14). Elle yazılan bozuk tarih, Excel dosyası ve okuma yetkisi hiç olmayan hesap sonraki denemeye kalır.
+
+**B1'in sırası.** Yukarıdaki [K21] çakışma sorusu ve S48 göndermeleri kalan Ek B'dedir. Bu dilimde `J/form.js` satırlarının
+Oluştur ve Düzenle yarısı S52'den sonra `J/meeting-form.js`'tedir.
+
+### 24.49 S53 — Server-paged meeting list
+
+**Status: draft / not approved.** [K18]: sahip evet dedi (28 Aralık); paket onayı değildir. P3 (yetkili aktarma) sonraki sürümdedir; P2 §24.59'dadır.
+
+**What the user gets.** Toplantı sayısı arttıkça liste yavaşlamaz: ekrana yalnız bakılan sayfa gelir. Arama, süzgeç, sıralama ve
+sayılar bütün görülebilir toplantılara bakar. Excel ve CSV dosyası süzülen bütün satırları taşır.
+
+**R4:** aşağıda "P2" denen yetkili dosya aktarımı **P3** oldu ve sonraki sürümdedir; yeni P2, aktarmanın kapatılmasıdır (§24.59).
+
+**İki iş metni.** **P1** sayfalı liste (mutlaka). **P2** Excel ve CSV'nin sunucudan gelmesi (P1'den sonra). 31 Aralık'taki gerçek
+sürelerle pay yetmezse ilk kesilecek iş P2'dir. P2 gelene kadar ya da kesilirse
+Toplantılar listesinde Yazdır, CSV, Excel, PDF ve Kopyala düğmelerinin **beşi de çizilmez** (`toolbar.exportPermitted: false`,
+`WJ/dt-defaults.js:1399-1421`): sunucu modunda beşi de yalnız ekrandaki sayfayı "liste" diye yazar. Bu, liste kuralından sapmadır;
+beşini sayan süreli yazılı istisna ister ve sahibe böyle söylenir. **Bu yalnız P2 gecikirse ya da kesilirse olur:** P1 ile P2 aynı yayında
+çıkarsa beş düğme hiç kaybolmaz; hedef budur. Kullanıcı yalnız Kopyala'da fark görür: bugün bütün satırları alır, artık ekrandaki sayfayı.
+
+**Behaviour.**
+- Liste `createList({ dataMode: 'server' })` ile kurulur (`frontend-datatable-template.md`, "Sunucu modu sözleşmesi"): istek
+  `start`, `length`, `search`, `orderBy`, `orderDir`, `draw` ve uygulanmış süzgeçler; cevap `items`, `total`, `filteredTotal`.
+- **Bugün** (okundu, `256547923`): işleyici her istekte kiracının bütün toplantılarını, katılımcılarını ve kayıt bağlarını okur
+  (`QH/MeetingQueryHandlers.cs`, `GetMeetingListHandler`); ekran bütün sayfaları sırayla ister (`J/index.js`, `listAll`).
+- **Sonra:** görünürlük, süzgeç, sıra ve sayfa veritabanı sorgusundadır; sayfalı istekte bağ ve kişi adı yalnız gelen
+  sayfanın satırları için, katılımcı satırı ise yalnız **çağıranın kendisi** için okunur. İki ayrım: "Bağlı Görev" süzgeci doluyken eşleşme veritabanında yapılır; tür listesi kısadır, bütünü
+  okunur (arama ve sıralama ister). Katılımcı olunan toplantılar kişinin kendi katılımcı satırlarından bulunur.
+- **Sayılar yalnız görülebilir kümeyi sayar.** Kural metnindeki "kiracının tüm listesi" burada "çağıranın görebildiği toplantılar"
+  diye okunur. "Kim görür" kuralı değişmez; tek yerde kalır ve sorgu ile tek kayıt okuması aynı sonucu verir.
+- **Süzgeçler sunucudadır:** Durum (beş değer), tür ve düzenleyen (çoklu), tarih aralığı, "Katılımcıyım" ve "Bağlı Görev" (Evet,
+  Hayır), "Yanıtımı bekleyenler" [K21]. Durum sunucu saatine göre hesaplanır; satır hesaplanmış durumu taşır, liste onu yazar,
+  böylece süzgeç ile satır ayrışmaz. Kural S38-11'deki kuraldır.
+- **Gün sınırı** tarayıcının saat dilimidir (S38-15). Ortak kurulum süzgeç kutusunun değerini olduğu gibi gönderir
+  (`WJ/diten-datatable.js:794-804`), bu yüzden ekran günü ve saat diliminin adını yollar, sınırı sunucu hesaplar: ilk gün 00:00 dahil, son
+  günün ertesi günü 00:00 hariç. Saat dilimi liste ve dışa aktarma adresinde sabit parametredir (iş metninde denenir). Tanınmayan
+  saat dilimi 400 alır.
+- **Düzenleyen süzgecinin seçenekleri** sunucudan gelir: yalnız çağıranın görebildiği toplantıların düzenleyenleri. Bugün yüklü
+  satırlardan toplanıyor (`J/index.js:112-123`); sayfalı listede bu eksik kalırdı.
+- **"Devamı olduğu" toplantının adı** yalnız çağıran o toplantıyı görebiliyorsa satıra yazılır; bugünkü kural korunur (kimlik satırda kalır, ad boş döner).
+- **Arama** toplantı adına ve tür adına bakar, düz metindir, büyük küçük harf ayırmaz; aramada i, ı, İ ve I aynı harf sayılır
+  ("iş", "İŞ"i; "it", "IT"yi bulur). **Düzenleyen adına bakmaz** (ad başka
+  serviste durur); düzenleyen süzgeçten seçilir.
+- **Sıralama:** toplantı adı, başlangıç, tür adı ve durum; eşitlikte `Id`. Düzenleyen, "Bağlı Görev" ve "Katılımcıyım" sütunları
+  sıralanmaz.
+- **Takvim** aynı süzgeçleri aynı sunucu kuralıyla, görünen tarih aralığı için ister; tarayıcıdaki `matchesFilters` kalkar. Kullanıcının tarih süzgeci
+  ile görünen aralığın **kesişimi** istenir. Aralık
+  kesilirse bugünkü gibi söylenir. Açılış Durum süzgecini takvim uygulamaz [K35].
+- Sayfa başına satır sayısı ortak ayardan gelir; bu dilim kendi sayısını yazmaz.
+- **P2:** dışa aktarma listenin kendi sorgusudur (aynı süzgeç, arama, sıra ve görünürlük). Görünen sütunlar yazılır; "Tarih" görünürse
+  dosyada Başlangıç ve Bitiş iki sütundur (S38-41) ve saatler istekle gelen saat dilimiyle, ekrandaki gibi yazılır. Durum ile kişinin yanıtı ayrı sütundur (S38-23). 50.000 satırdan fazlası kesilmez, reddedilir.
+
+**Files / areas.** P1 yalnız sunucu, web vekili ve istemci çağrısıdır; listeyi ve takvimi sunucu moduna geçirmek S38'dedir (S53-1'in "ikinci sayfa ikinci istek" yarısı, S53-5, S53-9'un ekran yarısı ve sabotaj (h), (l) S38 ile; S53-12 ve sabotaj (r) S53 P2 ile kapanır). P1: `QH/MeetingQueryHandlers.cs`, `PA/MeetingModels.cs`, `PA/Queries/MeetingQueries.cs`, toplantı ve katılımcı depoları
+(`IMeetingRepositories.cs`, `MeetingRepositories.cs`), Platform'un ve web'in `MeetingsController.cs` dosyaları,
+`J/api.js` ve testleri. P2: dışa aktarma uçları (Platform ve web vekili), sütun listesi, yedi dilde sütun adları ve testleri. Ortak kod
+`Diten.BuildingBlocks.ListExport` değişmez.
+
+**Contract.** Sayfalı istek yeni bir okuma biçimidir; adresi iş metninde kesinleşir. Bugünkü `page`/`pageSize` biçimi kalır: Oluştur'un
+"Devamı olduğu toplantı" kutusu onu okur (`titlesOnly`). Sayfalı istek saat diliminin adını da taşır. Düzenleyen
+seçenekleri ayrı bir okuma ucudur (web vekiliyle); yalnız kimlik ve ad döner. P2: `GET {liste}/export?format=csv|xlsx&columns=…`.
+**Permissions.** Yeni anahtar yok; sayfalı liste ve düzenleyen seçenekleri listenin okuma anahtarını ister. **R4:** dosyaya aktarma okuma
+anahtarıyla açılmaz; `platform.meetings.export` ister ve her aktarma denetim kaydına yazılır (§24.59, S53 P3).
+**Tenant isolation.** Her sorgu ve her sayı `TenantId` ile sınırlıdır.
+**L10n.** P1: yeni metin beklenmez. P2: sütun adları ekrandakiyle aynı sözcüklerdir (yedi dil).
+
+**Acceptance criteria**
+- [ ] S53-1 — Liste bir istekte yalnız istenen sayfayı alır; ikinci sayfa ikinci istektir; aynı anda başlayan toplantılar sayfalar
+      arasında yinelenmez ve kaybolmaz.
+- [ ] S53-2 — Çağıranın göremediği toplantının varlığı hiçbir yanıttan anlaşılmaz: `items`, `total`, `filteredTotal`, arama, süzgeç,
+      düzenleyen seçenekleri, kaynak toplantının adı, dışa aktarma ve hata yanıtları, o toplantı hiç yokken verilenle aynıdır. Tek ayrım bugünkü
+      gibidir: devam toplantısının satırı kaynağın kimliğini taşır, adını taşımaz. `read-all` sahibi hepsini görür.
+- [ ] S53-3 — Sabit saatle beş durum süzgeci S38-11'in sınırlarını verir; satırın durumu süzgeçle aynıdır.
+- [ ] S53-4 — Arama ad ve türde bulur, büyük küçük harf ayırmaz ("iş" → "İŞ", "it" → "IT"); `.*` gibi yazı düz metin sayılır.
+- [ ] S53-5 — Liste ve takvim aynı süzgeçte aynı toplantıları verir (S38-16'daki ayrımlarla).
+- [ ] S53-6 — Tanınmayan sıra alanı, sıra yönü ya da 1–500 dışındaki `length` 400 alır.
+- [ ] S53-7 — Başka kiracının toplantısı ne satırda ne sayıda vardır.
+- [ ] S53-8 — Sayfalı liste ve takvim isteğinde kişi adı yalnız gelen satırların düzenleyenleri için okunur; bağ da yalnız gelen satırların
+      kimlikleriyle okunur ("Bağlı Görev" süzgeci doluyken eşleşme veritabanında yapılır, yalnız bağ okuması genişler). Süzgeç ne olursa olsun
+      katılımcı olarak yalnız çağıranın **kendi**, silinmemiş satırları okunur; başka kişinin katılımcı satırı bu isteklerde, düzenleyen
+      seçeneklerinde ve dışa aktarmada okunmaz. Dışa aktarmada bağ ve ad, süzülen satırlar için okunur. Sayfa doluyken çağıranın katılmadığı
+      toplantılar artınca okunan bağ, ad ve katılımcı kaydı artmaz; kendi satırları katıldığı toplantı sayısıyla büyür (bilinen sınır).
+      Toplantıdan çıkarılan kişi, düzenleyen ya da `read-all` sahibi değilse o toplantıyı listede, sayıda ve dosyada görmez. Eski
+      `page`/`pageSize` biçimi bu satırın dışındadır.
+- [ ] S53-13 — Düzenleyen süzgeci yalnız çağıranın görebildiği toplantıların düzenleyenlerini verir.
+- [ ] S53-14 — S38-15'in gün örnekleri (23:59 dahil, 00:00 hariç, yaz saati geçişi) sunucuda tutar; tanınmayan saat dilimi 400 alır.
+- [ ] S53-9 — [K21] "Yanıtımı bekleyenler", "Katılımcıyım" ve "Bağlı Görev"in Evet ve Hayır değerleri sunucuda ayırır.
+- [ ] S53-10 — (P3, R4) Dosyada süzülen bütün satırlar, görünen sütunlar ve ekranın sırası vardır; "Tarih" iki sütundur; saatler ekrandakiyle aynıdır.
+- [ ] S53-11 — (P3, R4) Tanınmayan sütun 400, 50.000'den fazla satır 413 alır; formül gibi başlayan hücre etkisiz yazılır.
+- [ ] S53-12 — **(Üç liste de S53 P2 ile kapanır; ölçümü R-5'tir, §24.59)** S53 P3 ve `platform.meetings.export` yokken Toplantılar, Türler ve Seriler listelerinde Yazdır, CSV, Excel, PDF ve Kopyala düğmesi yoktur (R4); süzgeç ve Görünümü Kaydet durur.
+
+**Tests.** Gerçek Mongo'lu HTTP testleri ve JS testleri. Sabotaj: (a) sayfa sınırı kaldırılır → S53-1; (b) sıranın sonundaki `Id` kaldırılır
+→ S53-1 (test kayıtları `Id` sırasının tersine ekler ve tam sırayı karşılaştırır); (c) `total` görünürlük koşulu olmadan sayılır → S53-2; (d) `filteredTotal` aynı biçimde → S53-2; (e) dışa aktarma görünürlük
+koşulu olmadan okur → S53-2; (f) bitiş anı "Sürüyor" sayılır → S53-3; (g) arama kalıp olarak yorumlanır → S53-4; (h) takvim Durum'u göndermez →
+S53-5; (i) sıra alanı denetimi kaldırılır → S53-6; (j) `TenantId` koşulu kaldırılır → S53-7; (k) bağlar bütün toplantılar için okunur →
+S53-8; (l) "Hayır" gönderilmez → S53-9; (m) dosya yalnız sayfayı yazar → S53-10; (n) sütun denetimi kaldırılır → S53-11; (o) üst sınır
+denetimi kaldırılır → S53-11; (p) etkisizleştirme atlanır → S53-11; (r) beş düğmeden biri açık bırakılır → S53-12; (s) düzenleyen
+seçenekleri görünürlük koşulu olmadan okunur → S53-13; (t) kaynak toplantının adı görünürlüğe bakılmadan yazılır → S53-2; (u) sınır UTC
+gece yarısından ya da 24 saat eklenerek hesaplanır → S53-14; (v) `orderDir` ya da `length` denetimi kaldırılır → S53-6; (w) "Yanıtımı
+bekleyenler" bitmiş toplantıyı da alır → S53-9; (x) arama görünürlük koşulu olmadan sayar → S53-2; (y) `read-all` yok sayılır → S53-2;
+(z) kişi adı bütün toplantılar için okunur → S53-8; (aa) Türkçe harf eşleşmesi kaldırılır → S53-4;
+(bb) takvim kullanıcının tarih süzgecini göndermez → S53-5; (cc) tanınmayan saat dilimi UTC sayılır → S53-14; (dd) dosya saati UTC yazar →
+S53-10; (ee) çağıranın kendi satırları yerine bütün katılımcılar okunur; (ff) sayfadaki toplantıların bütün katılımcıları okunur; (gg) silinmiş
+katılımcı satırı da sayılır → S53-8. Test, veritabanından dönen katılımcı satırlarının kişisine bakar: çağırandan başka kişi varsa kırmızıdır;
+yalnız cevaba ya da sayıya bakmak yetmez.
+
+**Existing tests that break** (okundu, koşulmadı): `MeetingQueryHandlerTests.cs` (bellekteki depo taklitleri), `meetings-calendar-view`,
+`meetings-att-fix1` ve `meetings-att-fix2` uyarlanır; görünürlük ve sayfalama beklentileri gevşetilmez.
+
+**Teslim ölçütü:** TÖ (liste ve takvim, S38 ile birlikte) ve KÖ. **Depends on:** S33 P1'in ucu. **Evidence:** E5 (gerçek Mongo).
+**Estimate:** P1 8–13,5 saat (orta 10,75; düzenleyen seçenekleri içinde); P2 2,5–4 saat (orta 3,2).
+
+**Known limits.** "Devamı olduğu toplantı" kutusu bugünkü gibi bütün başlıkları ister ve eski okuma yolunu kullanır; toplantı
+çoğalınca o kutu yavaşlar. Bugün kaç toplantıda yavaşladığı ölçülmedi. "Bağlı Görev" süzgeci doluyken okuma daha pahalıdır. P2'den sonra Kopyala yalnız ekrandaki sayfayı alır. Sayılar istekler arasında değişebilir.
+
+### 24.50 S39 — Form order and duration
+
+**Status: draft / not approved.** [K2][K3] (ekran taslağı).
+
+**What the user gets.** Formu "ne, ne zaman, kim, nerede" diye doldurur; süreyi seçer, bitişi görür.
+
+**Behaviour.**
+- Yerleşim (`row g-4`): sol sütun `col-12 col-lg-8` **Ne, Ne zaman, Gündem, Hazırlık görevleri, Açıklama**; sağ sütun
+  `col-12 col-lg-4` **Kim, Nerede, Daha fazla**. Telefonda sıra DOM sırasıdır (Kim ve Nerede, Açıklama'dan sonra). Gündem kartı
+  S25 ile, Hazırlık görevleri kartı S26 ile görünür; boş bölüm konmaz. Kart açıklamaları ve sınıflar §24.6 R3 kuralı 9'dadır (yorum 26, 27).
+- **Kart açıklamaları** (sahip, 27 Aralık akşamı: «Ne zaman, kime de ve nerede de bir description ekleyelim. Açıklamaya
+  description eklenebiliyorsa ekle.»; gezi kaydı "Gezi baştan: 2. sayfa, Oluştur", taslak `d29b443a7`). Başlık `mb-1`, altında
+  `card-section-desc mb-4` (`.antigravity/rules/frontend-form-template.md:120-122`; sınıf `backbone-custom.css:3618`'de var).
+  Hangi kartta açıklama olacağı sahibin sözüdür; metinler taslaktandır; yedi dil:
+
+  | Kart | Açıklama | Kaynak |
+  |---|---|---|
+  | Ne zaman | "Toplantının günü, saati ve süresi." | sahibin sözü |
+  | Kim | "Toplantıya davet edilecek kişiler." | sahibin sözü |
+  | Nerede | "Toplantının yeri ve çevrim içi bağlantısı." | sahibin sözü |
+  | Açıklama | "Katılımcıların toplantıdan önce bilmesi gerekenler." | sahibin sözü |
+  | Ne | "Toplantının adı ve türü." | sahip evet dedi (28 Aralık) [K37a] |
+
+  "Daha fazla" açıklamasızdır (sahibin sözü). Gündem ve Hazırlık görevleri kartları açıklamalarını kendi dilimleriyle (S25,
+  S26) getirir. Açıklama kutusunun örnek yazısı "Örneğin: Gelmeden önce okunacak belgeler" olur (sahip evet dedi, 28 Aralık [K37a]).
+  "Nerede" metni S44 olmadan da doğrudur: bugünkü "Yer" alanı görüntülü görüşme bağlantısı da alır (`LocationPlaceholder`).
+  - **`V/_Form.cshtml`:** saat kaydı §14'teki dokunmama kararı yalnız **sayfa başlığı bloğu** içindir (netleştirme: saat kaydı
+    §17): dosyanın başındaki başlık, yol izi, Vazgeç ve Kaydet. Formun kartlarını S39 ve sonraki form dilimleri değiştirir;
+    kart açıklamaları o bloğa dokunmaz. **Çakışma yok.**
+- Süre: 15, 30, 45, 60, 90, 120 dakika ve "Bitişi ben seçeyim". Seçenek bitiş saatini içinde yazar ("1 saat · bitiş 11:00";
+  yorum 13). Bitiş başlangıç + süreyle dolar; elle seçilen bitiş başlangıç değişince **korunur**; aynı günde bitiş ≤ başlangıçsa
+  alanın altında hata durur ve istek gitmez.
+- "Bitişi ben seçeyim" seçilince Gün, Başlangıç, Süre, Bitiş **tek sırada** durur; süre kendiliğinden hesaplanır
+  ("2 saat 15 dk"). Telefonda ikişerli (yorum 14).
+- **"Başka gün bitiyor"** anahtarı (`form-check form-switch`) alanların altındadır. Açıkken Süre yerine **Bitiş günü** ve
+  **Bitiş** gelir; dört alan tek sıradadır (yorum 15, 21). Birden çok güne yayılan kayıtlı toplantı düzenlemede anahtar açık gelir.
+- **Çok gün uyarısı:** yalnız bitiş günü anahtarla **elle** seçilmiş ve toplantı **16 saatten uzunsa** (Zaman Çizelgesi ile aynı
+  sınır) küçük uyarı: "Toplantı birden çok güne yayılıyor. Her günün saati ayrıysa her gün için ayrı toplantı açın." Kaydetmeyi
+  engellemez. Gece yarısını aşan kısa toplantıda uyarı yerine bitişin yanında "(ertesi gün)" yazar.
+- Saat: 15 dakikalık listeden seçilir, 14:10 gibi bir saat yazılabilir; arama kutusunda ipucu vardır, yazılan saat sırasına
+  girer. Gün ortak tarih seçicisiyle (`DitenDateField`) seçilir ve elle de yazılabilir.
+- Tür, süre ve devam listeleri ürünün select2 bileşenidir (yorum 1, 3); açılan liste alandan geniş ve kesik değildir (yorum 2);
+  sekizden az seçenekli listede arama kutusu yoktur. Bütün süre seçenekleri kaydırmadan görünür (ortak sınıf ister, §24.42).
+- **Kişi kutusu:** ortak `diten-people-search.js` ile kurulur (açılış listesiyle [K6a] `options` yerine `transport`;
+  aşağıda). İki harften sonraki aramanın kapsamı ve satırın dört alanı **değişmez**. Aramanın şirketler arası kapsamı ve satırda şirket adı bu
+  parçada yoktur; ayrı karardır (kalan Ek B, [K6]).
+- **Açılış listesi** [K6a] ("mutlaka", sahip 27 Aralık 2026): kutu, yazmadan, çağıranın **kendi şirketinden** en çok 20 kişiyi
+  "Şirketinizdekiler" başlığıyla gösterir; kaydırınca devam etmez. **Bugün iki harfle görülenden fazla kişi ya da alan
+  göstermez.** Yalnız **boş** istek istisnadır ve yalnız Toplantılar'ın kişi ucundadır; bir harflik istek eskisi gibi
+  reddedilir (400 `PEOPLE_SEARCH_TOO_SHORT`); Görevler'in araması değişmez (`API/Controllers/MeetingsController.cs:255-262`;
+  `TF/DecisionMakerLookup.cs:30, 132-134`).
+  - **Sunucu yolu:** `GetMeetingAttendeeLookupHandler` (`QH/MeetingQueryHandlers.cs:328-338`) boş istekte (`ids` yok;
+    `search` boş, boşluk ya da hiç yok) Görevler'in kişi sorgusunu `GetTaskAssignmentPersonLookupQuery` (`Purpose: Decision`)
+    çağırır, `AssignablePersonDto.LegalEntityId` ile çağıranın şirketine süzer, ada göre en çok 20 satır alır ve bugünkü dört
+    alana indirir. Öteki istekler Görevler'in işleyicisine gitmeyi sürdürür. **MOD-0024 dosyası değişmez.**
+  - **Kodda okundu:** iki harfli arama da aynı sorgudan okur (`TF/DecisionMakerLookup.cs:151`); sorgu, çağıranın
+    kiracısındaki etkin pozisyon atamalarını kişi başına bir satırla döner. Şirkete süzülen 20 satır bunun alt kümesidir;
+    kişi arama sınırı genişlemez.
+  - **Çağıranın şirketi:** aynı cevapta çağıranın kendi satırının (`ICurrentUserContext.UserId`) `LegalEntityId` değeri,
+    yani asıl atamasının bağlı olduğu birimin şirketidir
+    (`TF/Handlers/QueryHandlers/GetTaskAssignmentPersonLookupHandler.cs:112, 158`). Çağıranın satırı (pozisyonu) ya da
+    şirketi yoksa **liste boştur**; hata değildir.
+  - **Rehber ve önbellek:** adlar Görevler'in aramasındaki kuralla çözülür (`BoundedDisplayNames`) ve aynı dizin önbelleği
+    kullanılır (`TF/DecisionMakerDirectoryCache.cs`: kiracıya anahtarlı, 60 saniye; "rehbere ulaşılamadı" bilgisi 10 saniye;
+    yalnız adları eksiksiz çözülen liste saklanır). Adlar eksik çözülmüş ve hiç kimse adlandırılamamışsa 503
+    `PEOPLE_DIRECTORY_UNAVAILABLE` döner ve kutu arama hatasını söyler. Görevler'in işleyicisi değişmediği için bu adımlar
+    Toplantılar'ın işleyicisinde ayrıca yazılır; iki yolun aynı davrandığı testle gösterilir.
+  - **Ekran:** ortak `DitenPeopleSearch.options` iki harften kısa aramayı göndermez
+    (`WJ/shared/diten-people-search.js:75, 88, 91`). Aynı dosya `transport`'u ayrıca dışa verir ve onda uzunluk koşulu yoktur
+    (`:47-73, 115`). Bu yüzden sayfa kendi select2 ayarını `J/meeting-form.js`'te verir: asgari uzunluk 0; boş yazıda açılış listesi
+    ve başlığı; bir harfte istek gitmez ve "en az iki harf" yazar; iki harften sonra arama. Ortak dosya **değişmez**. Bu yol
+    yetmezse ortak dosyaya, varsayılanı aynı kalan bir seçenek için dosya izni **ayrıca sorulur** (§24.42 izin 17).
+  - İkinci onaylayanın sözü, 26 Aralık 2026 (CT · 4Modul'ün aktardığı biçimiyle): «Kişi arama: evet. … açılışta kendi şirketi
+    en çok 20 satır» (gezi kaydı, "Ek B incelemesinin istediği kaynak satırları", `2bbd4c2a7`).
+  - "Yalnız Toplantılar ucu" ve "bugünkü dört alan" **bizim daraltmamızdır**, ikinci onaylayanın sözü değildir. Başka uca ya da
+    alana genişlerse ikinci onaylayana yeniden sorulur.
+  - `.antigravity` kural metni sahibin ayrı iznini ister (§24.42 izin 14); **o izin gelmeden [K6a]'nın kodu başlamaz.**
+- "Devamı olduğu toplantı" "Daha fazla" bölümündedir (açılıp kapanması süre kalırsa [K4]; o gelene kadar bölüm açık durur) ve
+  yalnız oluşturmadadır; satır **ad ve tarih** yazar, yalnız
+  görülebilen toplantılar listelenir (yorum 8). Temizleme çarpısı yerine "Devam toplantısı değil" seçeneği vardır. "Daha fazla"
+  oku açılınca döner (`.task-collapse-chevron`). Düzenlemede yalnız bu bölüm gizlenir (`createOnlySection`; satırı S52'den sonra yeniden ölçülür).
+- **Düzenlemede "Kim" kutusu kilitlidir:** kişilerin adları okunur, kişi araması yapılmaz. Altındaki yazı toplantının ayrıntı
+  sayfasına giden bir bağlantıdır; kaydedilmemiş değişiklik varsa gitmeden önce ortak onay penceresi sorar, yoksa sormaz.
+  Kilidin açılması kalan Ek B'dedir (S41 P2); o yapılmazsa bu hâl kalır.
+- **Davet sayısı yazısı yoktur** (yorum 10): ne formun üstünde ne Kaydet'in yanında, oluşturmada da düzenlemede de.
+- **Zorunlu sayacı** ortak sayaçtır (`WJ/custom/required-fields-tracker.js`, `_LayoutTenantShell` yüklüyor): ad, tür, gün,
+  başlangıç ve süre sayılır (5); "Bitişi ben seçeyim" seçilince Bitiş de sayılır (6); "Başka gün bitiyor" açıkken Süre yerine
+  Bitiş günü ve Bitiş sayılır (6). "Nerede", yer ve bağlantı zorunlu değildir ve sayılmaz (yorum 7).
+- Boş ya da hatalı alanda üstte özet, alanın altında ileti, odak ilk hatalı alanda; ileti alana `aria-describedby` ile bağlıdır.
+  Sayaç "Hata: 1" yazar; özet alan düzeldikçe güncellenir, hata kalmayınca kapanır.
+- Uyarı kutuları ürünün küçük uyarısıdır (`alert … dt-inline-alert`) (yorum 11).
+- Açıklama düz metin kutusudur (4000) ve kendi kartındadır (yorum 9).
+- "Nerede" kartında "Yer" alanı ve S32'nin "Google Meet'i aç" bağlantısı durur; seçim düğmeleri ve bağlantı alanı S44'ündür.
+- **İki görünüm için yazılı istisna** [K32]: simgesiz Açıklama kutusu (yorum 9) ve telefonda altta ikinci Vazgeç/Kaydet.
+- **Katılımcısız kayıt** [K30]: kayıttan sonra bir kez "Toplantı kaydedildi. Katılımcı yok, davet gitmedi." bildirimi çıkar.
+  Formdaki davet yazısı değildir; o yazı yorum 10 ile kalkmıştır. Onaylı `Paket`'in S33-10 satırındaki "davetten söz edilmez"
+  cümlesi buna göre değişir (§24.54.5).
+- **Geçmiş gün** [K31] (sahip koşullu evet dedi, 28 Aralık: «Ben geçmişte yaptığım bir toplantıyı da girebileceğim. Katılımcılarını da
+  seçebileceğim. Gerekirse notlarımı da alacağım. Ve tutanağını da tutacağım … Eğer oysa evet.»). Oluştur'da geçmiş günler takvimde
+  kapalıdır. "Ne zaman" kartındaki "Bu toplantı zaten yapıldı" anahtarı kapalı başlar; açılınca yalnız bitmiş toplantı yazılır,
+  "Kimseye davet gitmez. Kaydettikten sonra tutanağını yazabilirsiniz." görünür ve Hazırlık görevleri kartı çizilmez; S26 ile ilk cümle "Kimseye davet gitmez, hazırlık görevi açılmaz." olur (yedi dil). Notlar bugün Açıklama'ya
+  ya da gündeme yazılır; Tutanak sayfasındaki Notlar alanı S37 P2 ile gelir (§24.57). Bugün başlamış ama bitmemiş toplantı anahtarsız yazılır; bugün bitmiş toplantı anahtarsız
+  da yazılabilir ve onaylı paketteki `pastDateWarning` uyarısını gösterir. Düzenle'de anahtar yoktur, geçmiş gün kapatılmaz ve eski toplantının günü yerinde kalır. Sunucu kuralı değişmez (S33: bitmiş
+  toplantıya davet gitmez). Kaba +2–3,5 saat (§24.7 toplamındadır).
+  - **Kayıttan sonra** (sahip, 28 Aralık: «geriye doğru bir tarih toplantıyı create ettiğim zaman toplantıyı bitirme adımlarının hepsi karşıma direkt … gelmesi
+    lazım»). Yalnız anahtarla yazılan toplantıda, tutanak yazma
+    yetkisi olana kayıttan sonra var olan Tutanak sayfası, ötekine Ayrıntı açılır (CT · 4Modul uygun buldu, 28 Aralık); katılanlar, kararlar, karardan görev ve yayımlama oradadır.
+    S25'ten önce, Ayrıntı'da doldurulan tür gündeminin kaybolmadığı ölçülür. Kaba +0,5–1 saat (yönlendirme ve testi; §24.7 toplamında yoktur).
+  - **Katılımcı nereden görür:** posta ya da bildirim gitmez; toplantıyı kendi listesinde ve takviminde, yayımlanan tutanağı toplantının Ayrıntı sayfasında görür.
+    Yayımdan sonra toplantı listenin açılış hâlinden düşer; Durum süzgeci "Tamamlandı" ya da "Hepsi" seçilince görünür. Takvimde açılışta görünür.
+  - **Zaman çizelgesi:** bugün öneri yalnız daveti kabul edene çıkar. Düzenleyen kendi toplantısında kabul etmiş sayılır, öneri alır; davet
+    gitmeyen katılımcı yanıt veremez ve tutanakta "Katıldı" işaretlense de öneri almaz. Bunu değiştirecek iş MOD-0280'in D8-M önerisidir (henüz pakette yok); bu parçanın işi değildir.
+- **Dört küçük parça "süre kalırsa"dır** [K4]; satırları bu parçadadır, işin sonunda ve yalnız süre kalırsa yazılır:
+  açılıp kapanan "Daha fazla" (S39-19'un ok yarısı; alanlar açık durur), hesaplanan süre yazısı (S39-15'in süre yarısı), çok gün
+  uyarısı (S39-5), elle saat yazma (S39-9 ve S39-17'nin saat yarıları; 15 dakikalık liste kalır). [K4] "hayır" ise dördü de
+  işin içindedir.
+
+**Files / areas.** `V/_Form.cshtml`, `V/Create.cshtml`, `V/Edit.cshtml`, `V/_IndexL10n.cshtml`, `J/meeting-form.js` (S52), `R/` resx,
+`JT/meetings-form-order.test.js` (yeni). `WJ/shared/diten-datefield.js`, `WJ/shared/diten-people-search.js` kullanılır,
+değişmez. [K6a] için `QH/MeetingQueryHandlers.cs`, gerçek sunucu testi (`T/Meetings/`, yeni; adı iş metninde) ve kişi
+kutusunun JS testi (`JT/meetings-attendee-search.test.js`); `API/Controllers/MeetingsController.cs` yalnız gerekirse (uç,
+yetki ve hız sınırı aynı kalır). [K6a] MOD-0024 dosyasına dokunmaz. Kişi ucu dışında sunucu değişmez;
+ortak dosya işi yalnız §24.42'de izin verilirse.
+
+**Contract.** Toplantı istek alanları aynıdır; kişi ucu yalnız açılış listesi için boş isteği kabul eder [K6a]. **Permissions.**
+Değişmez. **Tenant isolation.** Kişi listesi çağıranın kiracısıyla sınırlıdır.
+**L10n.** `sectionWhat`, `sectionWhen`, `sectionWho`, `sectionWhere`, `sectionMore`, `duration*`, `endByHand`, `endsAnotherDay`,
+`endDay`, `nextDay`, `multiDayWarning`, `noFollowUp`, `timeSearchHint`, `personSearchHint`, `ownCompanyPeople` [K6a],
+`savedNoAttendees` [K30], `errorSummaryFields`, `sectionWhenDesc`, `sectionWhoDesc`, `sectionWhereDesc`,
+`sectionDescriptionDesc`, `sectionWhatDesc` ve `descriptionPlaceholder` [K37a]; kilitli
+kişi kutusunun bağlantı yazısı ve çıkış sorusunun metinleri (adları iş metninde). [K31]: `alreadyHeld`, `alreadyHeldHint`,
+`pastDayNeedsSwitch`, `alreadyHeldNotEnded` (kesin adları iş metninde), yedi dil.
+
+**Acceptance criteria**
+- [ ] S39-1 — Masaüstü sütunları ve telefon sırası yukarıdaki gibidir; boş gündem ve görev kartı yoktur. Sıra testle ölçülür.
+- [ ] S39-2 — 10:00 + 45 dakika 10:45 yazar; elle seçilen bitiş başlangıç değişince kalır; aynı günde bitiş ≤ başlangıçta hata
+      durur, istek gitmez.
+- [ ] S39-3 — İki güne yayılan toplantı anahtar açık olarak açılır; dokunulmadan kaydedilince başlangıç ve bitiş aynı kalır.
+- [ ] S39-4 — Kaydet isteğinin alanları bugünküyle aynıdır.
+- [ ] S39-5 — [K4] Uyarı, elle seçilmiş bitiş gününde 16 saatte görünmez, 16 saat 1 dakikada görünür; süre listesinden seçilen
+      toplantıda görünmez; uyarı varken kaydetme çalışır.
+- [ ] S39-6 — Düzenlemede yalnız "Daha fazla" bölümü (devam alanı) gizlidir; kişiler ve öteki kartlar görünür.
+- [ ] S39-7 — (davranış) Boş alanda odak ve ekran okuyucu bağı çalışır; telefonda altta Kaydet vardır [K32].
+- [ ] S39-8 — Tür, süre ve devam alanlarının üçü select2 ile kurulur; üçü de açılır.
+- [ ] S39-9 — [K4] Saat listesinin adımı 15 dakikadır ve 14:10 yazılıp kaydedilir. (elle) Açılan liste alanın genişliğini aşmaz,
+      kesilmez.
+- [ ] S39-10 — Sayaç: boş formda x/5; iki alan dolu 2/5, hepsi 5/5; "Bitişi ben seçeyim" 6/6; anahtar açıkken 6 alan; tür
+      silinince bir eksilir; "Nerede", yer ya da bağlantı değişince sayı değişmez.
+- [ ] S39-11 — Devam listesinin satırı ad ve tarih taşır; görülemeyen toplantı listede yoktur.
+- [ ] S39-12 — Formda davet sayısı yazısı yoktur.
+- [ ] S39-13 — Formdaki her uyarı `dt-inline-alert` taşır; (elle) uyarı yüksekliği tek satırda küçük uyarınınkidir (36 piksel).
+- [ ] S39-14 — Anahtar açıkken Süre görünmez, Bitiş günü ve Bitiş görünür; dört alan masaüstünde tek sıradadır.
+- [ ] S39-15 — [K4] Süre seçeneği bitiş saatini yazar; "Bitişi ben seçeyim"de Bitiş aynı sırada açılır ve süre hesaplanır.
+- [ ] S39-16 — Gece yarısını aşan kısa toplantıda "(ertesi gün)" yazar.
+- [ ] S39-17 — [K4] Gün elle yazılabilir; yazılan saat listede sırasında durur.
+- [ ] S39-18 — Bir harfle arama yapılmaz ve kutu bunu söyler; iki harften sonra bugünkü kapsamda aranır. Sekizden az
+      seçenekli listede arama kutusu yoktur.
+- [ ] S39-19 — [K4] Devam alanında temizleme çarpısı yoktur, "Devam toplantısı değil" seçilebilir; "Daha fazla" oku döner.
+- [ ] S39-21 — Bir hatada sayaç "Hata: 1" yazar; son hata düzelince özet kapanır.
+- [ ] S39-22 — Form sayfalarında satır içi stil ve sayfaya özel CSS yoktur; yerleşim ve kart açıklaması §24.6 R3 kuralı 9 sınıflarını taşır.
+- [ ] S39-23 — Okunamayan gün başka güne çevrilmez: alan boşalır, "Gün okunamadı. 05.01.2027 gibi yazın." yazar; takvim simgesi
+      takvimi açar, Esc yalnız takvimi kapatır.
+- [ ] S39-24 — "Bitişi ben seçeyim"e geçerken seçili süre gece yarısını aşıyorsa "Başka gün bitiyor" kendiliğinden açılır.
+- [ ] S39-25 — Düzenlemede kişi kutusu kilitlidir, adlar görünür ve kişi isteği gitmez. Altındaki bağlantı o toplantının
+      ayrıntısını açar: değişiklik yokken sorusuz, varken bir kez sorarak; vazgeçilince yazılanlar yerinde kalır. Oluşturmada
+      bağlantı yoktur. 
+- [ ] S39-26 — [K30] Katılımcısız kaydedilen toplantıda kayıttan sonra bir kez "Katılımcı yok, davet gitmedi" bildirimi çıkar;
+      katılımcılı toplantıda çıkmaz.
+- [ ] S39-27 — [K6a] Kutu yazmadan açılınca yalnız çağıranın kendi şirketinden en çok 20 kişi gelir; gelen her kişi ve her alan,
+      aynı çağıranın iki harfle aramada görebildiklerinin içindedir (gerçek sunucu testi).
+- [ ] S39-28 — [K6a] Boş istek yalnız Toplantılar'ın kişi ucunda, açılış listesi için cevaplanır; bir harflik istek aynı
+      uçta reddedilir ve ekrandan gitmez; Görevler'in kişi araması boş ve bir harflik istekte reddeder.
+- [ ] S39-29 — [K6a] Pozisyonu ya da şirketi olmayan çağıranda açılış listesi boş gelir, hata gösterilmez.
+- [ ] S39-33 — [K31] Anahtar kapalıyken geçmiş gün takvimden seçilemez, yazılınca reddedilir ve ileti anahtarı söyler; bugün seçilir.
+- [ ] S39-34 — [K31] Anahtar açıkken ileri gün seçilemez; bitişi henüz gelmemiş toplantıda istek gitmez, ileti çıkar. Uygun olmayan gün,
+      anahtar değişince boşalır.
+- [ ] S39-35 — [K31] Anahtar açıkken katılımcı, gündem ve Açıklama yazılıp kaydedilir; kayıt sonrası üçü de Ayrıntı'dadır, kimseye posta
+      gitmez (gerçek sunucu testi) ve durum "Tutanak bekliyor"dur. Gündem yarısı S25 ile ölçülür, S39'un tesliminde aranmaz.
+      Katılımcılar `Pending` yazılır, `Accepted` yazılmaz (düzenleyen bugünkü gibi `Accepted`); tutanak bugünkü yayımlama yolundan geçer; başlangıç ve
+      bitiş kişinin yazdığı gerçek saatlerdir (D8-M önerisinin zaman çizelgesi için istediği üç koşul).
+- [ ] S39-36 — [K31] Bu toplantının tutanağı yazılır, seçilen kişiler "Katıldı" işaretlenir ve yayımlanır; katılımcı toplantıyı ve tutanağı açar,
+      aynı kiracıda katılımcı olmayan 404 alır.
+- [ ] S39-37 — [K31] Anahtar açıkken Hazırlık görevleri kartı yoktur ve o karta yazılmış satır istekle gitmez; anahtar kapanınca satırlar geri gelir. S26 ile birlikte anahtarın altındaki yazı "hazırlık görevi açılmaz" der (yedi dil). S26 ile
+      ölçülür (kart o dilimle gelir), S39'un tesliminde aranmaz.
+- [ ] S39-38 — [K31] Bugün süren toplantı anahtarsız ve uyarısız, bugün bitmiş toplantı anahtarsız ve `pastDateWarning` ile kaydedilir (uyarı
+      yarısı S33'ün ekranıyla ölçülür). Düzenle'de anahtar yoktur, geçmiş gün kapatılmaz ve eski toplantının günü değişmeden kaydedilir.
+- [ ] S39-39 — [K31] Anahtarla yazılan toplantı kaydedilince tutanak yazma yetkisi olana Tutanak sayfası, ötekine Ayrıntı açılır; anahtarsız toplantıda
+      bugünkü gibi Ayrıntı açılır. Türün gündemi iki yolda da kayıttadır. Tutanak adresi `?held=1` işaretini taşır (A-10 bunu okur).
+- [ ] S39-30 — [K6a] Rehbere ulaşılamaz ve hiç kimse adlandırılamazsa açılış isteği 503 `PEOPLE_DIRECTORY_UNAVAILABLE` alır;
+      kutu arama hatasını söyler, formun öteki alanları kullanılır.
+- [ ] S39-31 — Ne zaman, Kim, Nerede ve Açıklama kartlarının başlığı altında yukarıdaki açıklama vardır (yedi dil): başlık
+      `mb-1`, açıklama `card-section-desc mb-4`. "Daha fazla" kartında açıklama yoktur.
+- [ ] S39-32 — [K37a] "Ne" kartında açıklama vardır ve Açıklama kutusu yukarıdaki örnek yazıyı gösterir (yedi dil).
+
+**Failure paths.** Sunucu reddinde yazılanlar kalır ve ileti alanın altında ya da üstte durur.
+
+**Tests.** JS form testi; S39-35 ve S39-36 için gerçek sunucu testi (`T/Meetings/`, yeni; adı iş metninde). Sabotaj: (a) iki kartın sırası değiştirilir → S39-1 kırmızı; (g1) geçmiş gün anahtarsız seçilebilir → S39-33;
+(g2) bitiş denetimi kaldırılır → S39-34; (g3) bitmiş toplantıya davet gönderilir ya da katılımcı yazılmaz → S39-35; (g4) görme kuralından
+katılımcı koşulu çıkarılır, sonra kural tümden kaldırılır → S39-36; (g5) gizli kartın satırları gönderilir, sonra yazıdan "hazırlık görevi açılmaz" çıkarılır → S39-37 (S26 ile); (g6) anahtar
+değişince gün boşaltılmaz ya da ileri gün açık kalır → S39-34; (g8) süren toplantı bitmiş sayılır → S39-38; (g9) katılımcı `Accepted` yazılır → S39-35; (g10) başlangıç ya da bitiş kayıt anına çekilir → S39-35 (yayımlama yolu S39-36 ile
+ölçülür); (g11) yetki koşulu kaldırılır ya da her toplantıda Tutanak açılır → S39-39; (g7) gün sınırı Düzenle'ye de uygulanır → S39-38; (b) süre hesabı elle seçileni ezer →
+S39-2; (c) sıra denetimi kaldırılır → S39-2; (d) bitiş günü başlangıç gününden kurulur → S39-3; (e) isteğe alan eklenir ya da
+çıkarılır → S39-4; (f) uyarı eşiği kaldırılır ya da uyarı kaydetmeyi durdurur → S39-5; (g) gizleme bütün sütuna verilir →
+S39-6; (h) bir listede select2 kurulmaz → S39-8; (i) yazılan saat reddedilir → S39-9; (j) bir zorunlu alandan `required`
+kaldırılır ya da "Yer"e eklenir → S39-10; (k) satırdan tarih çıkarılır → S39-11; (l) sayı yazısı geri konur → S39-12; (m)
+uyarının sınıfı çıkarılır → S39-13; (n) anahtar açıkken Süre gizlenmez → S39-14; (o) bitiş yazısı seçenekten çıkarılır →
+S39-15; (p) "(ertesi gün)" kaldırılır → S39-16; (q) tarih alanı yazmaya kapatılır → S39-17; (r) arama eşiği kaldırılır →
+S39-18; (s) temizleme çarpısı geri konur → S39-19; (u) özet bir kez yazılıp
+güncellenmez → S39-21; (v) bir karta satır içi stil eklenir → S39-22; (y) okunamayan gün denetimi
+kaldırılır → S39-23; (z) gece yarısı denetimi kaldırılır → S39-24; (aa) bağlantının değişiklik denetimi
+kaldırılır, sonra her basışta sorulur → S39-25; (bb) kutunun kilidi kaldırılır → S39-25; (cc) bildirim her kayıtta çıkar ya
+da hiç çıkmaz → S39-26; (dd) açılış listesine başka şirketten kişi ya da fazladan alan katılır → S39-27; (ee) kısa istek
+istisnası Görevler'in aramasına da verilir → S39-28; (ff) bir
+harflik istek de boş istek gibi cevaplanır → S39-28; (gg) kutu bir harfte istek gönderir → S39-28; (hh) şirketi olmayan
+çağırana süzülmemiş liste döner → S39-29; (ii) adlar çözülemediğinde adsız liste 200 döner → S39-30; (jj) pozisyonu olmayan
+çağırana süzülmemiş liste döner → S39-29; (kk) bir kartın açıklaması kaldırılır ya da başlığı `mb-4` kalır → S39-31; (ll)
+"Daha fazla"ya açıklama eklenir → S39-31; (mm) bir dilde açıklama anahtarı boş bırakılır → S39-31; (nn) "Ne" kartının
+açıklaması ya da örnek yazı kaldırılır → S39-32.
+
+**Existing tests that break.** `createOnlySection` ve alan sırasına dayanan `meetings-attendee-search` ve `meetings-online-link`
+(S32) testleri uyarlanabilir; S52'nin FJ-9 testi ("`meeting-form.js` kendi kişi aramasını yazmaz") [K6a] ile adlı biçimde değişir; `meetings-attendee-search`'ün katılımcı kutusunda asgari uzunluk beklentisi [K6a] ile değişir.
+Koşulmadı.
+
+**Teslim ölçütü:** TÖ ve KÖ. Referans: GoldenReferenceCompact Create ve Edit; ekran taslağı (ürün kodu değildir). Denetçiden listeleri
+açması, düğmelerin üzerine gelmesi ve aslıyla ölçmesi de istenir.
+**Depends on:** S38; S32'nin son commit'inde yeniden ölçüm; [K2]; açılış listesi [K6a] parçası için `.antigravity` kural
+metninin sahip izni (§24.42 izin 14). **Evidence:** E3. **Estimate:** **13,75–22 saat** ([K31] +2–3,5 dahil): 9,5–14,5 (iş metninin ölçümü; bağlantı
+ve çıkış sorusu 0,5 bunun içindedir; ilk tahmin 6,5–12 idi) + açılış listesi [K6a] 2–3,5 (kaba: saat kaydı §15'in 1,25–2,25'i ve sunucu yolu ile sayfanın kendi kutu ayarı için
+0,75–1,25) + kart açıklamaları 0,25–0,5 (bu ekin tahmini; iş metni ölçümü değil). S39-26 [K30]
+0,25–0,5 saat ektir (kaba; toplamda yoktur).
+
+**Known limits.** Telefonda Kim ve Nerede, Açıklama'dan sonra gelir (sayfaya özel sıralama yazılmaz). Hatalı tekli select2'de
+simgenin yazıyla aralığı ortak stil işidir (§24.42). Küçük uyarının simge hizası (yorum 12) Destek'in işidir.
+
+### 24.51 Ortak gündem satırı — 1. parça (S25'ten hemen önce)
+
+**Status: draft / not approved.** Sahip dosya iznini verdi (27 Aralık 2026, CT · 4Modul aktardı): yalnız `WJ/shared/diten-checkitem.js` ve testi
+(§24.42 izin 1). **Bu ek onaylanmadan kod yazılmaz.**
+
+**What the user gets.** Tek başına görünen bir değişiklik yoktur; S25'in gündem satırları bunun üstüne kurulur.
+
+**Behaviour.** Ortak satıra ve ekleme satırına seçenekler eklenir: düzey ve kanıt gizlenir; madde metni yerinde düzeltilir; bir
+satır "düzeltilemez" işaretlenir; ekleme alanının görünür etiketi verilir. **Seçenek verilmezse çıktı bugünküyle birebir
+aynıdır.**
+
+**Files / areas.** `WJ/shared/diten-checkitem.js` ve testi. `backbone-custom.css` ve `WJ/shared/diten-related-records.js` için
+izin yoktur.
+
+**Acceptance criteria**
+- [ ] S25-O1 — Seçenek verilmeyen `row` ve `addRow` çağrılarının çıktısı bugünküyle birebir aynıdır.
+- [ ] S25-O2 — Gizleme seçeneğiyle satırda ve ekleme satırında düzey ve kanıt düğmesi DOM'da yoktur.
+- [ ] S25-O3 — Yerinde düzeltmede Enter yeni metni bildirir; Esc ve boş metin eski metni geri getirir, bildirim gitmez.
+- [ ] S25-O4 — Düzeltilemez satır düzeltmeye açılmaz; taşıma ve silme çalışır.
+- [ ] S25-O5 — Ekleme alanı verilen görünür etiketi taşır.
+
+**Tests.** JS satır testi. Sabotaj: (a) bir seçeneğin varsayılanı değiştirilir → S25-O1 kırmızı; (b) gizleme ekleme satırında
+uygulanmaz → S25-O2; (c) Esc yeni metni bildirir → S25-O3; (d) "düzeltilemez" işareti yok sayılır → S25-O4; (e) etiket
+yazılmaz → S25-O5.
+
+**Depends on:** bu ekin onayı. S39'u beklemez: dosyaları ayrıdır. **Evidence:** E3. **Estimate:** 1,75–3 saat (saat kaydı §13); S25'ten 0,75–1,25 saat düşer.
+2. parça S40 ile gelir (2–3,25 saat; Ek B §5 S40).
+
+### 24.52 S43 — A cancelled or moved meeting does not block a new one
+
+**Status: draft / not approved.** [K10]. `Paket`'in S28-10 ve S33-8 satırlarını değiştirir (§24.54.1).
+
+**What the user gets.** İptal ettiği ya da saatini değiştirdiği toplantının yerine aynı bilgilerle yenisini açar; davet gider.
+
+**Behaviour.** Oluşturma anahtarıyla bulunan kayıt **artık geçerli değilse** — iptal edilmiş, ya da anahtarın beş değerinden
+(düzenleyen, tür, başlangıç, bitiş, başlık) biri kayıtta artık farklı — aynı değerlerden sıradaki anahtar üretilir (sıra
+1–20; ilkiyle birlikte **21 anahtar**) ve onunla bulunur ya da oluşturulur. Eski kayda yazılmaz; tekil dizin
+(`INF/Persistence/Schema/PlatformSchemaManifest.Meetings.cs:81-85`) ve veri değişmez. **Yer ve katılımcılar anahtarda
+yoktur**: yalnız onlar farklıysa bugünkü cevap (200 ya da 409) kalır. Tamamlanmış ve değerleri aynı kayıt geçerlidir.
+21 anahtarın hepsi geçersiz kayda çıkarsa 409 `MEETING_CREATE_CONFLICT`. Yeni kural yalnız komuttaki bir seçenekle (`CreateSuccessorWhenStale`) açılır ve **varsayılan kapalıdır**:
+yalnız normal oluşturma ucu ve görevin gözden geçirme köprüsü açar; devam, seri ve başka her çağıran kapalı kalır.
+Aynı anda iki istekte tek toplantı açılır; kaybeden 200 ya da 409 alır. Başarısız olan istek hiçbir şey yazmaz.
+
+**Files / areas.** `PA/Services/MeetingIdempotencyKeyResolver.cs` ve arayüzü, `CH/MeetingCommandHandlers.cs` (oluştur),
+`CreateMeetingCommand` (yalnız komutta, istekte olmayan, varsayılanı kapalı seçenek), `API/Controllers/MeetingsController.cs`
+(normal oluşturma açar), `CH/MeetingTaskBridgeCommandHandlers.cs` (köprü açar),
+`T/Meetings/MeetingCreateCommandGuardTests.cs` (yeni seçenek muhafızın listesine girer) ve öteki testler. Ekran değişmez.
+
+**Contract.** İstek ve cevap alanları aynı; geçersiz kayıtta 200/409 yerine 201. **Permissions.** Değişmez.
+**Tenant isolation.** Arama kiracı içindedir. **L10n.** Yeni metin yok.
+
+**Acceptance criteria**
+- [ ] S43-1 — İptal edilen toplantı aynı değerlerle açılınca yeni kimlik, 201 ve davet; eski kayıt iptal kalır. Görebilen ve
+      göremeyen çağıran için aynı.
+- [ ] S43-2 — Saati ya da başlığı değiştirilen ya da düzenleyeni devredilen toplantının eski değerleriyle yenisi açılır.
+- [ ] S43-3 — Yalnız yeri ya da kişileri farklı istek yeni kayıt açmaz (bugünkü cevap).
+- [ ] S43-4 — Değişmemiş kayıt, saklanıp geri okunduktan sonra da geçerli sayılır (zaman değerleri aynı).
+- [ ] S43-5 — İki eşzamanlı istek tek toplantı ve tek davet takımı bırakır; hem ilk açılışta hem iptal sonrası (gerçek Mongo).
+- [ ] S43-6 — İkinci kez iptal edilip üçüncü kez açılabilir; 21 anahtarın hepsi geçersizse 409.
+- [ ] S43-7 — Seçeneği açmayan çağıran bugünkü gibi davranır: seri üretimi iptal edilmiş tekrarı yeniden açmaz; S28-8'in ve
+      S34-3'ün devam satırları değişmeden yeşildir.
+- [ ] S43-8 — Normal oluşturma ucu ve gözden geçirme köprüsü yeni kuralı uygular.
+
+**Failure paths.** Yazma başarısızsa bugünkü cevap; eski kayda dokunulmaz.
+
+**Tests.** İşleyici, HTTP ve gerçek Mongo testleri. Sabotaj: (a) geçerlilik denetimi kaldırılır → S43-1 kırmızı; (b) yalnız
+iptal denetlenir → S43-2; (c) yer de karşılaştırılır → S43-3; (d) zaman karşılaştırması ham metinle yapılır → S43-4 (testte
+saklanan biçimi farklı olan bir değer kullanılır); (e) sıra anahtarı rastgele üretilir → S43-5; (f) sıra 1'de durdurulur →
+S43-6; (g) seçeneğin varsayılanı açık yapılır → S43-7; (h) köprü ya da uç seçeneği açmaz → S43-8.
+
+**Existing tests that break.** İptal edilmiş kaydı tekrar gönderen test görülmedi (`MeetingCreatePathHttpMongoTests.cs`,
+`MeetingCommandHandlerTests.cs` okundu; koşulmadı).
+
+**Teslim ölçütü:** TÖ ve KÖ (denetçi iptal edip yeniden açma yolunu gezer). Referans: GoldenReferenceCompact Create; yeni ekran yok,
+yan yana görüntü kayıt sonrası sayfadır.
+**Depends on:** S33 sunucu parçası; S28-10; denetim kaydı §24.3 R1-D12'deki gibidir. **Evidence:** E5. **Estimate:** 3,5–5 saat;
+kulenin denemesi +0,25–0,5.
+
+**Known limits.** İptalden ya da değişiklikten sonra gelen istek yeni bir oluşturma sayılır. Silinmiş kayıtların anahtarı bu
+dilimin konusu değildir. Yeni kural yalnız seçeneği açan yollarda geçerlidir (S34-3 aynen kalır). Görevde gözden geçirme bağı varken köprü bugünkü 200 ya da 409
+cevabını verir; yeniden açma S46'dadır. S43-8'in köprü yarısı, göreve bağı olmayan iptal edilmiş kayıtla ölçülür.
+
+### 24.53 S50 — Consistent removal of people / types / series
+
+**Status: draft / not approved.** [K17]. Sahip sözü ve ikinci onay gelmeden kod yazılmaz (silme davranışı ve veritabanı dizini).
+**Bu ekte yalnız P1 vardır:** katılımcı
+dizini ve tek işlemde çıkarma. Tür, seri ve görev bağı dizinleri (P2; S50-5, S50-6) kalan Ek B'dedir. DL-50 ancak P2 ile kapanır.
+
+**What the user gets.** Toplantıdan çıkarılan kişi her seferinde aynı biçimde çıkarılır ve yeniden eklenebilir.
+
+**Uygulama notları (kod okundu, koşulmadı).**
+- Uygulama açılışta önce eski dizinleri düşürür, sonra bildirilenleri kurar (`PlatformSchemaMigrations.RunAsync`;
+  `SchemaCollection.ApplyAsync`). Aynı adla farklı tanım açılışı **durdurur**. Açılış bakımı kapalı çalışan kipte dizinler
+  değişmez.
+- Yeni kuralın var olan veriyle uyumu iş metninde ölçülür.
+
+**Behaviour.**
+- Katılımcı dizini yeni adla kurulur; tekillik yalnız silinmemiş kayıtlarda aranır. Eski ad açılışta düşürülür.
+- Kişi çıkarma ve toplantının sürümü tek işlemde yazılır; posta işlemden sonra gider.
+- Aynı kişi aynı anda iki kez çıkarılırsa yalnız biri 200 olur; öteki istek hiçbir şey yazmaz.
+- Silinmiş kayıtların hiçbiri değişmez ve kalıcı silinmez.
+- Tutanak sürümlerinin dizini bu işin dışındadır.
+
+**Files / areas.** `PlatformSchemaManifest.Meetings.cs`, `PlatformSchemaMigrations.cs` (ortak dosya, §24.42 izin 13),
+`DOM/Repositories/IMeetingRepositories.cs`, `INF/Persistence/Repositories/MeetingRepositories.cs`,
+`CH/MeetingCommandHandlers.cs`, `T/Meetings/` ve `T/Schema/` testleri.
+
+**Contract.** İstek ve cevap alanları aynı. **Permissions.** Değişmez. **Tenant isolation.** `TenantId` anahtarın başında
+kalır. **L10n.** Yeni metin yok.
+
+**Acceptance criteria**
+- [ ] S50-1 — Ekle, çıkar, ekle, çıkar, ekle, çıkar: üç çıkarma da 200 verir, kişi listede yoktur, üç silinmiş kayıt durur
+      (gerçek Mongo).
+- [ ] S50-2 — Aynı kişi aynı toplantıda iki canlı kayıt olamaz; eş zamanlı iki eklemeden biri yazılır.
+- [ ] S50-3 — Silme yazımı başarısızsa toplantının sürümü ve kaydı önceki hâlindedir, posta gitmez.
+- [ ] S50-4 — Eski sürüm çakışmasında 409 döner ve kişi toplantıda kalır.
+- [ ] S50-7 — Eski katılımcı dizini ve silinmiş katılımcı kayıtları olan veritabanında açılış durmaz, eskisi yoktur, yenisi vardır;
+      ikinci açılış da sorunsuzdur.
+- [ ] S50-8 — İki kiracıda aynı kişi birbirini etkilemez.
+
+**Failure paths.** Silme yazılamazsa istek başarısız olur; yarım kayıt kalmaz. İşlem kullanılamıyorsa istek genel hatayla biter: hiçbir şey yazılmaz, posta gitmez;
+yeni neden kodu ve metin eklenmez. Sonucu öğrenilemeyen bir kopmada çıkarma yazılmış olabilir; ekran yeniden okununca doğru hâli görünür.
+
+**Tests.** Gerçek Mongo ve işleyici testleri. Sabotaj: (a) katılımcı dizini eski hâline döner → S50-1 kırmızı; (b) tekillik
+kaldırılır → S50-2; (c) silme işlemin dışına alınır → S50-3; (d) sürüm koşulu kaldırılır → S50-4; (g) eski dizin düşürülmez → S50-7; (h) `TenantId` anahtardan
+çıkar → S50-8.
+
+**Existing tests that break.** Dizin adını bekleyen testler: `T/Meetings/MeetingRepositoryMongoTests.cs`,
+`MeetingSeriesMongoTests.cs`, `RecordLinkRepositoryMongoTests.cs`, `T/Persistence/MongoSchemaResidueHealer*Tests.cs`,
+`LockProofChild.cs` (arama sonucu; hangisinin kırılacağı iş metninde ölçülür).
+
+**Canlı adımı (ayrı satır, ayrı izin).** Geçişte eski sunucu önce durur, sonra tek sunucu açılır; dizin açılışta kendiliğinden değişir.
+Eski sürüme dönüş, aynı kişinin aynı toplantıda en çok bir silinmiş kaydı varken yapılabilir; dönmeden önce ölçülür, geri dönmek için kayıt silinmez. Canlı koşulu (ayrı sahip izni ve
+CK-2), S50'yi taşıyan sürümün bütününün koşuludur.
+
+**Teslim ölçütü:** KÖ (ekran değişmez). **Depends on:** S43 (aynı dosya, yalnız sıra); sahip sözü; ikinci onay; §24.42 izin 13.
+**Evidence:** E5. **Estimate:** 3,25–5 saat (iş metninin ölçümü); kulenin iki açılış denemesi +0,25–0,5.
+
+**Known limits.** `DeletedAt` yazımı S49'dadır.
+
+### 24.54 R3'ün değiştirdiği cümleler
+
+Satır numaraları R3'ten önceki metnindir (`60a07e60…`). Değişiklikler yerlerinde de yazılıdır ("R3" notları). 24.54.2 yoktur (B1'de de yok).
+
+#### 24.54.1 S43 ile S28-10 ve S33-8 (satır satır)
+
+| `Paket` satırı | Paketteki cümle (öz) | [K10] "evet" ise geçerli olan |
+|---|---|---|
+| 4534-4542 (S28-10, "Replay branch") | Bulunan kayıt için görebilen 200, göremeyen sabit 409 alır | Yalnız **geçerli** kayıt için. Geçersiz kayıtta herkes için yeni toplantı (201) |
+| 4543-4545 ("Why 409 with a fixed body") | Gövde, kayıt "cancelled or not" aynıdır | İptal edilmiş kayıt artık 409 doğurmaz (21 anahtarın hepsi geçersizse dışında); gizlilik cümlesi aynen kalır |
+| 5335 (S33-8, 1. durum) | İptal edilmiş eski kayıt: 200 ve uyarı | **S43:** 201, yeni toplantı ve davet |
+| 5335 (S33-8, 2. durum) | Saati değişmiş eski kayıt: 200 ve uyarı | **S43:** 201, yeni toplantı ve davet |
+| 5335 (S33-8, 3. ve 4. durum) | Bir kişi fazla / farklı yerle aynı veri: 200 ve uyarı | **S33 kalır** (yer ve kişiler anahtarda yok) |
+| 5380 (S33, Known limits) | İptal edilmiş toplantı aynı veriyle açılamaz | Düşer |
+| 5806 (§24.43) | Aynı başlık ve saatle yeniden açılamaz | Düşer |
+| 5419 (S34-3) | İptal edilmiş devam aynı bilgiyle: uyarı | **S34 kalır** (devam yolu seçeneği açmaz) |
+| 420-423 (`Paket` K11 ilkesi) | Yeniden gönderilen oluşturma **ilk** sonuçla cevaplanır | Yalnız ilk kayıt **geçerliyken**; değilse sıradaki anahtarla (ilkiyle 21 anahtar) yeni kayıt. Seçeneği açmayan yollarda bugünkü cümle kalır |
+| 512-513 (§13, yeniden gönderilen oluşturma) | Aynı toplantı kimliği, ikinci satır yok | Aynı sınırla; geçersiz kayıtta yeni kimlik |
+| 700 ve devamı (§16 `Paket` K11 kabul satırları) | Görebilen çağıran aynı kimliği alır | Aynı sınırla; göreve ait satır (`Paket` K11 görev açma) **değişmez** |
+
+[K10] "hayır" ise sağ sütun yürürlüğe girmez. S33-8'in (o) sabotajı iki kalan durumla yine kırmızı yapar.
+
+#### 24.54.3 S25'in başlama koşulu
+
+| `Paket` | Paketteki cümle (öz) | Yeni cümle |
+|---|---|---|
+| 3306, 3308-3311, 3440, 3788-3790 (Q23, Q28) | Soru açık; S25 cevapsız başlamaz | Cevaplandı (sahip, 29 Ekim 2026; kaynak `docs/roadmap/plans/meetings-mod0357-work-list-2026-10-27.md:336-348`): **Q23 evet**, kütüphane sahibinin incelemesi koşulu sürer; **Q28 C**: gizli olmayan toplantıda `Description` için yalnız alan adı, `Title`, `Location` ve gündem `Text` için önceki ve sonraki değer |
+
+Koşul yerine gelmiştir; kütüphane sahibinin incelemesi S25 iş metninin başlama koşulunda ayrıca yazılır.
+
+#### 24.54.4 S50 P1 ile değişen
+
+| `Paket` | Paketteki cümle (öz) | Yeni cümle [K17] |
+|---|---|---|
+| 3179–3184 ("Subtype index defect") | Tür ve seri dizininin düzeltmesi ayrı satırla bir DL-1 düzeltmesidir | Bu madde DL-50'de (S50) ele alınır. P1 yalnız katılımcı dizinini değiştirir; tür ve seri dizinleri P2'ye kadar bugünkü gibi kalır. |
+
+1407 ve 2688'inci satırlar bu parçada değişmez; onları P2 değiştirir.
+
+#### 24.54.5 S33 ile değişen
+
+| `Paket` | Paketteki cümle | Bu ekle değişen |
+|---|---|---|
+| satır 5291 (S33) | `pastDateWarning`, Oluştur formunda geçmiş zamanlı toplantının uyarısıdır | Uyarı yalnız bugün bitmiş ve anahtarsız yazılan toplantıda çıkar; geçmiş gün "Bu toplantı zaten yapıldı" anahtarıyla girilir [K31] |
+| S33-10, satır 5341 | "A meeting with no attendees mentions no invitation." | Katılımcısız kayıttan sonra bir kez "davet gitmedi" bildirimi çıkar [K30] |
+
+**S33 P1'in bilinen sınırları** (§24.7 S33 satırı, madde 3):
+- Güncelleme, iptal, çıkarılma ve düzenleyen değişikliğinin cevabı davet sonucunu taşımaz.
+- Sonradan eklenen kişinin takvim dosyası yalnız o gönderimin alıcılarını listeler.
+- İptal postasının ve seri davetinin bitmiş oturumlardaki kapsamı bu parçanın konusu değildir.
+- Ekran yarısı, adresi okunamayan kişi için kesin "adresi yok" demez.
+- Gerçek posta ve kişi diziniyle deneme ayrı bir adımdır.
+
+#### 24.54.6 S38 ve S53 ile değişenler
+
+| `Paket` | Paketteki cümle | Yeni cümle |
+|---|---|---|
+| satır 445 (§9, liste) | "DataTable list (`/Meetings`): upcoming/past segment, filters for meeting type, organizer, "I am an attendee", date range, and linked-task presence" | Dönem (upcoming/past) segmenti yoktur. Süzgeçler: Durum, tür, düzenleyen, "Katılımcıyım", "Bağlı Görev", tarih aralığı ve "Yanıtımı bekleyenler" [K21] |
+| satır 212 (CQRS, Queries) | "`GetMeetingList` (upcoming/past + filters — see §9 DataTable)" | "`GetMeetingList` (server-paged: search, filters, sort and counts over the meetings the caller may see — see §9 DataTable)" [K18]. Dönem ayrımı yalnız tarayıcıdaydı ve kalkar |
+| satır 3145 (§24.23 madde 7) | `data_mode` yazılı değil; paket `Meetings` için `server`, `MeetingTypes` için `client` öneriyor | Toplantılar `data_mode: server`; Türler ve Seriler `data_mode: client`, `data_mode_max_rows: 200` (öneri) [K18] |
+| satır 441–444 (§9, manifest) | "`IsNavigationVisible: true` for the top-level `/Meetings` list only"; "`/Meetings/Types` is `IsNavigationVisible: false` (reached from the list's settings entry, per §2a)" | `/Meetings/MeetingTypes` (bugünkü adres) ve `/Meetings/Series` yan menüdedir (`IsNavigationVisible: true`, `MeetingManifestProvider.cs:131-155`, main `1a4a09d44`); yalnız liste değil, Türler, Seriler ve Rapor da menüde görünür. İki sayfaya menüden ulaşıldığı ölçülünce liste sayfasındaki iki düğme kalkar (S38-20) [K29a] |
+| §23.2 (Rapor sayfası) | "`ParentPageCode: MEETINGS`" | **(ikinci sürüm, §24.60)** S38'den sonra Türler, Seriler ve Rapor sayfaları üst sayfasızdır; S38'deki ölçüm izin verirse (Ö6). B1 §6'da yoktu, inceleme ekledi |
+
+#### 24.54.7 S52 ile değişenler
+
+| `Paket` | Paketteki yer | Yeni |
+|---|---|---|
+| 351 (dosya listesi) | `form.js` | `form.js` ve `meeting-form.js` |
+| 3597 (S25) | `form.js` (agenda list) | Oluştur'daki gündem `meeting-form.js`'tedir |
+| 5296 (S33) | `Meetings/form.js` | Oluştur `meeting-form.js`, Ayrıntı `form.js` |
+
+#### 24.54.8 Eski metinle uyum (B1 §6'da yoktu; bağımsız incelemenin bulguları)
+
+- Aynı tekrar kuralını yineleyen satırlar (§24.5 "Create replay…", S25-6, S25-7, S28-8 "create replay" ve S28 hata yolları), S43
+  yürürlüğe girince **yalnız normal oluşturma ucu ve görevin gözden geçirme köprüsü için** geçerli kayıtla sınırlı okunur. Devam toplantısı,
+  seri ve seçeneği açmayan her yol için bu satırlar değişmez (S43-7).
+- S52'den sonra öteki dilimlerin (S20, S22, S23, S26, S27) Oluştur ve Düzenle için andığı `form.js`, `meeting-form.js` diye okunur.
+- Şu yerlere R3 notu konuldu: §9 (yollar), §23.2, §24.3 R1-D12, §24.6 (kural 12 ve davet sonucu tablosu), §24.7 (S25 ve S33 satırları, şerit,
+  kesme sırası), §24.26 (c), §24.28 ve §24.36 (bağlılıklar, testler, dosyalar), §24.44, §25 (üç yer), §26 (DL-1, DL-25).
+
+### 24.55 Görünürlük kanıt testi (S38-13)
+
+`T/Meetings/MeetingVisibilityScopeHttpMongoTests.cs` ›
+`Same_permission_two_units_each_sees_only_own_meetings_and_read_all_sees_all`: iki ayrı birimde aynı yetkili iki kullanıcı
+birbirinin toplantısını listede ve raporda görmez, ayrıntıda 404 alır; hiçbir toplantının parçası olmayan üçüncü kişi kayıt görmez;
+`read-all` sahibi hepsini görür. Test var olan davranışı ölçer; kapsam kuralını değiştirmez. Kapsam cümlesi ve kural istisnası
+kalan Ek B'dedir ([K33]).
+
+---
+
+### 24.56 S51 — A decision keeps its task link
+
+**Status: draft / not approved.** Sahip 28 Aralık'ta kabul etti. Karardan görev yalnız yayımlanmış tutanaktan açılır (sahip,
+29 Aralık). Onay, gelen kutusu ve karardan toplantı açma sonraki sürümdedir. Bu dilim ikinci onaylayanın bu metne vereceği
+onaydan önce yazılmaz.
+
+**What the user gets.** Karardan açılan görev, tutanak düzeltilse, kararlar eklense, silinse ya da yer değiştirse de kendi kararının
+altında kalır. Bir karar tek görev taşır.
+
+S36 ana dala S51'siz gitmez. S51'den önce bir sürüm canlıya çıkacaksa taslakta görevi olan karar ve ondan öncekiler
+kaldırılamaz; ekran nedenini yazar. S51 ile S36 birlikte giderse bu ara koruma yazılmaz.
+- [ ] S51-K0 — (J; yalnız ara koruma yazılırsa) D-2'nin görevi varken D-1 ve D-2'de çöp kutusu yoktur, neden yazar; D-3'te vardır. D-1'in metni silinip kaydedilirse istek 0'dır. Sabotaj: denetim yalnız görevi olan satıra bakar; boş satır düşer.
+
+**Behaviour.**
+
+- Her karar satırı, sunucudan geldiği bağ değerini (`RecordLinkId`) kayıtta ve düzeltmede geri gönderir; bağ o satırda kalır.
+- Bağlı bir kararı silen istek bunu **açıkça** söyler (`RemovedRecordLinkIds`).
+- Sunucu son sürümdeki bağlarla karşılaştırır: satırlardaki ve silinenlerdeki bağlar son sürümün bağlarıdır, yinelenmez,
+  kesişmez ve birlikte son sürümün bütün bağlarını örter. Değilse 409 `MEETING_MINUTES_CONCURRENCY_CONFLICT`; hiçbir şey
+  yazılmaz.
+- **Karardan görev yalnız yayımlanmış tutanaktan açılır.** Taslaktaki karardan gelen istek 409 `MEETING_MINUTES_NOT_PUBLISHED` alır; görev, bağ ve posta oluşmaz.
+- **Bağ nerede durur.** Görev açılırken toplantı–görev bağı, kararın hangi sürümden ve hangi koddan geldiğini de taşır (`DecisionVersionNumber`, `DecisionCode`; ikisi birlikte dolu ya da ikisi birlikte boş).
+  Görev ile bağın yazılması bugünkü sırayla yapılır; tutanak sürümüne hiçbir şey yazılmaz. Yayımlanmış sürüm değişmediği için bu ikili hep aynı kararı gösterir.
+- **Kararın bağı** tek yerde hesaplanır: satırda saklı `RecordLinkId` varsa odur; yoksa sürüm numarası ve kodu o satırı gösteren bağdır. Tutanağın okunması, düzeltmenin örtme denetimi ve görev açma aynı
+  hesabı çağırır. Aynı kararı iki bağ gösterirse en eskisi (eşitlikte kimliği küçük olan) geçerlidir.
+- **Düzeltmede taşınma.** Ekran satırın bağını geri gönderir, sunucu onu yeni sürümün satırında `RecordLinkId` olarak saklar. Sonraki düzeltmelerde de aynı yol çalışır; karar yer değiştirse, metni ya da kodu değişse bağ kendi kararındadır.
+- **İstek, sürümün numarasını taşır** (`MinutesVersionNumber`; `DecisionCode` varsa zorunlu). Satırın `Version` değeri kullanılmaz: her düzeltme yeni satırdır ve `Version` baştan başlar, iki sürümde aynı olabilir.
+- **Görev açma sırası:** görünmeyen toplantı 404 → aynı tekrar anahtarıyla açılmış görev varsa 200 (bağın numarası ya da kodu istekten farklıysa 409 `MEETING_MINUTES_CONCURRENCY_CONFLICT`) → hiç tutanak yoksa 404 → son sürüm taslaksa 409 `MEETING_MINUTES_NOT_PUBLISHED` → numara son sürümünki değilse ya da
+  yoksa 409 `MEETING_MINUTES_CONCURRENCY_CONFLICT` → karar yoksa 404 `MeetingReasonCodes.DecisionNotFound` → kararın bağı doluysa 409 `MEETING_DECISION_ALREADY_HAS_TASK` → görev açılır. Bu retlerin hiçbirinde görev açılmaz.
+- **Araya düzeltme girerse.** Görev açıldıktan sonra son sürüm yeniden okunur. Görevin bağı orada hiçbir kararda değilse cevap 201 ve `DecisionLinked = false`'tur: görev durur, toplantının bağlı görevlerindedir.
+  Aynı anahtarla dönen 200'de de alan, bağın son sürümde bir kararda olup olmadığını söyler. `DecisionCode` göndermeyen istekte alan her zaman doğrudur.
+- **Kopan bağlantı işi yarıda bırakmaz.** Bütün retler geçildikten sonra görev komutu, toplantı–görev bağının yazılması ve gündem maddesine `RecordLinkId` yazılması isteğin iptal belirtecini kullanmaz (`CancellationToken.None`): sekme kapansa ya da ağ kopsa da üçü tamamlanır. Aynı anahtarla yeniden deneme o görevi bulur ve 200 alır. Gündem maddesinden açılan görevde de böyledir; 200 yolu, maddenin bağı boşsa onu da tamamlar (madde silinmişse, `MeetingId`si bu toplantı değilse ya da başka bağı varsa hiçbir şey yazılmaz, cevap yine 200'dür; çakışmada her yeniden denemeden önce bağın boş olduğuna yeniden bakılır).
+- **Cevap beklenirken ikinci gönderim yoktur.** İstek sürerken pencere kapanmaz (Esc, dış tıklama ve "Vazgeç" çalışmaz), gönder düğmesi kilitlidir; bugün pencere istekten önce kapanıyor. Ayrıntı'dan açılan pencerede de böyledir.
+- **Aynı ana düşen iki istek** ikisi de görev açabilir; ikincisi geri alınmaz, çünkü görev sorumlusuna gitmiştir. Karar ilk bağı gösterir, ikinci cevap `DecisionLinked = false` taşır.
+- Taslakta açılmış **eski** görevlerin bağı satırda durur ve aynı kurallarla taşınır; yayımda ve düzeltmede kaybolmaz.
+- Cevabı belirsiz kalan istekte (cevap yok ya da sunucu hatası) pencere tekrar anahtarını saklar; aynı karar ya da madde için
+  yeniden gönderim aynı anahtarı kullanır. Kesin cevap gelince anahtar yenilenir. Anahtar, sürüm numarası ve karar koduyla (gündemde maddenin kimliğiyle) birlikte saklanır; yeniden gönderim aynı üçünü taşır, biri değişince yeni anahtar üretilir. Sayfa yenilenirse kaybolur.
+  Sunucu da bakar: anahtarla bulunan bağın iki alanı istekteki numara ve koddan farklıysa 200 değil 409 `MEETING_MINUTES_CONCURRENCY_CONFLICT` döner. Gündem maddesinin görev açıldıktan sonra dönen 409'unda (`MEETING_CONCURRENCY_CONFLICT`) anahtar saklanır; yoksa yeniden deneme ikinci görev açar.
+- Karar silinince **görev yaşar:** silinmez, kapanmaz, atanan kişi değişmez; toplantı–görev bağı durur, görev toplantının
+  bağlı görevlerinde görünür. Yayımlanmış eski sürüm olduğu gibi kalır.
+- Alanları göndermeyen eski istemci: son sürümde bağ yoksa kaydeder; en az bir bağ varsa 409 alır ve sayfayı yenilemesi
+  istenir. Tahmin yapılmaz.
+
+**Uygulama notları (29 Aralık incelemesi):**
+- `MinutesVersionNumber`, okunan son sürümün `VersionNumber` değeridir. Taslak kaydının `expectedVersion` alanı bugünkü gibi `Version`'dır; ikisi karıştırılmaz.
+- Düzeltmenin sürüm denetimi (`expectedVersionNumber`) bu işte değil, S37 P1'dedir. Bu işte düzeltmeyi örtme kuralı korur: ekran açıkken karardan görev açıldıysa eksik bağ 409 üretir ve yazılanlar ekranda durur.
+- `ActionReferences` okunurken kararların hesaplanan bağlarından türetilir; saklı liste değişmez.
+- **Metni boş bağlı karar:** görevi olan satırın metni boşsa kayıt, yayım ve düzeltme istek göndermez; var olan `errorDecisionTextMissing` akışı satırı işaretler. O anahtarın cümlesi iki durumu da anlatacak
+  biçimde değişir (7 dil): "Metni boş bir karar var. Metni yazın ya da satırı silin."
+- Boş bağ ve boş silinen listesi gövdeye **yazılmaz**; sunucu yokluğu "bağ yok" sayar. `minutes-editor-publish.test.js`te yalnız `ErrorDecisionTextMissing` cümlesini 7 dilde sabitleyen iddia (S36_K2, üçüncü cümle) yeni cümleyi alır; başka iddiası kırılırsa DUR.
+
+Kayıt, düzeltme ve görev açma sırasındaki **okuma:** görev açıldıktan sonra ekranın yeniden okuma kuralı S37 P3'tedir; bu iş bugünkü `reload()`'u değiştirmez.
+
+**Files / areas.**
+
+- `services/Diten.Platform/src/Diten.Platform.Domain/Entities/Meetings/RecordLink.cs`: iki boş bırakılabilir alan. Eski bağlar boş okunur; taşıma yoktur.
+- `services/Diten.Platform/src/Diten.Platform.Application/Features/Meetings/`: `MeetingModels.cs` (istek alanları, `DecisionLinked`, neden kodu; sona ve varsayılanlı), `RecordLinks/IRecordLinkService.cs` ve `RecordLinkService.cs`
+  (`AddLinkAsync`'e sona iki varsayılanlı değer; öteki çağıranlar değişmez), `Handlers/CommandHandlers/MinutesCommandHandlers.cs` (`MergeDecisions` ve iki çağıranı), `Handlers/CommandHandlers/MeetingTaskBridgeCommandHandlers.cs`
+  (`CreateTaskFromMeetingHandler`; `AttachToDecisionAsync` çağıransız kalır ve kaldırılır, gündem maddesinin yolunda yalnız iptal belirteci ve 200'de eksik bağın tamamlanması değişir), `Handlers/QueryHandlers/MeetingQueryHandlers.cs` (`GetMeetingMinutesHandler`), kararın bağını hesaplayan bir yeni küçük dosya.
+- `frontend/Diten.Web/wwwroot/assets/js/Meetings/`: `minutes-editor.js`, `task-from-meeting-dialog.js`, `api.js` (yalnız yeni neden kodunun eşlemesi).
+- `Views/Meetings/_IndexL10n.cshtml` ve 7 `MeetingsIndex.*.resx`: `ErrorDecisionAlreadyHasTask` ve değişen `ErrorMinutesNotPublished`. Bu iki dosya Liste/Form şeridiyle ortaktır: kod sohbeti başlamadan kule, o şeridin son denetlenmiş commit'ini Expected HEAD'e alır.
+- 7 `MinutesEditorIndex.*.resx` ve `Views/Meetings/MinutesEditor/_IndexL10n.cshtml`: "Görev açıldı, karara bağlanamadı. Toplantı ayrıntısındaki görevlerde görebilirsiniz." ve değişen `ErrorDecisionTextMissing`.
+- Testler: yeni `MinutesDecisionLinkHttpMongoTests.cs` (HM) ve `minutes-editor-decision-link.test.js` (W); aşağıda sayılan eski testler.
+- `Controllers/**` ve web vekili değişmez. `J/form.js` değişmez.
+
+**Contract.** Karar satırında `RecordLinkId`; kayıt ve düzeltme isteğinde `RemovedRecordLinkIds`; görev açma isteğinde
+`MinutesVersionNumber`. Görev açma cevabının sonuna varsayılanlı (`true`) `DecisionLinked` eklenir; kayıt ve düzeltme cevabı
+değişmez. Toplantı–görev bağında iki yeni saklanan alan, bir yeni neden kodu (`MEETING_DECISION_ALREADY_HAS_TASK`) vardır. Yeni uç, dizin ve kimlik yoktur; paketteki `DecisionId` yasağı durur.
+Kayıt sırası: görünmeyen 404, yabancı kişi 400, metinsiz karar 400, yayımlanmış 409, sürüm 409; bağ kuralı yayım durumundan sonra ve
+yazımdan önce gelir (düzeltmede "boş" denetiminden sonra). Görev açma sırası yukarıdadır. Reddedilen istek hiçbir şey
+değiştirmez. **Permissions.** Değişmez. **Tenant isolation.** Bağlar yalnız çağıranın kiracısındaki toplantının bağlarından ve son sürümünden
+okunur. Başka kiracının toplantısı 404'tür; kendi toplantısında başka kiracının bağı, uydurma bağla aynı 409 ve aynı gövdedir.
+**L10n.** Yeni metinler (7 dil): "Görev açıldı, karara bağlanamadı. Toplantı ayrıntısındaki görevlerde görebilirsiniz." ve "Bu karardan zaten görev açılmış. Sayfayı yenileyin."
+Ekran taslakta "Görev Oluştur"u çizmediği için `MEETING_MINUTES_NOT_PUBLISHED` ancak eski açık sekmede görülür; bugünkü cümlesi "Düzeltilecek yayımlanmış bir sürüm yok." burada yanlış anlatır, "Tutanak henüz yayımlanmadı. Sayfayı yenileyin." olur (7 dil, iki durumda da doğru).
+
+**Acceptance criteria**
+
+(HM = HTTP ve gerçek Mongo; W = ekran testi. Örnek: yayımlanmış sürüm 1'de D-1 görev T1'e, D-3 görev T3'e bağlı; D-2 bağsız. S51-1–4, S51-6'nın kayıt yolu ve K-1 **taslakta** koşar: bağ veriye doğrudan ekilir, çünkü HTTP artık taslakta görev açmaz. S51-5, S51-6'nın düzeltme yolu, S51-10 ve S51-14 yayımlanmış tutanakta koşar.) S51-11 girmez; yerini S37 P3'ün "her karar kaldırılırken sorar" kuralı alır.
+
+- [ ] S51-1 — (HM, W) D-1 silinip kaydedilir: T1 hiçbir kararda yoktur, T3 kendi metnindedir. D-2 silinirse T1 ve T3 kendi
+      metinlerindedir.
+- [ ] S51-2 — (HM) Satırlar ters sırayla gelir: her bağ kendi metninde kalır, kodlar yeniden numaralanır.
+- [ ] S51-3 — (HM) Başa ve ortaya bağsız satır eklenir: yeni satırlar bağsız, eskiler kendi bağındadır.
+- [ ] S51-4 — (HM, W) Silip doğrudan "Yayımla": yayımlanan sürümde bağlar doğrudur; ekran satırın bağını ve silinen bağı
+      gönderir.
+- [ ] S51-5 — (HM) Yayımlanmış tutanağın düzeltilmesinde de ilk üç satır geçerlidir; önceki sürüm bayt bayt aynı kalır. (W) Düzeltme gövdesi her satırın bağını taşır; silme, sıralama ve ekleme ekranı S37 P1 ve P3'te denenir.
+- [ ] S51-6 — (HM) Alanlar yokken: bağ yoksa bugünkü başarı kodu (ilk kayıt 201, var olan taslak 200, düzeltme 201); bağ varsa 409, kayıt ve sürüm aynı. Kayıt ve düzeltme yolu ayrı ayrı.
+- [ ] S51-7 — (HM) Yinelenen, başka toplantıya ait, uydurma ya da hem satırda hem silinenlerde olan bağ: 409, kayıt aynı. Her istekte son sürümün bütün bağları ayrıca eksiksiz gönderilir; yoksa eksik bağın 409'u bu denetimlerin yokluğunu gizler.
+- [ ] S51-8 — (HM) Karar silindikten sonra görev açıktır, ataması aynıdır ve toplantının bağlı görevlerindedir.
+- [ ] S51-9 — (HM, W) Taslaktaki karardan istek 409 `MEETING_MINUTES_NOT_PUBLISHED`; eski numara ya da numarasız istek 409
+      `MEETING_MINUTES_CONCURRENCY_CONFLICT`; tutanak hiç yoksa 404. Üçünde de görev, bağ ve posta sayısı artmaz. Eski sürümle son sürümün `Version` değeri aynı olsa da eski numara reddedilir. Taslakta
+      "Görev Oluştur" hiç çizilmez; yayımdan sonra bağsız kararlarda çizilir.
+- [ ] S51-10 — (HM) **Bağ doğru kararda kalır:** sürüm 1'in D-2'sinden görev açılır, tutanak düzeltilir: öne karar eklenir, D-2'nin metni ve karar vereni değişir. Bu satırın örneğinde D-1 de bağsızdır. Sürüm 2'de görev **yalnız** artık D-3 olan o karardadır, yeni D-1 ve D-2 bağsızdır; sürüm 1 bayt bayt aynıdır
+      ve D-2'sinde yine o görev okunur. İkinci düzeltmede de kendi kararındadır. Düzeltme reddedilirse hiçbir şey değişmez.
+- [ ] S51-14 — (HM) Bağı dolu yayımlanmış karardan başka anahtarla görev istemek 409 `MEETING_DECISION_ALREADY_HAS_TASK` alır; görev ve bağ sayısı aynı kalır. Düzeltilmiş sürümde de böyledir.
+- [ ] S51-12 — (HM, W) Cevabı kaybolan istek aynı anahtarla yeniden gönderilir (görev ve bağ yazıldıktan sonra kopan cevap): araya düzeltme girmiş olsa da 200 döner, görev
+      sayısı 1'dir; pencere anahtarı saklar. Bağ son sürümde hiçbir kararda değilse 200 `DecisionLinked = false` taşır.
+      Aynı anahtar başka numara ya da kodla gelirse 409'dur; ekran, düzeltmeden sonra aynı kodu taşıyan başka karar için yeni anahtar üretir.
+- [ ] S51-15 — (HM) Görev yazıldığı anda istek iptal edilir (iptal, görev yazımını saran test vekilinden tetiklenir): bağ yine yazılır; aynı anahtarla ikinci istek 200 ve aynı görevi döner, görev sayısı 1'dir. Vekil depo düzeyindedir; görevin atama kaydı da yazılmıştır. Karar ve gündem maddesi için ayrı ayrı; maddede `AgendaItem.RecordLinkId` **ikinci istekten önce** doludur. Aynı anahtar başka toplantının maddesiyle gönderilirse 200 döner, o madde bayt bayt aynıdır; başka bağı olan madde de değişmez. Maddenin bağı elle boşaltılıp aynı anahtarla yeniden istenirse 200 döner ve bağ tamamlanır.
+- [ ] S51-16 — (W) İstek sürerken Esc, dış tıklama ve "Vazgeç" pencereyi kapatmaz, ikinci basış istek göndermez; cevap gelince (başarı ya da ret) kilit kalkar. Tutanak ve Ayrıntı'da ayrı ayrı.
+- [ ] S51-13 — (HM, W) Görev açılırken araya, bu bağı bilmeyen bir düzeltme girer: 201 ve `DecisionLinked = false`; görev
+      durur, yeni sürümde hiçbir karara bağlı değildir, Ayrıntı'nın bağlı görevlerindedir; ekran uyarı cümlesini söyler (yedi dil). Yarış işleyici düzeyinde kurulur. Aynı kararı gösteren iki bağ varsa karar ilk bağı gösterir.
+- [ ] S51-K1 — (HM) Başka kiracının toplantısı 404'tür. Kendi toplantısında başka kiracının bağını gönderen istek, uydurma bağ
+      gönderenle aynı 409 ve aynı gövdeyi alır.
+- [ ] K-1 — (W) Görevi olan kararın metni silinip kaydedilir, ya da yayımlanırsa istek 0'dır (düzeltme yarısı S37 P3'te, D-2), satır işaretlenir. Sabotaj: boş bağlı satır sessizce düşer → K-1 kırmızı.
+
+**Tests.** İşleyici, HTTP, gerçek Mongo ve ekran testleri. Sabotaj: (a) bağ, satırın gönderdiği değerden değil konumdan alınır → S51-1, S51-2,
+S51-3, S51-10; (b) tam örtme denetimi kaldırılır → S51-6; (c) yineleme denetimi kaldırılır → S51-7; (d) yabancı bağ denetimi
+kaldırılır → S51-7; (e) kesişim denetimi kaldırılır → S51-7; (f) düzeltme yolunda denetim çağrılmaz → S51-6; (g) ekran
+silinen bağı göndermez → S51-4; (h) ekran satır bağını göndermez (kayıt ve düzeltme yolu ayrı ayrı) → S51-4, S51-5; (i) numara denetimi kaldırılır →
+S51-9; (i2) numara yerine `Version` karşılaştırılır → S51-9; (j) taslak reddi kaldırılır → S51-9; (k) görev bağına sürüm numarası ya da kod yazılmaz → S51-10; (k2) kararın bağı yalnız koda bakar, sürüme bakmaz → S51-10; (l) karar silinince
+toplantı–görev bağı da silinir → S51-8; (n) kiracı süzgeci kaldırılır → S51-K1; (o) dolu karar reddi kaldırılır → S51-14; (p) sürüm denetimi anahtardan
+önce yapılır → S51-12; (q) pencere her gönderimde yeni anahtar üretir → S51-12; (q2) anahtar yalnız koda göre saklanır, (q3) sunucu anahtarın kararını karşılaştırmaz → S51-12; (r) son okuma yapılmaz, `DecisionLinked`
+hep doğru döner → S51-12, S51-13; (s) iki bağdan sonuncusu seçilir → S51-13; (v) bağ yazımına, (v2) görev komutuna, (v3) gündem maddesi yazımına isteğin iptal belirteci verilir, (v4) 200 yolu maddenin eksik bağını tamamlamaz, (v5) maddenin toplantısına bakmaz, (v6) dolu bağı ezer → S51-15; (y) pencere istekten önce kapanır → S51-16; (t) görev yayımlanmış sürüme de yazılır → S51-10 (bayt bayt aynı); (u) başka kiracının bağına ayrı cevap verilir → S51-K1.
+
+**Existing tests that break.** `T/Meetings/MinutesDecisionTaskBridgeTests.cs`: taslaktaki karara görev bağlayan beklentiler kuralla birlikte değişir (409); yayımlanmış karar beklentileri güncel numarayı taşır; `An_unknown_decision_code_is_404` testinin verisi yayımlanmış olur ve istek güncel numarayı taşır (yoksa önce 409 alır), 404 iddiası kalır.
+Yalnız derleme için uyarlanacaklar (kurucu ya da arayüz değişir, iddia değişmez): `MeetingReportExportCapTests.cs:119-124`, `MinutesCommandHandlerTests.cs:81-88`, `MinutesPublishRuleTests.cs:122`, `MeetingReadVersionRaceMongoTests.cs:127`.
+`MeetingReadVersionRaceMongoTests.cs:451` çevresi: karara yazma yarışı kalkar, yerini S51-13 alır. Değişecek her iddia dağıtımdan önce adıyla ve nedeni ile yazılır; başka iddia değişmez. Ekran: `minutes-editor-publish.test.js` (yalnız S36_K2'nin üçüncü cümlesi) değişir; `minutes-editor-lock.test.js`,
+`task-request-fix5-sentences.test.js` okunur. Koşulmadı.
+
+**Teslim ölçütü:** TÖ ve KÖ. Referans: bugünkü tutanak sayfası; yeni ekran yoktur.
+**Depends on:** S36 (ikisi birlikte gönderilir); S37 bundan sonradır. **Evidence:** E5 + persistence L3.
+**Estimate:** 6–10,25 saat (pencerenin istek sürerken açık kalması ve maddenin eksik bağı 0,5–1; kopan bağlantıda işin tamamlanması 0,25–0,5; satır bağının taşınması 2,5–4; bağın iki alanı, tek hesap, yayımlanmış karardan açma ve retler 1,25–2; denetim, sabotaj ve
+koşular 1,5–2,75).
+
+**Known limits.** Aynı ana düşen iki istekte ikinci görev, bağı yazılma sırasına göre uyarısız da kalabilir (iki cevap da `DecisionLinked = true` okur); görev toplantının bağlı görevlerindedir. Dilim ileriye dönüktür; veri taşıması yoktur. Bağın iki alanı boş olan eski, yayımdan sonra açılmış görevler bir karara yerleştirilmez, toplantının bağlı görevlerinde kalır.
+Görevin bağı yazılırken aynı anda düzeltme de yazılıyorsa cevap `DecisionLinked = true` dönüp görev yeni sürümde hiçbir kararda görünmeyebilir; görev kaybolmaz ve yanlış karara yerleşmez.
+Bağlanamayan görevden sonra karar yeni sürümde bağsız görünür, o karardan yeniden görev açılabilir; uyarı bildirimi ilk görevin nerede olduğunu söyler.
+
+### 24.57 S37 — Beş iş metni (P1–P5)
+
+**Status: draft / not approved.** §24.40'ın davranışını tamamlar. Çelişkide bu bölüm geçerlidir. Sıra S36 → S51 → P1 → P2 → P3 → P4;
+P5 ile P3'ün görev satırı S38 ve S39 birleştikten sonra gelir. Hepsi aynı ekran betiğine yazar, aynı anda tek yazar vardır. (M) gerçek
+Mongo ile sunucu testi, (J) ekran testidir. Ekranlar sahibin gördüğü çizimdeki düzendedir. İş metni `execution/domains/management-governance/work-packs/meetings/prompts/` altındadır; kesin sürümü ve özeti kuyruk satırında ve kapı başlığında yazar, dosya listesi oradadır. Bu bölümle çelişirse bu bölüm geçerlidir.
+
+#### P1 — Düzeltme
+
+- Düzeltme isteği başlanan sürümün numarasını taşır (`expectedVersionNumber`). Son sürüm o değilse sunucu 409 `MEETING_MINUTES_CONCURRENCY_CONFLICT` döner ve hiçbir şey
+  yazmaz; S51'in aynı kodlu bağ reddi de aynı birleştirme akışına girer. Alan yalnız sürüm 1'in düzeltmesinde boş olabilir. Bu denetim "yayımlanmış mı"dan sonra, "boş mu"dan öncedir; göremeyen kişi
+  yine önce 404 alır. Kararın metni ile karar sahibi ayrı alan sayılır.
+- 409'da yazılan kaybolmaz. Kişinin dokunmadığı alanda ötekinin değeri korunur ve ekrana alınır. Uyarı yalnız ikisinin de
+  değiştirdiği alanda çıkar, "X yerine Y olur" diye yazar; o zaman yeni sürüm açılmadan yayımlanamaz, bilerek yayımlayanın değeri
+  geçerli olur. İki kişi de karar eklediyse önce ötekinin, sonra bu kişinin kararı gelir; numaralar yeniden verilir, hiçbiri silinmez.
+- Bir şey yazılmışken "Vazgeç" sorar; yazılmamışsa sormaz.
+- Eski sürüm salt okunur açılır; üstte hangi sürümün geçerli olduğu yazar.
+- **(Pencerenin görünüşü ve sözleri: sahip bakacak; kodu §24.60 b'deki söze bağlıdır.)** Bitişi gelmemiş toplantıda Yayımla penceresi uyarır, engellemez; başlamamış toplantı §24.39'daki gibi reddedilir. Pencere
+  tutanağın posta ile gitmediğini söyler.
+- §24.40'ın "last one wins" sınırı ve "The server does not change" cümlesi bu bölümle kalkar.
+
+- [ ] S37-P1-1 — (M) Sürüm 1'den başlayan düzeltme, sürüm 2 varken 409 alır; satır sayısı ve sürüm 2 değişmez. Sabotaj: w1: karşılaştırma kaldırılır.
+- [ ] S37-P1-2 — (M) Alan yokken sürüm 1'in düzeltmesi 201 alır; sürüm 2'nin düzeltmesi 409 alır ve yazma yok. Sabotaj: w2: boş değer her zaman son sürüm sayılır; w2b: boş değer hep reddedilir.
+- [ ] S37-P1-3 — (M) Toplantıyı göremeyen kişi yanlış sürümle de 404 alır, 409 almaz. Sabotaj: w3: sürüm denetimi erişimden öne alınır.
+- [ ] S37-P1-4 — (J) 409'dan sonra kip açık, yazılan metin, katılım ve gerekçe ekranda (not yarısı P2'de ölçülür). Sabotaj: w4: ret sonrası `reload` alanları kurar.
+- [ ] S37-P1-5 — (J) Çakışma varken yeni sürüm açılmadan ikinci istek gitmez; çakışma yokken gider; açılınca gider ve yeni numarayı taşır. Sabotaj: w5: "görüldü" denetimi kaldırılır; w5b: ikinci istek eski numarayı gönderir.
+- [ ] S37-P1-6 — (J) **Örnek:** A kişisi, C'yi Katılmadı yapar; bu kişi yalnız gerekçe ve bir karar metni değiştirir. Gövdede C Katılmadı'dır, bu kişinin metni de vardır, çakışma uyarısı yoktur. Sabotaj: w6: birleştirme kapatılır.
+- [ ] S37-P1-7 — (J) İki kişi de karar ekleyince gövdede önce ötekinin, sonra bu kişinin kararı vardır; ikisi de ekrandadır; var olan kararların sırası değişmez. Sabotaj: w7: yalnız ekrandaki kararlar gönderilir; w7b: bu kişinin kararı öne konur.
+- [ ] S37-P1-7b — (M) Görevi olan karar D-1 iken iki kişi de karar ekler: son sürümde D-1'in görev bağı aynıdır, eklenen iki kararda bağ yoktur, üç karar vardır. Sabotaj: w7c: `MergeDecisions` bağı satırdan almaz.
+- [ ] S37-P1-7d — (J) 409 birleştirmesinden sonra gövdede D-1'in `recordLinkId` değeri aynıdır, eklenen iki kararda bağ yoktur. Sabotaj: w7e: gövde bağı göndermez.
+- [ ] S37-P1-7e — (J) Biri kararın metnini, öteki karar vereni değiştirdiyse ikisi de korunur, uyarı yoktur. Sabotaj: w7f: ikisi tek alan sayılır.
+- [ ] S37-P1-7c — (J) İki kişi aynı kararı değiştirdiyse uyarı o kararı yazar; ayrı satırlarda ayrı satır çıkar. Sabotaj: w7d: uyarı yalnız ilk farkı yazar.
+- [ ] S37-P1-8 — (J) Eski sürüm açıkken hiçbir alan ve gönderme düğmesi yok; dönünce geçerli sürüm gelir, istek 0. Sabotaj: w8: salt okunur kipi kaldırılır.
+- [ ] S37-P1-9 — (J) Değişiklik varken Vazgeç sorar, "Düzeltmeye Dön" yazılanı korur; değişiklik yokken sormaz. Sabotaj: w9: soru kaldırılır; w10: hep sorulur.
+- [ ] S37-P1-10 — **(Görünüşü sahip bakacak; kodu §24.60 b)** (J) Bitmemiş toplantıda uyarı satırı var, yayım yapılabilir; bitmişte bitiş saati cümlesi yok. Sabotaj: w11: saat karşılaştırması ters çevrilir.
+- [ ] S37-P1-11 — (J) İkisi de C'nin katılımını değiştirirse uyarı yalnız onu "X yerine Y olur" diye yazar; onaydan sonra gövdede bu kişinin değeri vardır. Sabotaj: w12: çakışmada onunki sessizce alınır; w12b: dokunulmayan alan da uyarıda yazar.
+- [ ] S37-P1-12 — (J) Başka neden kodlu 409'da ve 400'de sürümler yeniden okunmaz. Sabotaj: w13: her redde yeniden okunur.
+
+#### P2 — Notlar
+
+- Tutanakta düz yazı "Notlar" alanı vardır: en çok 10.000 karakter, boş olabilir. Taslakta gönderilmezse değişmez, boş gönderilirse
+  silinir. Yayımda donar; düzeltmede gönderilmezse son sürümden kopyalanır.
+- Boş tutanak kuralı "karar yok, katılım yok, not da yok" olur (§24.39).
+- Not rapora, dosyaya, postaya, takvim dosyasına, göreve ve günlüğe yazılmaz.
+- Yayımlanmamış tutanağın içeriğini yalnız tutanak yazma ya da yayımlama yetkisi olan okur; yayımlanınca toplantıyı görebilen okur
+  (ikinci onaylayan evet dedi, 29 Aralık; metnin onayı bu paketin onayıyla alınır). Toplantıyı göremeyen 404 alır. Görebilen ama iki
+  yetkisi de olmayan kişiye taslak sürüm yalnız numarası ve durumuyla döner: karar, katılım, not, karar sahibi ve bağlı görev listesi boştur,
+  `contentWithheld = true`'dur. `read-all` ve `manage-all` tek başına içeriği açmaz; yetki yalnız iki tutanak anahtarından okunur. Ekran
+  "Tutanak henüz yayımlanmadı." yazar (7 dil); karar, katılım ve not kartı çizmez. Toplantı Bilgileri kartı ve Sürüm Geçmişi'nin numara ve
+  durum satırı kalır.
+- Boş tutanak cümlesi (`ErrorMinutesEmpty`, 7 dil) "Tutanak boş: karar, not ya da katılım girin." olur; değeri P4 değiştirir.
+
+- [ ] N-1 — (M) 10.000 karakter kaydolur; 10.001 karakter 400 alır ve kayıt değişmez. Sabotaj: n1: sınır kaldırılır.
+- [ ] N-2 — (M) Alan gönderilmeyen taslak kaydı notu korur; boş gönderilen siler. Sabotaj: n2: `null` da siler; n2b: boş metin yok sayılır.
+- [ ] N-3 — (M) Yalnız notu olan tutanak yayımlanır; üçü de boşsa 400 `MEETING_MINUTES_EMPTY`. Sabotaj: n3: `IsEmpty` notu saymaz.
+- [ ] N-4 — (M) Düzeltmede alan yoksa not yeni sürüme kopyalanır; değişirse sürüm 1'in notu aynı kalır. Sabotaj: n4: kopyalama kaldırılır; n4b: eski satır güncellenir.
+- [ ] N-5 — (M) Toplantıyı göremeyen kişi uzun notla da 404 alır; yazma yetkisi olmayan 403 alır; başka kiracı 404 alır. Sabotaj: n5: sınır denetimi erişimden öne alınır.
+- [ ] N-6 — (M) Nota konan benzersiz sözcük rapor yanıtında, üç dışa aktarmada, gönderilen postada, takvim dosyasında, karardan açılan görevde ve yakalanan günlükte yoktur. Her yüzeyde önce orada bulunması gereken bir metnin (başlık, karar) bulunduğu ölçülür. Dosya, HTTP ile değil `ExportMeetingReportQuery` gönderilerek ölçülür; aktarma ucu kapalıyken de geçerlidir. Sabotaj: n6a: rapor satırına, n6b: postaya, n6c: takvim dosyasına, n6d: görevin açıklamasına not eklenir.
+- [ ] N-7 — (J) Yazılan not "Taslağı Kaydet", "Yayımla" ve "Düzeltme Yayımla" isteğindedir; silinen not boş metin gider; kayıt sonrası ekranda aynı satır sonlarıyla durur. Sabotaj: n7: gövdeden alan çıkarılır; n7b: yalnız düzeltme gövdesinden çıkarılır.
+- [ ] N-8 — (J) `<img onerror>` gibi metin kilitli hâlde yazı olarak görünür, öğe oluşmaz. Sabotaj: n8: kaçış kaldırılır.
+- [ ] N-9 — (J) Yayımlanmış ve yalnız okunan hâlde kutu yoktur; not yoksa kart da yoktur. Sabotaj: n9: kart her zaman çizilir.
+- [ ] N-10 — (J) Yeni anahtarlar 7 dil dosyasında da vardır. Sabotaj: n10: bir dilden anahtar silinir.
+- [ ] N-11 — (M) Taslağın içeriği, toplantıyı görebilen ama tutanak yazma ve yayımlama yetkisi olmayan kişiye verilmez; yayımlanınca
+  verilir. Yanıtta sürüm numarası, durum ve `contentWithheld = true` vardır; taslaktaki benzersiz karar, not ve kişi adı gövdede geçmez.
+  `read-all` ve `manage-all` sahipleri de aynı yanıtı alır; yalnız yazma ve yalnız yayımlama yetkisi olan iki kişi içeriği okur. Sabotaj: n11: yetki denetimi
+  kaldırılır; n11b: `read-all` ya da `manage-all` yeterli sayılır (iki koşu).
+- [ ] N-12 — (J) `contentWithheld` gelince karar, katılım ve not kartlarının yerinde "Tutanak henüz yayımlanmadı." yazar; Toplantı Bilgileri kartı durur. Sabotaj: n12: kartlar boş çizilir.
+
+#### P3 — Kararlar ve karardan görev
+
+- Karar düz yazı okunur; kalem yalnız o satırı açar; "Tamam" boş metni kabul etmez. Yeni karar "Karar Ekle" ile açılan alandan
+  eklenir. Taslakta, kaydedilmiş ya da edilmemiş her karar kaldırılırken sorulur; bu,
+  §24.41'deki sorunun yerini alır.
+- Düzeltme kipinde yayımlanmış kararda çöp kutusu yoktur; yalnız o düzeltmede eklenen kararda vardır. Sunucu, açıkça bildirilen
+  silmeyi kabul eder (S51-5); ekran bu sürümde göndermez. Düzeltmede eklenen karar kaldırılırken de sorulur.
+- Görev, yayımlanmış tutanaktaki karardan açılır ve doğrudan sorumlusuna gider. Taslakta "Karardan görev, tutanak yayımlanınca
+  açılabilir." yazar. "Görev Oluştur", kişide toplantı düzenleme ve görev açma yetkisi birlikte
+  varsa çizilir (sunucunun bugün istediği iki yetki; yenisi yoktur); eski sürüm açıkken çizilmez. Görevi olan karar "Göreve dönüştü" rozetiyle ayrılır; görev satırı kararın altındadır.
+- Pencerede kararın metni durur, görev adı onunla dolu gelir. Bağ kurulamadıysa ekran uyarı bildirimiyle görevin toplantı ayrıntısında
+  olduğunu söyler.
+- Görev satırı Ayrıntı'daki satırla aynı parçadır. Görme izni olmayan "Erişiminiz olmayan bir görev" okur; ad, kişi ve gün
+  yanıtta da yoktur.
+- Telefonda sayfanın altında ikinci düğme çifti vardır; [K32] istisnası Tutanak ve Seri formuna da uygulanır (Seri formu ikinci sürüm, §24.60).
+
+- [ ] D-1 — (J) Taslakta karar düz yazıdır; kaleme basınca yalnız o satır açılır. Sabotaj: d1: bütün satırlar açılır.
+- [ ] D-2 — (J) "Tamam" boş metinde satırı kapatmaz ve hatayı altında yazar; "Vazgeç" ve Esc eski metni ve karar vereni getirir. Açık satırın metni boşken "Taslağı Kaydet" istek göndermez. Sabotaj: d2: boş denetimi kaldırılır; d2b: Vazgeç yazılanı tutar; d2c: boş satır sessizce düşer.
+- [ ] D-3 — (J) Alttaki alana yazılıp "Ekle"ye basılmayan karar kayıt isteğindedir ve sondadır. Sabotaj: d3: alan okunmaz.
+- [ ] D-4 — (J) Yayımlanmış tutanakta karar kartında metin kutusu, kalem ve çöp kutusu 0'dır; 2.000 karakterlik karar tam okunur. Sabotaj: d4: kapalı kutu geri gelir.
+- [ ] D-5 — (J) Kaldırma sorar; "Vazgeç"te liste ve istek değişmez. Sabotaj: d5: soru kaldırılır.
+- [ ] D-6 — (J) Taslakta ve düzeltme kipinde "Görev Oluştur" 0'dır; yayımlanınca yalnız görevi olmayan kararlarda vardır. Sabotaj: d6: düğme taslakta da çizilir; d6b: kipte de çizilir; d6c: görevi olan kararda da çizilir.
+- [ ] D-24 — (J) İki yetkiden biri eksikse ve eski sürüm açıkken "Görev Oluştur" 0'dır; ikisi de varsa ve güncel sürüm açıksa çizilir. Sabotaj: d24: yalnız biri aranır; d24b: eski sürümde de çizilir.
+- [ ] D-7 — (M) Görevi okuyabilen kişi ad, sorumlu, son gün, durum ve gecikti bilgisini alır. Sabotaj: d7: alanlar doldurulmaz.
+- [ ] D-8 — (M) Okuyamayan kişinin yanıtında bu dört alan boştur ve yanıt metninde sorumlunun adı geçmez. Sabotaj: d8: alanlar maskeden önce doldurulur.
+- [ ] D-9 — (M) Toplantıyı göremeyen ve başka kiracıdaki kişi 404 alır. Sabotaj: d9: görünürlük denetimi kaldırılır.
+- [ ] D-10 — (J) Aynı görev Ayrıntı'da ve Tutanak'ta aynı HTML parçasıyla çizilir. Sabotaj: d10: Tutanak kendi satırını kurar.
+- [ ] D-14 — (J) Yayımlanmış tutanakta görevi olmayan karar varken kart açıklamasında "Karar kendiliğinden göreve dönüşmez; yapılacak bir iş varsa Görev Oluştur'a basın." vardır; taslakta, hepsinin görevi varken, düzeltmede ve görev açma hakkı yokken yoktur. Sabotaj: d14: cümle her zaman yazılır.
+- [ ] D-11 — (J) Bütün yeni düğmelerin erişilebilir adı karar numarasını taşır; satır kapanınca odak kalemdedir. Sabotaj: d11: ad kaldırılır; d11b: odak taşınmaz.
+- [ ] D-15 — (J) Telefonda sayfanın altında ikinci düğme çifti vardır ([K32]); üsttekiyle aynı işlevi çağırır, aynı anda soluklaşır, çift basış tek istek gönderir; geniş ekranda görünmez. Sabotaj: d15: alttaki düğme kilidi okumaz.
+- [ ] D-16 — (J) Sayfa açılınca ekleme alanı kapalıdır; "Karar Ekle" açar, Enter ekler ve alan açık kalır, Esc yazılanı silip kapatır ve odağı "Karar Ekle"ye verir. Sabotaj: d16: alan açık başlar; d16b: Esc yazılanı tutar.
+- [ ] D-17 — (J) Düzeltmede satır açıkken kararın rozeti ve görev kutusu görünür. Sabotaj: d17: açık satırda görev kutusu çizilmez.
+- [ ] D-18 — (J) Görevi olan kararda "Göreve dönüştü" rozeti ve göreve bağlantı vardır, olmayanda rozet yoktur; görevi okuyamayanda rozet durur, bağlantı yoktur. Bağı dolu, görevi silinmiş kararda rozet ve "Görev bulunamadı" vardır, "Görev Oluştur" yoktur. Liste okunamadıysa "Görev bulunamadı" 0'dır, "Görevler yüklenemedi." vardır. Sabotaj: d18: rozet her kararda çizilir; d18b: okuyamayana da bağlantı çizilir; d18c: düğme görev satırının yokluğuna bakar; d18d: liste hatası boş liste sayılır.
+- [ ] D-19 — (J) Taslakta en az bir karar varken "Karardan görev, tutanak yayımlanınca açılabilir." bir kez yazar; karar yokken, yalnız okuyanda ve yayımdan sonra yoktur. Sabotaj: d19: cümle her satırda yazılır; d19b: yayımdan sonra da kalır.
+- [ ] D-20 — (J) Pencerede kararın metni vardır, görev adı onunla dolu ve seçilidir; 2.000 karakterlik kararda ad 200'ü aşmaz ve sözcük ortasında bitmez. Ayrıntı'dan açılan pencerede karar metni yoktur, ad boştur. Sabotaj: d20: ad boş gelir; d20b: 200'de kesilmez; d20c: Ayrıntı'da da karar satırı çizilir.
+- [ ] D-21 — (J) İstek kararın kodunu ve sürüm numarasını taşır; çift basış tek istektir; istek sürerken Esc ve "Vazgeç" pencereyi kapatmaz. Sabotaj: d21: numara gönderilmez; d21b: kilit kaldırılır; d21c: pencere istek sürerken kapanır.
+- [ ] D-22 — (J) Düzeltmeden sonra görev kendi kararının altında çizilir: öne karar eklenmiş sürümde görev kaydığı karardadır, başka kararda ve "Yayımlandıktan sonra eklenen görevler"de yoktur. Sabotaj: d22: ekran görevi satırın bağıyla değil sıra numarasıyla eşler.
+- [ ] D-23 — (J) 409'da ve atanamayan sorumlunun 400'ünde pencere açık kalır, yazılanlar durur; 409'da kendi cümlesi, 400'de ortak genel hata cümlesi görünür. `DecisionLinked=false` yanıtında başarı bildirimi yoktur; S51'in cümlesiyle `warning` bildirimi vardır. Sunucu hatasında pencere açık kalır, yeniden basış aynı anahtarı gönderir. Sabotaj: d23: pencere kapanır; d23c: hatada anahtar yenilenir; d23b: başarı bildirimi çıkar.
+- [ ] D-12 — (elle, CT) 375 pikselde yatay taşma yoktur (gerçek tarayıcı ölçümü).
+
+#### P4 — Katılım
+
+- Toplantı başlamış ve hiç sürüm yokken: düzenleyen ve daveti kabul eden "Katıldı", reddeden "Katılmadı", yanıt vermeyen "Seçilmedi"
+  gelir. "Zaten yapıldı" ile yazılan toplantıda seçilen kişi "Katıldı"dır. Başlamamış toplantıda, kayıtlı taslakta ve düzeltmede
+  hiçbir değer kendiliğinden dolmaz.
+- Yalnız kendiliğinden dolan ve dokunulmayan işaretle tutanak kaydedilmez ve yayımlanmaz; Yayımla soluk durur, nedeni yanında yazar.
+- Yayımla penceresi seçilmeyeni sayısıyla ve adıyla yazar, yayımı engellemez (görünüşü sahip bakacak, §24.60 b).
+
+- [ ] A-1 — (J) Sürüm yokken düzenleyen ve kabul eden Katıldı, reddeden Katılmadı, yanıt vermeyen Seçilmedi gelir. Sabotaj: a1: yanıt vermeyen de Katıldı sayılır.
+- [ ] A-2 — (J) Kayıtlı taslakta kaydı olmayan, daveti kabul etmiş kişi Seçilmedi kalır. Sabotaj: a2: varsayılan her açılışta uygulanır.
+- [ ] A-3 — (J) Düzeltmede boş kalan kişi dolmaz; değişiklik yapılmadan gönderme "Hiçbir şey değişmedi" der. Sabotaj: a3: varsayılan düzeltmede uygulanır.
+- [ ] A-4 — (J) Sayfa açılınca yazma isteği 0'dır; bir karar yazılıp "Yayımla"ya basılınca istek dolu gelen değerleri taşır, Seçilmedi'yi taşımaz. Sabotaj: a4: Seçilmedi, Katılmadı diye gider.
+- [ ] A-5 — (J) Yazma hakkı olmayan, sürümü olmayan tutanakta hiç kimseyi "Katıldı" görmez. Sabotaj: a5: varsayılan hakka bakmaz.
+- [ ] A-6 — **(Görünüşü sahip bakacak; kodu §24.60 b)** (J) Pencere seçilmeyenlerin sayısını ve adını yazar ve yayım yapılabilir; herkes seçiliyse seçilmeyen kişi cümlesi yoktur; bitiş saati gelmemişse uyarı yalnız onu yazar. Sabotaj: a6: uyarı kaldırılır; a6b: yayım engellenir.
+- [ ] A-7 — **(Görünüşü sahip bakacak; kodu §24.60 b)** (J) Pencere katılan kişi sayısını ekrandaki, henüz kaydedilmemiş işaretlerden yazar; kimse katılmadıysa "Katılan seçilmedi." yazar. Sabotaj: a7: sayı kayıtlı taslaktan okunur.
+- [ ] A-8 — (J) Anahtar kapanınca Katılmadı, "Mazeretli" seçilince istekte Mazeretli gider. Sabotaj: a8: iki düğme aynı değeri yazar.
+- [ ] A-9 — (J) Anahtar ve düğmelerin adı kişinin adını taşır; klavyeyle değişir, odak aynı kişide kalır. Sabotaj: a9: çizimden sonra odak düşer.
+- [ ] A-10 — (J) "Zaten yapıldı" ile yazılan toplantının ilk tutanağında seçilen kişiler Katıldı gelir. İşaret kayda yazılmaz ve yetki vermez; S39 kayıttan sonra Tutanak'ı adres işaretiyle (`?held=1`) açar. S39 birleşince ölçülür. Sabotaj: a10: işaret okunmaz.
+- [ ] A-11 — (J) Kabul eden kişi varken hiçbir şeye dokunmadan "Yayımla" istek göndermez; bir işareti değiştirince gönderir. Sabotaj: a11: dolu gelen değer içerik sayılır.
+- [ ] A-13 — (J) Yalnız katılımı olan kayıtlı taslak, hiçbir şeye dokunmadan yayımlanır; boşaltılıp kaydedilebilir. Sabotaj: a13: kayıtlı işaret de içerik sayılmaz.
+- [ ] A-14 — (J) Boşken Yayımla'nın yanında neden yazar ve düğme ona bağlıdır; karar, not ya da işaret girilince kalkar; geri silinince döner. Sabotaj: a14: durum yalnız sayfa açılırken hesaplanır.
+- [ ] A-15 — **(Görünüşü sahip bakacak; kodu §24.60 b)** (J) Pencere karar sayısını yazar; karar yokken "Karar yazılmadı." der. Alttaki alanda yazılı kalan karar da sayılır. Altta "E-posta gönderilmez." vardır. Sabotaj: a15: sayı kayıtlı taslaktan okunur; a15b: e-posta cümlesi kaldırılır.
+- [ ] A-16 — (J) Kartın açıklaması ilk taslakta, "zaten yapıldı"da, düzeltmede ve başlamamış toplantıda kendi cümlesini yazar: ilk taslakta "Daveti kabul edenler katıldı olarak işaretlidir. Gelmeyeni kapatın, sonradan geleni açın."; "zaten yapıldı"da "Seçtiğiniz kişiler katıldı olarak işaretlidir. Gelmeyeni kapatın."; ötekilerde "Toplantıya kimler katıldı?". Sabotaj: a16: ilk cümle sabit bırakılır.
+- [ ] A-12 — (J) Başlamamış toplantıda kabul eden ve reddeden kişi Seçilmedi gelir. Sabotaj: a12: başlangıç saatine bakılmaz.
+
+#### P5 — Toplantı Bilgileri kartı
+
+- Tutanak sayfasının üstünde ad, tarih, saat ve saat dilimi, yer, düzenleyen ve tür yazar. Yalnız okunur, yeni istek yoktur. S32'nin görüşme
+  adresi kuralını kullanır (I-7); S32, S38 ve S39 birleşmeden başlamaz.
+
+- [ ] I-1 — (J) Altı alan doğru değerle yazılır; ad, Ayrıntı'ya bağlantıdır. Sabotaj: i1: tür alanı boş bırakılır.
+- [ ] I-2 — (J) Aynı an için tarih ve saat metni Ayrıntı'dakiyle aynıdır; altında saat diliminin adı vardır. Sabotaj: i2: `toLocaleString` kullanılır.
+- [ ] I-3 — (J) Adında `<img onerror>` olan toplantıda öğe oluşmaz; yer ve düzenleyen adı da kaçışlanır. Sabotaj: i3: kaçış kaldırılır.
+- [ ] I-4 — (J) Rozet taslak, yayımlandı ve sürüm numarasını bugünkü kuralla yazar; durum değişince kartta yenilenir. Sabotaj: i4: rozet yalnız ilk okumada yazılır.
+- [ ] I-5 — (J) Toplantı bulunamayınca kart çizilmez, bugünkü uyarı kalır; sayfa için ek istek 0'dır. Sabotaj: i5: kart her zaman çizilir.
+- [ ] I-7 — (J) Tutanağı yayımlanmamış toplantıda izinli görüşme adresi bağlantıdır; yayımlanmış ya da iptal edilmişte ve tanınmayan adreste düz metindir. Sabotaj: i7: durum denetimi kaldırılır.
+- [ ] I-6 — (J) Dört yeni metin (kart açıklaması "Bu tutanağın toplantısı.", Tarih, Saat, süre kalıbı) 7 dilde de vardır. Sabotaj: i6: bir dilden silinir.
+
+**Permissions.** Yeni yetki anahtarı yoktur. **Tenant isolation.** Başka kiracının kaydı 404'tür. **L10n.** Yeni metinler yedi dilde iş
+metninde yazılır. **Evidence:** E4 + persistence L3; P3'ün görev satırı E5. **Estimate:** §24.7 "R4 saatleri".
+
+### 24.58 Çizim turunun ekran değişiklikleri
+
+**Status: draft / not approved.** İş metni `execution/domains/management-governance/work-packs/meetings/prompts/` altındadır; kesin sürümü ve özeti kuyruk satırında ve kapı başlığında yazar, dosya listesi oradadır. Bu bölümle çelişirse bu bölüm geçerlidir.
+
+- **Açılış süzgeci (S38 P1).** Durum kutusu boşken liste bitmemiş toplantıları gösterir; "Hepsi" seçilince tamamlanmış ve iptal edilmiş de
+  görünür. Boş kutuda üç durumu ekran, fabrikanın kurduğu isteğin adresine `beforeSend`'de ekler (`ajax.data` yazılmaz); "Hepsi" seçiliyken
+  onun değeri adresten çıkarılır, `status` hiç gönderilmez ve sunucu bütün durumları verir. `status` yinelenebilir. Oturum yenilendikten sonra yeniden denenen
+  istekte (`_retried`) adrese yeniden dokunulmaz. Sunucu boş değeri yorumlamaz. Süzgeç rozetine, kutu boşken 1'i ekran ekler
+  (`DtDefaults.updateVisualState`; S38-14) ve sütun olaylarından sonra da yeniden yazar; takvim, kutu boşken durum göndermez
+  [K35]. Ortak dosyada seçenek gerekmez. "Sıfırla" açılış hâline döner.
+- **Saat dilimi (S38 P1, S39, S38 P2, S37 P5).** (Seri formu ikinci sürüm, §24.60.) Form, Ayrıntı, Seri formu ve Tutanak, saatin yanında tarayıcının saat diliminin adını yazar.
+  Saat hesabı değişmez.
+- **Tür formu (S38 P2).** **(ikinci sürüm, §24.60)** E-İmza ve Kalite Kaydı anahtarları şimdilik yalnız kayıttır; açıklama bunu söyler. İmza işi (S14) gelince cümle
+  onunla birlikte değişir.
+- **Seri formu ve listesi (S38 P2).** **(ikinci sürüm, §24.60)** Sütun ve alan "Son açılan toplantı"dır. Başlangıç günü ve saati ayrı kutulardadır; son gün yalnız
+  gündür ve o gün dahildir. Dokunulmayan değer değişmez. Düzenlemede "değişiklik yalnız bundan sonra açılacak toplantıları
+  etkiler" yazar. Eksik alan altında, sayısı üstte yazar.
+- **Rapor (S38 P2).** **(ikinci sürüm, §24.60)** Kapsam cümlesi kişinin görme hakkına göre yazar.
+- **Bildirimler.** Kaydı değiştiren işlemin sonucu ürünün ortak bildirimiyle söylenir. Düzeltilecek hata pencerede kalır, genel hata ortak
+  bildirimdir; yazılan kaybolmaz. Silme sorusu kalır.
+- **"Karar sahibi" (S37 P3, S38 P2).** **(Rapor yarısı ikinci sürüm, §24.60)** Kararın kişisi her ekranda "Karar sahibi" diye yazar: Tutanak ve Toplantı Raporu. Bugünkü
+  `DecidedByLabel` (`MinutesEditorIndex`) ve `ColDecisionBy` (`MeetingReportIndex`) değerleri 7 dilde değişir; anahtar, alan ve kural değişmez.
+- **Geçmiş çizgisi.** Sürüm Geçmişi, simgeli ortak geçmiş çizgisinden çizilir (yeni ortak dosya; §24.42 izin 22).
+- **Ortak gündem satırı (2. parça, S40 ile; bu sürümde değil).** Yerinde düzeltmede kayıt başarısız olursa yazılan kaybolmaz ve hata görünür; Esc kaydetmeden eski
+  metne döner.
+
+**Sade yazılar (F-10).** **(ikinci sürüm, §24.60)** Yalnız değerler değişir, anahtarlar aynı kalır:
+
+| Anahtar | Yeni değer |
+|---|---|
+| Types `PageDescription` | Toplantı oluştururken seçilen türler ve hazır gündemleri. |
+| Types `DefaultActionTaskType` | Toplantıdan Açılan Görevin Türü |
+| Types `DefaultActionTaskTypeHint` | Bu türün toplantılarından açılan görevler bu türle gelir. |
+| Types `DeleteConfirmText` | Bu işlem geri alınamaz. Bir toplantının kullandığı tür silinemez. |
+| Series `PageDescription` | Düzenli aralıkla tekrarlanan toplantılar. Günü yaklaşan toplantı kendiliğinden açılır. |
+| Series `IntervalHint` | Kaç dönemde bir. Haftalıkta 2 yazarsanız iki haftada bir olur. |
+| Series `LeadTimeDaysHint` | Toplantı, gününden bu kadar önce kendiliğinden açılır. |
+| Series `ChainAsFollowUpHint` | Her yeni toplantı bir öncekinin devamı olur ve açık kalan işlerini taşır. |
+| Series `DeleteConfirmText` | Yalnız seri silinir. Serinin açtığı toplantılar kalır. |
+
+Seri formunun kart açıklamaları: "Serinin adı, türü ve yeri.", "Toplantının ne sıklıkta ve hangi saatte tekrarlanacağı.", "Her toplantıya davet
+edilecek kişiler.", "Serinin nasıl çalışacağı."
+
+**Acceptance criteria** (S38 P2 eki; S38 ve S39'un öteki satırları §24.48 ve §24.50'dedir)
+- [ ] F-1 — **(ikinci sürüm, §24.60)** Tür formunda iki açıklama yeni metni 7 dilde gösterir; eski "sonraki bir dilimdedir" cümlesi hiçbir dilde yoktur. Sabotaj: f1: bir dilin değeri eski hâline çevrilir.
+- [ ] F-2 — **(ikinci sürüm, §24.60)** Seriler listesinin başlığı ve formdaki alan aynı yeni adı yazar. Sabotaj: f2: formda sabit yazı kullanılır.
+- [ ] F-3 — **(ikinci sürüm, §24.60)** Gün ve saat kutusundan kurulan `startsAt`, aynı gün ve saatin eski tek kutudan kurulan değeriyle aynıdır (yaz saati uygulayan bir dilimde, geçiş haftasında da). Sabotaj: f3: saat UTC sayılır.
+- [ ] F-4 — **(ikinci sürüm, §24.60)** 08:10'da başlayan kayıtlı seri açılıp hiçbir şey değiştirilmeden kaydedilince `startsAt` ve `endsAt` okunan ham değerle aynı gider (dokunulmayan kutu yeniden çevrilmez). Sabotaj: f4: saat 15 dakikaya yuvarlanır; f4b: son gün 23:59'a çevrilir.
+- [ ] F-5 — **(ikinci sürüm, §24.60)** Son gün seçilince `endsAt` o günün 23:59'udur; başlangıçtan önceki gün reddedilir, aynı gün geçer. Sabotaj: f5: gün başı gönderilir.
+- [ ] F-8 — **(ikinci sürüm, §24.60)** Kayıtta 09:00 olan son günün aynı günü yeniden seçilince 23:59 gider. Sabotaj: f8: aynı gün değişiklik sayılmaz.
+- [ ] F-9 — **(ikinci sürüm, §24.60)** Başlangıç 10:00'a alınır, dokunulmayan son gün aynı günün 09:00'ıysa hata alanın altındadır ve istek gitmez. Sabotaj: f9: yalnız günler karşılaştırılır.
+- [ ] F-10 — **(ikinci sürüm, §24.60)** Yukarıdaki dokuz değer ve Seri formunun dört kart açıklaması 7 dilde vardır; İngilizceyle aynı bırakılmış değer yoktur. Sabotaj: f10: bir dilde eski değer kalır.
+- [ ] F-11 — **(ikinci sürüm, §24.60)** Üç hatalı alanla Kaydet: istek 0, üstte 3 yazar, odak ilk hatalı alandadır; biri düzelince 2 yazar. Sabotaj: f11: sayı yalnız Kaydet'te hesaplanır.
+- [ ] F-12 — **(ikinci sürüm, §24.60)** Rapor'da cümle kişinin kapsamına göre değişir; eski "Tüm kiracı" ve "Kendi toplantılarım" değerleri hiçbir dilde kalmaz. Sabotaj: f12: cümle sabit yazılır.
+- [ ] F-13 — **(ikinci sürüm, §24.60)** Seri formunda telefonda altta ikinci Vazgeç/Kaydet vardır ([K32]); üsttekiyle aynı işlevi çağırır, çift basış tek kayıt açar; geniş ekranda görünmez. Sabotaj: f13: alttaki düğme kilidi okumaz.
+- [ ] F-6 — **(ikinci sürüm, §24.60)** "Değişiklik yalnız bundan sonra…" cümlesi düzenlemede vardır, yeni seride yoktur. Sabotaj: f6: her zaman çizilir.
+- [ ] F-7 — **(İlk sürümde yalnız Ayrıntı; kalanı ikinci sürüm, §24.60)** Ayrıntı'da ve Seri formunda dilimin adı, sahte tarayıcı dilimiyle doğru yazar. Sabotaj: f7: ad sabit yazılır.
+- [ ] O-7 — **(İlk sürümde yalnız Tutanak; kalanı ikinci sürüm, §24.60)** Tutanak ve Rapor'da kararın kişisi 7 dilde yeni adla yazar; eski "Karar veren" değeri iki sayfada hiçbir dilde kalmaz. Sabotaj: bir dilin değeri eski hâline çevrilir.
+- [ ] O-6 — **(S40 ile gelen 2. parçada ölçülür; bu sürümde ortak satırla tek tek sunucuya kaydeden ekran yoktur; DL-38'in kapanmasını bekletmez)** Ortak gündem satırında kayıt reddedilince yazılan metin ve hata satırda durur. Sabotaj: ret sonrası satır eski metinle çizilir.
+
+**Bildirimler** (S38 P2 ile; `minutes-editor.js`'in beş çağrısı, yani taslak, yayım ve düzeltmenin başarı pencereleri, düzeltmenin hata
+penceresi ve taslak ile yayımın ortak hata penceresi (`showFailure`), S37 P1 ile; BLD-12'nin yayım yarısı da orada ölçülür)
+**İlk sürümde bütün BLD satırları `types/`, `series/` ve `Report/` dışında ölçülür; o üç klasörün yarıları ikinci sürümdedir (§24.60, IS-18).**
+- [ ] BLD-1 — **(İlk sürümde yalnız 14 yer; tür ve seri silme sayılmaz; kalanı ikinci sürüm, §24.60)** Bildirim iş metninin tablosundaki, aynı sayfada kalan 16 yer (9 pencere, 7 sessiz) başarıda bir kez `showToast(…, 'success')` çağırır. Sabotaj: bir çağrı kaldırılır.
+- [ ] BLD-2 — Nedensiz sunucu hatasında başarı çıkmaz, `error` bildirimi bir kez çıkar, ekrandaki veri aynı kalır. Sabotaj: bildirim yanıttan önceye alınır.
+- [ ] BLD-3 — **(İlk sürümde yalnız toplantı kaydı ve `follow-up-dialog.js`; toplantı kaydı S52'den sonra `J/meeting-form.js`'tedir; kalanı ikinci sürüm, §24.60)** Sayfa değiştiren dört kayıt (`form.js:210`, `types/form.js:190`, `series/form.js:182`, `follow-up-dialog.js:105`) `handOverToast`'ı yönlendirmeden önce bir kez çağırır, kendi sayfasında bildirim açmaz; `Meetings/` altında kendi bildirim anahtarı yok. Gidilen sayfada bir kez çıkması ortak testte ölçülü. Sabotaj: çağrı `showToast`'a çevrilir.
+- [ ] BLD-4 — Alan hatasında ve nedeni bilinen sunucu reddinde bildirim çıkmaz; neden özet kutusunda kalır, yazılanlar durur. Sabotaj: alan denetiminden önce `fail` çağrılır; özet kutusu doldurulmaz (iki koşu).
+- [ ] BLD-5 — **(İlk sürümde yalnız `types/`, `series/` ve `Report/` dışındaki betikler; kalanı ikinci sürüm, §24.60)** `Meetings/` altında `DitenModal.success` kalmaz; `DitenModal.error` yalnız nedeni olan yanıtta açılır, nedensiz yanıtta bildirim çıkar. S37 P1 birleşmemişse `minutes-editor.js` sayılmaz; iki dilimden son birleşen sıfırı ölçer. Sabotaj: başarı penceresi geri konur; neden ayrımı kaldırılır (iki koşu).
+- [ ] BLD-6 — Cümlelere kişi adı, başlık ve gerekçe girmez. Sabotaj: cümleye ad eklenir.
+- [ ] BLD-7 — Yedi dilde bütün anahtarlar dolu, İngilizceyle aynı kalan yok. Sabotaj: bir dilden anahtar silinir.
+- [ ] BLD-13 — Kendi hata cümlesi olan işlem o `Fail…` anahtarını, olmayan ortak `ErrorOccurred` anahtarını kullanır; testler cümleyi değil anahtarı ölçer; modülde `ErrorOccurred` kopyası yok. Sabotaj: bir işlemin anahtarı `ErrorOccurred` yapılır; modüle kopya eklenir (iki koşu).
+- [ ] BLD-8 — Sunucunun nedeni HTML içerirse düz yazı kalır (ortak kapıdan geçer). Sabotaj: `innerHTML` ile yazılır.
+- [ ] BLD-9 — Kayıt reddedilince pencere açık kalır, yazılan metin aynıdır, ikinci basışta aynı metin gider. Sabotaj: istek pencere kapandıktan sonra gönderilir.
+- [ ] BLD-10 — 401'de ek bildirim çıkmaz. Sabotaj: ayrım kaldırılır.
+- [ ] BLD-11 — **(İlk sürümde yalnız Ayrıntı sayfasındaki silmeler; kalanı ikinci sürüm, §24.60)** Silmede bildirim liste yenilendikten sonra çıkar. Sabotaj: sıra değiştirilir.
+- [ ] BLD-12 — Yayım reddedilince taslağın kaydedildiği söylenir; boş gündemli devam toplantısı kendi cümlesini söyler. Sabotaj: cümle genel cümleye çevrilir.
+
+**Geçmiş çizgisi** (parça kendi küçük PR'ıyla önce ana dala girer; Tutanak'a S37 P1 ile bağlanır)
+- [ ] G1 — verilen sırayla çizer, sıralamaz. Sabotaj: sıra ters çevrilir.
+- [ ] G2 — boş dizide yalnız `emptyText` görünür. Sabotaj: boş hâl çizilmez.
+- [ ] G3 — yazı alanlarının hepsinde (`title`, `actor`, `when`, `detail`, `reason`, `badge`, `note`, `action.label`, `emptyText`) HTML düz yazı kalır. Sabotaj: bir alan `innerHTML` ile yazılır (her alan için bir koşu).
+- [ ] G4 — verilmeyen alanın boş öğesi çizilmez. Sabotaj: koşul kaldırılır.
+- [ ] G5 — bilinmeyen `tone` `secondary`, geçersiz `icon` `bx-circle` olur; ikisi de sınıf adı dışında bir şey yazamaz. Sabotaj: iki denetim ayrı ayrı kaldırılır (iki koşu).
+- [ ] G6 — simge `aria-hidden`, liste `ul/li`. Sabotaj: öznitelik kaldırılır.
+- [ ] G7 — Tutanak: taslak, yayım ve düzeltme satırları bugünkü bilgiyi eksiksiz taşır (sürüm no, kim, ne zaman, hangi sürüm, neden). Sabotaj: düzeltme nedeni verilmez.
+- [ ] G9 — `action` verilen satırda bir düğme vardır, adı satırın başlığını da taşır ve basınca yalnız o satırın işlevi çağrılır; verilmeyen satırda düğme yoktur. Sabotaj: bütün satırlar aynı işlevi çağırır.
+- [ ] G8 — parça listeye `h-auto` verir. Sabotaj: sınıf kaldırılır.
+
+**Saat diliminin adı** (ortak işlev `MeetingDate.zoneLabel`; Z-1, Z-2 ve Z-3 S38 P1'de, Z-4 S39'da ölçülür; Form S39, Ayrıntı ve Seri formu
+S38 P2, Tutanak S37 P5 ile)
+- [ ] Z-1 — Tarayıcı dilimi `Europe/Istanbul`, dil `tr` iken "Türkiye Standart Saati (GMT+3)" yazar; dil `ar` iken ad yalnız fark değildir. Sabotaj: z1: `'long'` kullanılır.
+- [ ] Z-2 — Dil `en` iken `Europe/Berlin` için 5 Ocak'ta GMT+1, 5 Temmuz'da GMT+2 yazar. Sabotaj: z2: bugünün farkı kullanılır.
+- [ ] Z-3 — `'longGeneric'` tanınmayınca dilimin kimliği yazılır, sayfa çalışır. Sabotaj: z3: hata yakalanmaz.
+- [ ] Z-4 — Gün değişince yazı yenilenir; gönderilen `startAt` yazı eklenmeden öncekiyle aynıdır. Sabotaj: z4: yazı ilk açılışta donar.
+- [ ] Z-5 — **(İlk sürümde yalnız `types/`, `series/` ve `Report/` dışındaki betikler, Form ve Ayrıntı; kalanı ikinci sürüm, §24.60)** `Meetings/` altında `meeting-date.js` dışında `Intl` yoktur; Form, Ayrıntı ve Seri aynı işlevi çağırır (Ayrıntı ve Seri S38 P2 birleşmişse; Tutanak S37 P5'te ölçülür). Sabotaj: z5: bir ekran kendi adını kurar.
+
+### 24.59 S53 P2 — Dosyaya aktarma kapalı
+
+**Status: draft / not approved; ilk sürümde, kendi küçük adımı (R4.1).** Sahip 29 Aralık'ta kabul etti. Onaylanana kadar yazılmaz. Ayrı dilimdir; Rapor ekranının
+görünüş işini beklemez.
+
+- Toplantı raporu ekranda okunur. Dosyaya aktarma, `platform.meetings.export` yetkisiyle birlikte açılır; o yetki yayımlanana kadar hiçbir
+  kullanıcı ve hiçbir rol, düğmeyle ya da adresle, dosya alamaz.
+- Üç listede (Toplantılar, Türler, Seriler) Yazdır, CSV, Excel, PDF ve Kopyala düğmeleri çizilmez. `exportPermitted: false` üçünde de bu parçayla
+  yazılır; S38 P1 Toplantılar listesini yeniden kurarken bu ayarı korur.
+- Yetkili aktarma **S53 P3**'tür ve sonraki sürümdedir: yetki kimseye kendiliğinden verilmez, her aktarma denetim kaydına yazılır
+  (kim, ne zaman, hangi süzgeçle, kaç satır; toplantı ve kişi adı yazılmaz).
+- §24.49'un S53-10, S53-11 satırları ile S38-9, S38-23, S38-1 ve S38-41'in dosya yarıları; S53-2 ve S53-8'in "dışa aktarma" yarıları ve
+  bunların sabotajları S53 P3'ün konusudur.
+
+**Acceptance criteria**
+- [ ] R-1 — Gerçek HTTP ile, üç veri kümesi ve iki biçimde: yalnız okuma yetkisi olan, `read-all` sahibi, `manage-all` sahibi, bütün toplantı yetkileri olan şirket yöneticisi 404 alır. Platform kullanıcısı bugünkü gibi 403 alır (denetleyiciden önce reddedilir). Hiçbirinde gövdede satır, yanıtta dosya başlığı (`Content-Disposition`, satır sayısı) yoktur. Sabotaj: r1: eylem geri konur (şirket kullanıcıları kızarır; başlık iddiası, durum kodu iddiası olmadan tek başına da kızarır; platform kullanıcısının 403'ü bu sabotajın kanıtı değildir). S30 ana dalda değilse `manage-all` sahibi, test jetonuna düz `platform.meetings.manage-all` metni konarak kurulur; S30 beklenmez.
+- [ ] R-2 — Aynı testte R-1'in şirket kullanıcıları raporu okur ve bugünkü satırları görür (olumlu denetim). Sabotaj: r2: rapor ucu da kaldırılır.
+- [ ] R-3 — Sunucu: `ExportMeetingReportQuery`, tanımı (`MeetingReportModels.cs`) ve işleyicisi dışında üretim kodunda geçmez (olumlu denetim: tarama `GetMeetingReportQuery`'yi gönderen eylemi bulur). Web: `meetings/report/export` adresi web projesinin C# ve betik dosyalarında geçmez (olumlu denetim: tarama `meetings/report` adresini çağıran vekili bulur; tam `api/v1/meetings/report` metni, büyük-küçük harf ayrılarak aranır). Tarama `tests/`, `node_modules/`, `bin/` ve `obj/` klasörlerini atlar. Sabotaj: r3: başka bir API eylemi sorguyu gönderir; r3b: web'e bu adrese giden bir çağrı eklenir.
+- [ ] R-4 — Web adresi `/Meetings/api/report/export`, gerçek yönlendirmeyle ve oturumu olan kullanıcıyla 404 verir; aynı testte `/Meetings/api/report` vekile ulaşır (kalıp `frontend/Diten.Web.Tests/Controllers/` altındaki HTTP testleri). Rapor ekranında aktarma düğmesi ve menüsü yoktur; sayılar, üç bölüm, kapsam cümlesi ve yetkisiz görünüm aynı çalışır. Sabotaj: r4: vekil eylemi geri konur; r4b: menü geri konur.
+- [ ] R-5 — Gerçek `dt-defaults.js` ile kurulan üç listede Yazdır, CSV, Excel, PDF, Kopyala ve onları taşıyan menü düğmesi yoktur; Ekle üç listede durur; sütun menüsü bugün hangi listede varsa orada durur; Görünümü Kaydet yalnız o listede bugün varsa aranır; süzgeç Toplantılar ve Türler'de durur, Seriler'de zaten yoktur. Sabotaj: r5: bir listede `exportPermitted` kaldırılır (üçünde ayrı ayrı; yalnız sabotaj, geri alınır).
+
+**Files.** `services/Diten.Platform/src/Diten.Platform.API/Controllers/MeetingsController.cs` (yalnız `ExportReport` ve satır sayısı başlığı);
+`frontend/Diten.Web/Controllers/MeetingsController.cs` (yalnız `ApiReportExport` ve yalnız onun kullandığı `ProxyFileAsync`); `Views/Meetings/Report/_Filter.cshtml`,
+`Report/Index.cshtml`, `wwwroot/assets/js/Meetings/Report/index.js`, `Meetings/index.js`, `Meetings/types/index.js` ve `Meetings/series/index.js` (yalnız `exportPermitted`); `docs/guides/operations/meetings-user-guide-tr.md` ve
+`go-live-2026-09-meetings-task-engine.md` (yalnız indirmeyi anlatan cümleler). **Ortak dosyalar (`dt-defaults.js`, `diten-datatable.js`) değişmez; değişmesi gerekirse iş durur.** Sayfa altındaki dosya notu sayfadan kalkar. İşleyici, dosya yazıcıları,
+sözlük satırları ve denetim kaydı kodu S53 P3 için kalır. Yeni testler: `meetings-no-export.test.js`, `MeetingReportExportClosedTests.cs`,
+`MeetingReportExportSenderTests.cs`.
+**Changed tests.** `MeetingReportAccessHttpMongoTests.cs` ve `MeetingAccessHttpMongoHost.cs`: gizleme, günlükte sızıntı olmaması ve kiracı ayrımı iddiaları
+dosya için de sürer; HTTP yerine `IMediator` ile `ExportMeetingReportQuery` gönderilerek ölçülür. `meeting-report-screen.test.js`'in üç aktarma testinin yerine R-4
+gelir. **İddia sayısı azalırsa iş durur.**
+
+**Depends on:** hiçbir dilim. Taban güncel ana daldır. Aynı dosyalara yazan dilimlerle (S53 P1, S43, S38) sıra §24.7'nin R4 cümlesindedir. R-5'teki "Görünümü Kaydet"
+yalnız o listede bugün varsa aranır. **Evidence:** E5. **Estimate:** 1,5–3 saat.
+
+### 24.60 İlk sürümün sınırı — Tür, Seri ve Rapor ikinci sürümdedir
+
+**Status: draft / not approved.** Sahip 31 Aralık 2026'da çizimleri "şimdilik" onayladı; Yayımla penceresi, Tür, Seri ve Rapor'u açık bıraktı
+(CT · 4Modul aktardı; gezi kaydı "31 Aralık"). O söz görünüş içindir; paket onayı ya da kod izni değildir.
+
+**a) Kural.**
+- Bu sürüm Liste (takvimiyle), Oluştur, Düzenle, Ayrıntı ve Tutanak ekranlarını ve onların sunucu, posta ve ortak parça işlerini kapsar.
+  Aşağıdaki listedeki satırların kodu yazılmaz, bitiş ölçütü sayılmaz.
+  Metinleri yerlerinde durur ki numaralar değişmesin; ikinci sürümün incelemesinde ve onayında geçerli olurlar.
+- Bu bölümle başka bir cümle çelişirse bu sürümde bu bölüm geçerlidir; §24.57 ve §24.58'in "bu bölüm geçerlidir" cümlelerinin de üstündedir. §24.32–§24.41'deki S29–S37 metinleri değişmedi.
+- **Bağlılıklarda "S38".** Başka bir işin bağlılığında (S39, S37 P3 ve P5 gibi) geçen "S38", bu sürümde S38'in ilk sürüm yarısıdır: Toplantılar listesi,
+  Oluştur, Düzenle, Ayrıntı ve tablodan yanıt. DL-38'in kapanması beklenmez.
+- **S53 P2 birleşmeden bu paketin hiçbir sürümü canlıya çıkmaz** (§24.43 madde 12). S43'ü taşıyan sürüm, toplantı oluşturmanın denetim kaydı (S25) birleşmeden de çıkmaz (madde 13).
+- S53 P2'nin (§24.59) yazdığı satırlar dışında ilk sürüm `J/types/`, `J/series/`, `J/Report/`, onların görünümleri ve metinleri, `MeetingManifestProvider.cs`, `MeetingReportQueryHandlers.cs` ve
+  `MeetingReportExportSerializer.cs` dosyalarına yazmaz. O ekranlar bugünkü gibi çalışır; ortak yazılan parça (`J/meeting-date.js`,
+  `J/meeting-status.js`) onlara bağlanmaz.
+- "Meetings/ altında" diye bütün klasörü tarayan ölçütler (BLD-5, Z-5) bu sürümde o üç klasörü ve S37 P1 birleşene kadar `minutes-editor.js`'i
+  dışarıda bırakır; ikinci sürümün son işi taramayı bütün klasörde yeniden koşar.
+- Tür ve Seri ekranlarının okuduğu `MeetingsIndex` anahtarları bu sürümde silinmez ve değerleri değişmez. Kalkan üç `Segment` anahtarını o ekranlar okumaz
+  (kod okundu; iş metninde yeniden ölçülür).
+- Tür, Seri ve Rapor 10 Ocak kapsamından çıkmadı; sıranın sonundadır.
+
+**b) Yayımla penceresi: sahip bakacak.** Pencerenin yeni görünüşünü sahip görmedi. Önerilen: tek sütun; başlığın altında "3 kişi katıldı. 2 karar
+yazıldı."; eksik varsa tek uyarı (seçilmeyen kişinin sayısı ve adı, bitiş saatinin gelmediği); altta "Tutanağı, toplantıyı görebilen herkes okur. E-posta
+gönderilmez."; yalnız Vazgeç ve Yayımla. S37-P1-10, A-6, A-7, A-15 ve pencerenin öteki satırları **sahibin sözü gelmeden yazılmaz**. S37 P1 ve P4'ün
+kalanı bunu beklemez: o söze kadar S36'nın bugünkü penceresi kalır, P1 ve P4 bu dört ölçüt olmadan teslim edilir, DL-37 açık kalır. Söz bu dört
+ölçütü değiştirirse paketin yeni sürümü gerekir. Kimse "Katıldı" değilse "Katılan seçilmedi." yazar. "Düzeltme Yayımla"nın kendi penceresinin görünüşü bu
+sürümde bugünkü gibi kalır; ret gelince ne olacağı S37-P1-4, S37-P1-5 ve BLD-9'daki gibidir. Pencere gelmeyenleri adıyla ve kararları metniyle yazmaz; bu fark sahibe pencereyle birlikte söylenir. Testler kaydedilmemiş bir
+değişiklikle kurulur (sayılar ekrandan okunur). **Açık soru (sahip):** söz gelmeden bu pencereyle canlıya çıkılır mı?
+
+**c) İkinci sürüm listesi.**
+
+| No | Kural (yeri) | İlk sürümde kalan |
+|---|---|---|
+| IS-1 | Türler ve Seriler listeleri `createList` ile kurulur, sınırlı liste sayılır (§24.48, §24.54.6) | Toplantılar listesi |
+| IS-2 | Türler ve Seriler ilk sırası Ad, A→Z (S38-2; sabotaj c'nin iki yarısı) | Toplantılar: başlangıca göre artan |
+| IS-3 | Türler ve Seriler'de kesilen küme söylenir; `createList`'e geçişte 401'de oturum yenileme korunur (S38-5; sabotaj e) | 401'de oturum yenilenir (Toplantılar) |
+| IS-4 | Türler ve Seriler'de Görünümü Kaydet (S38-39; sabotaj vv) | Toplantılar'da Görünümü Kaydet (S38-38) |
+| IS-5 | Türler ve Seriler'de sütun menüsü ve sütun listeleri (S38-1, S38-4'ün iki yarısı) | Toplantılar |
+| IS-7 | Menü: Türler, Seriler ve Rapor üst sayfasızdır (S38-10; sabotaj j; §24.54.6'nın §23.2 satırı; Ö6) | Menü kaydı değişmez. S38-20'nin iki düğmesi, iki sayfaya bugünkü menüden ulaşıldığı ölçülünce kalkar |
+| IS-8 | Rapor tablosu ortak kurulumla açılır, yazıları Türkçedir (S38-4'ün Rapor yarısı) | — |
+| IS-9 | Rapor 1440'ta yana taşmaz (S38-7'nin yarısı) | Ayrıntı 390'da taşmaz |
+| IS-10 | Rapor'un kapsam cümlesi (F-12) | — |
+| IS-11 | Rapor'da "Karar sahibi" adı (O-7'nin yarısı) | Tutanak'ta "Karar sahibi" |
+| IS-12 | Rapor CSV'sinde şirket saati (S38-9; Ö3; sabotaj i, n): **S53 P3 ile, ikinci sürümden sonra**; DL-38'in kapanması bunu beklemez | — |
+| IS-13 | Tür formunun E-İmza ve Kalite Kaydı açıklaması (F-1) | — |
+| IS-14 | Seri formu: ad, gün ve saat kutuları, son gün, hata sayısı, düzenleme cümlesi (F-2, F-3, F-4, F-5, F-6, F-8, F-9, F-11) | — |
+| IS-15 | Tür ve Seri sade yazıları ve kart açıklamaları (F-10) | — |
+| IS-16 | Seri formunda telefonda ikinci düğme çifti (F-13; [K32]) | Tutanak'ta ikinci düğme çifti (D-15) |
+| IS-17 | Seri formunda saat diliminin adı (F-7 ve Z-5'in Seri yarısı) | Form, Ayrıntı ve Tutanak |
+| IS-18 | Tür ve Seri kaydetme, silme bildirimleri (BLD-1'in iki yeri, BLD-3'ün iki kaydı; BLD-2, 4, 5, 6, 7, 8, 9, 10, 11 ve 13'ün o yarıları) | Kalan 14 yer ve iki kayıt |
+| IS-19 | Tür ve Seri formlarında yer tutucu, zorunlu alan ve tarih biçimi (§24.48'in form cümleleri) | Oluştur, Düzenle ve Ayrıntı (S38-6, S38-7, S38-8) |
+
+**d) Yanlış geçiş olmasın diye.** S38-13 (görünürlük kanıt testi) ile N-6, Rapor'un bugünkü sunucu yanıtını yalnız okur; Rapor ekranını değiştirmez, ilk
+sürümde kalır. S25, S39 ve S33 türleri bugünkü uçtan okur; Tür formunun değişmesini beklemez. S50 P1 yalnız katılımcıdır.
+
 ## 25. Audited Events
 
 > Added by R1 (AUD-001 §10.1 transition rule: the first job that adds or changes a write command writes this section
@@ -5950,7 +7623,7 @@ review of `dfa344a1…` and are proposals too: `inviteMailFailed`, `meetingAlrea
 > field is written by name only: no value, before or after, of `Title`, `Description`, `Location` or agenda `Text`.
 > The ids, counts, `IsConfidential` and the changed field names stay. Where a row below lists one of those four
 > fields, it is a value only for a non-confidential meeting, and only through the carrier; **whether a
-> non-confidential meeting's row writes those values at all is open question Q28** (pre-review 2 F-47: AUD-001 §3
+> non-confidential meeting's row writes those values at all is open question Q28** (R3: answered, (C); §24.54.3) (pre-review 2 F-47: AUD-001 §3
 > allows values or names, and its "name, not value" sentence covers the data a record must not carry), and the rows
 > below follow its answer. **`EntityId` (pre-review 1
 > F-42).** A row whose command creates a record takes its `EntityId` from a server-only id generated on the command
@@ -5981,12 +7654,12 @@ review of `dfa344a1…` and are proposals too: `inviteMailFailed`, `meetingAlrea
 
 | Komut | Olay adi | Nesne (tur) | Yol | Onceki/sonraki ya da degisen alanlar | Istisna sinifi + gerekce |
 |---|---|---|---|---|---|
-| CreateMeetingCommand | meetings.meeting.created; on a resolved replay meetings.meeting.create-replayed (`Operation = Execute`; review 09 F-55) | Meeting | today known debt (L76) → **a in S25** (S15, S26 and S27 then extend it). S28 (before S25): `CanView` on `FollowUpOfMeetingId` and on the replay branch, 200 or 409 on a replay, the up-front creator rule (400 `MEETING_CREATOR_CANNOT_VIEW`, review 03 F-19) and the system-origin marker (S28-4, S28-10); those are refusals and access checks only. S28 also adds the command-only `PreAcceptedUserId` parameter (owner answer Q25), set only by `ScheduleFollowUpMeetingHandler`: the row of that one user is written `Accepted`. This is a write change, which does not move the command in S28 under R1-D12's stated deferral (no event in S28; S25 moves it and S25-7 tests the field; an `Accepted` attendee row is written today for the organizer) | EntityId = the command's `NewMeetingId` for a creation (pre-review 1 F-42), and the resolved `ReplayOfMeetingId` for a replay (review 09 F-55; resolved before the plan by `MeetingCommandFactory`, S25-7); a lost race is `Failed` and names the id it tried to write. After: MeetingTypeId, StartAt, EndAt, OrganizerUserId, IsConfidential, attendee and agenda counts, PreAcceptedUserId when set; a `Title` value only when not confidential, otherwise the name only (S15-7, F-40); on a replay the preparation line results (S26-4). `NewMeetingId`, `ReplayOfMeetingId`, `PreAcceptedUserId`, `MeetingTypeId`, `StartAt`, `EndAt` are command fields; the effective organizer, `IsConfidential`, the written counts, the line results and the `Title` value go through the S25 carrier (review 05 F-30) | — |
+| CreateMeetingCommand | meetings.meeting.created; on a resolved replay meetings.meeting.create-replayed (`Operation = Execute`; review 09 F-55) | Meeting | today known debt (L76) → **a in S25** (S15, S26 and S27 then extend it). S28 (before S25): `CanView` on `FollowUpOfMeetingId` and on the replay branch, 200 or 409 on a replay, the up-front creator rule (400 `MEETING_CREATOR_CANNOT_VIEW`, review 03 F-19) and the system-origin marker (S28-4, S28-10); those are refusals and access checks only. S28 also adds the command-only `PreAcceptedUserId` parameter (owner answer Q25), set only by `ScheduleFollowUpMeetingHandler`: the row of that one user is written `Accepted`. This is a write change, which does not move the command in S28 under R1-D12's stated deferral (no event in S28; S25 moves it and S25-7 tests the field; an `Accepted` attendee row is written today for the organizer). S43 (R3, once in force, before S25): a stale record gives a new meeting; the command still moves in S25 (R1-D12, stated deferral of S43) | EntityId = the command's `NewMeetingId` for a creation (pre-review 1 F-42), and the resolved `ReplayOfMeetingId` for a replay (review 09 F-55; resolved before the plan by `MeetingCommandFactory`, S25-7); a lost race is `Failed` and names the id it tried to write. After: MeetingTypeId, StartAt, EndAt, OrganizerUserId, IsConfidential, attendee and agenda counts, PreAcceptedUserId when set; a `Title` value only when not confidential, otherwise the name only (S15-7, F-40); on a replay the preparation line results (S26-4). `NewMeetingId`, `ReplayOfMeetingId`, `PreAcceptedUserId`, `MeetingTypeId`, `StartAt`, `EndAt` are command fields; the effective organizer, `IsConfidential`, the written counts, the line results and the `Title` value go through the S25 carrier (review 05 F-30) | — |
 | UpdateMeetingCommand | meetings.meeting.updated | Meeting | today known debt (L171) → **a in S15** (S28: access check first; S15 also runs a type change in a Platform transaction that claims the new type, the type write guard, review 09 F-54; that writes the type's `MeetingWriteToken`, a concurrency token with no meaning, and is not recorded) S35 adds the response reset (R1-D12, S35 deferral); recorded from S15. | Before/after of the changed fields: MeetingTypeId, StartAt, EndAt, Title, Location, Description, IsConfidential (the stored value and the new value, S15-2); on a confidential meeting `Title`, `Location` and `Description` by name only (S15-7, pre-review 1 F-40); on a non-confidential meeting `Title`, `Location` and `Description` in the form Q28 decides (pre-review 2 F-47) | — |
 | CancelMeetingCommand | — | Meeting | known debt (L69). S28: access check only (R1-D12), so it stays | — | not an exception; what it writes does not change in R1 |
 | ReassignMeetingOrganizerCommand | meetings.meeting.organizer-reassigned | Meeting (+ MeetingAttendee) | today known debt (L128) → **a in S27**, which changes what it writes: the new organizer's attendee row is made or created required and `Accepted` in the same Platform transaction (S27-8; review 06 F-36). S28: access check before that | After: MeetingId, NewOrganizerUserId (command fields); through the carrier, the previous OrganizerUserId and the organizer-row action (created, made-required-and-accepted or unchanged) | — |
 | AddMeetingAttendeesCommand | meetings.attendee.added | Meeting (`EntityId` = the command's `MeetingId`, pre-review 3 F-61; writes MeetingAttendee rows and the meeting's `Version`) | today known debt (L57) → **a in S16**, which changes what it writes: the rows and the meeting's `Version` in one Platform transaction, with the lifecycle check inside it (S16-8; review 09 F-57). S27 extends it (`IsOptional`). S28: access check before that | After: MeetingId (command field); the added user ids and the skipped ones with their reason, and from S27 IsOptional each (handler facts, through the S25 carrier) | — |
-| RemoveMeetingAttendeeCommand | — | MeetingAttendee | known debt (L135). S28: access check only. S16 puts its two existing writes (the meeting's `Version`, then the row's delete) into one Platform transaction with the lifecycle check inside it (S16-8; review 09 F-57); the documents and values it writes do not change, so it stays | — | not an exception; what it writes does not change in R1 |
+| RemoveMeetingAttendeeCommand | — | MeetingAttendee | known debt (L135). S28: access check only. S16 puts its two existing writes (the meeting's `Version`, then the row's delete) into one Platform transaction with the lifecycle check inside it (S16-8; review 09 F-57); the documents and values it writes do not change, so it stays. R3, S50 P1 (once in force) puts these two writes into one transaction before S16; S16 then adds the lifecycle check inside it. The documents and values do not change, so the command stays (R1-D12) | — | not an exception; what it writes does not change in R1 |
 | AddAgendaItemCommand | meetings.agenda-item.added | AgendaItem | today known debt (L55) → **a in S27** (gains presenter and duration). S28: access check before that | After: MeetingId, Text, PresenterUserId, DurationMinutes; on a confidential meeting `Text` by name only (S15-7, pre-review 1 F-40); EntityId = a command-generated id (F-42) | — |
 | UpdateAgendaItemCommand | meetings.agenda-item.updated | AgendaItem | today known debt (L168) → **a in S18** (S27 extends it). S28: access check before that | Before/after: Text, PresenterUserId, DurationMinutes; MeetingId; IsMandatory; on a confidential meeting `Text` by name only (S15-7, pre-review 1 F-40) | — |
 | DeleteAgendaItemCommand | meetings.agenda-item.deleted | AgendaItem | today known debt (L95) → **a in S18**. S28: access check before that | Before: Text, IsMandatory; MeetingId; on a confidential meeting `Text` by name only (S15-7, pre-review 1 F-40) | — |
@@ -6055,7 +7728,7 @@ Notes:
 
 | dilim | ad | kapsadığı bölümler | gerekli kanıt seviyesi (SOP §23.1) |
 |---|---|---|---|
-| DL-1 | Corrections inside the delivered S1 to S12 that stay within this module (for example the subtype index fix in §24.24). A correction that crosses a module seam is not DL-1: it needs its own WP row at E5. | Implementation Notes | E4 |
+| DL-1 | Corrections inside the delivered S1 to S12 that stay within this module (for example the subtype index fix in §24.24; R3 [K17]: once in force, that example moves to DL-50). A correction that crosses a module seam is not DL-1: it needs its own WP row at E5. | Implementation Notes | E4 |
 | DL-13 | S13 page help and tour | S13 — Page help and Meetings tour | E3 |
 | DL-14 | S14 honest flags | S14 — Honest display of the type flags | E3 |
 | DL-15 | S15 confidential type | S15 — Confidential meeting type, Audited Events | E5 (crosses the Task Center projection, notifications, the report and the central audit log; the type stamp with its type-write-guard race rows (review 09 F-54; rows (e) and (f) and the cross-tenant claim row, pre-review 3 F-60 and F-62), the closing-stamp backstop and moved-out rows, the confidential read audit and the series visibility matrix with its sweep row run on real Mongo; pre-review 2 F-46, F-48) |
@@ -6068,7 +7741,7 @@ Notes:
 | DL-22 | S22 create auto-fill | S22 — Create-form auto-fill of the other fields | E5 (positions and people from the organization and task modules) |
 | DL-23 | S23 repeat on create | S23 — Repeat on create | E4 (including a sweep run after create and the real-Mongo partial index test) |
 | DL-24 | S24 catalogue importer | S24 — One-off type catalogue importer, Audited Events | E5 (reads the MOD-0024 task-type catalogue and organization positions; the type stamp it calls runs on real Mongo, pre-review 1 F-39) |
-| DL-25 | S25 agenda at create | S25 — Agenda at create (today's type template), Audited Events | E5 (create, persistence, invite mail, follow-up, series and Task Center review-meeting paths; E5 because the S25-5 review-meeting row runs through MOD-0024's task write gate on `POST tasks/{taskId}/schedule-review-meeting`, SOP §23.1 "Cross-module capability seam: E5", pre-review 2 F-51; E4 before fix round 7; the S25-7 replay audit rows, review 09 F-55, run through the real `AuditBehavior` on real Mongo; the S25-8 cut rows, pre-review 3 F-59, run at handler level on real Mongo) |
+| DL-25 | S25 agenda at create | S25 — Agenda at create (today's type template), Ortak gündem satırı — 1. parça (S25'ten hemen önce), Audited Events | E5 (create, persistence, invite mail, follow-up, series and Task Center review-meeting paths; E5 because the S25-5 review-meeting row runs through MOD-0024's task write gate on `POST tasks/{taskId}/schedule-review-meeting`, SOP §23.1 "Cross-module capability seam: E5", pre-review 2 F-51; E4 before fix round 7; the S25-7 replay audit rows, review 09 F-55, run through the real `AuditBehavior` on real Mongo; the S25-8 cut rows, pre-review 3 F-59, run at handler level on real Mongo) |
 | DL-26 | S26 preparation tasks | S26 — Preparation tasks on the create form (never a block), Audited Events | E5 (creates MOD-0024 tasks through the bridge under the real assignment guard; background reminder) |
 | DL-27 | S27 attendee roles and agenda time box | S27 — Required and optional attendees with agenda presenter and time box, Audited Events | E4 (persistence, RBAC and tenant, `.ics` content, the organizer row on reassignment, the S27-9 role-change race row on a real Mongo replica set, review 09 F-57) |
 | DL-28 | S28 meeting access security | S28 — Meeting access security (writes and BL-541), Audited Events | E5 (the write matrix over HTTP with real Mongo, its series rows at handler level with real Mongo, the carry cut-off and double-completion rows at handler level with real Mongo, review 09 F-56; crosses the MOD-0024 read rule and the Task Center projection) |
@@ -6080,4 +7753,11 @@ Notes:
 | DL-34 | S34 follow-up people | S34 — Follow-up keeps the people | E5 (follow-up path and mail) |
 | DL-35 | S35 ask again | S35 — Ask again when the time changes | E4 (transaction, `.ics`, one-transaction write) |
 | DL-36 | S36 publish rules | S36 — Publish saves first; no early or empty minutes | E5 + persistence L3 (quality-record minutes; a test of another module) |
-| DL-37 | S37 correct minutes | S37 — Correct published minutes (small form) | E4 + persistence L3 |
+| DL-37 | S37 correct minutes | S37 — Correct published minutes (small form), S37 — Beş iş metni (P1–P5) | E4 + persistence L3; P3'ün görev satırı E5 (MOD-0024'ün okuma kuralı); "Çizim turunun ekran değişiklikleri"nin S37'ye düşen satırları (G7, O-7'nin Tutanak yarısı) burada kapanır |
+| DL-38 | S38 list and form | S38 — List and form fixes with computed status, Çizim turunun ekran değişiklikleri | E4. İlk sürümde Liste, Oluştur, Düzenle ve Ayrıntı yarısı vardır; **DL-38, §24.60'ın Tür, Seri ve Rapor satırları bitmeden kapanmaz** (IS-12 ve O-6 dışında) |
+| DL-39 | S39 form order | S39 — Form order and duration, Çizim turunun ekran değişiklikleri | E3 |
+| DL-43 | S43 new meeting after a cancel or move | S43 — A cancelled or moved meeting does not block a new one | E5 (create, a real-Mongo race, mail) |
+| DL-50 | S50 consistent removal | S50 — Consistent removal of people / types / series | E5 (delete behaviour, database index). P1 (attendee) is in R3; P2 is in the rest of addendum B, and **DL-50 does not close before P2** |
+| DL-51 | S51 decision keeps its task link | S51 — A decision keeps its task link | E5 + persistence L3 (real Mongo, a race at handler level; görev MOD-0024'ün komutundan açılır; gönderimi S36 ile birlikte) |
+| DL-52 | S52 form script split | S52 — Split the meeting form script | E3 (behaviour does not change) |
+| DL-53 | S53 server-paged list | S53 — Server-paged meeting list, S53 P2 — Dosyaya aktarma kapalı | E5 (real Mongo). P1 ve P2 ilk sürümdedir; P2 hiçbir dilimi beklemez (§24.59). P3 (yetkili aktarma) daha sonradır; **DL-53 P2 bitmeden kapanmaz, P3'ü beklemez** |
