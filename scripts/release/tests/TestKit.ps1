@@ -1,16 +1,19 @@
 ﻿# Test yardımcıları: küçük koşucu, geçici sunucu klasörü, sahte siteler. Üretim işlevleri modülden çağrılır.
 $ErrorActionPreference = 'Stop'
 $script:Results = New-Object System.Collections.ArrayList
-# GitHub koşucusu yöneticidir ve klasör iznini aşan ayrıcalıkları açıktır; o durumda izin testleri bir şey ölçmez. Yayın hesabında bu
-# ayrıcalıklar yoktur: test süreci ve başlattığı süreçler de onlarsız koşar.
+# GitHub koşucusu yöneticidir. Klasör iznini aşabilen ayrıcalıklar açık olsaydı izin testleri bir şey ölçmezdi: test süreci ve
+# başlattığı süreçler onlarsız koşar. Bırakmadan önceki hâlleri izin özetinde yazar.
 if (-not ('TestPrivileges' -as [type])) { Add-Type -Path (Join-Path $PSScriptRoot 'TestPrivileges.cs') }
-[TestPrivileges]::Remove(@('SeBackupPrivilege', 'SeRestorePrivilege', 'SeTakeOwnershipPrivilege'))
+$script:PrivilegesBefore = [TestPrivileges]::Remove(@('SeBackupPrivilege', 'SeRestorePrivilege', 'SeTakeOwnershipPrivilege'))
 $script:TestRoot = Join-Path $env:TEMP ('diten-yayin-testi-' + $PID)
 # Geçici klasörü bütün kullanıcılara açık olan makinede de (GitHub koşucusu) aynı sonuç çıksın diye izin açıkça verilir.
 $access = New-Object Security.AccessControl.DirectorySecurity
 $access.SetAccessRuleProtection($true, $false)
 foreach ($sid in @([Security.Principal.WindowsIdentity]::GetCurrent().User.Value, 'S-1-5-18', 'S-1-5-32-544')) { $access.AddAccessRule((New-Object Security.AccessControl.FileSystemAccessRule((New-Object Security.Principal.SecurityIdentifier($sid)), 'FullControl', 'ContainerInherit, ObjectInherit', 'None', 'Allow'))) }
 [void][IO.Directory]::CreateDirectory($script:TestRoot, $access)
+# Yalnız açılışta verilen izin altındaki klasörlere "devralınmış" işareti olmadan geçer; icacls /inheritance:r o satırları ancak
+# Windows devralındığını tahmin edebilirse kaldırır. Sonradan yazılan izin işareti taşıtır.
+[IO.Directory]::SetAccessControl($script:TestRoot, $access)
 $script:ToolRoot = Split-Path $PSScriptRoot -Parent
 $script:RepositoryRoot = Split-Path (Split-Path $script:ToolRoot -Parent) -Parent
 $script:Processes = New-Object System.Collections.ArrayList
@@ -50,6 +53,15 @@ function Assert-Stops {
         return
     }
     throw "durmadı; beklenen kod $Code"
+}
+
+function Get-AccessReport {
+    # Klasörün diskte yazan izni ve bu sürecin yetkisi; kırmızı izin testinin nedenini gösterir. Hesap numarası yazılmaz.
+    param([string[]]$Path)
+    $me = [Security.Principal.WindowsIdentity]::GetCurrent()
+    $lines = foreach ($one in $Path) { "$([IO.Path]::GetFileName($one)): $(([TestAccess]::Read($one) -replace [regex]::Escape($me.User.Value), 'BEN') -replace 'S-1-5-21-[0-9-]+', 'HESAP')" }
+    $admin = (New-Object Security.Principal.WindowsPrincipal($me)).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+    return "izin [$($lines -join ' | ')] · yönetici $admin, yazdığı sahip $(if ($me.Owner -eq $me.User) { 'BEN' } else { $me.Owner.Value -replace 'S-1-5-21-[0-9-]+', 'HESAP' }), bırakılan ayrıcalıklar $script:PrivilegesBefore · Windows $([Environment]::OSVersion.Version)"
 }
 
 function New-TestFolder {

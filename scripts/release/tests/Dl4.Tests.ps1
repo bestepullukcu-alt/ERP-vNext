@@ -177,6 +177,19 @@ Test 'AC-45 kısayol planı gösterir, EVET yazılmazsa istek bırakmaz' {
     Assert-Equal 'UNDO_NOT_POSSIBLE' $answer.code
 }
 
+Test 'KİT test klasörünün altındaki klasör izni devralınmış işaretiyle taşır; icacls /inheritance:r onu boşaltır' {
+    $folder = New-TestFolder; $old = Join-Path $folder 'eski'
+    Assert-True ([TestAccess]::Read($folder) -cmatch 'D:AI(\(A;OICIID;[^)]*\)){3}$') (Get-AccessReport $folder)
+    # Bilgi satırı: izni yalnız açılışta verilen klasörün altında aynı komut bu Windows'ta ne bırakıyor?
+    [void][IO.Directory]::CreateDirectory($old, $access); [void][IO.Directory]::CreateDirectory("$old\alt")
+    try {
+        foreach ($path in $folder, "$old\alt") { & icacls.exe $path /inheritance:r | Out-Null; Assert-Equal 0 $LASTEXITCODE 'izin kaldırılamadı:' }
+        Write-Host "      ölçüm: $(Get-AccessReport $folder, "$old\alt")"
+        Assert-True ([TestAccess]::Read($folder) -cmatch 'D:PAI$') (Get-AccessReport $folder)
+    }
+    finally { & icacls.exe $folder /reset | Out-Null; & icacls.exe "$old\alt" /reset | Out-Null }
+}
+
 Test 'AC-45 yedek klasörüne izni olmayan kişi istek gönderebilir; kökleri aracın kendi komutları karşılaştırır' {
     $case = New-Case; $server = $case.Server; $context = $case.Context; $backups = "$($server.Root)\yedekler"
     [void][IO.Directory]::CreateDirectory("$($server.Root)\durum\istekler")
@@ -184,7 +197,7 @@ Test 'AC-45 yedek klasörüne izni olmayan kişi istek gönderebilir; kökleri a
     & icacls.exe $backups /inheritance:r | Out-Null; Assert-Equal 0 $LASTEXITCODE 'izin kaldırılamadı:'
     try {
         $denied = $false; try { [void][Diten.Release.PathTools]::FinalPath($backups) } catch { $denied = $true }
-        Assert-True $denied 'klasör açılabiliyor, deneme bir şey ölçmez'
+        Assert-True $denied "klasör açılabiliyor, deneme bir şey ölçmez · $(Get-AccessReport $backups)"
         $output = 'hayır' | & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $script:ToolRoot 'Invoke-Release.ps1') -SettingsPath $server.SettingsPath 2>&1 | Out-String
         Assert-True ($output.Contains($case.PlanId) -and $output.Contains('hiçbir şey değişmedi')) $output
         $answer = Send-ReleaseRequest (Read-ReleaseSettings $server.SettingsPath (Read-ServiceCatalog)) @{ command = 'undo' } -WaitSeconds 5 -StartTask {

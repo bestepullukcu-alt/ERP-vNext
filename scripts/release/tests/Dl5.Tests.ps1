@@ -266,7 +266,7 @@ Test 'AC-52 araç özetle tutmuyorsa ya da hesap araca yazabiliyorsa plan ve yay
     Assert-Equal 'Yayın hesabı araç klasörüne yazabiliyor.' (Get-ToolProblem $settings $copy -CheckWrite)
     & icacls.exe $copy /inheritance:r /grant "${me}:(OI)(CI)RX" | Out-Null; Assert-Equal 0 $LASTEXITCODE 'izin verilemedi:'
     try {
-        Assert-Equal '' "$(Get-ToolProblem $settings $copy -CheckWrite)"
+        Assert-Equal '' "$(Get-ToolProblem $settings $copy -CheckWrite)" "$(Get-AccessReport $copy, "$copy\lib") ·"
         & icacls.exe "$copy\lib\Plan.ps1" /grant "${me}:W" | Out-Null
         Assert-Equal 'Yayın hesabı araç dosyasını değiştirebiliyor: lib/Plan.ps1' (Get-ToolProblem $settings $copy -CheckWrite)
     }
