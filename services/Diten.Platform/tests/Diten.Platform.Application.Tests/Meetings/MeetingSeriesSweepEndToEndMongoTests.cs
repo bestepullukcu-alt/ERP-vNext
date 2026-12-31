@@ -239,7 +239,8 @@ public sealed class MeetingSeriesSweepEndToEndMongoTests : IAsyncLifetime
                     new FakeCurrentUserContext(Guid.Empty), new MeetingIdempotencyKeyResolver(), host._eligibility,
                     new MeetingInviteMailer(
                         host._dispatches, new EmailPerUserResolver(), host._harness.TenantContext,
-                        Options.Create(new AuthServiceOptions()), NullLogger<MeetingInviteMailer>.Instance)).Handle(cmd, ct),
+                        Options.Create(new AuthServiceOptions()), NullLogger<MeetingInviteMailer>.Instance,
+                        new FakeWorkingHoursProvider())).Handle(cmd, ct),
                 // KS1 — a chained series' later instance goes through the follow-up command, so it is routed to the
                 // REAL handler. Left unrouted, GenerateDueMeetingSeriesHandler's own per-series catch swallowed the
                 // NotSupportedException and hid a duplicate occurrence (measured under sabotage, 2026-09-13). These

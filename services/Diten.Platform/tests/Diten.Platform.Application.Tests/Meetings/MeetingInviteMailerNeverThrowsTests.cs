@@ -62,7 +62,8 @@ public sealed class MeetingInviteMailerNeverThrowsTests
             new FakeRecipientResolver(),
             new FakeTenantContext(Tenant),
             Options.Create(new AuthServiceOptions()),
-            NullLogger<MeetingInviteMailer>.Instance);
+            NullLogger<MeetingInviteMailer>.Instance,
+            new FakeWorkingHoursProvider());
 
     private static Meeting MakeMeeting() => new()
     {
@@ -139,7 +140,8 @@ public sealed class MeetingInviteMailerNeverThrowsTests
         var adapter = new SucceedingDispatchAdapter();
         var options = Options.Create(new AuthServiceOptions { FrontendBaseUrl = "https://tenant.example.test" });
         var mailer = new MeetingInviteMailer(
-            adapter, new FakeRecipientResolver(), new FakeTenantContext(Tenant), options, NullLogger<MeetingInviteMailer>.Instance);
+            adapter, new FakeRecipientResolver(), new FakeTenantContext(Tenant), options, NullLogger<MeetingInviteMailer>.Instance,
+            new FakeWorkingHoursProvider());
 
         await mailer.SendInviteAsync(meeting, "MGMT-REVIEW", [MakeAttendee(meeting.Id, Invitee)], Organizer);
 

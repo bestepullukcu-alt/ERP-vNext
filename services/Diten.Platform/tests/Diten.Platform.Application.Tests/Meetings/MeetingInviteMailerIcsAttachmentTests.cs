@@ -59,7 +59,7 @@ public sealed class MeetingInviteMailerIcsAttachmentTests
     }
 
     private static MeetingInviteMailer Mailer(INotificationEventDispatchAdapter adapter, ITaskNotificationRecipientResolver? resolver = null)
-        => new(adapter, resolver ?? new FakeRecipientResolver(), new FakeTenantContext(Tenant), Options.Create(new AuthServiceOptions()), NullLogger<MeetingInviteMailer>.Instance);
+        => new(adapter, resolver ?? new FakeRecipientResolver(), new FakeTenantContext(Tenant), Options.Create(new AuthServiceOptions()), NullLogger<MeetingInviteMailer>.Instance, new FakeWorkingHoursProvider());
 
     private static Meeting MakeMeeting(int version = 1) => new()
     {

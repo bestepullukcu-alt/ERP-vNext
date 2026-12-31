@@ -439,7 +439,7 @@ public sealed class MeetingTwoUserFlowMongoTests : IAsyncLifetime
 
     private MeetingInviteMailer Mailer() => new(
         _dispatches, new EmailPerUserResolver(), _harness.TenantContext,
-        Options.Create(new AuthServiceOptions()), NullLogger<MeetingInviteMailer>.Instance);
+        Options.Create(new AuthServiceOptions()), NullLogger<MeetingInviteMailer>.Instance, new FakeWorkingHoursProvider());
 
     private async Task<MeetingDto> OrganizerCreatesMeetingAsync()
     {
