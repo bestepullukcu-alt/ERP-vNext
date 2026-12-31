@@ -1,0 +1,39 @@
+{
+ "argv": [
+  "python",
+  ".antigravity/scripts/verify_datatable_page.py",
+  ".",
+  "--area",
+  "DevEnablement",
+  "--module",
+  "GoldenReferenceSlim",
+  "--reference",
+  "slim",
+  "--format",
+  "gaps"
+ ],
+ "artifacts": [
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2027-01/mod-0286-fu04-01/taban-dogrulayici-slim/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 939,
+   "path": "docs/records/audits/2027-01/mod-0286-fu04-01/taban-dogrulayici-slim/stdout.txt",
+   "sha256": "151d35b083e3463b0443b2ac533ba6b3feabc9ad4c124b72cc45f58ab31727e1"
+  }
+ ],
+ "commit": "a7453bad0d4c610cab5c316118f3b0bdf032d24c",
+ "cwd": ".",
+ "exit": 1,
+ "finished_utc": "2026-12-29T14:09:06Z",
+ "format": "run-record-v1",
+ "out": "docs/records/audits/2027-01/mod-0286-fu04-01/taban-dogrulayici-slim",
+ "started_utc": "2026-12-29T14:09:06Z",
+ "tool": {
+  "path": "scripts/run_record.py",
+  "sha256": "284cde5d280936dcb459ef50fd2ef72c93e1064a5a43eaf417fb35dbb3acaa5b"
+ },
+ "tree": "71414354d3a6734437730ed0c2fedea72a31b755"
+}

@@ -1,0 +1,6 @@
+[xUnit.net 00:00:10.64]     Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(page: "GoldenReferenceCompact/Index", culture: "tr") [FAIL]
+[xUnit.net 00:00:59.90]     Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(page: "GoldenReferenceCompact/Index", culture: "en") [FAIL]
+[xUnit.net 00:01:16.28]     Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(page: "GoldenReferenceSlim/Index", culture: "en") [FAIL]
+[xUnit.net 00:01:24.49]     Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(page: "GoldenReferenceSlim/Index", culture: "tr") [FAIL]
+[xUnit.net 00:01:24.50]     Diten.Web.Tests.Lists.PageHeaderWebTests.TH7_the_header_writes_no_text_of_its_own [FAIL]
+[xUnit.net 00:01:24.50]     Diten.Web.Tests.Lists.PageHeaderWebTests.TH2_a_title_and_a_description_are_form_A_with_the_muted_paragraph [FAIL]

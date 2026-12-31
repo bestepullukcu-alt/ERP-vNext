@@ -1,0 +1,35 @@
+{
+ "argv": [
+  "dotnet",
+  "test",
+  "frontend/Diten.Web.Tests",
+  "-m:2",
+  "-p:UseSharedCompilation=false",
+  "--filter",
+  "FullyQualifiedName~PageHeaderWebTests"
+ ],
+ "artifacts": [
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2027-01/mod-0286-fu04-01/yesil-test/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 19493,
+   "path": "docs/records/audits/2027-01/mod-0286-fu04-01/yesil-test/stdout.txt",
+   "sha256": "f3410f817557a9c6d51353d2bf08fe50b3c048964435ef249ba7ff4a751b3e97"
+  }
+ ],
+ "commit": "ffcc531023bf35f81c79c5840cba0caae6059518",
+ "cwd": ".",
+ "exit": 0,
+ "finished_utc": "2026-12-30T11:13:29Z",
+ "format": "run-record-v1",
+ "out": "docs/records/audits/2027-01/mod-0286-fu04-01/yesil-test",
+ "started_utc": "2026-12-30T11:12:18Z",
+ "tool": {
+  "path": "scripts/run_record.py",
+  "sha256": "284cde5d280936dcb459ef50fd2ef72c93e1064a5a43eaf417fb35dbb3acaa5b"
+ },
+ "tree": "d16599c1edd2f0e56a69152b55b93195e83f9629"
+}

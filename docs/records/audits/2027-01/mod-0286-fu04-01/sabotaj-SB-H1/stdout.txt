@@ -1,0 +1,171 @@
+  Geri yüklenecek projeler belirleniyor...
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj : warning NU1903: 'YamlDotNet' 16.3.0 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-r5w3-c3gf-w53h güvenlik açığı var
+  Geri yükleme için tüm projeler güncel.
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj : warning NU1903: 'YamlDotNet' 16.3.0 paketinde önem derecesi yüksek olan bilinen bir https://github.com/advisories/GHSA-r5w3-c3gf-w53h güvenlik açığı var
+  Diten.PvgService.Domain -> C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\services\Diten.PvgService\src\Diten.PvgService.Domain\bin\Debug\net8.0\Diten.PvgService.Domain.dll
+  Diten.PvgService.Application -> C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\services\Diten.PvgService\src\Diten.PvgService.Application\bin\Debug\net8.0\Diten.PvgService.Application.dll
+  Diten.BuildingBlocks.Security.Secrets -> C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\services\Diten.Building.Blocks\Diten.BuildingBlocks.Security.Secrets\bin\Debug\net8.0\Diten.BuildingBlocks.Security.Secrets.dll
+  Diten.BuildingBlocks.ListExport -> C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\services\Diten.Building.Blocks\src\Diten.BuildingBlocks.ListExport\bin\Debug\net8.0\Diten.BuildingBlocks.ListExport.dll
+  Diten.PvgService.Infrastructure -> C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\services\Diten.PvgService\src\Diten.PvgService.Infrastructure\bin\Debug\net8.0\Diten.PvgService.Infrastructure.dll
+  Diten.PvgService.Persistence -> C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\services\Diten.PvgService\src\Diten.PvgService.Persistence\bin\Debug\net8.0\Diten.PvgService.Persistence.dll
+  Diten.BuildingBlocks.ModuleRegistration.Abstractions -> C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\services\Diten.Building.Blocks\src\Diten.BuildingBlocks.ModuleRegistration.Abstractions\bin\Debug\net8.0\Diten.BuildingBlocks.ModuleRegistration.Abstractions.dll
+  Diten.PvgService.Api -> C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\services\Diten.PvgService\src\Diten.PvgService.Api\bin\Debug\net8.0\Diten.PvgService.Api.dll
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\Controllers\CRM\RegulatoryTextsControllerBase.cs(41,46): warning CS0108: 'RegulatoryTextsControllerBase.Json', 'Controller.Json(object?)' devralınan üyesini gizler. Gizleme isteniyorsa yeni anahtar sözcük kullanın. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\Diten.Web.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\Controllers\CRM\TerritoryManagementController.cs(1776,30): warning CS8602: Olası bir null başvurunun başvurma işlemi. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\Diten.Web.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\Controllers\SupplyChainReturnsController.cs(716,40): warning CS8604: 'Dictionary<string, string>? SupplyChainReturnsController.RelayedDetailsOf(string code, string text)' içindeki 'code' parametresi için olası null başvuru bağımsız değişkeni. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\Diten.Web.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\Views\EnterpriseStrategyBusinessPerformance\Components\Planning\_SectionCardHeader.cshtml(17,55): warning CS8605: Olası bir null değeri kutudan çıkarma. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\Diten.Web.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\Views\EnterpriseStrategyBusinessPerformance\Components\Planning\_GovernancePanel.cshtml(2,48): warning CS8605: Olası bir null değeri kutudan çıkarma. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\Diten.Web.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\Views\CRM\Segments\Details.cshtml(261,74): warning CS8604: 'string Views_CRM_Segments_Details.HumanizeAttribute(string code)' içindeki 'code' parametresi için olası null başvuru bağımsız değişkeni. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\Diten.Web.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\Views\CRM\Segments\Details.cshtml(262,70): warning CS8604: 'string Views_CRM_Segments_Details.OperatorLabelKey(string op)' içindeki 'op' parametresi için olası null başvuru bağımsız değişkeni. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\Diten.Web.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\Views\CRM\Segments\Details.cshtml(35,50): warning CS8603: Olası null başvuru dönüşü. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\Diten.Web.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\Services\MasterData\StockBehaviourWrite.cs(201,33): warning CA2014: Olası yığın taşması. Stackalloc'u döngünün dışına taşıyın. (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2014) [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\Diten.Web.csproj]
+  Diten.Web -> C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web\bin\Debug\net8.0\Diten.Web.dll
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Auth\ChunkedAccessTokenTests.cs(109,21): warning CS8767: 'value' parametresinin 'bool FakeCookieCollection.TryGetValue(string key, out string? value)' türündeki başvuru türlerinin null atanabilirliği örtük olarak uygulanan 'bool IRequestCookieCollection.TryGetValue(string key, out string? value)' üyesiyle eşleşmiyor (muhtemelen null atanabilirlik öznitelikleri nedeniyle). [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Auth\ShellAccessFilterConfigurationGuardTests.cs(355,21): warning CS8767: 'value' parametresinin 'bool FakeCookies.TryGetValue(string key, out string? value)' türündeki başvuru türlerinin null atanabilirliği örtük olarak uygulanan 'bool IRequestCookieCollection.TryGetValue(string key, out string? value)' üyesiyle eşleşmiyor (muhtemelen null atanabilirlik öznitelikleri nedeniyle). [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Auth\UnverifiedTokenAuthorizationGuardTests.cs(336,21): warning CS8767: 'value' parametresinin 'bool FakeCookies.TryGetValue(string key, out string? value)' türündeki başvuru türlerinin null atanabilirliği örtük olarak uygulanan 'bool IRequestCookieCollection.TryGetValue(string key, out string? value)' üyesiyle eşleşmiyor (muhtemelen null atanabilirlik öznitelikleri nedeniyle). [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Platform\TenantsProxyRefusalPassThroughTests.cs(111,21): warning CS8767: 'value' parametresinin 'bool Cookies.TryGetValue(string key, out string? value)' türündeki başvuru türlerinin null atanabilirliği örtük olarak uygulanan 'bool IRequestCookieCollection.TryGetValue(string key, out string? value)' üyesiyle eşleşmiyor (muhtemelen null atanabilirlik öznitelikleri nedeniyle). [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\BrandsWebTests.cs(666,54): warning CS8625: Null sabit değer, boş değer atanamayan başvuru türüne dönüştürülemiyor. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\VwW4FixGWebTests.cs(335,9): warning CS8631: 'string?' türü 'Assert.Equal<T>(ReadOnlySpan<T>, T[])' genel türü veya metodu için 'T' tür parametresi olarak kullanılamıyor. 'string?' tür bağımsız değişkeninin boş değer atanabilirliği, 'System.IEquatable<string?>' kısıtlama türüyle eşleşmiyor. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\VwW4FixGWebTests.cs(336,9): warning CS8631: 'string?' türü 'Assert.Equal<T>(ReadOnlySpan<T>, T[])' genel türü veya metodu için 'T' tür parametresi olarak kullanılamıyor. 'string?' tür bağımsız değişkeninin boş değer atanabilirliği, 'System.IEquatable<string?>' kısıtlama türüyle eşleşmiyor. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\GlobalProductListComponentProxyTests.cs(199,54): warning CS8625: Null sabit değer, boş değer atanamayan başvuru türüne dönüştürülemiyor. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\KnowledgeClaimRefsTests.cs(89,9): warning CS8631: 'string?' türü 'Assert.Equal<T>(ReadOnlySpan<T>, T[])' genel türü veya metodu için 'T' tür parametresi olarak kullanılamıyor. 'string?' tür bağımsız değişkeninin boş değer atanabilirliği, 'System.IEquatable<string?>' kısıtlama türüyle eşleşmiyor. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\GskuListComponentProxyTests.cs(198,54): warning CS8625: Null sabit değer, boş değer atanamayan başvuru türüne dönüştürülemiyor. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\ProductsWebTests.cs(578,54): warning CS8625: Null sabit değer, boş değer atanamayan başvuru türüne dönüştürülemiyor. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\PricingWebTests.cs(552,9): warning CS8631: 'string?' türü 'Assert.Equal<T>(ReadOnlySpan<T>, T[])' genel türü veya metodu için 'T' tür parametresi olarak kullanılamıyor. 'string?' tür bağımsız değişkeninin boş değer atanabilirliği, 'System.IEquatable<string?>' kısıtlama türüyle eşleşmiyor. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\PvgCaseIntakeTriageWebTests.cs(1178,113): warning CS8604: 'string PvgCaseIntakeTriageWebTests.ReceiptHash(object value)' içindeki 'value' parametresi için olası null başvuru bağımsız değişkeni. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\PvgCaseIntakeTriageWebTests.cs(1181,53): warning CS8604: 'string PvgCaseIntakeTriageWebTests.ReceiptHash(object value)' içindeki 'value' parametresi için olası null başvuru bağımsız değişkeni. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\VisitQrCodesWebTests.W3EFix.cs(192,48): warning CS8602: Olası bir null başvurunun başvurma işlemi. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\VisitQrCodesWebTests.W3EFix.cs(192,126): warning CS8602: Olası bir null başvurunun başvurma işlemi. [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Navigation\CrmPageHelpSync144WebTests.cs(165,9): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Procurement\InvoiceMatchErrorL10nTests.cs(147,9): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\GskuRefusalBridgeTests.cs(106,9): warning xUnit2029: Do not use Assert.Empty to check if a value does not exist in a collection. Use Assert.DoesNotContain instead. (https://xunit.net/xunit.analyzers/rules/xUnit2029) [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\ItemRefusalBridgeTests.cs(53,9): warning xUnit2029: Do not use Assert.Empty to check if a value does not exist in a collection. Use Assert.DoesNotContain instead. (https://xunit.net/xunit.analyzers/rules/xUnit2029) [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\ItemRefusalBridgeTests.cs(54,9): warning xUnit2029: Do not use Assert.Empty to check if a value does not exist in a collection. Use Assert.DoesNotContain instead. (https://xunit.net/xunit.analyzers/rules/xUnit2029) [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\VisitNotificationsWebTests.cs(109,13): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\TimeEntryT2bRouteTests.cs(175,24): warning xUnit2031: Do not use a Where clause to filter before calling Assert.Single. Use the overload of Assert.Single that accepts a filtering function. (https://xunit.net/xunit.analyzers/rules/xUnit2031) [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\TimeEntryT2bRouteTests.cs(179,13): warning xUnit2031: Do not use a Where clause to filter before calling Assert.Single. Use the overload of Assert.Single that accepts a filtering function. (https://xunit.net/xunit.analyzers/rules/xUnit2031) [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\UsersLifecycleErrorCodeProxyTests.cs(241,9): warning xUnit2000: The literal or constant value UserEditViewModel.NameMaxLength should be passed as the 'expected' argument in the call to 'Assert.Equal(expected, actual)' in method 'The_name_limit_of_the_form_is_the_validators' on type 'UsersLifecycleErrorCodeProxyTests'. Swap the parameter values. (https://xunit.net/xunit.analyzers/rules/xUnit2000) [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\VisitReportWebTests.cs(76,9): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\UsersLifecycleErrorCodeProxyTests.cs(253,9): warning xUnit2000: The literal or constant value UserEditViewModel.EmailMaxLength should be passed as the 'expected' argument in the call to 'Assert.Equal(expected, actual)' in method 'The_email_limit_of_the_form_is_the_validators' on type 'UsersLifecycleErrorCodeProxyTests'. Swap the parameter values. (https://xunit.net/xunit.analyzers/rules/xUnit2000) [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\VisitWorkspaceDesignFitWebTests.cs(288,9): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\VisitNotificationsWebTests.cs(586,25): warning xUnit2031: Do not use a Where clause to filter before calling Assert.Single. Use the overload of Assert.Single that accepts a filtering function. (https://xunit.net/xunit.analyzers/rules/xUnit2031) [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\PreOrdersWebTests.cs(872,62): warning xUnit2031: Do not use a Where clause to filter before calling Assert.Single. Use the overload of Assert.Single that accepts a filtering function. (https://xunit.net/xunit.analyzers/rules/xUnit2031) [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Controllers\VwW3LScopeWebTests.cs(412,9): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Diten.Web.Tests.csproj]
+  Diten.Web.Tests -> C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\bin\Debug\net8.0\Diten.Web.Tests.dll
+C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\bin\Debug\net8.0\Diten.Web.Tests.dll (.NETCoreApp,Version=v8.0) için test çalıştırması
+VSTest sürümü 18.0.1 (x64)
+
+Test yürütmesi başlatılıyor, lütfen bekleyin...
+Toplam 1 test dosyası belirtilen desenle eşleşti.
+  Başarısız Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(page: "GoldenReferenceCompact/Index", culture: "tr") [8 s]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.Web.Tests.Lists.PageHeaderWebTests.HeaderRegion(String html) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 207
+   at Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(String page, String culture) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 125
+--- End of stack trace from previous location ---
+  Başarısız Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(page: "GoldenReferenceCompact/Create", culture: "tr") [8 s]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.Web.Tests.Lists.PageHeaderWebTests.HeaderRegion(String html) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 207
+   at Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(String page, String culture) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 125
+--- End of stack trace from previous location ---
+  Başarısız Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(page: "GoldenReferenceCompact/Details", culture: "en") [8 s]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.Web.Tests.Lists.PageHeaderWebTests.HeaderRegion(String html) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 207
+   at Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(String page, String culture) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 125
+--- End of stack trace from previous location ---
+  Başarısız Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(page: "GoldenReferenceCompact/Edit", culture: "tr") [8 s]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.Web.Tests.Lists.PageHeaderWebTests.HeaderRegion(String html) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 207
+   at Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(String page, String culture) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 125
+--- End of stack trace from previous location ---
+  Başarısız Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(page: "GoldenReferenceCompact/Create", culture: "en") [8 s]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.Web.Tests.Lists.PageHeaderWebTests.HeaderRegion(String html) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 207
+   at Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(String page, String culture) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 125
+--- End of stack trace from previous location ---
+  Başarısız Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(page: "GoldenReferenceCompact/Edit", culture: "en") [8 s]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.Web.Tests.Lists.PageHeaderWebTests.HeaderRegion(String html) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 207
+   at Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(String page, String culture) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 125
+--- End of stack trace from previous location ---
+  Başarısız Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(page: "GoldenReferenceCompact/Index", culture: "en") [8 s]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.Web.Tests.Lists.PageHeaderWebTests.HeaderRegion(String html) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 207
+   at Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(String page, String culture) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 125
+--- End of stack trace from previous location ---
+  Başarısız Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(page: "GoldenReferenceCompact/Details", culture: "tr") [8 s]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.Web.Tests.Lists.PageHeaderWebTests.HeaderRegion(String html) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 207
+   at Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(String page, String culture) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 125
+--- End of stack trace from previous location ---
+  Başarısız Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(page: "GoldenReferenceSlim/Index", culture: "en") [8 s]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.Web.Tests.Lists.PageHeaderWebTests.HeaderRegion(String html) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 207
+   at Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(String page, String culture) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 125
+--- End of stack trace from previous location ---
+  Başarısız Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(page: "GoldenReferenceSlim/Index", culture: "tr") [8 s]
+  Hata İletisi:
+   Assert.Single() Failure: The collection was empty
+  Yığın İzleme:
+     at Diten.Web.Tests.Lists.PageHeaderWebTests.HeaderRegion(String html) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 207
+   at Diten.Web.Tests.Lists.PageHeaderWebTests.TH8_the_golden_header_region_equals_the_one_before_the_partial(String page, String culture) in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 125
+--- End of stack trace from previous location ---
+  Başarısız Diten.Web.Tests.Lists.PageHeaderWebTests.TH3_breadcrumb_and_buttons_are_form_B_and_a_button_text_stands_on_its_own_line [1 ms]
+  Hata İletisi:
+   Assert.Equal() Failure: Strings differ
+                                  ↓ (pos 87)
+Expected: ···"><div><h5 class="mb-0">Order 7</h5><nav a"···
+Actual:   ···"><div><h5 class="mb-1">Order 7</h5><nav a"···
+                                  ↑ (pos 87)
+  Yığın İzleme:
+     at Diten.Web.Tests.Lists.PageHeaderWebTests.TH3_breadcrumb_and_buttons_are_form_B_and_a_button_text_stands_on_its_own_line() in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 49
+--- End of stack trace from previous location ---
+  Başarısız Diten.Web.Tests.Lists.PageHeaderWebTests.TH1_a_title_alone_is_form_A_without_a_paragraph [< 1 ms]
+  Hata İletisi:
+   Assert.Equal() Failure: Strings differ
+                                   ↓ (pos 32)
+Expected: ···""mb-3"><h5 class="mb-0">Orders</h5></div>"
+Actual:   ···""mb-3"><h5 class="mb-1">Orders</h5></div>"
+                                   ↑ (pos 32)
+  Yığın İzleme:
+     at Diten.Web.Tests.Lists.PageHeaderWebTests.TH1_a_title_alone_is_form_A_without_a_paragraph() in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 39
+--- End of stack trace from previous location ---
+  Başarısız Diten.Web.Tests.Lists.PageHeaderWebTests.TH4_a_button_without_a_breadcrumb_is_form_B_without_a_nav [< 1 ms]
+  Hata İletisi:
+   Assert.Equal() Failure: Strings differ
+                                  ↓ (pos 87)
+Expected: ···"><div><h5 class="mb-0">Orders</h5></div><"···
+Actual:   ···"><div><h5 class="mb-1">Orders</h5></div><"···
+                                  ↑ (pos 87)
+  Yığın İzleme:
+     at Diten.Web.Tests.Lists.PageHeaderWebTests.TH4_a_button_without_a_breadcrumb_is_form_B_without_a_nav() in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 68
+--- End of stack trace from previous location ---
+  Başarısız Diten.Web.Tests.Lists.PageHeaderWebTests.TH2_a_title_and_a_description_are_form_A_with_the_muted_paragraph [< 1 ms]
+  Hata İletisi:
+   Assert.Equal() Failure: Strings differ
+                                  ↓ (pos 32)
+Expected: ···"mb-3"><h5 class="mb-0">Orders</h5><p clas"···
+Actual:   ···"mb-3"><h5 class="mb-1">Orders</h5><p clas"···
+                                  ↑ (pos 32)
+  Yığın İzleme:
+     at Diten.Web.Tests.Lists.PageHeaderWebTests.TH2_a_title_and_a_description_are_form_A_with_the_muted_paragraph() in C:\dev\ERP-vNext\.claude\worktrees\fu04-page-header\frontend\Diten.Web.Tests\Lists\PageHeaderWebTests.cs:line 43
+--- End of stack trace from previous location ---
+
+Başarısız! - Başarısız:    14, Başarılı:     5, Atlanan:     0, Toplam:    19, Süre: 1 m 23 s - Diten.Web.Tests.dll (net8.0)

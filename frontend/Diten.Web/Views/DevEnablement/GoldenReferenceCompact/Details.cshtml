@@ -1,34 +1,29 @@
 @model Diten.Web.Models.GoldenReferenceCompact.GoldenReferenceCompactEditViewModel
+@using Diten.Web.Models.PageHeader
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<Diten.Web.Views.DevEnablement.GoldenReferenceCompact.GoldenReferenceCompactIndex> Localizer
 @inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
 @{
     ViewData["Title"] = SharedLocalizer["Details"].Value;
     Layout = "_LayoutTenantShell";
+    var pageHeader = new PageHeaderViewModel
+    {
+        Title = SharedLocalizer["Details"].Value,
+        Breadcrumbs =
+        [
+            new PageHeaderCrumb { Text = Localizer["GoldenReferenceCompactTitle"].Value, Href = "/GoldenReferenceCompact" },
+            new PageHeaderCrumb { Text = SharedLocalizer["Details"].Value }
+        ],
+        Actions =
+        [
+            new PageHeaderAction { Text = SharedLocalizer["Back"].Value, CssClass = "btn btn-label-secondary", Href = "/GoldenReferenceCompact" },
+            new PageHeaderAction { Text = SharedLocalizer["Edit"].Value, CssClass = "btn btn-primary", Href = $"/GoldenReferenceCompact/Edit/{Model.Id}" }
+        ]
+    };
 }
 
 <div class="golden-reference-compact-details">
-    <div class="d-flex align-items-center justify-content-between mb-3">
-        <div>
-            <h5 class="mb-0">@SharedLocalizer["Details"]</h5>
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0">
-                    <li class="breadcrumb-item">
-                        <a href="/GoldenReferenceCompact">@Localizer["GoldenReferenceCompactTitle"]</a>
-                    </li>
-                    <li class="breadcrumb-item active text-primary">@SharedLocalizer["Details"]</li>
-                </ol>
-            </nav>
-        </div>
-        <div class="d-flex align-items-center gap-2">
-            <a href="/GoldenReferenceCompact" class="btn btn-label-secondary">
-                @SharedLocalizer["Back"]
-            </a>
-            <a href="/GoldenReferenceCompact/Edit/@Model.Id" class="btn btn-primary">
-                @SharedLocalizer["Edit"]
-            </a>
-        </div>
-    </div>
+    <partial name="~/Views/Shared/Components/PageHeader/_PageHeader.cshtml" model="pageHeader" />
 
     <div class="row g-4">
     <!-- Main Column (Left) -->

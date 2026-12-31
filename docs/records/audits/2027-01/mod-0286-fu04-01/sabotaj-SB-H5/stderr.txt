@@ -1,0 +1,2 @@
+[xUnit.net 00:01:24.74]     Diten.Web.Tests.Lists.PageHeaderWebTests.TH6_a_button_with_both_targets_throws_at_render [FAIL]
+[xUnit.net 00:01:24.74]     Diten.Web.Tests.Lists.PageHeaderWebTests.TH6_a_button_with_no_target_throws_at_render [FAIL]

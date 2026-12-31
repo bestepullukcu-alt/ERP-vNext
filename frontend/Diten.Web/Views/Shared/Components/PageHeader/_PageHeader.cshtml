@@ -1,0 +1,76 @@
+@model Diten.Web.Models.PageHeader.PageHeaderViewModel
+@*
+    MOD-0286-FU04 DL-1 — THE PAGE HEADER: the Golden Reference header as a used component. Two forms, chosen by the model:
+      A (title, description)               — list pages
+      B (A + breadcrumb and/or buttons)    — detail and form pages
+    Button and link texts stand on their own line on purpose: that blank is part of the Golden markup. The breadcrumb's
+    accessible name is a fixed literal (decision O-3). This file produces NO text of its own.
+*@
+@{
+    if (string.IsNullOrWhiteSpace(Model.Title)) throw new InvalidOperationException("PageHeaderViewModel.Title is empty: a page header needs a title.");
+    if (Model.Actions.Any(a => string.IsNullOrWhiteSpace(a.Href) == string.IsNullOrWhiteSpace(a.SubmitFormId))) throw new InvalidOperationException("PageHeaderAction needs exactly one of Href and SubmitFormId.");
+
+    void Heading()
+    {
+        <h5 class="mb-0">@Model.Title</h5>
+        if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <p class="mb-0 text-muted">@Model.Description</p>
+        }
+    }
+}
+@if (Model.Breadcrumbs.Count == 0 && Model.Actions.Count == 0)
+{
+    <div class="mb-3">
+        @{ Heading(); }
+    </div>
+}
+else
+{
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+            @{ Heading(); }
+            @if (Model.Breadcrumbs.Count > 0)
+            {
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        @foreach (var crumb in Model.Breadcrumbs.SkipLast(1))
+                        {
+                            <li class="breadcrumb-item">
+                                @if (string.IsNullOrWhiteSpace(crumb.Href))
+                                {
+                                    @crumb.Text
+                                }
+                                else
+                                {
+                                    <a href="@crumb.Href">@crumb.Text</a>
+                                }
+                            </li>
+                        }
+                        <li class="breadcrumb-item active text-primary">@Model.Breadcrumbs[^1].Text</li>
+                    </ol>
+                </nav>
+            }
+        </div>
+        @if (Model.Actions.Count > 0)
+        {
+            <div class="d-flex align-items-center gap-2">
+                @foreach (var action in Model.Actions)
+                {
+                    if (!string.IsNullOrWhiteSpace(action.Href))
+                    {
+                        <a href="@action.Href" class="@action.CssClass">
+                            @action.Text
+                        </a>
+                    }
+                    else
+                    {
+                        <button type="submit" form="@action.SubmitFormId" class="@action.CssClass">
+                            @action.Text
+                        </button>
+                    }
+                }
+            </div>
+        }
+    </div>
+}

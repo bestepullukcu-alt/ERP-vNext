@@ -1,0 +1,39 @@
+{
+ "argv": [
+  "python",
+  ".antigravity/scripts/verify_datatable_page.py",
+  ".",
+  "--area",
+  "DevEnablement",
+  "--module",
+  "GoldenReferenceCompact",
+  "--reference",
+  "compact",
+  "--format",
+  "gaps"
+ ],
+ "artifacts": [
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2027-01/mod-0286-fu04-01/sabotaj-SB-H3-dogrulayici/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 1226,
+   "path": "docs/records/audits/2027-01/mod-0286-fu04-01/sabotaj-SB-H3-dogrulayici/stdout.txt",
+   "sha256": "71c1d465cca3cbdf193154eef09336dbc999c9599638294bc2087c5d5ec16741"
+  }
+ ],
+ "commit": "c093ea37cace8c2518bd2ae5d9921b6b0a91ef8a",
+ "cwd": ".",
+ "exit": 1,
+ "finished_utc": "2026-12-30T12:34:36Z",
+ "format": "run-record-v1",
+ "out": "docs/records/audits/2027-01/mod-0286-fu04-01/sabotaj-SB-H3-dogrulayici",
+ "started_utc": "2026-12-30T12:34:36Z",
+ "tool": {
+  "path": "scripts/run_record.py",
+  "sha256": "284cde5d280936dcb459ef50fd2ef72c93e1064a5a43eaf417fb35dbb3acaa5b"
+ },
+ "tree": "6d1613e0b044cece06e42d8a5a1d421d26fcb55b"
+}

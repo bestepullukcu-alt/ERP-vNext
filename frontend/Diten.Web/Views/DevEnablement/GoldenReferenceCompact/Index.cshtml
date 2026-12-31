@@ -1,11 +1,17 @@
 @using Diten.Web.Views.DevEnablement.GoldenReferenceCompact
 @using Diten.Web.Models.DataTable
+@using Diten.Web.Models.PageHeader
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<GoldenReferenceCompactIndex> Localizer
 @inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
 @{
     ViewData["Title"] = Localizer["GoldenReferenceCompactTitle"].Value;
     Layout = "_LayoutTenantShell";
+    var pageHeader = new PageHeaderViewModel
+    {
+        Title = Localizer["GoldenReferenceCompactTitle"].Value,
+        Description = Localizer["PageDescription"].Value
+    };
     var bulkActionBar = new DataTableBulkActionBarViewModel
     {
         SelectedText = SharedLocalizer["SelectedCount"].Value,
@@ -30,10 +36,7 @@
 @* Contract marker: <partial name="_Filter" /> *@
 <partial name="~/Views/DevEnablement/GoldenReferenceCompact/_Filter.cshtml" />
 
-<div class="mb-3">
-    <h5 class="mb-0">@Localizer["GoldenReferenceCompactTitle"]</h5>
-    <p class="mb-0 text-muted">@Localizer["PageDescription"]</p>
-</div>
+<partial name="~/Views/Shared/Components/PageHeader/_PageHeader.cshtml" model="pageHeader" />
 
 @* ② Bulk Action Bar *@
 <partial name="~/Views/Shared/Components/DataTable/_BulkActionBar.cshtml" model="bulkActionBar" />

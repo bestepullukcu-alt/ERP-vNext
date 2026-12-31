@@ -1,0 +1,33 @@
+{
+ "argv": [
+  "dotnet",
+  "test",
+  "frontend/Diten.Web.Tests",
+  "-m:2",
+  "-p:UseSharedCompilation=false"
+ ],
+ "artifacts": [
+  {
+   "bytes": 4447,
+   "path": "docs/records/audits/2027-01/mod-0286-fu04-01/yesil-tam-test/stderr.txt",
+   "sha256": "e896dd648a76e296f69338c68b3b008b4494c1c1aa93c58d8396955eec352bd9"
+  },
+  {
+   "bytes": 96788,
+   "path": "docs/records/audits/2027-01/mod-0286-fu04-01/yesil-tam-test/stdout.txt",
+   "sha256": "1c395858525eb83ba6778f3f1cbc956eaafce56842e15f2d55465d83bdb7bb48"
+  }
+ ],
+ "commit": "96f0e1d266fffe9d82f92ca8dd852670510c98cc",
+ "cwd": ".",
+ "exit": 1,
+ "finished_utc": "2026-12-30T12:24:12Z",
+ "format": "run-record-v1",
+ "out": "docs/records/audits/2027-01/mod-0286-fu04-01/yesil-tam-test",
+ "started_utc": "2026-12-30T12:04:11Z",
+ "tool": {
+  "path": "scripts/run_record.py",
+  "sha256": "284cde5d280936dcb459ef50fd2ef72c93e1064a5a43eaf417fb35dbb3acaa5b"
+ },
+ "tree": "009997c8025a173a56fbcc8e1436b5640fd31ab5"
+}

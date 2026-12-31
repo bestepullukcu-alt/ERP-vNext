@@ -1,0 +1,39 @@
+{
+ "argv": [
+  "python",
+  ".antigravity/scripts/verify_datatable_page.py",
+  ".",
+  "--area",
+  "DevEnablement",
+  "--module",
+  "GoldenReferenceCompact",
+  "--reference",
+  "compact",
+  "--format",
+  "gaps"
+ ],
+ "artifacts": [
+  {
+   "bytes": 0,
+   "path": "docs/records/audits/2027-01/mod-0286-fu04-01/yesil-dogrulayici-compact/stderr.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "bytes": 945,
+   "path": "docs/records/audits/2027-01/mod-0286-fu04-01/yesil-dogrulayici-compact/stdout.txt",
+   "sha256": "78c842a1de1b9de026484863aff24aca6756ddba14d8024b8a38ac6211f8e689"
+  }
+ ],
+ "commit": "f65b1e36dd3da04e4593cc682467d69fbc5ed7d3",
+ "cwd": ".",
+ "exit": 1,
+ "finished_utc": "2026-12-30T11:13:33Z",
+ "format": "run-record-v1",
+ "out": "docs/records/audits/2027-01/mod-0286-fu04-01/yesil-dogrulayici-compact",
+ "started_utc": "2026-12-30T11:13:32Z",
+ "tool": {
+  "path": "scripts/run_record.py",
+  "sha256": "284cde5d280936dcb459ef50fd2ef72c93e1064a5a43eaf417fb35dbb3acaa5b"
+ },
+ "tree": "06f2f0bf2a373c2cd4d7e6bfe4ee630a565e4045"
+}
