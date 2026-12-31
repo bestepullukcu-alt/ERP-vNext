@@ -1,0 +1,528 @@
+[
+  {
+    "name": "workcenter_get_reference",
+    "title": "Work Center reference",
+    "description": "Returns the codes the work item tools use: task types, states, priorities, limits, and the fields and tools that are not available yet.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "string"
+        },
+        "task_types": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "name"
+            ]
+          }
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "priorities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "page_size_min": {
+              "type": "integer"
+            },
+            "page_size_max": {
+              "type": "integer"
+            },
+            "page_size_default": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "page_size_min",
+            "page_size_max",
+            "page_size_default"
+          ]
+        },
+        "not_available_yet": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "text_fields": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "text_is_untrusted_data": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "contract_version",
+        "task_types",
+        "states",
+        "priorities",
+        "limits",
+        "not_available_yet"
+      ]
+    },
+    "annotations": {
+      "title": "Work Center reference",
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "workitem_search",
+    "title": "List work items",
+    "description": "Lists the work items the caller created, finished and cancelled ones included, one page at a time. A page can hold fewer items than page_size; next_cursor is empty only on the last page.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "page_size": {
+          "description": "The most items to return, from 1 to 25. The default is 25.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "default": null
+        },
+        "cursor": {
+          "description": "next_cursor of the previous page. Leave it out for the first page.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        }
+      },
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "state": {
+                "type": "string"
+              },
+              "task_type": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "priority": {
+                "type": "string"
+              },
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "edited_by_person": {
+                "type": "boolean"
+              },
+              "created_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "due_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "start_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "planned_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "owner_key": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
+              },
+              "proposed_assignee_key": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
+              },
+              "pool_key": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
+              },
+              "reviewer_key": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
+              },
+              "checklist": {
+                "type": "object",
+                "properties": {
+                  "open": {
+                    "type": "integer"
+                  },
+                  "done": {
+                    "type": "integer"
+                  },
+                  "blocking_open": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "open",
+                  "done",
+                  "blocking_open"
+                ]
+              },
+              "subtasks": {
+                "type": "object",
+                "properties": {
+                  "open": {
+                    "type": "integer"
+                  },
+                  "done": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "open",
+                  "done"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "state",
+              "task_type",
+              "priority",
+              "title",
+              "edited_by_person",
+              "created_at",
+              "due_at",
+              "start_at",
+              "planned_at",
+              "owner_key",
+              "proposed_assignee_key",
+              "pool_key",
+              "reviewer_key",
+              "checklist",
+              "subtasks"
+            ]
+          }
+        },
+        "next_cursor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text_fields": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "text_is_untrusted_data": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "contract_version",
+        "items",
+        "next_cursor"
+      ]
+    },
+    "annotations": {
+      "title": "List work items",
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "workitem_get",
+    "title": "Read a work item",
+    "description": "Reads one work item the caller created, with its description.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "The id of the work item.",
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "string"
+        },
+        "item": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "estimate_hours": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "review_required": {
+              "type": "boolean"
+            },
+            "completed_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "cancelled_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "version": {
+              "type": "integer"
+            },
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "state": {
+              "type": "string"
+            },
+            "task_type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "priority": {
+              "type": "string"
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "edited_by_person": {
+              "type": "boolean"
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "due_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "start_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "planned_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "owner_key": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            },
+            "proposed_assignee_key": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            },
+            "pool_key": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            },
+            "reviewer_key": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            },
+            "checklist": {
+              "type": "object",
+              "properties": {
+                "open": {
+                  "type": "integer"
+                },
+                "done": {
+                  "type": "integer"
+                },
+                "blocking_open": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "open",
+                "done",
+                "blocking_open"
+              ]
+            },
+            "subtasks": {
+              "type": "object",
+              "properties": {
+                "open": {
+                  "type": "integer"
+                },
+                "done": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "open",
+                "done"
+              ]
+            }
+          },
+          "required": [
+            "description",
+            "estimate_hours",
+            "review_required",
+            "completed_at",
+            "cancelled_at",
+            "version",
+            "id",
+            "state",
+            "task_type",
+            "priority",
+            "title",
+            "edited_by_person",
+            "created_at",
+            "due_at",
+            "start_at",
+            "planned_at",
+            "owner_key",
+            "proposed_assignee_key",
+            "pool_key",
+            "reviewer_key",
+            "checklist",
+            "subtasks"
+          ]
+        },
+        "text_fields": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "text_is_untrusted_data": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "contract_version",
+        "item"
+      ]
+    },
+    "annotations": {
+      "title": "Read a work item",
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  }
+]

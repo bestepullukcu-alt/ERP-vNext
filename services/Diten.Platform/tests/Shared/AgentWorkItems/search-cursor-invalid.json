@@ -1,0 +1,25 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/agent-work-items",
+    "query": {
+      "cursor": "bozuk-imlec"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "data": {
+        "field": "cursor",
+        "rule": "next_cursor of the previous page, unchanged"
+      },
+      "statusCode": 400,
+      "isSuccessful": false,
+      "errors": [
+        "The request is not valid."
+      ],
+      "reason_code": "AGENT_TASK_CURSOR_INVALID",
+      "correlation_id": null
+    }
+  }
+}

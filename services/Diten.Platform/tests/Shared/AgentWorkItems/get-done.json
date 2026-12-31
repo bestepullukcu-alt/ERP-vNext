@@ -1,0 +1,51 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/agent-work-items/0f040000-0000-4000-8000-000000000005",
+    "query": {}
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "data": {
+        "contract_version": "1.0",
+        "item": {
+          "task_type": "MCPDEMO_GENEL",
+          "due_at": "2026-12-22T15:00:00+00:00",
+          "start_at": "2026-12-09T06:00:00+00:00",
+          "planned_at": "2026-12-10T07:15:00+00:00",
+          "owner_key": "0f040000-0000-4000-8000-0000000000a2",
+          "proposed_assignee_key": null,
+          "pool_key": "0f040000-0000-4000-8000-0000000000c1",
+          "reviewer_key": "0f040000-0000-4000-8000-0000000000a3",
+          "checklist": {
+            "open": 0,
+            "done": 3,
+            "blocking_open": 0
+          },
+          "subtasks": {
+            "open": 0,
+            "done": 1
+          },
+          "edited_by_person": false,
+          "id": "0f040000-0000-4000-8000-000000000005",
+          "state": "done",
+          "priority": "low",
+          "title": "Bitmiş uydurma iş",
+          "created_at": "2026-12-03T10:00:00+00:00",
+          "description": "Uydurma açıklama: ölçüm sonucu \"uygun\" & < 5 > 3.",
+          "estimate_hours": 2.5,
+          "review_required": true,
+          "completed_at": "2026-12-11T12:00:00+00:00",
+          "cancelled_at": null,
+          "version": 4
+        }
+      },
+      "statusCode": 200,
+      "isSuccessful": true,
+      "errors": [],
+      "reason_code": null,
+      "correlation_id": null
+    }
+  }
+}
