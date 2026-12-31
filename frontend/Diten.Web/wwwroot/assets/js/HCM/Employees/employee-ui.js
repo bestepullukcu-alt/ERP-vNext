@@ -19,6 +19,12 @@ window.HcmEmployeeUi = (function () {
         return L()[key] || '';
     };
 
+    // When the session is over the request is sent on to the sign-in page, and that page answers 200: nothing was done.
+    const statusOf = (response) => {
+        const signIn = response.redirected && /\/login$/i.test(new URL(response.url, window.location.href).pathname);
+        return signIn ? 401 : response.status;
+    };
+
     const parse = (text) => {
         try { return text ? JSON.parse(text) : null; } catch (error) { return null; }
     };
@@ -212,7 +218,7 @@ window.HcmEmployeeUi = (function () {
             let payload = null;
             try {
                 const response = await fetch(`${url}?start=${start}&length=20`, { method: 'GET', headers: headers() });
-                status = response.status;
+                status = statusOf(response);
                 payload = parse(await response.text());
                 if (asked !== reading) return;
                 if (!response.ok || !payload?.data) throw new Error('history');
@@ -252,5 +258,5 @@ window.HcmEmployeeUi = (function () {
         return { load, reload };
     };
 
-    return { errorText, parse, formatDate, dateFieldFormat, dateFieldPlaceholder, formatMoment, statusText, requestStatusText, decisionText, statusClass, requestStatusClass, paint, codeText, coded, named, managerName, withoutManager, managerField, cardName, entered, setText, fill, person, history, historyRow };
+    return { errorText, statusOf, parse, formatDate, dateFieldFormat, dateFieldPlaceholder, formatMoment, statusText, requestStatusText, decisionText, statusClass, requestStatusClass, paint, codeText, coded, named, managerName, withoutManager, managerField, cardName, entered, setText, fill, person, history, historyRow };
 })();

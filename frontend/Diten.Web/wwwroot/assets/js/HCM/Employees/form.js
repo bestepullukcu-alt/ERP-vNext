@@ -229,7 +229,7 @@
                 payload = JSON.parse((await response.text()) || '{}') || {};
             } catch {
                 // Not the service's answer, whatever the status says.
-                return { ok: false, status: response.status, data: null, code: '' };
+                return { ok: false, status: window.HcmEmployeeUi.statusOf(response), data: null, code: '' };
             }
             return {
                 ok: response.ok,

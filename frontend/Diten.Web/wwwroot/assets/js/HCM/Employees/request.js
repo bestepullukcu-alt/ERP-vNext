@@ -89,9 +89,10 @@ window.HcmEmployeeRequest = (function () {
                 }),
                 body: JSON.stringify({ idempotencyKey: state.attempt.key, reason })
             });
-            status = response.status;
+            status = U.statusOf(response);
             payload = U.parse(await response.text());
-            if (!response.ok) throw new Error('cancel');
+            // Cancelled only when the service itself says so.
+            if (!response.ok || !payload) throw new Error('cancel');
         } catch (error) {
             const said = status === 409 ? L().CancelConflict : U.errorText(status, payload);
             // The shared sentence for a refusal speaks of seeing the record, not of cancelling it.
@@ -200,7 +201,7 @@ window.HcmEmployeeRequest = (function () {
         let payload = null;
         try {
             const response = await fetch(`${api()}/summary`, { method: 'GET', headers: getAuthHeaders() });
-            status = response.status;
+            status = U.statusOf(response);
             payload = U.parse(await response.text());
             if (!response.ok || !payload?.data) throw new Error('summary');
         } catch (error) {

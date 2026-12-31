@@ -151,7 +151,7 @@ const mount = async (server, { draftId = "", canReadCompanies = true, swal, lang
   window.fetch = global.fetch = async (url, init = {}) => {
     const body = init.body ? JSON.parse(init.body) : undefined;
     const response = await server.answer(init.method || "GET", String(url), body, init.headers || {});
-    return { ok: response.status === 200, status: response.status, text: async () => response.text ?? JSON.stringify(response.body) };
+    return { ok: response.status === 200, status: response.status, redirected: !!response.redirected, url: response.url || "", text: async () => response.text ?? JSON.stringify(response.body) };
   };
   loadScript("wwwroot/assets/vendor/libs/jquery/jquery.js");
   loadScript("wwwroot/assets/vendor/libs/select2/select2.js");
@@ -983,6 +983,18 @@ describe("hiring form", () => {
     expect(lines(document.querySelector('[data-review="dependencies"] li:last-child'))).toEqual(
       [`${words.Dependency_positions}: ${sharedWords.NoViewPermission}`, sharedWords.AskManagerForPermission]);
     expect(document.body.textContent).not.toContain("platform.positions.read");
+  });
+
+  it("says that the session is over and keeps what was typed when a save ends on the sign-in page", async () => {
+    await mount(service({
+      draft: { ...FULL },
+      answers: (method) => (method === "PATCH"
+        ? { status: 200, redirected: true, url: "http://localhost/account/login?ReturnUrl=%2F", text: "<!DOCTYPE html>" } : null)
+    }), { draftId: ID });
+    await type("legalFirstName", "Yazılan");
+    await click("#hcm-form-save");
+    await until(() => document.getElementById("hcm-form-message").textContent.includes(words.AuthenticationRequired));
+    expect(document.getElementById("hcm-legalFirstName").value).toBe("Yazılan");
   });
 
   describe("error text (Ek-7)", () => {

@@ -69,7 +69,7 @@ const mount = async (screen, answers, { canCancel = false, pending = false } = {
   window.fetch = global.fetch = async (url, init = {}) => {
     asked.push(String(url));
     const answer = answers(String(url), init);
-    return { ok: answer.status === 200, status: answer.status, text: async () => JSON.stringify(answer.body) };
+    return { ok: answer.status === 200, status: answer.status, redirected: !!answer.redirected, url: answer.url || "", text: async () => answer.text ?? JSON.stringify(answer.body) };
   };
   loadScript("wwwroot/assets/js/diten-tabs.js");
   // The page was loaded before this test started, so the tab card is bound here.
@@ -665,6 +665,24 @@ describe("HCM request summary: cancelling by the process owner (AC-24, Ek-10)", 
     await attempt(3);
     expect(keys[1]).toBe(keys[0]);
     expect(keys[2]).not.toBe(keys[0]);
+  });
+
+  // The request was sent on to the sign-in page, which answers 200 with a page of its own.
+  const signIn = { status: 200, redirected: true, url: "http://localhost/account/login?ReturnUrl=%2F", text: "<!DOCTYPE html>" };
+
+  it("never calls a draft cancelled when the session is over", async () => {
+    window.Swal = global.Swal = { fire: vi.fn(async () => ({ isConfirmed: true, value: "Vazgeçildi" })) };
+    loadSharedConfirm();
+    await start((url) => (url.endsWith("/cancel-any") ? signIn : ok(summary("Draft"))), { canCancel: true });
+    button().click();
+    await until(() => document.getElementById("hcm-request-error").textContent === "L:ErrorUnauthorized");
+    expect(window.showToast).not.toHaveBeenCalled();
+    expect(button().disabled).toBe(false);
+  });
+
+  it("says that the session is over where the summary cannot be read", async () => {
+    await start(() => signIn, { canCancel: true });
+    expect(document.getElementById("hcm-request-error").textContent).toBe("L:ErrorUnauthorized");
   });
 
   it.each([

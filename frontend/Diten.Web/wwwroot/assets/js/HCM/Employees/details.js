@@ -99,7 +99,7 @@ window.HcmEmployeeDetail = (function () {
         let payload = null;
         try {
             const response = await fetch(api(), { method: 'GET', headers: getAuthHeaders() });
-            status = response.status;
+            status = U.statusOf(response);
             payload = U.parse(await response.text());
             if (!response.ok || !payload?.data) throw new Error('profile');
         } catch (error) {
