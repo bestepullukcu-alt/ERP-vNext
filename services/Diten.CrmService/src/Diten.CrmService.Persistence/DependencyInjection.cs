@@ -611,6 +611,12 @@ public static class DependencyInjection
             // against a stored binary and silently returns nothing: the new-field class-map trap).
             map.GetMemberMap(c => c.ContentSetId).SetSerializer(stringGuid);
         });
+        // MOD-0162-FU06 — the embedded file pin: its ids take the string-Guid convention (the new-field class-map trap).
+        Map<KnowledgeContentFilePin>(map =>
+        {
+            map.GetMemberMap(p => p.DocumentId).SetSerializer(stringGuid);
+            map.GetMemberMap(p => p.VersionId).SetSerializer(stringGuid);
+        });
         // WP-CL-BE-6 — embedded claim references. ClaimId / CountryVersionId take the string-Guid convention (the
         // new-field class-map trap: a binary-stored id never matches a string filter). A pre-BE-6 document has no
         // ClaimRefs element and reads back with the empty-list default.
@@ -804,6 +810,7 @@ public static class DependencyInjection
             map.GetMemberMap(x => x.StepId).SetSerializer(stringGuid);
             map.GetMemberMap(x => x.ContentId).SetSerializer(stringGuid);
             map.GetMemberMap(x => x.PrerequisiteStepId).SetSerializer(new NullableSerializer<Guid>(stringGuid));
+            map.GetMemberMap(x => x.FileVersionId).SetSerializer(new NullableSerializer<Guid>(stringGuid));
         });
         Map<KnowledgePathRevisionClaim>(map =>
         {

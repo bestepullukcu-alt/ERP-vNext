@@ -221,4 +221,20 @@
   <data name="ContentConcurrencyConflict" xml:space="preserve"><value>This content was changed by someone else while you were editing. Reload the page and apply your changes again.</value></data>
   <data name="ProductPickerUnavailable" xml:space="preserve"><value>The product list is unavailable right now.</value></data>
   <data name="ProductSearchPlaceholder" xml:space="preserve"><value>Type a product name or code…</value></data>
+  <data name="HcpFacing" xml:space="preserve"><value>Can be shown to doctors</value></data>
+  <data name="HcpFacingHint" xml:space="preserve"><value>Automatic: shown only while a released, MLR-approved path covers this exact file and address. Yes or No is your own decision and takes precedence.</value></data>
+  <data name="HcpFacingAuto" xml:space="preserve"><value>Automatic (by MLR approval)</value></data>
+  <data name="HcpFacingYes" xml:space="preserve"><value>Yes</value></data>
+  <data name="HcpFacingNo" xml:space="preserve"><value>No</value></data>
+  <data name="HcpFacingSourceManual" xml:space="preserve"><value>Manual</value></data>
+  <data name="HcpFacingSourceMlr" xml:space="preserve"><value>MLR approval</value></data>
+  <data name="HcpFacingSourceNone" xml:space="preserve"><value>—</value></data>
+  <data name="HcpFacingReconfirm" xml:space="preserve"><value>The document, the address or the file version changed, so “Yes” was cleared. Check the new material and choose again.</value></data>
+  <data name="PinnedFileVersion" xml:space="preserve"><value>Pinned version</value></data>
+  <data name="NewerDocumentVersionAvailable" xml:space="preserve"><value>The document has a newer version (v{0})</value></data>
+  <data name="RepinFileVersion" xml:space="preserve"><value>Use the document's current version when saving</value></data>
+  <data name="FileVersionNotPinned" xml:space="preserve"><value>Version not pinned — save the content</value></data>
+  <data name="FileDocumentNotFound" xml:space="preserve"><value>The document was not found or you cannot see it. The content was not saved.</value></data>
+  <data name="FileDownloadNotPermitted" xml:space="preserve"><value>You are not allowed to download this document, so it cannot be linked. The content was not saved.</value></data>
+  <data name="FileDependencyUnavailable" xml:space="preserve"><value>The document system cannot be reached right now. The content was not saved; try again.</value></data>
 </root>

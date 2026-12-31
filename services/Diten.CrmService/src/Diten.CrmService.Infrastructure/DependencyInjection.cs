@@ -138,6 +138,13 @@ public static class DependencyInjection
         services.AddScoped<Application.Features.Commercial.PreOrders.IPreOrderDocumentProducer, Application.Features.Commercial.PreOrders.PreOrderDocumentProducer>();
         services.AddSingleton<Application.Features.Commercial.PreOrders.IPreOrderLinks, Commercial.ConfigurationPreOrderLinks>();
         services.AddHostedService<Commercial.PreOrderTransmissionHostedService>();
+        // MOD-0162-FU06 — the file of a published content: its bytes from the Platform's internal version endpoint (service
+        // identity), and the version an author binds on save from the Platform's user endpoints (the author's own token).
+        // Neither follows a redirect: the internal key and the author's token go to the configured address only.
+        services.AddHttpClient<Application.Features.Knowledge.Content.IControlledDocumentFileReader, Knowledge.PlatformControlledDocumentFileReader>()
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
+        services.AddHttpClient<Application.Features.Knowledge.Content.IKnowledgeFileVersionResolver, Knowledge.GatewayKnowledgeFileVersionResolver>()
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
         // WP-VW-W6 W6-BE-c1 (decision B) — the external recipients' language (W5 mailboxes + W6 depot / pharmacy): ONE resolver.
         services.AddScoped<ILegalEntityCountryReader, Commercial.MdmLegalEntityCountryReader>();
         services.AddScoped<IExternalRecipientLanguageResolver, ExternalRecipientLanguageResolver>();
