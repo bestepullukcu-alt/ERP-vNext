@@ -472,11 +472,17 @@ internal sealed class PickerRelationships : IAccountRelationshipRepository
     /// <summary>So many reads do not answer, the ones after them do.</summary>
     public int DownReads { get; set; }
 
+    /// <summary>The accounts whose links were asked for, in order.</summary>
+    public List<Guid> Asked { get; } = new();
+
     /// <summary>Both directions, like the production query (the direction is the handler's rule).</summary>
     public Task<IReadOnlyList<AccountRelationship>> ListByAccountAsync(Guid tenantId, Guid accountId, CancellationToken ct)
-        => Down || DownReads-- > 0 ? throw new TimeoutException("The relationship store does not answer.")
+    {
+        Asked.Add(accountId);
+        return Down || DownReads-- > 0 ? throw new TimeoutException("The relationship store does not answer.")
             : Task.FromResult<IReadOnlyList<AccountRelationship>>(Items.Where(r => r.TenantId == tenantId && !r.IsDeleted
                 && (r.SourceAccountId == accountId || r.TargetAccountId == accountId)).ToList());
+    }
 
     public Task<AccountRelationship?> GetByIdAsync(Guid tenantId, Guid id, CancellationToken ct) => throw new NotSupportedException();
     public Task<bool> ExistsActivePairAsync(Guid tenantId, Guid sourceAccountId, Guid targetAccountId, string relationshipType, bool includeReverse,

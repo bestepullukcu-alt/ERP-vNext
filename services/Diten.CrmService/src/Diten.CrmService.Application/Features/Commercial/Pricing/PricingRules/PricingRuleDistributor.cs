@@ -19,7 +19,10 @@ public static class PricingRuleDistributor
 
         return seller.IsFound && seller.DistributorAccountId == accountId
             ? (seller.Distributor, null)
-            : (null, PricingCommon.Fail<T>(PricingErrors.DistributorInvalid,
-                "The distributor is not a distributor or wholesaler account that sells in its own name (a depot is not accepted).", 400));
+            : (null, Invalid<T>());
     }
+
+    public static Response<T> Invalid<T>()
+        => PricingCommon.Fail<T>(PricingErrors.DistributorInvalid,
+            "The distributor is not a distributor or wholesaler account that sells in its own name (a depot is not accepted).", 400);
 }

@@ -249,7 +249,7 @@ public sealed class PreOrderFu02DistributorTests : PreOrderTestBase
             Collect(root, seen, names);
         }
 
-        Assert.Superset(new HashSet<Type> { typeof(PreOrderPreviewLineDto), typeof(PreOrderFindingDto), typeof(PreOrderLine), typeof(PreOrderDistributor), typeof(PreOrderRowDto) }, seen);
+        Assert.Superset(new HashSet<Type> { typeof(PreOrderPreviewLineDto), typeof(PreOrderFindingDto), typeof(PreOrderLineDto), typeof(PreOrderDistributor), typeof(PreOrderRowDto) }, seen);
         Assert.Contains("PreOrderPreviewLineDto.NetAmount", names);
         string[] forbidden = ["campaign", "strategy", "costbearer", "playbook"];
         Assert.DoesNotContain(names, n => forbidden.Any(f => n[(n.IndexOf('.') + 1)..].Contains(f, StringComparison.OrdinalIgnoreCase)));

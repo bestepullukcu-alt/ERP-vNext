@@ -212,6 +212,11 @@ public sealed class PreOrderRuleRef
 {
     public Guid RuleKey { get; set; }
     public int RuleVersion { get; set; }
+
+    /// <summary>MOD-0156-FU03 §4.2.1 — who bears the cost of the line's discount and free boxes (<see cref="PricingCostBearers"/>),
+    /// copied from the rule at the submission; never changed afterwards and never in a response. Null = not recorded (an order from
+    /// before the change).</summary>
+    public string? CostBearer { get; set; }
 }
 
 public sealed class PreOrderTotals

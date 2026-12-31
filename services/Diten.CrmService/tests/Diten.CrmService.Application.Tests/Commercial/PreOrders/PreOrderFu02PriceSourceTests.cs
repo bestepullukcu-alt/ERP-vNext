@@ -124,9 +124,8 @@ public sealed class PreOrderFu02PriceSourceTests : PreOrderTestBase
         }
     }
 
-    /// <summary>F-4 — and the proof that a closed setting reads no more than today: the links of a depot without a parent are asked for the lists only.</summary>
     [Fact]
-    public async Task F4_unreadable_links_are_503_and_never_no_list_and_our_own_list_does_not_ask_for_them()
+    public async Task F4_unreadable_links_are_503_and_never_no_list_and_our_own_list_asks_for_them_only_to_choose_the_rule()
     {
         var depot = Account("Depo");
         List(depot, depot, 70m);
@@ -135,12 +134,14 @@ public sealed class PreOrderFu02PriceSourceTests : PreOrderTestBase
         var rejected = await Pending(input: For(depot));
         Ok(await Decide(rejected.Id, PreOrderDecisions.Reject, "Deneme"));
         W.Relationships.Down = true;
-        Assert.Equal(OwnPrice, Ok(await Preview(depot)).Lines[0].UnitPrice);
-        Assert.Equal("in-force", (await Context(depot)).PriceState);
+        var unread = (503, PreOrderErrors.ContextUnavailable);
+        // our own list too: whose discount rule applies depends on the main distributor (MOD-0156-FU03 DL-3), so unreadable links are not "no main"
+        Assert.Equal(unread, Refusal(await Preview(depot)));
+        Assert.Equal(unread, Refusal(await Submit(signed.Id)));
+        Assert.Equal("in-force", (await Context(depot)).PriceState);                   // the context chooses no rule and does not ask
 
         FromSeller();
         var count = W.Orders.Store.Count;
-        var unread = (503, PreOrderErrors.ContextUnavailable);
         Assert.Equal(unread, Refusal(await W.Send(new GetPreOrderContextQuery(depot), PreOrderWorld.Rep)));
         Assert.Equal(unread, Refusal(await Preview(depot)));
         Assert.Equal(unread, Refusal(await Preview(depot, Line("TUT"))));              // not "quantities only" either
@@ -149,6 +150,65 @@ public sealed class PreOrderFu02PriceSourceTests : PreOrderTestBase
         Assert.Equal(unread, Refusal(await Submit(signed.Id)));
         Assert.Equal(unread, Refusal(await W.Send(new CopyPreOrderCommand(rejected.Id))));
         Assert.Equal((count, PreOrderStatuses.Draft, true), (W.Orders.Store.Count, W.Stored(signed.Id).Status, W.Stored(signed.Id).Signature is not null));
+    }
+
+    // ── with MOD-0156-FU03 DL-3: the price AND the discount rule ─────────────────────────────────────────────────
+
+    /// <summary>A sub-distributor without a list and without a rule of its own: both come from its main distributor, the preview and the submission
+    /// say the same, and the links of each account are asked for once.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task FU03_the_price_and_the_discount_rule_of_the_main_distributor_apply_together_and_the_links_are_read_once(bool ended)
+    {
+        W.Settings.Store.Single().ApprovalMode = PreOrderApprovalModes.AutoWithinLimits;
+        var main = Account("Ana Firma");
+        var sub = Account("Alt Distribütör");
+        Link(sub, main);
+        var depot = Account("Depo", sub);
+        List(main, main, 70m, ended);
+        W.Rules.Store.Clear();
+        PricingRule Rule(int key, decimal? soft, Guid? distributor, string? bearer = null)
+        {
+            var rule = RuleScopeWorld.Entity(key, 50m, null, distributor, null, null, bearer);
+            (rule.SkuId, rule.SkuCode, rule.MaxDiscountPct.Soft) = (PricingWorld.Sku("TUT"), "LS-TUT", soft);
+            W.Rules.Store.Add(rule);
+            return rule;
+        }
+
+        Rule(1, null, null);
+        Rule(2, null, PreOrderWorld.Depot);
+        var ofMain = Rule(3, 4m, main, PricingCostBearers.Distributor);                // the line asks for 5 %
+        var signed = await Draft(input: For(depot));
+        await Sign(signed.Id);
+
+        // priced from our own list: the rule is the main distributor's already, the price is ours
+        W.Relationships.Asked.Clear();
+        var own = Ok(await Preview(depot));
+        Assert.Equal((OwnPrice, ofMain.RuleKey, "soft"), (own.Lines[0].UnitPrice, own.Lines[0].RuleKey, own.Outcome));
+        Assert.Equal([depot, sub], W.Relationships.Asked);
+
+        FromSeller();
+        W.Relationships.Asked.Clear();
+        var preview = Ok(await Preview(depot));
+        Assert.Equal([depot, sub], W.Relationships.Asked);
+        W.Relationships.Asked.Clear();
+        var sent = Ok(await Submit(signed.Id));
+        Assert.Equal([depot, sub], W.Relationships.Asked);
+
+        var stored = W.Stored(signed.Id);
+        Assert.Equal((70m, ofMain.RuleKey, "soft", true, ended ? "expired" : "in-force", PreviewRuleStates.Final, sub),
+            (preview.Lines[0].UnitPrice, preview.Lines[0].RuleKey, preview.Outcome, preview.MainDistributorList, preview.PriceState, preview.RuleState,
+                preview.Distributor!.AccountId));
+        Assert.Equal((70m, ofMain.RuleKey, PricingCostBearers.Distributor, main, sub),
+            (stored.Lines[0].UnitPrice, stored.Lines[0].RuleRef!.RuleKey, stored.Lines[0].RuleRef!.CostBearer, stored.Price!.SellerAccountId!.Value, stored.Distributor!.AccountId));
+        Assert.Equal((preview.Outcome, preview.RuleSetFingerprint, Json(preview.Totals), preview.ApprovalRequired, PreOrderStatuses.PendingApproval),
+            (stored.Evaluation!.Outcome, stored.Evaluation.RuleSetFingerprint, Json(sent.Totals), stored.ApprovalRequirement!.Required, sent.Status));
+        Assert.Equal(preview.Lines[0].Findings.Select(f => f.Code), sent.Lines[0].Findings.Select(f => f.Code));
+
+        // no depot yet: neither the list nor the rule is final, and the preview says both
+        var early = Ok(await Preview(null, Line("TUT")));
+        Assert.Equal(("depot-required", PreviewRuleStates.DepotRequired), (early.PriceState, early.RuleState));
     }
 
     // ── AC-6 / AC-7: whose list, everywhere the same ─────────────────────────────────────────────────────────────
