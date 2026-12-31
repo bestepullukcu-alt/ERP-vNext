@@ -2210,6 +2210,20 @@ describe("hiring form: its steps, its warnings and its cancellation (DL-10)", ()
     expect(kind).toBeTruthy();
   });
 
+  it.each([
+    ["employee", "Active", "BadgeEmployed", "SimilarFoundEmployed"],
+    ["employee", "PendingStart", "BadgeEmployed", "SimilarFoundEmployed"],
+    ["employee", "Cancelled", "BadgeOpenRequest", "SimilarFound"],
+    ["directory", "Active", "BadgeOpenRequest", "SimilarFound"],
+    ["request", "Draft", "BadgeOpenRequest", "SimilarFound"]
+  ])("names what holds the candidate: %s, %s (AC-107)", async (type, status, badge, sentence) => {
+    const answer = { ...ready, ready: false, candidates: [{ ...candidate("c1", false, type), status }], decision: { state: "required" } };
+    await mount(service({ draft: { ...FULL }, answers: (m, url) => (url.endsWith("/check") ? ok(answer) : null) }), { draftId: ID });
+    expect(warning().textContent).toContain(words[sentence].replace("{0}", "1"));
+    await stepTo("review");
+    expect(document.querySelector('[data-review="candidates"] .custom-option .badge').textContent).toBe(words[badge]);
+  });
+
   it("says nothing about similar people where the search could not be made", async () => {
     const answer = { ...ready, ready: false, candidates: [candidate("c1", true)], decision: { state: "required" }, search: { state: "temporary" } };
     await mount(service({ draft: { ...FULL }, answers: (m, url) => (url.endsWith("/check") ? ok(answer) : null) }), { draftId: ID });

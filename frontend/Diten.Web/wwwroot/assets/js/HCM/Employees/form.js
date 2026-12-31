@@ -758,6 +758,9 @@
 
     const BADGES = { samePersonAlreadyEmployed: 'BadgeEmployed', samePersonOpenRequest: 'BadgeOpenRequest' };
 
+    // What keeps a candidate from being taken on: an employee whose employment is over, and a person of the directory, only have a request.
+    const isEmployed = (candidate) => !candidate.selectable && candidate.type === 'employee' && candidate.status !== 'Cancelled';
+
     // The theme's option box; the chosen one carries `checked`.
     const option = ({ key, checked, lines, badge, tone, icon }) => {
         const label = element('label', 'form-check custom-option custom-option-basic d-flex align-items-center gap-3 p-3 mb-0');
@@ -806,7 +809,7 @@
                 checked: chosen === candidate.key,
                 tone: candidate.selectable ? 'primary' : 'danger',
                 icon: 'bx-user',
-                badge: candidate.selectable ? '' : t(candidate.type === 'request' ? 'BadgeOpenRequest' : 'BadgeEmployed'),
+                badge: candidate.selectable ? '' : t(isEmployed(candidate) ? 'BadgeEmployed' : 'BadgeOpenRequest'),
                 lines: [
                     [candidate.fullName, candidate.employeeNumber].filter(Boolean).join(' · '),
                     [t(kinds[candidate.type]), candidate.status ? t(`Status${candidate.status}`) : ''].filter(Boolean).join(' · '),
@@ -860,7 +863,7 @@
         const button = alert.querySelector('button');
         button.classList.toggle('btn-danger', stands);
         button.classList.toggle('btn-warning', !stands);
-        const employed = state.candidates.some((candidate) => !candidate.selectable && candidate.type !== 'request');
+        const employed = state.candidates.some(isEmployed);
         alert.querySelector('[data-message]').textContent = stands
             ? t(states[decision])
             : fill(t(employed ? 'SimilarFoundEmployed' : 'SimilarFound'), state.candidates.length);
