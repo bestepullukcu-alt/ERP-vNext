@@ -95,7 +95,12 @@ public sealed class WorkflowProductIdentityWorkItemContractTests
         nameof(WorkItemProjectionDto.CandidatePositions),
         // WP-WCN-TASK-REQUEST-01 (merged into the takeover) — a task REQUEST's offer, set only by TaskWorkItemProvider;
         // the workflow approval projection never sets it, and the theory below asserts it stays null here.
-        nameof(WorkItemProjectionDto.Offer)
+        nameof(WorkItemProjectionDto.Offer),
+        // MOD-0024-FU01 — written after the projection, for every provider alike (WorkItemBoardCollector), and
+        // reported by the Tasks provider only: the approval projection itself sets none of the three.
+        nameof(WorkItemProjectionDto.Tab),
+        nameof(WorkItemProjectionDto.Segment),
+        nameof(WorkItemProjectionDto.UpdatedAt)
     };
 
     [Fact]
