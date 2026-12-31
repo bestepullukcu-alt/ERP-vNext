@@ -105,7 +105,7 @@ const MeetingSeriesList = (function () {
                         ])
                     }
                 ],
-                buttons: window.DtDefaults.exportButtons(L.AddNew, { href: '/Meetings/Series/Create' }),
+                buttons: window.DtDefaults.exportButtons(L.AddNew, { href: '/Meetings/Series/Create' }, {}, { exportPermitted: false }),
                 initComplete: function () {
                     document.querySelector('.add-new')?.addEventListener('click', (e) => {
                         e.preventDefault();

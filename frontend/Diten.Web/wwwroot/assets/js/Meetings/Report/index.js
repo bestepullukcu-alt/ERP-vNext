@@ -2,7 +2,7 @@
 
 /*
  * MOD-0357 S12 (pack §23) — the meeting report screen. Same-origin proxy only
- * (`/Meetings/api/report`, `/Meetings/api/report/export`), the SAME network seam every other Meetings screen
+ * (`/Meetings/api/report`), the SAME network seam every other Meetings screen
  * already uses — never a service port from the browser.
  *
  * UAS-001 — every content region below (`#mrTiles`, `#mrMeetingsCard`, `#mrDecisionsCard`, `#mrActionsCard`)
@@ -48,7 +48,6 @@
 
     let actionsTable = null;
     let lastReport = null;
-    let lastQuery = null;
 
     const getAuthHeaders = () => global.DitenDataTable?.getAuthHeaders?.() || {};
 
@@ -159,15 +158,10 @@
         byId('mrScope').hidden = false;
     };
 
-    const setExportEnabled = (enabled) => {
-        const toggle = document.querySelector('[data-mr-export-toggle]');
-        if (toggle) { toggle.disabled = !enabled; }
-    };
-
     const loadReport = async () => {
         hideNoAccess();
         setStatus(t('Loading'));
-        lastQuery = buildQuery();
+        const lastQuery = buildQuery();
 
         let response;
         try {
@@ -183,7 +177,6 @@
         if (response.status === 403) {
             setStatus('');
             showNoAccess();
-            setExportEnabled(false);
             return;
         }
 
@@ -207,57 +200,6 @@
         renderDecisions(data.decisions);
         renderActions(data.actions);
         renderScope(data.scopeApplied);
-        setExportEnabled(true);
-    };
-
-    // ── export ────────────────────────────────────────────────────────────────────────────────────────────
-
-    const downloadExport = async (dataset, format) => {
-        if (!lastQuery) { return; }
-        const params = new URLSearchParams(lastQuery);
-        params.set('dataset', dataset);
-        params.set('format', format);
-        params.set('locale', global.CurrentLanguage || 'en');
-
-        let response;
-        try {
-            response = await global.fetch(`/Meetings/api/report/export?${params.toString()}`, {
-                headers: getAuthHeaders(),
-                credentials: 'same-origin'
-            });
-        } catch (_) {
-            setStatus(t('ErrorOccurred'));
-            return;
-        }
-
-        if (!response.ok) {
-            const body = await response.json().catch(() => null);
-            const reasonCode = body?.reason_code ?? body?.reasonCode;
-            if (response.status === 503 && reasonCode === 'DATA_EXPORT_AUDIT_NOT_RECORDED') {
-                setStatus(t('ExportAuditNotRecorded'));
-            } else if (reasonCode === 'MEETING_REPORT_EXPORT_TOO_LARGE') {
-                setStatus(t('ExportTooLarge'));
-            } else {
-                setStatus(t('ErrorOccurred'));
-            }
-            return;
-        }
-
-        const disposition = response.headers.get('Content-Disposition') || '';
-        const match = /filename\*?=(?:UTF-8''|")?([^";]+)/i.exec(disposition);
-        const fileName = match ? decodeURIComponent(match[1].replace(/"/g, '')) : `${dataset}.${format}`;
-        const blob = await response.blob();
-        const url = URL.createObjectURL(blob);
-        try {
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = fileName;
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-        } finally {
-            URL.revokeObjectURL(url);
-        }
     };
 
     // ── wiring ────────────────────────────────────────────────────────────────────────────────────────────
@@ -316,12 +258,6 @@
             e.preventDefault();
             loadReport();
         });
-
-        document.querySelectorAll('[data-mr-export]').forEach((button) => {
-            button.addEventListener('click', () => {
-                downloadExport(button.getAttribute('data-mr-export'), button.getAttribute('data-mr-export-format'));
-            });
-        });
     };
 
     const boot = async () => {
@@ -333,7 +269,7 @@
     };
 
     const screen = {
-        boot, loadReport, downloadExport, renderTiles, renderMeetings, renderDecisions, renderActions,
+        boot, loadReport, renderTiles, renderMeetings, renderDecisions, renderActions,
         renderScope, showNoAccess, hideNoAccess, buildQuery, lifecycleLabel, initPickers, rememberOrganizers,
         get lastReport() { return lastReport; }
     };
