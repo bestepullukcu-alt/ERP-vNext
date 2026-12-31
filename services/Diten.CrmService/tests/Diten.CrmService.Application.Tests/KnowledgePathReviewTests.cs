@@ -30,7 +30,7 @@ namespace Diten.CrmService.Application.Tests;
 /// notes, the change summary, the direct-publish gate (legacy kept), the Gateway decision calls (caller's token +
 /// comment) and the class map. MOD-0023 is faked at the client seams.
 /// </summary>
-public sealed class KnowledgePathReviewTests
+public sealed partial class KnowledgePathReviewTests
 {
     private static readonly Guid TenantA = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa");
     private static readonly Guid ProductX = Guid.Parse("11111111-2222-3333-4444-555555555555");
@@ -784,6 +784,8 @@ public sealed class KnowledgePathReviewTests
     private sealed class RevisionRepo : IKnowledgePathRevisionRepository
     {
         public List<KnowledgePathRevision> Items { get; } = new();
+        public Task<IReadOnlyList<KnowledgePathReleaseStepFiles>> ListReleaseStateStepFilesAsync(Guid t, CancellationToken ct)
+            => Task.FromResult<IReadOnlyList<KnowledgePathReleaseStepFiles>>([]);
         public Task<KnowledgePathRevision?> GetByIdAsync(Guid t, Guid id, CancellationToken ct) => Task.FromResult(Items.FirstOrDefault(x => x.TenantId == t && x.Id == id));
         public Task<IReadOnlyList<KnowledgePathRevision>> ListByPathAsync(Guid t, Guid pathId, CancellationToken ct)
             => Task.FromResult((IReadOnlyList<KnowledgePathRevision>)Items.Where(x => x.TenantId == t && x.PathId == pathId).OrderBy(x => x.RevisionNumber).ToList());
