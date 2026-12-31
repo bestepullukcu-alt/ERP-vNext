@@ -82,7 +82,8 @@ public sealed class TrustedServiceTokenValidationTests : IDisposable
                 [$"{TrustedServiceTokenValidationOptions.SectionName}:CurrentPublicKeyPem"] = options.CurrentPublicKeyPem,
                 ["JwtSettings:Issuer"] = "human-issuer",
                 ["JwtSettings:Audience"] = "human-audience",
-                ["JwtSettings:Secret"] = new string('s', 64)
+                ["JwtSettings:Secret"] = new string('s', 64),
+                [$"{TrustedWorkflowStartAuthorizationOptions.SectionName}:Entries:0:ServiceName"] = "Diten.MDM"
             })
             .Build();
         var services = new ServiceCollection();
@@ -108,7 +109,8 @@ public sealed class TrustedServiceTokenValidationTests : IDisposable
         Assert.True(workflow.Succeeded);
         Assert.True(TrustedServiceTokenValidationExtensions.HasExactWorkflowServiceClaims(
             new JsonWebToken(token),
-            Issuer));
+            Issuer,
+            ["Diten.MDM"]));
         Assert.False(audit.Succeeded);
     }
 
@@ -157,6 +159,130 @@ public sealed class TrustedServiceTokenValidationTests : IDisposable
             Issuer));
         Assert.False(workflow.Succeeded);
         Assert.False(audit.Succeeded);
+    }
+
+    private const string HrService = "Diten.Hr";
+
+    private ServiceProvider ProviderWithWorkflowAllowList(params string[] serviceNames)
+    {
+        var options = Options();
+        var values = new Dictionary<string, string?>
+        {
+            [$"{TrustedServiceTokenValidationOptions.SectionName}:Issuer"] = options.Issuer,
+            [$"{TrustedServiceTokenValidationOptions.SectionName}:CurrentKeyId"] = options.CurrentKeyId,
+            [$"{TrustedServiceTokenValidationOptions.SectionName}:CurrentPublicKeyPem"] = options.CurrentPublicKeyPem,
+            ["JwtSettings:Issuer"] = "human-issuer",
+            ["JwtSettings:Audience"] = "human-audience",
+            ["JwtSettings:Secret"] = new string('s', 64)
+        };
+        for (var i = 0; i < serviceNames.Length; i++)
+        {
+            values[$"{TrustedWorkflowStartAuthorizationOptions.SectionName}:Entries:{i}:ServiceName"] = serviceNames[i];
+        }
+
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(values).Build();
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddAuthentication("HumanBearer");
+        services.AddTrustedServiceTokenValidation(configuration, _clock);
+        return services.BuildServiceProvider();
+    }
+
+    private string WorkflowToken(string serviceName) => Token(
+        _current,
+        "current-key",
+        SecurityAlgorithms.RsaSha256,
+        replacedClaimType: "service_name",
+        replacedClaimValue: serviceName,
+        audience: TrustedServiceTokenValidationExtensions.WorkflowRequiredAudience);
+
+    // MOD-0023-FU06 DL-1 AC-1 — the workflow scheme's service name comes from the allow-list, not from a constant.
+    [Theory(DisplayName = "[MOD-0023-FU06:AC-1] workflow scheme accepts only a service name in the allow list")]
+    [InlineData("Diten.MDM", true)]
+    [InlineData(HrService, true)]
+    [InlineData("Diten.Crm", false)]
+    [InlineData("diten.hr", false)]
+    [InlineData("Diten.Hr ", false)]
+    public async Task AC1_workflow_scheme_accepts_only_a_service_name_in_the_allow_list(string tokenService, bool accepted)
+    {
+        await using var provider = ProviderWithWorkflowAllowList("Diten.MDM", HrService);
+
+        var result = await AuthenticateAsync(
+            provider,
+            WorkflowToken(tokenService),
+            TrustedServiceTokenValidationExtensions.WorkflowAuthenticationScheme);
+
+        Assert.Equal(accepted, result.Succeeded);
+    }
+
+    [Fact(DisplayName = "[MOD-0023-FU06:AC-1] Diten MDM is no longer special for the workflow scheme")]
+    public async Task AC1_Diten_MDM_is_no_longer_special_for_the_workflow_scheme()
+    {
+        await using var onlyHr = ProviderWithWorkflowAllowList(HrService);
+        await using var empty = ProviderWithWorkflowAllowList();
+        var mdmToken = WorkflowToken("Diten.MDM");
+        const string scheme = TrustedServiceTokenValidationExtensions.WorkflowAuthenticationScheme;
+
+        Assert.False((await AuthenticateAsync(onlyHr, mdmToken, scheme)).Succeeded);
+        Assert.False((await AuthenticateAsync(empty, mdmToken, scheme)).Succeeded);
+        Assert.True((await AuthenticateAsync(onlyHr, WorkflowToken(HrService), scheme)).Succeeded);
+        Assert.False((await AuthenticateAsync(empty, WorkflowToken(HrService), scheme)).Succeeded);
+    }
+
+    [Fact(DisplayName = "[MOD-0023-FU06:AC-1] claim contract helper takes the allow list and still demands the exact claims")]
+    public void AC1_claim_contract_helper_takes_the_allow_list_and_still_demands_the_exact_claims()
+    {
+        var token = new JsonWebToken(WorkflowToken(HrService));
+        var withExtraClaim = new JsonWebToken(Token(
+            _current, "current-key", SecurityAlgorithms.RsaSha256,
+            replacedClaimType: "service_name", replacedClaimValue: HrService,
+            additionalClaims: [new Claim("role", "Admin")],
+            audience: TrustedServiceTokenValidationExtensions.WorkflowRequiredAudience));
+
+        Assert.True(TrustedServiceTokenValidationExtensions.HasExactWorkflowServiceClaims(token, Issuer, [HrService]));
+        Assert.False(TrustedServiceTokenValidationExtensions.HasExactWorkflowServiceClaims(token, Issuer, ["Diten.MDM"]));
+        Assert.False(TrustedServiceTokenValidationExtensions.HasExactWorkflowServiceClaims(token, Issuer, []));
+        Assert.False(TrustedServiceTokenValidationExtensions.HasExactWorkflowServiceClaims(withExtraClaim, Issuer, [HrService]));
+    }
+
+    // MOD-0023-FU06 DL-1 AC-2 (scheme part) — HR's name in the list is enough for the scheme; MDM's entries keep working.
+    [Fact(DisplayName = "[MOD-0023-FU06:AC-2] hr service token is accepted beside the unchanged mdm entries")]
+    public async Task AC2_hr_service_token_is_accepted_beside_the_unchanged_mdm_entries()
+    {
+        await using var provider = ProviderWithWorkflowAllowList("Diten.MDM", HrService);
+        const string scheme = TrustedServiceTokenValidationExtensions.WorkflowAuthenticationScheme;
+
+        var hr = await AuthenticateAsync(provider, WorkflowToken(HrService), scheme);
+        var mdm = await AuthenticateAsync(provider, WorkflowToken("Diten.MDM"), scheme);
+
+        Assert.True(hr.Succeeded);
+        Assert.Equal(HrService, hr.Principal!.Claims.Single(c => c.Type == "service_name").Value);
+        Assert.True(mdm.Succeeded);
+    }
+
+    // MOD-0023-FU06 DL-1 AC-3 — the other three audiences keep the "Diten.MDM" lock even when the workflow list names HR.
+    [Theory(DisplayName = "[MOD-0023-FU06:AC-3] other three audiences refuse a non mdm service name even if it is in the workflow list")]
+    [InlineData(HrService)]
+    [InlineData("Diten.Crm")]
+    public async Task AC3_other_three_audiences_refuse_a_non_mdm_service_name_even_if_it_is_in_the_workflow_list(string serviceName)
+    {
+        await using var provider = ProviderWithWorkflowAllowList("Diten.MDM", HrService);
+        var schemes = new Dictionary<string, string>
+        {
+            [TrustedServiceTokenValidationExtensions.AuthenticationScheme] = TrustedServiceTokenValidationExtensions.RequiredAudience,
+            [TrustedServiceTokenValidationExtensions.ReferenceDataAuthenticationScheme] = TrustedServiceTokenValidationExtensions.ReferenceDataRequiredAudience,
+            [TrustedServiceTokenValidationExtensions.DocumentRepositoryAuthenticationScheme] = TrustedServiceTokenValidationExtensions.DocumentRepositoryRequiredAudience
+        };
+
+        foreach (var (scheme, audience) in schemes)
+        {
+            var other = Token(_current, "current-key", SecurityAlgorithms.RsaSha256,
+                replacedClaimType: "service_name", replacedClaimValue: serviceName, audience: audience);
+            var mdm = Token(_current, "current-key", SecurityAlgorithms.RsaSha256, audience: audience);
+
+            Assert.False((await AuthenticateAsync(provider, other, scheme)).Succeeded, $"{serviceName} on {scheme}");
+            Assert.True((await AuthenticateAsync(provider, mdm, scheme)).Succeeded, $"Diten.MDM on {scheme}");
+        }
     }
 
     // MOD-0262-FU01 DL-2 (AC-15) — the fifth scheme: four-way audience separation, then each rejection as its own case.
@@ -219,7 +345,8 @@ public sealed class TrustedServiceTokenValidationTests : IDisposable
             {
                 [$"{TrustedServiceTokenValidationOptions.SectionName}:Issuer"] = options.Issuer,
                 [$"{TrustedServiceTokenValidationOptions.SectionName}:CurrentKeyId"] = options.CurrentKeyId,
-                [$"{TrustedServiceTokenValidationOptions.SectionName}:CurrentPublicKeyPem"] = options.CurrentPublicKeyPem
+                [$"{TrustedServiceTokenValidationOptions.SectionName}:CurrentPublicKeyPem"] = options.CurrentPublicKeyPem,
+                [$"{TrustedWorkflowStartAuthorizationOptions.SectionName}:Entries:0:ServiceName"] = "Diten.MDM"
             })
             .Build();
         var services = new ServiceCollection();

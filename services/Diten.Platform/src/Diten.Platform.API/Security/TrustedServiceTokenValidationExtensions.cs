@@ -93,7 +93,10 @@ public static class TrustedServiceTokenValidationExtensions
                     OnTokenValidated = context =>
                     {
                         if (context.Principal?.Identity?.IsAuthenticated != true
-                            || !HasExactWorkflowServiceClaims(context.SecurityToken, validationOptions.Issuer))
+                            || !HasExactWorkflowServiceClaims(
+                                context.SecurityToken,
+                                validationOptions.Issuer,
+                                ReadWorkflowAllowedServiceNames(configuration)))
                         {
                             context.Fail("The trusted workflow service identity token claim contract is invalid.");
                         }
@@ -259,21 +262,68 @@ public static class TrustedServiceTokenValidationExtensions
     }
 
     public static bool HasExactServiceClaims(SecurityToken? securityToken, string issuer)
-        => HasExactServiceClaims(securityToken, issuer, RequiredAudience);
+        => HasExactServiceClaims(securityToken, issuer, RequiredAudience, IsRequiredServiceName);
 
+    /// <summary>
+    /// Shape-only check of a workflow-audience token: the exact claim contract with ONE well-formed <c>service_name</c>, whatever
+    /// its value. It does NOT decide whether that service may call; the authentication scheme uses the allow-list overload
+    /// below. Kept (MOD-0023-FU06 DL-1) so the Auth trust-chain test project, which only checks the claim contract, still compiles.
+    /// </summary>
     public static bool HasExactWorkflowServiceClaims(SecurityToken? securityToken, string issuer)
-        => HasExactServiceClaims(securityToken, issuer, WorkflowRequiredAudience);
+        => HasExactServiceClaims(
+            securityToken,
+            issuer,
+            WorkflowRequiredAudience,
+            TrustedWorkflowStartAuthorizationOptionsValidator.IsValidServiceName);
+
+    /// <summary>
+    /// MOD-0023-FU06 DL-1 — the workflow audience no longer pins the service name to <see cref="RequiredServiceName"/>:
+    /// the token's single <c>service_name</c> must equal the service name of an entry in the
+    /// <c>TrustedWorkflowStartAuthorization</c> allow-list (<paramref name="allowedServiceNames"/>). An empty list accepts nothing.
+    /// </summary>
+    public static bool HasExactWorkflowServiceClaims(
+        SecurityToken? securityToken,
+        string issuer,
+        IReadOnlyCollection<string> allowedServiceNames)
+    {
+        ArgumentNullException.ThrowIfNull(allowedServiceNames);
+        return HasExactServiceClaims(
+            securityToken,
+            issuer,
+            WorkflowRequiredAudience,
+            name => allowedServiceNames.Contains(name, StringComparer.Ordinal));
+    }
+
+    /// <summary>
+    /// Reads the allow-listed service names from configuration (the same section the start policy binds). Entries whose
+    /// service name is not a valid exact name are ignored here; start-up validation refuses such a configuration anyway.
+    /// </summary>
+    internal static IReadOnlyCollection<string> ReadWorkflowAllowedServiceNames(IConfiguration configuration)
+    {
+        var options = configuration
+            .GetSection(TrustedWorkflowStartAuthorizationOptions.SectionName)
+            .Get<TrustedWorkflowStartAuthorizationOptions>();
+        return (options?.Entries ?? [])
+            .Select(entry => entry?.ServiceName)
+            .Where(TrustedWorkflowStartAuthorizationOptionsValidator.IsValidServiceName)
+            .Select(name => name!)
+            .ToHashSet(StringComparer.Ordinal);
+    }
 
     public static bool HasExactReferenceDataServiceClaims(SecurityToken? securityToken, string issuer)
-        => HasExactServiceClaims(securityToken, issuer, ReferenceDataRequiredAudience);
+        => HasExactServiceClaims(securityToken, issuer, ReferenceDataRequiredAudience, IsRequiredServiceName);
 
     public static bool HasExactDocumentRepositoryServiceClaims(SecurityToken? securityToken, string issuer)
-        => HasExactServiceClaims(securityToken, issuer, DocumentRepositoryRequiredAudience);
+        => HasExactServiceClaims(securityToken, issuer, DocumentRepositoryRequiredAudience, IsRequiredServiceName);
+
+    private static bool IsRequiredServiceName(string name) =>
+        string.Equals(name, RequiredServiceName, StringComparison.Ordinal);
 
     private static bool HasExactServiceClaims(
         SecurityToken? securityToken,
         string issuer,
-        string requiredAudience)
+        string requiredAudience,
+        Func<string, bool> serviceNameAccepted)
     {
         if (!IsExactIdentifier(issuer, 256) || !IsExactIdentifier(requiredAudience))
         {
@@ -306,7 +356,7 @@ public static class TrustedServiceTokenValidationExtensions
             && HasOneExact(claims, JwtRegisteredClaimNames.Aud, requiredAudience)
             && HasOneGuid(claims, JwtRegisteredClaimNames.Sub)
             && HasOneExact(claims, "actor_type", "service")
-            && HasOneExact(claims, "service_name", RequiredServiceName)
+            && HasOneAccepted(claims, "service_name", serviceNameAccepted)
             && HasOneGuid(claims, "tenant_id")
             && HasOneGuid(claims, JwtRegisteredClaimNames.Jti);
     }
@@ -397,6 +447,15 @@ public static class TrustedServiceTokenValidationExtensions
         claims.Count(claim => string.Equals(claim.Type, type, StringComparison.Ordinal)
             && string.Equals(claim.Value, value, StringComparison.Ordinal)) == 1
         && claims.Count(claim => string.Equals(claim.Type, type, StringComparison.Ordinal)) == 1;
+
+    private static bool HasOneAccepted(
+        IReadOnlyCollection<Claim> claims,
+        string type,
+        Func<string, bool> accepted)
+    {
+        var values = claims.Where(claim => string.Equals(claim.Type, type, StringComparison.Ordinal)).ToArray();
+        return values.Length == 1 && accepted(values[0].Value);
+    }
 
     private static bool HasOneGuid(IReadOnlyCollection<Claim> claims, string type)
     {

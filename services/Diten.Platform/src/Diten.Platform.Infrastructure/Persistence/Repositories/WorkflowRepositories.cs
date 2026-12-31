@@ -261,6 +261,23 @@ public sealed class WorkflowInstanceRepository : TenantRepository<WorkflowInstan
         return await Collection.Find(filter).ToListAsync(ct);
     }
 
+    // MOD-0023-FU06 (DL-3, AC-13) — ListByIdsAsync with soft-deleted rows included: the tenant condition of ExecutionFilter
+    // stays, only IsDeleted == false is dropped (the same rule as ListByObjectIdsAllRowsAsync).
+    public async Task<IReadOnlyList<WorkflowInstance>> ListByIdsAllRowsAsync(
+        IReadOnlyCollection<Guid> ids,
+        CancellationToken ct = default)
+    {
+        if (ids.Count == 0)
+        {
+            return [];
+        }
+
+        var filter = Builders<WorkflowInstance>.Filter.And(
+            Builders<WorkflowInstance>.Filter.Eq(x => x.TenantId, TenantContext.TenantId),
+            Builders<WorkflowInstance>.Filter.In(x => x.Id, ids));
+        return await Collection.Find(filter).ToListAsync(ct);
+    }
+
     // D2-FIX4 item 3 — over ix_workflow_instances_tenant_template ({TenantId, WorkflowTemplateId}); the id only. Every
     // creator of an instance writes TemplateId and WorkflowTemplateId alike, and the second is the indexed one.
     public async Task<IReadOnlyList<Guid>> ListOpenIdsByTemplateAsync(Guid templateId, CancellationToken ct = default)

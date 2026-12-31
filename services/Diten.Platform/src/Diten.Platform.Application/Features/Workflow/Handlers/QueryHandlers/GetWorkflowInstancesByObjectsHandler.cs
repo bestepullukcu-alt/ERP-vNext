@@ -16,13 +16,25 @@ public sealed class GetWorkflowInstancesByObjectsHandler
     : IRequestHandler<GetWorkflowInstancesByObjectsQuery, Response<IReadOnlyList<WorkflowObjectInstancesDto>>>
 {
     private readonly IWorkflowInstanceRepository _instances;
+    private readonly IWorkflowTemplateRepository _templates;
+    private readonly IWorkflowTemplateVersionRepository _versions;
 
-    public GetWorkflowInstancesByObjectsHandler(IWorkflowInstanceRepository instances) => _instances = instances;
+    public GetWorkflowInstancesByObjectsHandler(
+        IWorkflowInstanceRepository instances,
+        IWorkflowTemplateRepository templates,
+        IWorkflowTemplateVersionRepository versions)
+    {
+        _instances = instances;
+        _templates = templates;
+        _versions = versions;
+    }
 
     public async Task<Response<IReadOnlyList<WorkflowObjectInstancesDto>>> Handle(
         GetWorkflowInstancesByObjectsQuery request,
         CancellationToken ct)
     {
+        ArgumentNullException.ThrowIfNull(request);
+
         var objectType = request.ObjectType?.Trim();
         if (string.IsNullOrWhiteSpace(objectType))
         {
@@ -50,9 +62,12 @@ public sealed class GetWorkflowInstancesByObjectsHandler
 
         // MOD-0023 §17.9/1 — the default hide comes from the repository's IsDeleted filter. includeDeleted reads every row of
         // this tenant, whatever its DeletedAt says, and flags it from IsDeleted (one deletion marker, D32/2).
-        IEnumerable<WorkflowInstance> instances = request.IncludeDeleted
+        IReadOnlyList<WorkflowInstance> instances = request.IncludeDeleted
             ? await _instances.ListByObjectIdsAllRowsAsync(objectType, objectIds, ct)
-            : (await _instances.ListByObjectIdsAsync(objectType, objectIds, ct)).Where(x => x.DeletedAt is null);
+            : (await _instances.ListByObjectIdsAsync(objectType, objectIds, ct)).Where(x => x.DeletedAt is null).ToList();
+
+        // MOD-0023-FU06 (DL-3) — the restricted-content flag and reason code list of each instance's template.
+        var restricted = await WorkflowRestrictedContentReads.ForInstancesAsync(instances, _templates, _versions, ct);
 
         var byObject = instances
             .GroupBy(x => x.ObjectId, StringComparer.Ordinal)
@@ -73,7 +88,9 @@ public sealed class GetWorkflowInstancesByObjectsHandler
                         x.StartedAt,
                         x.CompletedAt,
                         x.IdempotencyKey,
-                        x.IsDeleted))
+                        x.IsDeleted,
+                        restricted[x.Id].RestrictedContent,
+                        restricted[x.Id].ReasonCodes))
                     .ToList()))
             .ToList();
 

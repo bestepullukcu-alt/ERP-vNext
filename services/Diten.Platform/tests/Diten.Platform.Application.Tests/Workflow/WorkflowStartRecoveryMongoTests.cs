@@ -2798,7 +2798,7 @@ public sealed partial class WorkflowStartRecoveryMongoTests(AuditOutboxTemporalR
 
     private async Task<IReadOnlyList<WorkflowTaskDto>> MyWorkflowTasksAsync(Guid userId) =>
         (await new Diten.Platform.Application.Features.Workflow.Handlers.QueryHandlers.GetMyWorkflowTasksHandler(
-                _tasks, _snapshots, new UserOf(userId))
+                _tasks, _snapshots, new UserOf(userId), _instances, _templates, _versions)
             .Handle(new Diten.Platform.Application.Features.Workflow.Queries.GetMyWorkflowTasksQuery("corr"), default)).Data!;
 
     private CloseAbandonedWorkflowStartHandler CloseHandler(IApprovalTaskRepository? tasks = null, IApprovalTaskRepository? taskList = null) =>

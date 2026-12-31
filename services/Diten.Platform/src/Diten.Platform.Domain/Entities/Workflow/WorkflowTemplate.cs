@@ -22,4 +22,12 @@ public sealed class WorkflowTemplate : TenantScopedEntity
     // Batch 01 exposed CurrentVersionId. Keep it synchronized for existing consumers while Batch 02 uses
     // the explicit ActivePublishedVersionId name from the module contract.
     public Guid? CurrentVersionId { get; set; }
+
+    /// <summary>
+    /// MOD-0023-FU06 (DL-2) — "restricted content": the approvals of this template carry no free text, no display context and
+    /// no signature (the engine's write layer enforces it). Written ONCE, when the product catalog command creates the
+    /// definition, and never again: <c>init</c>-only, so no later code can open or close it; the tenant API has no way to
+    /// say it (a request that names it is refused). False for every definition written before the field existed.
+    /// </summary>
+    public bool RestrictedContent { get; init; }
 }

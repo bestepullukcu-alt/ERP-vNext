@@ -436,10 +436,14 @@ public sealed class WorkflowRetentionReadMongoTests : IAsyncLifetime
             .SingleAsync();
 
     private static GetWorkflowInstancesByObjectsHandler ByObjects(MongoIntegrationHarness tenant) =>
-        new(new WorkflowInstanceRepository(tenant.DbContext, tenant.TenantContext));
+        new(new WorkflowInstanceRepository(tenant.DbContext, tenant.TenantContext),
+            new WorkflowTemplateRepository(tenant.DbContext, tenant.TenantContext),
+            new WorkflowTemplateVersionRepository(tenant.DbContext, tenant.TenantContext));
 
     private static GetWorkflowInstanceByIdHandler ById(MongoIntegrationHarness tenant) =>
-        new(new WorkflowInstanceRepository(tenant.DbContext, tenant.TenantContext));
+        new(new WorkflowInstanceRepository(tenant.DbContext, tenant.TenantContext),
+            new WorkflowTemplateRepository(tenant.DbContext, tenant.TenantContext),
+            new WorkflowTemplateVersionRepository(tenant.DbContext, tenant.TenantContext));
 
     private static Task<IReadOnlyList<WorkflowObjectInstancesDto>> ByObjectsAsync(MongoIntegrationHarness tenant, string objectId,
         bool includeDeleted = false) => ByObjectsCoreAsync(tenant, [objectId], includeDeleted);
@@ -461,7 +465,8 @@ public sealed class WorkflowRetentionReadMongoTests : IAsyncLifetime
                 new WorkflowInstanceRepository(tenant.DbContext, tenant.TenantContext),
                 new WorkflowTransitionLogRepository(tenant.DbContext, tenant.TenantContext),
                 new ApprovalTaskRepository(tenant.DbContext, tenant.TenantContext),
-                new WorkflowTemplateVersionRepository(tenant.DbContext, tenant.TenantContext))
+                new WorkflowTemplateVersionRepository(tenant.DbContext, tenant.TenantContext),
+                new WorkflowTemplateRepository(tenant.DbContext, tenant.TenantContext))
             .Handle(new GetWorkflowInstanceHistoryQuery(id, Correlation), default);
 
     private static Task AssertNotFoundAsync<T>(Response<T> response)
@@ -535,6 +540,8 @@ public sealed class WorkflowRetentionReadMongoTests : IAsyncLifetime
                         return correlation;
                     });
                     services.AddSingleton(db);
+                    // MOD-0023-FU06 (DL-3) — the reads answer the template's restricted-content flag.
+                    services.AddScoped<IWorkflowTemplateRepository, WorkflowTemplateRepository>();
                     services.AddScoped<IWorkflowTemplateVersionRepository, WorkflowTemplateVersionRepository>();
                     services.AddScoped<IWorkflowInstanceRepository, WorkflowInstanceRepository>();
                     services.AddScoped<IApprovalTaskRepository, ApprovalTaskRepository>();

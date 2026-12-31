@@ -26,6 +26,11 @@ namespace Diten.Platform.Application.Features.Workflow.Operations;
 /// catalog → left alone · published and different → left alone, "drift" · anything else → left alone, "needs-owner". A
 /// tenant's own publication is never overwritten: the publish is sent with the template version read when the decision was
 /// made, and a lost race is read again and decided again.
+/// <para>MOD-0023-FU06 (DL-2): an entry may be RESTRICTED (<c>restrictedContent</c> + a fixed <c>reasonCodes</c> list). This
+/// command is the only writer of that flag (it rides a channel the tenant API does not have); the flag is fixed when the
+/// definition is created, so an existing definition whose flag differs from the entry's — or a published version whose reason
+/// codes differ — is left alone: "drift" (published) or "needs-owner". The one exception is a restricted definition whose active
+/// version this command wrote under an OLDER catalog version: a newer catalog version publishes the entry as a new version (flag kept).</para>
 /// <para>Exit codes: 0 done (written or already published; a dry run listed what it would write) · 1 setup or unexpected
 /// failure (nothing printed but the exception's type) · 2 drift or needs-owner (nothing was overwritten) · 3 argument or
 /// tenant refused (nothing was written) · 4 stopped part-way (tenant and remaining templates named; running again is safe).
@@ -49,6 +54,7 @@ public static class EnsureWorkflowTemplatesCommandLine
     public const string NeedsOwner = "needs-owner";
     public const string WouldCreateAndPublish = "would-create+publish";
     public const string WouldPublish = "would-publish";
+    public const string WouldPublishNewVersion = "would-publish-new-version";
     public const string OwnLeftoverSuffix = " (own-leftover)";
 
     private const int MaxDecisionsPerTemplate = 4;
@@ -235,23 +241,49 @@ public static class EnsureWorkflowTemplatesCommandLine
             {
                 // Every decision starts from what is stored NOW (a lost race is read again and decided again).
                 var template = await _templates.GetByTemplateCodeAsync(entry.TemplateCode, ct);
+
+                // MOD-0023-FU06 (DL-2): the restricted flag is fixed when the definition is created and nothing can change it
+                // afterwards, so an existing definition whose flag differs from the entry's is not the catalog's to write:
+                // published → drift, anything else → needs-owner. Nothing is written.
+                if (template is not null && template.RestrictedContent != entry.RestrictedContent)
+                {
+                    return template.Status == WorkflowTemplateStatus.Published ? Drift : NeedsOwner;
+                }
+
+                // MOD-0023-FU06 (DL-2, AC-9): a RESTRICTED definition is published as a new version when the catalog carries a
+                // NEWER catalog version than the one that wrote its active version (and the entry's definition or list differs):
+                // the new version keeps the flag and carries the entry's own list. Same catalog version with other content, or an
+                // active version this command did not write, stays drift — as for every template that is not restricted.
+                var newVersion = false;
                 if (template is not null && template.Status == WorkflowTemplateStatus.Published)
                 {
-                    return await ClassifyPublishedAsync(template, entry, created, published, ownLeftover, ct);
+                    newVersion = entry.RestrictedContent && await NewCatalogVersionDueAsync(template, entry, ct);
+                    if (!newVersion)
+                    {
+                        return await ClassifyPublishedAsync(template, entry, created, published, ownLeftover, ct);
+                    }
+
+                    if (!apply)
+                    {
+                        return WouldPublishNewVersion;
+                    }
                 }
 
-                var readiness = template is null ? Readiness.Missing : await ReadinessOfAsync(template, ct);
-                if (readiness == Readiness.Designed)
+                if (!newVersion)
                 {
-                    return NeedsOwner;
-                }
+                    var readiness = template is null ? Readiness.Missing : await ReadinessOfAsync(template, ct);
+                    if (readiness == Readiness.Designed)
+                    {
+                        return NeedsOwner;
+                    }
 
-                ownLeftover |= readiness == Readiness.OwnLeftover;
+                    ownLeftover |= readiness == Readiness.OwnLeftover;
 
-                // The only gate before a write: without --apply nothing below runs.
-                if (!apply)
-                {
-                    return template is null ? WouldCreateAndPublish : WouldPublish + (ownLeftover ? OwnLeftoverSuffix : string.Empty);
+                    // The only gate before a write: without --apply nothing below runs.
+                    if (!apply)
+                    {
+                        return template is null ? WouldCreateAndPublish : WouldPublish + (ownLeftover ? OwnLeftoverSuffix : string.Empty);
+                    }
                 }
 
                 if (template is null)
@@ -260,8 +292,12 @@ public static class EnsureWorkflowTemplatesCommandLine
                     Exception? createFailure = null;
                     try
                     {
+                        // MOD-0023-FU06 (DL-2): the catalog channel is the ONLY writer of a restricted template's flag.
                         create = await _mediator.Send(new CreateWorkflowDefinitionCommand(
-                            new CreateWorkflowDefinitionRequest(entry.TemplateCode, entry.Name, entry.Description), CorrelationId()), ct);
+                            new CreateWorkflowDefinitionRequest(entry.TemplateCode, entry.Name, entry.Description), CorrelationId())
+                        {
+                            Catalog = new WorkflowCatalogWrite(entry.RestrictedContent, [])
+                        }, ct);
                     }
                     catch (Exception failure) when (failure is not OperationCanceledException)
                     {
@@ -299,7 +335,11 @@ public static class EnsureWorkflowTemplatesCommandLine
                         ExpectedTemplateVersion: template.Version,
                         ExpectedRowVersion: null,
                         PublishReason: catalog.PublishReason),
-                    CorrelationId()), ct);
+                    CorrelationId())
+                    {
+                        // MOD-0023-FU06 (DL-2): the entry's flag and fixed reason code list ride the catalog channel.
+                        Catalog = new WorkflowCatalogWrite(entry.RestrictedContent, entry.ReasonCodes)
+                    }, ct);
                 }
                 catch (Exception failure) when (failure is not OperationCanceledException)
                 {
@@ -351,6 +391,26 @@ public static class EnsureWorkflowTemplatesCommandLine
             && version.PublishReason is { } reason
             && reason.StartsWith(WorkflowTemplateCatalog.PublishReasonPrefix, StringComparison.Ordinal);
 
+        /// <summary>The published restricted definition's active version differs from the entry (definition, schema, expression or
+        /// reason codes), was written by this command, and carries an OLDER catalog version than the loaded catalog.</summary>
+        private async Task<bool> NewCatalogVersionDueAsync(WorkflowTemplate template, WorkflowTemplateCatalogEntry entry, CancellationToken ct)
+        {
+            if (template.ActivePublishedVersionId is null)
+            {
+                return false;
+            }
+
+            var active = await _versions.GetActivePublishedVersionAsync(template.Id, ct);
+            if (active is null
+                || (entry.Matches(active.DefinitionJson, active.SchemaVersion, active.ExpressionVersion) && entry.MatchesReasonCodes(active.ReasonCodes))
+                || !IsOwnVersion(active))
+            {
+                return false;
+            }
+
+            return WorkflowTemplateCatalog.TryReadCatalogVersion(active.PublishReason, out var written) && written < catalog.CatalogVersion;
+        }
+
         private async Task<string> ClassifyPublishedAsync(
             WorkflowTemplate template, WorkflowTemplateCatalogEntry entry, bool created, bool published, bool ownLeftover,
             CancellationToken ct)
@@ -366,7 +426,8 @@ public static class EnsureWorkflowTemplatesCommandLine
                 return NeedsOwner;
             }
 
-            if (!entry.Matches(active.DefinitionJson, active.SchemaVersion, active.ExpressionVersion))
+            if (!entry.Matches(active.DefinitionJson, active.SchemaVersion, active.ExpressionVersion)
+                || !entry.MatchesReasonCodes(active.ReasonCodes))
             {
                 return Drift;
             }

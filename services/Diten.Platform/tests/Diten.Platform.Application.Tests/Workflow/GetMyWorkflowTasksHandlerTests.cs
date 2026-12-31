@@ -39,7 +39,10 @@ public sealed class GetMyWorkflowTasksHandlerTests
         var handler = new GetMyWorkflowTasksHandler(
             new FakeApprovalTaskRepository(t1, t2, t3, t4),
             new FakeSnapshotRepository(s1, s3, s4),
-            new FakeCurrentUserContext(Me));
+            new FakeCurrentUserContext(Me),
+            new NoInstances(),
+            new NoTemplates(),
+            new NoVersions());
 
         var response = await handler.Handle(new GetMyWorkflowTasksQuery("corr"), CancellationToken.None);
 
@@ -62,7 +65,10 @@ public sealed class GetMyWorkflowTasksHandlerTests
         var handler = new GetMyWorkflowTasksHandler(
             new FakeApprovalTaskRepository(t1),
             new FakeSnapshotRepository(s1),
-            new FakeCurrentUserContext(Me));
+            new FakeCurrentUserContext(Me),
+            new NoInstances(),
+            new NoTemplates(),
+            new NoVersions());
 
         var response = await handler.Handle(new GetMyWorkflowTasksQuery("corr"), CancellationToken.None);
 
@@ -115,6 +121,47 @@ public sealed class GetMyWorkflowTasksHandlerTests
         public Task<IReadOnlyList<ApprovalTask>> ListOverdueTasksAsync(DateTimeOffset nowUtc, int maxItems, CancellationToken ct = default) => throw new NotSupportedException();
         public Task<bool> UpdateAsync(ApprovalTask task, int expectedVersion, CancellationToken ct = default) => throw new NotSupportedException();
         public Task<bool> UpdateEscalationAsync(ApprovalTask task, int expectedVersion, CancellationToken ct = default) => throw new NotSupportedException();
+    }
+
+    // MOD-0023-FU06 (DL-3) — the restricted-content read; these tests seed no instance row at all (live or soft-deleted), so
+    // every task's template is unknown and the flag is not what they measure.
+    private sealed class NoInstances : IWorkflowInstanceRepository
+    {
+        public Task<IReadOnlyList<WorkflowInstance>> GetAllForTenantAsync(CancellationToken ct = default)
+            => Task.FromResult<IReadOnlyList<WorkflowInstance>>([]);
+
+        public Task<IReadOnlyList<WorkflowInstance>> ListByIdsAllRowsAsync(IReadOnlyCollection<Guid> ids, CancellationToken ct = default)
+            => Task.FromResult<IReadOnlyList<WorkflowInstance>>([]);
+
+        public Task<WorkflowInstance> CreateAsync(WorkflowInstance instance, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task<WorkflowInstance?> GetByIdAsync(Guid id, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task<WorkflowInstance?> GetByIdempotencyKeyAsync(string idempotencyKey, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task<WorkflowInstance?> GetLatestByObjectRefAsync(string objectRef, string objectType, string objectId, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task<bool> UpdateAsync(WorkflowInstance instance, int expectedVersion, CancellationToken ct = default) => throw new NotSupportedException();
+    }
+
+    private sealed class NoTemplates : IWorkflowTemplateRepository
+    {
+        public Task<WorkflowTemplate?> GetByIdAsync(Guid id, CancellationToken ct = default) => Task.FromResult<WorkflowTemplate?>(null);
+
+        public Task<WorkflowTemplate> CreateAsync(WorkflowTemplate template, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task<WorkflowTemplate?> GetByTemplateCodeAsync(string templateCode, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task<IReadOnlyList<WorkflowTemplate>> GetAllForTenantAsync(CancellationToken ct = default) => throw new NotSupportedException();
+        public Task<bool> UpdateAsync(WorkflowTemplate template, int expectedVersion, CancellationToken ct = default) => throw new NotSupportedException();
+    }
+
+    private sealed class NoVersions : IWorkflowTemplateVersionRepository
+    {
+        public Task<WorkflowTemplateVersion?> GetByIdAsync(Guid id, CancellationToken ct = default) => Task.FromResult<WorkflowTemplateVersion?>(null);
+
+        public Task<WorkflowTemplateVersion> CreateAsync(WorkflowTemplateVersion version, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task<WorkflowTemplateVersion?> GetByIdForTemplateAsync(Guid templateId, Guid id, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task<WorkflowTemplateVersion?> GetLatestVersionAsync(Guid templateId, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task<int> GetLatestVersionNumberAsync(Guid templateId, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task<WorkflowTemplateVersion?> GetActivePublishedVersionAsync(Guid templateId, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task<bool> ExistsVersionNumberAsync(Guid templateId, int versionNumber, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task<IReadOnlyList<WorkflowTemplateVersion>> ListByTemplateIdAsync(Guid templateId, CancellationToken ct = default) => throw new NotSupportedException();
+        public Task<WorkflowTemplateVersionUpdateResult> UpdateAsync(WorkflowTemplateVersion version, int expectedVersion, CancellationToken ct = default) => throw new NotSupportedException();
     }
 
     private sealed class FakeSnapshotRepository(params RuntimeAssignmentSnapshot[] snapshots) : IRuntimeAssignmentSnapshotRepository

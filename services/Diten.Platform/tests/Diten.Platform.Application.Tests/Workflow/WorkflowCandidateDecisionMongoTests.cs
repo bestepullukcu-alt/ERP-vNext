@@ -573,7 +573,7 @@ public sealed partial class WorkflowCandidateDecisionMongoTests(AuditOutboxTempo
 
         public async Task<IReadOnlyList<WorkflowTaskDto>> MyWorkflowTasksAsync(Guid userId) =>
             (await new Diten.Platform.Application.Features.Workflow.Handlers.QueryHandlers.GetMyWorkflowTasksHandler(
-                    Tasks, Snapshots, new CurrentUser(userId))
+                    Tasks, Snapshots, new CurrentUser(userId), Instances, Templates, Versions)
                 .Handle(new Diten.Platform.Application.Features.Workflow.Queries.GetMyWorkflowTasksQuery("corr"), default)).Data!;
 
         public Task<long> CompletionEventsAsync(Guid instanceId) =>

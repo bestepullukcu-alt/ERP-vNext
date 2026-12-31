@@ -1,4 +1,6 @@
 using Diten.Platform.Application.Features.Workflow;
+using Diten.Platform.Application.Features.Workflow.Handlers.QueryHandlers;
+using Diten.Platform.Application.Features.Workflow.Queries;
 using Diten.Platform.Application.Features.Workflow.Services;
 using Diten.Platform.Application.Tests.Audit;
 using Diten.Platform.Application.Tests.Persistence;
@@ -205,6 +207,65 @@ public sealed class TrustedWorkflowCancellationMongoTests(
         _store.TenantContext.SetTenant(_store.TenantId);
 
         Assert.All(new[] { wrongObject, wrongClient, crossTenant }, x => Assert.Equal(404, x.StatusCode));
+    }
+
+    // MOD-0023-FU06 DL-1 AC-5 — an instance started by one trusted service (HR's client) is invisible to any other client on all
+    // four follow-up calls, whatever service name that other client carries: not found, nothing written.
+    [Fact(DisplayName = "[MOD-0023-FU06:AC-5] follow up calls from another client are not found and change nothing")]
+    public async Task AC5_follow_up_calls_from_another_client_are_not_found_and_change_nothing()
+    {
+        var hrClient = Guid.Parse("33333333-3333-3333-3333-333333333333");
+        var mdmClient = Guid.Parse("44444444-4444-4444-4444-444444444444");
+        var result = await new WorkflowInstanceStartCoordinator(
+            _store.Templates, _store.Versions, _store.Instances, _store.Tasks, _store.Snapshots, _store.Logs, _store.TenantContext)
+            .StartAsync(new TrustedWorkflowStartRequest(
+                _store.TemplateId, null, "GlobalProduct", "GP-1", null,
+                ["approver"], "SUBMIT", "ac5-start", false, false, null),
+                hrClient, MakerId, "corr-start");
+        Assert.True(result.IsSuccessful);
+        var started = result.Data!;
+        var coordinator = CancellationCoordinator();
+        var ownPreflight = await coordinator.PreflightAsync(
+            hrClient, started.WorkflowInstanceId, started.ApprovalTaskId, "GlobalProduct", "GP-1", MakerId, "corr-own", default);
+        Assert.True(ownPreflight.IsSuccessful);
+
+        var before = await SnapshotAsync(started);
+        foreach (var other in new[] { mdmClient, Guid.NewGuid() })
+        {
+            var startResult = await new GetTrustedWorkflowStartResultHandler(
+                _store.Instances, _store.Tasks, _store.Snapshots, _store.Logs).Handle(
+                new GetTrustedWorkflowStartResultQuery("ac5-start", other, MakerId, "GlobalProduct", "GP-1", "corr-sr"), default);
+            var preflight = await coordinator.PreflightAsync(
+                other, started.WorkflowInstanceId, started.ApprovalTaskId, "GlobalProduct", "GP-1", MakerId, "corr-pf", default);
+            var cancel = await coordinator.CancelAsync(
+                other,
+                MakerId,
+                new TrustedWorkflowCancellationRequest(
+                    started.WorkflowInstanceId, started.ApprovalTaskId, "GlobalProduct", "GP-1", MakerId,
+                    ownPreflight.Data!.WorkflowInstanceVersion, ownPreflight.Data.ApprovalTaskVersion,
+                    "WITHDRAW", null, "ac5-cancel"),
+                "corr-cancel",
+                default);
+            var evidence = await new GetTrustedWorkflowTerminalDecisionEvidenceHandler(
+                _store.Instances, _store.Tasks, _store.Logs).Handle(
+                new GetTrustedWorkflowTerminalDecisionEvidenceQuery(
+                    started.WorkflowInstanceId, other, "GlobalProduct", "GP-1", "corr-ev"), default);
+
+            Assert.All(new[] { startResult.StatusCode, preflight.StatusCode, cancel.StatusCode, evidence.StatusCode },
+                status => Assert.Equal(404, status));
+            Assert.Equal(WorkflowReasonCodes.NotFoundNonLeakage, startResult.ReasonCode);
+            Assert.Equal(WorkflowReasonCodes.NotFoundNonLeakage, evidence.ReasonCode);
+        }
+
+        Assert.Equal(before, await SnapshotAsync(started));
+    }
+
+    private async Task<string> SnapshotAsync(TrustedWorkflowStartResult started)
+    {
+        var instance = await _store.Instances.GetByIdAsync(started.WorkflowInstanceId);
+        var task = await _store.Tasks.GetByIdAsync(started.ApprovalTaskId);
+        var logs = await _store.Logs.ListByInstanceIdAsync(started.WorkflowInstanceId);
+        return $"{instance!.Status}/{instance.Version}|{task!.Status}/{task.Version}|{logs.Count}";
     }
 
     [Fact]

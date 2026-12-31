@@ -25,6 +25,19 @@ public static class WorkflowPermissions
 
 public static class WorkflowReasonCodes
 {
+    /// <summary>MOD-0023-FU06 (DL-2) — a tenant API request named the restricted-content flag or its reason code list. Only the
+    /// product catalog command sets them. 400; the message names the field, never a value.</summary>
+    public const string WorkflowRestrictedFieldNotAccepted = "WORKFLOW_RESTRICTED_FIELD_NOT_ACCEPTED";
+
+    /// <summary>MOD-0023-FU06 (DL-2) — a restricted template's definition and its escalation rules change only through the
+    /// product catalog; a tenant API write is refused. 409; nothing is written.</summary>
+    public const string WorkflowRestrictedTemplateLocked = "WORKFLOW_RESTRICTED_TEMPLATE_LOCKED";
+
+    /// <summary>MOD-0023-FU06 (DL-2) — a restricted definition (or its reason code list) carries something a restricted
+    /// approval may not: time limits, escalation, routing beyond named users, a signature, a comment or an evidence
+    /// requirement. 400; the message names the places, never the values.</summary>
+    public const string WorkflowRestrictedDefinitionInvalid = "WORKFLOW_RESTRICTED_DEFINITION_INVALID";
+
     public const string ValidationFailed = "VALIDATION_FAILED";
     public const string Conflict = "CONFLICT";
     public const string NotFound = "NOT_FOUND";
@@ -212,7 +225,14 @@ public sealed record WorkflowInstanceStatusDto(
     DateTimeOffset? CompletedAt,
     // MOD-0023 §17.7/4 — the stored key (null for an unkeyed start) and the deletion marker, trailing, optional.
     string? IdempotencyKey = null,
-    bool IsDeleted = false);
+    bool IsDeleted = false,
+    // MOD-0023-FU06 (DL-3, AC-13) — additive, trailing: the template's restricted-content flag and the pinned version's fixed
+    // reason code list (an empty list, never null, when the template is not restricted).
+    bool RestrictedContent = false,
+    IReadOnlyList<string>? ReasonCodes = null)
+{
+    public IReadOnlyList<string> ReasonCodes { get; init; } = ReasonCodes ?? [];
+}
 
 /// <summary>WP-CL-BE-3 — every instance of one object (empty list when none).</summary>
 public sealed record WorkflowObjectInstancesDto(string ObjectId, IReadOnlyList<WorkflowInstanceStatusDto> Instances);
@@ -237,10 +257,15 @@ public enum WorkflowTransitionGateStatus
 
 // Request payload for creating a workflow definition. TenantId is intentionally absent — it is never
 // accepted from the client and is always resolved from the server-side tenant context.
+//
+// MOD-0023-FU06 (DL-2): RestrictedContent / ReasonCodes are NOT inputs. They exist on the contract only so a client that sends
+// them is told (400) instead of being silently ignored; the product catalog command sets them through its own channel.
 public sealed record CreateWorkflowDefinitionRequest(
     string TemplateCode,
     string Name,
-    string? Description);
+    string? Description,
+    bool? RestrictedContent = null,
+    IReadOnlyList<string>? ReasonCodes = null);
 
 public sealed record WorkflowDefinitionDetailDto(
     Guid Id,
@@ -265,7 +290,9 @@ public sealed record PublishWorkflowDefinitionRequest(
     string ExpressionVersion,
     int? ExpectedTemplateVersion,
     string? ExpectedRowVersion,
-    string? PublishReason);
+    string? PublishReason,
+    bool? RestrictedContent = null,
+    IReadOnlyList<string>? ReasonCodes = null);
 
 public sealed record PublishWorkflowDefinitionResponse(
     Guid TemplateId,
@@ -432,7 +459,14 @@ public sealed record WorkflowInstanceDto(
     // WP-CL-BE-3 — additive, trailing.
     string? TemplateCode = null,
     string? Outcome = null,
-    WorkflowDisplayContext? DisplayContext = null);
+    WorkflowDisplayContext? DisplayContext = null,
+    // MOD-0023-FU06 (DL-3, AC-13) — additive, trailing: the template's restricted-content flag and the pinned version's fixed
+    // reason code list (an empty list, never null, when the template is not restricted).
+    bool RestrictedContent = false,
+    IReadOnlyList<string>? ReasonCodes = null)
+{
+    public IReadOnlyList<string> ReasonCodes { get; init; } = ReasonCodes ?? [];
+}
 
 public sealed record WorkflowTaskDto(
     Guid Id,
@@ -450,7 +484,14 @@ public sealed record WorkflowTaskDto(
     string? ActionReasonCode,
     // MOD-0022 E4 — additive, trailing.
     bool SignatureRequired = false,
-    string? SignatureMeaning = null);
+    string? SignatureMeaning = null,
+    // MOD-0023-FU06 (DL-3, AC-13) — additive, trailing: the template's restricted-content flag and the pinned version's fixed
+    // reason code list (an empty list, never null, when the template is not restricted).
+    bool RestrictedContent = false,
+    IReadOnlyList<string>? ReasonCodes = null)
+{
+    public IReadOnlyList<string> ReasonCodes { get; init; } = ReasonCodes ?? [];
+}
 
 /// <summary>
 /// WP-CL-BE-3a — one row of an instance's transition history (<c>GET instances/{id}/history</c>), in
@@ -478,7 +519,14 @@ public sealed record WorkflowInstanceHistoryEntryDto(
     // deleted rows, and history takes no includeDeleted (O-S17-2 = b).
     Guid? ApprovalTaskId = null,
     string? IdempotencyKey = null,
-    bool IsDeleted = false);
+    bool IsDeleted = false,
+    // MOD-0023-FU06 (DL-3, AC-13) — additive, trailing: the template's restricted-content flag and the pinned version's fixed
+    // reason code list (an empty list, never null, when the template is not restricted).
+    bool RestrictedContent = false,
+    IReadOnlyList<string>? ReasonCodes = null)
+{
+    public IReadOnlyList<string> ReasonCodes { get; init; } = ReasonCodes ?? [];
+}
 
 public sealed record ApproveWorkflowTaskRequest(
     string? ActorId,
@@ -642,7 +690,8 @@ public static class WorkflowDefinitionMapper
         version.ConcurrencyToken,
         version.CreatedAt);
 
-    public static WorkflowInstanceDto ToInstance(WorkflowInstance instance) => new(
+    // MOD-0023-FU06 (DL-3) — the restricted-content view is required: no read model may leave it out by default.
+    public static WorkflowInstanceDto ToInstance(WorkflowInstance instance, WorkflowRestrictedContentView restricted) => new(
         instance.Id,
         instance.TemplateId == Guid.Empty ? instance.WorkflowTemplateId : instance.TemplateId,
         instance.TemplateVersionId,
@@ -659,9 +708,11 @@ public static class WorkflowDefinitionMapper
         instance.CorrelationId,
         instance.TemplateCode,
         WorkflowOutcomes.For(instance.Status),
-        WorkflowDisplayContext.From(instance.DisplayContext));
+        WorkflowDisplayContext.From(instance.DisplayContext),
+        restricted.RestrictedContent,
+        restricted.ReasonCodes);
 
-    public static WorkflowTaskDto ToTask(ApprovalTask task) => new(
+    public static WorkflowTaskDto ToTask(ApprovalTask task, WorkflowRestrictedContentView restricted) => new(
         task.Id,
         task.WorkflowInstanceId,
         task.StageCode,
@@ -676,7 +727,9 @@ public static class WorkflowDefinitionMapper
         task.ActionedBy,
         task.ActionReasonCode,
         task.SignatureRequired,
-        task.SignatureMeaning);
+        task.SignatureMeaning,
+        restricted.RestrictedContent,
+        restricted.ReasonCodes);
 
     public static SlaEscalationRuleDto ToSlaRule(SlaEscalationRule rule) => new(
         rule.Id,

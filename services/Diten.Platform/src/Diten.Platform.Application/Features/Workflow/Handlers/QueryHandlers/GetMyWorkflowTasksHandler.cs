@@ -25,19 +25,30 @@ public sealed class GetMyWorkflowTasksHandler
     private readonly IApprovalTaskRepository _tasks;
     private readonly IRuntimeAssignmentSnapshotRepository _snapshots;
     private readonly ICurrentUserContext _currentUser;
+    private readonly IWorkflowInstanceRepository _instances;
+    private readonly IWorkflowTemplateRepository _templates;
+    private readonly IWorkflowTemplateVersionRepository _versions;
 
     public GetMyWorkflowTasksHandler(
         IApprovalTaskRepository tasks,
         IRuntimeAssignmentSnapshotRepository snapshots,
-        ICurrentUserContext currentUser)
+        ICurrentUserContext currentUser,
+        IWorkflowInstanceRepository instances,
+        IWorkflowTemplateRepository templates,
+        IWorkflowTemplateVersionRepository versions)
     {
         _tasks = tasks;
         _snapshots = snapshots;
         _currentUser = currentUser;
+        _instances = instances;
+        _templates = templates;
+        _versions = versions;
     }
 
     public async Task<Response<IReadOnlyList<WorkflowTaskDto>>> Handle(GetMyWorkflowTasksQuery request, CancellationToken ct)
     {
+        ArgumentNullException.ThrowIfNull(request);
+
         var userId = _currentUser.UserId.ToString();
 
         var all = await _tasks.GetAllForTenantAsync(ct);
@@ -51,9 +62,11 @@ public sealed class GetMyWorkflowTasksHandler
             }
         }
 
+        // MOD-0023-FU06 (DL-3) — the restricted-content flag and reason code list of each task's template.
+        var restricted = await WorkflowRestrictedContentReads.ForTasksAsync(mine, _instances, _templates, _versions, ct);
         IReadOnlyList<WorkflowTaskDto> result = mine
             .OrderBy(t => t.DueAt ?? DateTimeOffset.MaxValue)
-            .Select(WorkflowDefinitionMapper.ToTask)
+            .Select(t => WorkflowDefinitionMapper.ToTask(t, restricted[t.Id]))
             .ToList();
 
         return Response<IReadOnlyList<WorkflowTaskDto>>.Success(result, correlationId: request.CorrelationId);

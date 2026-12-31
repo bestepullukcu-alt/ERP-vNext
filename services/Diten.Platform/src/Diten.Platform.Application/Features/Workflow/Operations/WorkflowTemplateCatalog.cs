@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Diten.Platform.Application.Features.Workflow.Validators;
 
 namespace Diten.Platform.Application.Features.Workflow.Operations;
 
@@ -22,6 +23,17 @@ public sealed record WorkflowTemplateCatalog(int CatalogVersion, IReadOnlyList<W
     /// own versions.</summary>
     public const string PublishReasonPrefix = "WP-PLT-WORKFLOW-TEMPLATES-01 catalog v";
 
+    /// <summary>The catalog version a publish reason of this command names (<c>"WP-PLT-WORKFLOW-TEMPLATES-01 catalog v3"</c> → 3);
+    /// false for any other text.</summary>
+    public static bool TryReadCatalogVersion(string? publishReason, out int catalogVersion)
+    {
+        catalogVersion = 0;
+        return publishReason is not null
+               && publishReason.StartsWith(PublishReasonPrefix, StringComparison.Ordinal)
+               && int.TryParse(publishReason.AsSpan(PublishReasonPrefix.Length), System.Globalization.NumberStyles.None,
+                   System.Globalization.CultureInfo.InvariantCulture, out catalogVersion);
+    }
+
     public static WorkflowTemplateCatalog Load(string path)
     {
         using var stream = File.OpenRead(path);
@@ -43,13 +55,17 @@ public sealed record WorkflowTemplateCatalog(int CatalogVersion, IReadOnlyList<W
 
             var definition = template["definition"] as JsonObject
                              ?? throw new InvalidDataException("A workflow template catalog entry has no definition object.");
-            entries.Add(new WorkflowTemplateCatalogEntry(
+            var entry = new WorkflowTemplateCatalogEntry(
                 Required(template, "templateCode"),
                 Required(template, "name"),
                 template["description"]?.GetValue<string>(),
                 Required(template, "schemaVersion"),
                 Required(template, "expressionVersion"),
-                Canonical(definition)));
+                Canonical(definition),
+                template["restrictedContent"]?.GetValue<bool>() ?? false,
+                ReasonCodesOf(template));
+            RequireRestrictedShape(entry);
+            entries.Add(entry);
         }
 
         if (entries.Count == 0 || entries.Select(e => e.TemplateCode).Distinct(StringComparer.Ordinal).Count() != entries.Count)
@@ -79,6 +95,49 @@ public sealed record WorkflowTemplateCatalog(int CatalogVersion, IReadOnlyList<W
         catch (JsonException)
         {
             return null;
+        }
+    }
+
+    /// <summary>MOD-0023-FU06 (DL-2) — the entry's fixed reason code list (<c>reasonCodes</c>, strings); absent = empty.</summary>
+    private static IReadOnlyList<string> ReasonCodesOf(JsonObject template)
+    {
+        if (template["reasonCodes"] is null)
+        {
+            return [];
+        }
+
+        if (template["reasonCodes"] is not JsonArray array || array.Any(item => item is not JsonValue value || !value.TryGetValue<string>(out _)))
+        {
+            throw new InvalidDataException("A workflow template catalog entry's 'reasonCodes' is not a list of strings.");
+        }
+
+        return array.Select(item => item!.GetValue<string>()).ToList();
+    }
+
+    /// <summary>
+    /// MOD-0023-FU06 (DL-2, AC-7) — a restricted entry carries a valid fixed reason code list and a definition a restricted
+    /// approval may have (the same rules the publish applies); an entry that is not restricted carries no list. A violation
+    /// names the entry's code and the places, never a value, and stops the load: nothing is written from a bad catalog.
+    /// </summary>
+    private static void RequireRestrictedShape(WorkflowTemplateCatalogEntry entry)
+    {
+        if (!entry.RestrictedContent)
+        {
+            if (entry.ReasonCodes.Count > 0)
+            {
+                throw new InvalidDataException($"The workflow template catalog entry '{entry.TemplateCode}' has reasonCodes but is not restricted.");
+            }
+
+            return;
+        }
+
+        var violations = RestrictedWorkflowDefinitionRules.ReasonCodeViolations(entry.ReasonCodes)
+            .Concat(RestrictedWorkflowDefinitionRules.Violations(entry.DefinitionJson))
+            .ToList();
+        if (violations.Count > 0)
+        {
+            throw new InvalidDataException(
+                $"The restricted workflow template catalog entry '{entry.TemplateCode}' is not valid: {string.Join(", ", violations)}.");
         }
     }
 
@@ -113,8 +172,19 @@ public sealed record WorkflowTemplateCatalogEntry(
     string? Description,
     string SchemaVersion,
     string ExpressionVersion,
-    string DefinitionJson)
+    string DefinitionJson,
+    bool RestrictedContent = false,
+    IReadOnlyList<string>? ReasonCodesOrNull = null)
 {
+    /// <summary>MOD-0023-FU06 (DL-2) — the fixed reason code list of a restricted entry, in the catalog's order (empty when the
+    /// entry is not restricted).</summary>
+    public IReadOnlyList<string> ReasonCodes { get; } = ReasonCodesOrNull ?? [];
+
+    /// <summary>The stored version carries exactly this entry's reason code list, in order (both empty when the entry is not
+    /// restricted).</summary>
+    public bool MatchesReasonCodes(IReadOnlyList<string>? stored) =>
+        ReasonCodes.SequenceEqual(stored ?? [], StringComparer.Ordinal);
+
     /// <summary>The same definition: canonical JSON equal, schema and expression versions equal (name / description are not
     /// compared).</summary>
     public bool Matches(string? definitionJson, string? schemaVersion, string? expressionVersion) =>

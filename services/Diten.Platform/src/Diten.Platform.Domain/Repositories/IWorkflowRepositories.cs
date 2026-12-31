@@ -182,6 +182,15 @@ public interface IWorkflowInstanceRepository
         CancellationToken ct = default) =>
         (await GetAllForTenantAsync(ct)).Where(x => ids.Contains(x.Id)).ToList();
 
+    // MOD-0023-FU06 (DL-3, AC-13) — ListByIdsAsync with soft-deleted rows included (tenant scoped; only IsDeleted == false is
+    // dropped), so a live task whose instance was soft-deleted still reads its template's restricted-content flag. An id that
+    // is not an instance of this tenant is simply absent. The default throws rather than filters, as ListByObjectIdsAllRowsAsync
+    // does: GetAllForTenantAsync hides deleted rows, so a default filter would silently answer as if the row did not exist.
+    Task<IReadOnlyList<WorkflowInstance>> ListByIdsAllRowsAsync(
+        IReadOnlyCollection<Guid> ids,
+        CancellationToken ct = default) =>
+        throw new NotSupportedException("Reading soft-deleted workflow instances is not implemented by this repository.");
+
     /// <summary>
     /// D2-FIX4 item 3 — the ids of this tenant's instances of ONE template that are still open (Pending, Active or
     /// Escalated): who an SLA rule change can still affect. The store reads them over the

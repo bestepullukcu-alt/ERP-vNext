@@ -24,6 +24,19 @@ public sealed class CreateWorkflowDefinitionHandler
         CreateWorkflowDefinitionCommand request,
         CancellationToken ct)
     {
+        // MOD-0023-FU06 (DL-2) — the restricted-content flag and its reason code list are the product catalog's to write, never a
+        // tenant API request's: a request that names either (even "false", even an empty list) is refused before anything
+        // is read or written. The message names the field only.
+        var named = RestrictedFieldsNamed(request.Request.RestrictedContent, request.Request.ReasonCodes);
+        if (named.Count > 0)
+        {
+            return Response<WorkflowDefinitionDetailDto>.Fail(
+                $"The restricted-content setting is not accepted from a request: {string.Join(", ", named)}.",
+                400,
+                WorkflowReasonCodes.WorkflowRestrictedFieldNotAccepted,
+                request.CorrelationId);
+        }
+
         var templateCode = request.Request.TemplateCode.Trim();
         var name = request.Request.Name.Trim();
         var description = string.IsNullOrWhiteSpace(request.Request.Description)
@@ -50,7 +63,9 @@ public sealed class CreateWorkflowDefinitionHandler
             TemplateCode = templateCode,
             Name = name,
             Description = description,
-            Status = WorkflowTemplateStatus.Draft
+            Status = WorkflowTemplateStatus.Draft,
+            // The only place the flag is ever written, and only from the catalog channel (init-only: never changed after).
+            RestrictedContent = request.Catalog?.RestrictedContent ?? false
         };
 
         var created = await _repository.CreateAsync(template, ct);
@@ -59,5 +74,22 @@ public sealed class CreateWorkflowDefinitionHandler
             WorkflowDefinitionMapper.ToDetail(created),
             201,
             request.CorrelationId);
+    }
+
+    /// <summary>The restricted-content request fields a client named (JSON names), in a fixed order; none = empty.</summary>
+    internal static List<string> RestrictedFieldsNamed(bool? restrictedContent, IReadOnlyList<string>? reasonCodes)
+    {
+        var named = new List<string>(2);
+        if (restrictedContent is not null)
+        {
+            named.Add("restrictedContent");
+        }
+
+        if (reasonCodes is not null)
+        {
+            named.Add("reasonCodes");
+        }
+
+        return named;
     }
 }

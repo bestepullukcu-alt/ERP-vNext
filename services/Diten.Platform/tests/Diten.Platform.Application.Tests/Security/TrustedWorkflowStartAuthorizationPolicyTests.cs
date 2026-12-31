@@ -92,7 +92,6 @@ public sealed class TrustedWorkflowStartAuthorizationPolicyTests
     [Fact]
     public void Malformed_duplicate_wildcard_and_over_budget_configuration_fail_closed()
     {
-        AssertInvalid(Entry(serviceName: "Diten.Other"));
         AssertInvalid(Entry(objectType: "Global*"));
         AssertInvalid(new TrustedWorkflowStartAuthorizationEntry
         {
@@ -117,6 +116,70 @@ public sealed class TrustedWorkflowStartAuthorizationPolicyTests
         var overBudget = OptionsWith(Enumerable.Range(0, 65)
             .Select(_ => Entry(clientId: Guid.NewGuid())).ToArray());
         Assert.False(new TrustedWorkflowStartAuthorizationOptionsValidator().Validate(null, overBudget).Succeeded);
+    }
+
+    // MOD-0023-FU06 DL-1 AC-2 (policy part) — an HR entry is authorized for its own template and object type; the MDM entries
+    // beside it are unchanged and neither service can use the other's tuple.
+    [Fact(DisplayName = "[MOD-0023-FU06:AC-2] hr service entry authorizes its start and mdm entries are unchanged")]
+    public void AC2_hr_service_entry_authorizes_its_start_and_mdm_entries_are_unchanged()
+    {
+        var hrClient = Guid.Parse("33333333-3333-3333-3333-333333333333");
+        var policy = new ConfiguredTrustedWorkflowStartAuthorizationPolicy(Options.Create(OptionsWith(
+            Entry(),
+            Entry(clientId: hrClient, serviceName: "Diten.Hr", objectType: "HireApproval", templateCode: "HIRE-ONBOARDING"))));
+
+        Assert.True(policy.IsAuthorized(new TrustedWorkflowStartAuthorizationRequest(
+            hrClient, "Diten.Hr", "TRUSTED_WORKFLOW_CONSUMER", "HireApproval", null, "HIRE-ONBOARDING")));
+        Assert.True(policy.IsAuthorized(Request()));
+        Assert.False(policy.IsAuthorized(new TrustedWorkflowStartAuthorizationRequest(
+            hrClient, "Diten.MDM", "TRUSTED_WORKFLOW_CONSUMER", "HireApproval", null, "HIRE-ONBOARDING")));
+        Assert.False(policy.IsAuthorized(new TrustedWorkflowStartAuthorizationRequest(
+            hrClient, "Diten.Hr", "TRUSTED_WORKFLOW_CONSUMER", "GlobalProduct", TemplateId, null)));
+    }
+
+    // MOD-0023-FU06 DL-1 AC-4 — a service name that is empty, wildcard, control-character, untrimmed or repeated refuses start-up.
+    [Theory(DisplayName = "[MOD-0023-FU06:AC-4] invalid service name fails the configuration with the configuration error")]
+    [InlineData("")]
+    [InlineData("   ")]
+    [InlineData("*")]
+    [InlineData("Diten.*")]
+    [InlineData("Diten.H?")]
+    [InlineData("Diten.Hr\n")]
+    [InlineData("Diten\u0000Hr")]
+    [InlineData(" Diten.Hr")]
+    [InlineData("Diten.Hr ")]
+    public void AC4_invalid_service_name_fails_the_configuration_with_the_configuration_error(string serviceName)
+    {
+        AssertInvalid(Entry(serviceName: serviceName));
+
+        var exception = Assert.Throws<OptionsValidationException>(() =>
+            new ConfiguredTrustedWorkflowStartAuthorizationPolicy(Options.Create(OptionsWith(Entry(serviceName: serviceName)))));
+        Assert.Contains(ConfiguredTrustedWorkflowStartAuthorizationPolicy.ConfigurationError, exception.Failures);
+    }
+
+    [Fact(DisplayName = "[MOD-0023-FU06:AC-4] null service name and duplicate entries fail the configuration")]
+    public void AC4_null_service_name_and_duplicate_entries_fail_the_configuration()
+    {
+        var nullName = Entry();
+        nullName.ServiceName = null!;
+        AssertInvalid(nullName);
+
+        var duplicateHr = OptionsWith(Entry(serviceName: "Diten.Hr"), Entry(serviceName: "Diten.Hr"));
+        var result = new TrustedWorkflowStartAuthorizationOptionsValidator().Validate(null, duplicateHr);
+        Assert.False(result.Succeeded);
+        Assert.Contains(ConfiguredTrustedWorkflowStartAuthorizationPolicy.ConfigurationError, result.Failures ?? []);
+        Assert.Throws<OptionsValidationException>(() =>
+            new ConfiguredTrustedWorkflowStartAuthorizationPolicy(Options.Create(duplicateHr)));
+    }
+
+    [Fact(DisplayName = "[MOD-0023-FU06:AC-4] any well formed service name is valid so the list not a constant decides")]
+    public void AC4_any_well_formed_service_name_is_valid_so_the_list_not_a_constant_decides()
+    {
+        foreach (var name in new[] { "Diten.MDM", "Diten.Hr", "Diten.Other" })
+        {
+            Assert.True(new TrustedWorkflowStartAuthorizationOptionsValidator()
+                .Validate(null, OptionsWith(Entry(serviceName: name))).Succeeded, name);
+        }
     }
 
     private static void AssertInvalid(TrustedWorkflowStartAuthorizationEntry entry)

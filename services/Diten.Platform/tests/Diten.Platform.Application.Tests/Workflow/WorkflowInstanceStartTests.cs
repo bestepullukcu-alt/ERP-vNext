@@ -219,7 +219,7 @@ public sealed class WorkflowInstanceStartTests
         var (template, _) = await fixture.AddPublishedTemplateAsync("WF-GET");
         var started = await fixture.Handler.Handle(Start(template.Id), CancellationToken.None);
 
-        var response = await new GetWorkflowInstanceByIdHandler(fixture.Instances)
+        var response = await new GetWorkflowInstanceByIdHandler(fixture.Instances, fixture.Templates, fixture.Versions)
             .Handle(new GetWorkflowInstanceByIdQuery(started.Data!.WorkflowInstanceId, Correlation), CancellationToken.None);
 
         Assert.True(response.IsSuccessful);
@@ -234,7 +234,7 @@ public sealed class WorkflowInstanceStartTests
         var started = await fixture.Handler.Handle(Start(template.Id), CancellationToken.None);
 
         fixture.TenantContext.SetTenant(TenantB);
-        var response = await new GetWorkflowInstanceByIdHandler(fixture.Instances)
+        var response = await new GetWorkflowInstanceByIdHandler(fixture.Instances, fixture.Templates, fixture.Versions)
             .Handle(new GetWorkflowInstanceByIdQuery(started.Data!.WorkflowInstanceId, Correlation), CancellationToken.None);
 
         Assert.False(response.IsSuccessful);
@@ -253,7 +253,7 @@ public sealed class WorkflowInstanceStartTests
         var (templateB, _) = await fixture.AddPublishedTemplateAsync("WF-TASK-B");
         await fixture.Handler.Handle(Start(templateB.Id), CancellationToken.None);
 
-        var tenantBTasks = await new GetWorkflowTaskListHandler(fixture.Tasks)
+        var tenantBTasks = await new GetWorkflowTaskListHandler(fixture.Tasks, fixture.Instances, fixture.Templates, fixture.Versions)
             .Handle(new GetWorkflowTaskListQuery(Correlation), CancellationToken.None);
 
         Assert.True(tenantBTasks.IsSuccessful);

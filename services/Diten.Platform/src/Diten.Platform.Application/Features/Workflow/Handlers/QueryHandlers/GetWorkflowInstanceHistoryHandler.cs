@@ -29,6 +29,7 @@ public sealed class GetWorkflowInstanceHistoryHandler
     private readonly IWorkflowTransitionLogRepository _logs;
     private readonly IApprovalTaskRepository _tasks;
     private readonly IWorkflowTemplateVersionRepository _versions;
+    private readonly IWorkflowTemplateRepository _templates;
     private readonly IUserDisplayNameResolver? _displayNames;
 
     public GetWorkflowInstanceHistoryHandler(
@@ -36,18 +37,22 @@ public sealed class GetWorkflowInstanceHistoryHandler
         IWorkflowTransitionLogRepository logs,
         IApprovalTaskRepository tasks,
         IWorkflowTemplateVersionRepository versions,
+        IWorkflowTemplateRepository templates,
         IUserDisplayNameResolver? displayNames = null)
     {
         _instances = instances;
         _logs = logs;
         _tasks = tasks;
         _versions = versions;
+        _templates = templates;
         _displayNames = displayNames;
     }
 
     public async Task<Response<IReadOnlyList<WorkflowInstanceHistoryEntryDto>>> Handle(
         GetWorkflowInstanceHistoryQuery request, CancellationToken ct)
     {
+        ArgumentNullException.ThrowIfNull(request);
+
         var instance = await _instances.GetByIdAsync(request.Id, ct);
         if (instance is null)
         {
@@ -67,6 +72,8 @@ public sealed class GetWorkflowInstanceHistoryHandler
             ? WorkflowDefinitionRuntimePlan.FromVersion(await _versions.GetByIdAsync(versionId, ct))
             : [];
         var names = await ResolveNamesAsync(logs, ct);
+        // MOD-0023-FU06 (DL-3) — the instance's restricted-content flag and reason code list, on every row.
+        var restricted = await WorkflowRestrictedContentReads.ForInstanceAsync(instance, _templates, _versions, ct);
 
         var rows = new List<WorkflowInstanceHistoryEntryDto>(logs.Count);
         for (var i = 0; i < logs.Count; i++)
@@ -117,7 +124,9 @@ public sealed class GetWorkflowInstanceHistoryHandler
                 log.SignatureId,
                 log.ApprovalTaskId,
                 log.IdempotencyKey,
-                log.IsDeleted));
+                log.IsDeleted,
+                restricted.RestrictedContent,
+                restricted.ReasonCodes));
         }
 
         return Response<IReadOnlyList<WorkflowInstanceHistoryEntryDto>>.Success(rows, correlationId: request.CorrelationId);

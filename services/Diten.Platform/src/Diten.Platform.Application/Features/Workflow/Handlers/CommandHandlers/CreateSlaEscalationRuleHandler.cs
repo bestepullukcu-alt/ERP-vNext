@@ -53,6 +53,17 @@ public sealed class CreateSlaEscalationRuleHandler
                 request.CorrelationId);
         }
 
+        // MOD-0023-FU06 (DL-2, AC-11) — a restricted template has no time limits or escalation of its own, and a tenant cannot add
+        // them: refused (409), the rule table is not written.
+        if (template.RestrictedContent)
+        {
+            return Response<SlaEscalationRuleDto>.Fail(
+                "This workflow definition is restricted; it has no time limit or escalation rules.",
+                409,
+                WorkflowReasonCodes.WorkflowRestrictedTemplateLocked,
+                request.CorrelationId);
+        }
+
         var stageCode = request.Request.StageCode.Trim();
         var stepCode = request.Request.StepCode.Trim();
         var existing = await _rules.FindForStepAsync(template.Id, stageCode, stepCode, ct);

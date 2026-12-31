@@ -62,7 +62,7 @@ public sealed class WorkflowCrossServiceTests
         Assert.Equal("CLAIM-APPROVAL", instance.TemplateCode);
         Assert.Equal("İddia onayı · CL-1 v1.0", instance.DisplayContext!.Title);
         Assert.Equal(["TR", "v1.0"], instance.DisplayContext.Chips);
-        var dto = WorkflowDefinitionMapper.ToInstance(instance);
+        var dto = WorkflowDefinitionMapper.ToInstance(instance, WorkflowRestrictedContentView.NotRestricted);
         Assert.Equal("/Crm/Claims/Detail/abc", dto.DisplayContext!.DeepLinkUrl);
         Assert.Equal("CLAIM-APPROVAL", dto.TemplateCode);
         Assert.Null(dto.Outcome);
@@ -445,7 +445,7 @@ public sealed class WorkflowCrossServiceTests
         a.Store.Instances.Add(InstanceRow(TenantB, "c3", WorkflowInstanceStatus.Active, now, null));
         a.Store.Instances.Add(InstanceRow(TenantA, "c1", WorkflowInstanceStatus.Active, now, null, objectType: "other"));
 
-        var r = await new GetWorkflowInstancesByObjectsHandler(a.InstanceRepo).Handle(
+        var r = await new GetWorkflowInstancesByObjectsHandler(a.InstanceRepo, a.TemplateRepo, a.VersionRepo).Handle(
             new GetWorkflowInstancesByObjectsQuery("crm.claim", ["c1,c2", "c3", "c4"], Correlation), default);
 
         Assert.True(r.IsSuccessful);
@@ -461,7 +461,7 @@ public sealed class WorkflowCrossServiceTests
     public async Task Batch_read_limits_to_100_ids_and_requires_type_and_ids()
     {
         var f = new Fx(TenantA);
-        var handler = new GetWorkflowInstancesByObjectsHandler(f.InstanceRepo);
+        var handler = new GetWorkflowInstancesByObjectsHandler(f.InstanceRepo, f.TemplateRepo, f.VersionRepo);
         var hundred = Enumerable.Range(0, 100).Select(i => "o" + i).ToList();
         Assert.True((await handler.Handle(new GetWorkflowInstancesByObjectsQuery("crm.claim", hundred, Correlation), default)).IsSuccessful);
 
@@ -521,7 +521,7 @@ public sealed class WorkflowCrossServiceTests
     {
         var f = new Fx(TenantA);
         f.Store.Instances.Add(InstanceRow(TenantA, "c1", WorkflowInstanceStatus.Active, DateTimeOffset.UtcNow, null));
-        var handler = new GetWorkflowInstancesByObjectsHandler(f.InstanceRepo);
+        var handler = new GetWorkflowInstancesByObjectsHandler(f.InstanceRepo, f.TemplateRepo, f.VersionRepo);
 
         await Assert.ThrowsAsync<NotSupportedException>(() => handler.Handle(
             new GetWorkflowInstancesByObjectsQuery("crm.claim", ["c1"], Correlation, IncludeDeleted: true), default));
@@ -543,7 +543,7 @@ public sealed class WorkflowCrossServiceTests
         Assert.True(keyed.IsSuccessful, string.Join(",", keyed.Errors));
         Assert.True(unkeyed.IsSuccessful, string.Join(",", unkeyed.Errors));
 
-        var read = await new GetWorkflowInstancesByObjectsHandler(f.InstanceRepo).Handle(
+        var read = await new GetWorkflowInstancesByObjectsHandler(f.InstanceRepo, f.TemplateRepo, f.VersionRepo).Handle(
             new GetWorkflowInstancesByObjectsQuery("crm.claim", ["keyed", "unkeyed"], Correlation), default);
         var rows = read.Data!.ToDictionary(x => x.ObjectId);
         Assert.Equal("start-key", Assert.Single(rows["keyed"].Instances).IdempotencyKey);
@@ -902,7 +902,7 @@ public sealed class WorkflowCrossServiceTests
             Clock, AssignmentRepo, SnapshotRepo, PositionRepo, Transactions, Events, TemplateRepo);
 
         public GetWorkflowInstanceHistoryHandler History(IUserDisplayNameResolver? names = null)
-            => new(InstanceRepo, LogRepo, TaskRepo, VersionRepo, names);
+            => new(InstanceRepo, LogRepo, TaskRepo, VersionRepo, TemplateRepo, names);
 
         public WorkflowTemplate SeedTemplateJson(string code, string definitionJson)
         {

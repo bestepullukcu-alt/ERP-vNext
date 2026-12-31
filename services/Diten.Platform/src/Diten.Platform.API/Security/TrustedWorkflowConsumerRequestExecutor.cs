@@ -539,7 +539,7 @@ public sealed class TrustedWorkflowConsumerRequestExecutor : ITrustedWorkflowCon
             || !TryOneGuid(principal, "tenant_id", out var tenantId)
             || !TryOneGuid(principal, JwtRegisteredClaimNames.Jti, out var tokenId)
             || !TryOneExact(principal, "actor_type", "service")
-            || !TryOneExact(principal, "service_name", TrustedServiceTokenValidationExtensions.RequiredServiceName)
+            || !TryOneServiceName(principal, out var serviceName)
             || !TryOneExact(principal, JwtRegisteredClaimNames.Aud,
                 TrustedServiceTokenValidationExtensions.WorkflowRequiredAudience))
         {
@@ -550,7 +550,7 @@ public sealed class TrustedWorkflowConsumerRequestExecutor : ITrustedWorkflowCon
             clientId,
             tenantId,
             tokenId,
-            TrustedServiceTokenValidationExtensions.RequiredServiceName,
+            serviceName,
             TrustedServiceTokenValidationExtensions.WorkflowRequiredAudience);
         return true;
     }
@@ -578,6 +578,21 @@ public sealed class TrustedWorkflowConsumerRequestExecutor : ITrustedWorkflowCon
         return claims.Count == 1
             && Guid.TryParseExact(claims[0], "D", out value)
             && value != Guid.Empty;
+    }
+
+    // MOD-0023-FU06 DL-1 — membership in the allow-list is enforced by the authentication scheme (401) and again by the start
+    // policy (tuple match); here the claim only has to be one exact service name.
+    private static bool TryOneServiceName(ClaimsPrincipal principal, out string serviceName)
+    {
+        serviceName = string.Empty;
+        var claims = ClaimValues(principal, "service_name");
+        if (claims.Count != 1 || !TrustedWorkflowStartAuthorizationOptionsValidator.IsValidServiceName(claims[0]))
+        {
+            return false;
+        }
+
+        serviceName = claims[0];
+        return true;
     }
 
     private static bool TryOneExact(ClaimsPrincipal principal, string type, string value)

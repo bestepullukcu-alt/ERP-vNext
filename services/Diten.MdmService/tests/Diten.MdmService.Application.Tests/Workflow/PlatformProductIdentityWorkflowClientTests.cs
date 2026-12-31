@@ -492,7 +492,12 @@ public sealed class PlatformProductIdentityWorkflowClientTests
             var collection = new ServiceCollection();
             collection.AddLogging();
             collection.AddAuthentication();
-            var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+            // MOD-0023-FU06 DL-1: Platform's workflow scheme reads the allowed service names from the same
+            // TrustedWorkflowStartAuthorization section the policy below is built from, so the in-memory config carries the
+            // same entries. Even for "missing-grant" the scheme still lists the service (the drift is the policy's, not the
+            // token's: the expected outcome stays Forbidden, not AuthenticationRejected); only "wrong-client" changes the ClientId.
+            var entryClientId = drift == "wrong-client" ? Guid.NewGuid() : clientId;
+            var values = new Dictionary<string, string?>
             {
                 ["TrustedServiceTokenValidation:Issuer"] = "test-auth",
                 ["TrustedServiceTokenValidation:CurrentKeyId"] = "test-only-key",
@@ -500,7 +505,18 @@ public sealed class PlatformProductIdentityWorkflowClientTests
                 ["JwtSettings:Issuer"] = "test-human",
                 ["JwtSettings:Audience"] = "test-human",
                 ["JwtSettings:Secret"] = humanSecret
-            }).Build();
+            };
+            var entryIndex = 0;
+            foreach (var profile in new[] { "GskuCorrection", "GskuRetirementRequest", "LskuRetirementRequest" })
+            {
+                var prefix = $"TrustedWorkflowStartAuthorization:Entries:{entryIndex++}";
+                values[$"{prefix}:ClientId"] = entryClientId.ToString("D");
+                values[$"{prefix}:ServiceName"] = "Diten.MDM";
+                values[$"{prefix}:Audience"] = "TRUSTED_WORKFLOW_CONSUMER";
+                values[$"{prefix}:ObjectType"] = profile;
+                values[$"{prefix}:TemplateCode"] = Template(profile);
+            }
+            var config = new ConfigurationBuilder().AddInMemoryCollection(values).Build();
             api.GetType("Diten.Platform.API.Security.TrustedServiceTokenValidationExtensions", true)!
                 .GetMethod("AddTrustedServiceTokenValidation")!.Invoke(null, [collection, config, TimeProvider.System]);
             services = collection.BuildServiceProvider();
@@ -517,7 +533,7 @@ public sealed class PlatformProductIdentityWorkflowClientTests
             {
                 if (drift == "missing-grant") continue;
                 var entry = Activator.CreateInstance(entries.GetType().GetGenericArguments()[0])!;
-                Set(entry, "ClientId", drift == "wrong-client" ? Guid.NewGuid() : clientId);
+                Set(entry, "ClientId", entryClientId);
                 Set(entry, "ServiceName", "Diten.MDM"); Set(entry, "Audience", "TRUSTED_WORKFLOW_CONSUMER");
                 Set(entry, "ObjectType", profile); Set(entry, "TemplateCode", Template(profile));
                 entries.Add(entry);

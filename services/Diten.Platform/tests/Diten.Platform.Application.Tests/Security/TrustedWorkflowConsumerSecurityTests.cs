@@ -93,6 +93,48 @@ public sealed class TrustedWorkflowConsumerSecurityTests
             authentication.Schemes);
     }
 
+    // MOD-0023-FU06 DL-1 AC-2 — the identity handed to the start policy carries the token's own service name (HR's, here),
+    // not a constant; a malformed name never reaches dispatch.
+    [Theory(DisplayName = "[MOD-0023-FU06:AC-2] start identity carries the token service name and refuses a malformed one")]
+    [InlineData("Diten.Hr", true)]
+    [InlineData("Diten.MDM", true)]
+    [InlineData("", false)]
+    [InlineData("Diten.*", false)]
+    [InlineData(" Diten.Hr", false)]
+    public async Task AC2_start_identity_carries_the_token_service_name_and_refuses_a_malformed_one(
+        string serviceName,
+        bool dispatches)
+    {
+        var authentication = new RecordingAuthenticationService(new Dictionary<string, AuthenticateResult>
+        {
+            [TrustedServiceTokenValidationExtensions.WorkflowAuthenticationScheme] = Success(ServicePrincipal(serviceName)),
+            [TrustedServiceTokenValidationExtensions.WorkflowDelegatedUserAuthenticationScheme] = Success(UserPrincipal())
+        });
+        var executor = new TrustedWorkflowConsumerRequestExecutor(new(), new TenantContext());
+        string? seen = null;
+
+        var result = await executor.ExecuteStartAsync(
+            ValidStartContext(authentication),
+            CancellationToken.None,
+            (_, _, service, _, _) =>
+            {
+                seen = service.ServiceName;
+                return Task.FromResult<IActionResult>(new OkResult());
+            },
+            Failure);
+
+        if (dispatches)
+        {
+            Assert.IsType<OkResult>(result);
+            Assert.Equal(serviceName, seen);
+        }
+        else
+        {
+            Assert.Equal(403, Assert.IsType<ObjectResult>(result).StatusCode);
+            Assert.Null(seen);
+        }
+    }
+
     [Fact]
     public async Task Start_rejects_tenant_mismatch_and_never_dispatches()
     {
@@ -482,13 +524,13 @@ public sealed class TrustedWorkflowConsumerSecurityTests
         }
         """;
 
-    private static ClaimsPrincipal ServicePrincipal() => Principal(
+    private static ClaimsPrincipal ServicePrincipal(string? serviceName = null) => Principal(
     [
         new("sub", ClientId.ToString("D")),
         new("tenant_id", TenantId.ToString("D")),
         new("jti", Guid.NewGuid().ToString("D")),
         new("actor_type", "service"),
-        new("service_name", TrustedServiceTokenValidationExtensions.RequiredServiceName),
+        new("service_name", serviceName ?? TrustedServiceTokenValidationExtensions.RequiredServiceName),
         new("aud", TrustedServiceTokenValidationExtensions.WorkflowRequiredAudience)
     ], TrustedServiceTokenValidationExtensions.WorkflowAuthenticationScheme);
 

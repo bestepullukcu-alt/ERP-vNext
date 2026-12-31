@@ -76,12 +76,18 @@ public sealed class TrustedWorkflowStartAuthorizationOptionsValidator :
     private static bool IsValid(TrustedWorkflowStartAuthorizationEntry? entry) =>
         entry is not null
         && entry.ClientId != Guid.Empty
-        && string.Equals(entry.ServiceName, "Diten.MDM", StringComparison.Ordinal)
+        && IsValidServiceName(entry.ServiceName)
         && string.Equals(entry.Audience, "TRUSTED_WORKFLOW_CONSUMER", StringComparison.Ordinal)
         && IsExact(entry.ObjectType, 128)
         && (entry.TemplateId.HasValue ^ entry.TemplateCode is not null)
         && (!entry.TemplateId.HasValue || entry.TemplateId.Value != Guid.Empty)
         && (entry.TemplateCode is null || IsExact(entry.TemplateCode, 128));
+
+    /// <summary>
+    /// MOD-0023-FU06 DL-1 — a service name is an exact identifier: non-empty, at most 128 characters, trimmed, no control
+    /// characters, no wildcard. Which service names are allowed is the configuration's decision, not a constant.
+    /// </summary>
+    internal static bool IsValidServiceName(string? value) => IsExact(value, 128);
 
     private static bool IsExact(string? value, int maximumLength) =>
         value is { Length: > 0 }
