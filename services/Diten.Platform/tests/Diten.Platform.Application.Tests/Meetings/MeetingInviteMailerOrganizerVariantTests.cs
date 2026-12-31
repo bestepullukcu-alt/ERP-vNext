@@ -52,7 +52,7 @@ public sealed class MeetingInviteMailerOrganizerVariantTests
     }
 
     private static MeetingInviteMailer Mailer(INotificationEventDispatchAdapter adapter)
-        => new(adapter, new FakeRecipientResolver(), new FakeTenantContext(Tenant), Options.Create(new AuthServiceOptions()), NullLogger<MeetingInviteMailer>.Instance);
+        => new(adapter, new FakeRecipientResolver(), new FakeTenantContext(Tenant), Options.Create(new AuthServiceOptions()), NullLogger<MeetingInviteMailer>.Instance, new FakeWorkingHoursProvider());
 
     private static Meeting MakeMeeting() => new()
     {

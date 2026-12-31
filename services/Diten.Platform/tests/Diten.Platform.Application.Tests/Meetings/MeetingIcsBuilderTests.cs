@@ -278,4 +278,32 @@ public sealed class MeetingIcsBuilderTests
 
         Assert.Contains($"SUMMARY:{title}\r\n", ics.Replace("\r\n ", string.Empty));
     }
+
+    /// <summary>MOD-0357 S29 — the reminder and the disallow-counter line: on a live event once each, on a cancel neither.</summary>
+    [Fact]
+    public void S29_4_invite_and_change_hold_one_reminder_and_one_disallow_counter_line_and_a_cancel_holds_neither()
+    {
+        var meeting = MakeMeeting(title: "Review, Q3 Planning");
+
+        foreach (var type in new[] { MeetingIcsEventType.Invite, MeetingIcsEventType.Change })
+        {
+            var lines = Build(type, meeting).Replace("\r\n ", string.Empty).Split("\r\n").ToList();
+            var alarmStart = Assert.Single(Enumerable.Range(0, lines.Count), i => lines[i] == "BEGIN:VALARM");
+            var alarmEnd = Assert.Single(Enumerable.Range(0, lines.Count), i => lines[i] == "END:VALARM");
+            var alarm = lines.GetRange(alarmStart + 1, alarmEnd - alarmStart - 1);
+
+            Assert.Equal(["ACTION:DISPLAY", "DESCRIPTION:Review\\, Q3 Planning", "TRIGGER:-PT15M"], alarm);
+            Assert.True(alarmEnd < lines.IndexOf("END:VEVENT"), "The reminder must sit inside the event.");
+            var disallow = Assert.Single(Enumerable.Range(0, lines.Count), i => lines[i] == "X-MICROSOFT-DISALLOW-COUNTER:TRUE");
+            Assert.True(disallow > lines.IndexOf("BEGIN:VEVENT") && disallow < alarmStart,
+                "The disallow-counter line is a property of the event, not of the reminder.");
+            Assert.Contains("DTSTART:20270615T090000Z", lines);
+        }
+
+        var cancel = Build(MeetingIcsEventType.Cancel, meeting);
+        Assert.DoesNotContain("VALARM", cancel);
+        Assert.DoesNotContain("TRIGGER", cancel);
+        Assert.DoesNotContain("X-MICROSOFT-DISALLOW-COUNTER", cancel);
+        Assert.Contains("DTSTART:20270615T090000Z", cancel);
+    }
 }
