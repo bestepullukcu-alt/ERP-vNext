@@ -181,7 +181,7 @@ Test 'AC-45 yedek klasörüne izni olmayan kişi istek gönderebilir; kökleri a
     $case = New-Case; $server = $case.Server; $context = $case.Context; $backups = "$($server.Root)\yedekler"
     [void][IO.Directory]::CreateDirectory("$($server.Root)\durum\istekler")
     # Gerçek ret: kimseye izin verilmemiş klasör.
-    & icacls.exe $backups /inheritance:r | Out-Null
+    & icacls.exe $backups /inheritance:r | Out-Null; Assert-Equal 0 $LASTEXITCODE 'izin kaldırılamadı:'
     try {
         $denied = $false; try { [void][Diten.Release.PathTools]::FinalPath($backups) } catch { $denied = $true }
         Assert-True $denied 'klasör açılabiliyor, deneme bir şey ölçmez'

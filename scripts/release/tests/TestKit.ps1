@@ -1,6 +1,10 @@
 ﻿# Test yardımcıları: küçük koşucu, geçici sunucu klasörü, sahte siteler. Üretim işlevleri modülden çağrılır.
 $ErrorActionPreference = 'Stop'
 $script:Results = New-Object System.Collections.ArrayList
+# GitHub koşucusu yöneticidir ve klasör iznini aşan ayrıcalıkları açıktır; o durumda izin testleri bir şey ölçmez. Yayın hesabında bu
+# ayrıcalıklar yoktur: test süreci ve başlattığı süreçler de onlarsız koşar.
+if (-not ('TestPrivileges' -as [type])) { Add-Type -Path (Join-Path $PSScriptRoot 'TestPrivileges.cs') }
+[TestPrivileges]::Remove(@('SeBackupPrivilege', 'SeRestorePrivilege', 'SeTakeOwnershipPrivilege'))
 $script:TestRoot = Join-Path $env:TEMP ('diten-yayin-testi-' + $PID)
 # Geçici klasörü bütün kullanıcılara açık olan makinede de (GitHub koşucusu) aynı sonuç çıksın diye izin açıkça verilir.
 $access = New-Object Security.AccessControl.DirectorySecurity

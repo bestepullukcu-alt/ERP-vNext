@@ -6,6 +6,15 @@ $script:RequestMinutes = 10
 
 function Get-RequestOwner { param([string]$Path) return ([IO.File]::GetAccessControl($Path)).GetOwner([Security.Principal.SecurityIdentifier]).Value }
 
+function Set-RequestOwner {
+    <# Yönetici belirteciyle açılan oturumda Windows dosyanın sahibine kişiyi değil Administrators grubunu yazar; istek o zaman kişiye
+       bağlanamaz. Kişi yalnız kendini sahip yazabilir. Yazamazsa istek işlenirken grup dışı sayılıp reddedilir. #>
+    param([string]$Path)
+    $me = [Security.Principal.WindowsIdentity]::GetCurrent().User
+    if ((Get-RequestOwner $Path) -ceq $me.Value) { return }
+    try { $access = New-Object Security.AccessControl.FileSecurity($Path, 'Owner'); $access.SetOwner($me); [IO.File]::SetAccessControl($Path, $access) } catch { }
+}
+
 function Test-GroupMember {
     # Yerel grup; içindeki etki alanı grupları açılmaz, kişi doğrudan üye olmalıdır.
     param([string]$Group, [string]$Sid)
@@ -118,6 +127,7 @@ function Send-ReleaseRequest {
     $id = "$([DateTime]::UtcNow.ToString('yyyyMMddHHmmss'))-$([Guid]::NewGuid().ToString('N'))"
     $path = Join-Path (Join-Path $Settings.paths.state 'istekler') "$id.json"
     Write-DurableText $path (ConvertTo-StableJson $Body)
+    Set-RequestOwner $path
     & $StartTask
     $answer = Join-Path (Join-Path $Settings.paths.state 'yanitlar') "$id.json"
     for ($i = 1; $i -le $WaitSeconds; $i++) {

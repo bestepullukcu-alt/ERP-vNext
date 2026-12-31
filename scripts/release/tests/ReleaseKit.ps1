@@ -42,5 +42,5 @@ function New-NoteCase {
     return @{ Server = $server; Context = $context; Package = $package; PlanId = $plan.planId; Plan = $plan; Scope = $Scope; Before = Get-Bindings $server }
 }
 
-function Add-Request { param($Server, $Body) $path = "$($Server.Root)\durum\istekler\$([Guid]::NewGuid().ToString('N')).json"; Write-TestFile $path (ConvertTo-Json $Body); [IO.File]::SetLastWriteTimeUtc($path, $Server.Clock); return [IO.Path]::GetFileNameWithoutExtension($path) }
+function Add-Request { param($Server, $Body) $path = "$($Server.Root)\durum\istekler\$([Guid]::NewGuid().ToString('N')).json"; Write-TestFile $path (ConvertTo-Json $Body); Set-RequestOwner $path; [IO.File]::SetLastWriteTimeUtc($path, $Server.Clock); return [IO.Path]::GetFileNameWithoutExtension($path) }
 function Get-Answer { param($Server, [string]$Id) return (Read-JsonFile "$($Server.Root)\durum\yanitlar\$Id.json") }
