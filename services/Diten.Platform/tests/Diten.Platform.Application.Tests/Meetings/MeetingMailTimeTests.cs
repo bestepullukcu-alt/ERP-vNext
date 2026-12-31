@@ -9,12 +9,20 @@ using Diten.Platform.Application.Features.Meetings.Services;
 using Diten.Platform.Application.Features.Notifications;
 using Diten.Platform.Application.Features.Notifications.Services;
 using Diten.Platform.Application.Features.WorkingHours;
+using Diten.Platform.Application.Tests.Persistence;
 using Diten.Platform.Application.Tests.Tasks;
+using Diten.Platform.Application.Tests.TimeEntry;
+using Diten.Platform.Domain.Entities;
 using Diten.Platform.Domain.Entities.Meetings;
+using Diten.Platform.Domain.Entities.Organization;
+using Diten.Platform.Domain.Entities.TimeEntry;
+using Diten.Platform.Infrastructure.Persistence.Repositories;
+using Diten.Platform.Infrastructure.Persistence.Schema;
 using Diten.Platform.Infrastructure.Services;
 using Diten.Platform.Infrastructure.Settings;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using MongoDB.Driver;
 using Xunit;
 
 namespace Diten.Platform.Application.Tests.Meetings;
@@ -41,7 +49,7 @@ public sealed class MeetingMailTimeTests
     private static readonly DateTimeOffset JanuaryStart = new(2027, 1, 12, 11, 0, 0, TimeSpan.Zero);
     private static readonly string[] AllMails = ["invite", "change", "cancel", "removed", "new-organizer"];
 
-    private sealed class CapturingAdapter : INotificationEventDispatchAdapter
+    internal sealed class CapturingAdapter : INotificationEventDispatchAdapter
     {
         public List<NotificationEventDispatchRequest> Requests { get; } = [];
 
@@ -54,7 +62,7 @@ public sealed class MeetingMailTimeTests
     }
 
     /// <summary>Resolves everyone, the organizer included: without the organizer's address no calendar file is built.</summary>
-    private sealed class Resolver : ITaskNotificationRecipientResolver
+    internal sealed class Resolver : ITaskNotificationRecipientResolver
     {
         public Task<IReadOnlyList<TaskNotificationRecipient>> ResolveAsync(
             IReadOnlyCollection<Guid> userIds, CancellationToken ct = default)
@@ -68,6 +76,7 @@ public sealed class MeetingMailTimeTests
     {
         public Dictionary<Guid, TimeZoneInfo> ByUser { get; } = [];
         public Exception? Failure { get; set; }
+        public CompanyTimeZoneSource Source { get; set; } = CompanyTimeZoneSource.TenantDefault;
         public List<(Guid UserId, DateOnly From, DateOnly To)> Calls { get; } = [];
 
         public Task<WorkingHoursResult> GetWorkingWindowsAsync(
@@ -75,7 +84,7 @@ public sealed class MeetingMailTimeTests
         {
             Calls.Add((userId, from, to));
             return Failure is null
-                ? Task.FromResult(new WorkingHoursResult(ByUser.GetValueOrDefault(userId, otherwise), []))
+                ? Task.FromResult(new WorkingHoursResult(ByUser.GetValueOrDefault(userId, otherwise), [], Source))
                 : Task.FromException<WorkingHoursResult>(Failure);
         }
     }
@@ -304,6 +313,66 @@ public sealed class MeetingMailTimeTests
     }
 
     [Fact]
+    public async Task S29_8_an_unreadable_answer_writes_the_zone_it_carries_and_exactly_one_warning()
+    {
+        var harness = new Harness(Zone("Europe/Istanbul"));
+        harness.Provider.Source = CompanyTimeZoneSource.Unreadable;
+        var meeting = MakeMeeting();
+        var position = harness.Logs.Position;
+
+        // Two recipient groups: the organizer's own variant, and two other people.
+        var result = await harness.Mailer.SendInviteAsync(
+            meeting, TypeName,
+            [Attendee(meeting, Organizer), Attendee(meeting, Invitee), Attendee(meeting, SecondInvitee)], Actor);
+
+        Assert.True(result.Sent);
+        Assert.Equal(3, harness.Adapter.Requests.Count);
+        Assert.All(harness.Adapter.Requests, request =>
+            Assert.Equal("2027-01-12 14:00 (Europe/Istanbul, UTC+03:00)", Variable(request, "StartAt")));
+        Assert.Equal(1, harness.Logs.Position - position);
+        var line = harness.Logs.Since(position);
+        Assert.StartsWith("Warning ", line);
+        Assert.Contains("meeting.invite.zone_unreadable", line);
+        Assert.Contains("EventCode=platform.meetings.invite ", line);
+        Assert.Contains($"MeetingId={meeting.Id}", line);
+        Assert.Contains($"TenantId={Tenant}", line);
+        Assert.Contains("ExceptionType=<none>", line);
+        foreach (var secret in new[] { SecretTitle, SecretPlace, SecretPerson, SecretEmail, "example.test" })
+        {
+            Assert.DoesNotContain(secret, line, StringComparison.OrdinalIgnoreCase);
+        }
+    }
+
+    [Fact]
+    public async Task S29_8_a_UTC_fallback_answer_writes_UTC_and_no_line()
+    {
+        var harness = new Harness(TimeZoneInfo.Utc);
+        harness.Provider.Source = CompanyTimeZoneSource.UtcFallback;
+        var position = harness.Logs.Position;
+
+        var request = await SendOneAsync(harness, "invite", MakeMeeting());
+
+        Assert.Equal("2027-01-12 11:00 (UTC, UTC+00:00)", Variable(request, "StartAt"));
+        Assert.Equal(position, harness.Logs.Position);
+    }
+
+    [Theory]
+    [InlineData(CompanyTimeZoneSource.LegalEntity)]
+    [InlineData(CompanyTimeZoneSource.TenantSetting)]
+    [InlineData(CompanyTimeZoneSource.TenantDefault)]
+    public async Task S29_8_a_zone_from_any_step_of_the_chain_writes_no_line(CompanyTimeZoneSource source)
+    {
+        var harness = new Harness(Zone("Europe/Istanbul"));
+        harness.Provider.Source = source;
+        var position = harness.Logs.Position;
+
+        var request = await SendOneAsync(harness, "invite", MakeMeeting());
+
+        Assert.Equal("2027-01-12 14:00 (Europe/Istanbul, UTC+03:00)", Variable(request, "StartAt"));
+        Assert.Equal(position, harness.Logs.Position);
+    }
+
+    [Fact]
     public async Task S29_8_a_cancelled_request_is_not_swallowed_by_the_zone_read()
     {
         using var cancelled = new CancellationTokenSource();
@@ -412,5 +481,155 @@ public sealed class MeetingMailTimeTests
         {
             CultureInfo.CurrentCulture = previous;
         }
+    }
+}
+
+/// <summary>
+/// MOD-0357 S29 — the same mail with the real working-hours provider behind it. The tenant record and the company's time
+/// setting are read from a real MongoDB through their real repositories; only the org chart and the calendar are stubs.
+/// </summary>
+[Trait("Category", "Mongo")]
+public sealed class MeetingMailTimeMongoTests : IAsyncLifetime
+{
+    private const string SecretTitle = "S29-GIZLI-BASLIK";
+    private const string SecretPlace = "S29-GIZLI-YER";
+    private const string SecretPerson = "S29-GIZLI-KISI";
+    private const string SecretEmail = "s29-gizli@example.test";
+
+    private static readonly DateTimeOffset JanuaryStart = new(2027, 1, 12, 11, 0, 0, TimeSpan.Zero);
+
+    private readonly Guid _organizer = Guid.NewGuid();
+    private readonly Guid _actor = Guid.NewGuid();
+    private readonly Guid _invitee = Guid.NewGuid();
+    private readonly Guid _legalEntity = Guid.NewGuid();   // the same id in both tenants: only the tenant filter tells them apart
+    private readonly List<MongoIntegrationHarness> _tenants = [];
+
+    public Task InitializeAsync() => Task.CompletedTask;
+
+    public async Task DisposeAsync()
+    {
+        foreach (var harness in _tenants)
+        {
+            await harness.Database.GetCollection<Tenant>(PlatformCollections.Tenants)
+                .DeleteManyAsync(Builders<Tenant>.Filter.Eq(x => x.Id, harness.TenantId));
+            await harness.Database.GetCollection<LegalEntityTimeSetting>(PlatformCollections.TimeEntryLegalEntitySettings)
+                .DeleteManyAsync(Builders<LegalEntityTimeSetting>.Filter.Eq(x => x.TenantId, harness.TenantId));
+            await harness.DisposeAsync();
+        }
+    }
+
+    /// <summary>One tenant: its record with <paramref name="tenantZone"/> and its company's written zone.</summary>
+    private async Task<MongoIntegrationHarness> SeedTenantAsync(string tenantZone, string companyZone)
+    {
+        var harness = await MongoIntegrationHarness.CreateAsync(SchemaProfile.TimeEntry);
+        _tenants.Add(harness);
+        var id = harness.TenantId;
+        await harness.Database.GetCollection<Tenant>(PlatformCollections.Tenants).InsertOneAsync(new Tenant
+        {
+            Id = id, Code = "T" + id.ToString("N"), Slug = "t-" + id.ToString("N"), Name = "Mail time tenant",
+            DisplayName = "Mail time tenant", Domain = id.ToString("N") + ".example",
+            DefaultTimezone = tenantZone, Settings = new TenantSettings { Timezone = tenantZone }
+        });
+        await harness.Database.GetCollection<LegalEntityTimeSetting>(PlatformCollections.TimeEntryLegalEntitySettings)
+            .InsertOneAsync(new LegalEntityTimeSetting { TenantId = id, LegalEntityId = _legalEntity, TimeZoneId = companyZone });
+        return harness;
+    }
+
+    /// <summary>The real provider and the real mailer in that tenant; the organizer's primary seat is in the company.</summary>
+    private (MeetingInviteMailer Mailer, MeetingMailTimeTests.CapturingAdapter Adapter, MeetingLogCapture Logs) MailerIn(
+        MongoIntegrationHarness harness)
+    {
+        var unit = Guid.NewGuid();
+        var position = Guid.NewGuid();
+        var provider = new WorkingHoursProvider(
+            new TenantRegistryRepository(harness.DbContext, harness.TenantContext),
+            harness.TenantContext,
+            new FakePositionAssignmentRepository(new PositionAssignment
+            {
+                TenantId = TaskTestData.Tenant, UserId = _organizer, PositionId = position,
+                EffectiveFrom = new DateTimeOffset(2020, 1, 1, 0, 0, 0, TimeSpan.Zero), AssignmentType = AssignmentType.Primary
+            }),
+            new FakePositionRepository(new Position
+            {
+                Id = position, TenantId = TaskTestData.Tenant, Code = "P-S29", Name = "Seat", OrganizationUnitId = unit
+            }),
+            new FakeOrganizationUnitRepository(new OrganizationUnit
+            {
+                Id = unit, TenantId = TaskTestData.Tenant, Code = "U-S29", Name = "Office", LegalEntityId = _legalEntity
+            }),
+            new StubWorkingCalendar(),
+            Array.Empty<IWorkingHoursRing>(),
+            new LegalEntityTimeSettingRepository(harness.DbContext, harness.TenantContext));
+
+        var adapter = new MeetingMailTimeTests.CapturingAdapter();
+        var logs = new MeetingLogCapture();   // the mailer's own log: the provider's lines do not reach it
+        var factory = LoggerFactory.Create(builder => builder.AddProvider(logs));
+        var mailer = new MeetingInviteMailer(
+            adapter, new MeetingMailTimeTests.Resolver(), harness.TenantContext, Options.Create(new AuthServiceOptions()),
+            factory.CreateLogger<MeetingInviteMailer>(), provider);
+        return (mailer, adapter, logs);
+    }
+
+    private async Task<(Meeting Meeting, NotificationEventDispatchRequest Request)> InviteAsync(
+        MongoIntegrationHarness harness, MeetingInviteMailer mailer, MeetingMailTimeTests.CapturingAdapter adapter)
+    {
+        var meeting = new Meeting
+        {
+            TenantId = harness.TenantId, Title = SecretTitle, Location = SecretPlace, MeetingTypeId = Guid.NewGuid(),
+            StartAt = JanuaryStart, EndAt = JanuaryStart.AddHours(1), OrganizerUserId = _organizer,
+            IdempotencyKey = Guid.NewGuid().ToString(), CreatedBy = "test"
+        };
+        var row = new MeetingAttendee
+        { TenantId = harness.TenantId, MeetingId = meeting.Id, UserId = _invitee, CreatedBy = "test" };
+
+        var result = await mailer.SendInviteAsync(meeting, "MGMT-REVIEW", [row], _actor);
+
+        Assert.True(result.Sent);
+        return (meeting, Assert.Single(adapter.Requests));
+    }
+
+    [Fact]
+    public async Task S29_8_the_real_provider_with_an_unknown_company_zone_writes_the_tenants_time_and_one_warning()
+    {
+        var harness = await SeedTenantAsync("Europe/Istanbul", "Mars/Olympus_Mons");
+        var (mailer, adapter, logs) = MailerIn(harness);
+        var position = logs.Position;
+
+        var (meeting, request) = await InviteAsync(harness, mailer, adapter);
+
+        Assert.Equal("2027-01-12 14:00 (Europe/Istanbul, UTC+03:00)", (string)request.Variables["StartAt"]!);
+        Assert.Equal("2027-01-12 15:00 (Europe/Istanbul, UTC+03:00)", (string)request.Variables["EndAt"]!);
+        Assert.Equal(1, logs.Position - position);
+        var line = logs.Since(position);
+        Assert.StartsWith("Warning ", line);
+        Assert.Contains("meeting.invite.zone_unreadable", line);
+        Assert.Contains("EventCode=platform.meetings.invite ", line);
+        Assert.Contains($"MeetingId={meeting.Id}", line);
+        Assert.Contains($"TenantId={harness.TenantId}", line);
+        Assert.Contains("ExceptionType=<none>", line);
+        foreach (var secret in new[] { SecretTitle, SecretPlace, SecretPerson, SecretEmail, "example.test", "Olympus" })
+        {
+            Assert.DoesNotContain(secret, line, StringComparison.OrdinalIgnoreCase);
+        }
+    }
+
+    [Fact]
+    public async Task S29_T_two_tenants_with_one_organizer_id_each_write_their_own_companys_time()
+    {
+        // Both tenants' own zone is a third one: a company value that is not read would show it.
+        var first = await SeedTenantAsync("America/New_York", "Europe/Madrid");
+        var second = await SeedTenantAsync("America/New_York", "Europe/Istanbul");
+        var inFirst = MailerIn(first);
+        var inSecond = MailerIn(second);
+
+        var (_, fromFirst) = await InviteAsync(first, inFirst.Mailer, inFirst.Adapter);
+        var (_, fromSecond) = await InviteAsync(second, inSecond.Mailer, inSecond.Adapter);
+
+        Assert.Equal("2027-01-12 12:00 (Europe/Madrid, UTC+01:00)", (string)fromFirst.Variables["StartAt"]!);
+        Assert.Equal("2027-01-12 14:00 (Europe/Istanbul, UTC+03:00)", (string)fromSecond.Variables["StartAt"]!);
+        Assert.Equal(first.TenantId, fromFirst.TenantId);
+        Assert.Equal(second.TenantId, fromSecond.TenantId);
+        Assert.Equal(0, inFirst.Logs.Position);
+        Assert.Equal(0, inSecond.Logs.Position);
     }
 }

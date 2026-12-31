@@ -304,15 +304,21 @@ public sealed class MeetingInviteMailer : IMeetingInviteMailer
         => $"{_authServiceOptions.FrontendBaseUrl.TrimEnd('/')}/Meetings/{meetingId}";
 
     /// <summary>S29 — the organizer's zone, as <see cref="IWorkingHoursProvider"/> answers it in the request's tenant;
-    /// only the zone is read from the answer, so the start's UTC day is enough. A provider that fails neither stops the
-    /// mail nor the write behind it (K12): the times are then written in UTC and one warning line says so, without the
-    /// exception object or its message.</summary>
+    /// only the zone and where it came from are read from the answer, so the start's UTC day is enough. An answer that
+    /// says the zone is <see cref="CompanyTimeZoneSource.Unreadable"/> still carries one: the times are written in it and
+    /// one warning line says so. A provider that fails neither stops the mail nor the write behind it (K12): the times
+    /// are then written in UTC with the same line, without the exception object or its message.</summary>
     private async Task<TimeZoneInfo> ReadOrganizerZoneAsync(string eventCode, Meeting meeting, CancellationToken ct)
     {
         var day = DateOnly.FromDateTime(meeting.StartAt.UtcDateTime);
         try
         {
             var hours = await _workingHours.GetWorkingWindowsAsync(meeting.OrganizerUserId, day, day, ct);
+            if (hours.ZoneSource == CompanyTimeZoneSource.Unreadable)
+            {
+                WarnZoneUnreadable(eventCode, meeting.Id, "<none>");
+            }
+
             return hours.TimeZone;
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
@@ -321,12 +327,15 @@ public sealed class MeetingInviteMailer : IMeetingInviteMailer
         }
         catch (Exception ex)
         {
-            _logger.LogWarning(
-                "meeting.invite.zone_unreadable EventCode={EventCode} MeetingId={MeetingId} TenantId={TenantId} ExceptionType={ExceptionType}",
-                eventCode, meeting.Id, _tenantContext.TenantId, ex.GetType().Name);
+            WarnZoneUnreadable(eventCode, meeting.Id, ex.GetType().Name);
             return TimeZoneInfo.Utc;
         }
     }
+
+    private void WarnZoneUnreadable(string eventCode, Guid meetingId, string exceptionType)
+        => _logger.LogWarning(
+            "meeting.invite.zone_unreadable EventCode={EventCode} MeetingId={MeetingId} TenantId={TenantId} ExceptionType={ExceptionType}",
+            eventCode, meetingId, _tenantContext.TenantId, exceptionType);
 
     private Dictionary<string, object?> BuildVariables(
         Meeting meeting, string meetingTypeName, string organizerName, TimeZoneInfo zone) => new()
