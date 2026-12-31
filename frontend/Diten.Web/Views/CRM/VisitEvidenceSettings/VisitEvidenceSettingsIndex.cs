@@ -53,6 +53,7 @@ public sealed class VisitEvidenceSettingsIndex
         // rep's chain notes, the history's scope
         "TenantDefault", "TypeTenant", "TypeLegalEntity", "TypeBusinessUnit", "Diff", "NoDiff", "RepsAtLeast",
         "AddLegalEntity", "AddBusinessUnit", "AddTitleLegalEntity", "AddTitleBusinessUnit", "AddPlaceholder", "AddNone", "AddUnavailable",
+        "LookSearching", // WP-VW-W4-FIX-n — the rep search is on its way
         "NewScopeBadge", "NewScopeNote", "InheritNote", "InheritNoneNote", "InheritBuNote", "InheritedFrom", "ChangeHere",
         "OverriddenHere", "UpperValue", "BackToUpperLink", "LayerEmpty", "SaveTextNew", "ScopeCreated", "DiffInherited",
         "DiffBackToUpper", "RemoveText", "Removed", "SourceLegalEntity", "SourceBusinessUnit",

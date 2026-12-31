@@ -294,4 +294,5 @@
   <data name="HistArchived" xml:space="preserve"><value>تمت إزالة النطاق</value></data>
   <data name="HistScopeCreated" xml:space="preserve"><value>تم إنشاء النطاق</value></data>
   <data name="HistInherited" xml:space="preserve"><value>موروث</value></data>
+  <data name="LookSearching" xml:space="preserve"><value>جارٍ البحث…</value></data>
 </root>
