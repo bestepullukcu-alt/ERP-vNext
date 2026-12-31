@@ -221,4 +221,20 @@
   <data name="ContentConcurrencyConflict" xml:space="preserve"><value>Otra persona modificó este contenido mientras lo editaba. Recargue la página y vuelva a aplicar sus cambios.</value></data>
   <data name="ProductPickerUnavailable" xml:space="preserve"><value>La lista de productos no está disponible en este momento.</value></data>
   <data name="ProductSearchPlaceholder" xml:space="preserve"><value>Escriba el nombre o el código del producto…</value></data>
+  <data name="HcpFacing" xml:space="preserve"><value>Se puede mostrar a los médicos</value></data>
+  <data name="HcpFacingHint" xml:space="preserve"><value>Automático: solo se muestra si una ruta publicada y aprobada por MLR cubre exactamente este archivo y esta dirección. Sí o No es su propia decisión y tiene prioridad.</value></data>
+  <data name="HcpFacingAuto" xml:space="preserve"><value>Automático (según la aprobación MLR)</value></data>
+  <data name="HcpFacingYes" xml:space="preserve"><value>Sí</value></data>
+  <data name="HcpFacingNo" xml:space="preserve"><value>No</value></data>
+  <data name="HcpFacingSourceManual" xml:space="preserve"><value>Manualmente</value></data>
+  <data name="HcpFacingSourceMlr" xml:space="preserve"><value>Aprobación MLR</value></data>
+  <data name="HcpFacingSourceNone" xml:space="preserve"><value>—</value></data>
+  <data name="HcpFacingReconfirm" xml:space="preserve"><value>Cambió el documento, la dirección o la versión del archivo, por lo que se borró «Sí». Revise el nuevo material y elija de nuevo.</value></data>
+  <data name="PinnedFileVersion" xml:space="preserve"><value>Versión fijada</value></data>
+  <data name="NewerDocumentVersionAvailable" xml:space="preserve"><value>El documento tiene una versión más reciente (v{0})</value></data>
+  <data name="RepinFileVersion" xml:space="preserve"><value>Usar la versión actual del documento al guardar</value></data>
+  <data name="FileVersionNotPinned" xml:space="preserve"><value>Versión sin fijar: guarde el contenido</value></data>
+  <data name="FileDocumentNotFound" xml:space="preserve"><value>No se encontró el documento o usted no puede verlo. El contenido no se guardó.</value></data>
+  <data name="FileDownloadNotPermitted" xml:space="preserve"><value>No tiene permiso para descargar este documento, por lo que no se puede vincular. El contenido no se guardó.</value></data>
+  <data name="FileDependencyUnavailable" xml:space="preserve"><value>No se puede acceder al sistema de documentos en este momento. El contenido no se guardó; inténtelo de nuevo.</value></data>
 </root>

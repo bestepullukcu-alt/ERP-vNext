@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace Diten.Web.Models.CRM;
 
@@ -42,6 +43,21 @@ public sealed class KnowledgeContentEditViewModel : IValidatableObject
     [StringLength(400)] public string? FileRef { get; set; }
     [StringLength(1000)] public string? Url { get; set; }
 
+    /// <summary>MOD-0162-FU06 — "can be shown to doctors" as the select shows it. It reaches CRM only when
+    /// <see cref="HcpFacingState"/> is <see cref="KnowledgeHcpFacingStates.Chosen"/>.</summary>
+    [StringLength(20)] public string? HcpFacingSetting { get; set; }
+
+    /// <summary>Hidden companion of the select (form.js writes it), so a redrawn form after a failed save still knows
+    /// whether the author chose the value in this opening. Never sent to CRM.</summary>
+    public string? HcpFacingState { get; set; }
+
+    /// <summary>Edit only: bind the document's current version while saving.</summary>
+    public bool RepinFileVersion { get; set; }
+
+    /// <summary>The stored record's file binding, read from CRM on every draw; null = the record could not be read (or a
+    /// new record), and then neither the pinned row nor the "not pinned" warning is drawn.</summary>
+    [BindNever] public KnowledgeFileBindingViewModel? FileBinding { get; set; }
+
     [Required, StringLength(60)]
     public string ContentVersion { get; set; } = "1.0";
 
@@ -66,6 +82,7 @@ public sealed class KnowledgeContentEditViewModel : IValidatableObject
     public IReadOnlyList<string> ContentTypes { get; set; } = [];
     public IReadOnlyList<string> ContentStatuses { get; set; } = [];
     public IReadOnlyList<string> ContentSources { get; set; } = [];
+    public IReadOnlyList<string> HcpFacingSettings { get; set; } = [];
 
     // Reference picker option lists (server-populated from the gateway). Segment still has no runtime source, so it
     // renders as a disabled select whose value is preserved through a hidden field. ConceptNode DOES have one now
@@ -107,6 +124,39 @@ public sealed class KnowledgeContentEditViewModel : IValidatableObject
                 [nameof(ContentBodyRef), nameof(ContentAssetRef), nameof(FileRef), nameof(Url)]);
         }
     }
+}
+
+/// <summary>MOD-0162-FU06 §4.3 — the form states of "can be shown to doctors". Empty = the author did not touch it.</summary>
+public static class KnowledgeHcpFacingStates
+{
+    /// <summary>The author chose the value in this opening: it is sent explicitly.</summary>
+    public const string Chosen = "chosen";
+
+    /// <summary>The form cleared a "yes" because the material changed; the author has not chosen again.</summary>
+    public const string Reconfirm = "reconfirm";
+}
+
+/// <summary>MOD-0162-FU06 — the pinned file version (CRM <c>file</c>).</summary>
+public sealed class KnowledgeContentFileViewModel
+{
+    public Guid DocumentId { get; set; }
+    public Guid VersionId { get; set; }
+    public int VersionNumber { get; set; }
+    public string FileName { get; set; } = string.Empty;
+    public long ByteSize { get; set; }
+    public string Checksum { get; set; } = string.Empty;
+}
+
+/// <summary>MOD-0162-FU06 — what the edit form says about the stored file binding.</summary>
+public sealed class KnowledgeFileBindingViewModel
+{
+    public KnowledgeContentFileViewModel? Pinned { get; set; }
+
+    /// <summary>The record points to a document but no version is pinned (a record older than MOD-0162-FU06).</summary>
+    public bool NotPinned { get; set; }
+
+    /// <summary>The document's current version number when it is newer than the pinned one; null otherwise or unknown.</summary>
+    public int? NewerVersionNumber { get; set; }
 }
 
 public sealed class KnowledgeOptionViewModel
@@ -184,6 +234,13 @@ public sealed class KnowledgeContentDetailViewModel
     public string? ContentAssetRef { get; set; }
     public string? FileRef { get; set; }
     public string? Url { get; set; }
+    public KnowledgeContentFileViewModel? File { get; set; }
+    public bool HcpFacing { get; set; }
+    public string? HcpFacingSetting { get; set; }
+    public string? HcpFacingSource { get; set; }
+
+    /// <summary>FileRef points to a document but no version is pinned.</summary>
+    public bool FileVersionNotPinned => File is null && Guid.TryParse(FileRef, out _);
     public string ContentVersion { get; set; } = string.Empty;
     public DateTimeOffset EffectiveFrom { get; set; }
     public DateTimeOffset? EffectiveTo { get; set; }
@@ -276,6 +333,7 @@ public sealed class KnowledgeVocabularyViewModel
     public List<string> ContentSources { get; set; } = [];
     public List<string> AudienceProfileTypes { get; set; } = [];
     public List<string> TaxonomyStatuses { get; set; } = [];
+    public List<string> HcpFacingSettings { get; set; } = [];
 }
 
 public sealed class KnowledgeGatewayResponse<T>

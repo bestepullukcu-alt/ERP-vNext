@@ -80,6 +80,15 @@ public sealed class KnowledgePathRevisionStep
     public int? EstimatedDurationMinutes { get; set; }
     public Guid? PrerequisiteStepId { get; set; }
     public KnowledgePathArrangement? Arrangement { get; set; }
+
+    // MOD-0162-FU06 — what the content carried when the revision was sent (the material the reviewers saw). The four are
+    // written together; a revision sent before FU06 has none of them and reads FileVersionRecorded = false.
+    /// <summary>The content's pinned document version; null = none was pinned.</summary>
+    public Guid? FileVersionId { get; set; }
+
+    public bool FileVersionRecorded { get; set; }
+    public string? Url { get; set; }
+    public string? FileRef { get; set; }
 }
 
 /// <summary>A frozen claim: the record + its version and the path country's version at submission.</summary>

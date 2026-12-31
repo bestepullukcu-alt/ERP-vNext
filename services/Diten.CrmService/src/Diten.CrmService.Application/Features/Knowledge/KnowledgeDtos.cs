@@ -41,7 +41,28 @@ public sealed record KnowledgeContentDto(
     bool IsSourceLanguage,
     string TranslationStatus,
     // WP-CL-BE-6 claim references (additive tail). The detail read enriches each ref with the claim's current status.
-    IReadOnlyList<KnowledgeContentClaimRefDto>? ClaimRefs = null);
+    IReadOnlyList<KnowledgeContentClaimRefDto>? ClaimRefs = null,
+    // MOD-0162-FU06 (additive tail). File comes from the stored pin, never from the Platform: null when no version is
+    // pinned. HcpFacing / HcpFacingSource are computed on read (KnowledgeHcpFacing); HcpFacingSetting is what is stored.
+    KnowledgeContentFileVersionDto? File = null,
+    bool HcpFacing = false,
+    string HcpFacingSetting = "auto",
+    string HcpFacingSource = "none");
+
+/// <summary>MOD-0162-FU06 — the pinned file version of a content.</summary>
+public sealed record KnowledgeContentFileVersionDto(
+    Guid DocumentId,
+    Guid VersionId,
+    int VersionNumber,
+    string FileName,
+    string MediaType,
+    long ByteSize,
+    string Checksum,
+    string ChecksumAlgorithm,
+    DateTimeOffset UploadedAt);
+
+/// <summary>MOD-0162-FU06 — <c>GET contents/{contentId}/file</c>.</summary>
+public sealed record KnowledgeContentFileDto(KnowledgeContentFileVersionDto File, string DownloadPath);
 
 /// <summary>WP-CL-BE-6 — one claim a content uses. <see cref="ClaimStatus"/> / <see cref="CountryVersionStatus"/> are
 /// the CURRENT statuses of the bound claim record / country version (filled on the detail read; null on list reads or
@@ -65,7 +86,10 @@ public sealed record KnowledgeContentClaimRefInput(
     Guid? CountryVersionId = null,
     string? CountryCode = null);
 
-public sealed record KnowledgeContentListDto(IReadOnlyList<KnowledgeContentDto> Items, int Total);
+/// <param name="Total">The filtered total, before paging.</param>
+/// <param name="Page">Echoed when the caller asked for a page (MOD-0162-FU06); null on an unpaged list.</param>
+public sealed record KnowledgeContentListDto(
+    IReadOnlyList<KnowledgeContentDto> Items, int Total, int? Page = null, int? PageSize = null);
 
 /// <summary>MOD-0162 FU02 read model for a subject taxonomy row.</summary>
 public sealed record SubjectDto(

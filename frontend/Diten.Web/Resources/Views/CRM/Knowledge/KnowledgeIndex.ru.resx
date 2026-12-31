@@ -221,4 +221,20 @@
   <data name="ContentConcurrencyConflict" xml:space="preserve"><value>Пока вы редактировали, это содержимое изменил другой пользователь. Перезагрузите страницу и внесите изменения снова.</value></data>
   <data name="ProductPickerUnavailable" xml:space="preserve"><value>Список продуктов сейчас недоступен.</value></data>
   <data name="ProductSearchPlaceholder" xml:space="preserve"><value>Введите название или код продукта…</value></data>
+  <data name="HcpFacing" xml:space="preserve"><value>Можно показывать врачам</value></data>
+  <data name="HcpFacingHint" xml:space="preserve"><value>Автоматически: показывается, только если опубликованный и одобренный MLR маршрут охватывает именно этот файл и адрес. «Да» или «Нет» — ваше решение, оно имеет приоритет.</value></data>
+  <data name="HcpFacingAuto" xml:space="preserve"><value>Автоматически (по одобрению MLR)</value></data>
+  <data name="HcpFacingYes" xml:space="preserve"><value>Да</value></data>
+  <data name="HcpFacingNo" xml:space="preserve"><value>Нет</value></data>
+  <data name="HcpFacingSourceManual" xml:space="preserve"><value>Вручную</value></data>
+  <data name="HcpFacingSourceMlr" xml:space="preserve"><value>Одобрение MLR</value></data>
+  <data name="HcpFacingSourceNone" xml:space="preserve"><value>—</value></data>
+  <data name="HcpFacingReconfirm" xml:space="preserve"><value>Изменился документ, адрес или версия файла, поэтому «Да» снято. Проверьте новый материал и выберите снова.</value></data>
+  <data name="PinnedFileVersion" xml:space="preserve"><value>Закреплённая версия</value></data>
+  <data name="NewerDocumentVersionAvailable" xml:space="preserve"><value>Есть более новая версия документа (v{0})</value></data>
+  <data name="RepinFileVersion" xml:space="preserve"><value>Использовать текущую версию документа при сохранении</value></data>
+  <data name="FileVersionNotPinned" xml:space="preserve"><value>Версия не закреплена — сохраните содержимое</value></data>
+  <data name="FileDocumentNotFound" xml:space="preserve"><value>Документ не найден, или у вас нет к нему доступа. Содержимое не сохранено.</value></data>
+  <data name="FileDownloadNotPermitted" xml:space="preserve"><value>У вас нет права скачивать этот документ, поэтому его нельзя привязать. Содержимое не сохранено.</value></data>
+  <data name="FileDependencyUnavailable" xml:space="preserve"><value>Система документов сейчас недоступна. Содержимое не сохранено; повторите попытку.</value></data>
 </root>
