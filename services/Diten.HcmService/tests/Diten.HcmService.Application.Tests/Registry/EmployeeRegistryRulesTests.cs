@@ -172,7 +172,7 @@ public sealed class EmployeeRegistryRulesTests(HcmReplicaSetFixture mongo)
             await world.AddDraftAsync("Başka", $"Talep{index}", tenant: other);
         }
 
-        var criteria = new EmployeeRegistryCriteria(null, [], [], EmployeeRegistryView.All, world.User, 0, 10, EmployeeRegistryOrder.FullName, false);
+        var criteria = new EmployeeRegistryCriteria(null, [], [], [], EmployeeRegistryView.All, world.User, 0, 10, EmployeeRegistryOrder.FullName, false);
         var explained = await world.Db.RunCommandAsync<BsonDocument>(new BsonDocument
         {
             { "explain", new BsonDocument

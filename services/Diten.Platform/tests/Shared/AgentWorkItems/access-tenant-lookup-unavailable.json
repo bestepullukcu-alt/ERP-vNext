@@ -1,0 +1,20 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/agent-work-items/access",
+    "query": {}
+  },
+  "response": {
+    "status": 503,
+    "body": {
+      "data": {},
+      "statusCode": 503,
+      "isSuccessful": false,
+      "errors": [
+        "The tenant could not be checked."
+      ],
+      "reason_code": "TENANT_LOOKUP_UNAVAILABLE",
+      "correlation_id": null
+    }
+  }
+}

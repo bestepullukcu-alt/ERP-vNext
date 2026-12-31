@@ -1548,6 +1548,7 @@ public static class DependencyInjection
             map.GetMemberMap(o => o.Idempotency).SetIgnoreIfNull(true); // MOD-0168-FU01 — an order without a key is stored as before
             map.GetMemberMap(o => o.Distributor).SetIgnoreIfNull(true); // MOD-0168-FU02 — an order without a depot is stored as before
             map.GetMemberMap(o => o.DestinationCountryCode).SetIgnoreIfNull(true); // MOD-0156-FU03 — so is one without a known destination
+            map.GetMemberMap(o => o.PriceSource).SetIgnoreIfNull(true); // MOD-0168-FU02 — so is one priced from our own list
         });
         Map<Domain.Entities.Commercial.PreOrderIdempotency>(map => map.GetMemberMap(i => i.UserId).SetSerializer(stringGuid)); // MOD-0168-FU01
         Map<Domain.Entities.Commercial.PreOrderSeller>(map => map.GetMemberMap(s => s.LegalEntityId).SetSerializer(stringGuid));
@@ -1583,6 +1584,12 @@ public static class DependencyInjection
         {
             map.GetMemberMap(p => p.PriceListId).SetSerializer(stringGuid);
             map.GetMemberMap(p => p.ValidFrom).SetSerializer(dateOnlyString);
+            map.GetMemberMap(p => p.SellerAccountId).SetSerializer(nullableStringGuid).SetIgnoreIfNull(true); // MOD-0168-FU02: these six
+            map.GetMemberMap(p => p.SellerAccountName).SetIgnoreIfNull(true);
+            map.GetMemberMap(p => p.ValidTo).SetSerializer(pricingDate).SetIgnoreIfNull(true);
+            map.GetMemberMap(p => p.Expired).SetIgnoreIfNull(true);
+            map.GetMemberMap(p => p.MainDistributorList).SetIgnoreIfNull(true);
+            map.GetMemberMap(p => p.SellerHidden).SetIgnoreIfNull(true);
         });
         Map<Domain.Entities.Commercial.PreOrderEvaluationSnapshot>(_ => { });
         Map<Domain.Entities.Commercial.PreOrderApprovalRequirement>(map =>
@@ -1611,7 +1618,7 @@ public static class DependencyInjection
         Map<Domain.Entities.Commercial.PreOrderDepotResponse>(map => map.GetMemberMap(d => d.ByUserId).SetSerializer(stringGuid));
         Map<Domain.Entities.Commercial.PreOrderPartialLine>(_ => { });
         Map<Domain.Entities.Commercial.PreOrderEvent>(_ => { });
-        Map<Domain.Entities.Commercial.PreOrderSettings>(_ => { });
+        Map<Domain.Entities.Commercial.PreOrderSettings>(map => map.GetMemberMap(s => s.PriceSource).SetIgnoreIfNull(true)); // MOD-0168-FU02
         Map<Domain.Entities.Commercial.PreOrderSettingsChange>(_ => { });
         Map<Domain.Entities.Commercial.PreOrderSettingsFieldChange>(_ => { });
         Map<Domain.Entities.Commercial.PreOrderCountryTier>(_ => { });

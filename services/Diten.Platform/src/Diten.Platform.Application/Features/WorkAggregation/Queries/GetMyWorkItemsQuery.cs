@@ -8,7 +8,7 @@ namespace Diten.Platform.Application.Features.WorkAggregation.Queries;
 // The caller's UserId is NOT carried here: it is resolved server-side from the tenant/user context in the
 // handler. Only the claim-derived permission context travels with the query — IsPlatformActor plus the set of
 // granted permission keys the API layer evaluated from the principal's claims — so action eligibility can be
-// resolved without the browser being an authority. Permission: platform.work-aggregation.inbox.view.
+// resolved without the browser being an authority. No permission key: the endpoint is login-only (BL-410).
 public sealed record GetMyWorkItemsQuery(
     bool IsPlatformActor,
     IReadOnlySet<string> GrantedPermissions,

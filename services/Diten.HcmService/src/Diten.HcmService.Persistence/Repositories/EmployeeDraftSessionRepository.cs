@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using Diten.HcmService.Domain.Entities;
 using Diten.HcmService.Domain.Repositories;
+using MongoDB.Bson;
 using MongoDB.Driver;
 
 namespace Diten.HcmService.Persistence.Repositories;
@@ -31,6 +32,8 @@ public sealed class EmployeeDraftSessionRepository : IEmployeeDraftSessionReposi
         var filter = Builders<EmployeeDraftSession>.Filter.And(
             Builders<EmployeeDraftSession>.Filter.Eq(session => session.TenantId, tenantId),
             Builders<EmployeeDraftSession>.Filter.Eq(session => session.OwnerUserId, ownerUserId),
+            // The unique index is partial on this type; the planner does not infer it from the equality and would not use the index.
+            Builders<EmployeeDraftSession>.Filter.Type(session => session.OwnerUserId, BsonType.String),
             Builders<EmployeeDraftSession>.Filter.Eq(session => session.CreateIdempotencyKeyHash, idempotencyKeyHash),
             Builders<EmployeeDraftSession>.Filter.Eq(session => session.IsDeleted, false));
 
@@ -83,6 +86,17 @@ public sealed class EmployeeDraftSessionRepository : IEmployeeDraftSessionReposi
             builder.In(session => session.LinkedEmployeeId, employeeIds.Select(id => (Guid?)id)),
             builder.In(session => session.LinkedPersonId, personIds.Select(id => (Guid?)id)));
         return await Find(builder.And(Open(tenantId, exceptDraftId), linked)).ToListAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<EmployeeDraftSession>> ListByIdsAsync(Guid tenantId, IReadOnlyCollection<Guid> draftSessionIds, CancellationToken cancellationToken)
+    {
+        var builder = Builders<EmployeeDraftSession>.Filter;
+        return draftSessionIds.Count == 0
+            ? []
+            : await Find(builder.And(
+                builder.In(session => session.Id, draftSessionIds),
+                builder.Eq(session => session.TenantId, tenantId),
+                builder.Eq(session => session.IsDeleted, false))).ToListAsync(cancellationToken);
     }
 
     /// <summary>A request is open until it is approved or cancelled; an older record has no open mark, so the state says it.</summary>

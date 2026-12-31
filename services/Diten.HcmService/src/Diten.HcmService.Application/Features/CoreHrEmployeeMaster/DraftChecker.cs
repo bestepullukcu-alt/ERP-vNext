@@ -23,7 +23,8 @@ public sealed class DraftChecker(
     private const string ProviderRejected = "provider_rejected";
 
     /// <param name="draft">A draft whose sensitive values were read.</param>
-    public async Task<EmployeeDraftCheckResponse> CheckAsync(EmployeeDraftSession draft, CancellationToken cancellationToken)
+    /// <param name="canViewSensitive">Whether the caller may see a date of birth that came from a record.</param>
+    public async Task<EmployeeDraftCheckResponse> CheckAsync(EmployeeDraftSession draft, bool canViewSensitive, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(draft);
         var dependencies = new List<UnreadDependency>();
@@ -61,7 +62,9 @@ public sealed class DraftChecker(
             }
         }
 
-        errors.AddRange(EmployeeDraftRules.Errors(draft, today));
+        // What a hidden date breaks is told nowhere, not even by "not ready".
+        var hidden = DraftResponseReader.HidesDateOfBirth(draft, canViewSensitive);
+        errors.AddRange(EmployeeDraftRules.Errors(draft, today, withDateOfBirth: !hidden));
 
         var facts = await placement.ReadAsync(draft, cancellationToken);
         Note(dependencies, "units", facts.Units.State, FormPermissions.Units);
@@ -80,6 +83,8 @@ public sealed class DraftChecker(
             ready,
             missing,
             errors.OrderBy(error => error.Step).ToArray(),
+            EmployeeDraftRules.Warnings(draft, today),
+            hidden,
             match.Candidates.Select(candidate => Choice(candidate, facts.Units)).ToArray(),
             decision,
             search,
@@ -161,7 +166,8 @@ public sealed class DraftChecker(
 
     /// <summary>
     /// "A different person" holds while no candidate appears that the user has not seen. "The same person" stays, unless
-    /// that person has since got a current employment or another open request.
+    /// that person has since got a current employment or another open request. A decision for someone who is employed or has an
+    /// open request falls when that ends, and is asked for again.
     /// </summary>
     private async Task<DecisionView> DecisionOfAsync(EmployeeDraftSession draft, SimilarPersonMatch match, CancellationToken cancellationToken)
     {
@@ -175,6 +181,11 @@ public sealed class DraftChecker(
                 var open = chosen?.Selectable ?? await IsFreeAsync(draft, cancellationToken);
                 return new DecisionView(open ? DecisionStates.SamePerson : DecisionStates.SamePersonUnavailable, key);
 
+            case SimilarPersonDecision.SamePersonAlreadyEmployed or SimilarPersonDecision.SamePersonOpenRequest:
+                return draft.SimilarPersonCandidateKey is { } decided && await OpenWorkOfAsync(draft, decided, match, cancellationToken) is { } work
+                    ? new DecisionView(work, decided)
+                    : new DecisionView(DecisionStates.Required);
+
             case SimilarPersonDecision.DifferentPerson:
                 var seen = draft.SeenCandidateKeys?.ToHashSet() ?? [];
                 return new DecisionView(match.Candidates.All(candidate => seen.Contains(candidate.Key))
@@ -184,6 +195,32 @@ public sealed class DraftChecker(
             default:
                 return new DecisionView(match.Candidates.Count == 0 ? DecisionStates.None : DecisionStates.Required);
         }
+    }
+
+    /// <summary>What holds the chosen person now; nothing when they are free. An employment comes before a request.</summary>
+    private async Task<string?> OpenWorkOfAsync(EmployeeDraftSession draft, Guid key, SimilarPersonMatch match, CancellationToken cancellationToken)
+    {
+        if (match.Candidates.FirstOrDefault(candidate => candidate.Key == key) is { } found)
+        {
+            return found.Selectable ? null : found.HasOpenEmployment ? DecisionStates.SamePersonAlreadyEmployed : DecisionStates.SamePersonOpenRequest;
+        }
+
+        // Not a candidate any more, for example because the e-mail address was changed: looked up by what the key can be.
+        var request = (await drafts.ListByIdsAsync(draft.TenantId, [key], cancellationToken)).SingleOrDefault();
+        var people = (await employees.ListByIdsAsync(draft.TenantId, [key], cancellationToken))
+            .Concat(await employees.ListByPersonIdsAsync(draft.TenantId, [key], cancellationToken))
+            .ToArray();
+        Guid[] employeeIds = [.. people.Select(person => person.Id).Append(request?.LinkedEmployeeId ?? Guid.Empty).Where(id => id != Guid.Empty).Distinct()];
+        Guid[] personIds = [.. people.Select(person => person.PersonId).Append(request?.LinkedPersonId ?? key).Where(id => id != Guid.Empty).Distinct()];
+        var employments = await employees.ListEmploymentsAsync(draft.TenantId, employeeIds, cancellationToken);
+        if (employments.Any(record => EmploymentStatuses.IsCurrentlyOpen(record.IsOpen, record.EmploymentStatus)))
+        {
+            return DecisionStates.SamePersonAlreadyEmployed;
+        }
+
+        var open = request is { RequestStatus: not (EmployeeDraftRequestStatus.Approved or EmployeeDraftRequestStatus.Cancelled) }
+                   || (await drafts.ListOpenLinkedAsync(draft.TenantId, draft.Id, employeeIds, personIds, cancellationToken)).Count > 0;
+        return open ? DecisionStates.SamePersonOpenRequest : null;
     }
 
     /// <summary>For a linked person the search did not turn up this time.</summary>

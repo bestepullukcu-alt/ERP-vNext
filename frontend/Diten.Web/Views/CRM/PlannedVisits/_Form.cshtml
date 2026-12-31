@@ -1,5 +1,7 @@
 @model Diten.Web.Models.CRM.PlannedVisitEditViewModel
 @using Diten.Web.Views.CRM.PlannedVisits
+@using Diten.Web.Controllers.CRM
+@using Diten.Web.Security
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<PlannedVisitsIndex> Localizer
 @inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
@@ -7,6 +9,18 @@
     var isEdit = string.Equals(ViewData["FormMode"]?.ToString(), "edit", StringComparison.OrdinalIgnoreCase);
     var title = isEdit ? Localizer["FormTitleEdit"].Value : Localizer["FormTitleCreate"].Value;
     var action = isEdit ? "Edit" : "Create";
+    // K-m2 — without the people search the rep stays as a read-only name.
+    var canPickRep = Model.CanReadAll && PermissionClaims.HasPermission(User, PlannedVisitsController.PeopleLookupPermission);
+    var repName = string.IsNullOrWhiteSpace(Model.ResourceDisplayName) ? Localizer["UnknownPerson"].Value : Model.ResourceDisplayName;
+    // A code the translations do not know is "unknown", like in the list and in Details.
+    string Word(string prefix, string code) { var text = Localizer[prefix + code]; return text.IsResourceNotFound ? SharedLocalizer["Unknown"].Value : text.Value; }
+    // A refused save says one sentence of the resx, like the list and Details (index.l10n.js): the first code of the answer
+    // that has one, else the general error.
+    if (ViewData[PlannedVisitsController.SaveRefusedKey] is string[] refused)
+    {
+        var sentence = refused.Select(code => Localizer["Err_" + code]).FirstOrDefault(text => !text.IsResourceNotFound);
+        ViewData.ModelState.AddModelError(string.Empty, sentence?.Value ?? SharedLocalizer["ErrorOccurred"].Value);
+    }
 }
 
 <div class="d-flex align-items-center justify-content-between mb-3">
@@ -67,7 +81,8 @@
                             <select asp-for="TargetId" id="targetId" class="form-select" required data-selected="@(Model.TargetId?.ToString())" data-display="@Model.TargetDisplay">
                                 <option value="">@SharedLocalizer["SelectPlaceholder"]</option>
                             </select>
-                            <div class="form-text">@Localizer["TargetHint"]</div>
+                            <div class="form-text" id="targetHint">@Localizer["TargetHint"]</div>
+                            <div class="form-text d-none" id="targetLinkHint">@Localizer["TargetLinkHint"]</div>
                             <span asp-validation-for="TargetId" class="text-danger small mt-1"></span>
                         </div>
 
@@ -141,30 +156,32 @@
                 <div class="card-body p-4">
                     <h6 class="text-uppercase text-heading fw-semibold mb-4">@Localizer["ResourceSection"]</h6>
                     <div class="row g-3">
-                        @* WP-VP-2 (B-1) — the rep is the signed-in user: read-only (and not posted as authority) unless the
-                           caller holds crm.planned-visit.read-all. *@
-                        @if (Model.CanReadAll)
+                        @* WP-VP-2 (B-1) — the rep is the signed-in user (not posted as authority) unless the caller holds
+                           crm.planned-visit.read-all. WP-VW-W4-FIX-m — that caller picks the rep by name; the id and the
+                           type travel in hidden fields only. form.js swaps the picker for the name when the search fails. *@
+                        <input type="hidden" asp-for="ResourceId" id="resourceId" />
+                        <input type="hidden" asp-for="ResourceType" id="resourceType" />
+                        @if (canPickRep)
                         {
-                            <div class="col-12">
-                                <label asp-for="ResourceId" class="form-label fw-medium">@Localizer["ResourceId"]</label>
-                                <input asp-for="ResourceId" class="form-control" maxlength="128" />
+                            <div class="col-12" id="repPickerField">
+                                <label for="repPicker" class="form-label fw-medium">@Localizer["ResourceId"]</label>
+                                <select id="repPicker" class="form-select" data-people-url="/CRM/PlannedVisits/api/people">
+                                    <option value="@Model.ResourceId" selected>@repName</option>
+                                </select>
                                 <div class="form-text">@Localizer["ResourceHint"]</div>
-                                <span asp-validation-for="ResourceId" class="text-danger small mt-1"></span>
-                            </div>
-                            <div class="col-12">
-                                <label asp-for="ResourceType" class="form-label fw-medium">@Localizer["ResourceType"]</label>
-                                <select asp-for="ResourceType" id="resourceType" class="form-select" data-selected="@Model.ResourceType"></select>
                             </div>
                         }
-                        else
-                        {
-                            <input type="hidden" asp-for="ResourceId" />
-                            <input type="hidden" asp-for="ResourceType" />
-                        }
-                        <div class="col-12">
-                            <label asp-for="ResourceDisplayName" class="form-label fw-medium">@Localizer["ResourceDisplayName"]</label>
-                            <input asp-for="ResourceDisplayName" class="form-control" maxlength="200" readonly />
-                            <div class="form-text">@Localizer["ResourceSelfHint"]</div>
+                        <div class="col-12 @(canPickRep ? "d-none" : null)" id="repNameField">
+                            <label for="repName" class="form-label fw-medium">@Localizer["ResourceId"]</label>
+                            <input asp-for="ResourceDisplayName" id="repName" class="form-control" value="@repName" readonly />
+                            @if (Model.CanReadAll)
+                            {
+                                <div class="form-text">@Localizer["ResourceLockedHint"]</div>
+                            }
+                            else
+                            {
+                                <div class="form-text">@Localizer["ResourceSelfHint"]</div>
+                            }
                         </div>
                     </div>
                 </div>
@@ -178,10 +195,15 @@
                             <label asp-for="BusinessUnit" class="form-label fw-medium">@Localizer["BusinessUnit"]</label>
                             <input asp-for="BusinessUnit" class="form-control" maxlength="60" />
                         </div>
-                        <div class="col-12">
-                            <label asp-for="TerritoryNodeId" class="form-label fw-medium">@Localizer["TerritoryNodeId"]</label>
-                            <input asp-for="TerritoryNodeId" class="form-control" placeholder="00000000-0000-0000-0000-000000000000" />
-                        </div>
+                        @* K-m3 — the territory is never typed: an edit shows its name (form.js reads it) and keeps the id. *@
+                        @if (isEdit)
+                        {
+                            <div class="col-12">
+                                <input type="hidden" asp-for="TerritoryNodeId" />
+                                <div class="form-label fw-medium">@Localizer["TerritoryNodeId"]</div>
+                                <div id="territoryName" data-territory-node-id="@Model.TerritoryNodeId">—</div>
+                            </div>
+                        }
                         @* WP-VP-2 (B-3, K-3) — no campaign input: CRM derives it from the doctor / account. *@
                     </div>
                 </div>
@@ -194,7 +216,7 @@
                     {
                         <div class="d-flex align-items-center gap-2">
                             <span class="text-muted">@SharedLocalizer["Status"]</span>
-                            <span class="badge bg-label-primary">@Localizer["Status_" + (Model.PlanStatus ?? "draft")]</span>
+                            <span class="badge bg-label-primary">@Word("Status_", Model.PlanStatus ?? "draft")</span>
                         </div>
                         <div class="form-text">@Localizer["StatusLifecycleHint"]</div>
                     }
@@ -209,3 +231,7 @@
         </div>
     </div>
 </form>
+@if (canPickRep)
+{
+    <script src="~/assets/js/shared/diten-people-search.js" asp-append-version="true"></script>
+}

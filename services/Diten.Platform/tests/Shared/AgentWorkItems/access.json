@@ -1,0 +1,21 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/agent-work-items/access",
+    "query": {}
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "data": {
+        "contract_version": "1.1",
+        "environment": "Test"
+      },
+      "statusCode": 200,
+      "isSuccessful": true,
+      "errors": [],
+      "reason_code": null,
+      "correlation_id": null
+    }
+  }
+}

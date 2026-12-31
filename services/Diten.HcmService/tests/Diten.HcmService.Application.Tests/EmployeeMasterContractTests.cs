@@ -24,6 +24,7 @@ public sealed class EmployeeMasterContractTests
             Guid.Parse("11111111-1111-1111-1111-111111111111"),
             "E-1",
             "Example Person",
+            NamedValue.Of("Company"),
             NamedValue.Of("Unit"),
             NamedValue.Of("Position"),
             new NamedValue(NamedValue.None),

@@ -31,6 +31,6 @@ public sealed class CheckEmployeeDraftHandler(
         }
 
         EmployeeDraftHandlerHelpers.Reveal(draft, protector);
-        return Response<EmployeeDraftCheckResponse>.Success(await checker.CheckAsync(draft, cancellationToken));
+        return Response<EmployeeDraftCheckResponse>.Success(await checker.CheckAsync(draft, request.CanViewSensitive, cancellationToken));
     }
 }

@@ -125,7 +125,7 @@ public sealed class EmployeesController : Controller
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 20)
     {
-        if (!HasPermission(LegalEntityReadPermission))
+        if (!CanChooseLegalEntity())
         {
             return Task.FromResult<IActionResult>(StatusCode(StatusCodes.Status403Forbidden, new { message = "Permission denied." }));
         }
@@ -144,7 +144,7 @@ public sealed class EmployeesController : Controller
     [HttpGet("reference-api/legal-entities/{legalEntityId:guid}/lookup-validation")]
     public Task<IActionResult> ValidateLegalEntityReference(Guid legalEntityId)
     {
-        if (!HasPermission(LegalEntityReadPermission))
+        if (!CanChooseLegalEntity())
         {
             return Task.FromResult<IActionResult>(StatusCode(StatusCodes.Status403Forbidden, new { message = "Permission denied." }));
         }
@@ -157,6 +157,7 @@ public sealed class EmployeesController : Controller
         [FromQuery] string? search,
         [FromQuery] string[]? status,
         [FromQuery] string[]? organizationUnitId,
+        [FromQuery] string[]? legalEntityId,
         [FromQuery] string? view,
         [FromQuery] string? start,
         [FromQuery] string? length,
@@ -175,6 +176,7 @@ public sealed class EmployeesController : Controller
         };
         parameters.AddRange((status ?? []).Select(value => new KeyValuePair<string, string?>("status", value)));
         parameters.AddRange((organizationUnitId ?? []).Select(value => new KeyValuePair<string, string?>("organizationUnitId", value)));
+        parameters.AddRange((legalEntityId ?? []).Select(value => new KeyValuePair<string, string?>("legalEntityId", value)));
 
         return ReadAsync(SearchPermission, $"{_gatewayUrl}/api/v1/hcm/employees{BuildQuery(parameters)}");
     }
@@ -308,6 +310,9 @@ public sealed class EmployeesController : Controller
 
         return true;
     }
+
+    /// <summary>The company is looked up and checked only by the hiring form, so it needs the form's permission too.</summary>
+    private bool CanChooseLegalEntity() => HasPermission(DraftPermission) && HasPermission(LegalEntityReadPermission);
 
     private bool HasPermission(string permission) => PermissionClaims.HasPermission(User, permission);
 

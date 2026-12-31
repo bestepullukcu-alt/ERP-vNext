@@ -1,6 +1,7 @@
 /**
  * MOD-0155-FU05 Visit Planning — session create / edit form (Golden Compact). PLAN SETUP ONLY.
- * Country → filters Cycle periods (tenant-wide OR the chosen country's). Week is DERIVED from the period's
+ * Period (MOD-0155-FU10 DL-3) = every period of the tenant, as "name (code)" — no country field: the server does not tell
+ * a period's country. Week is DERIVED from the period's
  * startDate→endDate as Monday-based spans, labelled by ISO-8601 week number ("36. Hafta · 31 Ağu – 6 Eyl 2026"), and
  * the chosen week's Monday (yyyy-MM-dd) is carried to Details as ?week. Segment is a multi-select (UI) but only the FIRST
  * is sent (backend SegmentId is single). Targets are chosen on Details; the saved session is target-less.
@@ -66,41 +67,26 @@
     const weekNumberLabel = n => (L.WeekNumberLabel || '{0}. ' + (L.WeekLabel || 'Week')).replace('{0}', n);
     const dm = d => window.VisitPlanningFormat.dayMonth(d); // WP-VP-4H — the app's language
 
-    // ── Country → Cycle-period filter. Countries come from the cycle-period scope-options (resolved COUNTRY_CODES), so
-    //    the codes match the periods' CountryScope exactly. Shape: data.countries = [{ value, label }]. ──
-    const loadCountries = () => api('/scope-options').then(r => {
-        const picker = el('vp-country'); picker.innerHTML = '<option value=""></option>';
-        const data = (r.body && (r.body.data !== undefined ? r.body.data : r.body)) || {};
-        const countries = data.countries || data.Countries || [];
-        (Array.isArray(countries) ? countries : []).forEach(c => {
-            const code = c.value || c.code || c.isoCode || c.id;
-            const name = c.label || c.name || c.text || code;
-            if (code) picker.appendChild(opt(code, name));
-        });
-    }).catch(() => {});
+    // ── Cycle period — the whole list at once ("name (code)": two countries' periods of the same name stay apart; isolated,
+    //    so the bracket stays put in RTL). ──
+    const periodLabel = p => {
+        const name = p.cycleName || p.cycleCode || p.name || p.cyclePeriodId || p.id;
+        return window.VisitPlanningFormat.isolate(p.cycleCode && p.cycleCode !== name ? name + ' (' + p.cycleCode + ')' : name);
+    };
 
     const loadPeriods = () => api('/cycle-periods').then(r => {
         allPeriods = items(r.body).map(p => ({
             id: p.cyclePeriodId || p.id,
-            name: p.cycleName || p.cycleCode || p.name || (p.cyclePeriodId || p.id),
-            scopeType: String(p.scopeType || p.ScopeType || '').toLowerCase(),
-            countryScope: String(p.countryScope || p.CountryScope || p.country || '').toUpperCase(),
+            label: periodLabel(p),
             start: asDate(p.startDate || p.StartDate || p.start),
             end: asDate(p.endDate || p.EndDate || p.end)
         })).filter(p => p.id);
     });
 
-    // tenant-wide OR country-scoped to the chosen country.
-    const filterPeriods = country => {
+    const renderPeriods = () => {
         const picker = el('vp-period');
-        const c = String(country || '').toUpperCase();
-        const list = c ? allPeriods.filter(p => p.scopeType === 'tenant' || (p.scopeType === 'country' && p.countryScope === c)) : [];
-        const keep = picker.value;
-        picker.innerHTML = '<option value=""></option>' + list.map(p => '<option value="' + p.id + '">' + (p.name || p.id) + '</option>').join('');
-        picker.disabled = !c;
-        if ($ && $.fn.select2) $(picker).prop('disabled', !c);
-        const hint = el('vp-period-hint'); if (hint) hint.textContent = c ? '' : (L.SelectCountryFirst || '');
-        if (keep && list.some(p => p.id === keep)) picker.value = keep; else picker.value = '';
+        picker.innerHTML = '<option value=""></option>';
+        allPeriods.forEach(p => picker.appendChild(opt(p.id, p.label)));
         refreshSelect2('vp-period');
         populateWeeks(picker.value);
     };
@@ -151,14 +137,6 @@
             if (!r.ok || !r.body || !r.body.data) return;
             const s = r.body.data;
             currentVersion = s.version;
-            // Derive the country from the saved period (country-scoped → its country; tenant → any country enables it).
-            const per = periodById(s.cyclePeriodId);
-            const countrySel = el('vp-country');
-            let country = (per && per.scopeType === 'country' && per.countryScope) || (s.countryCode || s.country || '');
-            country = String(country || '').toUpperCase();
-            if (!country && countrySel.options.length > 1) country = countrySel.options[1].value; // first real country
-            if (country) { countrySel.value = country; refreshSelect2('vp-country'); }
-            filterPeriods(country);
             if (s.cyclePeriodId) {
                 el('vp-period').value = s.cyclePeriodId; refreshSelect2('vp-period'); populateWeeks(s.cyclePeriodId);
                 // Preselect the SAVED week (fall back to populateWeeks' default only when absent).
@@ -214,14 +192,13 @@
     };
 
     el('vp-save')?.addEventListener('click', save);
-    // #vp-country and #vp-period are select2 — they raise `change` through jQuery.trigger, which a native
-    // addEventListener never sees. Bind through jQuery when select2 is present, native listener otherwise.
+    // #vp-period is select2 — it raises `change` through jQuery.trigger, which a native addEventListener never sees.
+    // Bind through jQuery when select2 is present, native listener otherwise.
     const onChange = (id, fn) => {
         if ($ && $.fn.select2) { $('#' + id).on('change', fn); } else { el(id)?.addEventListener('change', fn); }
     };
-    onChange('vp-country', () => filterPeriods(el('vp-country').value));
     onChange('vp-period', () => populateWeeks(el('vp-period').value));
 
-    Promise.all([loadCountries(), loadPeriods(), loadMe()])
-        .then(() => { initSelect2(); filterPeriods(el('vp-country').value); return loadSession(); });
+    Promise.all([loadPeriods(), loadMe()])
+        .then(() => { initSelect2(); renderPeriods(); return loadSession(); });
 })(window, document);

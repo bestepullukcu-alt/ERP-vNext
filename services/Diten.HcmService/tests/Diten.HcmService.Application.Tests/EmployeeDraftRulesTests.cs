@@ -96,10 +96,87 @@ public sealed class EmployeeDraftRulesTests
             EmployeeDraftRules.Errors(draft, Today).Select(e => (e.Field, e.Reason)));
     }
 
+    [Theory]
+    [InlineData("2011-07-01", "2026-07-01", false)]
+    [InlineData("2011-07-02", "2026-07-01", true)]
+    [InlineData("2011-08-01", "2026-07-15", true)]
+    [InlineData("2012-02-29", "2027-02-28", true)]
+    [InlineData("2012-02-29", "2027-03-01", false)]
+    [InlineData("2013-02-28", "2028-02-28", false)]
+    [InlineData("2013-03-01", "2028-02-29", true)]
+    public void On_the_first_day_a_person_is_at_least_fifteen(string born, string start, bool refused)
+    {
+        var draft = Draft(d => d.PlannedStartDate = DateOnly.Parse(start, null), DateOnly.Parse(born, null));
+        Assert.Equal(refused ? [("dateOfBirth", 1, DraftRuleReasons.BelowMinimumAge)] : [],
+            EmployeeDraftRules.Errors(draft, Today).Select(e => (e.Field, e.Step, e.Reason)));
+    }
+
+    [Theory]
+    [InlineData("2026-07-01", DraftRuleReasons.NotAfterStart)]
+    [InlineData("2026-07-02", null)]
+    public void A_fixed_term_contract_ends_after_the_first_day(string end, string? reason)
+    {
+        var draft = Draft(d => { d.ContractType = "fixed-term"; d.ContractEndDate = DateOnly.Parse(end, null); });
+        Assert.Equal(reason is null ? [] : [("contractEndDate", reason)], EmployeeDraftRules.Errors(draft, Today).Select(e => (e.Field, e.Reason)));
+    }
+
+    [Theory]
+    [InlineData("fixed-term", "2026-09-30", null)]
+    [InlineData("fixed-term", "2026-10-01", DraftRuleReasons.AfterContractEnd)]
+    [InlineData("indefinite", "2026-10-01", null)]
+    public void A_probation_ends_within_a_fixed_term_contract(string contract, string probation, string? reason)
+    {
+        var draft = Draft(d =>
+        {
+            d.ContractType = contract;
+            d.ContractEndDate = contract == "fixed-term" ? new DateOnly(2026, 9, 30) : null;
+            d.ProbationEndDate = DateOnly.Parse(probation, null);
+        });
+        Assert.Equal(reason is null ? [] : [("probationEndDate", reason)], EmployeeDraftRules.Errors(draft, Today).Select(e => (e.Field, e.Reason)));
+    }
+
+    [Theory]
+    [InlineData("1990-01-01", true)]
+    [InlineData("1990-01-02", false)]
+    public void A_first_hire_is_after_the_birth(string firstHire, bool refused)
+    {
+        var draft = Draft(d => d.FirstHireDate = DateOnly.Parse(firstHire, null));
+        Assert.Equal(refused ? [("firstHireDate", 2, DraftRuleReasons.NotAfterBirth)] : [],
+            EmployeeDraftRules.Errors(draft, Today).Select(e => (e.Field, e.Step, e.Reason)));
+    }
+
+    [Fact]
+    public void Without_the_date_of_birth_only_its_own_rules_are_left_out()
+    {
+        var draft = Draft(d => { d.FirstHireDate = new DateOnly(2026, 7, 2); }, Today.AddYears(20));
+        Assert.Equal([DraftRuleReasons.AfterStart], EmployeeDraftRules.Errors(draft, Today, withDateOfBirth: false).Select(e => e.Reason));
+        Assert.Contains(EmployeeDraftRules.Errors(draft, Today), e => e.Reason == DraftRuleReasons.NotBeforeToday);
+        Assert.Contains(EmployeeDraftRules.Errors(draft, Today), e => e.Reason == DraftRuleReasons.NotAfterBirth);
+    }
+
+    [Theory]
+    [InlineData("2025-06-15", null, "")]
+    [InlineData("2025-06-14", null, "plannedStartDate:1:overOneYearAgo")]
+    [InlineData("2026-08-31", "2027-02-28", "")]
+    [InlineData("2026-08-31", "2027-03-01", "probationEndDate:2:overSixMonths")]
+    [InlineData("9999-12-31", "9999-12-31", "")]
+    public void What_is_unusual_is_a_warning_and_no_error(string start, string? probation, string expected)
+    {
+        var draft = Draft(d =>
+        {
+            d.PlannedStartDate = DateOnly.Parse(start, null);
+            d.ProbationEndDate = probation is null ? null : DateOnly.Parse(probation, null);
+        });
+        Assert.Equal(expected, string.Join(',', EmployeeDraftRules.Warnings(draft, Today).Select(w => $"{w.Field}:{w.Step}:{w.Reason}")));
+        Assert.Empty(EmployeeDraftRules.Errors(draft, Today));
+        Assert.DoesNotContain(EmployeeDraftRules.Warnings(draft, null), w => w.Reason == DraftRuleReasons.OverOneYearAgo);
+    }
+
     [Fact]
     public void Without_a_day_the_two_rules_about_today_are_not_judged()
     {
-        var draft = Draft(born: new DateOnly(2030, 1, 1));
+        // The start is far ahead, so that the age on that day, which needs no today, says nothing here.
+        var draft = Draft(d => d.PlannedStartDate = new DateOnly(2046, 1, 1), new DateOnly(2030, 1, 1));
         Assert.Empty(EmployeeDraftRules.Errors(draft, null));
     }
 }

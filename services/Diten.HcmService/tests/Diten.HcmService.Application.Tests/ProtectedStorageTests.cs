@@ -130,7 +130,7 @@ public sealed class ProtectedStorageTests(HcmReplicaSetFixture mongo) : IAsyncLi
         var named = await caller.PatchAsync(id, saved.Data.GetProperty("eTag").GetString(), new { idempotencyKey = "n", legalFirstName = "Yapay" });
         Assert.Equal(before, (await Db.DocumentAsync(HcmCollections.DraftSessions, id))!["Protected"].AsBsonDocument);
 
-        await caller.PatchAsync(id, named.Data.GetProperty("eTag").GetString(), new { idempotencyKey = "m", mobilePhone = "123" });
+        await caller.PatchAsync(id, named.Data.GetProperty("eTag").GetString(), new { idempotencyKey = "m", mobilePhone = "1234567" });
         var after = (await Db.DocumentAsync(HcmCollections.DraftSessions, id))!["Protected"].AsBsonDocument;
         Assert.NotEqual(before["DateOfBirth"].AsString, after["DateOfBirth"].AsString);
         Assert.NotEqual(before["PersonalEmail"].AsString, after["PersonalEmail"].AsString);

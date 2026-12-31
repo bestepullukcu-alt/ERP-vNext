@@ -496,8 +496,8 @@
 
         // D3 — the status box (the mockup's words)
         const a = C.alertFor(v, Date.now(), -new Date().getTimezoneOffset());
-        // WP-VW-W3 — a startable visit says what happens next (the evidence step, then the presentation)
-        const textKey = a.textKey === 'AlertText_today' && C.canStart(v, perms) ? 'AlertText_today_start' : a.textKey;
+        // WP-VW-W3 — a startable visit says what happens next (the evidence step, then the presentation; a short visit has none)
+        const textKey = a.textKey === 'AlertText_today' && C.canStart(v, perms) ? (C.isLight(v) ? 'AlertText_today_start_light' : 'AlertText_today_start') : a.textKey;
         const title = fmt(L[a.titleKey] || L[st.labelKey] || '', ...a.args);
         const text = fmt(L[textKey] || '', ...a.args);
         const band = el('vw-detail-band');
@@ -583,6 +583,7 @@
         // WP-VW-W3 (WEB-a)
         start: { label: 'Action_start', tone: 'primary', icon: 'bx-play-circle' },
         presentation: { label: 'Action_presentation', tone: 'primary', icon: 'bx-slideshow' },
+        visit: { label: 'Action_visit', tone: 'primary', icon: 'bx-run' }, // WP-VW-W4-FIX-n — a running short visit: no presentation to go back to
         finish: { label: 'Action_finish', tone: 'outline-primary', icon: 'bx-stop-circle' }
     };
 
@@ -593,7 +594,7 @@
         box.innerHTML = keys.map(k => {
             if (k === 'start') { return '<button type="button" class="btn btn-primary vw-act-full" data-start="1"><i class="bx ' + ACTION.start.icon + '"></i> ' + esc(L[ACTION.start.label] || '') + '</button>'; }
             if (k === 'presentation' || k === 'finish') {
-                const a = ACTION[k];
+                const a = ACTION[k === 'presentation' && C.isLight(v) ? 'visit' : k];
                 return '<a class="btn btn-' + a.tone + ' flex-fill" href="' + esc(C.presentationUrl(presentationBase, v.plannedVisitId, k === 'finish')) + '"><i class="bx ' + a.icon + '"></i> ' + esc(L[a.label] || '') + '</a>';
             }
             if (k === 'locked') { return '<div class="vw-locked-note"><i class="bx bx-lock-alt"></i> ' + esc(L.LockedInfo || '') + '</div>'; }
@@ -734,11 +735,14 @@
         if (!v || !C.canStart(v, perms)) { return; }
         stopCamera(); clearPhoto();
         e3.visit = v; e3.busy = false; e3.open = true;
-        el('vw-e3-target').innerHTML = [F.bidi(v.targetDisplayName || '—'), v.accountDisplayName ? F.bidi(v.accountDisplayName) : '',
+        const account = C.accountBeside(v.targetDisplayName, v.accountDisplayName);
+        el('vw-e3-target').innerHTML = [F.bidi(v.targetDisplayName || '—'), account ? F.bidi(account) : '',
             esc(F.dayLabel(v.plannedDate) + (v.startTime ? ' ' + v.startTime + (v.endTime ? '–' + v.endTime : '') : ''))].filter(Boolean).join(' · ');
         const needs = C.evidenceNeeds(policy());
         setText('vw-e3-photo-need', '· ' + (needs.photo ? L.E3Required || '' : L.E3Optional || ''));
         setText('vw-e3-loc-need', '· ' + (needs.location ? L.E3Required || '' : L.E3Optional || ''));
+        setText('vw-e3-begin-label', (C.isLight(v) ? L.E3BeginLight : L.E3Begin) || ''); // WP-VW-W4-FIX-n — a short visit starts no presentation
+        const beginIcon = el('vw-e3-begin-icon'); if (beginIcon) { beginIcon.className = 'bx ' + (C.isLight(v) ? 'bx-run' : 'bx-slideshow'); }
         setText('vw-e3-webcam-label', state.layout === 'list' ? L.E3CameraPhone || '' : L.E3Webcam || '');
         showError('vw-e3-photo-error', '');
         showError('vw-e3-error', '');
@@ -1177,11 +1181,12 @@
     // W4-FIX-c (G-3) — the target is a doctor (contact) or a pharmacy (a pharmacy-type account); (G-4) the body sends the
     // time window (start + end) or no time at all — see workspace-core unplannedBody.
     // WP-VW-W4-FIX-e (§NE 4) — choice: the doctor's institutions (XC.linkChoice) or null (none read / read failed: as before)
-    const unp = { type: 'contact', targetId: null, timer: null, choice: null, linkId: null, reading: false, linkAsk: 0, picker: null };
+    // WP-VW-W4-FIX-n — items: the rows on the screen (a pick is always one of them); ask: the LAST search (only its answer draws)
+    const unp = { type: 'contact', targetId: null, items: [], timer: null, ask: 0, choice: null, linkId: null, reading: false, linkAsk: 0, picker: null, saving: false, opened: 0 };
 
     function syncUnplanned() {
         const pickLink = !!unp.choice && unp.choice.mode === 'choose' && !unp.linkId;
-        el('vw-unp-save').disabled = !unp.targetId || unp.reading || pickLink;
+        el('vw-unp-save').disabled = unp.saving || !unp.targetId || unp.reading || pickLink; // WP-VW-W4-FIX-n (N-3) — one save at a time
     }
 
     function renderUnpAccount() {
@@ -1234,10 +1239,11 @@
 
     function setUnplannedType(type) {
         unp.type = type === 'pharmacy' && perms.pharmacies ? 'pharmacy' : 'contact';
+        dropUnpSearch();
         unp.targetId = null;
         resetDoctor();
         el('vw-unp-search').value = '';
-        el('vw-unp-results').innerHTML = '';
+        drawUnpResults([]);
         el('vw-unp-save').disabled = true;
         const pharmacy = unp.type === 'pharmacy';
         el('vw-unp-search-label').textContent = (pharmacy ? L.UnpPharmacyLabel : L.UnpDoctorLabel) || '';
@@ -1246,6 +1252,7 @@
     }
 
     function openUnplanned() {
+        unp.opened++; unp.saving = false; // WP-VW-W4-FIX-n (N-3) — a new visit: the answer of the save before is not this dialog's
         // the pharmacy choice appears only with crm.account.read; the doctor flow is the same as before
         el('vw-unp-type-box').classList.toggle('d-none', !perms.pharmacies);
         setUnplannedType('contact');
@@ -1258,57 +1265,94 @@
         showModal('vw-unplanned-modal');
     }
 
+    /** WP-VW-W4-FIX-n — the text changed, a row was picked, the type changed or the dialog was opened again: an answer still
+     *  on its way draws nothing any more. */
+    function dropUnpSearch() {
+        clearTimeout(unp.timer);
+        return ++unp.ask;
+    }
+
+    const unpName = c => (unp.type === 'pharmacy' ? c.accountName : c.displayName) || '';
+
+    function unpRow(c, picked) {
+        const pharmacy = unp.type === 'pharmacy';
+        // a pharmacy: its name + its code / territory, so two branches of one chain are told apart
+        const more = pharmacy ? [c.accountCode, c.territoryNodeName].filter(Boolean).join(' · ') : '';
+        return '<button type="button" class="list-group-item list-group-item-action' + (picked ? ' active" aria-current="true"' : '"')
+            + (pharmacy ? ' data-pharmacy="' : ' data-contact="') + esc(c.id) + '">' + F.bidi(unpName(c) || (pharmacy ? c.id : ''))
+            + (more ? ' <span class="small text-muted">' + F.bidi(more) + '</span>' : '') + '</button>';
+    }
+
+    /** The rows and nothing else can be picked; without rows: the note (searching / nothing found / the search failed). */
+    function drawUnpResults(items, note, failed) {
+        unp.items = items;
+        el('vw-unp-results').innerHTML = items.length ? items.map(c => unpRow(c, false)).join('')
+            : note ? '<div class="small p-2 ' + (failed ? 'text-danger" role="alert"' : 'text-muted" role="status"') + '>' + esc(note) + '</div>' : '';
+    }
+
+    /** WP-VW-W4-FIX-n — the picked target: its name in the box and its row alone in the list, so the saved id is the shown name. */
+    function pickUnpTarget(id) {
+        const c = unp.items.find(x => String(x.id) === id);
+        if (!c || id === unp.targetId) { return; }
+        dropUnpSearch();
+        unp.targetId = id;
+        unp.items = [c];
+        el('vw-unp-search').value = unpName(c);
+        el('vw-unp-results').innerHTML = unpRow(c, true);
+        if (unp.type === 'contact') { chooseDoctor(id); } else { syncUnplanned(); } // WP-VW-W4-FIX-e
+    }
+
     function searchContacts() {
         const q = el('vw-unp-search').value.trim();
         const pharmacy = unp.type === 'pharmacy';
-        clearTimeout(unp.timer);
+        const asked = dropUnpSearch();
         unp.targetId = null;
         resetDoctor();
         el('vw-unp-save').disabled = true;
-        if (q.length < 2 || !(pharmacy ? perms.pharmacies : perms.contacts)) { el('vw-unp-results').innerHTML = ''; return; }
+        if (q.length < 2 || !(pharmacy ? perms.pharmacies : perms.contacts)) { drawUnpResults([]); return; }
+        drawUnpResults([], L.UnpSearching || ''); // the rows of the text before are gone at once
         unp.timer = setTimeout(() => {
-            const asked = unp.type;
             const path = pharmacy ? '/pharmacies/search?search=' + encodeURIComponent(q) : '/contacts/search?search=' + encodeURIComponent(q) + '&limit=10';
             get(path).then(r => {
-                if (asked !== unp.type) { return; } // the type changed while the search was on its way
+                if (asked !== unp.ask) { return; } // another text, type or pick since
+                if (!r.ok) { drawUnpResults([], L.UnpSearchFailed || '', true); return; }
                 const d = r.ok && r.body ? r.body.data : null;
                 const items = Array.isArray(d) ? d : (d && Array.isArray(d.items) ? d.items : []);
-                el('vw-unp-results').innerHTML = items.length
-                    ? items.map(c => (pharmacy
-                        // a pharmacy: its name + its code / territory, so two branches of one chain are told apart
-                        ? '<button type="button" class="list-group-item list-group-item-action" data-pharmacy="' + esc(c.id) + '">' + F.bidi(c.accountName || c.id)
-                            + ([c.accountCode, c.territoryNodeName].filter(Boolean).length ? ' <span class="small text-muted">' + F.bidi([c.accountCode, c.territoryNodeName].filter(Boolean).join(' · ')) + '</span>' : '') + '</button>'
-                        : '<button type="button" class="list-group-item list-group-item-action" data-contact="' + esc(c.id) + '">' + F.bidi(c.displayName) + '</button>')).join('')
-                    : '<div class="text-muted small p-2">' + esc(L.NoMatches || '') + '</div>';
+                drawUnpResults(items, (pharmacy ? L.UnpPharmacyNoMatches : L.NoMatches) || '');
             });
         }, 250);
     }
 
     function saveUnplanned() {
-        if (!unp.targetId || unp.reading) { return; }
+        if (!unp.targetId || unp.reading || unp.saving) { return; }
         const doctor = unp.type === 'contact';
         if (doctor && unp.choice && unp.choice.mode === 'choose' && !unp.linkId) { return; } // several institutions: one is required
-        el('vw-unp-save').disabled = true;
+        const opened = unp.opened;
+        unp.saving = true;
+        syncUnplanned();
         // WP-VW-W4-FIX-e — the doctor's link (the CRM derives the institution) and the optional products
         const target = { type: unp.type, id: unp.targetId, linkId: doctor ? unp.linkId : null };
         const products = doctor && unp.picker && perms.products ? XC.productsBody(unp.picker.chips()) : [];
         post('/planned-visits/unplanned', C.unplannedBody(target, todayYmd(), el('vw-unp-time').value || null, Date.now(), products, el('vw-unp-light').checked)).then(r => {
-            syncUnplanned();
-            if (r.ok) { hideModal('vw-unplanned-modal'); toast(L.Saved || ''); load(true); return; }
+            const mine = opened === unp.opened;
+            if (mine) { unp.saving = false; syncUnplanned(); }
+            if (r.ok) { if (mine) { hideModal('vw-unplanned-modal'); } toast(L.Saved || ''); load(true); return; }
+            if (!mine) { toast(C.errorText(r, L), 'error'); return; } // the dialog is closed or shows another visit now
             const box = el('vw-unp-error'); box.textContent = C.errorText(r, L); box.classList.remove('d-none');
         });
     }
 
     // ── WP-VW-W4-FIX-e (§NE 5) — the visit's products from the detail panel ─────────────────────────────────
     // Plan products are locked chips (never sent); the extras are the rep's (in progress: the stored ones locked, add only).
-    const xp = { visit: null, picker: null, before: [] };
+    const xp = { visit: null, picker: null, before: [], opened: 0, saving: false };
 
-    function syncExtra() { el('vw-xp-save').disabled = !xp.picker || !XC.changed(xp.before, xp.picker.chips()); }
+    function syncExtra() { el('vw-xp-save').disabled = xp.saving || !xp.picker || !XC.changed(xp.before, xp.picker.chips()); }
 
     function openExtraProducts() {
         const v = state.current;
         const mode = perms.products ? XC.editMode(v) : null;
         if (!v || !mode) { return; }
+        xp.opened++; xp.saving = false; // WP-VW-W4-FIX-n — like N-3: the answer of the save before is not this dialog's
         xp.visit = v;
         xp.before = XC.chipsOf(v.plannedContent, mode);
         const unplanned = v.source === 'unplanned';
@@ -1326,16 +1370,20 @@
 
     function saveExtraProducts() {
         const v = xp.visit;
-        if (!v || !xp.picker) { return; }
-        el('vw-xp-save').disabled = true;
+        if (!v || !xp.picker || xp.saving) { return; }
+        const opened = xp.opened;
+        xp.saving = true;
+        syncExtra();
         const id = v.plannedVisitId;
         call('PUT', '/planned-visits/' + encodeURIComponent(id) + '/extra-products', { products: XC.productsBody(xp.picker.chips()) }).then(r => {
+            const mine = opened === xp.opened;
+            if (mine) { xp.saving = false; syncExtra(); }
             if (!r.ok) {
-                syncExtra();
+                if (!mine) { toast(C.errorText(r, L), 'error'); return; } // the dialog is closed or shows another visit now
                 const box = el('vw-xp-error'); box.textContent = C.errorText(r, L); box.classList.remove('d-none');
                 return;
             }
-            hideModal('vw-xp-modal');
+            if (mine) { hideModal('vw-xp-modal'); }
             toast(L.XpSaved || L.Saved || '');
             load(true).then(() => {
                 const next = (state.data ? state.data.visits : []).find(x => x.plannedVisitId === id);
@@ -1577,10 +1625,11 @@
     }
 
     // ── apply products: the first is the promo, the others reminders (the shared rule); ADDED to each plan doctor ──
-    let productTimer = null;
+    let productTimer = null, productAsk = 0;
     function openProducts() {
         if (!planEditable()) { return; }
-        plan.picked = []; plan.results = [];
+        clearTimeout(productTimer); productAsk++;
+        plan.picked = []; plan.results = []; plan.note = '';
         el('vw-prod-search').value = '';
         renderProducts();
         showModal('vw-products-modal');
@@ -1589,8 +1638,13 @@
     function searchProducts() {
         const q = el('vw-prod-search').value.trim();
         clearTimeout(productTimer);
+        const asked = ++productAsk; // WP-VW-W4-FIX-n — only the last search draws; the rows of the text before are gone at once
+        plan.results = []; plan.note = L.UnpSearching || '';
+        renderProducts();
         productTimer = setTimeout(() => planCall('GET', '/products?search=' + encodeURIComponent(q) + '&pageSize=20').then(r => {
+            if (asked !== productAsk) { return; }
             plan.results = r.ok && r.body && Array.isArray(r.body.options) ? r.body.options : [];
+            plan.note = !r.ok ? L.XpSearchFailed || '' : plan.results.length ? '' : L.XpNoMatches || '';
             renderProducts();
             readProductContent(plan.results);
         }), 250);
@@ -1626,7 +1680,8 @@
                 + '<button type="button" class="btn btn-sm btn-icon btn-text-secondary vw-prod-remove" data-pid="' + esc(p.productId) + '" aria-label="' + esc(L.RemoveProduct || '') + '"><i class="bx bx-x"></i></button></span></li>').join('')
             : '<li class="text-muted small">' + esc(L.NoProductPicked || '') + '</li>';
         el('vw-prod-results').innerHTML = plan.results.map(p => '<button type="button" class="list-group-item list-group-item-action vw-prod-add" data-pid="' + esc(p.productId) + '"'
-            + (plan.picked.some(x => x.productId === p.productId) ? ' disabled' : '') + '>' + F.bidi(C.productLabel(p)) + journeyBadge(p.productId) + '</button>').join('');
+            + (plan.picked.some(x => x.productId === p.productId) ? ' disabled' : '') + '>' + F.bidi(C.productLabel(p)) + journeyBadge(p.productId) + '</button>').join('')
+            + (plan.note ? '<div class="small text-muted p-2" role="status">' + esc(plan.note) + '</div>' : '');
         el('vw-prod-apply').disabled = !plan.picked.length;
     }
 
@@ -1664,11 +1719,7 @@
             syncDialog(); return;
         }
         const c = e.target.closest('[data-contact],[data-pharmacy]');
-        if (c) {
-            unp.targetId = c.getAttribute('data-contact') || c.getAttribute('data-pharmacy');
-            document.querySelectorAll('#vw-unp-results [data-contact], #vw-unp-results [data-pharmacy]').forEach(b => b.classList.toggle('active', b === c));
-            if (c.getAttribute('data-contact')) { chooseDoctor(unp.targetId); } else { syncUnplanned(); } // WP-VW-W4-FIX-e
-        }
+        if (c) { pickUnpTarget(c.getAttribute('data-contact') || c.getAttribute('data-pharmacy')); }
     });
     document.addEventListener('change', e => {
         if (e.target && e.target.name === 'vw-unp-type') { setUnplannedType(e.target.value); return; } // W4-FIX-c (G-3)
@@ -1710,6 +1761,9 @@
         if (b) { e.preventDefault(); qrAction(b.getAttribute('data-qr')); }
     }));
     on('vw-e3', 'hidden.bs.modal', closeStart);
+    // WP-VW-W4-FIX-n (N-8) — closed while its save is on the way: a refusal has no dialog to stand in, so it is a toast
+    on('vw-unplanned-modal', 'hide.bs.modal', () => { unp.opened++; });
+    on('vw-xp-modal', 'hide.bs.modal', () => { xp.opened++; });
 
     // WP-VW-W2 (WEB-b) — Plan mode
     on('vw-mode-execute', 'click', () => setMode('execute'));

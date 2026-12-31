@@ -37,6 +37,8 @@ public sealed class LoginOnlyEndpointGuardTests
     private static readonly HashSet<string> ExpectedLoginOnly = new(StringComparer.Ordinal)
     {
         "AccessExplainController.ExplainMyAccess",
+        // MOD-0024-FU04 — "may this token enter?": contract version and environment name, no work data. The class gate decides.
+        "AgentWorkItemsController.Access",
         "ConsumableReferenceDataController.GetPublishedValues",
         "MyNotificationsController.GetMine",
         "MyNotificationsController.MarkAllRead",
@@ -61,6 +63,10 @@ public sealed class LoginOnlyEndpointGuardTests
         // the same posture as WorkItemsController.GetMine (CT review item).
         "WorkCalendarController.GetCalendar",
         "WorkItemsController.GetMine",
+        // MOD-0024-FU01 — the same reader and the same board as GetMine, one page of it; no subject parameter.
+        "WorkItemsController.GetMinePage",
+        // MOD-0024-FU01 — the same reader and the same board as GetMine, counted; no subject parameter.
+        "WorkItemsController.GetMineSummary",
         "WorkItemsController.GetTeamAvailability"
     };
 

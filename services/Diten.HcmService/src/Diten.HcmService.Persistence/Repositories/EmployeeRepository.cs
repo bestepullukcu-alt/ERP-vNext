@@ -51,7 +51,8 @@ public sealed class EmployeeRepository : IEmployeeRepository
         return new EmployeeRegistryPage(
             result["Items"].AsBsonArray.Select(item => ToRow(item.AsBsonDocument, criteria.UserId.ToString("D"))).ToArray(),
             Count(result["Total"]),
-            Count(result["Filtered"]));
+            Count(result["Filtered"]),
+            result["Companies"].AsBsonArray.Select(company => Id(company.AsBsonDocument, "_id")).OfType<Guid>().ToArray());
     }
 
     public async Task<IReadOnlyList<PositionHolder>> ListActiveHoldersAsync(
@@ -128,6 +129,14 @@ public sealed class EmployeeRepository : IEmployeeRepository
         }
     }
 
+    public async Task<IReadOnlyList<Employee>> ListByIdsAsync(Guid tenantId, IReadOnlyCollection<Guid> employeeIds, CancellationToken cancellationToken)
+        => employeeIds.Count == 0
+            ? []
+            : await Find(Builders<Employee>.Filter.And(
+                    OfTenant(tenantId),
+                    Builders<Employee>.Filter.In(employee => employee.Id, employeeIds)))
+                .ToListAsync(cancellationToken);
+
     public async Task<IReadOnlyList<Employee>> ListByPersonIdsAsync(Guid tenantId, IReadOnlyCollection<Guid> personIds, CancellationToken cancellationToken)
         => personIds.Count == 0
             ? []
@@ -189,6 +198,7 @@ public sealed class EmployeeRepository : IEmployeeRepository
             Guid.Parse(item["_id"].AsString),
             item["Number"].AsString,
             item["Name"].AsString,
+            Id(item, "Company"),
             Id(item, "Unit"),
             Id(item, "Position"),
             Day(item, "Start"),

@@ -193,6 +193,9 @@
   <data name="Rule.pre_order_settings_invalid" xml:space="preserve">
     <value>Vérifiez les paramètres : une valeur est hors de la plage autorisée.</value>
   </data>
+  <data name="Rule.pre_order_price_source_not_enabled" xml:space="preserve">
+    <value>La tarification selon la liste de prix du distributeur n'est pas encore activée sur le serveur. Rien n'a été enregistré.</value>
+  </data>
   <data name="Rule.pre_order_prefix_locked" xml:space="preserve">
     <value>Le préfixe de cette société a déjà numéroté une commande ; il ne peut être ni modifié ni supprimé.</value>
   </data>

@@ -57,7 +57,7 @@ const PreOrderForm = (function () {
         byId('po-currency').value = isPriced() ? cur : L().QuantityModeShort;
         const list = (o && o.price) || (S.preview && S.preview.priceList) || c.priceList;
         const tier = (o && o.price && o.price.tier) || (S.preview && S.preview.tier) || c.tier;
-        byId('po-sys-price').innerHTML = isPriced() && list ? U.Th('PriceSource', list.name || '', L()['Tier_' + String(tier || '').replace(/-/g, '_')] || tier || '', U.day(list.validFrom)) : '';
+        byId('po-sys-price').innerHTML = isPriced() && list ? U.priceListHtml(list, tier) : '';
         byId('po-lines-note').textContent = isPriced() ? L().LinesNotePriced : L().LinesNoteQuantity;
     };
 

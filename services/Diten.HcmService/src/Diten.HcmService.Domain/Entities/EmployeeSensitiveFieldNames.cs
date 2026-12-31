@@ -7,6 +7,12 @@ public static class EmployeeSensitiveFieldNames
     public const string PersonalEmail = "PersonalEmail";
     public const string MobilePhone = "MobilePhone";
 
+    /// <summary>
+    /// The date of birth the owner of a draft had entered before a record's date was put over it. It is only stored on the
+    /// draft and never written to the history, so it is not one of <see cref="All"/>.
+    /// </summary>
+    public const string EnteredDateOfBirth = "entered-dob";
+
     /// <summary>The employee record's name for the mobile phone.</summary>
     public const string Phone = "Phone";
 

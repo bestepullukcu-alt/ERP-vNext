@@ -18,6 +18,7 @@ public sealed class GatewayDirectoryClient : IDirectoryClient
     private const string UnitsPath = "/api/platform/organization-units";
     private const string PositionsPath = "/api/platform/positions";
     private const string AssignmentsPath = "/api/platform/position-assignments";
+    private const string LegalEntitiesPath = "/api/legal-entities";
 
     private readonly HttpClient _httpClient;
     private readonly IHttpContextAccessor _accessor;
@@ -78,6 +79,15 @@ public sealed class GatewayDirectoryClient : IDirectoryClient
                 Day(item, "effectiveTo")),
             cancellationToken);
 
+    /// <summary>Without a filter the answer holds every legal entity of the tenant; it is not paged.</summary>
+    public Task<DirectoryRead<LegalEntityEntry>> ReadLegalEntitiesAsync(CancellationToken cancellationToken)
+        => ReadListAsync(
+            LegalEntitiesPath,
+            "legal_entities",
+            item => new LegalEntityEntry(LegalEntityName(item) ?? string.Empty),
+            cancellationToken,
+            idName: "legalEntityId");
+
     public async Task<NamedValue> ReadLegalEntityNameAsync(Guid legalEntityId, CancellationToken cancellationToken)
     {
         var (status, data) = await GetAsync($"/api/legal-entities/{legalEntityId:D}", "legal_entity", cancellationToken);
@@ -93,10 +103,7 @@ public sealed class GatewayDirectoryClient : IDirectoryClient
 
         if (data is { ValueKind: JsonValueKind.Object } record)
         {
-            // Only the name is taken from the record.
-            var name = Text(record, "displayName");
-            name = string.IsNullOrWhiteSpace(name) ? Text(record, "legalName") : name;
-            if (!string.IsNullOrWhiteSpace(name))
+            if (LegalEntityName(record) is { } name)
             {
                 return NamedValue.Of(name);
             }
@@ -105,11 +112,16 @@ public sealed class GatewayDirectoryClient : IDirectoryClient
         return new NamedValue(NamedValue.Unavailable);
     }
 
+    /// <summary>Only the name is taken from the record.</summary>
+    private static string? LegalEntityName(JsonElement record)
+        => new[] { Text(record, "displayName"), Text(record, "legalName") }.FirstOrDefault(name => !string.IsNullOrWhiteSpace(name));
+
     private async Task<DirectoryRead<T>> ReadListAsync<T>(
         string path,
         string what,
         Func<JsonElement, T> read,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        string idName = "id")
     {
         var (status, data) = await GetAsync(path, what, cancellationToken);
         if (status == HttpStatusCode.Forbidden)
@@ -125,7 +137,7 @@ public sealed class GatewayDirectoryClient : IDirectoryClient
         var entries = new Dictionary<Guid, T>();
         foreach (var item in items.EnumerateArray())
         {
-            if (Guid.TryParse(Text(item, "id"), out var id))
+            if (Guid.TryParse(Text(item, idName), out var id))
             {
                 entries[id] = read(item);
             }

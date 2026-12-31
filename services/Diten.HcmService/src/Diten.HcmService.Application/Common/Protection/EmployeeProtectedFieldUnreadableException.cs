@@ -13,6 +13,9 @@ public sealed class EmployeeProtectedFieldUnreadableException(
     public const string Code = "HCM_PROTECTED_FIELD_UNREADABLE";
     public const string UnknownKeyVersion = "UnknownKeyVersion";
     public const string MalformedValue = "MalformedValue";
+
+    /// <summary>The digest says that there was a value, but its encrypted text is gone.</summary>
+    public const string MissingValue = "MissingValue";
     public const string AuthenticationFailed = "AuthenticationFailed";
 
     public string RecordKind { get; } = record.Kind;

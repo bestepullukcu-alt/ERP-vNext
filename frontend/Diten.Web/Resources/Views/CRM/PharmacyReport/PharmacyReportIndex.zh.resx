@@ -150,4 +150,7 @@
   <data name="Err_generic" xml:space="preserve"><value>操作未能完成。</value></data>
   <data name="LightBadge" xml:space="preserve"><value>短拜访</value></data>
   <data name="LightStockHint" xml:space="preserve"><value>可选：如添加产品，请同时选择其库存水平。</value></data>
+  <data name="Searching" xml:space="preserve"><value>正在搜索…</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>搜索未能完成。请重新输入以重试。</value></data>
+  <data name="SearchNone" xml:space="preserve"><value>无结果。</value></data>
 </root>

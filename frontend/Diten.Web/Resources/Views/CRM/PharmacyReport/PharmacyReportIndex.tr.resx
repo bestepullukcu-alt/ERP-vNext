@@ -150,4 +150,7 @@
   <data name="Err_generic" xml:space="preserve"><value>İşlem tamamlanamadı.</value></data>
   <data name="LightBadge" xml:space="preserve"><value>Kısa ziyaret</value></data>
   <data name="LightStockHint" xml:space="preserve"><value>İsteğe bağlı: ürün eklerseniz stok düzeyini de seçin.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Aranıyor…</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>Arama tamamlanamadı. Yeniden denemek için tekrar yazın.</value></data>
+  <data name="SearchNone" xml:space="preserve"><value>Sonuç yok.</value></data>
 </root>

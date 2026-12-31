@@ -652,7 +652,8 @@ public sealed class TaskWorkItemProvider : IWorkItemProvider
             // so blank only for a task parked before that rule; omitted rather than sent empty.
             Summary: string.IsNullOrWhiteSpace(task.WaitingReason)
                 ? null
-                : WorkItemLabelDto.Display(task.WaitingReason));
+                : WorkItemLabelDto.Display(task.WaitingReason),
+            UpdatedAt: LastWrittenAt(task));
     }
 
     /// <summary>
@@ -1408,8 +1409,15 @@ public sealed class TaskWorkItemProvider : IWorkItemProvider
             // and pool cases are deliberately silent.
             ViewerRelation: initiatorOnly ? WorkItemContract.ViewerRelationInitiator : null,
             ReviewMeetingPolicy: reviewMeetingPolicy,
-            Offer: ToOffer(task, actor, displayNames));
+            Offer: ToOffer(task, actor, displayNames),
+            UpdatedAt: LastWrittenAt(task));
     }
+
+    /// <summary>
+    /// MOD-0024-FU01 §4.5 — when the task RECORD was last written, or created if nobody has written it since. Comments,
+    /// watchers and links have their own records and do not move it.
+    /// </summary>
+    private static DateTimeOffset LastWrittenAt(TaskItem task) => task.UpdatedAt ?? task.CreatedAt;
 
     /// <summary>
     /// BL-509 — where an unaccepted request stands, for whoever is reading it: the sender ("waiting for an answer",

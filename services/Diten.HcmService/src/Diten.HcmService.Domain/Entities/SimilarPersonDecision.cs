@@ -4,5 +4,11 @@ namespace Diten.HcmService.Domain.Entities;
 public enum SimilarPersonDecision
 {
     SamePerson,
-    DifferentPerson
+    DifferentPerson,
+
+    /// <summary>The same person, who has a pending or an active employment. Nothing is copied and the draft is not linked.</summary>
+    SamePersonAlreadyEmployed,
+
+    /// <summary>The same person, who has another open request. Nothing is copied and the draft is not linked.</summary>
+    SamePersonOpenRequest
 }

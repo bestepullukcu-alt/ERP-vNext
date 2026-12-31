@@ -197,11 +197,11 @@ public sealed class DraftDecisionTests(HcmReplicaSetFixture mongo)
     public async Task A_hidden_date_is_refused_when_it_is_sent_also_when_nothing_locks_it()
     {
         await using var world = new RegistryWorld(mongo, "hcm_dec_hidden_sent");
-        var former = await FormerAsync(world);
-        var (id, eTag) = await OpenAsync(world);
-        var next = DraftOf(await DecideAsync(world, id, eTag, "SamePerson", former.Id, [former.Id], permissions: OwnerSeesSensitive)).GetProperty("eTag").GetString()!;
-        next = DraftOf(await DecideAsync(world, id, next, "DifferentPerson", null, await CandidatesAsync(world, id, OwnerSeesSensitive), "again", OwnerSeesSensitive))
-            .GetProperty("eTag").GetString()!;
+        var (id, next) = await OpenAsync(world, new { idempotencyKey = "fill", legalFirstName = "Yapay", legalLastName = "Aday", dateOfBirth = "1960-05-06" });
+        // A draft older than the mark: nobody knows whose date it holds, and no link locks it.
+        await world.Db.GetCollection<BsonDocument>(HcmCollections.DraftSessions)
+            .UpdateOneAsync(new BsonDocument("_id", id.ToString("D")), new BsonDocument("$unset", new BsonDocument("DateOfBirthSource", "")));
+        Assert.True((await ReadAsync(world, id)).GetProperty("dateOfBirthOnRecord").GetBoolean());
         var before = await StateAsync(world, id);
 
         foreach (var (key, value) in new[] { ("s", "1960-05-06"), ("o", "1999-01-01") })
@@ -214,11 +214,11 @@ public sealed class DraftDecisionTests(HcmReplicaSetFixture mongo)
     }
 
     [Fact]
-    public async Task A_different_person_takes_the_link_away_and_empties_a_birth_date_the_owner_never_saw()
+    public async Task A_different_person_takes_the_link_away_and_empties_a_birth_date_the_owner_never_wrote()
     {
         await using var world = new RegistryWorld(mongo, "hcm_dec_back");
         var former = await FormerAsync(world);
-        foreach (var (permissions, born) in new[] { (Owner, (string?)null), (OwnerSeesSensitive, "1960-05-06") })
+        foreach (var permissions in new[] { Owner, OwnerSeesSensitive })
         {
             var (id, eTag) = await OpenAsync(world);
             var next = DraftOf(await DecideAsync(world, id, eTag, "SamePerson", former.Id, [former.Id], permissions: permissions)).GetProperty("eTag").GetString()!;
@@ -229,7 +229,7 @@ public sealed class DraftDecisionTests(HcmReplicaSetFixture mongo)
 
             Assert.False(draft.GetProperty("nameLocked").GetBoolean());
             Assert.False(draft.GetProperty("dateOfBirthLocked").GetBoolean());
-            Assert.Equal(born, draft.GetProperty("dateOfBirth").GetString());
+            Assert.Null(draft.GetProperty("dateOfBirth").GetString());
             var stored = await StoredAsync(world, id);
             Assert.False(stored.Contains("LinkedEmployeeId") && !stored["LinkedEmployeeId"].IsBsonNull);
             Assert.False(stored.Contains("LinkedPersonId") && !stored["LinkedPersonId"].IsBsonNull);
@@ -288,7 +288,6 @@ public sealed class DraftDecisionTests(HcmReplicaSetFixture mongo)
         {
             "other-employee" => (seesSensitive ? "1971-02-03" : null, !seesSensitive),
             "same-employee" => (seesSensitive ? "1960-05-06" : null, !seesSensitive),
-            "different" => (seesSensitive ? "1960-05-06" : null, false),
             _ => ((string?)null, false)
         };
         foreach (var draft in new[] { DraftOf(decided), await ReadAsync(world, id, permissions) })
@@ -323,7 +322,7 @@ public sealed class DraftDecisionTests(HcmReplicaSetFixture mongo)
     }
 
     [Fact]
-    public async Task A_copied_date_stays_hidden_when_the_link_is_gone_and_the_permission_is_lost()
+    public async Task A_copied_date_goes_with_the_link_also_for_an_owner_who_saw_it()
     {
         await using var world = new RegistryWorld(mongo, "hcm_dec_lost");
         var former = await FormerAsync(world);
@@ -334,7 +333,9 @@ public sealed class DraftDecisionTests(HcmReplicaSetFixture mongo)
         var draft = await ReadAsync(world, id);
 
         Assert.Equal(JsonValueKind.Null, draft.GetProperty("dateOfBirth").ValueKind);
-        Assert.True(draft.GetProperty("dateOfBirthOnRecord").GetBoolean());
+        // An empty date is not a hidden one: the owner writes it again.
+        Assert.False(draft.GetProperty("dateOfBirthOnRecord").GetBoolean());
+        Assert.False((await StoredAsync(world, id))["Protected"].ToJson().Contains("\"DateOfBirth\" : \"", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -357,10 +358,10 @@ public sealed class DraftDecisionTests(HcmReplicaSetFixture mongo)
     }
 
     [Theory]
-    [InlineData("current")]
-    [InlineData("legacy")]
-    [InlineData("request")]
-    public async Task A_person_with_an_open_employment_or_request_cannot_be_chosen(string kind)
+    [InlineData("current", "SamePersonAlreadyEmployed")]
+    [InlineData("legacy", "SamePersonAlreadyEmployed")]
+    [InlineData("request", "SamePersonOpenRequest")]
+    public async Task A_person_with_an_open_employment_or_request_is_decided_on_but_not_linked(string kind, string decision)
     {
         await using var world = new RegistryWorld(mongo, "hcm_dec_taken");
         Guid chosen;
@@ -381,12 +382,25 @@ public sealed class DraftDecisionTests(HcmReplicaSetFixture mongo)
         }
 
         var (id, eTag) = await OpenAsync(world);
-        var before = await StateAsync(world, id);
 
-        var refused = await DecideAsync(world, id, eTag, "SamePerson", chosen, [chosen]);
+        var draft = DraftOf(await DecideAsync(world, id, eTag, "SamePerson", chosen, [chosen]));
 
-        Assert.Equal(HttpStatusCode.Conflict, refused.Status);
-        Assert.Equal(before, await StateAsync(world, id));
+        Assert.Equal(decision, draft.GetProperty("similarPersonDecision").GetString());
+        AssertNotTakenOver(draft, await StoredAsync(world, id), chosen);
+    }
+
+    /// <summary>The draft keeps its own values and is linked to nobody; only the id of the chosen candidate is kept.</summary>
+    private static void AssertNotTakenOver(JsonElement draft, BsonDocument stored, Guid chosen)
+    {
+        Assert.Equal("Yapay", draft.GetProperty("legalFirstName").GetString());
+        Assert.Equal("Aday", draft.GetProperty("legalLastName").GetString());
+        Assert.False(draft.GetProperty("nameLocked").GetBoolean());
+        Assert.False(draft.GetProperty("dateOfBirthLocked").GetBoolean());
+        Assert.False(draft.GetProperty("dateOfBirthOnRecord").GetBoolean());
+        Assert.True(stored.GetValue("LinkedEmployeeId", BsonNull.Value).IsBsonNull);
+        Assert.True(stored.GetValue("LinkedPersonId", BsonNull.Value).IsBsonNull);
+        Assert.Equal(chosen.ToString("D"), stored["SimilarPersonCandidateKey"].AsString);
+        Assert.False(stored.Contains("SeenCandidateKeys"));
     }
 
     [Fact]
@@ -713,7 +727,7 @@ public sealed class DraftDecisionTests(HcmReplicaSetFixture mongo)
     }
 
     [Fact]
-    public async Task A_person_of_the_directory_that_another_request_holds_cannot_be_chosen()
+    public async Task A_person_of_the_directory_that_another_request_holds_is_decided_on_but_not_linked()
     {
         await using var world = new RegistryWorld(mongo, "hcm_dec_held");
         var person = Guid.NewGuid();
@@ -723,12 +737,11 @@ public sealed class DraftDecisionTests(HcmReplicaSetFixture mongo)
         var (id, eTag) = await OpenAsync(world, new { idempotencyKey = "fill", legalFirstName = "Yapay", legalLastName = "Aday" });
         var check = await Me(world).GetAsync($"{HcmDrafts.PathOf(id)}/check");
         Assert.False(Assert.Single(check.Data.GetProperty("candidates").EnumerateArray().ToArray()).GetProperty("selectable").GetBoolean());
-        var before = await StateAsync(world, id);
 
-        var refused = await DecideAsync(world, id, eTag, "SamePerson", person, [person]);
+        var draft = DraftOf(await DecideAsync(world, id, eTag, "SamePerson", person, [person]));
 
-        Assert.Equal(HttpStatusCode.Conflict, refused.Status);
-        Assert.Equal(before, await StateAsync(world, id));
+        Assert.Equal("SamePersonOpenRequest", draft.GetProperty("similarPersonDecision").GetString());
+        AssertNotTakenOver(draft, await StoredAsync(world, id), person);
     }
 
     /// <summary>The store itself does not write over a request that is no longer a draft, whatever version is expected.</summary>

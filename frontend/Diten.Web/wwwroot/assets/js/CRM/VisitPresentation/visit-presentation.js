@@ -149,13 +149,26 @@
     // ── render ───────────────────────────────────────────────────────────────────────────────────────────────
     const current = () => state.slides[state.cur] || null;
     const visitName = () => (state.visit && (state.visit.targetDisplayName || state.visit.contactDisplayName)) || '';
-    const accountName = () => (state.visit && state.visit.accountDisplayName) || '';
+    // WP-VW-W4-FIX-n — a pharmacy visit's target IS its institution: the same name is written once
+    const accountName = () => {
+        const account = (state.visit && state.visit.accountDisplayName) || '';
+        return account.trim() === visitName().trim() ? '' : account;
+    };
+    // WP-VW-W4-FIX-n — the texts that name the doctor have a pharmacy twin (key + "Pharmacy"); the rules are the same
+    const isPharmacy = () => String((state.visit && state.visit.targetType) || '').toLowerCase() === 'pharmacy';
+    const personText = key => (isPharmacy() && L[key + 'Pharmacy']) || L[key] || '';
     const timeOf = iso => {
         if (!iso) { return ''; }
         try { return new Intl.DateTimeFormat(culture, { hour: '2-digit', minute: '2-digit' }).format(new Date(iso)); } catch (e) { return ''; }
     };
     const dateOf = ymd => {
         try { return new Intl.DateTimeFormat(culture, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(ymd + 'T00:00:00Z')); } catch (e) { return ymd; }
+    };
+    // WP-VW-W4-FIX-n — the last moment the visit can be reported: the SERVER's instant (reportDeadline), in the reader's own time
+    const deadlineOf = iso => {
+        const at = iso ? new Date(iso) : null;
+        if (!at || isNaN(at)) { return ''; }
+        try { return new Intl.DateTimeFormat(culture, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(at); } catch (e) { return ''; }
     };
     const productName = s => (s ? s.productName || s.productCode || '' : '');
 
@@ -178,6 +191,8 @@
         show('vp-split', true);
         show('vp-topbar', state.device !== 'phone');
         renderTopbar();
+        const doc = el('vp-doc');
+        if (doc && isPharmacy()) { doc.setAttribute('aria-label', personText('DoctorScreen')); } // the view cannot know the target: it names the doctor
         if (!state.short) { renderDoc(); } // WP-VW-W4-FIX-g — no slide side on a short visit
         renderRep();
         renderPin();
@@ -187,7 +202,8 @@
         const name = el('vp-visit-name');
         if (name) { name.textContent = visitName(); }
         const line = el('vp-visit-line');
-        if (line) { line.textContent = fmt(L.StartedLine || '{0} · {1}', accountName(), timeOf(state.execution && state.execution.startedAt)); }
+        const startedAt = timeOf(state.execution && state.execution.startedAt);
+        if (line) { line.textContent = accountName() ? fmt(L.StartedLine || '{0} · {1}', accountName(), startedAt) : fmt(L.StartedLineNoAccount || '{0}', startedAt); }
         const kinds = el('vp-kinds');
         if (kinds) {
             kinds.innerHTML = C.KINDS.map(k => '<button type="button" class="vp-seg-btn' + (state.kind === k ? ' active' : '')
@@ -210,7 +226,7 @@
             }).join('');
         }
         const hint = el('vp-doc-hint');
-        if (hint) { hint.textContent = state.device === 'desktop' ? (L.DoctorScreenHint || '') : ''; }
+        if (hint) { hint.textContent = state.device === 'desktop' ? (personText('DoctorScreenHint')) : ''; }
         show('vp-exit-hold', state.device === 'tablet' && !state.panelOpen && state.pin.phase === 'locked');
         const hold = el('vp-exit-hold-text');
         if (hold) { hold.textContent = L.ExitHold || ''; }
@@ -276,8 +292,8 @@
             + '<div class="d-flex justify-content-between align-items-center gap-2">'
             + (state.device === 'phone' ? '<a class="vp-icon-btn" href="' + esc(workspaceUrl) + '" aria-label="' + esc(L.BackToWorkspace || '') + '"><i class="bx bx-chevron-left vp-flip"></i></a>' : '')
             + '<div class="flex-grow-1" style="min-width:0"><div class="vp-muted small">' + esc(L.RepTitle || '') + '</div><div class="vp-rep-name">' + esc(visitName()) + '</div></div>'
-            + (tablet && state.pin.phase === 'open' ? '<button type="button" class="vp-btn-outline" data-act="relock">' + esc(L.BackToDoctor || '') + '</button>' : '')
-            + (tablet && !short && state.pin.phase === 'none' ? '<button type="button" class="vp-btn-primary" data-act="doctor-mode"><i class="bx bx-lock-alt"></i> ' + esc(L.DoctorMode || '') + '</button>' : '')
+            + (tablet && state.pin.phase === 'open' ? '<button type="button" class="vp-btn-outline" data-act="relock">' + esc(personText('BackToDoctor')) + '</button>' : '')
+            + (tablet && !short && state.pin.phase === 'none' ? '<button type="button" class="vp-btn-primary" data-act="doctor-mode"><i class="bx bx-lock-alt"></i> ' + esc(personText('DoctorMode')) + '</button>' : '')
             + '</div>'
             + (bare ? '' : '<div class="vp-strip"><span class="vp-pulse"></span><span class="vp-strip-product" id="vp-prod-timer"></span>'
                 + (extra ? '<span class="vp-extra-tag">' + esc(L.XpExtra || '') + '</span>' : '') + '<span class="vp-strip-total" id="vp-total"></span></div>')
@@ -297,7 +313,7 @@
             ? '<div class="vp-rep-top"><div class="vp-empty-rep">' + esc(L.NoSlides || '') + '</div>' + add + tabs + '</div>'
             : '<div class="vp-rep-top">'
             + '<div class="d-flex gap-2 align-items-center"><div class="vp-mini">' + (slide ? '<span class="vp-mini-kick">' + esc(product) + '</span><span class="vp-mini-title">' + esc(slide.title || '') + '</span>' : '') + '</div>'
-            + '<div class="flex-grow-1" style="min-width:0"><div class="vp-muted small">' + esc(fmt(L.DoctorSees || '{0}', state.slides.length ? (state.cur + 1) + ' / ' + state.slides.length : '')) + '</div>'
+            + '<div class="flex-grow-1" style="min-width:0"><div class="vp-muted small">' + esc(fmt(personText('DoctorSees') || '{0}', state.slides.length ? (state.cur + 1) + ' / ' + state.slides.length : '')) + '</div>'
             + '<div class="vp-mini-line">' + esc(slide ? slide.title || '' : '') + '</div></div></div>'
             + '<div class="vp-nav">'
             + '<button type="button" class="vp-btn-outline" data-act="prev"><i class="bx bx-chevron-left vp-flip"></i> ' + esc(L.PrevSlide || '') + '</button>'
@@ -328,7 +344,7 @@
         let html = '<div class="vp-warn vp-card-note"><i class="bx bx-info-circle"></i><span><strong class="d-block">' + esc(L.NoApprovedContent || '') + '</strong>'
             + esc(L[reasonKey] || '') + '</span></div>';
         if (brief.length) {
-            html += '<div class="vp-brief"><span class="vp-cap">' + esc(L.ForThisDoctor || '') + '</span>'
+            html += '<div class="vp-brief"><span class="vp-cap">' + esc(personText('ForThisDoctor')) + '</span>'
                 + brief.map(x => '<span class="vp-brief-line"><i class="bx bx-chevron-right vp-flip"></i>' + esc(x) + '</span>').join('') + '</div>';
         }
         html += '<div class="vp-block"><label class="vp-cap vp-own-cap" for="vp-own-note"><i class="bx bx-lock-alt"></i> ' + esc(fmt(L.MyNote || '{0}', product)) + '</label>'
@@ -357,7 +373,7 @@
             html += '<div class="vp-block"><span class="vp-cap">' + esc(L.TalkTrack || '') + '</span><div class="vp-talk">' + esc(notes.talkTrack) + '</div></div>';
         }
         if (brief.length) {
-            html += '<div class="vp-brief"><span class="vp-cap">' + esc(L.ForThisDoctor || '') + '</span>'
+            html += '<div class="vp-brief"><span class="vp-cap">' + esc(personText('ForThisDoctor')) + '</span>'
                 + brief.map(x => '<span class="vp-brief-line"><i class="bx bx-chevron-right vp-flip"></i>' + esc(x) + '</span>').join('') + '</div>';
         }
         if ((slide.objections || []).length) {
@@ -406,7 +422,7 @@
         const voice = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
         let html = '<div class="vp-block"><div class="d-flex justify-content-between align-items-center"><label class="vp-cap" for="vp-visit-note">' + esc(L.VisitNote || '') + '</label>'
             + (voice ? '<button type="button" class="vp-voice' + (state.listening ? ' on' : '') + '" data-act="voice"><i class="bx bx-microphone"></i>' + esc(state.listening ? L.Listening || '' : L.VoiceNote || '') + '</button>' : '')
-            + '</div><textarea class="form-control" id="vp-visit-note" rows="5" data-field="note" placeholder="' + esc(L.VisitNotePlaceholder || '') + '"' + (perms.record ? '' : ' disabled') + '>' + esc(state.note) + '</textarea></div>';
+            + '</div><textarea class="form-control" id="vp-visit-note" rows="5" data-field="note" placeholder="' + esc(personText('VisitNotePlaceholder')) + '"' + (perms.record ? '' : ' disabled') + '>' + esc(state.note) + '</textarea></div>';
         if (perms.people) {
             const joint = state.coVisitorUserIds.length > 0 || state.jointOpen;
             html += '<div class="vp-block vp-joint"><label class="vp-switch"><span>' + esc(L.JointVisit || '') + '</span><input type="checkbox" id="vp-joint" data-field="joint"' + (joint ? ' checked' : '') + '></label>'
@@ -507,6 +523,7 @@
         const showSignature = perms.record && C.signatureCard(state.device, state.policy, marks, e);
         const sample = C.signatureContext(marks) === 'sample';
         const signed = !!(e.signature && e.signature.present);
+        const until = deadlineOf(e.reportDeadline || (state.visit && state.visit.reportDeadline));
 
         let html = '<div class="vp-sum-head"><div class="vp-sum-icon"><i class="bx bx-check-circle"></i></div><div>'
             + '<div class="vp-sum-title">' + esc(L.SummaryTitle || '') + '</div>'
@@ -527,19 +544,19 @@
         }
 
         if (signed) {
-            html += '<div class="vp-card vp-signed"><i class="bx bx-check-shield"></i> ' + esc(L.Signed || '') + '</div>';
+            html += '<div class="vp-card vp-signed"><i class="bx bx-check-shield"></i> ' + esc(personText('Signed')) + '</div>';
         } else if (showSignature) {
-            html += '<div class="vp-card" id="vp-sig-card"><div class="d-flex justify-content-between align-items-center"><span class="vp-card-cap">' + esc(sample ? L.SignatureTitleSample || '' : L.SignatureTitleApproval || '') + '</span>'
+            html += '<div class="vp-card" id="vp-sig-card"><div class="d-flex justify-content-between align-items-center"><span class="vp-card-cap">' + esc(personText(sample ? 'SignatureTitleSample' : 'SignatureTitleApproval')) + '</span>'
                 + '<button type="button" class="vp-link" data-act="clear-signature">' + esc(L.ClearSignature || '') + '</button></div>'
-                + '<div class="small">' + esc(sample ? L.SignatureTextSample || '' : L.SignatureTextApproval || '') + '</div>'
+                + '<div class="small">' + esc(personText(sample ? 'SignatureTextSample' : 'SignatureTextApproval')) + '</div>'
                 + '<canvas class="vp-canvas" id="vp-sig" width="700" height="160"></canvas>'
-                + '<label class="vp-check"><input type="checkbox" id="vp-sig-confirm" data-field="sig-confirm"' + (state.signatureConfirmed ? ' checked' : '') + '> ' + esc(L.ConfirmVisit || '') + '</label>'
+                + '<label class="vp-check"><input type="checkbox" id="vp-sig-confirm" data-field="sig-confirm"' + (state.signatureConfirmed ? ' checked' : '') + '> ' + esc(personText('ConfirmVisit')) + '</label>'
                 + '<button type="button" class="vp-btn-primary" id="vp-sig-save" data-act="save-signature"' + (state.signatureDrawn && state.signatureConfirmed ? '' : ' disabled') + '>' + esc(L.SignatureSave || '') + '</button></div>';
         }
 
         html += '<div class="vp-sum-actions">'
             + '<button type="button" class="vp-btn-primary vp-big" data-act="report"><i class="bx bx-edit"></i> ' + esc(L.EnterReport || '') + '</button>'
-            + '<button type="button" class="vp-btn-outline vp-big" data-act="later"><span>' + esc(L.Later || '') + '</span><span class="vp-muted small d-block">' + esc(L.LaterHint || '') + '</span></button>'
+            + '<button type="button" class="vp-btn-outline vp-big" data-act="later"><span>' + esc(L.Later || '') + '</span><span class="vp-muted small d-block">' + esc(until ? fmt(L.LaterHintUntil || '{0}', until) : L.LaterHint || '') + '</span></button>'
             + '</div>';
 
         box.innerHTML = '<div class="vp-sum-inner">' + html + '</div>';

@@ -193,6 +193,9 @@
   <data name="Rule.pre_order_settings_invalid" xml:space="preserve">
     <value>请检查设置：某个值超出允许范围。</value>
   </data>
+  <data name="Rule.pre_order_price_source_not_enabled" xml:space="preserve">
+    <value>服务器尚未启用按经销商价目表定价。未保存任何设置。</value>
+  </data>
   <data name="Rule.pre_order_prefix_locked" xml:space="preserve">
     <value>该公司的前缀已用于订单编号，不能修改或删除。</value>
   </data>

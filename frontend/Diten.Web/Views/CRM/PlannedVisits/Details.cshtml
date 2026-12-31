@@ -32,6 +32,16 @@
         "conflict" => "bg-label-warning",
         _ => "bg-label-secondary"
     };
+    // A code the translations do not know is "Unknown", never the code itself.
+    string Word(string prefix, string? code) { var text = Localizer[prefix + code]; return text.IsResourceNotFound ? SharedLocalizer["Unknown"].Value : text.Value; }
+    // WP-VW-W4-FIX-m — the provenance cards never print a code: null for a code the translations do not know, and the
+    // reasons are plain sentences (an unknown reason becomes the general one, once).
+    string? Known(string prefix, string? code) { var text = Localizer[prefix + code]; return string.IsNullOrWhiteSpace(code) || text.IsResourceNotFound ? null : text.Value; }
+    List<string> Reasons(string prefix, IEnumerable<string>? codes) =>
+        (codes ?? []).Where(c => !string.IsNullOrWhiteSpace(c)).Select(c => Known(prefix, c) ?? Localizer[prefix + "other"].Value).Distinct().ToList();
+    string? DayName(string? weekday) => Enum.TryParse<DayOfWeek>(weekday, ignoreCase: true, out var day) && Enum.IsDefined(day)
+        ? System.Globalization.CultureInfo.CurrentUICulture.DateTimeFormat.GetDayName(day) : null;
+    var decidedBy = Diten.Web.Controllers.CRM.PlannedVisitsController.DecidedByName(Model, User);
 }
 
 @* The section/card map mirrors _Form.cshtml (WhoSection, ContentSection, ResourceSection, ContextSection,
@@ -76,7 +86,7 @@
             <section class="card p-4">
                 <h6 class="text-uppercase text-heading fw-semibold mb-4">@Localizer["WhoSection"]</h6>
                 <div class="row g-4">
-                    <div class="col-md-4"><div class="text-muted small">@Localizer["TargetType"]</div><div><span class="badge bg-label-primary">@Localizer["TargetType_" + Model.TargetType]</span></div></div>
+                    <div class="col-md-4"><div class="text-muted small">@Localizer["TargetType"]</div><div><span class="badge bg-label-primary">@Word("TargetType_", Model.TargetType)</span></div></div>
                     @* WP-VP-2 (B-8) — the target by name, linked to its contact / account card (never a GUID). *@
                     <div class="col-md-8">
                         <div class="text-muted small">@Localizer["Target"]</div>
@@ -99,8 +109,8 @@
                     <div class="col-md-4"><div class="text-muted small">@Localizer["PlannedDate"]</div><div>@Model.PlannedDate</div></div>
                     <div class="col-md-4"><div class="text-muted small">@Localizer["PlannedWindow"]</div><div>@(string.IsNullOrWhiteSpace(Model.PlannedStartTime) ? "—" : $"{Model.PlannedStartTime} – {Model.PlannedEndTime}")</div></div>
                     <div class="col-md-4"><div class="text-muted small">@Localizer["PlannedDurationMinutes"]</div><div>@(Model.PlannedDurationMinutes?.ToString() ?? "—")</div></div>
-                    <div class="col-md-6"><div class="text-muted small">@Localizer["VisitPurpose"]</div><div>@Localizer["VisitPurpose_" + Model.VisitPurpose]</div></div>
-                    <div class="col-md-6"><div class="text-muted small">@Localizer["VisitType"]</div><div>@Localizer["VisitType_" + Model.VisitType]</div></div>
+                    <div class="col-md-6"><div class="text-muted small">@Localizer["VisitPurpose"]</div><div>@Word("VisitPurpose_", Model.VisitPurpose)</div></div>
+                    <div class="col-md-6"><div class="text-muted small">@Localizer["VisitType"]</div><div>@Word("VisitType_", Model.VisitType)</div></div>
                 </div>
                 @if (!string.IsNullOrWhiteSpace(Model.Objective) || !string.IsNullOrWhiteSpace(Model.Notes))
                 {
@@ -121,10 +131,10 @@
                 @if (Model.Content is { } content && content.JourneyId is not null)
                 {
                     <div class="row g-4">
-                        <div class="col-md-6"><div class="text-muted small">@Localizer["ContentEngagementJourneyId"]</div><div>@(content.JourneyDisplayName ?? content.JourneyId?.ToString())</div></div>
-                        <div class="col-md-6"><div class="text-muted small">@Localizer["ContentEngagementJourneyStageId"]</div><div>@(content.StageDisplayName ?? content.StageId?.ToString() ?? "—")</div></div>
+                        <div class="col-md-6"><div class="text-muted small">@Localizer["ContentEngagementJourneyId"]</div><div>@(content.JourneyDisplayName ?? "—")</div></div>
+                        <div class="col-md-6"><div class="text-muted small">@Localizer["ContentEngagementJourneyStageId"]</div><div>@(content.StageDisplayName ?? "—")</div></div>
                         <div class="col-md-4"><div class="text-muted small">@Localizer["StageIndex"]</div><div>@(content.StageIndex?.ToString() ?? "—")</div></div>
-                        <div class="col-md-8"><div class="text-muted small">@Localizer["ContentSource"]</div><div><span class="badge bg-label-secondary">@Localizer["ContentSource_" + content.ContentSource]</span></div></div>
+                        <div class="col-md-8"><div class="text-muted small">@Localizer["ContentSource"]</div><div><span class="badge bg-label-secondary">@(Known("ContentSource_", content.ContentSource) ?? SharedLocalizer["Unknown"].Value)</span></div></div>
                     </div>
                 }
                 else
@@ -150,25 +160,20 @@
         <div class="col-12 col-lg-4 d-flex flex-column gap-4">
             <section class="card p-4">
                 <h6 class="text-uppercase text-heading fw-semibold mb-3">@Localizer["ResourceSection"]</h6>
-                <div class="mb-2"><div class="text-muted small">@Localizer["ResourceId"]</div><div>@Model.Resource.ResourceId</div></div>
-                <div class="mb-2"><div class="text-muted small">@Localizer["ResourceType"]</div><div>@Model.Resource.ResourceType</div></div>
-                @if (!string.IsNullOrWhiteSpace(Model.Resource.DisplayName))
-                {
-                    <div><div class="text-muted small">@Localizer["ResourceDisplayName"]</div><div>@Model.Resource.DisplayName</div></div>
-                }
+                <div class="mb-2"><div class="text-muted small">@Localizer["ResourceId"]</div><div>@(string.IsNullOrWhiteSpace(Model.Resource.DisplayName) ? Localizer["UnknownPerson"].Value : Model.Resource.DisplayName)</div></div>
             </section>
 
             <section class="card p-4">
                 <h6 class="text-uppercase text-heading fw-semibold mb-3">@Localizer["ContextSection"]</h6>
                 <div class="mb-2"><div class="text-muted small">@Localizer["BusinessUnit"]</div><div>@(string.IsNullOrWhiteSpace(Model.BusinessUnit) ? "—" : Model.BusinessUnit)</div></div>
-                <div class="mb-2"><div class="text-muted small">@Localizer["TerritoryNodeId"]</div><div>@(Model.TerritoryNodeId?.ToString() ?? "—")</div></div>
+                <div class="mb-2"><div class="text-muted small">@Localizer["TerritoryNodeId"]</div><div id="territoryName" data-territory-node-id="@Model.TerritoryNodeId">—</div></div>
             </section>
 
             <section class="card p-4">
                 <h6 class="text-uppercase text-heading fw-semibold mb-3">@Localizer["LifecycleSection"]</h6>
                 <div class="mb-2">
                     <div class="text-muted small">@SharedLocalizer["Status"]</div>
-                    <div><span class="badge @statusClass">@Localizer["Status_" + status]</span></div>
+                    <div><span class="badge @statusClass">@Word("Status_", status)</span></div>
                 </div>
                 @if (!string.IsNullOrWhiteSpace(Model.CancellationReason))
                 {
@@ -180,16 +185,20 @@
                     <div class="fw-semibold mb-2">@Localizer["Consent"]</div>
                     @if (Model.Consent is { } consent)
                     {
-                        <div class="mb-2"><span class="badge @ConsentTone(consent.EligibilityStatus)">@Localizer["Consent_" + consent.EligibilityStatus]</span></div>
-                        <div class="text-muted small">@Localizer["ConsentChannelPurpose"]</div>
-                        <div class="mb-1">@consent.Channel / @consent.Purpose</div>
+                        <div class="mb-2"><span class="badge @ConsentTone(consent.EligibilityStatus)">@(Known("Consent_", consent.EligibilityStatus) ?? SharedLocalizer["Unknown"].Value)</span></div>
+                        var asked = new[] { Known("ConsentChannel_", consent.Channel), Known("VisitPurpose_", consent.Purpose) }.Where(x => x is not null).ToList();
+                        @if (asked.Count > 0)
+                        {
+                            <div class="text-muted small">@Localizer["ConsentChannelPurpose"]</div>
+                            <div class="mb-1">@string.Join(" / ", asked)</div>
+                        }
                         @if (!consent.FilterApplied)
                         {
                             <div class="alert alert-warning py-2 small mb-1">@Localizer["ConsentFilterNotApplied"]</div>
                         }
-                        @if (consent.ReasonCodes.Any())
+                        @foreach (var reason in Reasons("ConsentReason_", consent.ReasonCodes))
                         {
-                            <div class="text-muted small">@string.Join(", ", consent.ReasonCodes)</div>
+                            <div class="text-muted small">@reason</div>
                         }
                     }
                     else
@@ -203,11 +212,11 @@
                     <div class="fw-semibold mb-2">@Localizer["Frequency"]</div>
                     @if (Model.Frequency is { } frequency)
                     {
-                        <div class="mb-1"><span class="badge @FreqTone(frequency.FrequencyStatus)">@Localizer["Frequency_" + frequency.FrequencyStatus]</span></div>
-                        @if (!string.IsNullOrWhiteSpace(frequency.SelectedPolicyName))
+                        <div class="mb-1"><span class="badge @FreqTone(frequency.FrequencyStatus)">@(Known("Frequency_", frequency.FrequencyStatus) ?? SharedLocalizer["Unknown"].Value)</span></div>
+                        @* The name of the rule is not shown: it can carry the campaign it was written for. *@
+                        @if (frequency.RequiredVisitCount is { } visits)
                         {
-                            <div>@frequency.SelectedPolicyName</div>
-                            <div class="text-muted small">@frequency.RequiredVisitCount× / @frequency.PeriodType</div>
+                            <div class="text-muted small">@string.Format(Known("FrequencyEvery_", frequency.PeriodType) ?? Localizer["FrequencyEvery_other"].Value, visits)</div>
                         }
                     }
                     else
@@ -221,10 +230,11 @@
                 {
                     <div class="card bg-lighter mt-3 p-3">
                         <div class="fw-semibold mb-2">@Localizer["SelectionSection"]</div>
-                        <div><span class="badge bg-label-secondary">@Localizer["SelectionMode_" + selection.SelectionMode]</span></div>
-                        @if (!string.IsNullOrWhiteSpace(selection.DecidedBy))
+                        <div><span class="badge bg-label-secondary">@(Known("SelectionMode_", selection.SelectionMode) ?? SharedLocalizer["Unknown"].Value)</span></div>
+                        @if (decidedBy is not null)
                         {
-                            <div class="text-muted small mt-1">@selection.DecidedBy</div>
+                            <div class="text-muted small mt-2">@Localizer["SelectionDecidedBy"]</div>
+                            <div>@decidedBy</div>
                         }
                     </div>
                 }
@@ -234,15 +244,19 @@
                 {
                     <div class="card bg-lighter mt-3 p-3">
                         <div class="fw-semibold mb-2">@Localizer["AvailabilitySection"]</div>
-                        <div class="text-muted small">@availability.Weekday</div>
+                        @if (DayName(availability.Weekday) is { } dayName)
+                        {
+                            <div class="text-muted small">@dayName</div>
+                        }
                         <div class="mb-1">@(string.IsNullOrWhiteSpace(availability.AvailableStartTime) ? "—" : $"{availability.AvailableStartTime} – {availability.AvailableEndTime}")</div>
                         @if (availability.WithinAvailableWindow == false)
                         {
                             <div class="alert alert-warning py-2 small mb-1">@Localizer["AvailabilityWarning"]</div>
                         }
-                        @if (availability.ReasonCodes.Any())
+                        @* the warning above already says "outside the available hours" *@
+                        @foreach (var reason in Reasons("AvailabilityReason_", availability.ReasonCodes.Where(c => availability.WithinAvailableWindow != false || c != "outside_preferred_window")))
                         {
-                            <div class="text-muted small">@string.Join(", ", availability.ReasonCodes)</div>
+                            <div class="text-muted small">@reason</div>
                         }
                     </div>
                 }
@@ -254,6 +268,8 @@
 @section Scripts {
     <partial name="~/Views/CRM/PlannedVisits/_IndexL10n.cshtml" />
     <script src="~/assets/js/CRM/PlannedVisits/index.l10n.js" asp-append-version="true"></script>
+    @* reads the territory name; there is no form on this page, so nothing else in it runs *@
+    <script src="~/assets/js/CRM/PlannedVisits/form.js" asp-append-version="true"></script>
     <script>
         (function () {
             'use strict';
@@ -266,10 +282,10 @@
                 try {
                     const res = await fetch(url, { method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: url.indexOf('cancel') > -1 ? JSON.stringify({ cancellationReason: window.__cancelReason, expectedVersion: Number(version) }) : undefined });
                     const body = await res.json().catch(() => ({}));
-                    if (!res.ok) throw new Error((body.errors || [L.ErrorOccurred]).join(' · '));
+                    if (!res.ok) { window.showToast?.(window.plannedVisitError(body), 'error'); return; }
                     window.showToast?.(successKey, 'success');
                     setTimeout(() => window.location.assign('/CRM/PlannedVisits'), 600);
-                } catch (e) { window.showToast?.(e.message || L.ErrorOccurred, 'error'); }
+                } catch (e) { window.showToast?.(L.ErrorOccurred, 'error'); }
             };
             root.querySelector('.js-detail-confirm')?.addEventListener('click', () =>
                 window.showConfirm?.(L.ConfirmPlannedVisitConfirm, () => post(`/CRM/PlannedVisits/api/plans/${id}/confirm?expectedVersion=${version}`, L.RecordConfirmed), { type: 'question', confirmButtonText: L.ConfirmPlannedVisit }));

@@ -193,6 +193,9 @@
   <data name="Rule.pre_order_settings_invalid" xml:space="preserve">
     <value>تحقق من الإعدادات: إحدى القيم خارج النطاق المسموح.</value>
   </data>
+  <data name="Rule.pre_order_price_source_not_enabled" xml:space="preserve">
+    <value>لم يُفعَّل بعد على الخادم التسعير وفق قائمة أسعار الموزّع. لم يُحفظ أي إعداد.</value>
+  </data>
   <data name="Rule.pre_order_prefix_locked" xml:space="preserve">
     <value>استُخدمت بادئة هذه الشركة لترقيم طلب؛ لا يمكن تغييرها أو حذفها.</value>
   </data>

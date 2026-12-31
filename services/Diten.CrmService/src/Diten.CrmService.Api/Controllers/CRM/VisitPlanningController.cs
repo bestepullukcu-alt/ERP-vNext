@@ -154,6 +154,15 @@ public sealed class VisitPlanningController : CustomBaseController
             new Application.Features.VisitPlanning.ProductContent.GetVisitPlanProductContentQuery(productIds),
             cancellationToken));
 
+    /// <summary>MOD-0155-FU10 DL-3 (K-FU10-15) — the tenant's planning periods for the rep's plan and performance pickers:
+    /// six fields, no parameter, no scope. The MOD-0165 period endpoints keep their own key; the existing
+    /// <c>/api/crm/visit-plan/{everything}</c> gateway route covers this one.</summary>
+    [HttpGet("api/crm/visit-plan/cycle-periods")]
+    [HasPermission(Perms.Read)]
+    public async Task<IActionResult> CyclePeriods(CancellationToken cancellationToken)
+        => CreateActionResultInstance(await _mediator.Send(
+            new Application.Features.VisitPlanning.CyclePeriods.GetVisitPlanCyclePeriodsQuery(), cancellationToken));
+
     [HttpGet("api/crm/visit-plan/sessions/{planningSessionId:guid}")]
     [HasPermission(Perms.Read)]
     public async Task<IActionResult> GetSession(Guid planningSessionId, CancellationToken cancellationToken)
