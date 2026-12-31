@@ -27,7 +27,7 @@ public sealed partial class CountLegacyTests(HcmReplicaSetFixture mongo)
         {
             var caller = service.Caller(Guid.NewGuid(), null, HcmDrafts.DraftPermission, HcmDrafts.WidePermission);
             var (id, etag) = await caller.OpenAsync();
-            await caller.PatchAsync(id, etag, new { idempotencyKey = "p", dateOfBirth = "1990-03-12", personalEmail = "yapay@example.test", mobilePhone = "+90 555" });
+            await caller.PatchAsync(id, etag, new { idempotencyKey = "p", dateOfBirth = "1990-03-12", personalEmail = "yapay@example.test", mobilePhone = "+90 555 000 00 00" });
         }
 
         var seeded = await LocalSeedRun.StartAsync(mongo.ConnectionString, Database, HcmTestKeys.OfThisRun, "seed", _second);

@@ -7,7 +7,7 @@ namespace Diten.HcmService.Persistence.Mapping;
 
 /// <summary>
 /// How the records are stored. Ids are text and states are their names. A field the class does not know is ignored, so older
-/// records stay readable. The clear form of the three sensitive values has no mapping: only <c>Protected</c> is written.
+/// records stay readable. The clear form of the sensitive values has no mapping: only <c>Protected</c> is written.
 /// </summary>
 internal static class HcmClassMaps
 {
@@ -34,9 +34,19 @@ internal static class HcmClassMaps
                 map.GetMemberMap(draft => draft.LinkedEmployeeId).SetIgnoreIfNull(true);
                 map.GetMemberMap(draft => draft.SimilarPersonDecision).SetIgnoreIfNull(true);
                 map.GetMemberMap(draft => draft.SeenCandidateKeys).SetIgnoreIfNull(true);
+                map.GetMemberMap(draft => draft.SimilarPersonCandidateKey).SetIgnoreIfNull(true);
+                map.GetMemberMap(draft => draft.SeenDirectoryCandidates).SetIgnoreIfNull(true);
+                map.GetMemberMap(draft => draft.DateOfBirthSource).SetIgnoreIfNull(true);
+                map.GetMemberMap(draft => draft.HasEnteredName).SetIgnoreIfDefault(true);
+                map.GetMemberMap(draft => draft.EnteredFirstName).SetIgnoreIfNull(true);
+                map.GetMemberMap(draft => draft.EnteredMiddleName).SetIgnoreIfNull(true);
+                map.GetMemberMap(draft => draft.EnteredLastName).SetIgnoreIfNull(true);
+                map.GetMemberMap(draft => draft.HasEnteredDateOfBirth).SetIgnoreIfDefault(true);
+                map.GetMemberMap(draft => draft.EnteredDateOfBirthSource).SetIgnoreIfNull(true);
                 map.UnmapMember(draft => draft.DateOfBirth);
                 map.UnmapMember(draft => draft.PersonalEmail);
                 map.UnmapMember(draft => draft.MobilePhone);
+                map.UnmapMember(draft => draft.EnteredDateOfBirth);
             });
             Map<Employee>(map =>
             {
@@ -51,15 +61,22 @@ internal static class HcmClassMaps
                 map.GetMemberMap(employee => employee.HireDate).SetIgnoreIfNull(true);
                 map.GetMemberMap(employee => employee.TerminationDate).SetIgnoreIfNull(true);
             });
+            Map<SeenDirectoryCandidate>(map => map.GetMemberMap(candidate => candidate.EmployeeNumber).SetIgnoreIfNull(true));
             // A value here that is not text must not stop the record from being read; see ProtectedTextSerializer.
-            Map<EmployeeProtectedFields>(map => Guard(map,
-                nameof(EmployeeProtectedFields.DateOfBirth),
-                nameof(EmployeeProtectedFields.PersonalEmail),
-                nameof(EmployeeProtectedFields.MobilePhone),
-                nameof(EmployeeProtectedFields.DateOfBirthDigest),
-                nameof(EmployeeProtectedFields.PersonalEmailDigest),
-                nameof(EmployeeProtectedFields.EncryptionKeyVersion),
-                nameof(EmployeeProtectedFields.DigestKeyVersion)));
+            Map<EmployeeProtectedFields>(map =>
+            {
+                // An employee never has it.
+                map.GetMemberMap(fields => fields.EnteredDateOfBirth).SetIgnoreIfNull(true);
+                Guard(map,
+                    nameof(EmployeeProtectedFields.DateOfBirth),
+                    nameof(EmployeeProtectedFields.PersonalEmail),
+                    nameof(EmployeeProtectedFields.MobilePhone),
+                    nameof(EmployeeProtectedFields.DateOfBirthDigest),
+                    nameof(EmployeeProtectedFields.PersonalEmailDigest),
+                    nameof(EmployeeProtectedFields.EncryptionKeyVersion),
+                    nameof(EmployeeProtectedFields.EnteredDateOfBirth),
+                    nameof(EmployeeProtectedFields.DigestKeyVersion));
+            });
             Map<EmploymentRecord>();
             Map<EmployeeChangeHistory>(map => Guard(map, nameof(EmployeeChangeHistory.EncryptionKeyVersion)));
             Map<EmployeeFieldChange>(map => Guard(map, nameof(EmployeeFieldChange.OldValue), nameof(EmployeeFieldChange.NewValue)));
@@ -117,6 +134,10 @@ internal static class HcmClassMaps
         else if (member.MemberType == typeof(SimilarPersonDecision?))
         {
             member.SetSerializer(new NullableSerializer<SimilarPersonDecision>(new EnumSerializer<SimilarPersonDecision>(BsonType.String)));
+        }
+        else if (member.MemberType == typeof(DraftValueSource?))
+        {
+            member.SetSerializer(new NullableSerializer<DraftValueSource>(new EnumSerializer<DraftValueSource>(BsonType.String)));
         }
         else if (member.MemberType == typeof(EmployeeProtectionKeyKind))
         {

@@ -61,6 +61,7 @@ public static class EmployeeRegistryPipeline
                                     { "Start", "$StartDate" },
                                     { "Id", "$_id" },
                                     { "Status", "$EmploymentStatus" },
+                                    { "Company", "$LegalEntityId" },
                                     { "Unit", "$OrganizationUnitId" },
                                     { "Position", "$PositionId" }
                                 }
@@ -83,6 +84,7 @@ public static class EmployeeRegistryPipeline
                 { "Request", new BsonDocument("$literal", false) },
                 { "Number", new BsonDocument("$ifNull", new BsonArray { "$Person.Number", "" }) },
                 { "Name", "$Person.Name" },
+                { "Company", "$Employment.Company" },
                 { "Unit", "$Employment.Unit" },
                 { "Position", "$Employment.Position" },
                 { "Start", "$Employment.Start" },
@@ -120,33 +122,35 @@ public static class EmployeeRegistryPipeline
             EmployeeRegistryView.StartingSoon => new BsonDocument("Status", EmployeeRegistryStatuses.PendingStart),
             _ => new BsonDocument()
         };
-        stages.Add(new BsonDocument("$match", view));
+        var viewed = new List<BsonDocument> { new("$match", view) };
 
         // A cancelled request is listed only when the state filter asks for it; a cancelled employment always is.
         if (!criteria.Statuses.Contains(EmployeeRegistryStatuses.Cancelled, StringComparer.Ordinal))
         {
-            stages.Add(new BsonDocument("$match", new BsonDocument("$nor", new BsonArray
+            viewed.Add(new BsonDocument("$match", new BsonDocument("$nor", new BsonArray
             {
                 new BsonDocument { { "Request", true }, { "Status", EmployeeRegistryStatuses.Cancelled } }
             })));
         }
 
-        var filters = Filters(criteria);
-        var items = new BsonArray(filters.Select(filter => (BsonValue)new BsonDocument("$match", filter)))
+        BsonDocument[] filtering = [.. viewed, .. Filters(criteria).Select(filter => new BsonDocument("$match", filter))];
+        var items = new BsonArray(filtering)
         {
             new BsonDocument("$sort", Sort(criteria.Order, criteria.Descending)),
             new BsonDocument("$skip", criteria.Start),
             new BsonDocument("$limit", criteria.Length)
         };
-        var filtered = new BsonArray(filters.Select(filter => (BsonValue)new BsonDocument("$match", filter)))
+        var filtered = new BsonArray(filtering)
         {
             new BsonDocument("$count", "Count")
         };
         stages.Add(new BsonDocument("$facet", new BsonDocument
         {
-            { "Total", new BsonArray { new BsonDocument("$count", "Count") } },
+            { "Total", new BsonArray(viewed) { new BsonDocument("$count", "Count") } },
             { "Filtered", filtered },
-            { "Items", items }
+            { "Items", items },
+            // The choices of the company filter: of every row the list can show, before the view and the filters.
+            { "Companies", new BsonArray { new BsonDocument("$group", new BsonDocument("_id", "$Company")) } }
         }));
 
         return [.. stages];
@@ -181,6 +185,12 @@ public static class EmployeeRegistryPipeline
                 new BsonArray(criteria.OrganizationUnitIds.Select(id => id.ToString("D"))))));
         }
 
+        if (criteria.LegalEntityIds.Count > 0)
+        {
+            filters.Add(new BsonDocument("Company", new BsonDocument("$in",
+                new BsonArray(criteria.LegalEntityIds.Select(id => id.ToString("D"))))));
+        }
+
         if (criteria.Search is { } search)
         {
             var expression = new BsonRegularExpression(SearchPattern(search), "i");
@@ -207,6 +217,7 @@ public static class EmployeeRegistryPipeline
                 { "Request", new BsonDocument("$literal", true) },
                 { "Number", new BsonDocument("$literal", "") },
                 { "Name", FullName() },
+                { "Company", "$LegalEntityId" },
                 { "Unit", "$OrganizationUnitId" },
                 { "Position", "$PositionId" },
                 { "Start", "$PlannedStartDate" },

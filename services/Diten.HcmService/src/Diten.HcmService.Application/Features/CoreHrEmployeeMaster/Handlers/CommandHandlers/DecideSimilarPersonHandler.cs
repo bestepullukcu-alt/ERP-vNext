@@ -122,22 +122,15 @@ public sealed class DecideSimilarPersonHandler(
         EmployeeDraftHandlerHelpers.Reveal(draft, protector);
         var expectedVersion = draft.Version;
         var before = Snapshot.Of(draft);
-        // A date of birth taken from a record belongs to that decision; one the owner wrote is not touched.
-        var copied = draft.DateOfBirth is not null && await responses.IsCopiedAsync(draft, cancellationToken);
-        if (request.Request.Decision == nameof(SimilarPersonDecision.SamePerson))
+        var chosen = request.Request.Decision == nameof(SimilarPersonDecision.SamePerson)
+            ? match.Candidates.First(candidate => candidate.Key == request.Request.CandidateKey)
+            : null;
+
+        // Every decision starts from what the owner entered: a date taken from a record belongs to the decision that took it.
+        DraftEnteredValues.GiveBackDateOfBirth(draft, protector);
+        if (chosen is { Selectable: true })
         {
-            var chosen = match.Candidates.First(candidate => candidate.Key == request.Request.CandidateKey);
-            if (!chosen.Selectable)
-            {
-                return EmployeeDraftHandlerHelpers.Conflict<EmployeeDraftDecisionResponse>();
-            }
-
-            // The next record starts without the date of the last one, whoever may see it.
-            if (copied)
-            {
-                Write(draft, null);
-            }
-
+            DraftEnteredValues.KeepName(draft);
             if (!await LinkAsync(draft, chosen, cancellationToken))
             {
                 return EmployeeDraftHandlerHelpers.Conflict<EmployeeDraftDecisionResponse>();
@@ -145,17 +138,20 @@ public sealed class DecideSimilarPersonHandler(
         }
         else
         {
-            // A date of birth the owner never saw does not stay when the link is taken away.
-            if (copied && !request.CanViewSensitive)
-            {
-                Write(draft, null);
-            }
-
-            draft.SimilarPersonDecision = SimilarPersonDecision.DifferentPerson;
+            DraftEnteredValues.GiveBackName(draft);
             draft.LinkedEmployeeId = null;
             draft.LinkedPersonId = null;
-            draft.SeenCandidateKeys = [.. seen];
+            draft.SimilarPersonDecision = chosen switch
+            {
+                null => SimilarPersonDecision.DifferentPerson,
+                { HasOpenEmployment: true } => SimilarPersonDecision.SamePersonAlreadyEmployed,
+                _ => SimilarPersonDecision.SamePersonOpenRequest
+            };
         }
+
+        draft.SimilarPersonCandidateKey = chosen is { Selectable: false } ? chosen.Key : null;
+        draft.SeenCandidateKeys = chosen is null ? [.. seen] : null;
+        draft.SeenDirectoryCandidates = OnlyInTheDirectory(chosen is null ? match.Candidates : [chosen]);
 
         var changes = before.ChangesTo(draft);
         draft.Touch(keyHash, userId);
@@ -164,14 +160,12 @@ public sealed class DecideSimilarPersonHandler(
             return EmployeeDraftHandlerHelpers.Conflict<EmployeeDraftDecisionResponse>();
         }
 
-        // Before the new row is written, so the reading of the older rows and the changes of this one do not mix.
-        var response = await responses.ReadAsync(draft, request.CanViewSensitive, cancellationToken, changes);
         await historyRepository.AppendAsync(
             EmployeeDraftHistory.Row(draft, HcmAuditEventNames.DraftSimilarPersonDecided, changes, userId, protector),
             cancellationToken);
         await transaction.RecordAuditAsync(draft.Id, cancellationToken);
 
-        return Done(response);
+        return Done(await responses.ReadAsync(draft, request.CanViewSensitive, cancellationToken));
     }
 
     /// <summary>
@@ -181,7 +175,6 @@ public sealed class DecideSimilarPersonHandler(
     private async Task<bool> LinkAsync(EmployeeDraftSession draft, SimilarCandidate chosen, CancellationToken cancellationToken)
     {
         draft.SimilarPersonDecision = SimilarPersonDecision.SamePerson;
-        draft.SeenCandidateKeys = null;
         if (chosen.Kind == CandidateKind.Directory)
         {
             draft.LinkedEmployeeId = null;
@@ -204,17 +197,26 @@ public sealed class DecideSimilarPersonHandler(
         draft.LegalLastName = employee.LegalLastName;
         if (values.DateOfBirth is { } born)
         {
-            Write(draft, born);
+            DraftEnteredValues.TakeDateOfBirth(draft, born, protector);
         }
 
         return true;
     }
 
-    private void Write(EmployeeDraftSession draft, DateOnly? born)
-    {
-        var values = new EmployeeSensitiveValues(born, draft.PersonalEmail, draft.MobilePhone);
-        draft.ReplaceSensitiveValues(values, protector.Seal(EmployeeProtectedRecord.Draft(draft.TenantId, draft.Id), values));
-    }
+    /// <summary>An employee and a request are read again when they are asked for; these cannot be.</summary>
+    private static List<SeenDirectoryCandidate>? OnlyInTheDirectory(IReadOnlyList<SimilarCandidate> candidates)
+        => candidates
+            .Where(candidate => candidate.Kind == CandidateKind.Directory)
+            .Select(candidate => new SeenDirectoryCandidate
+            {
+                PersonId = candidate.Key,
+                FullName = candidate.FullName,
+                EmployeeNumber = candidate.EmployeeNumber,
+                Status = candidate.Status
+            })
+            .ToList() is { Count: > 0 } kept
+            ? kept
+            : null;
 
     private static Response<EmployeeDraftDecisionResponse> Done(EmployeeDraftResponse draft)
         => Response<EmployeeDraftDecisionResponse>.Success(new EmployeeDraftDecisionResponse(draft, null));

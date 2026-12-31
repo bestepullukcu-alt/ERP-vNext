@@ -16,6 +16,7 @@ public sealed class EmployeesController : CustomBaseController
     private const string ViewPermission = "mod0251.employee.view";
     private const string SensitivePermission = "mod0251.employee.view_sensitive";
     private const string HistoryPermission = "mod0251.employee.view_status_history";
+    private const string LegalEntityPermission = "mdm.legal-entities.read";
     private readonly IMediator _mediator;
 
     public EmployeesController(IMediator mediator)
@@ -30,6 +31,7 @@ public sealed class EmployeesController : CustomBaseController
         [FromQuery] string? search,
         [FromQuery] string[]? status,
         [FromQuery] Guid[]? organizationUnitId,
+        [FromQuery] Guid[]? legalEntityId,
         [FromQuery] string? view,
         [FromQuery] int start = 0,
         [FromQuery] int length = 10,
@@ -38,7 +40,17 @@ public sealed class EmployeesController : CustomBaseController
         CancellationToken cancellationToken = default)
     {
         var response = await _mediator.Send(
-            new SearchEmployeesQuery(search, status ?? [], organizationUnitId ?? [], view, start, length, orderBy, orderDir),
+            new SearchEmployeesQuery(
+                search,
+                status ?? [],
+                organizationUnitId ?? [],
+                legalEntityId ?? [],
+                view,
+                start,
+                length,
+                orderBy,
+                orderDir,
+                PermissionClaims.Has(User, LegalEntityPermission)),
             cancellationToken);
 
         return CreateActionResultInstance(response);

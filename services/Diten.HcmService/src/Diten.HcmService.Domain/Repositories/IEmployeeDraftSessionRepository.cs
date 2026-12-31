@@ -12,6 +12,9 @@ public interface IEmployeeDraftSessionRepository
     /// <summary>Open requests other than one that are linked to one of these employees or persons.</summary>
     Task<IReadOnlyList<EmployeeDraftSession>> ListOpenLinkedAsync(Guid tenantId, Guid exceptDraftId, IReadOnlyCollection<Guid> employeeIds, IReadOnlyCollection<Guid> personIds, CancellationToken cancellationToken);
 
+    /// <summary>The requests with these ids, whatever their status.</summary>
+    Task<IReadOnlyList<EmployeeDraftSession>> ListByIdsAsync(Guid tenantId, IReadOnlyCollection<Guid> draftSessionIds, CancellationToken cancellationToken);
+
     Task AddAsync(EmployeeDraftSession draftSession, CancellationToken cancellationToken);
     Task<bool> ReplaceAsync(EmployeeDraftSession draftSession, int expectedVersion, CancellationToken cancellationToken);
 }

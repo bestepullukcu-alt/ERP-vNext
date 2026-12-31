@@ -14,6 +14,9 @@ public sealed partial class PatchEmployeeDraftValidator : AbstractValidator<Patc
     private const int NameLength = 100;
     private const int EmailLength = 256;
     private const int PhoneLength = 32;
+    private const int PhoneDigits = 7;
+    private const string NameFormMessage = "A name holds letters, spaces, full stops, hyphens and apostrophes only, and at least one letter.";
+    private const string DateRangeMessage = "A date must be between 1900 and 2100.";
 
     public PatchEmployeeDraftValidator()
     {
@@ -38,11 +41,23 @@ public sealed partial class PatchEmployeeDraftValidator : AbstractValidator<Patc
         RuleFor(x => x.Request.LegalMiddleName).Must(HasNameCharacters).WithMessage(FreeText.NameMessage);
         RuleFor(x => x.Request.LegalLastName).Must(HasNameCharacters).WithMessage(FreeText.NameMessage);
 
+        // Only what the owner writes is asked: a name that a decision copies from a record does not come through here.
+        RuleFor(x => x.Request.LegalFirstName).Must(HasNameForm).WithMessage(NameFormMessage);
+        RuleFor(x => x.Request.LegalMiddleName).Must(HasNameForm).WithMessage(NameFormMessage);
+        RuleFor(x => x.Request.LegalLastName).Must(HasNameForm).WithMessage(NameFormMessage);
+
+        RuleFor(x => x.Request.PlannedStartDate).Must(IsInRange).WithMessage(DateRangeMessage);
+        RuleFor(x => x.Request.DateOfBirth).Must(IsInRange).WithMessage(DateRangeMessage);
+        RuleFor(x => x.Request.ContractEndDate).Must(IsInRange).WithMessage(DateRangeMessage);
+        RuleFor(x => x.Request.ProbationEndDate).Must(IsInRange).WithMessage(DateRangeMessage);
+        RuleFor(x => x.Request.FirstHireDate).Must(IsInRange).WithMessage(DateRangeMessage);
+
         RuleFor(x => x.Request.WorkEmail).Must(IsEmail).WithMessage("Work email must be a valid email address of at most 256 characters.");
         RuleFor(x => x.Request.PersonalEmail).Must(IsEmail).WithMessage("Personal email must be a valid email address of at most 256 characters.");
         RuleFor(x => x.Request.MobilePhone)
-            .Must(sent => Text(sent) is not { } phone || (phone.Length <= PhoneLength && PhoneCharacters().IsMatch(phone)))
-            .WithMessage("Mobile phone must be at most 32 characters: digits, spaces and + - ( ).");
+            .Must(sent => Text(sent) is not { } phone
+                          || (phone.Length <= PhoneLength && PhoneCharacters().IsMatch(phone) && phone.Count(char.IsAsciiDigit) >= PhoneDigits))
+            .WithMessage("Mobile phone must be at most 32 characters: at least 7 digits, spaces and + - . ( ).");
 
         RuleFor(x => x.Request.WorkerType)
             .Must(sent => IsOneOf(sent, EmployeeDraftCodes.WorkerTypes))
@@ -59,6 +74,10 @@ public sealed partial class PatchEmployeeDraftValidator : AbstractValidator<Patc
 
     private static bool HasNameCharacters(PatchField<string> sent) => FreeText.IsName(sent.Value);
 
+    private static bool HasNameForm(PatchField<string> sent) => Text(sent) is not { } name || FreeText.HasNameForm(name);
+
+    private static bool IsInRange(PatchField<DateOnly?> sent) => sent.Value is not { } day || day.Year is >= 1900 and <= 2100;
+
     private static bool IsEmail(PatchField<string> sent)
         => Text(sent) is not { } email || (sent.Value!.Length <= EmailLength && EmailForm().IsMatch(email));
 
@@ -69,9 +88,10 @@ public sealed partial class PatchEmployeeDraftValidator : AbstractValidator<Patc
     private static string? Text(PatchField<string> sent)
         => sent.IsSet && !string.IsNullOrWhiteSpace(sent.Value) ? sent.Value.Trim() : null;
 
-    [GeneratedRegex(@"^[^@\s]+@[^@\s]+\z", RegexOptions.CultureInvariant)]
+    // No part between two dots is empty, on either side, and the domain has at least two parts.
+    [GeneratedRegex(@"^[^@\s.]+(\.[^@\s.]+)*@[^@\s.]+(\.[^@\s.]+)+\z", RegexOptions.CultureInvariant)]
     private static partial Regex EmailForm();
 
-    [GeneratedRegex(@"^[0-9 +\-()]+\z", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"^[0-9 +\-.()]+\z", RegexOptions.CultureInvariant)]
     private static partial Regex PhoneCharacters();
 }

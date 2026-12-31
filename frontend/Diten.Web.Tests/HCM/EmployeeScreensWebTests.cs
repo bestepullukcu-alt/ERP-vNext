@@ -29,6 +29,7 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
     private const string History = "mod0251.employee.view_status_history";
     private const string Draft = "mod0251.employee.create_draft";
     private const string CancelAny = "mod0251.employee.cancel-any-draft";
+    private const string LegalEntities = "mdm.legal-entities.read";
     private const string Id = "6f9619ff-8b86-d011-b42d-00c04fc964ff";
     private static readonly Guid Tenant = Guid.Parse("11111111-2222-3333-4444-555555555555");
 
@@ -116,6 +117,30 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
         Assert.Single(gateway.Asked);
     }
 
+    /// <summary>MOD-0251 AC-113: the two company addresses belong to the hiring form, so its key is asked for too.</summary>
+    [Theory]
+    [InlineData("/HCM/Employees/reference-api/legal-entities?query=a", "/api/legal-entities?")]
+    [InlineData("/HCM/Employees/reference-api/legal-entities/" + Id + "/lookup-validation", "/api/legal-entities/" + Id + "/lookup-validation")]
+    public async Task A_company_is_looked_up_only_with_the_forms_key_and_the_company_key(string address, string forwarded)
+    {
+        var gateway = new Gateway();
+        using var app = App(gateway);
+
+        foreach (var permissions in new[] { new[] { LegalEntities, Search, View, Wide }, new[] { Draft, Wide }, new[] { Search, Wide } })
+        {
+            Assert.Equal(HttpStatusCode.Forbidden, (await Client(app, permissions).GetAsync(address)).StatusCode);
+        }
+
+        Assert.Empty(gateway.Companies);
+        // The list and the profile do not need these addresses: they open for the reader who was refused.
+        Assert.Equal(HttpStatusCode.OK, (await Client(app, LegalEntities, Search, View, Wide).GetAsync("/HCM/Employees/api")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await Client(app, LegalEntities, Search, View, Wide).GetAsync("/HCM/Employees/api/" + Id)).StatusCode);
+        Assert.Empty(gateway.Companies);
+
+        Assert.Equal(HttpStatusCode.OK, (await Client(app, Draft, LegalEntities, Wide).GetAsync(address)).StatusCode);
+        Assert.StartsWith(forwarded, Assert.Single(gateway.Companies), StringComparison.Ordinal);
+    }
+
     [Fact]
     public async Task The_list_passes_every_filter_on_as_it_was_sent()
     {
@@ -123,10 +148,10 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
         using var app = App(gateway);
 
         await Client(app, Search, Wide).GetAsync(
-            "/HCM/Employees/api?search=A%27%26B&status=Draft&status=Active&organizationUnitId=u1&view=drafts&start=10&length=25&orderBy=status&orderDir=desc&draw=3");
+            "/HCM/Employees/api?search=A%27%26B&status=Draft&status=Active&organizationUnitId=u1&legalEntityId=c1&legalEntityId=c2&view=drafts&start=10&length=25&orderBy=status&orderDir=desc&draw=3");
 
         Assert.Equal(
-            "/api/v1/hcm/employees?search=A%27%26B&view=drafts&start=10&length=25&orderBy=status&orderDir=desc&status=Draft&status=Active&organizationUnitId=u1",
+            "/api/v1/hcm/employees?search=A%27%26B&view=drafts&start=10&length=25&orderBy=status&orderDir=desc&status=Draft&status=Active&organizationUnitId=u1&legalEntityId=c1&legalEntityId=c2",
             Assert.Single(gateway.Asked));
     }
 
@@ -283,6 +308,9 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
         public ConcurrentQueue<string> Asked { get; } = new();
 
         public ConcurrentQueue<string> Changes { get; } = new();
+
+        /// <summary>What was asked of the company addresses.</summary>
+        public ConcurrentQueue<string> Companies { get; } = new();
     }
 
     private sealed class Handler(Gateway gateway) : HttpMessageHandler
@@ -290,6 +318,12 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             var path = request.RequestUri!.PathAndQuery;
+            if (path.StartsWith("/api/legal-entities", StringComparison.Ordinal))
+            {
+                gateway.Companies.Enqueue(path);
+                return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("{\"data\":[],\"errors\":[]}", Encoding.UTF8, "application/json") };
+            }
+
             var screenRead = path.StartsWith("/api/v1/hcm/", StringComparison.Ordinal) || path == "/api/platform/organization-units";
             if (!screenRead)
             {

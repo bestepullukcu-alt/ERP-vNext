@@ -56,6 +56,26 @@ public sealed class EmployeeFieldProtectorTests
         Assert.Equal("1990-03-12", Encoding.UTF8.GetString(plain));
     }
 
+    /// <summary>The date a draft keeps besides its own: bound to its own name, without a digest, and kept when it is the only value.</summary>
+    [Fact]
+    public void The_kept_date_of_birth_is_sealed_under_its_own_name_and_has_no_digest()
+    {
+        var kept = EmployeeSensitiveValues.Empty with { EnteredDateOfBirth = new DateOnly(1991, 2, 3) };
+        var fields = _protector.Seal(_draft, kept)!;
+
+        Assert.Equal(kept, _protector.Open(_draft, fields));
+        Assert.Null(fields.DateOfBirth);
+        Assert.Null(fields.DateOfBirthDigest);
+        Assert.DoesNotContain("1991", System.Text.Json.JsonSerializer.Serialize(fields), StringComparison.Ordinal);
+
+        (fields.DateOfBirth, fields.EnteredDateOfBirth) = (fields.EnteredDateOfBirth, null);
+        AssertUnreadable(() => _protector.Open(_draft, fields));
+
+        fields = _protector.Seal(_draft, kept)!;
+        fields.EnteredDateOfBirth = "not ours";
+        Assert.Equal("entered-dob", Assert.Throws<EmployeeProtectedFieldUnreadableException>(() => _protector.Open(_draft, fields)).Field);
+    }
+
     [Fact]
     public void Same_value_is_never_stored_twice_the_same_way()
         => Assert.NotEqual(_protector.Seal(_draft, Values)!.DateOfBirth, _protector.Seal(_draft, Values)!.DateOfBirth);
@@ -103,6 +123,38 @@ public sealed class EmployeeFieldProtectorTests
         var plain = _protector.Seal(_draft, Values)!;
         plain.PersonalEmail = "yapay@example.test";
         Assert.Equal(EmployeeProtectedFieldUnreadableException.MalformedValue, AssertUnreadable(() => _protector.Open(_draft, plain)).ErrorKind);
+    }
+
+    /// <summary>A digest without its text is a lost value. It is found before any value is opened, whatever the others hold.</summary>
+    [Theory]
+    [InlineData("DateOfBirth")]
+    [InlineData("PersonalEmail")]
+    public void A_text_that_is_gone_while_its_digest_is_there_does_not_open_as_empty(string lost)
+    {
+        var fields = _protector.Seal(_draft, Values)!;
+        fields.DateOfBirth = lost == "DateOfBirth" ? null : "not ours";
+        fields.PersonalEmail = lost == "PersonalEmail" ? null : "not ours";
+        fields.MobilePhone = "not ours";
+
+        var error = AssertUnreadable(() => _protector.Open(_draft, fields));
+
+        Assert.Equal((lost, "k1", EmployeeProtectedFieldUnreadableException.MissingValue), (error.Field, error.KeyVersion, error.ErrorKind));
+    }
+
+    [Fact]
+    public void A_field_without_text_and_digest_is_empty_and_an_empty_text_is_not()
+    {
+        var fields = _protector.Seal(_draft, Values)!;
+        (fields.DateOfBirth, fields.DateOfBirthDigest, fields.PersonalEmail, fields.PersonalEmailDigest) = (null, null, null, null);
+        Assert.Equal(new EmployeeSensitiveValues(null, null, Values.MobilePhone), _protector.Open(_draft, fields));
+
+        // The phone has no digest, so nothing tells whether it was there.
+        fields.MobilePhone = null;
+        Assert.Equal(EmployeeSensitiveValues.Empty, _protector.Open(_draft, fields));
+
+        fields = _protector.Seal(_draft, Values)!;
+        fields.PersonalEmail = string.Empty;
+        Assert.Equal(EmployeeProtectedFieldUnreadableException.MalformedValue, AssertUnreadable(() => _protector.Open(_draft, fields)).ErrorKind);
     }
 
     /// <summary>The same value gives the same digest in one tenant only, and the digest key makes it, not the encryption key.</summary>

@@ -12,7 +12,25 @@ public sealed class PreOrderSettings : EntityBase
     public List<PreOrderCountryTier> PriceTierByCountry { get; set; } = new();
     public int TransmissionRetryMax { get; set; } = PreOrderSettingsDefaults.TransmissionRetryMax;
     public List<PreOrderCompanyPrefix> CompanyPrefixes { get; set; } = new();
+
+    /// <summary>MOD-0168-FU02 §4.2 — read it with <see cref="PreOrderPriceSources.Of"/>. Null = <c>own-list</c>, which is never written.</summary>
+    public string? PriceSource { get; set; }
+
     public string? UpdatedBy { get; set; }
+}
+
+/// <summary>MOD-0168-FU02 §4.2 — whose price list an order is priced from.</summary>
+public static class PreOrderPriceSources
+{
+    /// <summary>Our company's list (the default).</summary>
+    public const string OwnList = "own-list";
+
+    /// <summary>The last valid list of the depot, of the distributor that sells through it, or of the main distributor.</summary>
+    public const string SellerList = "seller-list";
+
+    public static readonly IReadOnlyList<string> All = new[] { OwnList, SellerList };
+
+    public static string Of(PreOrderSettings settings) => settings.PriceSource ?? OwnList;
 }
 
 public sealed class PreOrderCountryTier

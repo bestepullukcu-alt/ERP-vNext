@@ -5,6 +5,9 @@ public sealed record EmployeeSensitiveValues(DateOnly? DateOfBirth, string? Pers
 {
     public static readonly EmployeeSensitiveValues Empty = new(null, null, null);
 
+    /// <summary>Only on a draft: the date of birth its owner had entered before a record's date was put over it.</summary>
+    public DateOnly? EnteredDateOfBirth { get; init; }
+
     /// <summary>A record is printed field by field by default; these values must never reach a log or a message.</summary>
     public override string ToString() => nameof(EmployeeSensitiveValues);
 }

@@ -68,7 +68,10 @@ public sealed record EmployeeDraftResponse(
     bool DateOfBirthLocked = false,
     bool DateOfBirthOnRecord = false);
 
-/// <param name="Decision"><c>SamePerson</c> or <c>DifferentPerson</c>.</param>
+/// <param name="Decision">
+/// <c>SamePerson</c> or <c>DifferentPerson</c>. Whether the same person is already employed or has an open request is found by
+/// the service and is not accepted from the caller.
+/// </param>
 /// <param name="CandidateKey">The chosen candidate, for <c>SamePerson</c>.</param>
 /// <param name="SeenCandidateKeys">The candidates that were on the screen.</param>
 public sealed record EmployeeDraftDecisionRequest(

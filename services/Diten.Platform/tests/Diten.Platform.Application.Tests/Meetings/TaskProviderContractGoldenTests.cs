@@ -36,6 +36,8 @@ public sealed class TaskProviderContractGoldenTests
     // A GOLDEN fixture cannot embed DateTimeOffset.UtcNow — two different processes (the one that generated it,
     // the one comparing against it) would never agree, and the test would look "stale" forever.
     private static readonly DateTimeOffset ClosedAt = new(2026, 11, 2, 9, 0, 0, TimeSpan.Zero);
+    // MOD-0024-FU01 — projected as updatedAt, so it is pinned for the same reason.
+    private static readonly DateTimeOffset CreatedAt = new(2026, 10, 30, 9, 0, 0, TimeSpan.Zero);
 
     private static readonly string[] Relationships = ["holder", "requester", "thirdParty"];
     private static readonly string[] Lifecycles = ["open", "closed"];
@@ -116,6 +118,7 @@ public sealed class TaskProviderContractGoldenTests
             Id = TaskId,
             TenantId = TaskTestData.Tenant,
             Title = "Golden matrix task",
+            CreatedAt = CreatedAt,
             AssignmentTarget = TaskAssignmentTarget.Person,
             OrganizationUnitId = Guid.NewGuid(),
             Lifecycle = isClosed ? TaskLifecycle.Done : TaskLifecycle.Open,
