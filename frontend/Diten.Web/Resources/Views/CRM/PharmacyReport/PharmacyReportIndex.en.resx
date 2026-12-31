@@ -150,4 +150,7 @@
   <data name="Err_generic" xml:space="preserve"><value>The operation could not be completed.</value></data>
   <data name="LightBadge" xml:space="preserve"><value>Short visit</value></data>
   <data name="LightStockHint" xml:space="preserve"><value>Optional: if you add a product, choose its stock level too.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Searching…</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>The search could not be completed. Type again to retry.</value></data>
+  <data name="SearchNone" xml:space="preserve"><value>No results.</value></data>
 </root>

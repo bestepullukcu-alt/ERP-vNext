@@ -1,0 +1,20 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/agent-work-items/0f040000-0000-4000-8000-000000000099",
+    "query": {}
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "data": null,
+      "statusCode": 404,
+      "isSuccessful": false,
+      "errors": [
+        "Task not found."
+      ],
+      "reason_code": "TASK_NOT_FOUND",
+      "correlation_id": null
+    }
+  }
+}

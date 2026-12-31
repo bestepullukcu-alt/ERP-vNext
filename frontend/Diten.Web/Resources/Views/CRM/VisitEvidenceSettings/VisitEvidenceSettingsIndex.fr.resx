@@ -294,4 +294,5 @@
   <data name="HistArchived" xml:space="preserve"><value>Périmètre supprimé</value></data>
   <data name="HistScopeCreated" xml:space="preserve"><value>Périmètre créé</value></data>
   <data name="HistInherited" xml:space="preserve"><value>Hérité</value></data>
+  <data name="LookSearching" xml:space="preserve"><value>Recherche en cours…</value></data>
 </root>

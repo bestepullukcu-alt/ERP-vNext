@@ -65,7 +65,7 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // Main sync (2026-10-11): the Crm ledger shrank to 169 on main (the CT line never touched it).
         // measured 2026-11-09 (SYNC S0, merged code): main 169 − CRM-ACC-EDIT's Create / UpdateAccountCommand (audited
         // since 2026-10-21, out of the list) = 167; CRM-AUD-KN-01's 34 Knowledge commands were never in the list.
-        ["Diten.CrmService"] = new(Debt: 167, Exceptions: 0),
+        ["Diten.CrmService"] = new(Debt: 162, Exceptions: 0),
         ["Diten.DevEnablementService"] = new(Debt: 8, Exceptions: 0),
         ["Diten.EnterpriseStrategyService"] = new(Debt: 36, Exceptions: 0, Indirect: 20),
         ["Diten.HcmService"] = new(Debt: 0, Exceptions: 0),

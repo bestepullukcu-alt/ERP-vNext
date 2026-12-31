@@ -79,7 +79,6 @@ Bu liste **yalnız küçülür**. Satır eklemek yasaktır; denetlenen ya da sil
 - ArchiveContentEngagementJourneyStageCommand
 - ArchiveCycleCapacityCommand
 - ArchiveEligibilityPolicyCommand
-- ArchiveKnowledgeContentCommand
 - ArchiveKnowledgeContentConceptLinkCommand
 - ArchiveKnowledgePathCommand
 - ArchiveKnowledgePathStepCommand
@@ -117,11 +116,9 @@ Bu liste **yalnız küçülür**. Satır eklemek yasaktır; denetlenen ya da sil
 - CreateContactCommand
 - CreateContentEngagementJourneyCommand
 - CreateContentEngagementJourneyVersionCommand
-- CreateContentVariantCommand
 - CreateCycleCapacityCommand
 - CreateCyclePeriodCommand
 - CreateEligibilityPolicyCommand
-- CreateKnowledgeContentCommand
 - CreateKnowledgeContentConceptLinkCommand
 - CreateKnowledgePathCommand
 - CreateKnowledgePathVersionCommand
@@ -157,7 +154,6 @@ Bu liste **yalnız küçülür**. Satır eklemek yasaktır; denetlenen ya da sil
 - LinkClaimEvidenceCommand
 - LinkContactToAccountCommand
 - LinkParentAccountCommand
-- MarkTranslationAssessedCommand
 - PreviewTerritoryAssignmentsCommand
 - PublishContentEngagementJourneyCommand
 - PublishKnowledgePathCommand
@@ -200,7 +196,6 @@ Bu liste **yalnız küçülür**. Satır eklemek yasaktır; denetlenen ya da sil
 - UpdateCycleCapacityCommand
 - UpdateCyclePeriodCommand
 - UpdateEligibilityPolicyCommand
-- UpdateKnowledgeContentCommand
 - UpdateKnowledgePathCommand
 - UpdateKnowledgePathStepCommand
 - UpdatePlannedVisitCommand

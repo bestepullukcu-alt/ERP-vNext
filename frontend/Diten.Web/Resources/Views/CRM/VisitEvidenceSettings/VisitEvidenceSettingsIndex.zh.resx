@@ -294,4 +294,5 @@
   <data name="HistArchived" xml:space="preserve"><value>范围已移除</value></data>
   <data name="HistScopeCreated" xml:space="preserve"><value>范围已创建</value></data>
   <data name="HistInherited" xml:space="preserve"><value>继承</value></data>
+  <data name="LookSearching" xml:space="preserve"><value>正在搜索…</value></data>
 </root>

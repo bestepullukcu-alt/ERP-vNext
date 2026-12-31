@@ -199,6 +199,44 @@ public sealed class GetMyWorkItemsHandlerTests
             () => handler.Handle(Query(), cancelled.Token));
     }
 
+    /// <summary>
+    /// MOD-0024-FU01 AC-2 — every item leaves with its tab, and with a segment only in <c>islerim</c>, whichever source
+    /// it came from; the order of the whole list is still the due date and nothing else.
+    /// </summary>
+    [Fact]
+    public async Task Every_item_from_every_source_carries_its_tab_and_only_islerim_items_a_segment()
+    {
+        var due = new DateTimeOffset(2026, 11, 20, 9, 0, 0, TimeSpan.Zero);
+        var handler = HandlerOver(
+            new StubProvider(WorkItemContract.ProviderCodeWorkflow, ProjectionFor("approval") with { DueAt = due.AddDays(2) }),
+            new StubProvider(WorkItemContract.ProviderCodeTasks,
+                WorkItemSamples.Item("task", WorkItemContract.ProviderCodeTasks, due),
+                WorkItemSamples.Item("undated", WorkItemContract.ProviderCodeTasks) with { TaskLifecycle = "Planned" }),
+            new StubProvider(WorkItemContract.ProviderCodeMeetings,
+                ProjectionFor("invite") with { WorkIntent = WorkItemContract.IntentMeetingInvite, DueAt = due.AddDays(1) }));
+
+        var response = await handler.Handle(Query(), CancellationToken.None);
+
+        Assert.Equal(
+            [("task", "islerim", "aktif"), ("invite", "inbox", null), ("approval", "inbox", null), ("undated", "islerim", "planli")],
+            response.Data!.Items.Select(i => (i.Id, i.Tab, i.Segment)));
+    }
+
+    /// <summary>A provider that answers with a tab or a segment of its own does not get to place its work.</summary>
+    [Fact]
+    public async Task A_tab_or_segment_a_provider_sent_is_replaced_by_the_servers()
+    {
+        var handler = HandlerOver(new StubProvider("alpha",
+            WorkItemSamples.Item("owned") with { Tab = "history", Segment = "bekleyen" },
+            ProjectionFor("approval") with { Tab = "islerim", Segment = "aktif" }));
+
+        var response = await handler.Handle(Query(), CancellationToken.None);
+
+        Assert.Equal(
+            [("owned", "islerim", "aktif"), ("approval", "inbox", null)],
+            response.Data!.Items.Select(i => (i.Id, i.Tab, i.Segment)));
+    }
+
     // --- helpers ---------------------------------------------------------------------------------------
 
     private static GetMyWorkItemsQuery Query()

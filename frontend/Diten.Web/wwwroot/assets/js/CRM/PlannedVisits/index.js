@@ -27,7 +27,7 @@
     let contract = null;
     let addNewBound = false;
     let allRows = [];
-    const emptyFilters = () => ({ planStatus: [], targetType: '', visitPurpose: '', resourceId: '', plannedDateFrom: '', plannedDateTo: '', includeArchived: false });
+    const emptyFilters = () => ({ planStatus: [], targetType: '', visitPurpose: '', resourceName: '', plannedDateFrom: '', plannedDateTo: '', includeArchived: false });
     let appliedFilters = emptyFilters();
 
     // Same-origin proxy profile: the browser sends no bearer token (the MVC proxy attaches it server-side). This helper
@@ -38,17 +38,24 @@
     const norm = v => (typeof v === 'string' ? v.trim() : (v == null ? '' : String(v)));
     const normArr = v => Array.isArray(v) ? Array.from(new Set(v.map(x => norm(x)).filter(Boolean))) : (norm(v) ? [norm(v)] : []);
 
-    const statusLabel = v => ({ draft: L.StatusDraft, planned: L.StatusPlanned, confirmed: L.StatusConfirmed, cancelled: L.StatusCancelled, archived: L.StatusArchived }[v] || v);
+    // Words come from the resx; a code without a translation is "unknown", never the code itself.
+    const word = (words, v) => (v && Object.prototype.hasOwnProperty.call(words || {}, v) && words[v]) || (v ? L.Unknown : '');
+    const statusLabel = v => word(L.Statuses, v);
+    const targetTypeLabel = v => word(L.TargetTypes, v);
+    const purposeLabel = v => word(L.VisitPurposes, v);
+    // A campaign is no purpose to choose (a representative never sees one); an older visit that has it is shown and filtered as "Other".
+    const purposeShown = v => (v === 'campaign' ? 'other' : v);
+    const repName = row => row.resourceDisplayName || L.UnknownPerson;
+    const fold = v => norm(v).toLocaleLowerCase(document.documentElement.lang || undefined); // "I" is "ı" in Turkish
     const statusTone = v => ({ confirmed: 'success', planned: 'info', cancelled: 'secondary', archived: 'dark' }[v] || 'primary');
-    const targetTypeLabel = v => ({ account: L.TargetTypeAccount, contact: L.TargetTypeContact, 'account-contact-link': L.TargetTypeAccountContactLink, pharmacy: L.TargetTypePharmacy }[v] || v);
-    const consentLabel = v => ({ allowed: L.ConsentAllowed, blocked: L.ConsentBlocked, unknown: L.ConsentUnknown, not_applicable: L.ConsentNotApplicable }[v] || v || '—');
+    const consentLabel = v => word({ allowed: L.ConsentAllowed, blocked: L.ConsentBlocked, unknown: L.ConsentUnknown, not_applicable: L.ConsentNotApplicable }, v) || '—';
     const consentTone = v => ({ allowed: 'success', blocked: 'danger', unknown: 'warning' }[v] || 'secondary');
-    const freqLabel = v => ({ resolved: L.FreqResolved, unknown: L.FreqUnknown, conflict: L.FreqConflict, not_applicable: L.FreqNotApplicable }[v] || v || '—');
+    const freqLabel = v => word({ resolved: L.FreqResolved, unknown: L.FreqUnknown, conflict: L.FreqConflict, not_applicable: L.FreqNotApplicable }, v) || '—';
     const freqTone = v => ({ resolved: 'success', conflict: 'warning' }[v] || 'secondary');
 
     const envelope = async response => {
         const body = await response.json().catch(() => ({}));
-        if (!response.ok) throw Object.assign(new Error((body.errors || [L.ErrorOccurred]).join(' · ')), { status: response.status });
+        if (!response.ok) throw Object.assign(new Error('refused'), { said: window.plannedVisitError(body), status: response.status });
         return body.data;
     };
 
@@ -59,20 +66,55 @@
         el.innerHTML = head + (options || []).map(o => `<option value="${esc(o.value)}">${esc(o.text)}</option>`).join('');
     };
 
+    // The shared filter style hides select2's own text of a multiple select and shows this summary (its placeholder + the
+    // number of chosen values) in its place; the status filter had none, so nothing was written in it.
+    const syncMultiSelectSummary = $select => {
+        const $container = $select.next('.select2-container');
+        const $rendered = $container.find('.select2-selection__rendered');
+        const $selection = $container.find('.select2-selection--multiple');
+        if (!$container.length || !$rendered.length || !$selection.length) return;
+        let $summary = $selection.find('.dt-inline-filter-multi__summary');
+        let $actions = $selection.find('.dt-inline-filter-multi__actions');
+        let $count = $selection.find('.dt-inline-filter-multi__count');
+        let $arrow = $selection.find('.select2-selection__arrow');
+        if (!$summary.length) { $summary = window.jQuery('<span class="dt-inline-filter-multi__summary"></span>'); $selection.prepend($summary); }
+        if (!$actions.length) { $actions = window.jQuery('<span class="dt-inline-filter-multi__actions"></span>'); $selection.append($actions); }
+        if (!$count.length) { $count = window.jQuery('<span class="dt-inline-filter-multi__count badge rounded-pill bg-label-primary d-none"></span>'); $actions.append($count); }
+        if (!$arrow.length) { $arrow = window.jQuery('<span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span>'); $selection.append($arrow); }
+        const placeholder = norm($select.data('placeholder')) || '';
+        const selectedValues = normArr($select.val());
+        const selectedTexts = ($select.select2('data') || []).map(i => norm(i.text)).filter(Boolean);
+        $summary.text(placeholder);
+        $rendered.attr('title', selectedTexts.join(', ') || placeholder);
+        $container.toggleClass('dt-inline-filter-multi--has-value', selectedValues.length > 0);
+        $count.toggleClass('d-none', selectedValues.length === 0).text(String(selectedValues.length));
+        $actions.find('.dt-multi-clear-btn').remove();
+        if (selectedValues.length > 0) {
+            const $clear = window.jQuery('<span class="dt-multi-clear-btn" role="button" title="' + (L.Reset || '') + '">&times;</span>');
+            $clear.on('mousedown', e => { e.preventDefault(); e.stopPropagation(); $select.val(null).trigger('change'); });
+            $actions.append($clear);
+        }
+    };
     const initSelect2 = () => {
         if (!window.jQuery || !window.jQuery.fn.select2) return;
         const $body = window.jQuery(document.body);
         window.jQuery('#inlineFilterHost .select2').each(function () {
             const $s = window.jQuery(this);
             if ($s.hasClass('select2-hidden-accessible')) $s.select2('destroy');
-            $s.select2({ dropdownParent: $body, dropdownCssClass: 'dt-inline-filter-dropdown', selectionCssClass: 'form-select form-select-sm', placeholder: $s.data('placeholder') || '', minimumResultsForSearch: Infinity, width: 'element', allowClear: !$s.prop('multiple'), closeOnSelect: !$s.prop('multiple') });
+            if ($s.prop('multiple')) {
+                $s.select2({ dropdownParent: $body, dropdownCssClass: 'dt-inline-filter-dropdown', containerCssClass: 'dt-inline-filter-multi', selectionCssClass: 'form-select form-select-sm', placeholder: $s.data('placeholder') || '', minimumResultsForSearch: Infinity, width: 'element', closeOnSelect: false });
+                $s.off('change.select2-summary').on('change.select2-summary', () => syncMultiSelectSummary($s));
+                window.requestAnimationFrame(() => syncMultiSelectSummary($s));
+            } else {
+                $s.select2({ dropdownParent: $body, dropdownCssClass: 'dt-inline-filter-dropdown', selectionCssClass: 'form-select form-select-sm', placeholder: $s.data('placeholder') || '', minimumResultsForSearch: Infinity, width: 'element', allowClear: true });
+            }
         });
     };
 
     const loadFilterOptions = () => {
         fillSelect('filterPlanStatus', (contract?.vocabularies?.statuses || []).map(v => ({ value: v, text: statusLabel(v) })), false);
         fillSelect('filterTargetType', (contract?.vocabularies?.targetTypes || []).map(v => ({ value: v, text: targetTypeLabel(v) })), true);
-        fillSelect('filterVisitPurpose', (contract?.vocabularies?.purposes || []).map(v => ({ value: v, text: v })), true);
+        fillSelect('filterVisitPurpose', (contract?.vocabularies?.purposes || []).filter(v => purposeShown(v) === v).map(v => ({ value: v, text: purposeLabel(v) })), true);
         initSelect2();
     };
 
@@ -87,6 +129,8 @@
         if (el) window.bootstrap?.Collapse.getOrCreateInstance(el, { toggle: false }).toggle();
     };
 
+    // Choosing the status "Archived" asks for the archived visits too: without them that filter could only be empty.
+    const wantsArchived = () => appliedFilters.includeArchived || normArr(appliedFilters.planStatus).includes('archived');
     const matchesMulti = (sel, val) => { const n = normArr(sel); return !n.length || n.includes(norm(val)); };
     const matchesSingle = (sel, val) => { const n = norm(sel); return !n || norm(val) === n; };
     const registerTableFilter = () => {
@@ -96,20 +140,19 @@
             if (settings.nTable !== tableEl) return true;
             const r = row || dt?.row(dataIndex)?.data?.();
             if (!r) return true;
-            if (!appliedFilters.includeArchived && r.planStatus === 'archived') return false;
-            const rid = norm(appliedFilters.resourceId);
-            if (rid && norm(r.resourceId).toLowerCase().indexOf(rid.toLowerCase()) === -1) return false;
+            if (!wantsArchived() && r.planStatus === 'archived') return false;
+            if (!fold(repName(r)).includes(fold(appliedFilters.resourceName))) return false;
             if (appliedFilters.plannedDateFrom && r.plannedDate < appliedFilters.plannedDateFrom) return false;
             if (appliedFilters.plannedDateTo && r.plannedDate > appliedFilters.plannedDateTo) return false;
             return matchesMulti(appliedFilters.planStatus, r.planStatus)
                 && matchesSingle(appliedFilters.targetType, r.targetType)
-                && matchesSingle(appliedFilters.visitPurpose, r.visitPurpose);
+                && matchesSingle(appliedFilters.visitPurpose, purposeShown(r.visitPurpose));
         });
     };
     const getAppliedFilterCount = () => {
         let n = 0;
         if (normArr(appliedFilters.planStatus).length) n++;
-        ['targetType', 'visitPurpose', 'resourceId', 'plannedDateFrom', 'plannedDateTo'].forEach(k => { if (norm(appliedFilters[k])) n++; });
+        ['targetType', 'visitPurpose', 'resourceName', 'plannedDateFrom', 'plannedDateTo'].forEach(k => { if (norm(appliedFilters[k])) n++; });
         if (appliedFilters.includeArchived) n++;
         return n;
     };
@@ -118,7 +161,7 @@
         planStatus: window.jQuery('#filterPlanStatus').val() || [],
         targetType: document.getElementById('filterTargetType')?.value || '',
         visitPurpose: document.getElementById('filterVisitPurpose')?.value || '',
-        resourceId: document.getElementById('filterResourceId')?.value || '',
+        resourceName: document.getElementById('filterResourceName')?.value || '',
         plannedDateFrom: document.getElementById('filterPlannedDateFrom')?.value || '',
         plannedDateTo: document.getElementById('filterPlannedDateTo')?.value || '',
         includeArchived: !!document.getElementById('filterIncludeArchived')?.checked
@@ -155,7 +198,7 @@
         order: [[3, 'desc']],
         columns: [
             { data: null, defaultContent: '' }, { data: 'visitCode' }, { data: 'targetType' },
-            { data: 'plannedDate' }, { data: 'resourceId' }, { data: 'visitPurpose' },
+            { data: 'plannedDate' }, { data: 'resourceDisplayName' }, { data: 'visitPurpose' },
             { data: 'planStatus' }, { data: 'consentStatus' }, { data: 'frequencyStatus' }, { data: null }
         ],
         columnDefs: [
@@ -163,7 +206,8 @@
             { targets: 1, render: v => `<span class="fw-medium text-heading">${esc(v)}</span>` },
             // WP-VP-2 (B-8) — sorted / searched by the NAME (and the institution), not the id.
             { targets: 2, render: (v, t, row) => t === 'display' ? targetCell(row) : [targetName(row), row.accountDisplayName || ''].join(' ').trim() },
-            { targets: 5, render: v => esc(v) },
+            { targets: 4, render: (v, t, row) => t === 'display' ? esc(repName(row)) : repName(row) },
+            { targets: 5, render: (v, t) => t === 'display' ? esc(purposeLabel(v)) : purposeLabel(v) },
             { targets: 6, render: v => badge(statusLabel(v), statusTone(v)) },
             { targets: 7, render: v => badge(consentLabel(v), consentTone(v)) },
             { targets: 8, render: v => badge(freqLabel(v), freqTone(v)) },
@@ -186,7 +230,7 @@
         try { api.rows().invalidate().draw(false); } catch (e) { /* not ready */ }
         document.getElementById('btnFilterApply')?.addEventListener('click', async () => {
             appliedFilters = readControls();
-            if (appliedFilters.includeArchived) { allRows = await fetchRows(true); dt.clear(); dt.rows.add(allRows); }
+            if (wantsArchived()) { allRows = await fetchRows(true); dt.clear(); dt.rows.add(allRows); }
             api.draw();
             window.DtDefaults?.updateVisualState?.(api, getAppliedFilterCount());
             const el = document.getElementById(filterCollapseId);
@@ -195,7 +239,7 @@
         document.getElementById('btnFilterReset')?.addEventListener('click', async e => {
             e.preventDefault();
             appliedFilters = emptyFilters();
-            document.getElementById('filterResourceId').value = '';
+            document.getElementById('filterResourceName').value = '';
             document.getElementById('filterPlannedDateFrom').value = '';
             document.getElementById('filterPlannedDateTo').value = '';
             document.getElementById('filterIncludeArchived').checked = false;
@@ -211,10 +255,10 @@
     const loadContract = async () => {
         try {
             contract = await envelope(await fetch(`${endpoint}/contract`, { credentials: 'same-origin', headers: getAuthHeaders() }));
-            if (!contract?.isReady || !contract?.features?.supportsPlannedVisit) throw new Error(L.ContractUnavailable);
+            if (!contract?.isReady || !contract?.features?.supportsPlannedVisit) throw Object.assign(new Error('not ready'), { said: L.ContractUnavailable });
             return true;
         } catch (error) {
-            window.showToast?.(error.message || L.ContractUnavailable, 'error');
+            window.showToast?.(error.said || L.ContractUnavailable, 'error');
             return false;
         }
     };
@@ -225,7 +269,7 @@
     };
 
     const reloadAndToast = async messageKey => {
-        allRows = await fetchRows(appliedFilters.includeArchived);
+        allRows = await fetchRows(wantsArchived());
         if (dt) { dt.clear(); dt.rows.add(allRows).draw(false); }
         window.showToast?.(messageKey, 'success');
     };
@@ -234,7 +278,7 @@
         try {
             await envelope(await fetch(url, { method: 'POST', credentials: 'same-origin', headers: getAuthHeaders(), body: body ? JSON.stringify(body) : undefined }));
             await reloadAndToast(successKey);
-        } catch (error) { window.showToast?.(error.message || L.ErrorOccurred, 'error'); }
+        } catch (error) { window.showToast?.(error.said || L.ErrorOccurred, 'error'); }
     };
 
     const init = async () => {
@@ -246,7 +290,7 @@
             dt = new DataTable(tableEl, window.DtDefaults?.create ? window.DtDefaults.create(buildConfig()) : buildConfig());
             dt.on('column-visibility.dt search.dt order.dt', () => window.DtDefaults?.updateVisualState?.(dt, getAppliedFilterCount()));
         } catch (error) {
-            window.showToast?.(error.message || L.ErrorOccurred, 'error');
+            window.showToast?.(error.said || L.ErrorOccurred, 'error');
         } finally {
             document.getElementById('skeleton-loader')?.classList.add('d-none');
         }

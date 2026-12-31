@@ -41,6 +41,8 @@ public static class PreOrderErrors
     public const string CancelForbidden = "pre_order_cancel_forbidden";
     public const string SettingsInvalid = "pre_order_settings_invalid";
     public const string PrefixLocked = "pre_order_prefix_locked";
+    /// <summary>MOD-0168-FU02 §4.2 — the distributor's price list cannot be chosen yet (<see cref="IPreOrderPriceSourceSettings"/>).</summary>
+    public const string PriceSourceNotEnabled = "pre_order_price_source_not_enabled";
     public const string WorkflowUnavailable = "pre_order_workflow_unavailable";
     public const string WorkflowTemplateMissing = "pre_order_workflow_template_missing";
     public const string StoreUnavailable = "pre_order_store_unavailable";

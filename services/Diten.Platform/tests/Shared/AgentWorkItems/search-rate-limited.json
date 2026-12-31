@@ -1,0 +1,20 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/agent-work-items",
+    "query": {}
+  },
+  "response": {
+    "status": 429,
+    "body": {
+      "data": {},
+      "statusCode": 429,
+      "isSuccessful": false,
+      "errors": [
+        "Too many requests; wait a moment and try again."
+      ],
+      "reason_code": "RATE_LIMITED",
+      "correlation_id": null
+    }
+  }
+}

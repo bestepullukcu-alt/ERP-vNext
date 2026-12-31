@@ -193,6 +193,9 @@
   <data name="Rule.pre_order_settings_invalid" xml:space="preserve">
     <value>Проверьте настройки: значение вне допустимого диапазона.</value>
   </data>
+  <data name="Rule.pre_order_price_source_not_enabled" xml:space="preserve">
+    <value>Расчёт цен по прайс-листу дистрибьютора на сервере ещё не включён. Ничего не сохранено.</value>
+  </data>
   <data name="Rule.pre_order_prefix_locked" xml:space="preserve">
     <value>Префикс этой компании уже использован в номере заказа; его нельзя изменить или удалить.</value>
   </data>

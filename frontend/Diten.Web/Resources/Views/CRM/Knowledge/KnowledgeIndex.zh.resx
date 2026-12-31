@@ -221,4 +221,20 @@
   <data name="ContentConcurrencyConflict" xml:space="preserve"><value>您编辑期间此内容已被他人修改。请重新加载页面并重新应用您的更改。</value></data>
   <data name="ProductPickerUnavailable" xml:space="preserve"><value>产品列表暂不可用。</value></data>
   <data name="ProductSearchPlaceholder" xml:space="preserve"><value>输入产品名称或代码…</value></data>
+  <data name="HcpFacing" xml:space="preserve"><value>可向医生展示</value></data>
+  <data name="HcpFacingHint" xml:space="preserve"><value>自动：仅当已发布且经 MLR 批准的路径完全涵盖此文件和地址时才展示。“是”或“否”由您决定，并优先生效。</value></data>
+  <data name="HcpFacingAuto" xml:space="preserve"><value>自动（依据 MLR 批准）</value></data>
+  <data name="HcpFacingYes" xml:space="preserve"><value>是</value></data>
+  <data name="HcpFacingNo" xml:space="preserve"><value>否</value></data>
+  <data name="HcpFacingSourceManual" xml:space="preserve"><value>手动</value></data>
+  <data name="HcpFacingSourceMlr" xml:space="preserve"><value>MLR 批准</value></data>
+  <data name="HcpFacingSourceNone" xml:space="preserve"><value>—</value></data>
+  <data name="HcpFacingReconfirm" xml:space="preserve"><value>文档、地址或文件版本已更改，因此已清除“是”。请检查新材料并重新选择。</value></data>
+  <data name="PinnedFileVersion" xml:space="preserve"><value>固定版本</value></data>
+  <data name="NewerDocumentVersionAvailable" xml:space="preserve"><value>该文档有更新的版本 (v{0})</value></data>
+  <data name="RepinFileVersion" xml:space="preserve"><value>保存时使用文档的当前版本</value></data>
+  <data name="FileVersionNotPinned" xml:space="preserve"><value>版本未固定 — 请保存内容</value></data>
+  <data name="FileDocumentNotFound" xml:space="preserve"><value>找不到该文档，或您无权查看。内容未保存。</value></data>
+  <data name="FileDownloadNotPermitted" xml:space="preserve"><value>您无权下载此文档，因此无法关联。内容未保存。</value></data>
+  <data name="FileDependencyUnavailable" xml:space="preserve"><value>目前无法连接文档系统。内容未保存，请重试。</value></data>
 </root>

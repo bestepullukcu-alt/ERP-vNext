@@ -82,7 +82,8 @@
       "kind": "display",
       "text": "Lot 42 sertifikas\u0131 ne zaman gelir?",
       "locale": "und"
-    }
+    },
+    "updatedAt": "2026-09-20T08:00:00+00:00"
   },
   "asked_read": {
     "fixtureKind": "workItem",
@@ -164,7 +165,8 @@
       "kind": "display",
       "text": "Lot 42 sertifikas\u0131 ne zaman gelir?",
       "locale": "und"
-    }
+    },
+    "updatedAt": "2026-09-20T08:00:00+00:00"
   },
   "holder_answered": {
     "fixtureKind": "workItem",
@@ -412,6 +414,7 @@
         "text": "Cuma g\u00FCn\u00FC tedarik\u00E7iden.",
         "locale": "und"
       }
-    }
+    },
+    "updatedAt": "2026-09-20T08:00:00+00:00"
   }
 }

@@ -63,6 +63,16 @@ internal static class KnowledgeContentWrite
         return referenceError is null ? (null, 0) : (referenceError, isConflict ? 409 : 400);
     }
 
+    /// <summary>The write path's one "did this text change" measure: trimmed, blank = absent, ordinal.</summary>
+    public static bool SameText(string? a, string? b)
+        => string.Equals(KnowledgeValidation.Trim(a), KnowledgeValidation.Trim(b), StringComparison.Ordinal);
+
+    public static Response<T> InvalidHcpFacing<T>() => Response<T>.Fail(new[]
+    {
+        KnowledgeReasonCodes.HcpFacingInvalid,
+        $"HcpFacingSetting must be one of: {string.Join(", ", KnowledgeHcpFacingSettings.All)}."
+    }, 400);
+
     /// <summary>Subject (required) and Topic (optional) must exist, be non-archived and — for Topic — belong to the
     /// subject. New content may never be attached to an archived classification (existing content stays attached).</summary>
     public static async Task<(string? Error, int StatusCode)> ValidateClassificationAsync(
@@ -160,6 +170,7 @@ public sealed class CreateKnowledgeContentHandler : IRequestHandler<CreateKnowle
     private readonly IClaimRepository? _claims;
     private readonly IClaimCountryVersionRepository? _claimVersions;
     private readonly IKnowledgeConceptAuditPublisher? _audit;
+    private readonly IKnowledgeFileVersionResolver? _files;
 
     public CreateKnowledgeContentHandler(
         ITenantContext tenant,
@@ -171,7 +182,8 @@ public sealed class CreateKnowledgeContentHandler : IRequestHandler<CreateKnowle
         IConceptNodeRepository conceptNodes,
         IClaimRepository? claims = null,
         IClaimCountryVersionRepository? claimVersions = null,
-        IKnowledgeConceptAuditPublisher? audit = null)
+        IKnowledgeConceptAuditPublisher? audit = null,
+        IKnowledgeFileVersionResolver? files = null)
     {
         _tenant = tenant;
         _actor = actor;
@@ -183,6 +195,7 @@ public sealed class CreateKnowledgeContentHandler : IRequestHandler<CreateKnowle
         _claims = claims;
         _claimVersions = claimVersions;
         _audit = audit;
+        _files = files;
     }
 
     public async Task<Response<Guid>> Handle(CreateKnowledgeContentCommand request, CancellationToken cancellationToken)
@@ -206,6 +219,11 @@ public sealed class CreateKnowledgeContentHandler : IRequestHandler<CreateKnowle
         if (error is not null)
         {
             return Response<Guid>.Fail(error, statusCode);
+        }
+
+        if (!string.IsNullOrWhiteSpace(request.HcpFacingSetting) && !KnowledgeHcpFacingSettings.IsValid(request.HcpFacingSetting))
+        {
+            return KnowledgeContentWrite.InvalidHcpFacing<Guid>();
         }
 
         var contentCode = request.ContentCode.Trim();
@@ -247,6 +265,14 @@ public sealed class CreateKnowledgeContentHandler : IRequestHandler<CreateKnowle
             return gate.To<Guid>();
         }
 
+        // MOD-0162-FU06 — the last gate before the write: the document's current version, proved with the author's token.
+        var (pin, pinError) = await KnowledgeContentPinning.ResolveAsync(
+            _files, request.FileRef, stored: null, repin: false, _actor.ActorName, cancellationToken);
+        if (pinError is not null)
+        {
+            return KnowledgeFileFailures.To<Guid>(pinError);
+        }
+
         var now = DateTimeOffset.UtcNow;
         var content = new KnowledgeContent
         {
@@ -277,6 +303,8 @@ public sealed class CreateKnowledgeContentHandler : IRequestHandler<CreateKnowle
             ExternalReferences = KnowledgeMapper.ToEntities(request.ExternalReferences, now),
             ClaimRefs = claimRefs!,
             StudioOrigin = request.StudioOrigin,
+            PinnedFile = pin,
+            HcpFacingSetting = KnowledgeHcpFacingSettings.Normalize(request.HcpFacingSetting),
             CreatedAt = now,
             CreatedBy = _actor.ActorName
         };
@@ -314,6 +342,7 @@ public sealed class UpdateKnowledgeContentHandler : IRequestHandler<UpdateKnowle
     private readonly IKnowledgeConceptAuditPublisher? _audit;
     private readonly IClaimRepository? _claims;
     private readonly IClaimCountryVersionRepository? _claimVersions;
+    private readonly IKnowledgeFileVersionResolver? _files;
 
     public UpdateKnowledgeContentHandler(
         ITenantContext tenant,
@@ -325,7 +354,8 @@ public sealed class UpdateKnowledgeContentHandler : IRequestHandler<UpdateKnowle
         IConceptNodeRepository conceptNodes,
         IKnowledgeConceptAuditPublisher? audit = null,
         IClaimRepository? claims = null,
-        IClaimCountryVersionRepository? claimVersions = null)
+        IClaimCountryVersionRepository? claimVersions = null,
+        IKnowledgeFileVersionResolver? files = null)
     {
         _tenant = tenant;
         _actor = actor;
@@ -337,6 +367,7 @@ public sealed class UpdateKnowledgeContentHandler : IRequestHandler<UpdateKnowle
         _audit = audit;
         _claims = claims;
         _claimVersions = claimVersions;
+        _files = files;
     }
 
     public async Task<Response<bool>> Handle(UpdateKnowledgeContentCommand request, CancellationToken cancellationToken)
@@ -376,6 +407,11 @@ public sealed class UpdateKnowledgeContentHandler : IRequestHandler<UpdateKnowle
         if (error is not null)
         {
             return Response<bool>.Fail(error, statusCode);
+        }
+
+        if (!string.IsNullOrWhiteSpace(request.HcpFacingSetting) && !KnowledgeHcpFacingSettings.IsValid(request.HcpFacingSetting))
+        {
+            return KnowledgeContentWrite.InvalidHcpFacing<bool>();
         }
 
         var (classError, classStatus) = await KnowledgeContentWrite.ValidateClassificationAsync(
@@ -431,11 +467,25 @@ public sealed class UpdateKnowledgeContentHandler : IRequestHandler<UpdateKnowle
             return gate.To<bool>();
         }
 
+        // MOD-0162-FU06 — which file version the saved row carries; a document that cannot be resolved writes nothing.
+        var (pin, pinError) = await KnowledgeContentPinning.ResolveAsync(
+            _files, request.FileRef, content, request.RepinFileVersion, _actor.ActorName, cancellationToken);
+        if (pinError is not null)
+        {
+            return KnowledgeFileFailures.To<bool>(pinError);
+        }
+
+        // The first pin of an older row and a repin to the same version show the reader the same bytes: not a change.
+        var fileRefChanged = !KnowledgeContentWrite.SameText(content.FileRef, request.FileRef);
+        var urlChanged = !KnowledgeContentWrite.SameText(content.Url, request.Url);
+        var fileVersionMoved = content.PinnedFile is { } previousPin && pin is not null && pin.VersionId != previousPin.VersionId;
+
         // SCMM-13: decide BEFORE mutation whether the source's governed BODY changed. Content-affecting = the wording /
         // body / references (Summary, ContentBodyRef, ContentAssetRef, FileRef, Url). A metadata-only edit — title
         // rename, tags, classification, effective window, status, version — deliberately does NOT open translation
         // assessment (docx: "a source edit opens translation assessment"; a rename is not a source edit of the body).
-        var bodyChanged = ContentBodyChanged(content, request);
+        // A repin replaces the file while FileRef stays the same, so the pinned version counts too (MOD-0162-FU06).
+        var bodyChanged = ContentBodyChanged(content, request) || fileVersionMoved;
 
         // ContentCode is immutable — renaming goes through ContentTitle.
         var now = DateTimeOffset.UtcNow;
@@ -463,6 +513,11 @@ public sealed class UpdateKnowledgeContentHandler : IRequestHandler<UpdateKnowle
         content.Tags = KnowledgeMapper.CleanTags(request.Tags);
         content.ExternalReferences = KnowledgeMapper.ToEntities(request.ExternalReferences, now);
         content.ClaimRefs = claimRefs;
+        content.PinnedFile = pin;
+        content.HcpFacingSetting = KnowledgeHcpFacing.ResolveForUpdate(
+            request.HcpFacingSetting, content.HcpFacingSetting, fileRefChanged || urlChanged || fileVersionMoved);
+        content.FileRefChangedAt = fileRefChanged ? now : content.FileRefChangedAt;
+        content.UrlChangedAt = urlChanged ? now : content.UrlChangedAt;
         content.UpdatedAt = now;
         content.UpdatedBy = _actor.ActorName;
 
@@ -500,14 +555,11 @@ public sealed class UpdateKnowledgeContentHandler : IRequestHandler<UpdateKnowle
 
     // The five content-affecting (governed-body) fields. Compared trimmed/ordinal against the stored row.
     private static bool ContentBodyChanged(KnowledgeContent current, UpdateKnowledgeContentCommand request)
-        => !SameText(current.Summary, request.Summary)
-           || !SameText(current.ContentBodyRef, request.ContentBodyRef)
-           || !SameText(current.ContentAssetRef, request.ContentAssetRef)
-           || !SameText(current.FileRef, request.FileRef)
-           || !SameText(current.Url, request.Url);
-
-    private static bool SameText(string? a, string? b)
-        => string.Equals(KnowledgeValidation.Trim(a), KnowledgeValidation.Trim(b), StringComparison.Ordinal);
+        => !KnowledgeContentWrite.SameText(current.Summary, request.Summary)
+           || !KnowledgeContentWrite.SameText(current.ContentBodyRef, request.ContentBodyRef)
+           || !KnowledgeContentWrite.SameText(current.ContentAssetRef, request.ContentAssetRef)
+           || !KnowledgeContentWrite.SameText(current.FileRef, request.FileRef)
+           || !KnowledgeContentWrite.SameText(current.Url, request.Url);
 
     private async Task OpenTranslationAssessmentAsync(
         Guid tenantId, KnowledgeContent source, DateTimeOffset now, CancellationToken cancellationToken)

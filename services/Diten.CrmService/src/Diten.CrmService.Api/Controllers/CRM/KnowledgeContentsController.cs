@@ -40,11 +40,16 @@ public sealed class KnowledgeContentsController : CustomBaseController
         [FromQuery] DateTimeOffset? effectiveAt,
         [FromQuery] string? search,
         [FromQuery] bool includeArchived = true,
+        [FromQuery] string? productIds = null,
+        [FromQuery] int? page = null,
+        [FromQuery] int? pageSize = null,
+        [FromQuery] DateTimeOffset? updatedSince = null,
+        [FromQuery] bool? filePinned = null,
         CancellationToken cancellationToken = default)
         => CreateActionResultInstance(await _mediator.Send(
             new ListKnowledgeContentQuery(
                 contentType, contentStatus, subjectId, topicId, audienceProfileId, languageCode, brandId, productId,
-                campaignId, effectiveAt, search, includeArchived),
+                campaignId, effectiveAt, search, includeArchived, productIds, page, pageSize, updatedSince, filePinned),
             cancellationToken));
 
     [HttpGet("api/crm/knowledge/contents/{contentId:guid}")]
@@ -63,7 +68,7 @@ public sealed class KnowledgeContentsController : CustomBaseController
                 request.TopicId, request.AudienceProfileId, request.ConceptNodeId, request.BrandId, request.ProductId,
                 request.CampaignId, request.SegmentId, request.Summary, request.ContentBodyRef, request.ContentAssetRef,
                 request.FileRef, request.Url, request.EffectiveTo, request.Source, request.Tags,
-                request.ExternalReferences, request.ClaimRefs),
+                request.ExternalReferences, request.ClaimRefs, HcpFacingSetting: request.HcpFacingSetting),
             cancellationToken));
 
     [HttpPut("api/crm/knowledge/contents/{contentId:guid}")]
@@ -77,7 +82,7 @@ public sealed class KnowledgeContentsController : CustomBaseController
                 request.AudienceProfileId, request.ConceptNodeId, request.BrandId, request.ProductId,
                 request.CampaignId, request.SegmentId, request.Summary, request.ContentBodyRef, request.ContentAssetRef,
                 request.FileRef, request.Url, request.EffectiveTo, request.Source, request.Tags,
-                request.ExternalReferences, request.ClaimRefs),
+                request.ExternalReferences, request.ClaimRefs, request.HcpFacingSetting, request.RepinFileVersion),
             cancellationToken));
 
     [HttpPost("api/crm/knowledge/contents/{contentId:guid}/archive")]

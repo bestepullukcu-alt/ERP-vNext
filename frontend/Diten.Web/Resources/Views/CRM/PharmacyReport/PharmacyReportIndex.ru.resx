@@ -150,4 +150,7 @@
   <data name="Err_generic" xml:space="preserve"><value>Не удалось выполнить операцию.</value></data>
   <data name="LightBadge" xml:space="preserve"><value>Короткий визит</value></data>
   <data name="LightStockHint" xml:space="preserve"><value>Необязательно: если добавляете продукт, выберите и уровень его запаса.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Идёт поиск…</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>Не удалось выполнить поиск. Введите запрос ещё раз.</value></data>
+  <data name="SearchNone" xml:space="preserve"><value>Нет результатов.</value></data>
 </root>

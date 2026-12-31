@@ -5,11 +5,13 @@ using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
 using Diten.Platform.API.Controllers;
+using Diten.Platform.API.Middleware;
 using Diten.Platform.API.Observability;
 using Diten.Platform.API.Security;
 using Diten.Platform.Application.Authorization;
 using Diten.Platform.Application.Common;
 using Diten.Platform.Application.Contracts;
+using Diten.Platform.Application.Contracts.Behaviors;
 using Diten.Platform.Application.Features.Meetings;
 using Diten.Platform.Application.Features.Meetings.Providers;
 using Diten.Platform.Application.Features.Tasks;
@@ -24,6 +26,7 @@ using Diten.Platform.Application.Features.WorkAggregation.Handlers.QueryHandlers
 using Diten.Platform.Application.Features.WorkAggregation.Providers;
 using Diten.Platform.Application.Features.WorkAggregation.Queries;
 using Diten.Platform.Application.Features.WorkAggregation.Services;
+using Diten.Platform.Application.Features.WorkAggregation.Validators;
 using Diten.Platform.Application.Features.Workflow;
 using Diten.Platform.Application.Tests.Tasks;
 using Diten.Platform.Common.Authorization;
@@ -139,6 +142,112 @@ public sealed class WorkItemsForEveryTenantUserHttpTests
         Assert.Equal((false, 0), TeamAvailability(lonerBody));
         Assert.Equal(HttpStatusCode.OK, bossStatus);
         Assert.Equal((true, 2), TeamAvailability(bossBody));
+    }
+
+    // ── GET mine/page — the same reader, the same board, one page at a time (MOD-0024-FU01) ──────────────────
+
+    [Fact]
+    public async Task A_tenant_user_with_zero_permission_claims_reads_only_their_own_page()
+    {
+        using var host = new Host();
+
+        var (status, body) = await host.GetAsync("/api/v1/work-items/mine/page", host.Token(Loner));
+
+        Assert.Equal(HttpStatusCode.OK, status);
+        Assert.Equal([host.LonerTask.Id], ItemIds(body));
+        using var document = JsonDocument.Parse(body);
+        var data = document.RootElement.GetProperty("data");
+        Assert.Equal(25, data.GetProperty("pageSize").GetInt32());
+        Assert.Empty(data.GetProperty("unavailableSources").EnumerateArray());
+        Assert.False(data.TryGetProperty("nextCursor", out _));
+        var item = Assert.Single(data.GetProperty("items").EnumerateArray());
+        // Assigned and not accepted yet, so it waits in the inbox — a tab without segments.
+        Assert.Equal("inbox", item.GetProperty("tab").GetString());
+        Assert.False(item.TryGetProperty("segment", out _));
+        Assert.Equal(host.LonerTask.CreatedAt, item.GetProperty("updatedAt").GetDateTimeOffset());
+    }
+
+    [Fact]
+    public async Task The_page_takes_every_filter_from_the_query_string_and_walks_a_managers_team()
+    {
+        using var host = new Host();
+        const string question = "/api/v1/work-items/mine/page?scope=team&tab=inbox&status=pending&pageSize=1";
+
+        var (firstStatus, first) = await host.GetAsync(question, host.Token(Boss));
+        using var document = JsonDocument.Parse(first);
+        var cursor = document.RootElement.GetProperty("data").GetProperty("nextCursor").GetString()!;
+        var (secondStatus, second) = await host.GetAsync($"{question}&cursor={cursor}", host.Token(Boss));
+
+        Assert.Equal((HttpStatusCode.OK, HttpStatusCode.OK), (firstStatus, secondStatus));
+        Assert.Equal(
+            new[] { host.ReportTask.Id, host.ForeignReportTask.Id }.Order(),
+            ItemIds(first).Concat(ItemIds(second)).Order());
+
+        // Every filter reaches the query: the loner's one task is an unaccepted, pending one that is not due at all.
+        foreach (var filter in new[]
+                 {
+                     "tab=havuz", "status=waiting", "tab=islerim&segment=aktif", "slaRiskOnly=true",
+                     "dueBefore=2030-01-01T00:00:00Z"
+                 })
+        {
+            var (status, body) = await host.GetAsync($"/api/v1/work-items/mine/page?{filter}", host.Token(Loner));
+            Assert.Equal(HttpStatusCode.OK, status);
+            Assert.Empty(ItemIds(body));
+        }
+    }
+
+    [Theory]
+    [InlineData("pageSize=26", "WORK_ITEM_PAGE_SIZE_INVALID")]
+    [InlineData("pageSize=0", "WORK_ITEM_PAGE_SIZE_INVALID")]
+    [InlineData("pageSize=ten", "WORK_ITEM_PAGE_SIZE_INVALID")]
+    [InlineData("tab=outbox", "WORK_ITEM_FILTER_INVALID")]
+    [InlineData("status=parked", "WORK_ITEM_FILTER_INVALID")]
+    [InlineData("tab=islerim&segment=later", "WORK_ITEM_FILTER_INVALID")]
+    [InlineData("slaRiskOnly=maybe", "WORK_ITEM_FILTER_INVALID")]
+    [InlineData("dueBefore=tomorrow", "WORK_ITEM_FILTER_INVALID")]
+    [InlineData("cursor=nonsense", "WORK_ITEM_CURSOR_INVALID")]
+    public async Task A_page_request_that_cannot_be_read_is_400_with_its_own_reason_code(string query, string reasonCode)
+    {
+        using var host = new Host();
+
+        var (status, body) = await host.GetAsync($"/api/v1/work-items/mine/page?{query}", host.Token(Loner));
+
+        Assert.Equal(HttpStatusCode.BadRequest, status);
+        Assert.Equal(reasonCode, ReasonCode(body));
+    }
+
+    [Theory]
+    [InlineData("/api/v1/work-items/mine")]
+    [InlineData("/api/v1/work-items/mine/page")]
+    [InlineData("/api/v1/work-items/mine/summary")]
+    public async Task A_scope_nobody_defined_is_answered_the_same_way_everywhere(string path)
+    {
+        // Pins what the list has always done: the framework refuses the value; it is never read as somebody's team.
+        using var host = new Host();
+
+        var (status, _) = await host.GetAsync($"{path}?scope=everyone", host.Token(Boss));
+
+        Assert.Equal(HttpStatusCode.BadRequest, status);
+    }
+
+    // ── GET mine/summary — how many are where (MOD-0024-FU01) ────────────────────────────────────────────────
+
+    [Fact]
+    public async Task A_tenant_user_with_zero_permission_claims_counts_only_their_own_work()
+    {
+        using var host = new Host();
+
+        var (status, body) = await host.GetAsync("/api/v1/work-items/mine/summary", host.Token(Loner));
+        var (teamStatus, teamBody) = await host.GetAsync(
+            "/api/v1/work-items/mine/summary?scope=team", host.Token(Boss));
+
+        Assert.Equal((HttpStatusCode.OK, HttpStatusCode.OK), (status, teamStatus));
+        using var document = JsonDocument.Parse(body);
+        Assert.Equal(
+            """{"tabs":{"inbox":1,"islerim":0,"havuz":0,"baslattiklarim":0,"history":0},"segments":{"aktif":0,"bekleyen":0,"planli":0},"normalizedStatuses":{"Pending":1,"InProgress":0,"Waiting":0,"Done":0,"Cancelled":0},"slaStates":{"overdue":0,"due-soon":0,"on-track":0,"no-sla":1},"snoozed":0,"unavailableSources":[]}""",
+            document.RootElement.GetProperty("data").GetRawText());
+        using var team = JsonDocument.Parse(teamBody);
+        Assert.Equal(2, team.RootElement.GetProperty("data").GetProperty("tabs").GetProperty("inbox").GetInt32());
     }
 
     // ── POST actions — opening the inbox authorizes nothing ──────────────────────────────────────────────────
@@ -296,6 +405,7 @@ public sealed class WorkItemsForEveryTenantUserHttpTests
         foreach (var path in new[]
                  {
                      "/api/v1/work-items/mine", "/api/v1/work-items/mine?scope=team",
+                     "/api/v1/work-items/mine/page", "/api/v1/work-items/mine/summary",
                      "/api/v1/work-items/team-availability", $"/api/v1/work-items/{host.LonerTask.Id}"
                  })
         {
@@ -400,6 +510,8 @@ public sealed class WorkItemsForEveryTenantUserHttpTests
                 {
                     services.AddRouting();
                     services.AddLogging();
+                    services.AddProblemDetails();
+                    services.AddExceptionHandler<GlobalExceptionHandler>();
                     // The Platform's bearer settings (Infrastructure DependencyInjection.AddInfrastructure).
                     services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                         .AddJwtBearer(options =>
@@ -492,6 +604,7 @@ public sealed class WorkItemsForEveryTenantUserHttpTests
                 .Configure(app =>
                 {
                     // Same order as Diten.Platform.API Program.cs: authentication, tenant resolution, authorization.
+                    app.UseExceptionHandler();
                     app.UseRouting();
                     app.UseAuthentication();
                     app.UseTenantResolution();
@@ -660,7 +773,7 @@ public sealed class WorkItemsForEveryTenantUserHttpTests
                 new LegalEntityReferenceDto(legalEntityId, "Legal entity", null, "Active", Referenceable: true)));
     }
 
-    /// <summary>Routes the three read queries this controller sends to their REAL handlers; anything else is a test bug.</summary>
+    /// <summary>Routes the read queries this controller sends to their REAL handlers; anything else is a test bug.</summary>
     private sealed class QueryRouter(IServiceProvider services, FakeTaskItemRepository tasks) : IMediator
     {
         public async Task<TResponse> Send<TResponse>(IRequest<TResponse> request, CancellationToken ct = default)
@@ -672,6 +785,11 @@ public sealed class WorkItemsForEveryTenantUserHttpTests
                     services.GetRequiredService<ICurrentUserContext>(),
                     Options.Create(new WorkAggregationResilienceOptions()),
                     NullLogger<GetMyWorkItemsHandler>.Instance).Handle(query, ct),
+                // The production validation behaviour in front, as AddApplication puts it.
+                GetMyWorkItemPageQuery query => await new ValidationBehavior<GetMyWorkItemPageQuery, Response<WorkItemPageDto>>(
+                        [new GetMyWorkItemPageValidator()])
+                    .Handle(query, () => new GetMyWorkItemPageHandler(Collector()).Handle(query, ct), ct),
+                GetMyWorkItemSummaryQuery query => await new GetMyWorkItemSummaryHandler(Collector()).Handle(query, ct),
                 GetMyTeamAvailabilityQuery query => await new GetMyTeamAvailabilityHandler(
                     services.GetRequiredService<ITaskTeamResolver>()).Handle(query, ct),
                 GetTaskWorkItemByIdQuery query => await new GetTaskWorkItemByIdHandler(
@@ -683,6 +801,12 @@ public sealed class WorkItemsForEveryTenantUserHttpTests
             };
             return (TResponse)response;
         }
+
+        private WorkItemBoardCollector Collector() => new(
+            services.GetRequiredService<IEnumerable<IWorkItemProvider>>(),
+            services.GetRequiredService<ICurrentUserContext>(),
+            Options.Create(new WorkAggregationResilienceOptions()),
+            NullLogger<WorkItemBoardCollector>.Instance);
 
         public Task<object?> Send(object request, CancellationToken ct = default) => throw new NotSupportedException();
 

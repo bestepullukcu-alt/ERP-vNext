@@ -4,6 +4,8 @@ using Diten.CrmService.Application.Features.Knowledge.Content;
 using Diten.CrmService.Application.Features.Knowledge.Content.Commands;
 using Diten.CrmService.Application.Features.Knowledge.Content.Handlers;
 using Diten.CrmService.Application.Features.Knowledge.Content.Queries;
+using Diten.CrmService.Application.Features.Knowledge;
+using Diten.CrmService.Application.Tests.VisitScope;
 using Diten.CrmService.Domain.Entities;
 using Diten.CrmService.Domain.Repositories;
 using Xunit;
@@ -57,7 +59,7 @@ public sealed class KnowledgeContentVariantTests
             => new(Tenant(TenantId), new NullActorContext(), Contents, Audit);
 
         public GetKnowledgeContentHandler GetContent(Guid? tenant = null)
-            => new(Tenant(tenant ?? TenantId), Contents);
+            => new(Tenant(tenant ?? TenantId), Contents, new TestCallerScope("author-1", KnowledgePermissions.Manage));
 
         public KnowledgeContentLinkageReader Reader(Guid? tenant = null)
             => new(Tenant(tenant ?? TenantId), Contents);

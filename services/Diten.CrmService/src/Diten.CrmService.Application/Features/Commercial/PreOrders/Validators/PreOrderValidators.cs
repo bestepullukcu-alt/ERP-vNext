@@ -195,6 +195,11 @@ public static partial class PreOrderSettingsValidator
             return (PreOrderErrors.SettingsInvalid, "The approval mode is always or auto-within-limits.");
         }
 
+        if (input.PriceSource is { } source && !PreOrderPriceSources.All.Contains(source.Trim().ToLowerInvariant()))
+        {
+            return (PreOrderErrors.SettingsInvalid, "The price source is own-list or seller-list.");
+        }
+
         if (input.ApprovalLinkTtlHours is { } ttl && (ttl < PreOrderSettingsDefaults.ApprovalLinkTtlMin || ttl > PreOrderSettingsDefaults.ApprovalLinkTtlMax))
         {
             return (PreOrderErrors.SettingsInvalid, "The link lives 12–168 hours.");

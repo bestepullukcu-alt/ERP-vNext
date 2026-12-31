@@ -20,6 +20,7 @@
     let addTarget = null;
     let addKind = 'content';
     let addTimer = null;
+    let addAsk = 0; // the last add-panel search: only its answer draws
     const sortables = [];
     const $ = id => document.getElementById(id);
 
@@ -389,16 +390,24 @@
         </li>`;
     const cannot = reason => `<span class="badge bg-label-danger text-wrap text-start" title="${esc(reason || '')}">${esc(t('CannotAdd'))}${reason ? ` · ${esc(reason)}` : ''}</span>`;
 
+    /** Another text or kind: the rows of the search before are gone at once, an answer still on its way draws nothing. */
+    const dropAddList = () => {
+        window.clearTimeout(addTimer);
+        $('kpAddList').innerHTML = `<li class="list-group-item small text-muted">${esc(t('Loading'))}</li>`;
+        return ++addAsk;
+    };
+
     const refreshAddList = async () => {
         if (!addTarget) return;
         const list = $('kpAddList');
         const alert = $('kpAddAlert');
         S.hideAlert(alert);
-        list.innerHTML = `<li class="list-group-item small text-muted">${esc(t('Loading'))}</li>`;
+        const asked = dropAddList();
         const term = $('kpAddSearch').value.trim();
         try {
             if (addKind === 'content') {
                 const rows = (await api.get(`/lookups/path-contents?pathId=${pathId}&branchCode=${encodeURIComponent(addTarget.branchCode)}&chainStepId=${addTarget.chainStepId}`)).data || [];
+                if (asked !== addAsk) return;
                 const shown = term ? rows.filter(r => (r.title || '').toLocaleLowerCase().includes(term.toLocaleLowerCase())) : rows;
                 list.innerHTML = shown.length === 0 ? `<li class="list-group-item small text-muted">${esc(t('AddNone'))}</li>`
                     : shown.map(r => addRow(r.title, [r.typeLabel, r.languageName, r.statusLabel].filter(Boolean).join(' · '), '',
@@ -406,6 +415,7 @@
                 list.querySelectorAll('.js-add-content').forEach(btn => btn.addEventListener('click', () => addContent(rows.find(r => r.contentId === btn.dataset.id))));
             } else {
                 const result = await api.get(`/lookups/path-claims?pathId=${pathId}${term ? `&q=${encodeURIComponent(term)}` : ''}`);
+                if (asked !== addAsk) return;
                 if (result.disabled) {
                     list.innerHTML = `<li class="list-group-item small text-muted">${esc(t(result.reason) || t('ClaimOptionsUnavailable'))}</li>`;
                     return;
@@ -421,6 +431,7 @@
                 list.querySelectorAll('.js-add-claim').forEach(btn => btn.addEventListener('click', () => addClaim(btn.dataset.id)));
             }
         } catch (error) {
+            if (asked !== addAsk) return;
             list.innerHTML = '';
             S.showAlert(alert, error);
         }
@@ -485,7 +496,7 @@
     $('kpAddTabContent').addEventListener('click', () => setAddKind('content'));
     $('kpAddTabClaim').addEventListener('click', () => setAddKind('claim'));
     $('kpAddSearch').addEventListener('input', () => {
-        window.clearTimeout(addTimer);
+        dropAddList();
         addTimer = window.setTimeout(refreshAddList, 300);
     });
     $('wsIntroDismiss').addEventListener('click', () => { S.storage.set(INTRO_KEY, '1'); renderIntro(); });
