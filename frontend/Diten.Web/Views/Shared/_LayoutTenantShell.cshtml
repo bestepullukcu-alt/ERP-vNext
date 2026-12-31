@@ -26,7 +26,6 @@
     var layoutDirection = string.Equals(currentCulture, "ar", StringComparison.OrdinalIgnoreCase) ? "rtl" : "ltr";
     var activeController = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
     var currentPath = Context.Request.Path.Value ?? string.Empty;
-    var canAccessHcmEmployeeDraft = PermissionClaims.HasPermission(User, "mod0251.employee.create_draft");
 }
 <!DOCTYPE html>
 
@@ -259,7 +258,7 @@
                        RequiredPermission, so no gate was lost. Their resx label keys (ControlledDocuments,
                        TemplateMasters, TemplateVariants, AccessMatrix) are left in place, harmless.
 
-                       TWO REMAIN AND ARE STILL HAND-WRITTEN — see the removal condition on each below. This fence
+                       ONE REMAINS AND IS STILL HAND-WRITTEN: Reconciliation. See its removal condition below. This fence
                        therefore STAYS: there is still hand-written content behind it, and that is exactly what the
                        marker is for.
                        ═══════════════════════════════════════════════════════════════════════════════════════
@@ -286,32 +285,12 @@
                             </a>
                         </li>
                     }
+                    @* ══ LEGACY-NAV-END ═══════════════════════════════════════════════════════════════════ *@
 
                     @* FIX-CLEANUP-BATCH — Access Governance AND Tenant Settings (Security Settings /TenantSecurity +
                        Menu Settings /TenantNavigation) are now rendered DATA-DRIVEN by the DynamicModuleMenu below
                        (ACCESS-GOVERNANCE + TENANT-SETTINGS baseline modules, both permission-gated per descriptor).
                        The hardcoded Tenant Settings bridge <li>s were removed to stop the menu showing them twice. *@
-                    @* BL-060 — STILL HAND-WRITTEN. Employee Drafts is not a duplicate: HCM has NO module row in the
-                       module catalogue at all (no manifest, therefore no page descriptor and no domain group), so
-                       this header + link are the only way the page is reachable from the sidebar. Owner: the HCM
-                       module owner — NOT this layout, and not the document-management manifest.
-                       REMOVAL CONDITION (measurable, not a TODO): delete this whole @if block once
-                         rg -rn "HCM/Employees/Create" --glob "*ManifestProvider.cs" services/
-                       returns a nav-visible page, AND that page is observed in the tenant sidebar under an HCM
-                       domain group. Until then, deleting it hides a working page from every user. *@
-                    @if (canAccessHcmEmployeeDraft)
-                    {
-                        <li class="menu-header small text-uppercase">
-                            <span class="menu-header-text">@SharedLocalizer["HumanCapitalManagement"]</span>
-                        </li>
-                        <li class="menu-item @(currentPath.StartsWith("/HCM/Employees", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
-                            <a href="/HCM/Employees/Create" class="menu-link">
-                                <i class="menu-icon tf-icons bx bx-id-card"></i>
-                                <div>@SharedLocalizer["EmployeeDraftsMenu"]</div>
-                            </a>
-                        </li>
-                    @* ══ LEGACY-NAV-END ═══════════════════════════════════════════════════════════════════ *@
-                    }
 
                     @* MOD-0140/0145/0141 — Procurement (tenant shell). The PROCUREMENT domain header renders once
                        for any procurement read permission; each module link is INDIVIDUALLY gated (UAS-001: no link,
