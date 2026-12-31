@@ -1509,6 +1509,8 @@ describe("hiring form: what is said, and where", () => {
     await type("mobilePhone", "+90 (212)\u00a0555-00-00 dahili");
     expect(control("mobilePhone").value).toBe("+90 (212) 555-00-00 ");
     expect(control("mobilePhone").classList.contains("phone-mask")).toBe(true);
+    // The number is always written from left to right, so its icon has to stand on the left in Arabic too.
+    expect(control("mobilePhone").closest(".diten-field").getAttribute("dir")).toBe("ltr");
   });
 
   it("keeps the dots of a telephone number and saves it as written (AC-106)", async () => {
