@@ -385,6 +385,8 @@ public class CiServiceTestsGuardTests
     {
         ["actions/checkout"] = "11d5960a326750d5838078e36cf38b85af677262",       // v4.4.0
         ["actions/setup-dotnet"] = "67a3573c9a986a3f9c594539f4ab511d57bb3ce9",   // v4.3.1
+        // MOD-0010-FU01 DL-2 (AC-12): signs the release package — measured `git ls-remote …/actions/attest-build-provenance`.
+        ["actions/attest-build-provenance"] = "4d101475d8b20a2381f78447822ac1eab6504dd8", // v4.2.2
         ["actions/upload-artifact"] = "ea165f8d65b6e75b540449e92b4886f43607fa02", // v4.6.2
         // JS-CI-01 (owner 2026-11-05): web-js-tests.yml's Node — measured `git ls-remote …/actions/setup-node refs/tags/v4.4.0`.
         ["actions/setup-node"] = "49933ea5288caeca8642d1e84afbd3f7d6820020"       // v4.4.0
@@ -397,9 +399,11 @@ public class CiServiceTestsGuardTests
     // JS-CI-01 (owner 'Evet, başla' 2026-11-05): web-js-tests.yml runs the front end's Vitest tests (not required at first).
     // EES 2.13 (owner 'Evet, başla' 2026-11-09): ci-selection-shadow.yml records which service-test suites a changed-paths rule would select (shadow mode, not required).
     // EES 2.7 (owner 'Evet, hazırla' 2026-11-11): added-lines-scan.yml warns about secrets, home paths and e-mails on lines a PR adds (warning only, never fails).
+    // MOD-0010-FU01 DL-1 (AC-68): release-tool-tests.yml runs the live release tool's tests on Windows PowerShell 5.1.
+    // MOD-0010-FU01 DL-2 (AC-12): release-package.yml builds, packages and signs a green main commit; it releases nothing.
     private static readonly string[] NamedWorkflows =
         ["added-lines-scan.yml", "agent-adapters.yml", "approvals-append-only.yml", "ci-selection-shadow.yml", "phase1-gates.yml",
-         "service-tests.yml", "ui-compliance.yml", "web-js-tests.yml"];
+         "release-package.yml", "release-tool-tests.yml", "service-tests.yml", "ui-compliance.yml", "web-js-tests.yml"];
 
     [Fact]
     public void Only_the_named_workflow_files_exist()
@@ -549,6 +553,77 @@ public class CiServiceTestsGuardTests
             + "          fi\n", approvals, StringComparison.Ordinal);
     }
 
+    // MOD-0010-FU01 DL-1 (AC-68): the release tool's own workflow — its exact triggers and its one exact test step, on
+    // Windows, through Windows PowerShell 5.1 (the server's version; the runner's default shell is another one).
+    [Fact]
+    public void The_release_tool_tests_run_whole_on_windows_powershell()
+    {
+        var code = Code(WorkflowText("release-tool-tests.yml"));
+        Assert.Equal(["pull_request", "merge_group", "push"], Triggers(code));
+        Assert.Equal(1, KeyCount(code, "runs-on"));
+        Assert.Single(Regex.Matches(code, @"(?m)^    runs-on: windows-2022$"));
+        // The owner's condition of 2026-12-29: the note check warns only, for now. Making it stop is an edit of this line.
+        Assert.Equal(
+            "- name: Release note check (warning only)\n"
+            + "        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/release/Test-ReleaseNotes.ps1 -WarnOnly\n",
+            Step(code, "Release note check (warning only)"));
+        Assert.Equal(
+            "- name: Release tool tests (Windows PowerShell 5.1)\n"
+            + "        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/release/tests/Run-Tests.ps1\n",
+            Step(code, "Release tool tests (Windows PowerShell 5.1)"));
+        // The real mongod and Mongo tools: version and digest pinned, both variables set by this one step, never overridden.
+        Assert.Matches(@"(?m)^  MONGODB_VERSION: ""7\.0\.\d+""\n  MONGODB_SHA256: [0-9a-f]{64}\n  MONGO_TOOLS_VERSION: ""100\.\d+\.\d+""\n  MONGO_TOOLS_SHA256: [0-9a-f]{64}$", code);
+        foreach (var variable in new[] { "DITEN_TEST_MONGOD", "DITEN_TEST_MONGO_TOOLS", "GITHUB_ACTIONS" }) Assert.Equal(0, KeyCount(code, variable));
+        Assert.Equal(
+            "- name: Install mongod and the Mongo tools (pinned versions and digests)\n"
+            + "        run: |\n"
+            + "          $ErrorActionPreference = 'Stop'\n"
+            + "          foreach ($item in @(@(\"windows/mongodb-windows-x86_64-$env:MONGODB_VERSION.zip\", $env:MONGODB_SHA256), @(\"tools/db/mongodb-database-tools-windows-x86_64-$env:MONGO_TOOLS_VERSION.zip\", $env:MONGO_TOOLS_SHA256))) {\n"
+            + "            $zip = Join-Path $env:RUNNER_TEMP (Split-Path $item[0] -Leaf)\n"
+            + "            Invoke-WebRequest -Uri \"https://fastdl.mongodb.org/$($item[0])\" -OutFile $zip -MaximumRetryCount 3 -RetryIntervalSec 5\n"
+            + "            if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $item[1]) { throw \"digest mismatch: $($item[0])\" }\n"
+            + "            Expand-Archive -LiteralPath $zip -DestinationPath \"$env:RUNNER_TEMP/mongo\"\n"
+            + "          }\n"
+            + "          \"DITEN_TEST_MONGOD=$((Get-ChildItem \"$env:RUNNER_TEMP/mongo\" -Recurse -Filter mongod.exe).FullName)\" >> $env:GITHUB_ENV\n"
+            + "          \"DITEN_TEST_MONGO_TOOLS=$((Get-ChildItem \"$env:RUNNER_TEMP/mongo\" -Recurse -Filter mongodump.exe).DirectoryName)\" >> $env:GITHUB_ENV\n",
+            Step(code, "Install mongod and the Mongo tools (pinned versions and digests)").TrimEnd('\n') + "\n");
+        // On GitHub a skipped test is a red run.
+        Assert.Contains("if ($env:GITHUB_ACTIONS -and $skipped.Count -gt 0) {", Text(Path.Combine("scripts", "release", "tests", "Run-Tests.ps1")), StringComparison.Ordinal);
+    }
+
+    // MOD-0010-FU01 DL-2 (AC-12): the signing workflow has no pull_request trigger (a fork's code never gets its token), one
+    // job, and the token only in the step that asks for the check results — before anything is built.
+    [Fact]
+    public void The_release_package_workflow_signs_only_what_it_selected_on_main()
+    {
+        var code = Code(WorkflowText("release-package.yml"));
+        Assert.Equal(["workflow_dispatch", "schedule"], Triggers(code));
+        Assert.Equal(1, KeyCount(code, "runs-on"));
+        Assert.Equal(
+            "- name: Check out the newest green commit\n        env:\n          GH_TOKEN: ${{ github.token }}\n"
+            + "        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/release/Select-ReleaseCommit.ps1\n",
+            Step(code, "Check out the newest green commit").TrimEnd('\n') + "\n");
+        Assert.True(code.IndexOf("Select-ReleaseCommit.ps1", StringComparison.Ordinal) < code.IndexOf("New-ReleasePackage.ps1", StringComparison.Ordinal));
+        Assert.Contains("          subject-path: ${{ runner.temp }}/yayin/yayin-paketi.zip\n", Step(code, "Sign") + "\n", StringComparison.Ordinal);
+    }
+
+    // MOD-0010-FU01 DL-1 (AC-68): what decides a live release changes only with a code-owner review — by the same owners
+    // as the workflows themselves.
+    [Theory]
+    [InlineData("/scripts/release/")]
+    [InlineData("/execution/release/yayin-notlari/")]
+    [InlineData("/tests/architecture/TenantArchitecture.ArchitectureTests/CiServiceTestsGuardTests.cs")]
+    public void The_release_tool_its_notes_and_this_guard_need_a_code_owner_review(string path)
+    {
+        var rows = Text(Path.Combine(".github", "CODEOWNERS")).Split('\n').Where(line => !line.StartsWith('#'))
+            .Select(line => line.Split(' ', StringSplitOptions.RemoveEmptyEntries)).Where(row => row.Length > 0).ToArray();
+        var workflows = Assert.Single(rows, row => row[0] == "/.github/workflows/");
+        var owned = Assert.Single(rows, row => row[0] == path);
+        Assert.Equal(workflows[1..], owned[1..]);
+        // The last matching row wins: a later, wider row would take the review away.
+        Assert.DoesNotContain(rows.Skip(Array.IndexOf(rows, owned) + 1), row => row[0].TrimEnd('*').Length < path.Length && path.StartsWith(row[0].TrimEnd('*'), StringComparison.Ordinal));
+    }
+
     [Fact]
     public void Every_action_in_every_workflow_is_at_its_one_recorded_commit()
     {
@@ -570,6 +645,9 @@ public class CiServiceTestsGuardTests
         ["ci-selection-shadow.yml"] = [],
         // EES 2.7: none — the scan runs unconditionally and always exits 0.
         ["added-lines-scan.yml"] = [],
+        // MOD-0010-FU01: none — the tests run unconditionally.
+        ["release-package.yml"] = [],
+        ["release-tool-tests.yml"] = [],
         ["phase1-gates.yml"] = [],
         ["ui-compliance.yml"] = ["always()"],
         // JS-CI-01: the report upload only — the test step has none.
@@ -606,6 +684,9 @@ public class CiServiceTestsGuardTests
         ["ci-selection-shadow.yml"] = 0,
         ["added-lines-scan.yml"] = 0,
         ["phase1-gates.yml"] = 0,
+        ["release-package.yml"] = 0,
+        // The install step's two lines, pinned whole by The_release_tool_tests_run_whole_on_windows_powershell.
+        ["release-tool-tests.yml"] = 2,
         ["ui-compliance.yml"] = 0,
         ["web-js-tests.yml"] = 0,
         // WP-CI-SERVICE-TESTS-05: 6 → 7 — the install step's DITEN_FU02_MONGOD_PATH line (BL-646 item 1), pinned below by
@@ -923,17 +1004,20 @@ public class CiServiceTestsGuardTests
         var block = lines.Skip(at + 1).TakeWhile(line => line.Length == 0 || char.IsWhiteSpace(line[0]))
             .Where(line => line.Trim().Length > 0).ToArray();
         Assert.Equal(name is not null && TokenGrants.TryGetValue(name, out var grant)
-            ? ["  contents: read", grant.Permission] : ["  contents: read"], block);
+            ? ["  contents: read", .. grant.Permissions] : ["  contents: read"], block);
     }
 
     /// <summary>
     /// S-91 (owner-approved 2026-10-29, item 20 of the speed review): the ONE workflow that may read the job's own
     /// GitHub token, read-only, to ask GitHub who merged an approval-exception row (pack_approval.py `history`).
-    /// Exactly one extra permission line and exactly one token line, both written here; no other secret, no write.
+    /// Exactly its extra permission lines and exactly one token line, both written here; no other secret, no write.
+    /// MOD-0010-FU01 DL-2 (AC-12, owner decision 2026-12-29): release-package.yml reads the check results of a commit, and
+    /// signs its package (id-token and attestations: write — these cannot change the repository). No other file has them.
     /// </summary>
-    private static readonly Dictionary<string, (string Permission, string TokenLine)> TokenGrants = new(StringComparer.Ordinal)
+    private static readonly Dictionary<string, (string[] Permissions, string TokenLine)> TokenGrants = new(StringComparer.Ordinal)
     {
-        ["approvals-append-only.yml"] = ("  pull-requests: read", "          GH_TOKEN: ${{ github.token }}")
+        ["approvals-append-only.yml"] = (["  pull-requests: read"], "          GH_TOKEN: ${{ github.token }}"),
+        ["release-package.yml"] = (["  checks: read", "  id-token: write", "  attestations: write"], "          GH_TOKEN: ${{ github.token }}")
     };
 
     /// <summary>The code with its granted token line removed — the line must be there exactly once, verbatim.</summary>

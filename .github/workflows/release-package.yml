@@ -1,0 +1,68 @@
+name: release-package
+
+# MOD-0010-FU01 DL-2 (AC-9, AC-10, AC-12): builds, packages and SIGNS the newest main commit whose required checks are
+# green. The server downloads the package itself; nothing here connects to a server or releases anything. The package is
+# public, like the repository: no secret goes in. The token is read-only, plus the two write permissions a signature
+# needs (id-token, attestations); never `contents: write`. There is no pull_request trigger: a fork's code never runs
+# with these permissions. The server accepts only a signature made on refs/heads/main.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 16 * * *'
+
+permissions:
+  contents: read
+  checks: read
+  id-token: write
+  attestations: write
+
+# EES CI-ISRAF-01: a new commit on a pull request cancels that pull request's older run of this workflow; any other run
+# and any re-run get a group of their own (the run id), so they are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number }}-${{ github.event_name != 'pull_request' && github.run_id }}-${{ github.run_attempt != '1' && github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  release-package:
+    name: release-package
+    runs-on: windows-2022
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Check out the newest green commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/release/Select-ReleaseCommit.ps1
+
+      - name: Build and package
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/release/New-ReleasePackage.ps1 -OutputRoot "$env:RUNNER_TEMP/derleme" -SignedPath "$env:RUNNER_TEMP/yayin/yayin-paketi.zip" -RunNumber $env:GITHUB_RUN_NUMBER
+
+      - name: Sign
+        id: sign
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/yayin/yayin-paketi.zip
+
+      - name: Put the signature next to the package
+        env:
+          BUNDLE: ${{ steps.sign.outputs.bundle-path }}
+        run: Copy-Item -LiteralPath $env:BUNDLE -Destination "$env:RUNNER_TEMP/yayin/yayin-paketi.imza.jsonl"
+
+      - name: Upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: yayin-paketi
+          path: ${{ runner.temp }}/yayin
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

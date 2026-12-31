@@ -1,0 +1,65 @@
+name: release-tool-tests
+
+# MOD-0010-FU01 DL-1: the tests of the live release tool (scripts/release, Windows PowerShell 5.1 - the version the server
+# has) on every pull request: a new API project, a changed health path or port also changes the service catalog, so there
+# is no paths filter. The release note check also becomes a required check later, and a required check that a filter skips
+# never reports and blocks every other pull request. The tests use temporary folders and test sites; nothing connects to a
+# server. Same rules as every workflow here (CiServiceTestsGuardTests): read-only token, no stored credential is read,
+# actions pinned to a COMMIT SHA, nothing that turns a red test green.
+on:
+  pull_request:
+  merge_group:
+    types: [checks_requested]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# The backup and restore tests run against a real mongod and the real Mongo tools: the same mongod version as
+# service-tests.yml; both digests are the ones MongoDB publishes. On GitHub a test that could not run is red (Run-Tests.ps1).
+env:
+  MONGODB_VERSION: "7.0.28"
+  MONGODB_SHA256: 79cd124714a0003f1d6109825bf5769a901ec03578bedd7845aede42da2801e0
+  MONGO_TOOLS_VERSION: "100.20.1"
+  MONGO_TOOLS_SHA256: 5a1a8aa2c87ca0685ffdcad403601b110d495d44afe579473b8f75ec46621c80
+
+# EES CI-ISRAF-01: a new commit on a pull request cancels that pull request's older run of this workflow; any other run
+# and any re-run get a group of their own (the run id), so they are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number }}-${{ github.event_name != 'pull_request' && github.run_id }}-${{ github.run_attempt != '1' && github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  release-tool-tests:
+    name: release-tool-tests
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # The owner's condition: warns only, until the open pull requests of the other modules are on main; then -WarnOnly goes.
+      - name: Release note check (warning only)
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/release/Test-ReleaseNotes.ps1 -WarnOnly
+
+      - name: Install mongod and the Mongo tools (pinned versions and digests)
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($item in @(@("windows/mongodb-windows-x86_64-$env:MONGODB_VERSION.zip", $env:MONGODB_SHA256), @("tools/db/mongodb-database-tools-windows-x86_64-$env:MONGO_TOOLS_VERSION.zip", $env:MONGO_TOOLS_SHA256))) {
+            $zip = Join-Path $env:RUNNER_TEMP (Split-Path $item[0] -Leaf)
+            Invoke-WebRequest -Uri "https://fastdl.mongodb.org/$($item[0])" -OutFile $zip -MaximumRetryCount 3 -RetryIntervalSec 5
+            if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $item[1]) { throw "digest mismatch: $($item[0])" }
+            Expand-Archive -LiteralPath $zip -DestinationPath "$env:RUNNER_TEMP/mongo"
+          }
+          "DITEN_TEST_MONGOD=$((Get-ChildItem "$env:RUNNER_TEMP/mongo" -Recurse -Filter mongod.exe).FullName)" >> $env:GITHUB_ENV
+          "DITEN_TEST_MONGO_TOOLS=$((Get-ChildItem "$env:RUNNER_TEMP/mongo" -Recurse -Filter mongodump.exe).DirectoryName)" >> $env:GITHUB_ENV
+
+      - name: Install IIS (the site layer is tested on its own configuration file)
+        run: powershell.exe -NoProfile -Command "Install-WindowsFeature -Name Web-Server -IncludeManagementTools -ErrorAction Stop"
+
+      - name: Release tool tests (Windows PowerShell 5.1)
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/release/tests/Run-Tests.ps1

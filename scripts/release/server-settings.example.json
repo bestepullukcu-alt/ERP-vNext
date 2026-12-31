@@ -1,0 +1,211 @@
+{
+  "repository": "ornek/depo",
+  "toolSha256": "",
+  "timeZone": "Europe/Istanbul",
+  "operatorsGroup": "Ornek-Yayincilar",
+  "maintenanceSite": "Ornek-Bakim",
+  "rolloutPackage": "",
+  "allowAuto": false,
+  "diskReserve": 5368709120,
+  "keepVersions": 2,
+  "keepBackups": 2,
+  "packageToken": "paket-belirteci",
+  "backupCertificate": "D:\\ornek\\ayarlar\\yedek.cer",
+  "protectedPaths": [],
+  "paths": {
+    "releases": "D:\\ornek\\surumler",
+    "packages": "D:\\ornek\\paketler",
+    "backups": "D:\\ornek\\yedekler",
+    "state": "D:\\ornek\\durum",
+    "config": "D:\\ornek\\ayarlar",
+    "secrets": "D:\\ornek\\gizli",
+    "mongodump": "D:\\ornek\\araclar\\mongodump.exe",
+    "gh": "D:\\ornek\\araclar\\gh.exe"
+  },
+  "window": {
+    "start": "22:00",
+    "end": "23:30",
+    "minimumLeftMinutes": 30,
+    "maxOutageMinutes": 30
+  },
+  "notify": {
+    "smtpHost": "posta.ornek.test",
+    "port": 587,
+    "useTls": true,
+    "from": "yayin@ornek.test",
+    "to": [
+      "sahip@ornek.test"
+    ],
+    "passwordName": "posta-parolasi"
+  },
+  "backupProtection": {
+    "employeeData": false,
+    "localBackupEncrypted": false,
+    "readers": [],
+    "confirmedBy": "",
+    "confirmedAt": ""
+  },
+  "mongoServers": [
+    {
+      "name": "ana",
+      "uri": "mongodb://127.0.0.1:27999",
+      "passwordName": "",
+      "writers": [
+        "platform",
+        "auth"
+      ],
+      "databases": [
+        "ornek_platform",
+        "ornek_auth"
+      ]
+    }
+  ],
+  "documentRoots": [
+    {
+      "service": "platform",
+      "path": "D:\\ornek\\belgeler"
+    }
+  ],
+  "services": {
+    "platform": {
+      "site": "Ornek-platform",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\platform",
+      "port": null
+    },
+    "auth": {
+      "site": "Ornek-auth",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\auth",
+      "port": null
+    },
+    "mdm": {
+      "site": "Ornek-mdm",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\mdm",
+      "port": null
+    },
+    "crm": {
+      "site": "Ornek-crm",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\crm",
+      "port": null
+    },
+    "dev-enablement": {
+      "site": "Ornek-dev-enablement",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\dev-enablement",
+      "port": null
+    },
+    "enterprise-strategy": {
+      "site": "Ornek-enterprise-strategy",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\enterprise-strategy",
+      "port": null
+    },
+    "hcm": {
+      "site": "Ornek-hcm",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\hcm",
+      "port": null
+    },
+    "human-capital": {
+      "site": "Ornek-human-capital",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\human-capital",
+      "port": null
+    },
+    "inventory": {
+      "site": "Ornek-inventory",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\inventory",
+      "port": null
+    },
+    "management-governance": {
+      "site": null,
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": null,
+      "port": null
+    },
+    "manufacturing": {
+      "site": "Ornek-manufacturing",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\manufacturing",
+      "port": null
+    },
+    "planning": {
+      "site": "Ornek-planning",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\planning",
+      "port": null
+    },
+    "ppm": {
+      "site": "Ornek-ppm",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\ppm",
+      "port": null
+    },
+    "procurement": {
+      "site": "Ornek-procurement",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\procurement",
+      "port": null
+    },
+    "pvg": {
+      "site": "Ornek-pvg",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\pvg",
+      "port": null
+    },
+    "safety-stock": {
+      "site": "Ornek-safety-stock",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\safety-stock",
+      "port": null
+    },
+    "supply-chain": {
+      "site": "Ornek-supply-chain",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\supply-chain",
+      "port": null
+    },
+    "talent-ecosystem": {
+      "site": "Ornek-talent-ecosystem",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\talent-ecosystem",
+      "port": null
+    },
+    "gateway": {
+      "site": "Ornek-gateway",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\gateway",
+      "port": null
+    },
+    "web": {
+      "site": "Ornek-web",
+      "liveCommit": "unknown",
+      "knownDown": false,
+      "persistentRoot": "D:\\ornek\\uygulama\\web",
+      "port": null
+    }
+  }
+}
