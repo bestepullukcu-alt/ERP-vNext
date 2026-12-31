@@ -221,4 +221,20 @@
   <data name="ContentConcurrencyConflict" xml:space="preserve"><value>Bu içerik siz düzenlerken başka biri tarafından değiştirildi. Sayfayı yenileyip değişikliklerinizi yeniden uygulayın.</value></data>
   <data name="ProductPickerUnavailable" xml:space="preserve"><value>Ürün listesi şu anda kullanılamıyor.</value></data>
   <data name="ProductSearchPlaceholder" xml:space="preserve"><value>Ürün adı veya kodu yazın…</value></data>
+  <data name="HcpFacing" xml:space="preserve"><value>Doktora gösterilebilir</value></data>
+  <data name="HcpFacingHint" xml:space="preserve"><value>Otomatik: yalnız yayımlanmış ve MLR onaylı bir yol tam bu dosyayı ve adresi kapsıyorsa gösterilir. Evet ya da Hayır sizin kararınızdır ve önceliklidir.</value></data>
+  <data name="HcpFacingAuto" xml:space="preserve"><value>Otomatik (MLR onayına göre)</value></data>
+  <data name="HcpFacingYes" xml:space="preserve"><value>Evet</value></data>
+  <data name="HcpFacingNo" xml:space="preserve"><value>Hayır</value></data>
+  <data name="HcpFacingSourceManual" xml:space="preserve"><value>Elle</value></data>
+  <data name="HcpFacingSourceMlr" xml:space="preserve"><value>MLR onayı</value></data>
+  <data name="HcpFacingSourceNone" xml:space="preserve"><value>—</value></data>
+  <data name="HcpFacingReconfirm" xml:space="preserve"><value>Belge, adres ya da dosya sürümü değişti; bu yüzden “Evet” kaldırıldı. Yeni materyali kontrol edip yeniden seçin.</value></data>
+  <data name="PinnedFileVersion" xml:space="preserve"><value>Sabitlenmiş sürüm</value></data>
+  <data name="NewerDocumentVersionAvailable" xml:space="preserve"><value>Belgenin daha yeni bir sürümü var (v{0})</value></data>
+  <data name="RepinFileVersion" xml:space="preserve"><value>Kaydederken belgenin güncel sürümünü kullan</value></data>
+  <data name="FileVersionNotPinned" xml:space="preserve"><value>Sürüm sabitlenmemiş — içeriği kaydedin</value></data>
+  <data name="FileDocumentNotFound" xml:space="preserve"><value>Belge bulunamadı ya da belgeyi görme yetkiniz yok. İçerik kaydedilmedi.</value></data>
+  <data name="FileDownloadNotPermitted" xml:space="preserve"><value>Bu belgeyi indirme yetkiniz yok; bu yüzden içeriğe bağlanamaz. İçerik kaydedilmedi.</value></data>
+  <data name="FileDependencyUnavailable" xml:space="preserve"><value>Belge sistemine şu anda ulaşılamıyor. İçerik kaydedilmedi; yeniden deneyin.</value></data>
 </root>

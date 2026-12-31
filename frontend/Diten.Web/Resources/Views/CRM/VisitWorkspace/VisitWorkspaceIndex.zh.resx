@@ -377,4 +377,10 @@
   <data name="UnpLightHint" xml:space="preserve"><value>无需演示；填写简短报告即可。</value></data>
   <data name="Err_planned_visit_depth_invalid" xml:space="preserve"><value>无法识别拜访类型；请刷新页面后重试。</value></data>
   <data name="Err_planned_visit_depth_unplanned_only" xml:space="preserve"><value>只有计划外拜访才能选择短拜访。</value></data>
+  <data name="UnpSearching" xml:space="preserve"><value>正在搜索…</value></data>
+  <data name="UnpSearchFailed" xml:space="preserve"><value>搜索未能完成。请重新输入以重试。</value></data>
+  <data name="UnpPharmacyNoMatches" xml:space="preserve"><value>未找到药店。</value></data>
+  <data name="E3BeginLight" xml:space="preserve"><value>开始拜访</value></data>
+  <data name="AlertText_today_start_light" xml:space="preserve"><value>到达机构后开始拜访；完成证据步骤后将打开短拜访页面。</value></data>
+  <data name="Action_visit" xml:space="preserve"><value>返回拜访</value></data>
 </root>

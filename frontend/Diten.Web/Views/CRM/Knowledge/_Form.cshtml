@@ -1,5 +1,6 @@
 @model Diten.Web.Models.CRM.KnowledgeContentEditViewModel
 @using Diten.Web.Controllers.CRM
+@using Diten.Web.Models.CRM
 @using Diten.Web.Views.CRM.Knowledge
 @using Microsoft.AspNetCore.Mvc.Localization
 @using System.Text.Json
@@ -12,6 +13,17 @@
         var label = Localizer[prefix + code];
         return label.IsResourceNotFound ? code : label.Value;
     }
+
+    private string HcpFacingLabel(string code) => code switch
+    {
+        "auto" => Localizer["HcpFacingAuto"].Value,
+        "yes" => Localizer["HcpFacingYes"].Value,
+        "no" => Localizer["HcpFacingNo"].Value,
+        _ => code
+    };
+
+    private static string FileSize(long bytes) =>
+        bytes >= 1024 * 1024 ? $"{bytes / (1024d * 1024d):0.#} MB" : $"{Math.Max(1, bytes / 1024d):0} KB";
 }
 @{
     // Convenience source-system suggestions for the external-reference picker (Select2 is in tags mode — any custom value
@@ -278,6 +290,29 @@
                         </a>
                     </div>
                     <small class="text-muted">@Localizer["ContentPointerHelp"]</small>
+                    @* MOD-0162-FU06 — the stored binding (read from CRM on every draw) and the re-pin box: Edit only, a new
+                       content pins the current version by itself. *@
+                    @if (Model.ContentId.HasValue)
+                    {
+                        if (Model.FileBinding?.Pinned is { } pinned)
+                        {
+                            <div class="small mt-2 text-break" id="pinnedFileVersion">
+                                <i class="bx bx-pin me-1" aria-hidden="true"></i>@Localizer["PinnedFileVersion"]: v@(pinned.VersionNumber) · @pinned.FileName · @FileSize(pinned.ByteSize)
+                                @if (Model.FileBinding.NewerVersionNumber is { } newer)
+                                {
+                                    <span class="badge bg-label-info ms-1" id="newerDocumentVersion">@Localizer["NewerDocumentVersionAvailable", newer]</span>
+                                }
+                            </div>
+                        }
+                        else if (Model.FileBinding?.NotPinned == true)
+                        {
+                            <div class="small mt-2 text-warning-emphasis" id="fileVersionNotPinned"><i class="bx bx-error-circle me-1" aria-hidden="true"></i>@Localizer["FileVersionNotPinned"]</div>
+                        }
+                        <div class="form-check mt-2">
+                            <input asp-for="RepinFileVersion" class="form-check-input" />
+                            <label asp-for="RepinFileVersion" class="form-check-label">@Localizer["RepinFileVersion"]</label>
+                        </div>
+                    }
                 </div>
 
                 <div class="content-pointer-field" data-source="url">
@@ -293,6 +328,22 @@
                 <div class="content-pointer-field" data-source="asset">
                     <label asp-for="ContentAssetRef" class="form-label fw-medium">@Localizer["ContentAssetRef"]</label>
                     <input asp-for="ContentAssetRef" class="form-control" />
+                </div>
+
+                @* MOD-0162-FU06 §4.3 — "can be shown to doctors". form.js clears a visible "yes" when the document, the address
+                   or the re-pin box changes, and keeps in HcpFacingState whether the author chose the value in this opening. *@
+                <div class="mt-4 pt-3 border-top" id="hcpFacingField">
+                    <label asp-for="HcpFacingSetting" class="form-label fw-medium">@Localizer["HcpFacing"]
+                        <i class="bx bx-info-circle text-muted ms-1" title="@Localizer["HcpFacingHint"].Value" data-bs-toggle="tooltip" aria-hidden="true"></i></label>
+                    <div class="diten-field">
+                        <i class="bx bx-user-check diten-field-icon" aria-hidden="true"></i>
+                        <select asp-for="HcpFacingSetting" class="select2 form-select" title="@Localizer["HcpFacingHint"].Value" aria-describedby="hcpFacingReconfirm">
+                            <option value="">@Localizer["SelectOption"]</option>
+                            @foreach (var x in Model.HcpFacingSettings) { <option value="@x">@HcpFacingLabel(x)</option> }
+                        </select>
+                    </div>
+                    <input type="hidden" id="HcpFacingState" name="HcpFacingState" value="@Model.HcpFacingState" />
+                    <div id="hcpFacingReconfirm" role="status" class="small mt-1 text-warning-emphasis @(Model.HcpFacingState == KnowledgeHcpFacingStates.Reconfirm ? "" : "d-none")"><i class="bx bx-error-circle me-1" aria-hidden="true"></i>@Localizer["HcpFacingReconfirm"]</div>
                 </div>
             </div>
         </section>

@@ -10,6 +10,8 @@
         value is null || (value is string s && string.IsNullOrWhiteSpace(s)) ? "-" : value.ToString()!;
 
     // File-preview thumbnail / type icon (mirrors the CRM Knowledge list). Url/FileRef are POINTERS, never inline data.
+    // MOD-0162-FU06 — the page previews the PINNED version (what the rep is served); an unpinned record its current one.
+    var pinnedQuery = c.File is { } file ? $"?versionId={file.VersionId}" : string.Empty;
     var previewUrl = c.Url ?? string.Empty;
     var isImageUrl = System.Text.RegularExpressions.Regex.IsMatch(previewUrl, @"\.(png|jpe?g|gif|webp|svg)(\?.*)?$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
     string PreviewIcon()
@@ -42,7 +44,7 @@
             {
                 @* FileRef is a Document Management controlled-document id — stream its bytes; an image document renders,
                    a PDF/other doc <img> can't paint degrades to the type/doc icon via onerror. *@
-                <img src="/CRM/Knowledge/document-preview/@c.FileRef" class="rounded border flex-shrink-0" style="width:40px;height:40px;object-fit:contain;background:var(--bs-body-bg);"
+                <img src="/CRM/Knowledge/document-preview/@(c.FileRef)@pinnedQuery" class="rounded border flex-shrink-0" style="width:40px;height:40px;object-fit:contain;background:var(--bs-body-bg);"
                      alt="" onerror="this.outerHTML='<span class=&quot;rounded border d-inline-flex align-items-center justify-content-center text-muted flex-shrink-0 bg-label-secondary&quot; style=&quot;width:40px;height:40px;&quot;><i class=&quot;icon-base bx @PreviewIcon()&quot;></i></span>';">
             }
             else
@@ -212,7 +214,7 @@
                                     <div class="mt-2 d-flex align-items-center flex-wrap gap-2">
                                         @if (docRef.HasFile)
                                         {
-                                            <a href="/CRM/Knowledge/document-preview/@docRef.DocumentId" target="_blank" rel="noopener" class="btn btn-sm btn-label-primary">
+                                            <a href="/CRM/Knowledge/document-preview/@(docRef.DocumentId)@pinnedQuery" target="_blank" rel="noopener" class="btn btn-sm btn-label-primary">
                                                 <i class="bx bx-show me-1"></i>@Localizer["QuickView"]
                                             </a>
                                         }
@@ -226,6 +228,26 @@
                                 {
                                     <div class="backbone-preview-value mt-1 text-break">@Show(c.FileRef)</div>
                                 }
+                                @if (c.File is { } pinned)
+                                {
+                                    <div class="small text-muted mt-1 text-break" id="pinnedFileVersion">@Localizer["PinnedFileVersion"]: v@(pinned.VersionNumber), SHA-256 @(pinned.Checksum.Length > 12 ? pinned.Checksum[..12] : pinned.Checksum)</div>
+                                }
+                                else if (c.FileVersionNotPinned)
+                                {
+                                    <div class="small text-warning-emphasis mt-1" id="fileVersionNotPinned"><i class="bx bx-error-circle me-1" aria-hidden="true"></i>@Localizer["FileVersionNotPinned"]</div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field">
+                            <i class="bx bx-user-check"></i>
+                            <div>
+                                <div class="backbone-preview-label">@Localizer["HcpFacing"]</div>
+                                <div class="mt-1" id="hcpFacingValue">
+                                    <span class="backbone-preview-value">@Localizer[c.HcpFacing ? "HcpFacingYes" : "HcpFacingNo"]</span>
+                                    <span class="badge bg-label-secondary ms-1">@Localizer[c.HcpFacingSource switch { "manual" => "HcpFacingSourceManual", "mlr" => "HcpFacingSourceMlr", _ => "HcpFacingSourceNone" }]</span>
+                                </div>
                             </div>
                         </div>
                     </div>

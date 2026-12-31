@@ -99,7 +99,7 @@
   <data name="Signed" xml:space="preserve"><value>تم تسجيل توقيع الطبيب.</value></data>
   <data name="EnterReport" xml:space="preserve"><value>إدخال التقرير</value></data>
   <data name="Later" xml:space="preserve"><value>سأدخله لاحقًا</value></data>
-  <data name="LaterHint" xml:space="preserve"><value>خلال 48 ساعة · العودة إلى التقويم</value></data>
+  <data name="LaterHint" xml:space="preserve"><value>العودة إلى التقويم</value></data>
   <data name="CaptureFailed" xml:space="preserve"><value>تعذر حفظ العرض؛ ستتم إعادة المحاولة.</value></data>
   <data name="ImagePlaceholder" xml:space="preserve"><value>صورة محتوى معتمدة</value></data>
   <data name="Err_visit_execution_finished" xml:space="preserve"><value>انتهت الزيارة بالفعل.</value></data>
@@ -145,4 +145,19 @@
   <data name="ProductsAdded" xml:space="preserve"><value>تمت إضافة المنتج.</value></data>
   <data name="LightVisitText" xml:space="preserve"><value>زيارة قصيرة — العرض التقديمي غير إلزامي.</value></data>
   <data name="OpenPresentation" xml:space="preserve"><value>فتح العرض التقديمي</value></data>
+  <data name="VisitNotePlaceholderPharmacy" xml:space="preserve"><value>ملاحظة حرة (لا تراها الصيدلية) · تُنقل إلى التقرير</value></data>
+  <data name="SignatureTitleApprovalPharmacy" xml:space="preserve"><value>تأكيد الصيدلية</value></data>
+  <data name="SignatureTitleSamplePharmacy" xml:space="preserve"><value>تسليم العينة · توقيع مسؤول الصيدلية</value></data>
+  <data name="SignatureTextApprovalPharmacy" xml:space="preserve"><value>تطلب شركتك تأكيد الصيدلية للزيارة.</value></data>
+  <data name="SignatureTextSamplePharmacy" xml:space="preserve"><value>طُلبت عينة: يوقّع مسؤول الصيدلية عند التسليم.</value></data>
+  <data name="ConfirmVisitPharmacy" xml:space="preserve"><value>أؤكد الزيارة (مسؤول الصيدلية)</value></data>
+  <data name="SignedPharmacy" xml:space="preserve"><value>تم تسجيل توقيع مسؤول الصيدلية.</value></data>
+  <data name="StartedLineNoAccount" xml:space="preserve"><value>بدأت {0}</value></data>
+  <data name="DoctorScreenPharmacy" xml:space="preserve"><value>شاشة الصيدلية</value></data>
+  <data name="DoctorScreenHintPharmacy" xml:space="preserve"><value>شاشة الصيدلية · ملاحظات المندوب مخفية</value></data>
+  <data name="BackToDoctorPharmacy" xml:space="preserve"><value>العودة إلى وضع الصيدلية</value></data>
+  <data name="DoctorModePharmacy" xml:space="preserve"><value>التبديل إلى وضع الصيدلية</value></data>
+  <data name="DoctorSeesPharmacy" xml:space="preserve"><value>ترى الصيدلية · {0}</value></data>
+  <data name="ForThisDoctorPharmacy" xml:space="preserve"><value>لهذه الصيدلية</value></data>
+  <data name="LaterHintUntil" xml:space="preserve"><value>في موعد أقصاه: {0} · العودة إلى التقويم</value></data>
 </root>

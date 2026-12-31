@@ -561,6 +561,8 @@ public sealed class KnowledgePathReleaseTests
     private sealed class RevisionRepo : IKnowledgePathRevisionRepository
     {
         public List<KnowledgePathRevision> Items { get; } = new();
+        public Task<IReadOnlyList<KnowledgePathReleaseStepFiles>> ListReleaseStateStepFilesAsync(Guid t, CancellationToken ct)
+            => Task.FromResult<IReadOnlyList<KnowledgePathReleaseStepFiles>>([]);
         public Task<KnowledgePathRevision?> GetByIdAsync(Guid t, Guid id, CancellationToken ct) => Task.FromResult(Items.FirstOrDefault(x => x.TenantId == t && x.Id == id));
         public Task<IReadOnlyList<KnowledgePathRevision>> ListByPathAsync(Guid t, Guid pathId, CancellationToken ct)
             => Task.FromResult((IReadOnlyList<KnowledgePathRevision>)Items.Where(x => x.TenantId == t && x.PathId == pathId).OrderBy(x => x.RevisionNumber).ToList());

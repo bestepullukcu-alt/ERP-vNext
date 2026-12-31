@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Diten.Platform.Domain.Enums.Tasks;
 
 namespace Diten.Platform.Application.Features.Tasks;
@@ -1943,3 +1944,144 @@ public sealed record TaskLinkCandidateDto(Guid Id, string Title);
 /// ceiling with matches left unjudged (the reader should narrow the search).
 /// </summary>
 public sealed record TaskLinkCandidatesDto(IReadOnlyList<TaskLinkCandidateDto> Items, bool Truncated);
+
+// ---- MOD-0024-FU04 — what an agent connector may read (api/v1/agent-work-items). The names are the contract with the
+// ---- MCP process and are pinned by tests/Shared/AgentWorkItems/*.json. These records are an ALLOW-LIST: a comment, a
+// ---- waiting reason, a decline reason, a tag, a checklist text or a person's name has no member here on purpose.
+
+/// <summary>Why an agent endpoint refused the request's own input.</summary>
+public static class AgentTaskReasonCodes
+{
+    public const string ArgumentInvalid = "AGENT_TASK_ARGUMENT_INVALID";
+    public const string CursorInvalid = "AGENT_TASK_CURSOR_INVALID";
+
+    /// <summary>The call could not be recorded, so its result is not given.</summary>
+    public const string AuditUnavailable = "AUDIT_UNAVAILABLE";
+}
+
+/// <summary>Which input is wrong and what the rule is. The value itself is never repeated.</summary>
+public sealed record AgentTaskErrorDto(
+    [property: JsonPropertyName("field")] string Field,
+    [property: JsonPropertyName("rule")] string Rule);
+
+/// <summary>"May this token enter?" — answered without any work data.</summary>
+public sealed record AgentAccessDto(
+    [property: JsonPropertyName("contract_version")] string ContractVersion,
+    [property: JsonPropertyName("environment")] string Environment)
+{
+    /// <summary>Changes whenever a field, a query name or a code of this contract changes.</summary>
+    public const string CurrentContractVersion = "1.1";
+}
+
+/// <summary><c>as_of</c>: the server's clock BEFORE the page was read — the next <c>changed_since</c>.</summary>
+public sealed record AgentTaskPageDto(
+    [property: JsonPropertyName("contract_version")] string ContractVersion,
+    [property: JsonPropertyName("as_of")] DateTimeOffset AsOf,
+    [property: JsonPropertyName("items")] IReadOnlyList<AgentTaskPageEntryDto> Items,
+    [property: JsonPropertyName("next_cursor")] string? NextCursor);
+
+/// <summary>An item and the cursor of what follows it: the MCP process may have to stop at any item (result size).</summary>
+public sealed record AgentTaskPageEntryDto(
+    [property: JsonPropertyName("item")] AgentTaskSummaryDto Item,
+    [property: JsonPropertyName("cursor_after")] string CursorAfter);
+
+public sealed record AgentTaskAnswerDto(
+    [property: JsonPropertyName("contract_version")] string ContractVersion,
+    [property: JsonPropertyName("item")] AgentTaskDetailDto Item);
+
+public record AgentTaskSummaryDto
+{
+    [JsonPropertyName("id")] public Guid Id { get; init; }
+    [JsonPropertyName("state")] public string State { get; init; } = string.Empty;
+    [JsonPropertyName("task_type")] public string? TaskType { get; init; }
+    [JsonPropertyName("priority")] public string Priority { get; init; } = string.Empty;
+
+    /// <summary>The creator's own text. Null when somebody else changed it last (<see cref="EditedByPerson"/>).</summary>
+    [JsonPropertyName("title")] public string? Title { get; init; }
+    [JsonPropertyName("edited_by_person")] public bool EditedByPerson { get; init; }
+    [JsonPropertyName("created_at")] public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>The newest change of the task, its checklist and its subtasks; the opening when nothing changed.</summary>
+    [JsonPropertyName("updated_at")] public DateTimeOffset UpdatedAt { get; init; }
+    [JsonPropertyName("due_at")] public DateTimeOffset? DueAt { get; init; }
+    [JsonPropertyName("start_at")] public DateTimeOffset? StartAt { get; init; }
+    [JsonPropertyName("planned_at")] public DateTimeOffset? PlannedAt { get; init; }
+
+    /// <summary>Who took the work on. Empty until somebody did. An id, never a name.</summary>
+    [JsonPropertyName("owner_key")] public Guid? OwnerKey { get; init; }
+
+    /// <summary>Who is being asked, while the task waits for that person's answer.</summary>
+    [JsonPropertyName("proposed_assignee_key")] public Guid? ProposedAssigneeKey { get; init; }
+    [JsonPropertyName("pool_key")] public Guid? PoolKey { get; init; }
+
+    /// <summary>The CANDIDATE reviewer, not the person who decided.</summary>
+    [JsonPropertyName("reviewer_key")] public Guid? ReviewerKey { get; init; }
+    [JsonPropertyName("checklist")] public AgentTaskChecklistDto Checklist { get; init; } = new(0, 0, 0);
+    [JsonPropertyName("subtasks")] public AgentTaskSubtasksDto Subtasks { get; init; } = new(0, 0);
+}
+
+/// <summary>One task read by id: the summary and what a list does not carry.</summary>
+public sealed record AgentTaskDetailDto : AgentTaskSummaryDto
+{
+    public AgentTaskDetailDto(AgentTaskSummaryDto summary)
+        : base(summary)
+    {
+    }
+
+    [JsonPropertyName("description")] public string? Description { get; init; }
+    [JsonPropertyName("estimate_hours")] public decimal? EstimateHours { get; init; }
+    [JsonPropertyName("review_required")] public bool ReviewRequired { get; init; }
+    [JsonPropertyName("completed_at")] public DateTimeOffset? CompletedAt { get; init; }
+    [JsonPropertyName("cancelled_at")] public DateTimeOffset? CancelledAt { get; init; }
+    [JsonPropertyName("version")] public int Version { get; init; }
+}
+
+public sealed record AgentTaskChecklistDto(
+    [property: JsonPropertyName("open")] int Open,
+    [property: JsonPropertyName("done")] int Done,
+    [property: JsonPropertyName("blocking_open")] int BlockingOpen);
+
+public sealed record AgentTaskSubtasksDto(
+    [property: JsonPropertyName("open")] int Open,
+    [property: JsonPropertyName("done")] int Done);
+
+/// <summary>The codes a connector needs so that it never makes one up.</summary>
+public sealed record AgentTaskReferenceDto(
+    [property: JsonPropertyName("contract_version")] string ContractVersion,
+    [property: JsonPropertyName("task_types")] IReadOnlyList<AgentTaskTypeDto> TaskTypes,
+    [property: JsonPropertyName("states")] IReadOnlyList<string> States,
+    [property: JsonPropertyName("priorities")] IReadOnlyList<string> Priorities,
+    [property: JsonPropertyName("limits")] AgentTaskLimitsDto Limits,
+    [property: JsonPropertyName("not_available_yet")] IReadOnlyList<string> NotAvailableYet)
+{
+    /// <summary>
+    /// Fields, filters and tools the approved contract names but this version does not answer. Said out loud, so that an
+    /// absent field is not read as an empty one.
+    /// </summary>
+    public static readonly IReadOnlyList<string> NotAvailableInThisVersion =
+    [
+        // filters
+        "function", "own_only",
+        // fields
+        "external_ref", "official_deadline", "official_deadline_status", "proposal_decision", "proposed_by_agent",
+        "country", "product", "procedure", "governing_document", "watcher_keys", "came_back", "reason_code",
+        "waiting_reason", "merged", "own_notes", "comments", "comments_omitted", "text_access", "tags",
+        "evidence_text", "decision_note", "confidentiality",
+        // reference lists
+        "read_scope", "functions", "pools", "reject_reasons", "countries", "products", "procedures",
+        // tools
+        "workitem_propose", "workitem_update_proposed", "workitem_add_note", "workitem_propose_close"
+    ];
+}
+
+public sealed record AgentTaskTypeDto(
+    [property: JsonPropertyName("code")] string Code,
+    [property: JsonPropertyName("name")] string Name);
+
+public sealed record AgentTaskLimitsDto(
+    [property: JsonPropertyName("page_size_min")] int PageSizeMin,
+    [property: JsonPropertyName("page_size_max")] int PageSizeMax,
+    [property: JsonPropertyName("page_size_default")] int PageSizeDefault)
+{
+    public static readonly AgentTaskLimitsDto Current = new(1, 25, 25);
+}

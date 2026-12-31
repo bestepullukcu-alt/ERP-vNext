@@ -31,6 +31,20 @@ public sealed partial class KnowledgeController : Controller
     /// <summary>CRM <c>KnowledgeReasonCodes.ContentConcurrencyConflict</c> (409 on update, WP-E2E-FIX-2).</summary>
     internal const string ContentConcurrencyConflictCode = "knowledge_content_concurrency_conflict";
 
+    /// <summary>Coded CRM write failures shown as one sentence in the user's language: code → KnowledgeIndex key.</summary>
+    private static readonly IReadOnlyDictionary<string, string> WriteErrorKeys = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        [ContentConcurrencyConflictCode] = "ContentConcurrencyConflict",
+        // MOD-0162-FU06 — the file version could not be bound; nothing was written.
+        ["knowledge_file_document_not_found"] = "FileDocumentNotFound",
+        ["knowledge_file_download_not_permitted"] = "FileDownloadNotPermitted",
+        ["knowledge_file_dependency_unavailable"] = "FileDependencyUnavailable",
+        ["knowledge_file_version_not_pinned"] = "FileVersionNotPinned"
+    };
+
+    /// <summary>What CRM stores for a new content when nothing is chosen.</summary>
+    private const string DefaultHcpFacingSetting = "auto";
+
     private readonly HttpClient _httpClient;
     private readonly string _gatewayUrl;
     private readonly IStringLocalizer<SharedResource> _sharedLocalizer;
@@ -64,7 +78,8 @@ public sealed partial class KnowledgeController : Controller
         var model = new KnowledgeContentEditViewModel
         {
             EffectiveFrom = DateTimeOffset.Now,
-            ContentCode = SuggestContentCode()
+            ContentCode = SuggestContentCode(),
+            HcpFacingSetting = DefaultHcpFacingSetting
         };
         await PopulateContractOptionsAsync(model, cancellationToken);
         return View($"{ViewRoot}/Create.cshtml", model);
@@ -110,6 +125,7 @@ public sealed partial class KnowledgeController : Controller
         }
 
         var model = ToEditModel(content);
+        model.FileBinding = await LoadFileBindingAsync(content, cancellationToken);
         await PopulateContractOptionsAsync(model, cancellationToken);
         return View($"{ViewRoot}/Edit.cshtml", model);
     }
@@ -121,11 +137,7 @@ public sealed partial class KnowledgeController : Controller
         if (RequirePage(ManagePermission, ManageFallback) is { } denied) return denied;
         model.ContentId = id;
         NormalizeExternalReferences(model.ExternalReferences);
-        if (!ModelState.IsValid)
-        {
-            await PopulateContractOptionsAsync(model, cancellationToken);
-            return View($"{ViewRoot}/Edit.cshtml", model);
-        }
+        if (!ModelState.IsValid) return await EditAgainAsync(id, model, cancellationToken);
 
         var response = await SendGatewayAsync(HttpMethod.Put, $"/api/crm/knowledge/contents/{id}", ToPayload(model, includeCode: false), cancellationToken);
         if (response is not null && response.IsSuccessStatusCode)
@@ -135,8 +147,31 @@ public sealed partial class KnowledgeController : Controller
         }
 
         AddGatewayErrors(model, await ExtractErrorsAsync(response, cancellationToken));
-        await PopulateContractOptionsAsync(model, cancellationToken);
+        return await EditAgainAsync(id, model, cancellationToken);
+    }
+
+    // The posted model does not carry the stored file binding: it is read again. An unreadable record draws neither the
+    // pinned row nor the "not pinned" warning.
+    private async Task<IActionResult> EditAgainAsync(Guid id, KnowledgeContentEditViewModel model, CancellationToken ct)
+    {
+        model.FileBinding = await LoadContentAsync(id, ct) is { } stored ? await LoadFileBindingAsync(stored, ct) : null;
+        await PopulateContractOptionsAsync(model, ct);
         return View($"{ViewRoot}/Edit.cshtml", model);
+    }
+
+    private async Task<KnowledgeFileBindingViewModel> LoadFileBindingAsync(KnowledgeContentDetailViewModel content, CancellationToken ct)
+    {
+        var binding = new KnowledgeFileBindingViewModel { Pinned = content.File, NotPinned = content.FileVersionNotPinned };
+        if (content.File is { } file
+            && await LoadDocumentDataAsync(file.DocumentId, ct) is { } document
+            && document.TryGetProperty("currentVersionNumber", out var number)
+            && number.ValueKind == JsonValueKind.Number && number.TryGetInt32(out var current)
+            && current > file.VersionNumber)
+        {
+            binding.NewerVersionNumber = current;
+        }
+
+        return binding;
     }
 
     [HttpGet("Details/{id:guid}")]
@@ -168,14 +203,15 @@ public sealed partial class KnowledgeController : Controller
     public IActionResult Taxonomy()
         => RequirePage(SubjectReadPermission, ReadPermission, ReadFallback) ?? View($"{ViewRoot}/Taxonomy.cshtml");
 
-    // Streams the current version of a Document Management controlled document INLINE (no attachment disposition) so the
-    // browser previews it (PDF/image) in place. The gateway still enforces auth/tenant on the underlying download.
+    // Streams one version of a Document Management controlled document INLINE (no attachment disposition) so the browser
+    // previews it (PDF/image) in place: the given version (the detail page passes the pinned one), else the current version
+    // (list thumbnail and path form, K-FU06-16). The gateway still enforces auth/tenant on the underlying download.
     [HttpGet("document-preview/{documentId:guid}")]
-    public async Task<IActionResult> DocumentPreview(Guid documentId, CancellationToken ct)
+    public async Task<IActionResult> DocumentPreview(Guid documentId, [FromQuery] Guid? versionId, CancellationToken ct)
     {
         if (RequirePage(ReadPermission, ReadFallback) is { } denied) return denied;
 
-        var versionId = await ResolveCurrentVersionIdAsync(documentId, ct);
+        versionId ??= await ResolveCurrentVersionIdAsync(documentId, ct);
         if (versionId is null) return NotFound();
 
         var download = await SendGatewayAsync(
@@ -416,6 +452,7 @@ public sealed partial class KnowledgeController : Controller
         if (contract is null || !contract.IsReady || !contract.Features.SupportsKnowledgeContentManagement)
         {
             model.ContractError = "KnowledgeContractUnavailable";
+            KeepModelValuesSelectable(model);
             return;
         }
 
@@ -424,9 +461,36 @@ public sealed partial class KnowledgeController : Controller
         model.ContentTypes = WithoutRetired(contract.Vocabularies.ContentTypes, RetiredContentType, model.ContentType);
         model.ContentStatuses = contract.Vocabularies.ContentStatuses;
         model.ContentSources = WithoutRetired(contract.Vocabularies.ContentSources, RetiredContentSource, model.Source);
+        model.HcpFacingSettings = contract.Vocabularies.HcpFacingSettings;
 
         await PopulateReferenceOptionsAsync(model, ct);
+        KeepModelValuesSelectable(model);
     }
+
+    // MOD-0162-FU06 §11.1 — a value the model carries is never lost because its option list could not be read: every select
+    // that lacks it gets it as one option, without another call. An empty model value adds nothing.
+    private static void KeepModelValuesSelectable(KnowledgeContentEditViewModel model)
+    {
+        model.ContentTypes = WithValue(model.ContentTypes, model.ContentType);
+        model.ContentStatuses = WithValue(model.ContentStatuses, model.ContentStatus);
+        model.ContentSources = WithValue(model.ContentSources, model.Source);
+        model.HcpFacingSettings = WithValue(model.HcpFacingSettings, model.HcpFacingSetting);
+        model.SubjectOptions = WithOption(model.SubjectOptions, model.SubjectId?.ToString());
+        model.TopicOptions = WithOption(model.TopicOptions, model.TopicId?.ToString());
+        model.AudienceProfileOptions = WithOption(model.AudienceProfileOptions, model.AudienceProfileId?.ToString());
+        model.ConceptNodeOptions = WithOption(model.ConceptNodeOptions, model.ConceptNodeId?.ToString());
+        model.ProductOptions = WithOption(model.ProductOptions, model.ProductId?.ToString());
+        model.CampaignOptions = WithOption(model.CampaignOptions, model.CampaignId?.ToString());
+        model.DocumentOptions = WithOption(model.DocumentOptions, model.FileRef);
+    }
+
+    private static IReadOnlyList<string> WithValue(IReadOnlyList<string> values, string? value) =>
+        string.IsNullOrWhiteSpace(value) || values.Contains(value, StringComparer.OrdinalIgnoreCase) ? values : [value, .. values];
+
+    private static IReadOnlyList<KnowledgeOptionViewModel> WithOption(IReadOnlyList<KnowledgeOptionViewModel> options, string? value) =>
+        string.IsNullOrWhiteSpace(value) || options.Any(o => string.Equals(o.Value, value, StringComparison.OrdinalIgnoreCase))
+            ? options
+            : [new KnowledgeOptionViewModel { Value = value, Label = value }, .. options];
 
     // Server-populates the reference picker dropdowns from the gateway. Subject/Topic/AudienceProfile come from the
     // Knowledge taxonomy; Brand/Product from MDM; Campaign from CRM; ConceptType/ConceptNode from the MOD-0162-FU03
@@ -789,11 +853,11 @@ public sealed partial class KnowledgeController : Controller
     // user's language; the English message is not shown. Anything else stays a summary error as before.
     private void AddGatewayErrors(KnowledgeContentEditViewModel model, IReadOnlyList<string> errors)
     {
-        // WP-E2E-FIX-2 — a lost optimistic write ([code, message]) is one sentence in the user's language.
-        if (errors.Contains(ContentConcurrencyConflictCode))
+        // WP-E2E-FIX-2 — a lost optimistic write or an unbound file ([code, message]) is one sentence in the user's language.
+        if (errors.FirstOrDefault(WriteErrorKeys.ContainsKey) is { } coded)
         {
-            model.WriteErrorKey = "ContentConcurrencyConflict";
-            ModelState.AddModelError(nameof(model.WriteErrorKey), ContentConcurrencyConflictCode);
+            model.WriteErrorKey = WriteErrorKeys[coded];
+            ModelState.AddModelError(nameof(model.WriteErrorKey), coded);
             return;
         }
 
@@ -812,6 +876,9 @@ public sealed partial class KnowledgeController : Controller
         // WP-CL-FE-5 — always a list: the form owns the whole ref set, so [] (nothing selected) clears it on CRM. A null
         // would mean "keep" and silently resurrect a ref the user removed.
         var claimRefs = ToClaimRefPayload(m.ClaimRefs);
+        // MOD-0162-FU06 (K-FU06-25) — only a value the author chose in this opening is sent; an untouched or cleared select
+        // goes empty and CRM decides (a stored "yes" is never confirmed again by the form itself).
+        var hcpFacingSetting = m.HcpFacingState == KnowledgeHcpFacingStates.Chosen ? m.HcpFacingSetting : null;
 
         return includeCode
             ? new
@@ -820,14 +887,15 @@ public sealed partial class KnowledgeController : Controller
                 m.AudienceProfileId, m.ConceptNodeId, m.BrandId, m.ProductId, m.CampaignId, m.SegmentId,
                 m.LanguageCode, m.Summary, m.ContentBodyRef, m.ContentAssetRef, m.FileRef, m.Url, m.ContentVersion,
                 m.EffectiveFrom, m.EffectiveTo, m.Source, Tags = tags, ExternalReferences = m.ExternalReferences,
-                ClaimRefs = claimRefs
+                ClaimRefs = claimRefs, HcpFacingSetting = hcpFacingSetting
             }
             : new
             {
                 m.ContentTitle, m.ContentType, m.ContentStatus, m.SubjectId, m.TopicId, m.AudienceProfileId,
                 m.ConceptNodeId, m.BrandId, m.ProductId, m.CampaignId, m.SegmentId, m.LanguageCode, m.Summary,
                 m.ContentBodyRef, m.ContentAssetRef, m.FileRef, m.Url, m.ContentVersion, m.EffectiveFrom,
-                m.EffectiveTo, m.Source, Tags = tags, ExternalReferences = m.ExternalReferences, ClaimRefs = claimRefs
+                m.EffectiveTo, m.Source, Tags = tags, ExternalReferences = m.ExternalReferences, ClaimRefs = claimRefs,
+                HcpFacingSetting = hcpFacingSetting, m.RepinFileVersion
             };
     }
 
@@ -845,6 +913,7 @@ public sealed partial class KnowledgeController : Controller
             ClaimId = r.ClaimId, ClaimCode = r.ClaimCode, CountryVersionId = r.CountryVersionId, CountryCode = r.CountryCode,
             ClaimStatus = r.ClaimStatus, CountryVersionStatus = r.CountryVersionStatus, ClaimNeedsReview = r.ClaimNeedsReview
         }).ToList(),
+        HcpFacingSetting = c.HcpFacingSetting,
         IsArchived = c.IsArchived
     };
 

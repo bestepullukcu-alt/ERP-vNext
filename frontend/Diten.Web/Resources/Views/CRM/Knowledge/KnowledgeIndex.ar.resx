@@ -221,4 +221,20 @@
   <data name="ContentConcurrencyConflict" xml:space="preserve"><value>عدّل شخص آخر هذا المحتوى أثناء تحريرك له. أعد تحميل الصفحة وطبّق تغييراتك مرة أخرى.</value></data>
   <data name="ProductPickerUnavailable" xml:space="preserve"><value>قائمة المنتجات غير متاحة حاليًا.</value></data>
   <data name="ProductSearchPlaceholder" xml:space="preserve"><value>اكتب اسم المنتج أو رمزه…</value></data>
+  <data name="HcpFacing" xml:space="preserve"><value>يمكن عرضه على الأطباء</value></data>
+  <data name="HcpFacingHint" xml:space="preserve"><value>تلقائي: يُعرض فقط عندما يغطي مسار منشور ومعتمد من MLR هذا الملف وهذا العنوان بالضبط. اختيار نعم أو لا هو قرارك وله الأولوية.</value></data>
+  <data name="HcpFacingAuto" xml:space="preserve"><value>تلقائي (حسب اعتماد MLR)</value></data>
+  <data name="HcpFacingYes" xml:space="preserve"><value>نعم</value></data>
+  <data name="HcpFacingNo" xml:space="preserve"><value>لا</value></data>
+  <data name="HcpFacingSourceManual" xml:space="preserve"><value>يدوي</value></data>
+  <data name="HcpFacingSourceMlr" xml:space="preserve"><value>اعتماد MLR</value></data>
+  <data name="HcpFacingSourceNone" xml:space="preserve"><value>—</value></data>
+  <data name="HcpFacingReconfirm" xml:space="preserve"><value>تغيّر المستند أو العنوان أو إصدار الملف، لذلك أُزيل اختيار «نعم». راجع المادة الجديدة واختر مرة أخرى.</value></data>
+  <data name="PinnedFileVersion" xml:space="preserve"><value>الإصدار المثبّت</value></data>
+  <data name="NewerDocumentVersionAvailable" xml:space="preserve"><value>يوجد إصدار أحدث من المستند (v{0})</value></data>
+  <data name="RepinFileVersion" xml:space="preserve"><value>استخدام الإصدار الحالي من المستند عند الحفظ</value></data>
+  <data name="FileVersionNotPinned" xml:space="preserve"><value>الإصدار غير مثبّت — احفظ المحتوى</value></data>
+  <data name="FileDocumentNotFound" xml:space="preserve"><value>لم يُعثر على المستند أو لا يمكنك رؤيته. لم يُحفظ المحتوى.</value></data>
+  <data name="FileDownloadNotPermitted" xml:space="preserve"><value>غير مسموح لك بتنزيل هذا المستند، لذلك لا يمكن ربطه. لم يُحفظ المحتوى.</value></data>
+  <data name="FileDependencyUnavailable" xml:space="preserve"><value>يتعذر الوصول إلى نظام المستندات حاليًا. لم يُحفظ المحتوى؛ حاول مرة أخرى.</value></data>
 </root>

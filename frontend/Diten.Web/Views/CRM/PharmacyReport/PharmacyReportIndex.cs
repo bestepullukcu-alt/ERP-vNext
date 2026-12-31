@@ -47,7 +47,9 @@ public sealed class PharmacyReportIndex
         "Err_shelf_photo_not_found", "Err_visit_evidence_store_unavailable", "Err_dependency_unavailable",
         "Err_conflict", "Err_permission_denied", "Err_unavailable", "Err_generic",
         // WP-VW-W4-FIX-g — the short report
-        "LightStockHint"
+        "LightStockHint",
+        // WP-VW-W4-FIX-n — the product / doctor search's states
+        "Searching", "SearchFailed", "SearchNone"
     ];
 
     /// <summary>The strings the view itself writes (headings, buttons, labels).</summary>

@@ -1,3 +1,5 @@
+using Diten.BuildingBlocks.CentralAudit;
+using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
 using MediatR;
 
@@ -26,7 +28,13 @@ public sealed record CreateContentVariantCommand(
     string? Url = null,
     DateTimeOffset? EffectiveTo = null,
     string? Source = null,
-    IReadOnlyList<string>? Tags = null) : IRequest<Response<Guid>>;
+    IReadOnlyList<string>? Tags = null,
+    // MOD-0162-FU06: auto / yes / no; blank = auto (never inherited: the confirmation is for one material).
+    string? HcpFacingSetting = null) : IRequest<Response<Guid>>, ICentralAuditDeclaration
+{
+    public CentralAuditMetadata CentralAudit => CrmCentralAudit.Create("KnowledgeContent");
+    public Guid? CentralAuditEntityId(object? response) => CrmCentralAudit.IdFrom<Guid>(response, id => id);
+}
 
 /// <summary>
 /// SCMM-13 — clear the <c>needs_assessment</c> flag on a TARGET variant (needs_assessment → current) once a human has
@@ -34,4 +42,8 @@ public sealed record CreateContentVariantCommand(
 /// assessment is automatic on a source edit; closing it is an explicit reviewer action, gated by its own permission at
 /// the HTTP surface). There is no auto-translation and no silent state change.
 /// </summary>
-public sealed record MarkTranslationAssessedCommand(Guid ContentId) : IRequest<Response<bool>>;
+public sealed record MarkTranslationAssessedCommand(Guid ContentId) : IRequest<Response<bool>>, ICentralAuditDeclaration
+{
+    public CentralAuditMetadata CentralAudit => CrmCentralAudit.Update("KnowledgeContent");
+    public Guid? CentralAuditEntityId(object? response) => ContentId;
+}

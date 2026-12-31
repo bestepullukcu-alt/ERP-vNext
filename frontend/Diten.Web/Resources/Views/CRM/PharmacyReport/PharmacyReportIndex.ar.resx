@@ -150,4 +150,7 @@
   <data name="Err_generic" xml:space="preserve"><value>تعذّر إكمال العملية.</value></data>
   <data name="LightBadge" xml:space="preserve"><value>زيارة قصيرة</value></data>
   <data name="LightStockHint" xml:space="preserve"><value>اختياري: إذا أضفت منتجًا فاختر مستوى مخزونه أيضًا.</value></data>
+  <data name="Searching" xml:space="preserve"><value>جارٍ البحث…</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>تعذّر إكمال البحث. اكتب مرة أخرى لإعادة المحاولة.</value></data>
+  <data name="SearchNone" xml:space="preserve"><value>لا توجد نتائج.</value></data>
 </root>

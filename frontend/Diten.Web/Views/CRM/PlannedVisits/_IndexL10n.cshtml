@@ -2,6 +2,12 @@
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<PlannedVisitsIndex> Localizer
 @inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
+@functions {
+    // K-m4 — every translated code of one group ("medical-visit" → its word), straight from the resx: no code list here.
+    private Dictionary<string, string> Words(string prefix) => Localizer.GetAllStrings(includeParentCultures: true)
+        .Where(x => x.Name.StartsWith(prefix, StringComparison.Ordinal))
+        .ToDictionary(x => x.Name[prefix.Length..], x => x.Value);
+}
 
 <script id="plannedvisits-l10n" type="application/json">
     @Json.Serialize(new
@@ -67,11 +73,11 @@
         RecordArchived = Localizer["RecordArchived"].Value,
         ContractUnavailable = Localizer["ContractUnavailable"].Value,
 
-        StatusDraft = Localizer["Status_draft"].Value,
-        StatusPlanned = Localizer["Status_planned"].Value,
-        StatusConfirmed = Localizer["Status_confirmed"].Value,
-        StatusCancelled = Localizer["Status_cancelled"].Value,
-        StatusArchived = Localizer["Status_archived"].Value,
+        Statuses = Words("Status_"),
+        TargetTypes = Words("TargetType_"),
+        VisitPurposes = Words("VisitPurpose_"),
+        VisitTypes = Words("VisitType_"),
+        Errors = Words("Err_"),
 
         ConsentAllowed = Localizer["Consent_allowed"].Value,
         ConsentBlocked = Localizer["Consent_blocked"].Value,
@@ -83,10 +89,12 @@
         FreqConflict = Localizer["Frequency_conflict"].Value,
         FreqNotApplicable = Localizer["Frequency_not_applicable"].Value,
 
-        TargetTypeAccount = Localizer["TargetType_account"].Value,
-        TargetTypeContact = Localizer["TargetType_contact"].Value,
-        TargetTypeAccountContactLink = Localizer["TargetType_account-contact-link"].Value,
-        TargetTypePharmacy = Localizer["TargetType_pharmacy"].Value,
+        UnknownPerson = Localizer["UnknownPerson"].Value,
+        PeopleSearchMinimumLength = Localizer["PeopleSearchMinimumLength"].Value,
+        PeopleSearchNoResults = Localizer["PeopleSearchNoResults"].Value,
+        PeopleSearching = Localizer["PeopleSearching"].Value,
+        PeopleSearchRateLimited = Localizer["PeopleSearchRateLimited"].Value,
+        ResourceLockedHint = Localizer["ResourceLockedHint"].Value,
 
         JourneyStage = Localizer["JourneyStage"].Value,
         ContentSourceStrategy = Localizer["ContentSource_strategy"].Value,

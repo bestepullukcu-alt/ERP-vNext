@@ -35,6 +35,7 @@ class Node_ {
   }
   remove() { if (this.parentNode) { this.parentNode.children = this.parentNode.children.filter(c => c !== this); this.parentNode = null; } }
   addEventListener(ev, fn) { (this.handlers[ev] = this.handlers[ev] || []).push(fn); }
+  dispatchEvent(e) { this.fire(e.type); }
   fire(ev) { (this.handlers[ev] || []).forEach(fn => fn({ type: ev, target: this })); }
 }
 class Select_ extends Node_ {
@@ -89,7 +90,7 @@ function page(o) {
     return { ok: status === 200, status, json: async () => (status === 200 ? { data: body } : { errors: ['refused'] }) };
   };
   global.document = { getElementById: byId, createElement: t => (t === 'select' ? new Select_() : new Node_(t)), querySelector: () => null, querySelectorAll: () => [] };
-  global.window = { document: global.document, L10n: { Loading: 'Loading...', SelectPlaceholder: 'Select', ContentSourceManual: 'Manual', ContentSourceStrategy: 'Strategy' } };
+  global.window = { document: global.document, L10n: { Unknown: 'Unknown', Loading: 'Loading...', SelectPlaceholder: 'Select', ContentSourceManual: 'Manual', ContentSourceStrategy: 'Strategy' } };
   delete require.cache[require.resolve(formJs)];
   require(formJs);
   return { asked };

@@ -38,7 +38,7 @@
         amendments: [], visit: null, execution: null, presentation: null, names: {}, gskus: {}, reimbursement: [], insight: null,
         step: 0, mode: 'edit', reason: '', sent: false, saving: false, savedAt: null, dirty: false, timer: null,
         serverMissing: null, proposal: {}, history: false, productOptions: [],
-        addSearch: '', addResults: [], addSearched: false, addTimer: null, addAsked: 0 // WP-VW-W4-FIX-e — the searchable picker
+        addSearch: '', addResults: [], addSearched: false, addNote: '', addTimer: null, addAsked: 0 // WP-VW-W4-FIX-e — the searchable picker
     };
 
     // ── the API ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -391,22 +391,32 @@
 
     function addResultsHtml() {
         const rows = (state.addResults || []).filter(o => o && o.id && !state.body.productSections.some(s => s.productId === o.id));
+        if (state.addNote) { return '<div class="vr-small vr-muted p-2" role="status">' + esc(state.addNote) + '</div>'; }
         if (state.addSearched && !rows.length) { return '<div class="vr-small vr-muted p-2">' + esc(L.AddUnplannedNoMatch || '') + '</div>'; }
         return rows.map(o => '<button type="button" class="list-group-item list-group-item-action" data-act="add-product" data-id="' + esc(o.id) + '">'
             + '<i class="bx bx-plus"></i> ' + esc(o.globalProductName || o.canonicalCode || '') + '</button>').join('');
     }
 
+    /** WP-VW-W4-FIX-n — another text or a pick: no rows, and an answer still on its way draws nothing. */
+    function dropAddSearch() {
+        if (state.addTimer) { clearTimeout(state.addTimer); state.addTimer = null; }
+        state.addResults = []; state.addSearched = false; state.addNote = '';
+        return ++state.addAsked;
+    }
+
     /** The search (debounced; at least 2 letters): only the result list is redrawn, the box keeps its focus. */
     function searchAddProducts() {
         const q = String(state.addSearch || '').trim();
-        if (state.addTimer) { clearTimeout(state.addTimer); state.addTimer = null; }
         const draw = () => { const box = el('vr-add-results'); if (box) { box.innerHTML = addResultsHtml(); } };
-        if (q.length < 2) { state.addResults = []; state.addSearched = false; draw(); return; }
-        const asked = ++state.addAsked;
+        const asked = dropAddSearch();
+        state.addNote = q.length < 2 ? '' : L.Loading || '';
+        draw(); // WP-VW-W4-FIX-n — the rows of the text before are gone at once
+        if (q.length < 2) { return; }
         state.addTimer = setTimeout(async () => {
             state.addTimer = null;
             const r = await api('GET', '/products?search=' + encodeURIComponent(q) + '&pageSize=20&pageNumber=1');
             if (asked !== state.addAsked) { return; } // a newer search is on its way
+            state.addNote = r.ok ? '' : L.ListUnavailable || ''; // a failed read is not "nothing found"
             state.addResults = r.ok ? items(r.data) : [];
             state.addSearched = true;
             draw();
@@ -963,7 +973,7 @@
         // the chosen search row becomes a known product (its name / code for the step and the GSKU read)
         const row = (state.addResults || []).find(o => o.id === id);
         if (row && !(state.productOptions || []).some(o => o.id === id)) { state.productOptions = (state.productOptions || []).concat([row]); }
-        state.addSearch = ''; state.addResults = []; state.addSearched = false;
+        state.addSearch = ''; dropAddSearch();
         state.body.productSections.push(C.addedSection(id, light()));
         names();
         if (perms.gskus && !light()) { await loadGskus(id); }

@@ -8,6 +8,7 @@ using Diten.CrmService.Application.Features.Knowledge.Concept;
 using Diten.CrmService.Application.Features.Knowledge.Content.Commands;
 using Diten.CrmService.Application.Features.Knowledge.Content.Handlers;
 using Diten.CrmService.Application.Features.Knowledge.Content.Queries;
+using Diten.CrmService.Application.Tests.VisitScope;
 using Diten.CrmService.Domain.Entities;
 using Diten.CrmService.Domain.Repositories;
 using Diten.CrmService.Infrastructure.Authorization;
@@ -50,6 +51,7 @@ public sealed class KnowledgeContentClaimLinkTests
         public FakePaths Paths { get; } = new();
         public FakeJourneys Journeys { get; } = new();
         public CapturingAudit Audit { get; } = new();
+        private static TestCallerScope Author => new("author-1", KnowledgePermissions.Manage);
         public Guid SubjectId { get; }
 
         public Fixture()
@@ -66,7 +68,7 @@ public sealed class KnowledgeContentClaimLinkTests
             => new(Tenant(TenantA), new NullActorContext(), Contents, Subjects, new NoTopics(), new NoProfiles(),
                 new NoNodes(), Audit, Claims, Versions);
 
-        public GetKnowledgeContentHandler Get() => new(Tenant(TenantA), Contents, Claims, Versions);
+        public GetKnowledgeContentHandler Get() => new(Tenant(TenantA), Contents, Author, Claims, Versions);
 
         public GetClaimUsageHandler Usage(Guid? tenant = null)
             => new(Tenant(tenant ?? TenantA), Claims, Versions, Contents, Paths, Journeys);

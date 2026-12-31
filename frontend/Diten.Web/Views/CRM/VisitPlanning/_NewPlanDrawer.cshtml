@@ -3,9 +3,9 @@
 @inject IHtmlLocalizer<VisitPlanningIndex> Localizer
 @inject IHtmlLocalizer<Diten.Web.SharedResource> SharedLocalizer
 
-@* WP-VP-4B (MK-1, brief §2) — "New plan" as a right-hand drawer (theme offcanvas). Country and period are filled in
-   automatically, the opening week never offers a week that is already over (E7-B5), the rep is the signed-in person
-   (read-only). No audience or play picker (K-3, K-4). One plan per rep + period: an existing one is offered as
+@* WP-VP-4B (MK-1, brief §2) — "New plan" as a right-hand drawer (theme offcanvas). The period is filled in
+   automatically only when exactly one covers today (MOD-0155-FU10 DL-3 — no country field), the opening week never offers
+   a week that is already over (E7-B5), the rep is the signed-in person (read-only). No audience or play picker (K-3, K-4). One plan per rep + period: an existing one is offered as
    "Go to plan" (also on the server's 409 planning_session_exists). Driven by new-plan.js; rendered only for
    crm.visit-plan.generate (the caller decides). *@
 <div class="offcanvas offcanvas-end" tabindex="-1" id="vp-new-plan-drawer" aria-labelledby="vp-np-title" style="--bs-offcanvas-width:min(480px,100vw);">
@@ -20,18 +20,6 @@
                 <span><i class="bx bx-info-circle me-1" aria-hidden="true"></i>@Localizer["PlanExists"]</span>
                 <a href="#" class="btn btn-sm btn-warning" id="vp-np-goto">@Localizer["GoToPlan"]</a>
             </div>
-        </div>
-
-        @* WP-VP-4J (6) — the country in the UI language ("Türkiye", not "Turkey"); one country = locked (grey + lock), several
-           open countries = a choice (new-plan.js). *@
-        <div>
-            <label class="form-label fw-medium" for="vp-np-country-text">@Localizer["Country"]</label>
-            <div class="input-group vp-locked-field" id="vp-np-country-wrap">
-                <input type="text" id="vp-np-country-text" class="form-control" disabled aria-readonly="true" value="—" />
-                <span class="input-group-text" aria-hidden="true"><i class="bx bx-lock-alt text-muted"></i></span>
-            </div>
-            <select id="vp-np-country" class="form-select d-none" aria-label="@Localizer["Country"]"></select>
-            <div class="form-text">@Localizer["CountrySelfHint"]</div>
         </div>
 
         <div>

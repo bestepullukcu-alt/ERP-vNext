@@ -1,0 +1,20 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/agent-work-items",
+    "query": {}
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "data": {},
+      "statusCode": 403,
+      "isSuccessful": false,
+      "errors": [
+        "Permission denied."
+      ],
+      "reason_code": "PERM_DENIED",
+      "correlation_id": "ornek-istek-numarasi"
+    }
+  }
+}

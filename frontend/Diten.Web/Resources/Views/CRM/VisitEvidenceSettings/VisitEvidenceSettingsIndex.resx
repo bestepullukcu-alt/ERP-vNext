@@ -294,4 +294,5 @@
   <data name="HistArchived" xml:space="preserve"><value>Scope removed</value></data>
   <data name="HistScopeCreated" xml:space="preserve"><value>Scope created</value></data>
   <data name="HistInherited" xml:space="preserve"><value>From above</value></data>
+  <data name="LookSearching" xml:space="preserve"><value>Searching…</value></data>
 </root>
