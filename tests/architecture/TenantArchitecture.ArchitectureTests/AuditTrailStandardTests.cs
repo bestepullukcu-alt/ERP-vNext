@@ -65,10 +65,10 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // Main sync (2026-10-11): the Crm ledger shrank to 169 on main (the CT line never touched it).
         // measured 2026-11-09 (SYNC S0, merged code): main 169 − CRM-ACC-EDIT's Create / UpdateAccountCommand (audited
         // since 2026-10-21, out of the list) = 167; CRM-AUD-KN-01's 34 Knowledge commands were never in the list.
-        ["Diten.CrmService"] = new(Debt: 167, Exceptions: 0),
+        ["Diten.CrmService"] = new(Debt: 162, Exceptions: 0),
         ["Diten.DevEnablementService"] = new(Debt: 8, Exceptions: 0),
         ["Diten.EnterpriseStrategyService"] = new(Debt: 36, Exceptions: 0, Indirect: 20),
-        ["Diten.HcmService"] = new(Debt: 8, Exceptions: 0),
+        ["Diten.HcmService"] = new(Debt: 0, Exceptions: 0),
         ["Diten.HumanCapitalService"] = new(Debt: 70, Exceptions: 0),
         // measured 2026-10-06 — new service (MOD-0193, MVP-3): every command audited through bom-surum-gecmisi, no debt.
         ["Diten.ManufacturingService"] = new(Debt: 0, Exceptions: 0),
@@ -176,6 +176,9 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // MOD-0140 DL-3 (pack §7, §21; Natig HIGH approval of Revizyon 9.3, 2026-11-06): Procurement on the same shared forwarder,
         // path b, every supplier write enlisted in its own Mongo transaction (RequireEnlistment).
         ("Diten.ProcurementService", "procurement-merkezi-iletim", "b", "ICentralAuditDeclaration"),
+        // MOD-0251 DL-1 (pack "Audited Events", 2026-12-25): HCM on the same shared forwarder, path b, every write enlisted in its own
+        // Mongo transaction (RequireEnlistment).
+        ("Diten.HcmService", "hcm-merkezi-iletim", "b", "ICentralAuditDeclaration"),
         // CT decision 2026-10-14 (WP-MVP1-AUDIT1, CT-DECISIONS.md): MOD-0022 e-signature commands write their central audit
         // intent INSIDE the business transaction; accepted as a trail, path a markers are NOT added (double record, §4.4).
         ("Diten.Platform", "esign-islem-ici-denetim", "a", "ESignatureAuditIntent.EnqueueAsync"),

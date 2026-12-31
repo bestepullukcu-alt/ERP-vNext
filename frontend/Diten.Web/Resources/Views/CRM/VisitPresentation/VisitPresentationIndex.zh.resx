@@ -99,7 +99,7 @@
   <data name="Signed" xml:space="preserve"><value>已记录医生签名。</value></data>
   <data name="EnterReport" xml:space="preserve"><value>填写报告</value></data>
   <data name="Later" xml:space="preserve"><value>稍后填写</value></data>
-  <data name="LaterHint" xml:space="preserve"><value>48 小时内 · 返回日历</value></data>
+  <data name="LaterHint" xml:space="preserve"><value>返回日历</value></data>
   <data name="CaptureFailed" xml:space="preserve"><value>演示未能保存，将重试。</value></data>
   <data name="ImagePlaceholder" xml:space="preserve"><value>已批准的内容图片</value></data>
   <data name="Err_visit_execution_finished" xml:space="preserve"><value>拜访已结束。</value></data>
@@ -145,4 +145,19 @@
   <data name="ProductsAdded" xml:space="preserve"><value>产品已添加。</value></data>
   <data name="LightVisitText" xml:space="preserve"><value>短拜访 — 无需演示。</value></data>
   <data name="OpenPresentation" xml:space="preserve"><value>打开演示</value></data>
+  <data name="VisitNotePlaceholderPharmacy" xml:space="preserve"><value>自由备注（药店不可见）· 转入报告</value></data>
+  <data name="SignatureTitleApprovalPharmacy" xml:space="preserve"><value>药店确认</value></data>
+  <data name="SignatureTitleSamplePharmacy" xml:space="preserve"><value>样品交付 · 药店负责人签名</value></data>
+  <data name="SignatureTextApprovalPharmacy" xml:space="preserve"><value>贵公司要求药店确认本次拜访。</value></data>
+  <data name="SignatureTextSamplePharmacy" xml:space="preserve"><value>已索要样品：交付时需药店负责人签名。</value></data>
+  <data name="ConfirmVisitPharmacy" xml:space="preserve"><value>我确认本次拜访（药店负责人）</value></data>
+  <data name="SignedPharmacy" xml:space="preserve"><value>已记录药店负责人签名。</value></data>
+  <data name="StartedLineNoAccount" xml:space="preserve"><value>{0} 开始</value></data>
+  <data name="DoctorScreenPharmacy" xml:space="preserve"><value>药店屏幕</value></data>
+  <data name="DoctorScreenHintPharmacy" xml:space="preserve"><value>药店屏幕 · 不显示代表备注</value></data>
+  <data name="BackToDoctorPharmacy" xml:space="preserve"><value>返回药店模式</value></data>
+  <data name="DoctorModePharmacy" xml:space="preserve"><value>切换到药店模式</value></data>
+  <data name="DoctorSeesPharmacy" xml:space="preserve"><value>药店看到 · {0}</value></data>
+  <data name="ForThisDoctorPharmacy" xml:space="preserve"><value>关于此药店</value></data>
+  <data name="LaterHintUntil" xml:space="preserve"><value>最晚：{0} · 返回日历</value></data>
 </root>

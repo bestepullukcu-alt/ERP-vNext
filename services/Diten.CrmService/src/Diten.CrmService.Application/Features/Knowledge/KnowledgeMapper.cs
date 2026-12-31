@@ -47,7 +47,21 @@ public static class KnowledgeMapper
         c.IsSourceLanguage,
         c.TranslationStatus,
         c.ClaimRefs.Select(r => new KnowledgeContentClaimRefDto(r.ClaimCode, r.ClaimId, r.CountryVersionId, r.CountryCode))
-            .ToList());
+            .ToList(),
+        c.PinnedFile is null ? null : ToDto(c.PinnedFile),
+        KnowledgeHcpFacing.Evaluate(c.HcpFacingSetting, mlrMatch: false).HcpFacing,
+        KnowledgeHcpFacingSettings.Normalize(c.HcpFacingSetting),
+        KnowledgeHcpFacing.Evaluate(c.HcpFacingSetting, mlrMatch: false).Source);
+
+    /// <summary>MOD-0162-FU06 — the catalog projection: the same row with its MLR approval taken into account.</summary>
+    public static KnowledgeContentDto ToDto(KnowledgeContent c, KnowledgeMlrApprovals approvals)
+    {
+        var (hcpFacing, source) = KnowledgeHcpFacing.Evaluate(c.HcpFacingSetting, approvals.Covers(c));
+        return ToDto(c) with { HcpFacing = hcpFacing, HcpFacingSource = source };
+    }
+
+    public static KnowledgeContentFileVersionDto ToDto(KnowledgeContentFilePin p) => new(
+        p.DocumentId, p.VersionId, p.VersionNumber, p.FileName, p.MediaType, p.ByteSize, p.Checksum, "sha256", p.UploadedAt);
 
     public static SubjectDto ToDto(SubjectEntity s) => new(
         s.Id,

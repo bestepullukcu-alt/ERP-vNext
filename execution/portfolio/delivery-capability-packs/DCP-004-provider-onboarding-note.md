@@ -246,6 +246,10 @@ version handshake needs somewhere to live:
   optional field rather than sending `null`** (the client checks for `undefined`, and an
   item that fails validation is DROPPED WHOLE, taking its title and buttons with it), and
   **declare a capability only when data backs it**.
+- **`updatedAt` MAY be sent** (optional, MOD-0024-FU01): when the source record was last
+  written, as an ISO 8601 instant with an offset; leave it out when you do not know.
+- **`tab`, `segment`, `position` and `actorPosition` are not yours to send.** The server
+  decides them, and drops whatever arrives in those fields.
 
 ### 7.3 WRITE — `POST {BaseUrl}/{ActionPathTemplate}`
 

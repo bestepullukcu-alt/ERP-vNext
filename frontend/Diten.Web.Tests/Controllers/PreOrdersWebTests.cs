@@ -490,6 +490,20 @@ globalThis.jQuery = Object.assign((x) => ({ select2: (o) => { if (x && x.id && o
         Assert.Single(gw2.Calls);
     }
 
+    [Theory]
+    [InlineData("en", "11/12/2026 14:05")]                                                          // 11 December, as on the screen
+    [InlineData("fr", "11/12/2026 14:05")]
+    [InlineData("tr", "11.12.2026 14:05")]
+    [InlineData("ru", "11.12.2026 14:05")]
+    public async Task P7_the_export_writes_the_date_day_first(string language, string date)
+    {
+        var (_, c) = Arrange([Read, PreOrdersController.Export],
+            "{\"data\":{\"items\":[{\"id\":\"" + Guid.NewGuid() + "\",\"code\":\"MG-ORD-000001\",\"status\":\"transmitted\",\"priceMode\":\"quantity\",\"lineCount\":2,\"createdAt\":\"2026-12-11T14:05:00Z\"}],\"total\":1}}",
+            acceptLanguage: language);
+        var file = Assert.IsType<FileContentResult>(await c.ExportList("csv", ["code", "createdAt"], null, null, null, null, null, null, null, null, null, null, null, null, null, CancellationToken.None));
+        Assert.Contains(date, Encoding.UTF8.GetString(file.FileContents));
+    }
+
     [Fact]
     public async Task P8_screen_e_has_the_two_copies_and_the_document_endpoint_checks_the_copy_before_the_crm()
     {
@@ -1181,6 +1195,31 @@ process.stdout.write(JSON.stringify({
         Assert.Equal("ALMIBA", r.GetProperty("products")[0].GetProperty("name").GetString());          // V-4
         Assert.Equal("URO", r.GetProperty("products")[1].GetProperty("name").GetString());
         Assert.Equal(20, r.GetProperty("products")[1].GetProperty("quantity").GetInt32());
+    }
+
+    /// <summary>MOD-0168-FU02 (question 26) — the list's name is empty when the rep may not know whose list it is: no empty slot, no separator
+    /// before the tier, in every language; a named list reads as before.</summary>
+    [Fact]
+    public void Fu02_a_price_list_without_a_name_leaves_no_gap_in_the_price_source()
+    {
+        Assert.Contains("isPriced() && list ? U.priceListHtml(list, tier) : ''", Script("form.js"));
+        if (RunNode("process.stdout.write('ok')") is null) return;
+        foreach (var culture in new[] { "", "en", "tr", "fr", "es", "zh", "ar", "ru" })
+        {
+            var words = Page(culture);
+            var node = RunNode(Ui() + "globalThis.L10n = " + JsonSerializer.Serialize(new Dictionary<string, string>
+            {
+                ["PriceSource"] = words["PriceSource"], ["Tier_depot"] = words["Tier_depot"], ["TotalVatRate"] = words["TotalVatRate"]
+            }) + "; globalThis.document = { documentElement: { lang: 'en' }, getElementById: () => null };" + @"
+const text = (h) => h.replace(/<[^>]+>/g, '');
+const of = (name) => [text(U.priceListHtml({ name: name, validFrom: '2026-10-01' }, 'depot')), text(U.priceSourceHtml({ name: name, validFrom: '2026-10-01' }, 'depot', 10))];
+process.stdout.write(JSON.stringify([...of(''), ...of('KONSET <1>')]));")!;
+            var said = JsonSerializer.Deserialize<string[]>(node)!;
+            var before = words["PriceSource"].Split("{0}")[0];
+            Assert.All(said[..2], s => Assert.StartsWith(before + words["Tier_depot"] + " · ", s));
+            Assert.All(said[2..], s => Assert.StartsWith(before + "KONSET &lt;1&gt; · " + words["Tier_depot"] + " · ", s));
+            Assert.All(said, s => Assert.DoesNotMatch("undefined|null|\\{|· +·", s));
+        }
     }
 
     [Fact]

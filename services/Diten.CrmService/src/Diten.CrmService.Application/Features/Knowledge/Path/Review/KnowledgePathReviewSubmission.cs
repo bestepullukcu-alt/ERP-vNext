@@ -74,7 +74,10 @@ internal static class KnowledgePathReviewSubmission
                 ContentId = content.Id, ContentCode = content.ContentCode, ContentVersion = content.ContentVersion,
                 ContentLanguage = content.LanguageCode, IsRequired = step.IsRequired,
                 EstimatedDurationMinutes = step.EstimatedDurationMinutes, PrerequisiteStepId = step.PrerequisiteStepId,
-                Arrangement = step.Arrangement is null ? null : KnowledgePathStudio.Copy(step.Arrangement)
+                Arrangement = step.Arrangement is null ? null : KnowledgePathStudio.Copy(step.Arrangement),
+                // MOD-0162-FU06 — the material under review: an MLR approval covers this file, address and document only.
+                FileVersionId = content.PinnedFile?.VersionId, FileVersionRecorded = true,
+                Url = content.Url, FileRef = content.FileRef
             });
         }
 

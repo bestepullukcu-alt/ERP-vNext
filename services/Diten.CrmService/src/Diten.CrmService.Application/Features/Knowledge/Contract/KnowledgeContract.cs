@@ -56,14 +56,16 @@ public sealed record KnowledgeVocabulary(
     IReadOnlyList<string> ContentStatuses,
     IReadOnlyList<string> ContentSources,
     IReadOnlyList<string> AudienceProfileTypes,
-    IReadOnlyList<string> TaxonomyStatuses)
+    IReadOnlyList<string> TaxonomyStatuses,
+    IReadOnlyList<string> HcpFacingSettings)
 {
     public static KnowledgeVocabulary Current => new(
         KnowledgeContentTypes.All,
         KnowledgeContentStatuses.All,
         KnowledgeContentSources.All,
         Domain.Entities.AudienceProfileTypes.All,
-        Domain.Entities.TaxonomyStatuses.All);
+        Domain.Entities.TaxonomyStatuses.All,
+        KnowledgeHcpFacingSettings.All);
 }
 
 /// <summary>Which list filters the runtime actually supports server-side, so a UI never fakes an unsupported filter.</summary>
@@ -77,7 +79,8 @@ public sealed record KnowledgeSupportedFilters(
         Contents: new[]
         {
             "contentType", "contentStatus", "subjectId", "topicId", "audienceProfileId", "languageCode", "brandId",
-            "productId", "campaignId", "effectiveAt", "search", "includeArchived"
+            "productId", "campaignId", "effectiveAt", "search", "includeArchived", "productIds", "updatedSince",
+            "filePinned", "page", "pageSize"
         },
         Subjects: new[] { "status", "search", "includeArchived" },
         Topics: new[] { "subjectId", "status", "search", "includeArchived" },
@@ -116,7 +119,15 @@ public sealed class GetKnowledgeContractHandler
         KnowledgeReasonCodes.AudienceProfileArchived,
         KnowledgeReasonCodes.AudienceProfileDuplicateCode,
         KnowledgeReasonCodes.ArchivedNoMutation,
-        KnowledgeReasonCodes.ReferenceArchived
+        KnowledgeReasonCodes.ReferenceArchived,
+        KnowledgeReasonCodes.FileNotAvailable,
+        KnowledgeReasonCodes.FileVersionNotPinned,
+        KnowledgeReasonCodes.FileUnavailable,
+        KnowledgeReasonCodes.FileIntegrityMismatch,
+        KnowledgeReasonCodes.FileDependencyUnavailable,
+        KnowledgeReasonCodes.FileDocumentNotFound,
+        KnowledgeReasonCodes.FileDownloadNotPermitted,
+        KnowledgeReasonCodes.HcpFacingInvalid
     };
 
     private static readonly IReadOnlyList<string> CurrentLimitations = new[]
@@ -126,6 +137,8 @@ public sealed class GetKnowledgeContractHandler
         "Brand / Product / ConceptNode / Campaign / Segment are REFERENCES validated at format level only — MOD-0290 and MOD-0162-FU01C have no runtime consumed here, so no master is resolved and no master field is copied; content without Brand/Product is fully valid (non-pharma)",
         "the business version is ContentVersion; the EntityBase Version is the technical concurrency token and is never a business field",
         "no binary is stored here: FileRef / ContentAssetRef / ContentBodyRef / Url are POINTERS; the document store is MOD-0028/0029 and is never duplicated",
+        "FileRef is a document id only; the version a reader downloads is pinned when the content is saved (file), and the file endpoints serve that version of consumable content only",
+        "without crm.knowledge.manage the list and the single read return published, effective content only (a knowledge path key adds published content that is not effective yet); no filter widens this",
         "content / subject / topic / audience-profile is never hard-deleted; closing one is a soft archive that stays readable, and archived rows accept no update (409)",
         "archiving a subject/topic does NOT cascade: existing content keeps its classification and stays readable; only NEW attachment to the archived row is blocked",
         "a topic lives only inside its own subject: a cross-subject parent, a self-parent or a parent cycle is rejected 400",

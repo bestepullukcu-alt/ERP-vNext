@@ -1,0 +1,28 @@
+@using Diten.Web.Models.HCM.Employees
+@using Diten.Web.Views.HCM.Employees
+@using Microsoft.AspNetCore.Mvc.Localization
+@model EmployeeFormViewModel
+@inject IHtmlLocalizer<EmployeeDraftCreate> Localizer
+
+<div class="row g-3">
+    <div class="col-12 col-md-6" data-field="personalEmail">
+        <label for="hcm-personalEmail" class="form-label fw-medium">@Localizer["PersonalEmail"]</label>
+        <div class="diten-field">
+            <i class="bx bx-envelope diten-field-icon" aria-hidden="true"></i>
+            <input type="email" id="hcm-personalEmail" class="form-control" maxlength="256" />
+        </div>
+        <div class="invalid-feedback" id="hcm-personalEmail-error" data-feedback></div>
+    </div>
+    <div class="col-12 col-md-6" data-field="mobilePhone">
+        <label for="hcm-mobilePhone" class="form-label fw-medium">@Localizer["MobilePhone"]</label>
+        <div class="diten-field">
+            <i class="bx bx-phone diten-field-icon" aria-hidden="true"></i>
+            <input type="tel" id="hcm-mobilePhone" class="form-control phone-mask" maxlength="32" />
+        </div>
+        <div class="invalid-feedback" id="hcm-mobilePhone-error" data-feedback></div>
+    </div>
+</div>
+<div class="d-flex justify-content-between mt-4">
+    <button type="button" class="btn btn-label-secondary" data-step-to="2"><i class="bx bx-chevron-left scaleX-n1-rtl" aria-hidden="true"></i> @Localizer["Previous"]</button>
+    <button type="button" class="btn btn-primary" data-step-to="4">@Localizer["Next"] <i class="bx bx-chevron-right scaleX-n1-rtl" aria-hidden="true"></i></button>
+</div>

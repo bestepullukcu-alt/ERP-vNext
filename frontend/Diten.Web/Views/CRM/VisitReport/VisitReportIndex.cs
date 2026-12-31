@@ -58,12 +58,12 @@ public sealed class VisitReportIndex
         "ExtraTag", "AddUnplannedSearch", "AddUnplannedNoMatch",
         // WP-VW-W4-FIX-g — the short report of a short visit
         "LightBadge", "StepProducts", "PresentedQuestion", "PresentedYes", "PresentedNo", "LightProductsHint", "LightNoProducts",
-        "LightProductAdded", "Field_presented"
+        "LightProductAdded", "Field_presented", "Loading"
     ];
 
-    /// <summary>The strings the view itself writes.</summary>
+    /// <summary>The strings only the view itself writes (it also writes "Loading", which the script reads too).</summary>
     public static readonly string[] ViewKeys =
     [
-        "PageTitle", "BackLabel", "Loading", "StepsLabel"
+        "PageTitle", "BackLabel", "StepsLabel"
     ];
 }

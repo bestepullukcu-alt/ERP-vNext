@@ -1,6 +1,7 @@
 using System.Reflection;
 using Diten.CrmService.Api.Controllers.CRM;
 using Diten.CrmService.Application.Common;
+using Diten.CrmService.Application.Features.Knowledge;
 using Diten.CrmService.Application.Features.Knowledge.AudienceProfile.Commands;
 using Diten.CrmService.Application.Features.Knowledge.AudienceProfile.Handlers;
 using Diten.CrmService.Application.Features.Knowledge.AudienceProfile.Queries;
@@ -14,6 +15,7 @@ using Diten.CrmService.Application.Features.Knowledge.Subject.Commands;
 using Diten.CrmService.Application.Features.Knowledge.Subject.Handlers;
 using Diten.CrmService.Application.Features.Knowledge.Topic.Commands;
 using Diten.CrmService.Application.Features.Knowledge.Topic.Handlers;
+using Diten.CrmService.Application.Tests.VisitScope;
 using Diten.CrmService.Domain.Entities;
 using Diten.CrmService.Domain.Repositories;
 using Microsoft.AspNetCore.Mvc;
@@ -69,7 +71,7 @@ public sealed class KnowledgeContentRuntimeTests
             => new(Tenant(TenantId), new NullActorContext(), Contents);
 
         public GetKnowledgeContentHandler GetContent(Guid? tenant = null)
-            => new(Tenant(tenant ?? TenantId), Contents);
+            => new(Tenant(tenant ?? TenantId), Contents, new TestCallerScope("author-1", KnowledgePermissions.Manage));
 
         public CreateSubjectHandler CreateSubject() => new(Tenant(TenantId), new NullActorContext(), Subjects);
         public ArchiveSubjectHandler ArchiveSubject() => new(Tenant(TenantId), new NullActorContext(), Subjects);

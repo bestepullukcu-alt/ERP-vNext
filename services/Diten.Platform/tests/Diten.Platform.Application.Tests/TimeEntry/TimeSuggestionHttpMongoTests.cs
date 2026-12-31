@@ -7,6 +7,7 @@ using Diten.Platform.Domain.Enums.Meetings;
 using Diten.Platform.Infrastructure.Persistence.Schema;
 using MongoDB.Driver;
 using Xunit;
+using TimeEntryRow = Diten.Platform.Domain.Entities.TimeEntry.TimeEntry;
 
 namespace Diten.Platform.Application.Tests.TimeEntry;
 
@@ -21,6 +22,9 @@ public sealed class TimeSuggestionHttpMongoTests : TimerScenario
 {
     private const string MeetingCategory = "INTERNAL_MEETING";
 
+    /// <summary>After the end of a three-day meeting that started on Monday or Tuesday of the current week.</summary>
+    private static readonly DateTimeOffset Friday = new(2026, 10, 9, 12, 0, 0, TimeSpan.Zero);
+
     public TimeSuggestionHttpMongoTests(TimeEntryMongoFixture fixture) : base(fixture)
     {
     }
@@ -32,12 +36,20 @@ public sealed class TimeSuggestionHttpMongoTests : TimerScenario
     }
 
     /// <summary>A meeting on Tuesday 2026-10-06, 10:00–10:50 Istanbul (ended before the Wednesday clock).</summary>
-    private async Task<Guid> SeedMeetingAsync(
+    private Task<Guid> SeedMeetingAsync(
         InvitationResponse response, AttendanceStatus? attendance = null, int startHour = 10, int minutes = 50,
         MeetingLifecycle lifecycle = MeetingLifecycle.Scheduled, int day = 6, Guid? tenant = null)
     {
-        var id = Guid.NewGuid();
         var start = IstanbulLocal(2026, 10, day, startHour, 0);
+        return SeedMeetingAtAsync(start, start.AddMinutes(minutes), response, attendance, lifecycle, tenant);
+    }
+
+    /// <summary>A meeting between two instants, given in UTC (Mongo keeps the offset it is given).</summary>
+    private async Task<Guid> SeedMeetingAtAsync(
+        DateTimeOffset start, DateTimeOffset end, InvitationResponse response = InvitationResponse.Accepted,
+        AttendanceStatus? attendance = null, MeetingLifecycle lifecycle = MeetingLifecycle.Scheduled, Guid? tenant = null)
+    {
+        var id = Guid.NewGuid();
         await Collection<Meeting>(PlatformCollections.MeetingMeetings).InsertOneAsync(new Meeting
         {
             Id = id,
@@ -45,7 +57,7 @@ public sealed class TimeSuggestionHttpMongoTests : TimerScenario
             Title = "Weekly sync",
             MeetingTypeId = Guid.NewGuid(),
             StartAt = start,
-            EndAt = start.AddMinutes(minutes),
+            EndAt = end,
             OrganizerUserId = Manager,
             IdempotencyKey = "k-" + id.ToString("N"),
             Lifecycle = lifecycle
@@ -62,9 +74,13 @@ public sealed class TimeSuggestionHttpMongoTests : TimerScenario
             a => a.MeetingId == meetingId && a.UserId == Person,
             Builders<MeetingAttendee>.Update.Set(a => a.AttendanceStatus, status));
 
-    private async Task<List<JsonElement>> SuggestionsAsync()
+    private Task SetMeetingEndAsync(Guid meetingId, DateTimeOffset end)
+        => Collection<Meeting>(PlatformCollections.MeetingMeetings).UpdateOneAsync(
+            m => m.Id == meetingId, Builders<Meeting>.Update.Set(m => m.EndAt, end));
+
+    private async Task<List<JsonElement>> SuggestionsAsync(string weekKey = CurrentWeek)
     {
-        var week = await GetWeekAsync();
+        var week = await GetWeekAsync(weekKey);
         Ok(week);
         return week.Data.GetProperty("suggestions").EnumerateArray().ToList();
     }
@@ -72,6 +88,46 @@ public sealed class TimeSuggestionHttpMongoTests : TimerScenario
     private async Task<ApiResult> AcceptAsync(Guid suggestionId, object? body = null)
         => await Host.PostAsync($"/api/v1/time-entry/weeks/{CurrentWeek}/suggestions/{suggestionId}/accept", PersonToken(),
             body ?? new { expectedVersion = await VersionAsync() });
+
+    private Task<ApiResult> DismissAsync(Guid suggestionId)
+        => Host.PostAsync($"/api/v1/time-entry/weeks/{CurrentWeek}/suggestions/{suggestionId}/dismiss", PersonToken());
+
+    private Task<List<TimeSuggestion>> DecisionsAsync()
+        => Collection<TimeSuggestion>(PlatformCollections.TimeEntrySuggestions).Find(s => s.TenantId == Tenant).ToListAsync();
+
+    /// <summary>The server does not know the suggestion: accept and dismiss are both 404.</summary>
+    private async Task AssertSuggestionUnknownAsync(Guid suggestionId)
+    {
+        var accept = await AcceptAsync(suggestionId);
+        Assert.Equal(HttpStatusCode.NotFound, accept.Status);
+        Assert.Equal(TimeEntryReasonCodes.SuggestionNotFound, accept.ReasonCode);
+        var dismiss = await DismissAsync(suggestionId);
+        Assert.Equal(HttpStatusCode.NotFound, dismiss.Status);
+        Assert.Equal(TimeEntryReasonCodes.SuggestionNotFound, dismiss.ReasonCode);
+    }
+
+    private async Task AssertNoRowAndNoWeekAsync()
+    {
+        Assert.Equal(0, await VersionAsync());
+        Assert.Empty(await StoredWeeksAsync());
+        Assert.Equal(0, await Collection<TimeEntryRow>(PlatformCollections.TimeEntryEntries).CountDocumentsAsync(e => e.TenantId == Tenant));
+    }
+
+    /// <summary>The same meeting is offered while it is 2 hours long, then made <paramref name="length"/> long.</summary>
+    private async Task AssertNotSuggestedAndNothingWrittenAsync(TimeSpan length)
+    {
+        Host.Clock.UtcNow = Friday;
+        var start = IstanbulLocal(2026, 10, 5, 10, 0);
+        var meeting = await SeedMeetingAtAsync(start, start.AddHours(2));
+        var id = Assert.Single(await SuggestionsAsync()).GetProperty("id").GetGuid();
+
+        await SetMeetingEndAsync(meeting, start + length);
+
+        Assert.Empty(await SuggestionsAsync());
+        await AssertSuggestionUnknownAsync(id);
+        Assert.Empty(await DecisionsAsync());
+        await AssertNoRowAndNoWeekAsync();
+    }
 
     [Fact]
     public async Task Only_accepted_ended_uncancelled_meetings_are_suggested_and_reading_writes_nothing()
@@ -208,5 +264,160 @@ public sealed class TimeSuggestionHttpMongoTests : TimerScenario
         Assert.False(rows[30].GetProperty("minutesConflict").GetBoolean());
         Assert.True(rows[60].GetProperty("minutesConflict").GetBoolean());
         Assert.Equal(first.ToString(), rows[30].GetProperty("sourceRef").GetString());
+    }
+
+    // ── DL-12 (D8-L) — a meeting that lasted more than 16 hours gives no suggestion ──────────────────────────────
+
+    [Fact]
+    public async Task A_meeting_of_exactly_16_hours_is_suggested_at_960_minutes()
+    {
+        var start = IstanbulLocal(2026, 10, 5, 10, 0);
+        await SeedMeetingAtAsync(start, start.AddHours(16));
+
+        var suggestion = Assert.Single(await SuggestionsAsync());
+
+        Assert.Equal(960, suggestion.GetProperty("proposedMinutes").GetInt32());
+        Assert.Equal("2026-10-05", suggestion.GetProperty("localDate").GetString());
+    }
+
+    /// <summary>D8L-1 — 28 → 29 March 2026 in Madrid, clocks forward: 16 hours elapsed, 17 on the wall.</summary>
+    [Fact]
+    public async Task Sixteen_elapsed_hours_are_suggested_on_the_night_the_clocks_go_forward()
+    {
+        await SetTenantZoneAsync("Europe/Madrid");
+        Host.Clock.UtcNow = new DateTimeOffset(2026, 3, 30, 12, 0, 0, TimeSpan.Zero);
+        var start = new DateTimeOffset(2026, 3, 28, 17, 0, 0, TimeSpan.Zero); // 18:00 in Madrid (UTC+1)
+        await SeedMeetingAtAsync(start, start.AddHours(16));                  // 11:00 the next day (UTC+2)
+
+        var week = await GetWeekAsync("2026-W13");
+        Ok(week);
+
+        Assert.Equal("Europe/Madrid", week.Data.GetProperty("timeZoneId").GetString());
+        var suggestion = Assert.Single(week.Data.GetProperty("suggestions").EnumerateArray());
+        Assert.Equal(960, suggestion.GetProperty("proposedMinutes").GetInt32());
+        Assert.Equal("2026-03-28", suggestion.GetProperty("localDate").GetString());
+    }
+
+    /// <summary>D8L-1 — 24 → 25 October 2026 in Madrid, clocks back: 16 h 30 elapsed is over, although the wall shows
+    /// 15 h 30.</summary>
+    [Fact]
+    public async Task Sixteen_and_a_half_elapsed_hours_are_not_suggested_on_the_night_the_clocks_go_back()
+    {
+        await SetTenantZoneAsync("Europe/Madrid");
+        Host.Clock.UtcNow = new DateTimeOffset(2026, 10, 26, 12, 0, 0, TimeSpan.Zero);
+        var start = new DateTimeOffset(2026, 10, 24, 16, 0, 0, TimeSpan.Zero); // 18:00 in Madrid (UTC+2)
+        var meeting = await SeedMeetingAtAsync(start, start.AddHours(16));
+        var week = await GetWeekAsync("2026-W43");
+        Ok(week);
+        Assert.Equal("Europe/Madrid", week.Data.GetProperty("timeZoneId").GetString());
+        Assert.Equal(960, Assert.Single(week.Data.GetProperty("suggestions").EnumerateArray()).GetProperty("proposedMinutes").GetInt32());
+
+        await SetMeetingEndAsync(meeting, start.AddHours(16.5)); // 09:30 the next day (UTC+1)
+
+        Assert.Empty(await SuggestionsAsync("2026-W43"));
+    }
+
+    [Fact]
+    public Task A_meeting_of_16_hours_and_1_minute_is_not_suggested_and_its_id_is_unknown()
+        => AssertNotSuggestedAndNothingWrittenAsync(TimeSpan.FromMinutes(16 * 60 + 1));
+
+    [Fact]
+    public Task A_meeting_of_three_days_is_not_suggested_and_its_id_is_unknown()
+        => AssertNotSuggestedAndNothingWrittenAsync(TimeSpan.FromDays(3));
+
+    [Fact]
+    public async Task A_dismissed_suggestion_whose_meeting_grew_past_16_hours_is_unknown_not_already_decided()
+    {
+        var start = IstanbulLocal(2026, 10, 6, 10, 0);
+        var meeting = await SeedMeetingAtAsync(start, start.AddHours(2));
+        var id = Assert.Single(await SuggestionsAsync()).GetProperty("id").GetGuid();
+        Ok(await DismissAsync(id));
+
+        await SetMeetingEndAsync(meeting, start.AddMinutes(16 * 60 + 1));
+
+        Assert.Empty(await SuggestionsAsync());
+        await AssertSuggestionUnknownAsync(id);
+        Assert.Single(await DecisionsAsync());
+        await AssertNoRowAndNoWeekAsync();
+    }
+
+    [Fact]
+    public async Task Past_16_hours_answers_unknown_before_what_the_minutes_say()
+    {
+        var start = IstanbulLocal(2026, 10, 6, 10, 0);
+        var meeting = await SeedMeetingAtAsync(start, start.AddHours(2));
+        var id = Assert.Single(await SuggestionsAsync()).GetProperty("id").GetGuid();
+        await SetAttendanceAsync(meeting, AttendanceStatus.Absent);
+        Assert.Equal(TimeEntryReasonCodes.SuggestionWithdrawn, (await AcceptAsync(id)).ReasonCode);
+
+        await SetMeetingEndAsync(meeting, start.AddMinutes(16 * 60 + 1));
+
+        await AssertSuggestionUnknownAsync(id);
+        Assert.Empty(await DecisionsAsync());
+        await AssertNoRowAndNoWeekAsync();
+    }
+
+    /// <summary>D8L-3 — a meeting over midnight is not split: one suggestion, on the day it started.</summary>
+    [Fact]
+    public async Task A_meeting_over_midnight_is_one_suggestion_on_its_start_day_and_none_in_the_next_week()
+    {
+        var start = IstanbulLocal(2026, 10, 4, 22, 0);      // Sunday, W40
+        await SeedMeetingAtAsync(start, start.AddHours(4)); // ends Monday 02:00, W41
+
+        var suggestion = Assert.Single(await SuggestionsAsync("2026-W40"));
+
+        Assert.Equal(240, suggestion.GetProperty("proposedMinutes").GetInt32());
+        Assert.Equal("2026-10-04", suggestion.GetProperty("localDate").GetString());
+        Assert.Empty(await SuggestionsAsync(CurrentWeek));
+    }
+
+    /// <summary>D8L-4 — what the person accepted stays theirs when the meeting is later made longer than the bound.</summary>
+    [Fact]
+    public async Task An_accepted_meeting_made_longer_than_16_hours_keeps_its_suggestion_row_and_minutes_flag()
+    {
+        var start = IstanbulLocal(2026, 10, 6, 10, 0);
+        var meeting = await SeedMeetingAtAsync(start, start.AddHours(16));
+        var id = Assert.Single(await SuggestionsAsync()).GetProperty("id").GetGuid();
+        Ok(await AcceptAsync(id));
+        var before = (await GetWeekAsync()).Data;
+
+        await SetMeetingEndAsync(meeting, start.AddDays(3));
+        Host.Clock.UtcNow = Friday;
+        var after = (await GetWeekAsync()).Data;
+
+        foreach (var part in new[] { "suggestions", "entries", "version", "totalMinutes" })
+        {
+            Assert.Equal(before.GetProperty(part).GetRawText(), after.GetProperty(part).GetRawText());
+        }
+
+        Assert.Equal(960, after.GetProperty("totalMinutes").GetInt32());
+        Assert.Equal("Accepted", Assert.Single(after.GetProperty("suggestions").EnumerateArray()).GetProperty("state").GetString());
+        Assert.Equal(960, Assert.Single(after.GetProperty("entries").EnumerateArray()).GetProperty("durationMinutes").GetInt32());
+        var stored = Assert.Single(await DecisionsAsync());
+        Assert.Equal((id, meeting, 960), (stored.Id, stored.MeetingId, stored.ProposedMinutes));
+
+        await SetAttendanceAsync(meeting, AttendanceStatus.Absent);
+        var flagged = (await GetWeekAsync()).Data;
+        Assert.True(Assert.Single(flagged.GetProperty("entries").EnumerateArray()).GetProperty("minutesConflict").GetBoolean());
+        Assert.Equal("conflict", Assert.Single(flagged.GetProperty("suggestions").EnumerateArray()).GetProperty("minutesStatus").GetString());
+    }
+
+    /// <summary>D8L-5 — accepted while short, then made longer than the bound: the row keeps its minutes and the decision
+    /// stands.</summary>
+    [Fact]
+    public async Task An_accepted_short_meeting_made_longer_than_16_hours_keeps_its_row_and_stays_decided()
+    {
+        var start = IstanbulLocal(2026, 10, 6, 10, 0);
+        var meeting = await SeedMeetingAtAsync(start, start.AddHours(2));
+        var id = Assert.Single(await SuggestionsAsync()).GetProperty("id").GetGuid();
+        Ok(await AcceptAsync(id));
+
+        await SetMeetingEndAsync(meeting, start.AddHours(20));
+
+        var row = Assert.Single((await GetWeekAsync()).Data.GetProperty("entries").EnumerateArray());
+        Assert.Equal(120, row.GetProperty("durationMinutes").GetInt32());
+        var again = await AcceptAsync(id);
+        Assert.Equal(HttpStatusCode.Conflict, again.Status);
+        Assert.Equal(TimeEntryReasonCodes.SuggestionAlreadyDecided, again.ReasonCode);
     }
 }

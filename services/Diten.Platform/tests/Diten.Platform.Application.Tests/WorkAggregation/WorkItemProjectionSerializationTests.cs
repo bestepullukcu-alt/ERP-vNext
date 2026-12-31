@@ -68,6 +68,33 @@ public sealed class WorkItemProjectionSerializationTests
         Assert.False(root.TryGetProperty("NormalizedStatus", out _));
     }
 
+    /// <summary>
+    /// MOD-0024-FU01 AC-2 — the wire shape an item had before <c>tab</c>, <c>segment</c> and <c>updatedAt</c> existed,
+    /// character for character. An item that carries none of the three must still serialize as exactly this: a name, a
+    /// type, a value or an order that moves is a changed contract, and a new optional field written as <c>null</c> would
+    /// show up here at the end. The text was checked against the code BEFORE the fields were added.
+    /// </summary>
+    [Fact]
+    public void An_item_without_the_new_fields_serializes_exactly_as_it_did_before_them()
+        => Assert.Equal(
+            """
+            {"fixtureKind":"workItem","id":"11111111-1111-1111-1111-111111111111","workIntent":"approval","assignmentMode":"approval","ownershipState":"notApplicable","admissionState":"notApplicable","normalizedStatus":"Pending","taskLifecycle":"notApplicable","executionState":"notApplicable","timerState":"notApplicable","systemState":"fresh","actionDepth":"inline","title":{"kind":"resource","key":"WorkAggregation_Title_Approval","args":{"objectType":"invoice","objectId":"INV-1"}},"nativeStatus":{"code":"WaitingApproval","label":{"kind":"resource","key":"WorkAggregation_NativeStatus_WaitingApproval"}},"source":{"providerCode":"workflow","providerContractVersion":"1.0","objectType":"invoice","objectId":"INV-1","deepLink":null},"lifecycleOwner":"workflow","workItemCapabilities":[],"actions":[{"code":"approve","label":{"kind":"resource","key":"WorkAggregation_Action_Approve"},"semanticType":"approve","enabled":true,"source":"provider","disabledReasonCode":null,"disabledReason":null,"requiresConfirmation":true,"requiresReason":false,"requiresEvidence":false,"supportsBulk":true,"riskLevel":"normal","targetStatus":"InProgress"}],"concurrency":{"kind":"version","token":"17"},"waitingContext":null,"escalation":null,"dueAt":null,"primaryActionCode":null,"overflowActionCodes":null}
+            """,
+            JsonSerializer.Serialize(Sample(), WebOptions));
+
+    /// <summary>The three fields themselves: camelCase, after everything that was there, and each on its own.</summary>
+    [Fact]
+    public void The_tab_the_segment_and_updatedAt_are_written_when_they_are_known_and_only_then()
+    {
+        var known = JsonSerializer.Serialize(
+            Sample() with { Tab = "islerim", Segment = "aktif", UpdatedAt = new DateTimeOffset(2026, 11, 20, 9, 0, 0, TimeSpan.Zero) },
+            WebOptions);
+        var withoutSegment = JsonSerializer.Serialize(Sample() with { Tab = "inbox" }, WebOptions);
+
+        Assert.EndsWith(",\"tab\":\"islerim\",\"segment\":\"aktif\",\"updatedAt\":\"2026-11-20T09:00:00+00:00\"}", known);
+        Assert.EndsWith(",\"tab\":\"inbox\"}", withoutSegment);
+    }
+
     [Fact]
     public void Serializes_nested_contract_shapes_in_camelCase()
     {

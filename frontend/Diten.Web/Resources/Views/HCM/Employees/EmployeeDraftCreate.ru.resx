@@ -4,66 +4,132 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
-  <data name="CreateEmployeeDraftTitle" xml:space="preserve"><value>Создать черновик сотрудника</value></data>
-  <data name="WorkCenter" xml:space="preserve"><value>Рабочий центр</value></data>
-  <data name="HcmBreadcrumb" xml:space="preserve"><value>HCM</value></data>
-  <data name="StartDraft" xml:space="preserve"><value>Начать черновик</value></data>
-  <data name="Reload" xml:space="preserve"><value>Перезагрузить</value></data>
-  <data name="PermissionDeniedWorkspace" xml:space="preserve"><value>Доступ запрещен. Рабочая область черновика доступна только для чтения в этом сеансе.</value></data>
-  <data name="ProfileSection" xml:space="preserve"><value>Профиль</value></data>
-  <data name="ProfileDescription" xml:space="preserve"><value>Поля идентификации и чувствительности для черновика сотрудника.</value></data>
-  <data name="DraftOnly" xml:space="preserve"><value>Только черновик</value></data>
-  <data name="PersonReference" xml:space="preserve"><value>Ссылка на человека</value></data>
-  <data name="LegalName" xml:space="preserve"><value>Юридическое имя</value></data>
-  <data name="SensitivityLevel" xml:space="preserve"><value>Уровень чувствительности</value></data>
-  <data name="SensitivityStandard" xml:space="preserve"><value>Стандартный</value></data>
-  <data name="SensitivityRestricted" xml:space="preserve"><value>Ограниченный</value></data>
-  <data name="GovernmentIdentifierDisabled" xml:space="preserve"><value>Ввод государственного идентификатора отключен для этого среза.</value></data>
-  <data name="EmploymentSection" xml:space="preserve"><value>Занятость</value></data>
-  <data name="EmploymentDescription" xml:space="preserve"><value>Классификация занятости и ссылки на справочники.</value></data>
-  <data name="WorkerType" xml:space="preserve"><value>Тип работника</value></data>
-  <data name="Select" xml:space="preserve"><value>Выбрать</value></data>
-  <data name="WorkerTypeEmployee" xml:space="preserve"><value>Сотрудник</value></data>
-  <data name="WorkerTypeContingent" xml:space="preserve"><value>Временный работник</value></data>
-  <data name="EmploymentType" xml:space="preserve"><value>Тип занятости</value></data>
-  <data name="EmploymentTypeFullTime" xml:space="preserve"><value>Полная занятость</value></data>
-  <data name="EmploymentTypePartTime" xml:space="preserve"><value>Частичная занятость</value></data>
-  <data name="EmploymentTypeFixedTerm" xml:space="preserve"><value>Срочный договор</value></data>
-  <data name="HireDate" xml:space="preserve"><value>Дата приема</value></data>
-  <data name="OrganizationUnitReference" xml:space="preserve"><value>Ссылка на орг. единицу</value></data>
-  <data name="PositionReference" xml:space="preserve"><value>Ссылка на должность</value></data>
-  <data name="LegalEntityReference" xml:space="preserve"><value>Ссылка на юр. лицо</value></data>
-  <data name="EvidenceOutOfSlice" xml:space="preserve"><value>Загрузка или привязка доказательств не входит в этот срез.</value></data>
-  <data name="ReferenceReviewSection" xml:space="preserve"><value>Проверка ссылок</value></data>
-  <data name="ReferenceReviewDescription" xml:space="preserve"><value>Проверьте зависимости перед отметкой черновика как проверенного.</value></data>
-  <data name="ReviewOnly" xml:space="preserve"><value>Только проверка</value></data>
+  <data name="FormCreateTitle" xml:space="preserve"><value>Новый сотрудник</value></data>
+  <data name="FormEditTitle" xml:space="preserve"><value>Изменить черновик сотрудника</value></data>
+  <data name="EmployeesCrumb" xml:space="preserve"><value>Сотрудники</value></data>
   <data name="SaveDraft" xml:space="preserve"><value>Сохранить черновик</value></data>
-  <data name="ValidateReferences" xml:space="preserve"><value>Проверить ссылки</value></data>
-  <data name="ReviewDraft" xml:space="preserve"><value>Проверить черновик</value></data>
-  <data name="DraftStatus" xml:space="preserve"><value>Статус черновика</value></data>
-  <data name="DraftState" xml:space="preserve"><value>Состояние черновика</value></data>
-  <data name="Session" xml:space="preserve"><value>Сеанс</value></data>
-  <data name="NotStarted" xml:space="preserve"><value>Не начато</value></data>
-  <data name="Version" xml:space="preserve"><value>Версия</value></data>
-  <data name="ETag" xml:space="preserve"><value>ETag</value></data>
-  <data name="SliceBoundary" xml:space="preserve"><value>Граница среза</value></data>
-  <data name="SliceBoundaryDescription" xml:space="preserve"><value>Только проверка. Отправка, утверждение, активация, привязка доказательств и ввод государственного идентификатора остаются вне этого среза MOD-0251.</value></data>
-  <data name="AuthenticationRequired" xml:space="preserve"><value>Требуется аутентификация.</value></data>
-  <data name="Blocked" xml:space="preserve"><value>Заблокировано</value></data>
-  <data name="DependencyUnavailable" xml:space="preserve"><value>Зависимость недоступна.</value></data>
-  <data name="DraftChangedReload" xml:space="preserve"><value>Черновик изменился. Перезагрузите черновик и повторите попытку.</value></data>
-  <data name="DraftNotFound" xml:space="preserve"><value>Черновик или ссылка не найдены.</value></data>
-  <data name="DraftReloaded" xml:space="preserve"><value>Черновик перезагружен.</value></data>
-  <data name="DraftReviewHasBlockers" xml:space="preserve"><value>Проверка черновика содержит блокирующие причины.</value></data>
-  <data name="DraftReviewed" xml:space="preserve"><value>Черновик проверен.</value></data>
-  <data name="DraftSaved" xml:space="preserve"><value>Черновик сохранен.</value></data>
-  <data name="DraftStarted" xml:space="preserve"><value>Черновик начат.</value></data>
-  <data name="PermissionDenied" xml:space="preserve"><value>Доступ запрещен.</value></data>
-  <data name="ReferenceFallback" xml:space="preserve"><value>ссылка</value></data>
-  <data name="ReferencesNotValidated" xml:space="preserve"><value>Ссылки не проверены.</value></data>
-  <data name="RequestFailed" xml:space="preserve"><value>Запрос не выполнен.</value></data>
-  <data name="ReviewBlockersPrefix" xml:space="preserve"><value>Блокировки проверки</value></data>
-  <data name="SearchSameTenantPerson" xml:space="preserve"><value>Поиск человека в том же tenant</value></data>
-  <data name="ValidationFailed" xml:space="preserve"><value>Проверка не пройдена.</value></data>
-  <data name="Valid" xml:space="preserve"><value>Действительно</value></data>
+  <data name="Leave" xml:space="preserve"><value>Выйти</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>Отменить черновик</value></data>
+  <data name="CancelDraftTitle" xml:space="preserve"><value>Отменить этот черновик?</value></data>
+  <data name="CancelDraftText" xml:space="preserve"><value>Запись останется в истории. Отменённый черновик нельзя изменить.</value></data>
+  <data name="CancelReason" xml:space="preserve"><value>Причина отмены</value></data>
+  <data name="CancelReasonInvalid" xml:space="preserve"><value>Укажите причину длиной от 3 до 500 символов.</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>Оставить черновик</value></data>
+  <data name="UnsavedChangesTitle" xml:space="preserve"><value>Несохранённые изменения</value></data>
+  <data name="UnsavedChangesText" xml:space="preserve"><value>Всё, что вы ввели после последнего сохранения, будет потеряно.</value></data>
+  <data name="UnsavedChangesConfirm" xml:space="preserve"><value>Не сохранять</value></data>
+  <data name="UnsavedChangesStay" xml:space="preserve"><value>Остаться в форме</value></data>
+  <data name="StepIdentity" xml:space="preserve"><value>Личные данные и трудоустройство</value></data>
+  <data name="StepPlacement" xml:space="preserve"><value>Должность и договор</value></data>
+  <data name="StepContact" xml:space="preserve"><value>Личные контакты</value></data>
+  <data name="StepReview" xml:space="preserve"><value>Проверка</value></data>
+  <data name="Next" xml:space="preserve"><value>Далее</value></data>
+  <data name="Previous" xml:space="preserve"><value>Назад</value></data>
+  <data name="Fix" xml:space="preserve"><value>Исправить</value></data>
+  <data name="LegalEntity" xml:space="preserve"><value>Компания</value></data>
+  <data name="StartDate" xml:space="preserve"><value>Дата выхода</value></data>
+  <data name="WorkerType" xml:space="preserve"><value>Тип работника</value></data>
+  <data name="FirstName" xml:space="preserve"><value>Имя</value></data>
+  <data name="MiddleName" xml:space="preserve"><value>Отчество</value></data>
+  <data name="LastName" xml:space="preserve"><value>Фамилия</value></data>
+  <data name="DateOfBirth" xml:space="preserve"><value>Дата рождения</value></data>
+  <data name="WorkEmail" xml:space="preserve"><value>Рабочая эл. почта</value></data>
+  <data name="OrganizationUnit" xml:space="preserve"><value>Подразделение</value></data>
+  <data name="Position" xml:space="preserve"><value>Должность</value></data>
+  <data name="Manager" xml:space="preserve"><value>Руководитель</value></data>
+  <data name="ContractType" xml:space="preserve"><value>Тип договора</value></data>
+  <data name="ContractEndDate" xml:space="preserve"><value>Окончание договора</value></data>
+  <data name="WorkMode" xml:space="preserve"><value>Режим работы</value></data>
+  <data name="ProbationEndDate" xml:space="preserve"><value>Окончание испытательного срока</value></data>
+  <data name="FirstHireDate" xml:space="preserve"><value>Дата первого приёма</value></data>
+  <data name="PersonalEmail" xml:space="preserve"><value>Личная эл. почта</value></data>
+  <data name="MobilePhone" xml:space="preserve"><value>Мобильный телефон</value></data>
+  <data name="WorkerPermanent" xml:space="preserve"><value>Постоянный</value></data>
+  <data name="WorkerIntern" xml:space="preserve"><value>Стажёр</value></data>
+  <data name="ContractIndefinite" xml:space="preserve"><value>Бессрочный</value></data>
+  <data name="ContractFixedTerm" xml:space="preserve"><value>Срочный</value></data>
+  <data name="WorkFullTime" xml:space="preserve"><value>Полная занятость</value></data>
+  <data name="WorkPartTime" xml:space="preserve"><value>Частичная занятость</value></data>
+  <data name="DateOfBirthOnRecord" xml:space="preserve"><value>Есть в записи</value></data>
+  <data name="NameLockedNote" xml:space="preserve"><value>Имя взято из сопоставленной карточки, и изменить его здесь нельзя.</value></data>
+  <data name="PermissionRequired" xml:space="preserve"><value>Требуется разрешение {0}.</value></data>
+  <data name="NeedsCompany" xml:space="preserve"><value>Сначала выберите компанию</value></data>
+  <data name="NeedsUnit" xml:space="preserve"><value>Сначала выберите подразделение</value></data>
+  <data name="NeedsStart" xml:space="preserve"><value>Сначала укажите дату выхода</value></data>
+  <data name="SelectionRemoved" xml:space="preserve"><value>Выбранное значение больше не подходит и удалено: {0}.</value></data>
+  <data name="AssignedToSameEmail" xml:space="preserve"><value>назначено на эту рабочую почту</value></data>
+  <data name="NoManager" xml:space="preserve"><value>Нет руководителя</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>Не удалось прочитать</value></data>
+  <data name="LegalEntitySearching" xml:space="preserve"><value>Поиск…</value></data>
+  <data name="LegalEntityNoMatches" xml:space="preserve"><value>Подходящих компаний нет</value></data>
+  <data name="NotEntered" xml:space="preserve"><value>Не заполнено</value></data>
+  <data name="SummaryTitle" xml:space="preserve"><value>Введённые данные</value></data>
+  <data name="MissingTitle" xml:space="preserve"><value>Не заполнены обязательные поля</value></data>
+  <data name="ErrorsTitle" xml:space="preserve"><value>Значения, требующие исправления</value></data>
+  <data name="ReviewReady" xml:space="preserve"><value>Готово</value></data>
+  <data name="ReviewNotReady" xml:space="preserve"><value>Не готово</value></data>
+  <data name="Reason_notBeforeToday" xml:space="preserve"><value>Должна быть раньше сегодняшнего дня.</value></data>
+  <data name="Reason_beforeStart" xml:space="preserve"><value>Не может быть раньше даты выхода.</value></data>
+  <data name="Reason_beforeToday" xml:space="preserve"><value>Не может быть раньше сегодняшнего дня.</value></data>
+  <data name="Reason_afterStart" xml:space="preserve"><value>Не может быть позже даты выхода.</value></data>
+  <data name="Reason_mustBeEmpty" xml:space="preserve"><value>Для этого типа договора поле должно быть пустым.</value></data>
+  <data name="Reason_notReferenceable" xml:space="preserve"><value>Нельзя использовать.</value></data>
+  <data name="Reason_notOpen" xml:space="preserve"><value>Не открыто.</value></data>
+  <data name="Reason_occupied" xml:space="preserve"><value>Уже занята.</value></data>
+  <data name="DependenciesTitle" xml:space="preserve"><value>Не удалось проверить</value></data>
+  <data name="Dependency_legalEntity" xml:space="preserve"><value>Компания</value></data>
+  <data name="Dependency_timeZone" xml:space="preserve"><value>Часовой пояс компании</value></data>
+  <data name="Dependency_units" xml:space="preserve"><value>Подразделения</value></data>
+  <data name="Dependency_positions" xml:space="preserve"><value>Должности</value></data>
+  <data name="Dependency_assignments" xml:space="preserve"><value>Назначения на должности</value></data>
+  <data name="SearchTemporary" xml:space="preserve"><value>Сейчас не удалось выполнить проверку похожих лиц. Ваш черновик сохранён, повторите попытку чуть позже.</value></data>
+  <data name="SearchLimitExceeded" xml:space="preserve"><value>В справочнике более {0} записей с этим именем, поэтому проверка не завершена. Ваш черновик сохранён. Служба поддержки уведомлена; повторите проверку после повышения лимита.</value></data>
+  <data name="SearchLimitRecords" xml:space="preserve"><value>Этим данным соответствуют более {0} кадровых записей, поэтому проверка не завершена. Ваш черновик сохранён. Обратитесь в службу поддержки.</value></data>
+  <data name="SkipToReview" xml:space="preserve"><value>Заполнить остальное позже и перейти к проверке</value></data>
+  <data name="PersonSearchLimit" xml:space="preserve"><value>Слишком много совпадающих записей: проверка не завершена, решение не сохранено. Ваш черновик сохранён. Обратитесь в службу поддержки.</value></data>
+  <data name="CandidatesTitle" xml:space="preserve"><value>Это один из этих людей?</value></data>
+  <data name="CandidateDifferent" xml:space="preserve"><value>Нет, это другой человек</value></data>
+  <data name="SaveDecision" xml:space="preserve"><value>Сохранить решение</value></data>
+  <data name="ChooseCandidate" xml:space="preserve"><value>Сначала выберите один из вариантов.</value></data>
+  <data name="CandidateEmployee" xml:space="preserve"><value>Карточка сотрудника</value></data>
+  <data name="CandidateRequest" xml:space="preserve"><value>Открытая заявка на приём</value></data>
+  <data name="CandidateDirectory" xml:space="preserve"><value>Человек из справочника</value></data>
+  <data name="CandidateNotSelectable" xml:space="preserve"><value>Есть незавершённые дела, поэтому выбрать нельзя.</value></data>
+  <data name="MatchSameEmail" xml:space="preserve"><value>Та же эл. почта</value></data>
+  <data name="MatchSameNameAndBirthDate" xml:space="preserve"><value>Те же имя и дата рождения</value></data>
+  <data name="MatchSameNameInDirectory" xml:space="preserve"><value>То же имя</value></data>
+  <data name="StatusPendingStart" xml:space="preserve"><value>Ожидает выхода</value></data>
+  <data name="StatusActive" xml:space="preserve"><value>Работает</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>Отменено</value></data>
+  <data name="StatusDraft" xml:space="preserve"><value>Черновик</value></data>
+  <data name="StatusPendingApproval" xml:space="preserve"><value>Ожидает согласования</value></data>
+  <data name="StatusInactive" xml:space="preserve"><value>Неактивен</value></data>
+  <data name="DecisionRequired" xml:space="preserve"><value>Требуется решение.</value></data>
+  <data name="DecisionSaved" xml:space="preserve"><value>Решение сохранено.</value></data>
+  <data name="DecisionSamePersonState" xml:space="preserve"><value>Отмечено как тот же человек.</value></data>
+  <data name="DecisionDifferentPersonState" xml:space="preserve"><value>Отмечено как другой человек.</value></data>
+  <data name="DecisionSamePersonUnavailable" xml:space="preserve"><value>Сопоставленного человека больше нельзя выбрать. Примите решение заново.</value></data>
+  <data name="DraftSaved" xml:space="preserve"><value>Черновик сохранён.</value></data>
+  <data name="NothingToSave" xml:space="preserve"><value>Пока нечего сохранять.</value></data>
+  <data name="DraftNotEditable" xml:space="preserve"><value>Эта заявка больше не черновик, и изменить её нельзя.</value></data>
+  <data name="Reload" xml:space="preserve"><value>Обновить</value></data>
+  <data name="DraftChangedReload" xml:space="preserve"><value>Черновик изменён в другом месте. Обновите его и повторите.</value></data>
+  <data name="SimilarPersonListChanged" xml:space="preserve"><value>Список похожих людей изменился. Проверьте его и примите решение.</value></data>
+  <data name="ConflictReload" xml:space="preserve"><value>Действие не выполнено, так как запись изменилась. Обновите и повторите.</value></data>
+  <data name="ProtectedFieldUnreadable" xml:space="preserve"><value>Защищённое значение этого черновика не читается. Отмените черновик и создайте новый.</value></data>
+  <data name="ValidationFailed" xml:space="preserve"><value>Некоторые значения не приняты. Проверьте поля.</value></data>
+  <data name="AuthenticationRequired" xml:space="preserve"><value>Сеанс завершён. Войдите снова.</value></data>
+  <data name="PermissionDenied" xml:space="preserve"><value>У вас нет прав на это действие.</value></data>
+  <data name="DraftNotFound" xml:space="preserve"><value>Такой черновик не найден.</value></data>
+  <data name="RequestFailed" xml:space="preserve"><value>Запрос не выполнен. Повторите попытку.</value></data>
+  <data name="DependencyUnavailable" xml:space="preserve"><value>Зависимая служба недоступна. Повторите позже.</value></data>
+  <data name="CheckUnreachable" xml:space="preserve"><value>Это не связано с введёнными вами данными: зависимая служба недоступна. Проверьте ещё раз, когда информация появится.</value></data>
+  <data name="FieldRefused" xml:space="preserve"><value>Это значение не принято.</value></data>
+  <data name="FieldDateUnreadable" xml:space="preserve"><value>Дату не удалось распознать. Выберите её в календаре или введите заново.</value></data>
+  <data name="DraftCancelled" xml:space="preserve"><value>Черновик отменён.</value></data>
+  <data name="UnitNoMatches" xml:space="preserve"><value>Подходящих подразделений нет</value></data>
+  <data name="PositionNoMatches" xml:space="preserve"><value>Подходящих должностей нет</value></data>
+  <data name="DateLetterDay" xml:space="preserve"><value>дд</value></data>
+  <data name="DateLetterMonth" xml:space="preserve"><value>мм</value></data>
+  <data name="DateLetterYear" xml:space="preserve"><value>гггг</value></data>
 </root>

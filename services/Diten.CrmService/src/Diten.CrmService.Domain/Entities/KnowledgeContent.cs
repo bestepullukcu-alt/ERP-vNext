@@ -67,8 +67,24 @@ public sealed class KnowledgeContent : EntityBase
     /// <summary>Pointer to a rendered asset. A pointer, never a stored binary.</summary>
     public string? ContentAssetRef { get; set; }
 
-    /// <summary>MOD-0028/0029 document reference (documentId + versionId form). The document store is not opened here.</summary>
+    /// <summary>MOD-0029 controlled document id (a GUID, <c>D</c> form) — the document only, never a version: the version
+    /// this content serves is <see cref="PinnedFile"/>. An older row may carry free text. The document store is not opened here.</summary>
     public string? FileRef { get; set; }
+
+    /// <summary>MOD-0162-FU06 — the document version bound to this content when it was saved (its bytes are what a reader
+    /// downloads). Null when <see cref="FileRef"/> is not a document id, and on a row not saved since FU06.</summary>
+    public KnowledgeContentFilePin? PinnedFile { get; set; }
+
+    /// <summary>MOD-0162-FU06 — when <see cref="FileRef"/> last changed on an existing row. Written by Update only and
+    /// never cleared, not even when the old value comes back (a pre-FU06 MLR revision keeps no document id to compare).</summary>
+    public DateTimeOffset? FileRefChangedAt { get; set; }
+
+    /// <summary>MOD-0162-FU06 — the same mark for <see cref="Url"/>.</summary>
+    public DateTimeOffset? UrlChangedAt { get; set; }
+
+    /// <summary>MOD-0162-FU06 — <see cref="KnowledgeHcpFacingSettings"/>: may this content be shown to a doctor. A row
+    /// written before FU06 lacks the field and reads <c>auto</c>.</summary>
+    public string HcpFacingSetting { get; set; } = KnowledgeHcpFacingSettings.Auto;
 
     /// <summary>External URL. One of Body/Asset/File/Url must be present.</summary>
     public string? Url { get; set; }
@@ -126,6 +142,11 @@ public sealed class KnowledgeContent : EntityBase
 
     public bool IsArchived() => ArchivedAt is not null;
 
+    /// <summary>The controlled document <see cref="FileRef"/> names, or null (empty, or free text on an older row).</summary>
+    public Guid? DocumentId() => DocumentIdOf(FileRef);
+
+    public static Guid? DocumentIdOf(string? fileRef) => Guid.TryParse(fileRef, out var id) ? id : null;
+
     /// <summary>SCMM-13 READ-TIME MIGRATION (idempotent). A row written before variant linkage existed has no
     /// <see cref="ContentSetId"/> (deserializes to <see cref="Guid.Empty"/>): it is its own single-language component,
     /// so it becomes its own source (<c>ContentSetId = Id</c>, <c>IsSourceLanguage = true</c>, <c>TranslationStatus =
@@ -154,6 +175,45 @@ public sealed class KnowledgeContent : EntityBase
            && !IsArchived()
            && EffectiveFrom <= at
            && (EffectiveTo is null || at <= EffectiveTo);
+}
+
+/// <summary>
+/// MOD-0162-FU06 — a pointer to ONE controlled document version plus that version's immutable facts (name, type, size,
+/// digest), copied when the author saved the content. Platform never overwrites a version, so the copy cannot go stale.
+/// No bytes are stored here.
+/// </summary>
+public sealed class KnowledgeContentFilePin
+{
+    public Guid DocumentId { get; set; }
+    public Guid VersionId { get; set; }
+    public int VersionNumber { get; set; }
+    public string FileName { get; set; } = string.Empty;
+    public string MediaType { get; set; } = string.Empty;
+    public long ByteSize { get; set; }
+
+    /// <summary>Lower-case hexadecimal SHA-256 of the version's bytes.</summary>
+    public string Checksum { get; set; } = string.Empty;
+
+    public DateTimeOffset UploadedAt { get; set; }
+    public DateTimeOffset PinnedAt { get; set; }
+    public string PinnedBy { get; set; } = string.Empty;
+}
+
+/// <summary>MOD-0162-FU06 — the author's setting for "may be shown to a doctor". <c>auto</c> follows the MLR approval.</summary>
+public static class KnowledgeHcpFacingSettings
+{
+    public const string Auto = "auto";
+    public const string Yes = "yes";
+    public const string No = "no";
+
+    public static readonly IReadOnlyList<string> All = new[] { Auto, Yes, No };
+
+    public static bool IsValid(string? value)
+        => value is not null && All.Contains(value.Trim(), StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>A blank or missing value is <see cref="Auto"/> (also the read-time default of an older row).</summary>
+    public static string Normalize(string? value)
+        => string.IsNullOrWhiteSpace(value) ? Auto : value.Trim().ToLowerInvariant();
 }
 
 /// <summary>
@@ -331,6 +391,16 @@ public static class KnowledgeReasonCodes
 
     // WP-CL-BE-6 — the content's claim references changed (ids and counts only, never wording).
     public const string ContentClaimRefsChanged = "knowledge_content_claim_refs_changed";
+
+    // MOD-0162-FU06 — the content's file: serving it, and binding it on save.
+    public const string FileNotAvailable = "knowledge_file_not_available";
+    public const string FileVersionNotPinned = "knowledge_file_version_not_pinned";
+    public const string FileUnavailable = "knowledge_file_unavailable";
+    public const string FileIntegrityMismatch = "knowledge_file_integrity_mismatch";
+    public const string FileDependencyUnavailable = "knowledge_file_dependency_unavailable";
+    public const string FileDocumentNotFound = "knowledge_file_document_not_found";
+    public const string FileDownloadNotPermitted = "knowledge_file_download_not_permitted";
+    public const string HcpFacingInvalid = "knowledge_hcp_facing_invalid";
 
     public const string SubjectCreated = "knowledge_subject_created";
     public const string SubjectUpdated = "knowledge_subject_updated";

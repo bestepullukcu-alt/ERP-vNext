@@ -241,7 +241,8 @@
         const show = source => fields.forEach(f => { f.style.display = f.dataset.source === source ? '' : 'none'; });
         const clearOthers = source => fields.forEach(f => {
             if (f.dataset.source === source) return;
-            f.querySelectorAll('input, textarea').forEach(i => { i.value = ''; });
+            // A checkbox is unchecked, not emptied: an empty value would not bind on the server.
+            f.querySelectorAll('input, textarea').forEach(i => { if (i.type === 'checkbox') i.checked = false; else i.value = ''; });
             f.querySelectorAll('select').forEach(s => {
                 s.value = '';
                 if (window.jQuery && window.jQuery(s).data('select2')) window.jQuery(s).val('').trigger('change.select2');
@@ -260,6 +261,50 @@
             r.addEventListener('change', () => { if (r.checked) { show(r.value); clearOthers(r.value); } });
         });
         show(initial);
+    };
+
+    // MOD-0162-FU06 §4.3 — "can be shown to doctors". A visible "yes" was given for the material on the form: when the
+    // document, the address or the re-pin box changes, it is cleared and asked again ("no" and "auto" stay). The measure is
+    // the VALUE, not the event — switching the source type empties the other fields without a change event. The hidden state
+    // tells the server whether the author chose the value in this opening; only then is it sent.
+    const setupHcpFacing = () => {
+        const select = document.getElementById('HcpFacingSetting');
+        const state = document.getElementById('HcpFacingState');
+        const warning = document.getElementById('hcpFacingReconfirm');
+        if (!select || !state) return;
+        const byId = id => document.getElementById(id);
+        const material = () => JSON.stringify([
+            (byId('FileRef')?.value || '').trim(), (byId('Url')?.value || '').trim(), !!byId('RepinFileVersion')?.checked
+        ]);
+        let seen = material();
+
+        const setState = value => {
+            state.value = value;
+            warning?.classList.toggle('d-none', value !== 'reconfirm');
+        };
+        const onMaterial = () => {
+            const now = material();
+            if (now === seen) return;
+            seen = now;
+            if (select.value !== 'yes') return;
+            select.value = '';
+            if (jq && jq(select).data('select2')) jq(select).trigger('change.select2');
+            setState('reconfirm');
+        };
+        const onChoice = () => {
+            if (select.value) setState('chosen');
+            else if (state.value !== 'reconfirm') setState('');
+        };
+        // select2 fires 'change' through jQuery only; jQuery's handler also hears the native event.
+        const onChange = (el, handler) => { if (!el) return; if (jq) jq(el).on('change', handler); else el.addEventListener('change', handler); };
+
+        onChange(select, onChoice);
+        onChange(byId('FileRef'), onMaterial);
+        onChange(byId('RepinFileVersion'), onMaterial);
+        byId('Url')?.addEventListener('input', onMaterial);
+        onChange(byId('Url'), onMaterial);
+        // Registered after setupContentSource, so the other fields are already emptied here.
+        document.querySelectorAll('.content-source-radio').forEach(r => r.addEventListener('change', onMaterial));
     };
 
     // Document Reference picker refresh: when the user returns from creating a document in Document Management (opened in
@@ -510,7 +555,7 @@
         });
     };
 
-    const boot = () => { initWidgets(); setupProductPicker(); setupCascade(); setupConceptCascade(); setupContentSource(); setupDocumentRefresh(); setupClaims(); };
+    const boot = () => { initWidgets(); setupProductPicker(); setupCascade(); setupConceptCascade(); setupContentSource(); setupHcpFacing(); setupDocumentRefresh(); setupClaims(); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();
 })(window, document);

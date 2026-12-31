@@ -193,6 +193,9 @@
   <data name="Rule.pre_order_settings_invalid" xml:space="preserve">
     <value>Revise la configuración: un valor está fuera del rango permitido.</value>
   </data>
+  <data name="Rule.pre_order_price_source_not_enabled" xml:space="preserve">
+    <value>Los precios según la lista del distribuidor aún no están habilitados en el servidor. No se ha guardado nada.</value>
+  </data>
   <data name="Rule.pre_order_prefix_locked" xml:space="preserve">
     <value>El prefijo de esta empresa ya numeró un pedido; no se puede cambiar ni eliminar.</value>
   </data>

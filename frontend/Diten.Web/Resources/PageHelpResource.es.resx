@@ -3162,6 +3162,60 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Revise el estado del borrador antes de elegir una acción. El triaje y la derivación aún no están disponibles.</value>
   </data>
+  <data name="Help.EMPLOYEEMASTER.Purpose" xml:space="preserve">
+    <value>Encuentre empleados y solicitudes de contratación abiertas, y abra el perfil o el resumen de una de ellas.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Audience" xml:space="preserve">
+    <value>Personal de recursos humanos autorizado a consultar los registros de empleados de toda la empresa.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1Title" xml:space="preserve">
+    <value>Buscar el registro</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1" xml:space="preserve">
+    <value>Escriba un nombre o un número de empleado en el cuadro de búsqueda.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2Title" xml:space="preserve">
+    <value>Acotar la lista</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2" xml:space="preserve">
+    <value>Use el botón de filtro para elegir una vista predefinida, un estado o una unidad.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3Title" xml:space="preserve">
+    <value>Abrir el registro</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3" xml:space="preserve">
+    <value>El botón al final de la fila abre el perfil de un empleado o el resumen de una solicitud.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Purpose" xml:space="preserve">
+    <value>Prepare el registro de una nueva contratación como borrador y vea lo que aún falta.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Audience" xml:space="preserve">
+    <value>Personal de RR. HH. con permiso para crear borradores de contratación y leer los registros de empleados de toda la empresa.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1Title" xml:space="preserve">
+    <value>Identidad</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1" xml:space="preserve">
+    <value>Elija la empresa, la fecha de inicio y el tipo de trabajador; después escriba el nombre, la fecha de nacimiento y el correo de trabajo.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2Title" xml:space="preserve">
+    <value>Ubicación</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2" xml:space="preserve">
+    <value>Elija la unidad organizativa y el puesto. El responsable se obtiene del puesto.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3Title" xml:space="preserve">
+    <value>Guardar el borrador</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3" xml:space="preserve">
+    <value>Use «Guardar borrador» en cualquier momento. Un formulario vacío no crea ningún borrador y desde esta página no se envía nada a aprobación.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4Title" xml:space="preserve">
+    <value>Revisión</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4" xml:space="preserve">
+    <value>Abra el último paso para ver lo que falta y decidir sobre las personas que parecen ser la misma.</value>
+  </data>
   <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>Defina los tipos de permiso y sus reglas.</value></data>
   <data name="Help.LEAVETYPES.Audience" xml:space="preserve"><value>Personal de recursos humanos que gestiona los permisos</value></data>
   <data name="Help.LEAVETYPES.Step1Title" xml:space="preserve"><value>Cree un tipo de permiso</value></data>

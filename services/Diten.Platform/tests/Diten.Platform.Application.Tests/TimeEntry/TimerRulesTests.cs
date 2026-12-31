@@ -72,4 +72,34 @@ public sealed class TimerRulesTests
             new DateTimeOffset(2026, 10, 10, 14, 30, 0, TimeSpan.Zero), new DateTimeOffset(2026, 10, 10, 16, 0, 0, TimeSpan.Zero),
             day with { Windows = [] }));
     }
+
+    /// <summary>DL-12 (D8-L) — the 16-hour bound is on the real length, before any rounding.</summary>
+    [Theory]
+    [InlineData(15 * 3600 + 59 * 60 + 59, false)]
+    [InlineData(16 * 3600, false)]
+    [InlineData(16 * 3600 + 1, true)]
+    [InlineData(16 * 3600 + 60, true)]
+    [InlineData(72 * 3600, true)]
+    public void A_meeting_is_too_long_to_suggest_only_when_it_lasted_more_than_16_hours(int seconds, bool tooLong)
+    {
+        var start = new DateTimeOffset(2026, 10, 5, 6, 0, 0, TimeSpan.Zero);
+
+        Assert.Equal(tooLong, TimerRules.LastsTooLongToSuggest(start, start.AddSeconds(seconds)));
+    }
+
+    /// <summary>D8L-1 — on a night the clocks change the elapsed hours count, not what the wall clock shows. Each instant
+    /// carries Madrid's offset of that moment.</summary>
+    [Fact]
+    public void The_16_hour_bound_counts_elapsed_hours_across_a_clock_change()
+    {
+        var winter = TimeSpan.FromHours(1);
+        var summer = TimeSpan.FromHours(2);
+
+        // 28 → 29 March 2026, clocks forward: 18:00 → 11:00 is 16 hours elapsed and 17 on the wall.
+        Assert.False(TimerRules.LastsTooLongToSuggest(
+            new DateTimeOffset(2026, 3, 28, 18, 0, 0, winter), new DateTimeOffset(2026, 3, 29, 11, 0, 0, summer)));
+        // 24 → 25 October 2026, clocks back: 18:00 → 09:30 is 16 h 30 elapsed and 15 h 30 on the wall.
+        Assert.True(TimerRules.LastsTooLongToSuggest(
+            new DateTimeOffset(2026, 10, 24, 18, 0, 0, summer), new DateTimeOffset(2026, 10, 25, 9, 30, 0, winter)));
+    }
 }

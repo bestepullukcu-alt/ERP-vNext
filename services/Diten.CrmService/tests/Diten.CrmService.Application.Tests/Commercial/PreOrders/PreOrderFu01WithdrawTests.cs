@@ -413,8 +413,8 @@ public sealed class PreOrderFu01WithdrawTests : PreOrderTestBase
         Assert.Equal(Words("""
             Id Code Status Fulfilment PriceMode Seller CountryCode LocalCurrencyCode Currency Pharmacy Depot Rep VisitId RequestedDeliveryDate Note Lines
             Totals Fx Price Evaluation ApprovalRequirement Signature Approval Transmission Cancellation DepotResponse CopiedFromPreOrderId SubmissionNo
-            Events CreatedBy CreatedAt UpdatedAt Version Can Distributor DestinationCountryCode
-            """), Properties(typeof(PreOrderDto)));                                    // MOD-0168-FU02: + Distributor; MOD-0156-FU03: + DestinationCountryCode
+            Events CreatedBy CreatedAt UpdatedAt Version Can Distributor DestinationCountryCode PriceSource
+            """), Properties(typeof(PreOrderDto)));                                    // MOD-0168-FU02: + Distributor, PriceSource; MOD-0156-FU03: + DestinationCountryCode
         Assert.Equal(Words("Edit Submit Decide Cancel Copy RecordDepotResponse RetryTransmission Withdraw"), Properties(typeof(PreOrderAbilities)));
         Assert.Equal(Words("draft pending_approval approved rejected transmitted transmission_failed cancelled"), Constants(typeof(PreOrderStatuses)));
         Assert.Equal(Words("""
@@ -431,8 +431,8 @@ public sealed class PreOrderFu01WithdrawTests : PreOrderTestBase
             """).Select(c => "pre_order_" + c);
         var added = Words("""
             pre_order_picker_query_invalid pre_order_idempotency_key_invalid pre_order_idempotency_key_reused pre_order_idempotency_in_progress
-            pre_order_withdraw_forbidden pre_order_withdraw_not_possible
-            """);                                                                     // M-5
+            pre_order_withdraw_forbidden pre_order_withdraw_not_possible pre_order_price_source_not_enabled
+            """);                                                                     // M-5; MOD-0168-FU02 (F-32): the last one
         Assert.Equal(before.Concat(added).OrderBy(c => c, StringComparer.Ordinal), Constants(typeof(PreOrderErrors)));
     }
 
