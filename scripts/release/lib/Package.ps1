@@ -30,12 +30,15 @@ function New-ReleasePackageCore {
 
     $services = New-Object System.Collections.ArrayList
     $files = New-Object System.Collections.ArrayList
+    $notPublished = @(Get-List $Catalog 'notPublished' | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($_.project) })
     foreach ($service in $Catalog.services) {
         $folder = Join-Path $PublishedRoot $service.name
         if (-not (Test-Path -LiteralPath $folder)) { Stop-Release 'PUBLISH_MISSING' "Derleme çıktısı yok: $($service.name)" }
         $assembly = Get-ServiceAssembly $service
         if (-not (Test-Path -LiteralPath (Join-Path $folder $assembly))) { Stop-Release 'PUBLISH_MISSING' "Derleme çıktısında $assembly yok: $($service.name)" }
         $names = @(Get-RelativeFiles $folder | Where-Object { -not (Test-PackageExcluded $_) })
+        $foreign = @($names | Where-Object { $notPublished -icontains [IO.Path]::GetFileNameWithoutExtension($_) })
+        if ($foreign.Count -gt 0) { Stop-Release 'NOT_PUBLISHED_PROJECT' "Yayımlanmayan proje $($service.name) paketinde: $($foreign[0])" }
         $size = [long]0
         foreach ($name in $names) {
             $path = Join-Path $folder $name

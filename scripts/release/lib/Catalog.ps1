@@ -11,6 +11,12 @@ function Read-ServiceCatalog {
             if ((Get-FieldNames $service) -notcontains $field) { Stop-Release 'CATALOG_INVALID' "Katalogda alan eksik: $($service.name).$field" }
         }
     }
+    # Yayımlanmayan API projesi de adıyla ve gerekçesiyle yazılır; hiçbir servisin paketine giremez.
+    foreach ($item in @(Get-List $catalog 'notPublished')) {
+        $project = "$(Get-Field $item 'project')"
+        if (-not $project -or -not "$(Get-Field $item 'reason')".Trim()) { Stop-Release 'CATALOG_INVALID' "Yayımlanmaz kaydında proje ya da gerekçe yok: $project" }
+        if (@($catalog.services | Where-Object { $_.project -ceq $project }).Count -gt 0) { Stop-Release 'CATALOG_INVALID' "Proje hem servis hem yayımlanmaz yazılmış: $project" }
+    }
     return $catalog
 }
 

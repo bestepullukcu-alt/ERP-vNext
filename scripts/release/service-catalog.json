@@ -21,5 +21,8 @@
     { "name": "talent-ecosystem", "project": "services/Diten.TalentEcosystemService/src/Diten.TalentEcosystemService.Api/Diten.TalentEcosystemService.Api.csproj", "port": null, "readyPath": null, "livePath": "/health", "probePath": null, "expectedStatus": 200, "externalEntry": false, "documentRootSetting": null },
     { "name": "gateway", "project": "gateway/Diten.ApiGateway/Diten.ApiGateway.csproj", "port": 5000, "readyPath": "/health/ready", "livePath": "/health/live", "probePath": null, "expectedStatus": 200, "externalEntry": true, "documentRootSetting": null },
     { "name": "web", "project": "frontend/Diten.Web/Diten.Web.csproj", "port": 5001, "readyPath": null, "livePath": null, "probePath": "/account/login", "expectedStatus": 200, "externalEntry": true, "documentRootSetting": null }
+  ],
+  "notPublished": [
+    { "project": "services/Diten.Platform/src/Diten.Platform.McpServer/Diten.Platform.McpServer.csproj", "reason": "MOD-0024-FU04: yalnız Development ve Test ortamında başlar; canlıya kurulmaz." }
   ]
 }

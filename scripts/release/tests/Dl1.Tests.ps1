@@ -44,6 +44,22 @@ Test 'AC-1 paket yalnız katalogdaki servisleri içerir; sunucunun dosyaları pa
     [void](Read-ReleaseManifest $output)
 }
 
+Test 'AC-1 yayımlanmaz yazılan proje pakete girmez: bir servisin derleme çıktısında bulunursa paket çıkmaz' {
+    $catalog = Read-ServiceCatalog; $published = New-TestFolder; $output = New-TestFolder
+    foreach ($service in $catalog.services) { New-TestApplication (Join-Path $published $service.name) (Get-ServiceAssembly $service) 'yeni' }
+    $manifest = New-ReleasePackageCore $catalog $published "$output\p0" ('b' * 40) 7 ([DateTime]::UtcNow)
+    Assert-True (@(Get-List $catalog 'notPublished').Count -gt 0) 'kayıt yok, deneme bir şey ölçmez'
+    foreach ($item in $catalog.notPublished) {
+        $name = [IO.Path]::GetFileNameWithoutExtension($item.project)
+        Assert-Equal 0 @(@($manifest.services | ForEach-Object { $_.assembly }) + @($manifest.files | ForEach-Object { $_.path }) | Where-Object { $_ -match [regex]::Escape($name) }).Count $name
+        foreach ($file in "platform\$name.dll", "web\ic\$name.exe") {
+            Write-TestFile "$published\$file" 'x'
+            Assert-Stops 'NOT_PUBLISHED_PROJECT' { New-ReleasePackageCore $catalog $published "$output\$([Guid]::NewGuid())" ('b' * 40) 7 ([DateTime]::UtcNow) } $name
+            [IO.File]::Delete("$published\$file")
+        }
+    }
+}
+
 Test 'AC-1 katalogda olmayan klasör ve eksik derleme paketi durdurur' {
     $published = New-TestFolder
     foreach ($service in (Read-ServiceCatalog).services) { New-TestApplication (Join-Path $published $service.name) (Get-ServiceAssembly $service) 'yeni' }
@@ -268,13 +284,21 @@ function Test-AnonymousGet {
     return ($Path -ceq '/swagger/index.html' -and $Program -match '(?m)^app\.UseSwaggerUI\(')
 }
 
+function Get-WebProjects { return @(& git -C $script:RepositoryRoot ls-files '*.csproj' | Where-Object { $_ -notmatch '(?i)tests?/' -and (Read-Text (Join-Path $script:RepositoryRoot $_)) -match 'Microsoft\.NET\.Sdk\.Web"' }) }
+
+function Test-CatalogProjects {
+    # Her API projesi bir kez: ya yayımlanan servis ya da gerekçesiyle "yayımlanmaz". Projesi kalmayan kayıt da sorundur.
+    param($Catalog, [string[]]$Projects)
+    foreach ($project in $Projects) { $count = @(@($Catalog.services) + @(Get-List $Catalog 'notPublished') | Where-Object { $_.project -ceq $project }).Count; if ($count -ne 1) { "$project katalogda $count kez" } }
+    foreach ($service in $Catalog.services) { if ($Projects -cnotcontains $service.project) { "proje yok: $($service.project)" } }
+    foreach ($item in @(Get-List $Catalog 'notPublished')) { if ($Projects -cnotcontains $item.project) { "yayımlanmaz kaydı gereksiz, proje yok: $($item.project)" } }
+}
+
 function Test-CatalogAgainstCode {
     param($Catalog)
-    $problems = @()
-    $projects = @(& git -C $script:RepositoryRoot ls-files '*.csproj' | Where-Object { $_ -notmatch '(?i)tests?/' -and (Read-Text (Join-Path $script:RepositoryRoot $_)) -match 'Microsoft\.NET\.Sdk\.Web"' })
+    $projects = @(Get-WebProjects)
     if ($projects.Count -lt 20) { return @("yalnız $($projects.Count) proje bulundu") }
-    foreach ($project in $projects) { $count = @($Catalog.services | Where-Object { $_.project -ceq $project }).Count; if ($count -ne 1) { $problems += "$project katalogda $count kez" } }
-    foreach ($service in $Catalog.services) { if ($projects -cnotcontains $service.project) { $problems += "proje yok: $($service.project)" } }
+    $problems = @(Test-CatalogProjects $Catalog $projects)
     $ports = @{}
     foreach ($m in [regex]::Matches((Read-Text (Join-Path $script:RepositoryRoot 'AGENTS.md')), '(?m)^\| [^|]+\| (\d{4}) \| `([^`]+)` \|')) { $ports[$m.Groups[2].Value] = [int]$m.Groups[1].Value }
     if ($ports.Count -lt 10) { return @('port tablosu okunamadı') }
@@ -297,6 +321,18 @@ function Test-CatalogAgainstCode {
 Test 'AC-7 katalog koda uyar: her API projesi, Gateway ve Web bir kez; port tablodaki; yollar kodda oturumsuz GET' {
     $problems = @(Test-CatalogAgainstCode (Read-ServiceCatalog))
     Assert-Equal 0 $problems.Count (($problems -join '; ') + ' —')
+}
+
+Test 'AC-7 yayımlanmaz kaydı yalnız adı yazılan projeyi kapsar; başka yeni proje, gereksiz, gerekçesiz ya da çift kayıt kabul edilmez' {
+    $server = New-TestServer; $path = "$($server.Root)\katalog.json"; $text = Read-Text (Join-Path $script:ToolRoot 'service-catalog.json'); $projects = @(Get-WebProjects)
+    $mcp = 'services/Diten.Platform/src/Diten.Platform.McpServer/Diten.Platform.McpServer.csproj'; $catalog = Read-ServiceCatalog
+    Assert-Equal $mcp (@($catalog.notPublished | ForEach-Object { $_.project }) -join ',')
+    Assert-Equal 'yeni/Yeni.Api.csproj katalogda 0 kez' ((Test-CatalogProjects $catalog (@($projects) + 'yeni/Yeni.Api.csproj')) -join '; ')
+    Assert-Equal "yayımlanmaz kaydı gereksiz, proje yok: $mcp" ((Test-CatalogProjects $catalog @($projects -cne $mcp)) -join '; ')
+    $read = { param($Change) $copy = ConvertFrom-Json $text; & $Change $copy; Write-TestFile $path (ConvertTo-Json $copy -Depth 9); Read-ServiceCatalog $path }
+    Assert-Equal "$mcp katalogda 0 kez" ((Test-CatalogProjects (& $read { param($c) $c.notPublished = @() }) $projects) -join '; ')
+    Assert-Stops 'CATALOG_INVALID' { & $read { param($c) $c.notPublished[0].reason = ' ' } } $mcp
+    Assert-Stops 'CATALOG_INVALID' { & $read { param($c) $c.notPublished[0].project = $c.services[0].project } } 'hem'
 }
 
 Test 'AC-6 özel karakterli gizli değer JSON dosyalarında da maskelenir; maske JSON''u bozmaz' {
