@@ -84,6 +84,7 @@
   <data name="CancelDraftKeep" xml:space="preserve"><value>Taslağı Koru</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>Taslak iptal edildi.</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>İstek bu arada değişti. Sayfayı yenileyip yeniden deneyin.</value></data>
+  <data name="CancelForbidden" xml:space="preserve"><value>Bu taslağı iptal etme izniniz yok. Sizin hakkınızdaki işe giriş isteğini de siz iptal edemezsiniz.</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Çalışanlar</value></data>
   <data name="TabPersonal" xml:space="preserve"><value>Kişisel</value></data>
   <data name="TabBackground" xml:space="preserve"><value>Eğitim ve deneyim</value></data>

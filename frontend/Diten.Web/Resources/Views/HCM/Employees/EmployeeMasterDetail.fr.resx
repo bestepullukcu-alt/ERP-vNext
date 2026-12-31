@@ -84,6 +84,7 @@
   <data name="CancelDraftKeep" xml:space="preserve"><value>Conserver le Brouillon</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>Le brouillon a été annulé.</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>La demande a changé entre-temps. Rechargez la page et réessayez.</value></data>
+  <data name="CancelForbidden" xml:space="preserve"><value>Vous n’avez pas l’autorisation d’annuler ce brouillon. Vous ne pouvez pas non plus annuler la demande d’embauche qui vous concerne.</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Employés</value></data>
   <data name="TabPersonal" xml:space="preserve"><value>Personnel</value></data>
   <data name="TabBackground" xml:space="preserve"><value>Formation et expérience</value></data>

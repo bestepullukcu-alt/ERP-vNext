@@ -84,6 +84,7 @@
   <data name="CancelDraftKeep" xml:space="preserve"><value>Оставить Черновик</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>Черновик отменён.</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>Заявка тем временем изменилась. Обновите страницу и повторите попытку.</value></data>
+  <data name="CancelForbidden" xml:space="preserve"><value>У вас нет прав на отмену этого черновика. Заявку о приёме на работу, касающуюся вас, вы тоже не можете отменить.</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Сотрудники</value></data>
   <data name="TabPersonal" xml:space="preserve"><value>Личные данные</value></data>
   <data name="TabBackground" xml:space="preserve"><value>Образование и опыт</value></data>

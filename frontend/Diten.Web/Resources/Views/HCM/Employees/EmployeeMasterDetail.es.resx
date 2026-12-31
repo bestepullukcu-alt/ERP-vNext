@@ -84,6 +84,7 @@
   <data name="CancelDraftKeep" xml:space="preserve"><value>Conservar Borrador</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>El borrador se canceló.</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>La solicitud cambió mientras tanto. Vuelva a cargar la página e inténtelo de nuevo.</value></data>
+  <data name="CancelForbidden" xml:space="preserve"><value>No tiene permiso para cancelar este borrador. Tampoco puede cancelar la solicitud de contratación que trata de usted.</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Empleados</value></data>
   <data name="TabPersonal" xml:space="preserve"><value>Personal</value></data>
   <data name="TabBackground" xml:space="preserve"><value>Formación y experiencia</value></data>

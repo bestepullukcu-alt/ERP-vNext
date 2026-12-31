@@ -84,6 +84,7 @@
   <data name="CancelDraftKeep" xml:space="preserve"><value>保留草稿</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>草稿已取消。</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>该申请在此期间已更改。请重新加载页面后再试。</value></data>
+  <data name="CancelForbidden" xml:space="preserve"><value>您无权取消此草稿。您也不能取消与您本人有关的入职申请。</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>员工</value></data>
   <data name="TabPersonal" xml:space="preserve"><value>个人信息</value></data>
   <data name="TabBackground" xml:space="preserve"><value>教育与经历</value></data>

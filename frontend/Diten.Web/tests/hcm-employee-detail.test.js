@@ -667,6 +667,17 @@ describe("HCM request summary: cancelling by the process owner (AC-24, Ek-10)", 
     expect(keys[2]).not.toBe(keys[0]);
   });
 
+  it.each([
+    [[], "L:CancelForbidden"],
+    [["HCM_ACCESS_REFUSED"], "L:ErrorAccessRefused"]
+  ])("says that the cancellation was refused, not that the record cannot be seen: %j", async (errors, sentence) => {
+    window.Swal = global.Swal = { fire: vi.fn(async () => ({ isConfirmed: true, value: "Vazgeçildi" })) };
+    loadSharedConfirm();
+    await start((url) => (url.endsWith("/cancel-any") ? { status: 403, body: { data: null, errors } } : ok(summary("Draft"))), { canCancel: true });
+    button().click();
+    await until(() => document.getElementById("hcm-request-error").textContent === sentence);
+  });
+
   it("says that the request changed, on the page and not as a notification, when the version is old", async () => {
     window.Swal = global.Swal = { fire: vi.fn(async () => ({ isConfirmed: true, value: "Vazgeçildi" })) };
     loadSharedConfirm();

@@ -93,7 +93,9 @@ window.HcmEmployeeRequest = (function () {
             payload = U.parse(await response.text());
             if (!response.ok) throw new Error('cancel');
         } catch (error) {
-            say('hcm-request-error', status === 409 ? L().CancelConflict : U.errorText(status, payload));
+            const said = status === 409 ? L().CancelConflict : U.errorText(status, payload);
+            // The shared sentence for a refusal speaks of seeing the record, not of cancelling it.
+            say('hcm-request-error', status === 403 && said === L().ErrorForbidden ? L().CancelForbidden : said);
             // What can be put right stays on the page; only a failure of the connection or the service is a notification.
             if (!status || status >= 500) window.showToast?.(L().DraftCancelFailed, 'error');
             button.disabled = false;
