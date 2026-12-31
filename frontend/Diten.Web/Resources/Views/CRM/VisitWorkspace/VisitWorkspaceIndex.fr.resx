@@ -377,4 +377,10 @@
   <data name="UnpLightHint" xml:space="preserve"><value>La présentation n'est pas obligatoire ; un rapport court est rempli.</value></data>
   <data name="Err_planned_visit_depth_invalid" xml:space="preserve"><value>Le type de visite n'est pas reconnu ; rechargez la page et réessayez.</value></data>
   <data name="Err_planned_visit_depth_unplanned_only" xml:space="preserve"><value>La visite courte ne peut être choisie que pour une visite non planifiée.</value></data>
+  <data name="UnpSearching" xml:space="preserve"><value>Recherche en cours…</value></data>
+  <data name="UnpSearchFailed" xml:space="preserve"><value>La recherche n'a pas pu aboutir. Saisissez à nouveau le nom pour réessayer.</value></data>
+  <data name="UnpPharmacyNoMatches" xml:space="preserve"><value>Aucune pharmacie trouvée.</value></data>
+  <data name="E3BeginLight" xml:space="preserve"><value>Démarrer la visite</value></data>
+  <data name="AlertText_today_start_light" xml:space="preserve"><value>Une fois dans l'établissement, démarrez la visite ; l'écran de visite courte s'ouvre après l'étape des preuves.</value></data>
+  <data name="Action_visit" xml:space="preserve"><value>Revenir à la visite</value></data>
 </root>

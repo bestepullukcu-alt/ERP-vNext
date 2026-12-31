@@ -4,111 +4,180 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="PlannedVisitsTitle" xml:space="preserve"><value>Planned Visits</value></data>
-  <data name="PageDescription" xml:space="preserve"><value>The field team planning atom: who is visited, when, for what purpose, by which resource.</value></data>
+  <data name="PlannedVisitsTitle" xml:space="preserve"><value>Visites planifiées</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Visites de l'équipe terrain : qui est visité, quand, dans quel but et par quel représentant.</value></data>
   <data name="Actions" xml:space="preserve"><value>Actions</value></data>
   <data name="VisitCode" xml:space="preserve"><value>Code</value></data>
-  <data name="Target" xml:space="preserve"><value>Target</value></data>
-  <data name="TargetType" xml:space="preserve"><value>Target type</value></data>
-  <data name="TargetId" xml:space="preserve"><value>Target</value></data>
-  <data name="TargetHint" xml:space="preserve"><value>Pick the account, contact, link or pharmacy this visit is for.</value></data>
-  <data name="PlannedDate" xml:space="preserve"><value>Planned date</value></data>
-  <data name="PlannedDateFrom" xml:space="preserve"><value>From</value></data>
-  <data name="PlannedDateTo" xml:space="preserve"><value>To</value></data>
-  <data name="PlannedWindow" xml:space="preserve"><value>Time window</value></data>
-  <data name="PlannedStartTime" xml:space="preserve"><value>Start time</value></data>
-  <data name="PlannedEndTime" xml:space="preserve"><value>End time</value></data>
-  <data name="TimeWindowHint" xml:space="preserve"><value>Optional; give both or neither. The requested intent, distinct from the packed slot.</value></data>
-  <data name="PlannedDurationMinutes" xml:space="preserve"><value>Duration (min)</value></data>
-  <data name="ResourceId" xml:space="preserve"><value>Resource</value></data>
-  <data name="ResourceType" xml:space="preserve"><value>Resource type</value></data>
-  <data name="ResourceDisplayName" xml:space="preserve"><value>Resource name</value></data>
-  <data name="ResourceHint" xml:space="preserve"><value>The person/user/employee id in the owning master. Not validated here.</value></data>
-  <data name="VisitPurpose" xml:space="preserve"><value>Purpose</value></data>
-  <data name="VisitType" xml:space="preserve"><value>Visit type</value></data>
-  <data name="Objective" xml:space="preserve"><value>Objective</value></data>
-  <data name="Consent" xml:space="preserve"><value>Consent</value></data>
-  <data name="Frequency" xml:space="preserve"><value>Frequency</value></data>
-  <data name="IncludeArchived" xml:space="preserve"><value>Include archived</value></data>
-  <data name="CreatePlannedVisit" xml:space="preserve"><value>New plan</value></data>
-  <data name="FormTitleCreate" xml:space="preserve"><value>New planned visit</value></data>
-  <data name="FormTitleEdit" xml:space="preserve"><value>Edit planned visit</value></data>
-  <data name="ConfirmPlannedVisit" xml:space="preserve"><value>Confirm</value></data>
-  <data name="ConfirmPlannedVisitConfirm" xml:space="preserve"><value>Confirm this plan? Consent is checked now: a blocked or unknown verdict stops the confirm.</value></data>
-  <data name="CancelPlannedVisit" xml:space="preserve"><value>Cancel plan</value></data>
-  <data name="CancelPlannedVisitConfirm" xml:space="preserve"><value>Cancel this plan? Nothing is deleted; a reason is required.</value></data>
-  <data name="CancellationReasonPrompt" xml:space="preserve"><value>Reason for cancellation</value></data>
-  <data name="CancellationReason" xml:space="preserve"><value>Cancellation reason</value></data>
-  <data name="ArchivePlannedVisit" xml:space="preserve"><value>Archive</value></data>
-  <data name="ArchivePlannedVisitConfirm" xml:space="preserve"><value>Archive this plan? Archiving is final: there is no unarchive.</value></data>
-  <data name="RecordConfirmed" xml:space="preserve"><value>Plan confirmed.</value></data>
-  <data name="RecordCancelled" xml:space="preserve"><value>Plan cancelled.</value></data>
-  <data name="RecordArchived" xml:space="preserve"><value>Plan archived.</value></data>
-  <data name="ContractUnavailable" xml:space="preserve"><value>The planned visit service is unavailable.</value></data>
-  <data name="Status_draft" xml:space="preserve"><value>Draft</value></data>
-  <data name="Status_planned" xml:space="preserve"><value>Planned</value></data>
-  <data name="Status_confirmed" xml:space="preserve"><value>Confirmed</value></data>
-  <data name="Status_cancelled" xml:space="preserve"><value>Cancelled</value></data>
-  <data name="Status_archived" xml:space="preserve"><value>Archived</value></data>
-  <data name="Consent_allowed" xml:space="preserve"><value>Allowed</value></data>
-  <data name="Consent_blocked" xml:space="preserve"><value>Blocked</value></data>
-  <data name="Consent_unknown" xml:space="preserve"><value>Unknown</value></data>
-  <data name="Consent_not_applicable" xml:space="preserve"><value>Not applicable</value></data>
-  <data name="Frequency_resolved" xml:space="preserve"><value>Resolved</value></data>
-  <data name="Frequency_unknown" xml:space="preserve"><value>Unknown</value></data>
-  <data name="Frequency_conflict" xml:space="preserve"><value>Conflict</value></data>
-  <data name="Frequency_not_applicable" xml:space="preserve"><value>Not applicable</value></data>
-  <data name="TargetType_account" xml:space="preserve"><value>Account</value></data>
+  <data name="Target" xml:space="preserve"><value>Cible</value></data>
+  <data name="TargetType" xml:space="preserve"><value>Type de cible</value></data>
+  <data name="TargetId" xml:space="preserve"><value>Cible</value></data>
+  <data name="TargetHint" xml:space="preserve"><value>Choisissez le compte, le contact, le lien ou la pharmacie à visiter.</value></data>
+  <data name="PlannedDate" xml:space="preserve"><value>Date prévue</value></data>
+  <data name="PlannedDateFrom" xml:space="preserve"><value>Du</value></data>
+  <data name="PlannedDateTo" xml:space="preserve"><value>Au</value></data>
+  <data name="PlannedWindow" xml:space="preserve"><value>Plage horaire</value></data>
+  <data name="PlannedStartTime" xml:space="preserve"><value>Heure de début</value></data>
+  <data name="PlannedEndTime" xml:space="preserve"><value>Heure de fin</value></data>
+  <data name="TimeWindowHint" xml:space="preserve"><value>Facultatif ; saisissez les deux ou aucune. C'est l'horaire souhaité, pas l'ordre planifié.</value></data>
+  <data name="PlannedDurationMinutes" xml:space="preserve"><value>Durée (min)</value></data>
+  <data name="ResourceId" xml:space="preserve"><value>Représentant</value></data>
+  <data name="ResourceType" xml:space="preserve"><value>Type de représentant</value></data>
+  <data name="ResourceDisplayName" xml:space="preserve"><value>Nom du représentant</value></data>
+  <data name="ResourceHint" xml:space="preserve"><value>Saisissez un nom et choisissez le représentant.</value></data>
+  <data name="VisitPurpose" xml:space="preserve"><value>Motif</value></data>
+  <data name="VisitType" xml:space="preserve"><value>Type de visite</value></data>
+  <data name="Objective" xml:space="preserve"><value>Objectif</value></data>
+  <data name="Consent" xml:space="preserve"><value>Consentement</value></data>
+  <data name="Frequency" xml:space="preserve"><value>Fréquence</value></data>
+  <data name="IncludeArchived" xml:space="preserve"><value>Inclure les archivées</value></data>
+  <data name="CreatePlannedVisit" xml:space="preserve"><value>Nouvelle visite</value></data>
+  <data name="FormTitleCreate" xml:space="preserve"><value>Nouvelle visite planifiée</value></data>
+  <data name="FormTitleEdit" xml:space="preserve"><value>Modifier la visite planifiée</value></data>
+  <data name="ConfirmPlannedVisit" xml:space="preserve"><value>Confirmer</value></data>
+  <data name="ConfirmPlannedVisitConfirm" xml:space="preserve"><value>Confirmer cette visite ? Le consentement est vérifié maintenant : s'il est bloqué ou inconnu, la visite n'est pas confirmée.</value></data>
+  <data name="CancelPlannedVisit" xml:space="preserve"><value>Annuler la visite</value></data>
+  <data name="CancelPlannedVisitConfirm" xml:space="preserve"><value>Annuler cette visite ? Rien n'est supprimé ; un motif est obligatoire.</value></data>
+  <data name="CancellationReasonPrompt" xml:space="preserve"><value>Indiquez le motif d'annulation</value></data>
+  <data name="CancellationReason" xml:space="preserve"><value>Motif d'annulation</value></data>
+  <data name="ArchivePlannedVisit" xml:space="preserve"><value>Archiver</value></data>
+  <data name="ArchivePlannedVisitConfirm" xml:space="preserve"><value>Archiver cette visite ? L'archivage est définitif et irréversible.</value></data>
+  <data name="RecordConfirmed" xml:space="preserve"><value>Visite confirmée.</value></data>
+  <data name="RecordCancelled" xml:space="preserve"><value>Visite annulée.</value></data>
+  <data name="RecordArchived" xml:space="preserve"><value>Visite archivée.</value></data>
+  <data name="ContractUnavailable" xml:space="preserve"><value>Les visites planifiées sont momentanément inaccessibles.</value></data>
+  <data name="Status_draft" xml:space="preserve"><value>Brouillon</value></data>
+  <data name="Status_planned" xml:space="preserve"><value>Planifiée</value></data>
+  <data name="Status_confirmed" xml:space="preserve"><value>Confirmée</value></data>
+  <data name="Status_cancelled" xml:space="preserve"><value>Annulée</value></data>
+  <data name="Status_archived" xml:space="preserve"><value>Archivée</value></data>
+  <data name="Consent_allowed" xml:space="preserve"><value>Autorisé</value></data>
+  <data name="Consent_blocked" xml:space="preserve"><value>Bloqué</value></data>
+  <data name="Consent_unknown" xml:space="preserve"><value>Inconnu</value></data>
+  <data name="Consent_not_applicable" xml:space="preserve"><value>Sans objet</value></data>
+  <data name="Frequency_resolved" xml:space="preserve"><value>Définie</value></data>
+  <data name="Frequency_unknown" xml:space="preserve"><value>Inconnue</value></data>
+  <data name="Frequency_conflict" xml:space="preserve"><value>Conflit</value></data>
+  <data name="Frequency_not_applicable" xml:space="preserve"><value>Sans objet</value></data>
+  <data name="TargetType_account" xml:space="preserve"><value>Compte</value></data>
   <data name="TargetType_contact" xml:space="preserve"><value>Contact</value></data>
-  <data name="TargetType_account-contact-link" xml:space="preserve"><value>Account-contact link</value></data>
-  <data name="TargetType_pharmacy" xml:space="preserve"><value>Pharmacy</value></data>
-  <data name="VisitPurpose_medical-visit" xml:space="preserve"><value>Medical visit</value></data>
-  <data name="VisitPurpose_product-information" xml:space="preserve"><value>Product information</value></data>
-  <data name="VisitPurpose_training" xml:space="preserve"><value>Training</value></data>
-  <data name="VisitPurpose_follow-up" xml:space="preserve"><value>Follow-up</value></data>
-  <data name="VisitPurpose_campaign" xml:space="preserve"><value>Campaign</value></data>
+  <data name="TargetType_account-contact-link" xml:space="preserve"><value>Contact dans un compte</value></data>
+  <data name="TargetType_pharmacy" xml:space="preserve"><value>Pharmacie</value></data>
+  <data name="VisitPurpose_medical-visit" xml:space="preserve"><value>Visite médicale</value></data>
+  <data name="VisitPurpose_product-information" xml:space="preserve"><value>Information produit</value></data>
+  <data name="VisitPurpose_training" xml:space="preserve"><value>Formation</value></data>
+  <data name="VisitPurpose_follow-up" xml:space="preserve"><value>Suivi</value></data>
+  <data name="VisitPurpose_campaign" xml:space="preserve"><value>Autre</value></data>
   <data name="VisitPurpose_service" xml:space="preserve"><value>Service</value></data>
-  <data name="VisitPurpose_compliance" xml:space="preserve"><value>Compliance</value></data>
-  <data name="VisitPurpose_other" xml:space="preserve"><value>Other</value></data>
-  <data name="VisitType_field-visit" xml:space="preserve"><value>Field visit</value></data>
-  <data name="VisitType_remote-visit" xml:space="preserve"><value>Remote visit</value></data>
-  <data name="VisitType_phone" xml:space="preserve"><value>Phone</value></data>
-  <data name="VisitType_digital-detailing" xml:space="preserve"><value>Digital detailing</value></data>
-  <data name="VisitType_event" xml:space="preserve"><value>Event</value></data>
-  <data name="JourneyStage" xml:space="preserve"><value>Journey stage</value></data>
-  <data name="ContentSource_strategy" xml:space="preserve"><value>Strategy</value></data>
-  <data name="ContentSource_manual" xml:space="preserve"><value>Manual</value></data>
-  <data name="ContentSource" xml:space="preserve"><value>Content source</value></data>
-  <data name="WhoSection" xml:space="preserve"><value>Who</value></data>
-  <data name="WhenSection" xml:space="preserve"><value>When</value></data>
-  <data name="WhySection" xml:space="preserve"><value>Purpose</value></data>
-  <data name="ContextSection" xml:space="preserve"><value>Context</value></data>
-  <data name="ContentSection" xml:space="preserve"><value>Content position</value></data>
-  <data name="ContentSectionHint" xml:space="preserve"><value>Which journey stage this visit is on. Stored, not advanced.</value></data>
-  <data name="ResourceSection" xml:space="preserve"><value>Resource</value></data>
-  <data name="LifecycleSection" xml:space="preserve"><value>Lifecycle</value></data>
-  <data name="SlotSection" xml:space="preserve"><value>Packed slot</value></data>
-  <data name="SelectionSection" xml:space="preserve"><value>Selection origin</value></data>
-  <data name="AvailabilitySection" xml:space="preserve"><value>Availability</value></data>
-  <data name="BusinessUnit" xml:space="preserve"><value>Business unit</value></data>
-  <data name="TerritoryNodeId" xml:space="preserve"><value>Territory node</value></data>
-  <data name="CampaignId" xml:space="preserve"><value>Campaign</value></data>
-  <data name="ContentEngagementJourneyId" xml:space="preserve"><value>Journey</value></data>
-  <data name="ContentEngagementJourneyStageId" xml:space="preserve"><value>Stage</value></data>
-  <data name="StageIndex" xml:space="preserve"><value>Stage index</value></data>
-  <data name="SequenceOrder" xml:space="preserve"><value>Sequence order</value></data>
-  <data name="SlotWindow" xml:space="preserve"><value>Slot window</value></data>
-  <data name="NoJourneyBound" xml:space="preserve"><value>No journey bound to this plan.</value></data>
-  <data name="StatusLifecycleHint" xml:space="preserve"><value>The status changes only through confirm, cancel and archive.</value></data>
-  <data name="CreateStatusHint" xml:space="preserve"><value>A plan is born draft or planned; confirming is a separate step.</value></data>
-  <data name="ConsentChannelPurpose" xml:space="preserve"><value>Channel / purpose</value></data>
-  <data name="ConsentFilterNotApplied" xml:space="preserve"><value>The consent filter was not applied; no eligibility can be inferred.</value></data>
-  <data name="SelectionMode_manual" xml:space="preserve"><value>Manual</value></data>
-  <data name="SelectionMode_recommended" xml:space="preserve"><value>Recommended</value></data>
-  <data name="SelectionMode_targeted" xml:space="preserve"><value>Targeted</value></data>
-  <data name="AvailabilityWarning" xml:space="preserve"><value>The planned window is outside the contact availability (a warning, not a block).</value></data>
+  <data name="VisitPurpose_compliance" xml:space="preserve"><value>Conformité</value></data>
+  <data name="VisitPurpose_other" xml:space="preserve"><value>Autre</value></data>
+  <data name="VisitType_field-visit" xml:space="preserve"><value>Visite sur le terrain</value></data>
+  <data name="VisitType_remote-visit" xml:space="preserve"><value>Visite à distance</value></data>
+  <data name="VisitType_phone" xml:space="preserve"><value>Téléphone</value></data>
+  <data name="VisitType_digital-detailing" xml:space="preserve"><value>Présentation numérique</value></data>
+  <data name="VisitType_event" xml:space="preserve"><value>Événement</value></data>
+  <data name="JourneyStage" xml:space="preserve"><value>Étape du parcours de contenu</value></data>
+  <data name="ContentSource_strategy" xml:space="preserve"><value>Automatique</value></data>
+  <data name="ContentSource_manual" xml:space="preserve"><value>Manuel</value></data>
+  <data name="ContentSource" xml:space="preserve"><value>Mode de choix du contenu</value></data>
+  <data name="WhoSection" xml:space="preserve"><value>Qui</value></data>
+  <data name="WhenSection" xml:space="preserve"><value>Quand</value></data>
+  <data name="WhySection" xml:space="preserve"><value>Motif</value></data>
+  <data name="ContextSection" xml:space="preserve"><value>Contexte</value></data>
+  <data name="ContentSection" xml:space="preserve"><value>Contenu</value></data>
+  <data name="ContentSectionHint" xml:space="preserve"><value>L'étape du parcours de contenu de cette visite. Elle est enregistrée avec la visite et n'avance pas d'elle-même.</value></data>
+  <data name="ResourceSection" xml:space="preserve"><value>Représentant</value></data>
+  <data name="LifecycleSection" xml:space="preserve"><value>Statut et contrôles</value></data>
+  <data name="SlotSection" xml:space="preserve"><value>Ordre planifié</value></data>
+  <data name="SelectionSection" xml:space="preserve"><value>Mode de sélection de la visite</value></data>
+  <data name="AvailabilitySection" xml:space="preserve"><value>Disponibilité</value></data>
+  <data name="BusinessUnit" xml:space="preserve"><value>Unité commerciale</value></data>
+  <data name="TerritoryNodeId" xml:space="preserve"><value>Territoire</value></data>
+  <data name="ContentEngagementJourneyId" xml:space="preserve"><value>Parcours de contenu</value></data>
+  <data name="ContentEngagementJourneyStageId" xml:space="preserve"><value>Étape</value></data>
+  <data name="StageIndex" xml:space="preserve"><value>Numéro de l'étape</value></data>
+  <data name="SequenceOrder" xml:space="preserve"><value>Ordre</value></data>
+  <data name="SlotWindow" xml:space="preserve"><value>Horaire planifié</value></data>
+  <data name="NoJourneyBound" xml:space="preserve"><value>Aucun parcours de contenu pour cette visite.</value></data>
+  <data name="StatusLifecycleHint" xml:space="preserve"><value>Le statut change uniquement lorsque la visite est confirmée, annulée ou archivée.</value></data>
+  <data name="CreateStatusHint" xml:space="preserve"><value>Une nouvelle visite commence en brouillon ou planifiée ; la confirmation est une étape distincte.</value></data>
+  <data name="ConsentChannelPurpose" xml:space="preserve"><value>Canal / motif</value></data>
+  <data name="ConsentFilterNotApplied" xml:space="preserve"><value>Le consentement n'a pas été vérifié ; on ne sait pas si cette visite est autorisée.</value></data>
+  <data name="SelectionMode_manual" xml:space="preserve"><value>Manuelle</value></data>
+  <data name="SelectionMode_recommended" xml:space="preserve"><value>Recommandée</value></data>
+  <data name="SelectionMode_targeted" xml:space="preserve"><value>Ciblée</value></data>
+  <data name="AvailabilityWarning" xml:space="preserve"><value>L'horaire prévu est en dehors des disponibilités du contact. C'est un avertissement ; la visite n'est pas bloquée.</value></data>
   <data name="QuickView" xml:space="preserve"><value>Aperçu rapide</value></data>
   <data name="TargetUnknown" xml:space="preserve"><value>Cible inconnue</value></data>
   <data name="TargetInactive" xml:space="preserve"><value>Inactif</value></data>
   <data name="ResourceSelfHint" xml:space="preserve"><value>Le représentant connecté ; défini par le système.</value></data>
+  <data name="UnknownPerson" xml:space="preserve"><value>Personne inconnue</value></data>
+  <data name="ResourceLockedHint" xml:space="preserve"><value>Le représentant ne peut pas être modifié, car la liste des personnes est inaccessible. La visite reste attribuée à cette personne.</value></data>
+  <data name="PeopleSearchMinimumLength" xml:space="preserve"><value>Saisissez au moins 2 caractères pour rechercher.</value></data>
+  <data name="PeopleSearchNoResults" xml:space="preserve"><value>Aucune personne trouvée pour cette recherche.</value></data>
+  <data name="PeopleSearching" xml:space="preserve"><value>Recherche…</value></data>
+  <data name="PeopleSearchRateLimited" xml:space="preserve"><value>Trop de recherches en peu de temps. Patientez un instant et réessayez.</value></data>
+  <data name="SelectionDecidedBy" xml:space="preserve"><value>Choisi par</value></data>
+  <data name="ConsentChannel_visit" xml:space="preserve"><value>Visite en face à face</value></data>
+  <data name="FrequencyEvery_day" xml:space="preserve"><value>Visites par jour : {0}</value></data>
+  <data name="FrequencyEvery_week" xml:space="preserve"><value>Visites par semaine : {0}</value></data>
+  <data name="FrequencyEvery_month" xml:space="preserve"><value>Visites par mois : {0}</value></data>
+  <data name="FrequencyEvery_quarter" xml:space="preserve"><value>Visites par trimestre : {0}</value></data>
+  <data name="FrequencyEvery_cycle" xml:space="preserve"><value>Visites par période de travail : {0}</value></data>
+  <data name="FrequencyEvery_other" xml:space="preserve"><value>Visites sur la période fixée : {0}</value></data>
+  <data name="AvailabilityReason_outside_preferred_window" xml:space="preserve"><value>L'heure prévue est en dehors des horaires disponibles.</value></data>
+  <data name="AvailabilityReason_appointment_required" xml:space="preserve"><value>Un rendez-vous est nécessaire pour cette visite.</value></data>
+  <data name="AvailabilityReason_contact_not_available_on_day" xml:space="preserve"><value>Aucun horaire disponible n'est enregistré pour ce jour.</value></data>
+  <data name="AvailabilityReason_other" xml:space="preserve"><value>Il y a une remarque sur les horaires disponibles.</value></data>
+  <data name="ConsentReason_consent_granted" xml:space="preserve"><value>La personne a donné son consentement.</value></data>
+  <data name="ConsentReason_consent_denied" xml:space="preserve"><value>La personne a refusé son consentement.</value></data>
+  <data name="ConsentReason_consent_withdrawn" xml:space="preserve"><value>La personne a retiré son consentement.</value></data>
+  <data name="ConsentReason_consent_restricted" xml:space="preserve"><value>Le consentement est limité et ne couvre pas cette visite.</value></data>
+  <data name="ConsentReason_consent_unknown" xml:space="preserve"><value>On ne sait pas si la personne a donné son consentement.</value></data>
+  <data name="ConsentReason_consent_expired" xml:space="preserve"><value>Le consentement a expiré.</value></data>
+  <data name="ConsentReason_consent_not_effective" xml:space="preserve"><value>Le consentement n'est pas valable à cette date.</value></data>
+  <data name="ConsentReason_no_matching_consent" xml:space="preserve"><value>Aucun consentement n'est enregistré pour cette visite.</value></data>
+  <data name="ConsentReason_preference_do_not_contact" xml:space="preserve"><value>La personne ne souhaite pas être contactée.</value></data>
+  <data name="ConsentReason_preference_do_not_visit" xml:space="preserve"><value>La personne ne souhaite pas être visitée.</value></data>
+  <data name="ConsentReason_preference_channel_blocked" xml:space="preserve"><value>La personne ne souhaite pas être jointe de cette manière.</value></data>
+  <data name="ConsentReason_preference_frequency_cap" xml:space="preserve"><value>La personne a fixé une limite au nombre de contacts.</value></data>
+  <data name="ConsentReason_preference_restricted" xml:space="preserve"><value>Une préférence de la personne limite cette visite.</value></data>
+  <data name="ConsentReason_consent_selected_by_specificity" xml:space="preserve"><value>L'enregistrement le plus précis pour cette visite a été retenu.</value></data>
+  <data name="ConsentReason_consent_selected_by_latest_effective_from" xml:space="preserve"><value>L'enregistrement le plus récent a été retenu.</value></data>
+  <data name="ConsentReason_consent_selected_by_restrictive_status" xml:space="preserve"><value>Il existe plusieurs enregistrements ; le plus restrictif a été retenu.</value></data>
+  <data name="ConsentReason_consent_selected_by_stable_id" xml:space="preserve"><value>Il existe plusieurs enregistrements équivalents ; l'un d'eux a été retenu.</value></data>
+  <data name="ConsentReason_consent_scope_mismatch" xml:space="preserve"><value>Un consentement existe, mais il concerne un autre périmètre.</value></data>
+  <data name="ConsentReason_consent_archived" xml:space="preserve"><value>L'enregistrement du consentement est archivé.</value></data>
+  <data name="ConsentReason_preference_not_effective" xml:space="preserve"><value>La préférence de la personne n'est pas valable à cette date.</value></data>
+  <data name="ConsentReason_preference_advisory_only" xml:space="preserve"><value>La personne a une préférence ; elle n'empêche pas la visite.</value></data>
+  <data name="ConsentReason_consent_ambiguous_conflict" xml:space="preserve"><value>Les enregistrements de consentement se contredisent.</value></data>
+  <data name="ConsentReason_consent_evaluation_error" xml:space="preserve"><value>Le consentement n'a pas pu être vérifié.</value></data>
+  <data name="ConsentReason_other" xml:space="preserve"><value>Il y a une remarque sur le consentement.</value></data>
+  <data name="Err_planned_visit_archived" xml:space="preserve"><value>Cette visite est archivée ; elle ne peut plus être modifiée.</value></data>
+  <data name="Err_planned_visit_invalid_transition" xml:space="preserve"><value>Cette action n'est pas possible dans l'état actuel de la visite.</value></data>
+  <data name="Err_planned_visit_cancellation_reason_required" xml:space="preserve"><value>Indiquez une courte raison pour l'annulation.</value></data>
+  <data name="Err_planned_visit_concurrency_conflict" xml:space="preserve"><value>La visite a été modifiée entre-temps. Actualisez la page et réessayez.</value></data>
+  <data name="Err_plan_blocked_by_consent" xml:space="preserve"><value>La personne n'a pas consenti à cette visite ; elle ne peut pas être confirmée.</value></data>
+  <data name="Err_plan_consent_unknown" xml:space="preserve"><value>On ne sait pas si la personne a consenti à cette visite ; elle ne peut pas être confirmée.</value></data>
+  <data name="Err_consent_filter_not_applied" xml:space="preserve"><value>Le consentement n'a pas pu être vérifié ; la visite n'a pas été confirmée. Réessayez plus tard.</value></data>
+  <data name="Err_visit_cancel_past_day" xml:space="preserve"><value>Le jour de cette visite est passé ; elle ne peut plus être annulée.</value></data>
+  <data name="Err_visit_execution_started" xml:space="preserve"><value>Cette visite a commencé ; elle ne peut pas être annulée.</value></data>
+  <data name="Err_planned_visit_code_required" xml:space="preserve"><value>Saisissez un code pour la visite.</value></data>
+  <data name="Err_planned_visit_code_invalid" xml:space="preserve"><value>Le code peut contenir au maximum 64 caractères : lettres, chiffres, points, tirets et traits de soulignement.</value></data>
+  <data name="Err_planned_visit_code_taken" xml:space="preserve"><value>Une autre visite utilise déjà ce code ; saisissez-en un autre.</value></data>
+  <data name="Err_unsupported_vocabulary_value" xml:space="preserve"><value>L’un des choix n’est pas valide ; vérifiez le type de cible, le but et le type de visite.</value></data>
+  <data name="Err_planned_visit_target_required" xml:space="preserve"><value>Choisissez la cible de la visite.</value></data>
+  <data name="Err_target_not_found" xml:space="preserve"><value>La cible choisie est introuvable ; choisissez-la de nouveau.</value></data>
+  <data name="Err_target_type_mismatch" xml:space="preserve"><value>La cible ne correspond pas au type de cible choisi ; choisissez-la de nouveau.</value></data>
+  <data name="Err_planned_visit_resource_required" xml:space="preserve"><value>Choisissez le représentant chargé de la visite.</value></data>
+  <data name="Err_resource_not_caller" xml:space="preserve"><value>Vous ne pouvez planifier une visite que pour vous-même.</value></data>
+  <data name="Err_planned_visit_date_required" xml:space="preserve"><value>Choisissez la date de la visite.</value></data>
+  <data name="Err_planned_visit_date_in_past" xml:space="preserve"><value>La date de la visite ne peut pas être dans le passé.</value></data>
+  <data name="Err_planned_visit_time_window_invalid" xml:space="preserve"><value>Indiquez ensemble l’heure de début et l’heure de fin ; la fin doit être après le début.</value></data>
+  <data name="Err_planned_visit_duration_invalid" xml:space="preserve"><value>La durée n’est pas valide ou ne correspond pas aux heures.</value></data>
+  <data name="Err_journey_not_published" xml:space="preserve"><value>Le parcours de contenu choisi n’est pas disponible ; choisissez-en un autre.</value></data>
+  <data name="Err_stage_not_in_journey" xml:space="preserve"><value>L’étape choisie n’appartient pas à ce parcours de contenu ; choisissez-la de nouveau.</value></data>
+  <data name="Err_planned_visit_campaign_not_found" xml:space="preserve"><value>Un enregistrement dont dépend cette visite est introuvable ; la visite n’a pas été enregistrée.</value></data>
+  <data name="Err_planned_visit_overlap" xml:space="preserve"><value>Le représentant a déjà une autre visite à cette heure.</value></data>
+  <data name="Err_planned_visit_duplicate_same_day_type" xml:space="preserve"><value>Cette cible a déjà une visite du même type ce jour-là.</value></data>
+  <data name="TargetLinkHint" xml:space="preserve"><value>Un contact dans un compte ne peut pas être choisi ici. Prenez Compte, Contact ou Pharmacie comme type de cible.</value></data>
 </root>
