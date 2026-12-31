@@ -997,6 +997,29 @@ describe("hiring form", () => {
     expect(document.getElementById("hcm-legalFirstName").value).toBe("Yazılan");
   });
 
+  it("says that the session is over where companies, units and the company name are read", async () => {
+    let over = "";
+    const form = await mount(service({
+      draft: { ...FULL },
+      answers: (method, url) => (method === "GET" && over && url.includes(over) ? { status: 200, redirected: true, url: "http://localhost/account/login?ReturnUrl=%2F", text: "<!DOCTYPE html>" } : null)
+    }), { draftId: ID });
+    const above = () => document.getElementById("hcm-form-message").textContent;
+    over = "/legal-entities";
+    expect(await form.searchCompanies("dene")).toEqual([]);
+    expect(document.querySelector('[data-field="legalEntityId"] [data-note]').textContent).toBe(words.AuthenticationRequired);
+    expect(above()).not.toContain(words.AuthenticationRequired);
+    over = "/options";
+    await form.refreshOptions();
+    expect(above()).toContain(words.AuthenticationRequired);
+  });
+
+  it("says that the session is over when the name of the saved company cannot be read", async () => {
+    await mount(service({
+      draft: { ...FULL }, answers: (method, url) => (url.includes("/lookup-validation") ? { status: 200, redirected: true, url: "http://localhost/account/login?ReturnUrl=%2F", text: "<!DOCTYPE html>" } : null)
+    }), { draftId: ID });
+    await until(() => document.getElementById("hcm-form-message").textContent.includes(words.AuthenticationRequired));
+  });
+
   describe("error text (Ek-7)", () => {
     const answers = [
       [503, "", "DependencyUnavailable"], [0, "", "DependencyUnavailable"], [400, "", "ValidationFailed"], [401, "", "AuthenticationRequired"],

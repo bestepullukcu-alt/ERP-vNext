@@ -495,7 +495,7 @@
             return [];
         }
         if (!result.ok || !Array.isArray(result.data)) {
-            note('legalEntityId', t('DependencyUnavailable'));
+            note('legalEntityId', t(result.status === 401 ? 'AuthenticationRequired' : 'DependencyUnavailable'));
             return [];
         }
         const lower = wanted.toLocaleLowerCase(document.documentElement.lang || undefined);
@@ -516,6 +516,7 @@
             forbidCompanies();
             return;
         }
+        if (result.status === 401) message('AuthenticationRequired', 'danger');
         const name = result.ok ? companyName(result.data) : '';
         state.applying = true;
         ensureOption(input('legalEntityId'), id, name || t('NameUnavailable'));
@@ -614,6 +615,8 @@
         const result = await request('GET', `${base}/drafts/api/${state.draftId}/options`);
         if (sequence !== state.optionsSequence) return;
         if (!result.ok || !result.data) {
+            // Waiting does not help here, so the reason stands above the step.
+            if (result.status === 401) message('AuthenticationRequired', 'danger');
             renderChoice('organizationUnitId', unread(), (unit) => unit.name);
             renderChoice('positionId', unread(), (position) => position.name);
             renderManager({ state: 'unavailable' });
