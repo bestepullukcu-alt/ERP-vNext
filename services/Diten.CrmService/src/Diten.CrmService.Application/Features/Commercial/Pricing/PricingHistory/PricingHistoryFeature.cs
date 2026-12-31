@@ -2,6 +2,7 @@ using Diten.CrmService.Application.Common;
 using Diten.CrmService.Application.Common.Models;
 using Diten.CrmService.Application.Features.Commercial.Pricing.Contracts;
 using Diten.CrmService.Application.Features.Commercial.Pricing.Evaluation;
+using Diten.CrmService.Application.Features.Commercial.Pricing.PriceLists;
 using Diten.CrmService.Domain.Entities.Commercial;
 using Diten.CrmService.Domain.Repositories.Commercial;
 using MediatR;
@@ -23,12 +24,15 @@ public sealed record GetPricingChangeLogQuery(
 
 public sealed record PricingReasonCodeDto(string Code, string Severity, IReadOnlyList<string> Params);
 
+/// <summary><paramref name="DefaultCurrency"/> (MOD-0156-FU04 §4.2) = the currency a new list of the asked account opens with; null when
+/// no account is asked or none is known.</summary>
 public sealed record PricingContractDto(
     IReadOnlyList<string> Kinds, IReadOnlyList<string> Tiers, string DefaultTier, IReadOnlyList<string> ListStatuses, IReadOnlyList<string> Phases,
     IReadOnlyList<string> RuleStatuses, IReadOnlyList<string> RuleChangeKinds, IReadOnlyList<string> ImportRowStatuses, IReadOnlyList<string> Outcomes,
-    IReadOnlyList<PricingReasonCodeDto> ReasonCodes, IReadOnlyList<string> FxSources, bool SegmentsEnabled, IReadOnlyList<string> ChangeEntityTypes);
+    IReadOnlyList<PricingReasonCodeDto> ReasonCodes, IReadOnlyList<string> FxSources, bool SegmentsEnabled, IReadOnlyList<string> ChangeEntityTypes,
+    string? DefaultCurrency = null);
 
-public sealed record GetPricingContractQuery : IRequest<Response<PricingContractDto>>;
+public sealed record GetPricingContractQuery(Guid? LegalEntityId = null, Guid? SellerAccountId = null) : IRequest<Response<PricingContractDto>>;
 
 public sealed class PricingHistoryHandlers :
     IRequestHandler<GetPricingChangeLogQuery, Response<PricingChangePageDto>>,
@@ -36,9 +40,11 @@ public sealed class PricingHistoryHandlers :
 {
     private readonly ITenantContext _tenant;
     private readonly IPricingChangeLogRepository _log;
+    private readonly PriceListCurrencyDefault _currencyDefault;
 
-    public PricingHistoryHandlers(ITenantContext tenant, IPricingChangeLogRepository log)
+    public PricingHistoryHandlers(ITenantContext tenant, IPricingChangeLogRepository log, PriceListCurrencyDefault currencyDefault)
     {
+        _currencyDefault = currencyDefault;
         _tenant = tenant;
         _log = log;
     }
@@ -70,8 +76,26 @@ public sealed class PricingHistoryHandlers :
             total, page, size));
     }
 
-    public Task<Response<PricingContractDto>> Handle(GetPricingContractQuery request, CancellationToken ct)
-        => Task.FromResult(Response<PricingContractDto>.Success(new PricingContractDto(
+    public async Task<Response<PricingContractDto>> Handle(GetPricingContractQuery request, CancellationToken ct)
+    {
+        string? currency = null;
+        if (request.SellerAccountId is { } sellerAccountId)
+        {
+            if (_tenant.TenantId is not { } tenantId)
+            {
+                return PricingCommon.Invalid<PricingContractDto>("Tenant context is required.");
+            }
+
+            var found = await _currencyDefault.FindAsync(tenantId, request.LegalEntityId, sellerAccountId, ct);
+            if (!found.IsSuccessful)
+            {
+                return Response<PricingContractDto>.Fail(found.Errors ?? [PricingErrors.Invalid], found.StatusCode);
+            }
+
+            currency = found.Data;
+        }
+
+        return Response<PricingContractDto>.Success(new PricingContractDto(
             PriceListKinds.All, PriceTiers.All, PriceTiers.PharmacistPurchase, PriceListStatuses.All, PriceListPhases.All, PricingRuleStatuses.All,
             PricingRuleChangeKinds.All, PriceListImportRowStatuses.All, PricingOutcomes.All,
             new[]
@@ -87,9 +111,11 @@ public sealed class PricingHistoryHandlers :
                 Code(PricingReasonCodes.QuantityHardExceeded, PricingFindingSeverities.Hard, "value", "limit"),
                 Code(PricingReasonCodes.SkuRetired, PricingFindingSeverities.Hard, "skuId"),
                 Code(PricingReasonCodes.PriceSkuNotInList, PricingFindingSeverities.Hard, "skuId", "priceListName"),
-                Code(PricingReasonCodes.DiscountNotAllowedQuantityMode, PricingFindingSeverities.Hard)
+                Code(PricingReasonCodes.DiscountNotAllowedQuantityMode, PricingFindingSeverities.Hard),
+                Code(PricingReasonCodes.DestinationUnknown, PricingFindingSeverities.Soft)
             },
-            new[] { "manual", "import" }, RuleSpecificity.SegmentsEnabled, PricingChangeEntityTypes.All)));
+            new[] { "manual", "import" }, RuleSpecificity.SegmentsEnabled, PricingChangeEntityTypes.All, currency));
+    }
 
     private static PricingReasonCodeDto Code(string code, string severity, params string[] parameters) => new(code, severity, parameters);
 }

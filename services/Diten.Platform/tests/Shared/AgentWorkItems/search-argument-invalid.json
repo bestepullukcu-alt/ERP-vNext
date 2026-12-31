@@ -1,0 +1,25 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/agent-work-items",
+    "query": {
+      "page_size": "26"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "data": {
+        "field": "page_size",
+        "rule": "whole number from 1 to 25"
+      },
+      "statusCode": 400,
+      "isSuccessful": false,
+      "errors": [
+        "The request is not valid."
+      ],
+      "reason_code": "AGENT_TASK_ARGUMENT_INVALID",
+      "correlation_id": null
+    }
+  }
+}

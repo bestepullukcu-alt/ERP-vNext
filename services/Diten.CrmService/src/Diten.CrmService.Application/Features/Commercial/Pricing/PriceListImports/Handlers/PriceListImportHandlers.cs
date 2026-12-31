@@ -157,7 +157,7 @@ public sealed class UploadPriceListImportHandler : IRequestHandler<UploadPriceLi
         }
 
         // ③ diff against the list in force (else the last published) of the same (legal entity, country)
-        var published = await _lists.ListPublishedAsync(tenantId, import.LegalEntityId, import.CountryCode, ct);
+        var published = await _lists.ListPublishedAsync(tenantId, import.LegalEntityId, import.CountryCode, sellerAccountId: null, ct);
         var compared = PricingCommon.InForceOn(published, PricingCommon.Today(_clock))
                        ?? published.Where(l => l.IsPublished()).OrderByDescending(l => l.ValidFrom).FirstOrDefault();
         if (compared is not null)
@@ -278,11 +278,12 @@ public sealed class ConvertPriceListImportHandler : IRequestHandler<ConvertPrice
             TenantId = tenantId, Name = import.Name, LegalEntityId = import.LegalEntityId, LegalEntityName = import.LegalEntityName,
             LegalEntityCode = import.LegalEntityCode, CountryCode = import.CountryCode, Currency = import.Currency, Kind = import.Kind,
             ValidFrom = import.ValidFrom, ValidTo = import.ValidTo, Status = PriceListStatuses.Draft, SourceImportId = import.Id,
-            PreviousPriceListId = compared?.Id, CreatedBy = actor, UpdatedBy = actor
+            PreviousPriceListId = compared?.Id, EntryOrigin = PriceListEntryOrigins.OwnTeam, CreatedBy = actor, UpdatedBy = actor
         };
+        list.AddContributor(actor);
         if (compared is not null)
         {
-            var (family, _) = await _c.Lists.ListAsync(tenantId, new PriceListFilter(compared.LegalEntityId, compared.CountryCode), 0, int.MaxValue, ct);
+            var (family, _) = await _c.Lists.ListAsync(tenantId, new PriceListFilter(FamilyId: compared.FamilyId), 0, int.MaxValue, ct);
             list.FamilyId = compared.FamilyId;
             list.ListVersion = family.Where(l => l.FamilyId == compared.FamilyId).Select(l => l.ListVersion).DefaultIfEmpty(compared.ListVersion).Max() + 1;
         }

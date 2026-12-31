@@ -251,6 +251,7 @@
     };
     const renderResults = () => {
         const host = el('vp-dp-results'); if (!host || !picker) return;
+        if (picker.searching) { host.innerHTML = '<div class="text-muted small py-2">' + esc(L.Loading || '') + '</div>'; return; }
         if (picker.unavailable) { host.innerHTML = '<div class="text-muted small py-2">' + esc(L.ProductsUnavailable || '') + '</div>'; return; }
         if (!picker.results.length) { host.innerHTML = '<div class="text-muted small py-2">' + esc(L.NoProductMatches || '') + '</div>'; return; }
         const taken = {}; allItems().forEach(x => { taken[x.productId] = true; });
@@ -258,13 +259,21 @@
             '<i class="bx ' + (taken[r.productId] ? 'bx-check text-success' : 'bx-plus') + '"></i><span class="flex-grow-1 text-truncate">' + bidi(r.productName || r.productCode || '—') + '</span>' +
             (r.productCode ? '<span class="text-muted font-monospace">' + esc(r.productCode) + '</span>' : '') + '</button>').join('');
     };
-    const searchProducts = term => request(base + '/products?pageSize=100' + (term ? '&search=' + encodeURIComponent(term) : '')).then(r => {
-        if (!picker) return;
+    // WP-VW-W4-FIX-n — the rows of the text before are gone at once; only the last search's answer draws
+    let searchAsk = 0;
+    const dropProducts = () => {
+        clearTimeout(searchTimer);
+        if (picker) { picker.searching = true; picker.results = []; renderResults(); }
+        return ++searchAsk;
+    };
+    const searchProducts = term => { const asked = dropProducts(); return request(base + '/products?pageSize=100' + (term ? '&search=' + encodeURIComponent(term) : '')).then(r => {
+        if (!picker || asked !== searchAsk) return;
+        picker.searching = false;
         const d = r.ok && r.body;
         picker.unavailable = !d || d.disabled === true;
         picker.results = (!picker.unavailable && Array.isArray(d.options)) ? d.options : [];
         renderResults();
-    }).catch(() => { if (picker) { picker.unavailable = true; picker.results = []; renderResults(); } });
+    }).catch(() => { if (picker && asked === searchAsk) { picker.searching = false; picker.unavailable = true; picker.results = []; renderResults(); } }); };
 
     const openPicker = state => {
         if (!canEdit() || !panel() || !window.bootstrap) return;
@@ -386,7 +395,7 @@
     });
     el('vp-dp-search')?.addEventListener('input', function () {
         const term = (this.value || '').trim();
-        clearTimeout(searchTimer);
+        dropProducts();
         searchTimer = setTimeout(() => searchProducts(term), 250);
     });
     panel()?.addEventListener('hidden.bs.offcanvas', () => { picker = null; });

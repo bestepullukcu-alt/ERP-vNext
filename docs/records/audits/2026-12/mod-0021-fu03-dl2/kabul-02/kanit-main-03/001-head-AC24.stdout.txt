@@ -1,0 +1,10 @@
+{
+ "head": "dd12cb1a28531349290111383a51b332cd5f744f",
+ "accepted_code_commit": "9534082541e79cec1f9fcdde93d58dc9d696c589",
+ "accepted_is_ancestor": true,
+ "dirty_outside_record": [],
+ "ledger_commits_touching_central_audit": [],
+ "other_modules_ledger_commits": [
+  "c689f76df"
+ ]
+}

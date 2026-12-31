@@ -505,7 +505,7 @@ public sealed partial class VisitWorkspaceStartWebTests
 
         // RTL: the names isolated, the numbers isolated, the dialog's sides logical
         var js = Script("visit-workspace.js");
-        Assert.Contains("F.bidi(v.targetDisplayName || '—'), v.accountDisplayName ? F.bidi(v.accountDisplayName)", js);
+        Assert.Contains("F.bidi(v.targetDisplayName || '—'), account ? F.bidi(account)", js);
         Assert.Contains("F.isolate(distance)", js);
         Assert.Contains("lv.args.map(x => F.isolate(x))", js);
         var css = File.ReadAllText(Path.Combine(ScriptDir(), "visit-workspace.css"));

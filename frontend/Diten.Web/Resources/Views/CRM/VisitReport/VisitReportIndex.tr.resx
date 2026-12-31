@@ -289,4 +289,13 @@
   <data name="ExtraTag" xml:space="preserve"><value>ekstra ürün</value></data>
   <data name="AddUnplannedSearch" xml:space="preserve"><value>Ürün ara (en az 2 harf)</value></data>
   <data name="AddUnplannedNoMatch" xml:space="preserve"><value>Eşleşen ürün yok.</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>Kısa ziyaret</value></data>
+  <data name="StepProducts" xml:space="preserve"><value>Ürünler</value></data>
+  <data name="PresentedQuestion" xml:space="preserve"><value>Sunuldu mu?</value></data>
+  <data name="PresentedYes" xml:space="preserve"><value>Sunuldu</value></data>
+  <data name="PresentedNo" xml:space="preserve"><value>Sunulmadı</value></data>
+  <data name="LightProductsHint" xml:space="preserve"><value>Her ürün için yalnız sunulup sunulmadığını işaretleyin.</value></data>
+  <data name="LightNoProducts" xml:space="preserve"><value>Bu ziyarette ürün yok; sunduğunuz bir ürün varsa ekleyin.</value></data>
+  <data name="LightProductAdded" xml:space="preserve"><value>{0} sunulan ürün olarak eklendi.</value></data>
+  <data name="Field_presented" xml:space="preserve"><value>sunuldu mu</value></data>
 </root>

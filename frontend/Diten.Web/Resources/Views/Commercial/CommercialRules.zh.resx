@@ -85,6 +85,12 @@
   <data name="Rule.Reason.discount.not-allowed-quantity-mode" xml:space="preserve">
     <value>没有生效的价目表，不能输入折扣</value>
   </data>
+  <data name="Rule.destination.unknown" xml:space="preserve">
+    <value>需要经理审批：药房所在国家/地区未知，无法核对该国家/地区的专用规则</value>
+  </data>
+  <data name="Rule.Reason.destination.unknown" xml:space="preserve">
+    <value>药房所在国家/地区未知，无法核对该国家/地区的专用规则</value>
+  </data>
   <data name="Rule.pre_order_request_invalid" xml:space="preserve">
     <value>请求无效。</value>
   </data>
@@ -187,6 +193,9 @@
   <data name="Rule.pre_order_settings_invalid" xml:space="preserve">
     <value>请检查设置：某个值超出允许范围。</value>
   </data>
+  <data name="Rule.pre_order_price_source_not_enabled" xml:space="preserve">
+    <value>服务器尚未启用按经销商价目表定价。未保存任何设置。</value>
+  </data>
   <data name="Rule.pre_order_prefix_locked" xml:space="preserve">
     <value>该公司的前缀已用于订单编号，不能修改或删除。</value>
   </data>
@@ -198,6 +207,24 @@
   </data>
   <data name="Rule.pre_order_store_unavailable" xml:space="preserve">
     <value>无法保存文件，请稍后重试。</value>
+  </data>
+  <data name="Rule.pre_order_picker_query_invalid" xml:space="preserve">
+    <value>页码或每页数量无效。</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_invalid" xml:space="preserve">
+    <value>请求密钥无效。</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_reused" xml:space="preserve">
+    <value>此请求密钥已用于其他请求。</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_in_progress" xml:space="preserve">
+    <value>相同的请求仍在处理中，请稍后重试。</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_forbidden" xml:space="preserve">
+    <value>您无权从审批中撤回此预订单。</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_not_possible" xml:space="preserve">
+    <value>目前无法从审批中撤回此预订单。</value>
   </data>
   <data name="Rule.pricing_request_invalid" xml:space="preserve">
     <value>请求无效。</value>
@@ -218,13 +245,13 @@
     <value>该产品已停用，不能使用。</value>
   </data>
   <data name="Rule.price_list_overlap" xml:space="preserve">
-    <value>该公司和国家的另一份已发布价目表在同一天生效。</value>
+    <value>同一所有者的另一份已发布价目表在同一天开始。如果该价目表仍在审批中，请将其退回草稿。</value>
   </data>
   <data name="Rule.price_list_not_editable" xml:space="preserve">
     <value>只有草稿价目表可以修改；已发布的需新建版本。</value>
   </data>
   <data name="Rule.price_list_item_invalid" xml:space="preserve">
-    <value>请检查该行：需有产品、至少一个价格（≥0，最多 4 位小数）且增值税为 0–100。</value>
+    <value>请检查该项目：一个产品、至少一个价格（0 或以上，经销商或仓库价目表须大于 0，最多 4 位小数）以及 0–100 的增值税。</value>
   </data>
   <data name="Rule.price_list_item_duplicate" xml:space="preserve">
     <value>该产品已在价目表中。</value>
@@ -237,6 +264,24 @@
   </data>
   <data name="Rule.price_list_sod" xml:space="preserve">
     <value>此价目表由您准备：须由另一人作出决定。</value>
+  </data>
+  <data name="Rule.price_list_seller_invalid" xml:space="preserve">
+    <value>价目表的所有者必须是经销商或仓库客户，并且能够找到其经销商。如果该价目表仍在审批中，请将其退回草稿。</value>
+  </data>
+  <data name="Rule.price_list_seller_country_missing" xml:space="preserve">
+    <value>该经销商或仓库客户没有有效的国家。请先在客户卡片中填写国家，然后再创建价目表。</value>
+  </data>
+  <data name="Rule.price_list_seller_changed" xml:space="preserve">
+    <value>保存价目表后，该客户的经销商已变更。请重新保存草稿。如果该价目表仍在审批中，请将其退回草稿。</value>
+  </data>
+  <data name="Rule.price_list_items_changed" xml:space="preserve">
+    <value>价目表提交审批后项目发生了变化。请检查项目并重新提交。如果该价目表仍在审批中，请将其退回草稿。</value>
+  </data>
+  <data name="Rule.pricing_account_data_unavailable" xml:space="preserve">
+    <value>目前无法读取客户数据。未做任何更改；请稍后重试。</value>
+  </data>
+  <data name="Rule.price_list_approval_pending" xml:space="preserve">
+    <value>您的批准已记录，但尚未应用到该价目表。无需再次批准；请稍后重新打开价目表查看结果。</value>
   </data>
   <data name="Rule.price_list_import_invalid" xml:space="preserve">
     <value>无法读取文件。请使用不超过 5 MB 且含指定列的 xlsx 或 csv。</value>
@@ -268,6 +313,24 @@
   <data name="Rule.pricing_segment_not_enabled" xml:space="preserve">
     <value>药店细分尚未启用：请将细分留空。</value>
   </data>
+  <data name="Rule.pricing_destination_invalid" xml:space="preserve">
+    <value>目的国不是已发布的国家代码。请从列表中选择国家。</value>
+  </data>
+  <data name="Rule.pricing_destination_not_enabled" xml:space="preserve">
+    <value>按目的国设置规则尚未开放：请将目的国留空。</value>
+  </data>
+  <data name="Rule.pricing_distributor_invalid" xml:space="preserve">
+    <value>规则的经销商必须是以自身名义销售的经销商或批发商客户；不能选择仓库客户。</value>
+  </data>
+  <data name="Rule.pricing_distributor_not_enabled" xml:space="preserve">
+    <value>按经销商设置规则尚未开放：请将经销商留空。</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_invalid" xml:space="preserve">
+    <value>请选择由谁承担折扣成本：我公司或经销商。</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_not_enabled" xml:space="preserve">
+    <value>目前还不能选择由经销商承担成本：请选择我公司。</value>
+  </data>
   <data name="Rule.fx_rate_duplicate" xml:space="preserve">
     <value>该公司、货币对和日期的汇率已存在：请更正该条。</value>
   </data>
@@ -278,6 +341,6 @@
     <value>其他人在此期间已修改。请刷新后重试。</value>
   </data>
   <data name="Rule.pricing_reference_data_unavailable" xml:space="preserve">
-    <value>暂时无法读取货币列表。未保存任何内容，请稍后重试。</value>
+    <value>暂时无法读取货币或国家列表。未保存任何内容，请稍后重试。</value>
   </data>
 </root>

@@ -1,3 +1,5 @@
+using Diten.CrmService.Domain.Entities.Commercial;
+
 namespace Diten.CrmService.Application.Features.Commercial.Pricing.Contracts;
 
 // WP-VW-W6 W6-BE-b — MOD-0156 §4.6.1: the in-process surface MOD-0168 (Order Capture) consumes. Pure reads: no write, no
@@ -5,7 +7,8 @@ namespace Diten.CrmService.Application.Features.Commercial.Pricing.Contracts;
 // BOTH packs (MOD-0156 §4.6.1 and MOD-0168 §4.2) — never one side alone.
 
 /// <summary>The price mode (K-O4, K-W10 f): <c>priced</c> when a list is in force for the (legal entity, country) on the
-/// day, else <c>quantity</c> (no price, no VAT, no discount; MF and quantity rules only).</summary>
+/// day — with seller candidates, when one of them has a usable list (MOD-0156-FU04) — else
+/// <c>quantity</c> (no price, no VAT, no discount; MF and quantity rules only).</summary>
 public static class PricingModes
 {
     public const string Priced = "priced";
@@ -37,31 +40,53 @@ public static class PricingFindingSeverities
     public const string Hard = "hard";
 }
 
-public sealed record PriceListRef(Guid Id, int Version, string Name, string Kind, string Currency, DateOnly ValidFrom);
+/// <param name="SellerAccountId">MOD-0156-FU04 — the distributor / depot account that owns the list; null = our company's list.</param>
+/// <param name="ValidTo">The list's own last day; null = open.</param>
+/// <param name="Expired">The own last day has passed; the list is used because its owner has no newer one. Information, never a
+/// finding.</param>
+public sealed record PriceListRef(Guid Id, int Version, string Name, string Kind, string Currency, DateOnly ValidFrom,
+    Guid? SellerAccountId = null, string? SellerAccountName = null, DateOnly? ValidTo = null, bool Expired = false);
+
+/// <summary>MOD-0156-FU04 §4.3 — an account whose price list an order may use; built by <see cref="Sellers.SellerResolver"/>.</summary>
+/// <param name="DistributorAccountId">Who sells through the account TODAY: a list published for another distributor is not used.</param>
+/// <param name="Fallback">The main distributor: asked only when no other candidate ever had a started list.</param>
+public sealed record SellerCandidate(Guid AccountId, Guid DistributorAccountId, bool Fallback = false);
 
 public sealed record ResolvedPriceItem(Guid SkuId, decimal? UnitPrice, decimal? VatRate, bool Found);
 
 public sealed record PriceResolution(string Mode, PriceListRef? PriceList, IReadOnlyList<ResolvedPriceItem> Items);
 
-/// <summary>Which list is in force for the (legal entity, country) on <c>asOf</c>, and the tier price of each SKU in it.</summary>
+/// <summary>Which list is in force for the (legal entity, country) on <c>asOf</c>, and the tier price of each SKU in it.
+/// <c>sellerCandidates</c>: see <see cref="EvaluationRequest"/>.</summary>
 public interface IPriceResolver
 {
     Task<PriceResolution> ResolveAsync(Guid tenantId, Guid legalEntityId, string countryCode, DateOnly asOf, string tier,
-        IReadOnlyCollection<Guid> skuIds, CancellationToken cancellationToken = default);
+        IReadOnlyCollection<Guid> skuIds, CancellationToken cancellationToken = default,
+        IReadOnlyList<SellerCandidate>? sellerCandidates = null);
 }
 
 public sealed record MfInput(int Buy, int Free);
 
 public sealed record EvaluationLine(int LineNo, Guid SkuId, int Quantity, MfInput? Mf = null, decimal? DiscountPct = null);
 
+/// <param name="CountryCode">The country of the price list (our company's), never the destination.</param>
+/// <param name="DestinationCountryCode">MOD-0156-FU03 — the country the goods go to; null = only rules without a country apply.</param>
+/// <param name="DistributorAccountId">MOD-0156-FU03 — the selling distributor (not the depot); null = only rules without one apply.</param>
+/// <param name="DestinationUnknown">MOD-0156-FU03 §4.3 — the pharmacy was read and its country is blank or not recognized. Never set
+/// because a country is merely missing from the request (a preview without a pharmacy, a trial without a country).</param>
+/// <param name="SellerCandidates">MOD-0156-FU04 — the accounts whose lists may price the order, in order. Null = our company's list;
+/// empty = no distributor list (quantity mode), never our company's.</param>
 public sealed record EvaluationRequest(
     Guid TenantId, Guid LegalEntityId, string CountryCode, DateOnly AsOf, string Tier, string? PharmacySegmentCode,
-    IReadOnlyList<EvaluationLine> Lines);
+    IReadOnlyList<EvaluationLine> Lines, string? DestinationCountryCode = null, Guid? DistributorAccountId = null,
+    bool DestinationUnknown = false, IReadOnlyList<SellerCandidate>? SellerCandidates = null);
 
 /// <summary>A reason CODE with its parameters (§4.6.3) — never a sentence: the client words it in seven languages.</summary>
 public sealed record PricingFinding(string Code, string Severity, IReadOnlyDictionary<string, object?> Params);
 
-public sealed record AppliedRuleRef(Guid RuleKey, int RuleVersion, int Specificity);
+/// <param name="CostBearer">MOD-0156-FU03 §4.2.1 — information only: no amount, finding or fingerprint depends on it. Never sent to
+/// the representative or to mobile (§8).</param>
+public sealed record AppliedRuleRef(Guid RuleKey, int RuleVersion, int Specificity, string CostBearer = PricingCostBearers.OwnCompany);
 
 public sealed record EvaluatedLine(
     int LineNo, Guid SkuId, string Outcome, decimal? UnitPrice, decimal? VatRate, decimal? NetAmount, decimal? VatAmount,

@@ -2096,7 +2096,7 @@
     <value>Manage the exception</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Purpose" xml:space="preserve">
-    <value>Review the evidence flags of started visits: a far or missing location, a short visit, a QR code not scanned or invalid, a start under an exception. A flag is a hint to look into; on its own it does not mean a rule was broken.</value>
+    <value>Review the evidence flags of started visits: a far or missing location, a short duration, a QR code not scanned or invalid, a start under an exception. A flag is a hint to look into; on its own it does not mean a rule was broken.</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Audience" xml:space="preserve">
     <value>Area managers and the sales operations team</value>
@@ -2351,16 +2351,16 @@
     <value>Start the visit</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4" xml:space="preserve">
-    <value>After the visit, click “Send the report”. You have 48 hours for the report; after that the record is locked.</value>
+    <value>After the visit, click “Send the report”. You have 48 hours for the report; after that the record is locked. For a visit that did not take place, choose “Not done” or “Reschedule” and give the reason.</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4Title" xml:space="preserve">
-    <value>Report</value>
+    <value>Report or close</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5" xml:space="preserve">
-    <value>For a visit that did not take place, choose “Not done” or “Reschedule” and give the reason. You can add an unplanned visit for today with “Unplanned visit”.</value>
+    <value>Add a visit for today with “Unplanned visit”. For a brief call keep “Short visit” on: no presentation is required and a short report is enough. A short visit does not count toward the frequency target; it updates the last visit date. Switch it off for the full presentation and report.</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5Title" xml:space="preserve">
-    <value>Close what did not happen</value>
+    <value>Unplanned and short visits</value>
   </data>
   <data name="Help.PREORDERS.Purpose" xml:space="preserve">
     <value>Lists the pharmacy pre-orders you may see — your own, your team's and those waiting for your approval — with their status and the depot's answer.</value>
@@ -3162,4 +3162,67 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Review the draft’s status before choosing an action. Triage and routing are not yet available.</value>
   </data>
+  <data name="Help.EMPLOYEEMASTER.Purpose" xml:space="preserve">
+    <value>Find employees and open hiring requests, and open the profile or request summary of one of them.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Audience" xml:space="preserve">
+    <value>HR staff who are allowed to read employee records across the company.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1Title" xml:space="preserve">
+    <value>Find the record</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1" xml:space="preserve">
+    <value>Type a name or an employee number in the search box.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2Title" xml:space="preserve">
+    <value>Narrow the list</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2" xml:space="preserve">
+    <value>Use the filter button to choose a ready view, a status or a unit.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3Title" xml:space="preserve">
+    <value>Open the record</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3" xml:space="preserve">
+    <value>The button at the end of a row opens the profile of an employee or the summary of a request.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Purpose" xml:space="preserve">
+    <value>Prepare the record of a new hire as a draft, and see what is still missing.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Audience" xml:space="preserve">
+    <value>HR staff who are allowed to create hiring drafts and to read employee records across the company.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1Title" xml:space="preserve">
+    <value>Identity</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1" xml:space="preserve">
+    <value>Choose the company, the start date and the worker type, then write the name, the date of birth and the work email.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2Title" xml:space="preserve">
+    <value>Placement</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2" xml:space="preserve">
+    <value>Choose the organization unit and the position. The manager follows from the position.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3Title" xml:space="preserve">
+    <value>Save the draft</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3" xml:space="preserve">
+    <value>Use "Save draft" at any time. An empty form creates no draft, and nothing is sent for approval from this page.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4Title" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4" xml:space="preserve">
+    <value>Open the last step to see what is missing and to decide about people who look like the same person.</value>
+  </data>
+  <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>Define the leave types and their rules.</value></data>
+  <data name="Help.LEAVETYPES.Audience" xml:space="preserve"><value>Human resources staff who manage leave</value></data>
+  <data name="Help.LEAVETYPES.Step1Title" xml:space="preserve"><value>Create a leave type</value></data>
+  <data name="Help.LEAVETYPES.Step1" xml:space="preserve"><value>Give the type a short code and a name people will recognise, and choose its category: annual, excuse, unpaid or other. The unit is always days; the code and the category cannot be changed later.</value></data>
+  <data name="Help.LEAVETYPES.Step2Title" xml:space="preserve"><value>Set balance, approval and limits</value></data>
+  <data name="Help.LEAVETYPES.Step2" xml:space="preserve"><value>Choose whether the type reduces the leave balance and whether it needs approval. If you like, set the most days per request and, for a type that reduces the balance, the most days carried over to the next year. Unpaid leave never reduces the balance.</value></data>
+  <data name="Help.LEAVETYPES.Step3Title" xml:space="preserve"><value>Deactivate instead of deleting</value></data>
+  <data name="Help.LEAVETYPES.Step3" xml:space="preserve"><value>Deactivate a type you no longer need: it is no longer offered, but it stays in the records. You can activate it again later.</value></data>
+  <data name="Help.LEAVETYPES.Immediate" xml:space="preserve"><value>Saving, activating, deactivating</value></data>
 </root>

@@ -85,6 +85,10 @@ public sealed class VisitReportProductSection
     /// <summary>WP-VW-W4-FIX-e (§NE 3, additive, last) — server: the section's product is an EXTRA item of the visit
     /// (<c>rep-extra</c>): told, but never moves a journey (<see cref="Unplanned"/> is true for it too). Web labels it.</summary>
     public bool Extra { get; set; }
+
+    /// <summary>WP-VW-W4-FIX-g (additive, last) — the SHORT report's one question per product: was it presented? Null on a
+    /// full report (cleared on every write).</summary>
+    public bool? Presented { get; set; }
 }
 
 public sealed class VisitReportPresentedStep
@@ -194,6 +198,10 @@ public sealed class VisitReportStockRow
 
     public bool NearExpiry { get; set; }
     public bool ReturnIssue { get; set; }
+
+    /// <summary>WP-VW-W4-FIX-f — optional: GSKU sales boxes counted on the shelf / in stock (0 = none); null = not given.
+    /// A market observation, never an Inventory movement.</summary>
+    public int? Quantity { get; set; }
 }
 
 public sealed class VisitReportShelf
@@ -312,4 +320,10 @@ public static class VisitReportV2Limits
     public const int MaxRows = 50;
     public const int MaxNameLength = 200;
     public const int MinAggregateCell = 5;
+
+    /// <summary>WP-VW-W4-FIX-f — a pharmacy stock row's boxes (0..).</summary>
+    public const int MaxStockQuantity = 100000;
+
+    /// <summary>WP-VW-W4-FIX-f (K-f6) — a pharmacy sales row's boxes / month (0.., the Web's limit).</summary>
+    public const int MaxBoxesPerMonth = 100000;
 }

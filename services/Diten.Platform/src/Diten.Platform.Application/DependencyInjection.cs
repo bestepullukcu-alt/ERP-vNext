@@ -25,6 +25,7 @@ using Diten.Platform.Contracts.Events;
 using FluentValidation;
 using MediatR;
 using Diten.Platform.Application.Features.TimeEntry;
+using Diten.Platform.Application.Features.Leave;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Diten.Platform.Application.Features.Tenants.Commercial.Subscriptions;
@@ -394,6 +395,12 @@ public static class DependencyInjection
         // rewrite. In WC-1 exactly one provider is bound (MOD-0023 approvals). No AuthService/seed touched.
         services.AddScoped<Features.WorkAggregation.Services.IWorkItemProjectionService,
             Features.WorkAggregation.Services.WorkItemProjectionService>();
+        // MOD-0024-FU01 — the one place the bound providers are asked; every reader of the board goes through it.
+        services.AddScoped(sp => new Features.WorkAggregation.Services.WorkItemBoardCollector(
+            sp.GetRequiredService<IEnumerable<Features.WorkAggregation.Providers.IWorkItemProvider>>(),
+            sp.GetRequiredService<Contracts.ICurrentUserContext>(),
+            sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<Features.WorkAggregation.Services.WorkAggregationResilienceOptions>>(),
+            sp.GetRequiredService<Microsoft.Extensions.Logging.ILogger<Features.WorkAggregation.Services.WorkItemBoardCollector>>()));
         services.AddScoped<Features.WorkAggregation.Providers.IWorkItemProvider,
             Features.WorkAggregation.Providers.WorkflowApprovalWorkItemProvider>();
         // BL-437 — source owners that say what an approval is about (title, requester, link). Collected by the
@@ -422,6 +429,7 @@ public static class DependencyInjection
             Features.Meetings.RecordLinks.MeetingRelatedRecordResolver>();
         services.AddScoped<Features.Meetings.Services.IMeetingIdempotencyKeyResolver,
             Features.Meetings.Services.MeetingIdempotencyKeyResolver>();
+        services.AddScoped<Features.Meetings.Services.MeetingWriteAccess>();
         // MOD-0024 — the SECOND work-item provider. This single line is the only WorkAggregation touch point:
         // WC-1's own code is untouched, which is exactly what the IWorkItemProvider seam exists for.
         services.AddScoped<Features.WorkAggregation.Providers.IWorkItemProvider,
@@ -558,6 +566,9 @@ public static class DependencyInjection
         // MOD-0280-FU01 T1a (ADR-004) — Time Entry & Weekly Timesheet, its own module inside Platform: ports, services,
         // the approval source resolver, the decision sweep job and the manifest. One call, shared with the module's tests.
         services.AddTimeEntryModule();
+
+        // MOD-0280-FU02 — Leave & Absence Management. One call, shared with the module's tests.
+        services.AddLeaveModule();
 
         // HR nav wiring (gap #4) — Human Capital (23 DitenHumanCapitalService pages) + the distinct MOD-0251 Employee
         // Master (DitenHcmService). Two ModuleCodes → two providers (one manifest document per provider). Entitlement +

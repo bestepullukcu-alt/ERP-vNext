@@ -162,7 +162,8 @@ public sealed class GetWorkspaceCalendarHandler : IRequestHandler<GetWorkspaceCa
                 ExecutionId = item.ExecutionId,
                 ExecutionStatus = item.ExecutionStatus,
                 StartedAt = item.StartedAt,
-                FinishedAt = item.FinishedAt
+                FinishedAt = item.FinishedAt,
+                VisitDepth = atom is null ? PlannedVisitDepths.Full : PlannedVisitDepths.Of(atom) // WP-VW-W4-FIX-g
             });
         }
 

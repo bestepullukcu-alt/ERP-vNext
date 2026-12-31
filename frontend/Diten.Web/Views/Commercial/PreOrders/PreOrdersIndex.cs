@@ -25,7 +25,7 @@ public sealed class PreOrdersIndex
         "DepotResponseSaved", "OfQuantity", "St_draft", "St_pending_approval", "St_approved", "St_transmitted", "St_transmission_failed",
         "St_rejected", "St_cancelled", "St_unknown", "Ev_created", "Ev_updated", "Ev_discarded", "Ev_signature_captured",
         "Ev_signature_cleared", "Ev_submitted", "Ev_auto_approved", "Ev_approval_requested", "Ev_approver_unresolved", "Ev_approved",
-        "Ev_rejected", "Ev_changes_requested", "Ev_transmission_attempted", "Ev_transmitted", "Ev_transmission_failed", "Ev_cancelled",
+        "Ev_rejected", "Ev_changes_requested", "Ev_withdrawn", "Ev_transmission_attempted", "Ev_transmitted", "Ev_transmission_failed", "Ev_cancelled",
         "Ev_depot_response_recorded", "Ev_copied_from", "Ev_unknown", "TimelineTitle", "TimelineEmpty", "ReasonLine", "NoteLine",
         "FactCode", "FactDate", "FactPharmacy", "FactDepot", "FactRep", "FactDelivery", "FactSeller", "FactMode", "ModePriced",
         "ModeQuantity", "ColProduct", "ColQty", "ColMf", "ColDiscount", "ColUnitPrice", "ColVat", "ColLineTotal", "ColCombined",
@@ -34,7 +34,7 @@ public sealed class PreOrdersIndex
         "PriceSourceShort", "Tier_pharmacist_purchase", "Tier_depot", "Tier_public", "ChangeBannerTitle", "LinesNotePriced",
         "LinesNoteQuantity", "RemoveLine", "NoLinesYet", "ProductPlaceholder", "PreviousOrdersNone", "LinesCount", "SummaryPending",
         "Need_yes", "Need_no", "Need_unknown", "Need_tenant_setting", "Need_soft", "Approver_line", "Approver_chain", "Approver_none",
-        "Approver_unavailable", "ApproverPosition", "SignatureSaved", "SignatureNone", "SignedBy", "SignedNote", "Send",
+        "Approver_unavailable", "ApproverPosition", "SignatureSaved", "SignatureNone", "SignedBy", "SignedNote", "SignAgainDistributor", "Send",
         "Why_no_permission", "Why_no_lines", "Why_hard", "Why_no_depot", "Why_no_signature", "Why_unsaved", "SubmittedPending",
         "SubmittedApproved", "Lock_pending", "Lock_sent", "Lock_rejected", "Lock_cancelled", "Lock_not_owner", "CancelAndNew", "CopyAndNew",
         "CancelTitle", "CancelText", "CancelConfirm", "CancelledToast", "ErrQuantity", "ErrMf", "ErrDiscount", "ErrRangeMissing",
@@ -54,7 +54,9 @@ public sealed class PreOrdersIndex
         // W6-FIX-d — screen C's six months as mockup C draws them (V-9): the effective discount trend, Month · Orders · Amount · Effective
         "ColAmount", "ColEffectiveShort", "HistoryTrend",
         // W6-FIX-e (G-15) — the cancellation says who the mail reached, or that a party had no e-mail to be told by
-        "CancelNotifiedDepot", "CancelNotifiedPharmacy", "CancelNoEmailDepot", "CancelNoEmailPharmacy"
+        "CancelNotifiedDepot", "CancelNotifiedPharmacy", "CancelNoEmailDepot", "CancelNoEmailPharmacy",
+        // MOD-0168-FU02 — the way out where no new order can be opened
+        "CancelOnlyConfirm", "OrderPharmacyGone", "OrderDepotGone"
     ];
 
     /// <summary>The strings the views themselves write (headings, labels, buttons) and the export's column headers.</summary>

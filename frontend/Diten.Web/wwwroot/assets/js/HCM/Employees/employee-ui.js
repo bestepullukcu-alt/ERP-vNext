@@ -1,0 +1,224 @@
+'use strict';
+
+// MOD-0251 — what the three employee screens share: words for codes, states and errors, dates and the history list.
+window.HcmEmployeeUi = (function () {
+    const L = () => window.L10n || {};
+
+    // Only these codes have their own sentence; every other failure is told from the HTTP status. The server's own
+    // sentences are never shown.
+    const CODE_KEYS = {
+        HCM_PROTECTED_FIELD_UNREADABLE: 'ErrorProtectedUnreadable',
+        HCM_DEPENDENCY_UNAVAILABLE: 'ErrorDependency',
+        HCM_ACCESS_REFUSED: 'ErrorAccessRefused'
+    };
+    const STATUS_KEYS = { 400: 'ErrorBadRequest', 401: 'ErrorUnauthorized', 403: 'ErrorForbidden', 404: 'ErrorNotFound', 500: 'ErrorServer', 502: 'ErrorUnavailable', 503: 'ErrorUnavailable', 504: 'ErrorUnavailable' };
+
+    const errorText = (status, payload) => {
+        const code = payload && Array.isArray(payload.errors) ? payload.errors[0] : null;
+        const key = (Object.prototype.hasOwnProperty.call(CODE_KEYS, code) && CODE_KEYS[code]) || STATUS_KEYS[status] || (status ? 'ErrorGeneric' : 'ErrorUnavailable');
+        return L()[key] || '';
+    };
+
+    const parse = (text) => {
+        try { return text ? JSON.parse(text) : null; } catch (error) { return null; }
+    };
+
+    const language = () => document.documentElement.getAttribute('lang') || 'en';
+
+    // A calendar date has no time zone: its parts are read, so that no reader sees the day before.
+    const dateFormatter = () => new Intl.DateTimeFormat(language(), { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'UTC' });
+    const formatDate = (value) => {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+        if (!match) return '';
+        return dateFormatter().format(new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]))));
+    };
+    // The same writing as tokens of the date field, so that a form shows a date as every other screen does.
+    const dateFieldFormat = () => {
+        const tokens = { day: 'd', month: 'm', year: 'Y' };
+        return dateFormatter().formatToParts(new Date(Date.UTC(2001, 10, 22)))
+            .map((part) => tokens[part.type] || part.value.replace(/[A-Za-z]/g, '\\$&'))
+            .join('');
+    };
+
+    // The same order and separators as letters, for an empty box: the letters are words of the screen.
+    const dateFieldPlaceholder = (letters) => dateFormatter().formatToParts(new Date(Date.UTC(2001, 10, 22)))
+        .map((part) => letters[part.type] || part.value)
+        .join('');
+
+    const formatMoment = (value) => {
+        const moment = value ? new Date(value) : null;
+        if (!moment || Number.isNaN(moment.getTime())) return '';
+        return new Intl.DateTimeFormat(language(), { dateStyle: 'short', timeStyle: 'short' }).format(moment);
+    };
+
+    const STATUS = { Draft: 'StatusDraft', PendingApproval: 'StatusPendingApproval', PendingStart: 'StatusPendingStart', Active: 'StatusActive', Cancelled: 'StatusCancelled' };
+    const REQUEST_STATUS = { Draft: 'StatusDraft', Submitting: 'StatusPendingApproval', PendingApproval: 'StatusPendingApproval', Withdrawing: 'StatusPendingApproval', Approved: 'RequestApproved', Cancelled: 'StatusCancelled' };
+    const CODES = {
+        workerType: { permanent: 'WorkerPermanent', intern: 'WorkerIntern' },
+        contractType: { indefinite: 'ContractIndefinite', 'fixed-term': 'ContractFixedTerm' },
+        workMode: { 'full-time': 'WorkFullTime', 'part-time': 'WorkPartTime' }
+    };
+
+    const word = (map, value) => (Object.prototype.hasOwnProperty.call(map, value) ? L()[map[value]] || '' : '');
+    // One colour for one status, on every screen.
+    const STATUS_CLASS = { Draft: 'bg-label-secondary', PendingApproval: 'bg-label-warning', PendingStart: 'bg-label-info', Active: 'bg-label-success', Cancelled: 'bg-label-danger' };
+    const REQUEST_STATUS_CLASS = { Draft: 'bg-label-secondary', Submitting: 'bg-label-warning', PendingApproval: 'bg-label-warning', Withdrawing: 'bg-label-warning', Approved: 'bg-label-success', Cancelled: 'bg-label-danger' };
+    const colour = (map, value) => (Object.prototype.hasOwnProperty.call(map, value) ? map[value] : '');
+    const statusClass = (value) => colour(STATUS_CLASS, value);
+    const requestStatusClass = (value) => colour(REQUEST_STATUS_CLASS, value);
+    // A badge that is filled again keeps one colour only.
+    const paint = (badge, className) => {
+        if (!badge) return;
+        Array.from(badge.classList).filter((name) => name.startsWith('bg-label-')).forEach((name) => badge.classList.remove(name));
+        if (className) badge.classList.add(className);
+    };
+
+    const statusText = (value) => word(STATUS, value);
+    const requestStatusText = (value) => word(REQUEST_STATUS, value);
+    const codeText = (kind, value) => word(CODES[kind], value);
+
+    // A name from another service: the name, nothing to show, or why it could not be read.
+    const named = (value) => {
+        switch (value?.state) {
+            case 'ok': return value.name || '';
+            case 'none': return '—';
+            case 'forbidden': return L().NameForbidden || '';
+            case 'notFound': return L().NameNotFound || '';
+            case 'removed': return L().NameRemoved || '';
+            default: return L().NameUnavailable || '';
+        }
+    };
+
+    const PERMISSIONS = { organizationUnit: 'platform.organization-units.read', position: 'platform.positions.read' };
+    // A unit or a position that may not be read says which permission is missing.
+    const directoryName = (kind, value) => (value?.state === 'forbidden' ? `${named(value)} (${PERMISSIONS[kind]})` : named(value));
+    const managerName = (value) => (value?.state === 'none' ? L().NoManager || '' : directoryName('position', value));
+    // A code of the record: nothing recorded says so, a word this screen does not know is left blank.
+    const coded = (kind, value) => (value ? codeText(kind, value) : L().NotEntered || '');
+
+    const entered = (value) => (value === null || value === undefined || value === '' ? L().NotEntered || '' : String(value));
+
+    const setText = (root, name, value) => {
+        const element = root.querySelector(`[data-field="${name}"]`);
+        if (element) element.textContent = value;
+    };
+
+    const FIELDS = {
+        LegalEntityId: 'LegalEntity', PlannedStartDate: 'StartDate', WorkerType: 'WorkerType', LegalFirstName: 'FirstName',
+        LegalMiddleName: 'MiddleName', LegalLastName: 'LastName', WorkEmail: 'WorkEmail', OrganizationUnitId: 'OrganizationUnit',
+        PositionId: 'Position', ContractType: 'ContractType', ContractEndDate: 'ContractEndDate', WorkMode: 'WorkMode',
+        ProbationEndDate: 'ProbationEndDate', FirstHireDate: 'FirstHireDate', DateOfBirth: 'DateOfBirth',
+        PersonalEmail: 'PersonalEmail', MobilePhone: 'MobilePhone', RequestStatus: 'RequestStatus',
+        SimilarPersonDecision: 'SimilarPersonDecision', LinkedEmployeeId: 'LinkedEmployee', LinkedPersonId: 'LinkedPerson'
+    };
+    const EVENTS = {
+        'hcm.employee-draft.created': 'EventCreated', 'hcm.employee-draft.updated': 'EventUpdated', 'hcm.employee-draft.submission-requested': 'EventSubmitted',
+        'hcm.employee-draft.similar-person-decided': 'EventSimilarPersonDecided', 'hcm.employee-draft.cancelled': 'EventCancelled'
+    };
+    const DECISIONS = { SamePerson: 'DecisionSamePerson', DifferentPerson: 'DecisionDifferentPerson' };
+    const DATE_FIELDS = ['PlannedStartDate', 'ContractEndDate', 'ProbationEndDate', 'FirstHireDate', 'DateOfBirth'];
+
+    const historyValue = (field, value) => {
+        if (value === null || value === undefined || value === '') return '—';
+        if (DATE_FIELDS.includes(field)) return formatDate(value) || '—';
+        // A code this screen does not know is said to be unknown: an empty one is a different thing, and the code is not shown.
+        const unknown = () => L().ValueUnknown || '';
+        if (field === 'WorkerType') return codeText('workerType', value) || unknown();
+        if (field === 'ContractType') return codeText('contractType', value) || unknown();
+        if (field === 'WorkMode') return codeText('workMode', value) || unknown();
+        if (field === 'RequestStatus') return requestStatusText(value) || unknown();
+        if (field === 'SimilarPersonDecision') return word(DECISIONS, value) || unknown();
+        return String(value);
+    };
+
+    const line = (parent, tag, className, text) => {
+        const element = document.createElement(tag);
+        element.className = className;
+        element.textContent = text;
+        parent.appendChild(element);
+        return element;
+    };
+
+    // Right to left the old value stands on the right, so the arrow points left. Each value is kept to itself there, so
+    // that one in Latin letters or digits does not draw the arrow into its own direction.
+    const fromTo = (before, after) => (document.documentElement.getAttribute('dir') === 'rtl'
+        ? `\u2068${before}\u2069 ← \u2068${after}\u2069`
+        : `${before} → ${after}`);
+
+    const historyRow = (item) => {
+        const row = document.createElement('li');
+        row.className = 'border-bottom pb-3 mb-3';
+        line(row, 'div', 'fw-medium text-heading', Object.prototype.hasOwnProperty.call(EVENTS, item.event) ? L()[EVENTS[item.event]] || '' : L().EventOther || '');
+        line(row, 'div', 'small text-muted', [formatMoment(item.occurredAtUtc), named(item.actor)].filter(Boolean).join(' · '));
+        if (item.reason) line(row, 'div', 'small text-break', `${L().Reason || ''}: ${item.reason}`);
+        (item.changes || []).forEach((change) => {
+            const label = word(FIELDS, change.field) || '—';
+            let text;
+            if (change.hidden) text = L().ValueHidden || '';
+            else if (change.reference) text = L().ValueChanged || '';
+            else text = fromTo(historyValue(change.field, change.oldValue), historyValue(change.field, change.newValue));
+            line(row, 'div', 'small text-break', `${label}: ${text}`);
+        });
+        return row;
+    };
+
+    // The history list under `root`, read a page at a time.
+    const history = (root, url, headers) => {
+        const find = (name) => root.querySelector(`[data-history-${name}]`);
+        const toggle = (name, visible) => find(name)?.classList.toggle('d-none', !visible);
+        let start = 0;
+        let busy = false;
+        let reading = 0;
+
+        const load = async () => {
+            if (busy) return;
+            busy = true;
+            const asked = reading;
+            toggle('loading', true);
+            toggle('error', false);
+            toggle('more', false);
+            let status = 0;
+            let payload = null;
+            try {
+                const response = await fetch(`${url}?start=${start}&length=20`, { method: 'GET', headers: headers() });
+                status = response.status;
+                payload = parse(await response.text());
+                if (asked !== reading) return;
+                if (!response.ok || !payload?.data) throw new Error('history');
+
+                const items = payload.data.items || [];
+                items.forEach((item) => find('list').appendChild(historyRow(item)));
+                start += items.length;
+                toggle('empty', start === 0);
+                toggle('more', items.length > 0 && start < payload.data.total);
+            } catch (error) {
+                if (asked !== reading) return;
+                find('error').textContent = errorText(status, payload);
+                toggle('error', true);
+                toggle('more', start > 0);
+            } finally {
+                // A reading that was dropped says nothing about the one that took its place.
+                if (asked === reading) {
+                    toggle('loading', false);
+                    busy = false;
+                }
+            }
+        };
+
+        // The record changed: the list is emptied and read again from its first row, and an answer to an earlier
+        // question that is still on its way is dropped.
+        const reload = () => {
+            reading += 1;
+            start = 0;
+            busy = false;
+            find('list').textContent = '';
+            toggle('empty', false);
+            return load();
+        };
+
+        find('more')?.addEventListener('click', load);
+        return { load, reload };
+    };
+
+    return { errorText, parse, formatDate, dateFieldFormat, dateFieldPlaceholder, formatMoment, statusText, requestStatusText, statusClass, requestStatusClass, paint, codeText, coded, named, directoryName, managerName, entered, setText, history, historyRow, PERMISSIONS };
+})();

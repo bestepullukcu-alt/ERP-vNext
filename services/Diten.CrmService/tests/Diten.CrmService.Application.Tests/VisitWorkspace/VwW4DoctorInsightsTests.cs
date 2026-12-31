@@ -21,7 +21,7 @@ namespace Diten.CrmService.Application.Tests.VisitWorkspace;
 /// rows (mapped / not mapped / custom type codes); the visibility (own / team / read-all / a stranger 404) and the
 /// aggregate (&lt;5 hidden); the recorder's history rows with their source; tenant isolation.
 /// </summary>
-public sealed class VwW4DoctorInsightsTests
+public sealed partial class VwW4DoctorInsightsTests
 {
     private static readonly Guid Tenant = Guid.Parse("97c50000-0000-0000-0000-0000000000c4");
     private static readonly Guid OtherTenant = Guid.Parse("11110000-0000-0000-0000-0000000000c4");

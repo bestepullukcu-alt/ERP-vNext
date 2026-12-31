@@ -235,6 +235,9 @@
   <data name="Ev_changes_requested" xml:space="preserve">
     <value>Cambios solicitados</value>
   </data>
+  <data name="Ev_withdrawn" xml:space="preserve">
+    <value>Retirado de la aprobación por el representante</value>
+  </data>
   <data name="Ev_transmission_attempted" xml:space="preserve">
     <value>Enviando al distribuidor</value>
   </data>
@@ -485,7 +488,7 @@
     <value>La configuración del inquilino envía cada pedido al responsable.</value>
   </data>
   <data name="Need_soft" xml:space="preserve">
-    <value>Una línea supera un límite flexible.</value>
+    <value>Una línea supera un límite flexible o le falta información.</value>
   </data>
   <data name="Approver_line" xml:space="preserve">
     <value>Aprobador: {0}</value>
@@ -528,6 +531,9 @@
   </data>
   <data name="SignedNote" xml:space="preserve">
     <value>Forma parte del documento del pedido.</value>
+  </data>
+  <data name="SignAgainDistributor" xml:space="preserve">
+    <value>La empresa que vende a través de este distribuidor ha cambiado, por lo que se eliminó la firma. Pida al farmacéutico que firme de nuevo y después envíe.</value>
   </data>
   <data name="Resign" xml:space="preserve">
     <value>Volver a firmar</value>
@@ -591,6 +597,15 @@
   </data>
   <data name="CancelConfirm" xml:space="preserve">
     <value>Cancelar el pedido</value>
+  </data>
+  <data name="CancelOnlyConfirm" xml:space="preserve">
+    <value>No se puede abrir un pedido nuevo. ¿Cancelar solo este pedido?</value>
+  </data>
+  <data name="OrderPharmacyGone" xml:space="preserve">
+    <value>La farmacia del pedido ya no se puede usar.</value>
+  </data>
+  <data name="OrderDepotGone" xml:space="preserve">
+    <value>El distribuidor del pedido ya no se puede usar.</value>
   </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>Se canceló el prepedido.</value>
@@ -692,7 +707,7 @@
     <value>La configuración del inquilino: cada prepedido va al responsable.</value>
   </data>
   <data name="Why_me_soft" xml:space="preserve">
-    <value>Una línea supera un límite flexible:</value>
+    <value>Una línea supera un límite flexible o le falta información:</value>
   </data>
   <data name="YouAreReportsTo" xml:space="preserve">
     <value>Usted ocupa el puesto superior de {0} ({1}).</value>

@@ -33,7 +33,13 @@ public sealed class VisitPresentationIndex
         // WP-VW-W4-FIX-e — "+ add product" (the shared picker's texts) and the extra-product refusals
         "AddProduct", "AddProductTitle", "AddProductHint", "AddProductSave", "ProductsAdded",
         "XpSearch", "XpNone", "XpExtra", "XpRole", "XpRemove", "XpLocked", "XpLockedExtra", "XpMax", "XpDuplicate", "XpNoMatches", "XpSearchFailed", "XpNoContent", "XpSeveralJourneys",
-        "Err_planned_visit_extra_products_draft", "Err_planned_visit_extra_products_closed", "Err_planned_visit_extra_products_locked_in_progress", "Err_planned_visit_extra_products_in_plan", "Err_planned_visit_extra_products_too_many", "Err_planned_visit_extra_products_duplicate", "Err_planned_visit_concurrency_conflict"
+        "Err_planned_visit_extra_products_draft", "Err_planned_visit_extra_products_closed", "Err_planned_visit_extra_products_locked_in_progress", "Err_planned_visit_extra_products_in_plan", "Err_planned_visit_extra_products_too_many", "Err_planned_visit_extra_products_duplicate", "Err_planned_visit_concurrency_conflict",
+        // WP-VW-W4-FIX-g — the short mode of a short visit
+        "LightVisitText", "OpenPresentation",
+        // WP-VW-W4-FIX-n — a pharmacy visit: the texts that name the doctor; the start line without an institution
+        "VisitNotePlaceholderPharmacy", "SignatureTitleApprovalPharmacy", "SignatureTitleSamplePharmacy", "SignatureTextApprovalPharmacy",
+        "SignatureTextSamplePharmacy", "ConfirmVisitPharmacy", "SignedPharmacy", "StartedLineNoAccount",
+        "DoctorScreenPharmacy", "DoctorScreenHintPharmacy", "BackToDoctorPharmacy", "DoctorModePharmacy", "DoctorSeesPharmacy", "ForThisDoctorPharmacy", "LaterHintUntil"
     ];
 
     /// <summary>The strings the view itself writes.</summary>

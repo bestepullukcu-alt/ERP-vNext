@@ -85,6 +85,12 @@
   <data name="Rule.Reason.discount.not-allowed-quantity-mode" xml:space="preserve">
     <value>لا توجد قائمة أسعار سارية، لا يمكن إدخال خصم</value>
   </data>
+  <data name="Rule.destination.unknown" xml:space="preserve">
+    <value>تتطلب موافقة المدير: بلد الصيدلية غير معروف، وتعذّر التحقق من القاعدة الخاصة بالبلد</value>
+  </data>
+  <data name="Rule.Reason.destination.unknown" xml:space="preserve">
+    <value>بلد الصيدلية غير معروف، وتعذّر التحقق من القاعدة الخاصة بالبلد</value>
+  </data>
   <data name="Rule.pre_order_request_invalid" xml:space="preserve">
     <value>الطلب غير صالح.</value>
   </data>
@@ -187,6 +193,9 @@
   <data name="Rule.pre_order_settings_invalid" xml:space="preserve">
     <value>تحقق من الإعدادات: إحدى القيم خارج النطاق المسموح.</value>
   </data>
+  <data name="Rule.pre_order_price_source_not_enabled" xml:space="preserve">
+    <value>لم يُفعَّل بعد على الخادم التسعير وفق قائمة أسعار الموزّع. لم يُحفظ أي إعداد.</value>
+  </data>
   <data name="Rule.pre_order_prefix_locked" xml:space="preserve">
     <value>استُخدمت بادئة هذه الشركة لترقيم طلب؛ لا يمكن تغييرها أو حذفها.</value>
   </data>
@@ -198,6 +207,24 @@
   </data>
   <data name="Rule.pre_order_store_unavailable" xml:space="preserve">
     <value>تعذّر حفظ الملف. حاول مرة أخرى بعد قليل.</value>
+  </data>
+  <data name="Rule.pre_order_picker_query_invalid" xml:space="preserve">
+    <value>الصفحة أو حجم الصفحة غير صالح.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_invalid" xml:space="preserve">
+    <value>مفتاح الطلب غير صالح.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_reused" xml:space="preserve">
+    <value>سبق استخدام هذا المفتاح لطلب آخر.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_in_progress" xml:space="preserve">
+    <value>لا يزال الطلب نفسه قيد المعالجة. حاول مرة أخرى بعد قليل.</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_forbidden" xml:space="preserve">
+    <value>ليست لديك صلاحية سحب هذا الطلب المسبق من الموافقة.</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_not_possible" xml:space="preserve">
+    <value>لا يمكن سحب هذا الطلب المسبق من الموافقة حاليًا.</value>
   </data>
   <data name="Rule.pricing_request_invalid" xml:space="preserve">
     <value>الطلب غير صالح.</value>
@@ -218,13 +245,13 @@
     <value>المنتج متوقف ولا يمكن استخدامه.</value>
   </data>
   <data name="Rule.price_list_overlap" xml:space="preserve">
-    <value>توجد قائمة منشورة أخرى لهذه الشركة والدولة تبدأ في اليوم نفسه.</value>
+    <value>توجد قائمة منشورة أخرى للمالك نفسه تبدأ في اليوم نفسه. إذا كانت القائمة لا تزال قيد الموافقة فأعدها إلى المسودة.</value>
   </data>
   <data name="Rule.price_list_not_editable" xml:space="preserve">
     <value>لا يمكن تغيير إلا القائمة المسودة؛ وتحصل القائمة المنشورة على إصدار جديد.</value>
   </data>
   <data name="Rule.price_list_item_invalid" xml:space="preserve">
-    <value>تحقق من البند: منتج وسعر واحد على الأقل (0 أو أكثر، 4 منازل عشرية كحد أقصى) وضريبة بين 0 و100.</value>
+    <value>تحقق من البند: منتج وسعر واحد على الأقل (0 أو أكثر، وأكبر من 0 في قائمة الموزع أو المستودع، 4 منازل عشرية كحد أقصى) وضريبة بين 0 و100.</value>
   </data>
   <data name="Rule.price_list_item_duplicate" xml:space="preserve">
     <value>هذا المنتج موجود في القائمة بالفعل.</value>
@@ -237,6 +264,24 @@
   </data>
   <data name="Rule.price_list_sod" xml:space="preserve">
     <value>أنت من أعدّ هذه القائمة: يجب أن يقرر شخص آخر.</value>
+  </data>
+  <data name="Rule.price_list_seller_invalid" xml:space="preserve">
+    <value>يجب أن يكون مالك القائمة حساب موزع أو مستودع يمكن العثور على موزعه. إذا كانت القائمة لا تزال قيد الموافقة فأعدها إلى المسودة.</value>
+  </data>
+  <data name="Rule.price_list_seller_country_missing" xml:space="preserve">
+    <value>لا يوجد بلد صالح في حساب الموزع أو المستودع. أدخل البلد في بطاقة الحساب ثم أنشئ القائمة.</value>
+  </data>
+  <data name="Rule.price_list_seller_changed" xml:space="preserve">
+    <value>تغيّر موزع هذا الحساب بعد حفظ القائمة. احفظ المسودة من جديد. إذا كانت القائمة لا تزال قيد الموافقة فأعدها إلى المسودة.</value>
+  </data>
+  <data name="Rule.price_list_items_changed" xml:space="preserve">
+    <value>تغيّرت البنود بعد إرسال القائمة للموافقة. تحقق منها وأرسل القائمة من جديد. إذا كانت القائمة لا تزال قيد الموافقة فأعدها إلى المسودة.</value>
+  </data>
+  <data name="Rule.pricing_account_data_unavailable" xml:space="preserve">
+    <value>تتعذر قراءة بيانات الحسابات حاليًا. لم يتغير شيء؛ حاول مرة أخرى بعد قليل.</value>
+  </data>
+  <data name="Rule.price_list_approval_pending" xml:space="preserve">
+    <value>تم تسجيل موافقتك لكنها لم تُطبَّق على القائمة بعد. لا حاجة إلى الموافقة مرة أخرى؛ أعد فتح القائمة بعد قليل لرؤية النتيجة.</value>
   </data>
   <data name="Rule.price_list_import_invalid" xml:space="preserve">
     <value>تعذّرت قراءة الملف. استخدم xlsx أو csv حتى 5 ميغابايت بالأعمدة المسماة.</value>
@@ -268,6 +313,24 @@
   <data name="Rule.pricing_segment_not_enabled" xml:space="preserve">
     <value>لم تُفعَّل شرائح الصيدليات بعد: اترك الشريحة فارغة.</value>
   </data>
+  <data name="Rule.pricing_destination_invalid" xml:space="preserve">
+    <value>بلد الوجهة ليس رمز بلد منشورًا. اختر بلدًا من القائمة.</value>
+  </data>
+  <data name="Rule.pricing_destination_not_enabled" xml:space="preserve">
+    <value>القواعد الخاصة ببلد الوجهة غير متاحة بعد: اترك بلد الوجهة فارغًا.</value>
+  </data>
+  <data name="Rule.pricing_distributor_invalid" xml:space="preserve">
+    <value>يجب أن يكون موزع القاعدة حساب موزع أو تاجر جملة يبيع باسمه الخاص؛ ولا يمكن اختيار حساب مستودع.</value>
+  </data>
+  <data name="Rule.pricing_distributor_not_enabled" xml:space="preserve">
+    <value>القواعد الخاصة بموزع غير متاحة بعد: اترك الموزع فارغًا.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_invalid" xml:space="preserve">
+    <value>اختر من يتحمل تكلفة الخصم: شركتنا أو الموزع.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_not_enabled" xml:space="preserve">
+    <value>لا يمكن بعد اختيار تحمّل الموزع للتكلفة: اختر شركتنا.</value>
+  </data>
   <data name="Rule.fx_rate_duplicate" xml:space="preserve">
     <value>يوجد سعر لهذه الشركة والزوج واليوم بالفعل: صحّحه.</value>
   </data>
@@ -278,6 +341,6 @@
     <value>قام شخص آخر بتغييره في الأثناء. أعد التحميل وحاول مجددًا.</value>
   </data>
   <data name="Rule.pricing_reference_data_unavailable" xml:space="preserve">
-    <value>تعذّرت قراءة قائمة العملات حاليًا. لم يُحفظ أي شيء؛ حاول مرة أخرى لاحقًا.</value>
+    <value>تتعذر قراءة قائمة العملات أو البلدان حاليًا. لم يُحفظ أي شيء؛ حاول مرة أخرى لاحقًا.</value>
   </data>
 </root>

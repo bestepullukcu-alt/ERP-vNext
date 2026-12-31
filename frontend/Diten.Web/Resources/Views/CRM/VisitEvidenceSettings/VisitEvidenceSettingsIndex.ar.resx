@@ -60,7 +60,7 @@
   <data name="XNewTitle" xml:space="preserve"><value>استثناء مؤقت جديد</value></data>
   <data name="XRep" xml:space="preserve"><value>المندوب</value></data>
   <data name="XRules" xml:space="preserve"><value>القواعد المراد تخفيفها</value></data>
-  <data name="XRulesHint" xml:space="preserve"><value>لا يمكن تغيير الحدود (المسافة، الدقة، الزيارة القصيرة) باستثناء.</value></data>
+  <data name="XRulesHint" xml:space="preserve"><value>لا يمكن تغيير الحدود (المسافة، الدقة، المدة القصيرة) باستثناء.</value></data>
   <data name="XFrom" xml:space="preserve"><value>البداية</value></data>
   <data name="XTo" xml:space="preserve"><value>النهاية</value></data>
   <data name="XReason" xml:space="preserve"><value>المبرّر</value></data>
@@ -75,7 +75,7 @@
   <data name="F_photoMode" xml:space="preserve"><value>الصورة</value></data>
   <data name="F_doctorConfirmation" xml:space="preserve"><value>موافقة الطبيب (التوقيع)</value></data>
   <data name="F_durationConsistency" xml:space="preserve"><value>اتساق المدة</value></data>
-  <data name="F_shortVisitSeconds" xml:space="preserve"><value>حد الزيارة القصيرة</value></data>
+  <data name="F_shortVisitSeconds" xml:space="preserve"><value>حد المدة القصيرة</value></data>
   <data name="D_locationMode_required" xml:space="preserve"><value>إلزامي: لا يمكن للمندوب بدء الزيارة إذا لم يكن قريبًا من المؤسسة.</value></data>
   <data name="D_locationMode_info" xml:space="preserve"><value>للعلم: يُسجَّل الموقع ويمكن بدء الزيارة في كل الأحوال.</value></data>
   <data name="D_accountWithoutLocation" xml:space="preserve"><value>إذا لم تكن هناك إحداثيات في سجل المؤسسة</value></data>
@@ -89,7 +89,7 @@
   <data name="Opt_accountWithoutLocation_block" xml:space="preserve"><value>تُمنع الزيارة</value></data>
   <data name="R_radiusMeters" xml:space="preserve"><value>50–5000 م · الافتراضي للمستأجر 300</value></data>
   <data name="R_maxAccuracyMeters" xml:space="preserve"><value>10–1000 م · الافتراضي للمستأجر 150</value></data>
-  <data name="R_shortVisitSeconds" xml:space="preserve"><value>30–1800 ث · تُوضع علامة على الزيارة الأقصر من هذه المدة.</value></data>
+  <data name="R_shortVisitSeconds" xml:space="preserve"><value>30–1800 ث · تُوضع علامة على الزيارة التي تقل مدتها عن ذلك.</value></data>
   <data name="G_location" xml:space="preserve"><value>الموقع</value></data>
   <data name="G_photo" xml:space="preserve"><value>الصورة</value></data>
   <data name="G_approval" xml:space="preserve"><value>الموافقة والمدة</value></data>
@@ -112,7 +112,7 @@
   <data name="PvAccuracy" xml:space="preserve"><value>إذا كانت دقة الموقع أسوأ من {0} م يُعدّ الموقع غير صالح.</value></data>
   <data name="PvNoLocationFlag" xml:space="preserve"><value>في المؤسسة التي لا تملك إحداثيات تبدأ الزيارة ويُوضع عليها علامة.</value></data>
   <data name="PvNoLocationBlock" xml:space="preserve"><value>في المؤسسة التي لا تملك إحداثيات لا يمكن بدء الزيارة.</value></data>
-  <data name="PvShort" xml:space="preserve"><value>تُوضع علامة على الزيارات الأقصر من {0} ث.</value></data>
+  <data name="PvShort" xml:space="preserve"><value>تُوضع علامة على الزيارات التي تقل مدتها عن {0} ث.</value></data>
   <data name="Reps" xml:space="preserve"><value>{0} مندوب</value></data>
   <data name="AllFields" xml:space="preserve"><value>كل الحقول معبأة</value></data>
   <data name="DefaultPolicy" xml:space="preserve"><value>القيم الافتراضية · لم تُحفظ بعد</value></data>
@@ -294,4 +294,5 @@
   <data name="HistArchived" xml:space="preserve"><value>تمت إزالة النطاق</value></data>
   <data name="HistScopeCreated" xml:space="preserve"><value>تم إنشاء النطاق</value></data>
   <data name="HistInherited" xml:space="preserve"><value>موروث</value></data>
+  <data name="LookSearching" xml:space="preserve"><value>جارٍ البحث…</value></data>
 </root>

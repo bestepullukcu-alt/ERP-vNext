@@ -113,6 +113,7 @@
         const modal = { doc: null, spans: [], docs: [], languageCode: 'en' };
         let removeLinkId = null;
         let searchTimer = null;
+        let docsAsk = 0; // the last document search: only its answer draws
 
         const evAlert = message => { const el = byId('evAlert'); if (el) { el.textContent = message || ''; el.classList.toggle('d-none', !message); } };
         const pinLabel = doc => doc.kind === 'controlled' ? doc.currentVersionLabel : doc.sourceVersion;
@@ -129,10 +130,10 @@
             if (preview) { preview.classList.toggle('d-none', !url); preview.setAttribute('href', url || '#'); }
             evAlert('');
         };
-        const renderDocs = () => {
+        const renderDocs = note => {
             const host = byId('evDocList');
             if (!host) return;
-            if (!modal.docs.length) { host.innerHTML = `<div class="text-muted small p-2">${esc(t('EvNoDocuments'))}</div>`; return; }
+            if (!modal.docs.length) { host.innerHTML = `<div class="text-muted small p-2">${esc(note === undefined ? t('EvNoDocuments') : note)}</div>`; return; }
             host.innerHTML = modal.docs.map((d, i) => {
                 const pinnable = d.kind !== 'controlled' || !!d.currentVersionId;
                 // WP-CL-FIX-1 — the lifecycle state (resx label), no longer the item status ("Active").
@@ -142,18 +143,31 @@
                     + `<div class="fw-medium">${esc(d.title)}</div><small class="text-muted">${esc(meta)}</small></button>`;
             }).join('');
         };
+        // WP-VW-W4-FIX-n — another text or kind: the rows (and the choice) of the search before are gone at once, and an answer
+        // still on its way draws nothing; a failed search shows its error, not "no documents".
+        const dropDocs = () => {
+            clearTimeout(searchTimer);
+            modal.doc = null; modal.docs = [];
+            byId('evNext').disabled = true;
+            renderDocs(t('Loading'));
+            return ++docsAsk;
+        };
         const loadDocs = async () => {
+            const asked = dropDocs();
+            let failed = false;
             const search = encodeURIComponent(norm(byId('evSearch')?.value));
             const kind = encodeURIComponent(byId('evKind')?.value || 'controlled');
             try {
                 const data = await request('GET', `${api}/claims/evidence/document-options?search=${search}&kind=${kind}`);
+                if (asked !== docsAsk) return;
                 modal.docs = Array.isArray(data) ? data : [];
                 evAlert('');
             } catch (error) {
-                modal.docs = [];
+                if (asked !== docsAsk) return;
+                failed = true;
                 evAlert(error.message);
             }
-            renderDocs();
+            renderDocs(failed ? '' : undefined);
         };
         const renderSpans = () => {
             const host = byId('evSpans');
@@ -257,8 +271,8 @@
             }
         };
 
-        byId('evSearch')?.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => void loadDocs(), 300); });
-        byId('evKind')?.addEventListener('change', () => { modal.doc = null; byId('evNext').disabled = true; void loadDocs(); });
+        byId('evSearch')?.addEventListener('input', () => { dropDocs(); searchTimer = setTimeout(() => void loadDocs(), 300); });
+        byId('evKind')?.addEventListener('change', () => void loadDocs());
         byId('evNext')?.addEventListener('click', goStep2);
         byId('evBack')?.addEventListener('click', () => setStep(1));
         byId('evAdd')?.addEventListener('click', () => void addEvidence());

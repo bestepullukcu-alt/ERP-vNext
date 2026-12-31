@@ -232,6 +232,205 @@ public sealed class PreOrdersWebTests
         Assert.Empty(gn.Calls);
     }
 
+    /// <summary>MOD-0168-FU02 DL-3 (AC-39, S-39).</summary>
+    [Fact]
+    public async Task P5b_the_form_s_pharmacy_and_depot_come_from_the_order_pickers_and_the_list_filter_stays_on_the_account_read()
+    {
+        const string answer = "{\"data\":{\"items\":[{\"accountId\":\"" + OrderId + "\",\"name\":\"Ecz. Deniz\",\"accountCode\":\"ACC-1\",\"linked\":true}],\"countries\":[\"TR\"]}}";
+        async Task<(string Path, JsonElement Data)> Ask(Func<PreOrdersController, Task<IActionResult>> call)
+        {
+            var (gw, c) = Arrange([Create], answer);
+            var data = Json(Assert.IsType<OkObjectResult>(await call(c)).Value).GetProperty("data");
+            return (Assert.Single(gw.Calls).Path, data);
+        }
+
+        var pharmacies = await Ask(c => c.PharmacyPicker(" hay at ", CancellationToken.None));
+        Assert.Equal("/api/commercial/pre-orders/pickers/pharmacies?page=1&pageSize=20&search=hay%20at", pharmacies.Path);
+        var option = Assert.Single(pharmacies.Data.GetProperty("items").EnumerateArray());
+        Assert.Equal((OrderId, "Ecz. Deniz", "ACC-1"), (option.GetProperty("Id").GetString(), option.GetProperty("Text").GetString(), option.GetProperty("Sub").GetString()));
+        Assert.True(pharmacies.Data.GetProperty("available").GetBoolean());
+        Assert.Equal("/api/commercial/pre-orders/pickers/depots?scope=all&page=1&pageSize=20", (await Ask(c => c.DepotPicker(null, CancellationToken.None))).Path);
+
+        // the pickers need the create key (the CRM's own), checked here first
+        foreach (var call in new Func<PreOrdersController, Task<IActionResult>>[] { c => c.PharmacyPicker("x", CancellationToken.None), c => c.DepotPicker("x", CancellationToken.None) })
+        {
+            var (gw, c) = Arrange([Read, ReadAll], answer);
+            Assert.Equal(403, Status(await call(c)));
+            Assert.Empty(gw.Calls);
+        }
+
+        // the list's filter is unchanged: a manager filters another country's orders
+        var (gl, list) = Arrange([Read], "{\"data\":{\"items\":[]}}");
+        await list.Pharmacies("hay", CancellationToken.None);
+        await list.Depots("hay", CancellationToken.None);
+        Assert.Equal(["/api/crm/accounts?accountType=pharmacy&page=1&pageSize=20&search=hay", "/api/crm/accounts?accountType=distributor&page=1&pageSize=20&search=hay",
+            "/api/crm/accounts?accountType=wholesaler&page=1&pageSize=20&search=hay"], gl.Calls.Select(x => x.Path));
+        Assert.Contains("endpoint + '/lookups/' + source + '?q='", Script("index.js"));
+
+        // the form itself, driven in Node: what each of its two searches asks for
+        if (RunNode("process.stdout.write('ok')") is null) return;
+        var node = RunNode(Ui() + @"
+const els = {};
+const el = (id) => els[id] || (els[id] = { id: id, attrs: id === 'po-root' ? { 'data-screen': 'create', 'data-can-submit': 'true' } : {}, listeners: {}, innerHTML: '', textContent: '', value: '', disabled: false,
+  classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } }, getAttribute(n) { return this.attrs[n] || null; }, setAttribute(n, v) { this.attrs[n] = v; },
+  addEventListener(n, f) { this.listeners[n] = f; }, querySelectorAll: () => [], querySelector: () => null, closest: () => null, scrollIntoView() {} });
+globalThis.window = globalThis;
+globalThis.window.addEventListener = () => {};
+globalThis.document = { getElementById: el, addEventListener: (n, f) => { globalThis.ready = f; }, documentElement: { lang: 'en' } };
+globalThis.L10n = {};
+globalThis.requestAnimationFrame = () => {};
+const searches = {};
+globalThis.jQuery = Object.assign((x) => ({ select2: (o) => { if (x && x.id && o && o.ajax) { searches[x.id] = o.ajax; } }, on() { return this; }, trigger() { return this; }, hasClass: () => false, append() { return this; }, text() { return this; } }), { fn: { select2: true } });
+const urls = [];
+globalThis.fetch = (url) => { urls.push(url); return Promise.resolve({ ok: true, status: 200, text: () => Promise.resolve(JSON.stringify({ data: { priceMode: 'quantity', items: [] } })) }); };
+" + "require('" + Path.Combine(ScriptDir(), "form.js").Replace("\\", "/") + "');" + @"
+(async () => {
+  await globalThis.ready();
+  await new Promise((r) => setTimeout(r, 20));
+  urls.length = 0;
+  for (const id of ['po-pharmacy', 'po-depot']) { await searches[id].transport({ data: { term: 'hay at' } }, () => {}, () => {}); }
+  process.stdout.write(JSON.stringify(urls));
+})();")!;
+        Assert.Equal(["/Commercial/PreOrders/api/pickers/pharmacies?q=hay%20at", "/Commercial/PreOrders/api/pickers/depots?q=hay%20at"], JsonSerializer.Deserialize<string[]>(node)!);
+    }
+
+    /// <summary>MOD-0168-FU02 (F-1) — "Cancel and open a new order" asks the preview BEFORE the cancellation, which cannot be taken back.</summary>
+    [Fact]
+    public void P5c_the_way_out_never_cancels_an_order_whose_copy_cannot_be_opened_without_asking()
+    {
+        foreach (var culture in new[] { "", "en", "tr", "fr", "es", "zh", "ar", "ru" })
+        {
+            Assert.All(new[] { "CancelOnlyConfirm", "OrderPharmacyGone", "OrderDepotGone" }, k => Assert.False(string.IsNullOrWhiteSpace(Page(culture)[k]), culture + " " + k));
+        }
+
+        Assert.All(new[] { "CancelOnlyConfirm", "OrderPharmacyGone", "OrderDepotGone" }, k => Assert.Contains(k, PreOrdersIndex.ScriptKeys));
+        if (RunNode("process.stdout.write('ok')") is null) return;
+
+        const string order = "{ id: 'o1', version: 7, status: 'approved', priceMode: 'priced', can: { cancel: true }, pharmacy: { accountId: 'ph', name: 'P' }, depot: { accountId: 'de', name: 'D' },"
+            + " lines: [{ skuId: 's1', quantity: 20, mf: { buy: 10, free: 2 }, discountPct: 5 }] }";
+        (string[] Urls, JsonElement Out) Run(int preview, bool yes, string reason = "'why'", int cancel = 200, string code = "")
+        {
+            var node = RunNode(Ui() + FormDom("{ 'data-screen': 'edit', 'data-order-id': 'o1' }") + @"
+globalThis.L10n = { CancelOnlyConfirm: 'ONLY?', CancelTitle: 'T', CancelConfirm: 'B', Err_unavailable: 'DOWN', Err_generic: 'GENERIC', CancelledToast: 'CANCELLED', OrderPharmacyGone: 'PHARMACY GONE', OrderDepotGone: 'DEPOT GONE',
+  'Rule.pre_order_pharmacy_invalid': 'Choose a pharmacy', 'Rule.pre_order_depot_invalid': 'Choose a depot', 'Rule.pre_order_sku_retired': 'A product is retired' };
+globalThis.location = { href: '' };
+const said = [];
+globalThis.sessionStorage = { setItem: (k, v) => { said.push(v); }, getItem: () => null, removeItem() {} };
+U.toast = (text) => { said.push(text); };
+const calls = [];
+globalThis.fetch = (url, o) => { calls.push({ url: url.replace('/Commercial/PreOrders/api', ''), body: o.body ? JSON.parse(o.body) : null });
+  const status = url.endsWith('/preview') ? " + preview + @" : (url.endsWith('/cancel') ? " + cancel + @" : 200);
+  const data = url.endsWith('/copy') ? { id: 'o2' } : (url.endsWith('/orders/o1') ? " + order + @" : { items: [] });
+  return Promise.resolve({ ok: status === 200, status: status, text: () => Promise.resolve(JSON.stringify(status === 200 ? { data: data } : { data: null, errors: ['" + code + @"'] })) }); };
+const asked = [];
+globalThis.showConfirm = (title, cb, o) => { asked.push({ text: o.subtext, before: calls.map((c) => c.url), type: o.type }); if (" + (yes ? "true" : "false") + @") { cb(); } };
+U.askReason = () => Promise.resolve(" + reason + @");
+require('" + Path.Combine(ScriptDir(), "form.js").Replace("\\", "/") + @"');
+(async () => {
+  await globalThis.ready();
+  await new Promise((r) => setTimeout(r, 20));
+  calls.length = 0;
+  await el('po-lock-action').listeners.click();
+  await new Promise((r) => setTimeout(r, 20));
+  process.stdout.write(JSON.stringify({ calls: calls, asked: asked, href: location.href, alert: el('po-alert').textContent, said: said }));
+})();")!;
+            var root = JsonDocument.Parse(node).RootElement;
+            return (root.GetProperty("calls").EnumerateArray().Select(c => c.GetProperty("url").GetString()!).ToArray(), root);
+        }
+
+        // it can be opened → cancelled, then copied; the question carries the pharmacy, the depot and the lines, never a discount
+        var (urls, ok) = Run(200, yes: false);
+        Assert.Equal(["/preview", "/orders/o1/cancel", "/orders/o1/copy"], urls);
+        Assert.Equal("/Commercial/PreOrders/Edit/o2", ok.GetProperty("href").GetString());
+        var question = ok.GetProperty("calls")[0].GetProperty("body");
+        Assert.Equal(("ph", "de"), (question.GetProperty("pharmacyAccountId").GetString(), question.GetProperty("depotAccountId").GetString()));
+        var line = Assert.Single(question.GetProperty("lines").EnumerateArray());
+        Assert.Equal(("s1", 20, JsonValueKind.Null), (line.GetProperty("skuId").GetString(), line.GetProperty("quantity").GetInt32(), line.GetProperty("discountPct").ValueKind));
+
+        // it cannot → asked before anything is cancelled; "no" leaves the order as it is
+        var (refused, no) = Run(400, yes: false);
+        Assert.Equal(["/preview"], refused);
+        var ask = Assert.Single(no.GetProperty("asked").EnumerateArray());
+        Assert.EndsWith("ONLY?", ask.GetProperty("text").GetString());
+        Assert.Equal("danger", ask.GetProperty("type").GetString());
+        Assert.Equal(string.Empty, no.GetProperty("href").GetString());
+
+        // "yes" only cancels: no copy is tried, the cancelled order opens
+        var (only, yes) = Run(400, yes: true);
+        Assert.Equal(["/preview", "/orders/o1/cancel"], only);
+        Assert.Equal("why", yes.GetProperty("calls")[1].GetProperty("body").GetProperty("reason").GetString());
+        Assert.Equal("/Commercial/PreOrders/Details/o1", yes.GetProperty("href").GetString());
+        Assert.Contains("CANCELLED", Assert.Single(yes.GetProperty("said").EnumerateArray()).GetString());
+
+        // the cancellation itself is refused (409: the order changed meanwhile), on both ways: the error, no copy, no "cancelled", no move
+        foreach (var preview in new[] { 200, 400 })
+        {
+            var (tried, failed) = Run(preview, yes: true, cancel: 409);
+            Assert.Equal(["/preview", "/orders/o1/cancel"], tried);
+            Assert.Equal(("GENERIC", string.Empty), (failed.GetProperty("alert").GetString(), failed.GetProperty("href").GetString()));
+            Assert.Empty(failed.GetProperty("said").EnumerateArray());
+        }
+
+        // the question names what the order lost — never the form's "choose a pharmacy"; a product's own rule text already does
+        foreach (var (code, why) in new[] { ("pre_order_pharmacy_invalid", "PHARMACY GONE"), ("pre_order_depot_invalid", "DEPOT GONE"), ("pre_order_sku_retired", "A product is retired") })
+        {
+            Assert.Equal(why + " ONLY?", Assert.Single(Run(400, yes: false, code: code).Out.GetProperty("asked").EnumerateArray()).GetProperty("text").GetString());
+        }
+
+        // no answer (503), or another refusal: nothing is done and the error is shown
+        foreach (var (status, text) in new[] { (503, "DOWN"), (422, "GENERIC") })
+        {
+            var (none, down) = Run(status, yes: true);
+            Assert.Equal(["/preview"], none);
+            Assert.Empty(down.GetProperty("asked").EnumerateArray());
+            Assert.Equal((text, string.Empty), (down.GetProperty("alert").GetString(), down.GetProperty("href").GetString()));
+        }
+
+        Assert.Empty(Run(200, yes: true, reason: "null").Urls);                                         // no reason → nothing is asked or done
+    }
+
+    /// <summary>MOD-0168-FU02 (F-5) — a picker that got no answer says so; "nothing found" is only an answered empty list.</summary>
+    [Fact]
+    public void P5d_a_form_picker_without_an_answer_shows_the_error_and_not_nothing_found()
+    {
+        if (RunNode("process.stdout.write('ok')") is null) return;
+        var node = RunNode(Ui() + FormDom("{ 'data-screen': 'create', 'data-can-submit': 'true' }") + @"
+globalThis.L10n = { Err_unavailable: 'DOWN', NoMatch: 'NONE' };
+let answer = { data: { priceMode: 'quantity', items: [] } };
+globalThis.fetch = () => Promise.resolve({ ok: true, status: 200, text: () => Promise.resolve(JSON.stringify(answer)) });
+require('" + Path.Combine(ScriptDir(), "form.js").Replace("\\", "/") + @"');
+(async () => {
+  await globalThis.ready();
+  await new Promise((r) => setTimeout(r, 20));
+  const out = [];
+  for (const id of ['po-pharmacy', 'po-depot', 'po-sku-1']) {
+    for (const available of [false, true]) {
+      answer = { data: { available: available, items: [] } };
+      let said = '';
+      await searches[id].ajax.transport({ data: { term: 'hay' } }, () => { said = searches[id].language.noResults(); }, () => { said = searches[id].language.errorLoading(); });
+      out.push(id + ':' + available + ':' + said);
+    }
+  }
+  process.stdout.write(JSON.stringify(out));
+})();")!;
+        Assert.Equal(["po-pharmacy:false:DOWN", "po-pharmacy:true:NONE", "po-depot:false:DOWN", "po-depot:true:NONE", "po-sku-1:false:DOWN", "po-sku-1:true:NONE"],
+            JsonSerializer.Deserialize<string[]>(node)!);
+    }
+
+    /// <summary>The order form's page as far as its script needs one: the elements by id, one product select, select2's options kept in <c>searches</c>.</summary>
+    private static string FormDom(string rootAttributes) => @"
+const els = {};
+const el = (id) => els[id] || (els[id] = { id: id, attrs: id === 'po-root' ? " + rootAttributes + @" : {}, listeners: {}, innerHTML: '', textContent: '', value: '', disabled: false,
+  classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } }, getAttribute(n) { return this.attrs[n] || null; }, setAttribute(n, v) { this.attrs[n] = v; },
+  addEventListener(n, f) { this.listeners[n] = f; }, querySelectorAll: (q) => (id === 'po-lines' && q === 'select.po-sku' ? [el('po-sku-1')] : []), querySelector: () => null, closest: () => null, scrollIntoView() {} });
+globalThis.window = globalThis;
+globalThis.window.addEventListener = () => {};
+globalThis.document = { getElementById: el, addEventListener: (n, f) => { globalThis.ready = f; }, documentElement: { lang: 'en' } };
+globalThis.requestAnimationFrame = () => {};
+const searches = {};
+globalThis.jQuery = Object.assign((x) => ({ select2: (o) => { if (x && x.id && o && o.ajax) { searches[x.id] = o; } }, on() { return this; }, trigger() { return this; }, hasClass: () => false, append() { return this; }, text() { return this; } }), { fn: { select2: true } });
+";
+
     [Fact]
     public async Task P6_the_list_contract_becomes_the_crm_query_rows_pass_an_allow_list_and_the_refusals_ask_nothing()
     {
@@ -289,6 +488,20 @@ public sealed class PreOrdersWebTests
         var (gw2, c2) = Arrange([Read, PreOrdersController.Export], Rows(1, 6000));
         Assert.Equal(413, Status(await c2.ExportList("xlsx", null, null, null, null, null, null, null, null, null, null, null, null, null, null, CancellationToken.None)));
         Assert.Single(gw2.Calls);
+    }
+
+    [Theory]
+    [InlineData("en", "11/12/2026 14:05")]                                                          // 11 December, as on the screen
+    [InlineData("fr", "11/12/2026 14:05")]
+    [InlineData("tr", "11.12.2026 14:05")]
+    [InlineData("ru", "11.12.2026 14:05")]
+    public async Task P7_the_export_writes_the_date_day_first(string language, string date)
+    {
+        var (_, c) = Arrange([Read, PreOrdersController.Export],
+            "{\"data\":{\"items\":[{\"id\":\"" + Guid.NewGuid() + "\",\"code\":\"MG-ORD-000001\",\"status\":\"transmitted\",\"priceMode\":\"quantity\",\"lineCount\":2,\"createdAt\":\"2026-12-11T14:05:00Z\"}],\"total\":1}}",
+            acceptLanguage: language);
+        var file = Assert.IsType<FileContentResult>(await c.ExportList("csv", ["code", "createdAt"], null, null, null, null, null, null, null, null, null, null, null, null, null, CancellationToken.None));
+        Assert.Contains(date, Encoding.UTF8.GetString(file.FileContents));
     }
 
     [Fact]
@@ -385,7 +598,7 @@ public sealed class PreOrdersWebTests
 
         var reasons = Consts(pricing, "PricingReasonCodes");
         var refusals = Consts(preOrders, "PreOrderErrors");
-        Assert.Equal(12, reasons.Count);
+        Assert.Equal(13, reasons.Count);                                                             // MOD-0156-FU03: + destination.unknown
         Assert.True(refusals.Count >= 38, "the PreOrderErrors constants were not read");
         // W6-WEB-b: the MOD-0156 refusal codes joined the ONE shared source (screen D words them from it too)
         var pricingRefusals = Consts(pricing, "PricingErrors");
@@ -454,6 +667,55 @@ public sealed class PreOrdersWebTests
         Assert.Equal(tr["Rule.Outcome.hard"], JsonSerializer.Deserialize<string>(Run(tr, "tr", "R.outcome('hard')")));
         Assert.Equal(tr["Rule.pre_order_already_decided"], JsonSerializer.Deserialize<string>(Run(tr, "tr", "R.error('pre_order_already_decided')")));
         Assert.Equal(JsonValueKind.Null, JsonDocument.Parse(Run(tr, "tr", "R.error('pre_order_no_such')")).RootElement.ValueKind);
+    }
+
+    /// <summary>MOD-0156-FU03 (AC-36) — the finding about the unknown country (its code read from the CRM's source): never in a limit cell,
+    /// it hides no discount finding of its line, it is worded under "Neden onayımda?", and the two headings above it speak of more than a limit.</summary>
+    [Fact]
+    public void P12b_an_unknown_destination_country_is_no_limit_and_is_worded_under_a_heading_that_covers_it()
+    {
+        var source = File.ReadAllText(Path.Combine(Repo(), "services", "Diten.CrmService", "src", "Diten.CrmService.Application", "Features", "Commercial", "Pricing", "PricingReasonCodes.cs"));
+        var code = Regex.Match(source, @"public const string DestinationUnknown = ""([^""]+)"";").Groups[1].Value;
+        Assert.NotEmpty(code);
+
+        // the heading names the missing information too, in all eight files
+        var missing = new Dictionary<string, string>
+        {
+            [""] = "missing information", ["en"] = "missing information", ["tr"] = "eksik bilgi", ["fr"] = "informations manquantes", ["es"] = "le falta información",
+            ["zh"] = "缺少信息", ["ar"] = "تنقصه معلومات", ["ru"] = "не хватает данных"
+        };
+        foreach (var (language, words) in missing)
+        {
+            Assert.All(new[] { "Why_me_soft", "Need_soft" }, key => Assert.Contains(words, Page(language)[key]));
+        }
+
+        if (RunNode("process.stdout.write('ok')") is null) return;
+        var discount = "{ code: 'discount.soft-exceeded', severity: 'soft', params: { value: '12', limit: '10' } }";
+        var unknown = "{ code: '" + code + "', severity: 'soft', params: {} }";
+        var r = JsonDocument.Parse(RunNode(Ui() + @"
+const both = [" + unknown + ", " + discount + @"];
+process.stdout.write(JSON.stringify({
+  cells: [both, both.slice().reverse(), [both[0]]].map((f) => C.limitCells({ findings: f })),
+  why: C.whyOnMe({ approvalRequirement: { reasons: ['soft-exceeded'] }, lines: [{ lineNo: 1, outcome: 'soft', sku: { name: 'Tutukon' }, findings: both }, { lineNo: 2, outcome: 'ok', findings: [] }] })
+}));")!).RootElement;
+
+        foreach (var cells in r.GetProperty("cells").EnumerateArray().Take(2))
+        {
+            var cell = Assert.Single(cells.EnumerateObject());
+            Assert.Equal(("discount", "10"), (cell.Name, cell.Value.GetProperty("limit").GetString()));
+        }
+
+        Assert.Empty(r.GetProperty("cells")[2].EnumerateObject());
+        var why = Assert.Single(r.GetProperty("why").EnumerateArray());
+        Assert.Equal("Why_me_soft", why.GetProperty("key").GetString());
+        Assert.Equal([code, "discount.soft-exceeded"], Assert.Single(why.GetProperty("lines").EnumerateArray()).GetProperty("findings").EnumerateArray().Select(f => f.GetProperty("code").GetString()!));
+        foreach (var language in Languages)
+        {
+            var words = Rules(language);
+            var shown = JsonSerializer.Deserialize<string>(RunNode("globalThis.L10n = " + JsonSerializer.Serialize(words) + "; globalThis.document = { documentElement: { lang: '" + language
+                + "' }, getElementById: () => null }; const R = require('" + Common("commercial-rules.js", path: true) + "'); process.stdout.write(JSON.stringify(R.reasonText(" + unknown + ", 'soft')));")!);
+            Assert.Equal(words["Rule.Reason." + code], shown);
+        }
     }
 
     // ═══ 5 · quantity mode, send blockers, the page rules (Node) ═════════════════════════════════════════════════
@@ -568,8 +830,9 @@ process.stdout.write(JSON.stringify(out));")!;
         // every timeline event of the CRM has its words (PreOrderEventTypes)
         var types = File.ReadAllText(Path.Combine(Repo(), "services", "Diten.CrmService", "src", "Diten.CrmService.Domain", "Entities", "Commercial", "PreOrder.cs"));
         var events = Regex.Matches(Regex.Match(types, @"public static class PreOrderEventTypes\s*\{([\s\S]*?)\n\}").Groups[1].Value, @"= ""([a-z-]+)"";").Select(m => m.Groups[1].Value).ToList();
-        Assert.Equal(18, events.Count);
+        Assert.Equal(19, events.Count);
         Assert.All(events, e => Assert.Contains("Ev_" + e.Replace('-', '_'), PreOrdersIndex.ScriptKeys));
+        Assert.All(events, e => Assert.Contains($"'{e}': {{ icon: 'bx-", Script("preorders-core.js")));
         Assert.All(PreOrdersController.Statuses, s => Assert.Contains("St_" + s, PreOrdersIndex.ScriptKeys));
     }
 
@@ -690,6 +953,7 @@ process.stdout.write(JSON.stringify(out));")!;
                      ("POST", "/api/commercial/pre-orders/" + OrderId + "/submit"), ("GET", "/api/commercial/pre-orders/" + OrderId + "/document"),
                      ("GET", "/api/commercial/pre-orders/" + OrderId + "/pharmacy-history"), ("GET", "/api/commercial/pre-order-settings"), ("PUT", "/api/commercial/pre-order-settings"),
                      ("GET", "/api/commercial/pre-order-approval-links/tok"), ("GET", "/api/crm/accounts"), ("GET", "/api/product-master/stockable-items"),
+                     ("GET", "/api/commercial/pre-orders/pickers/pharmacies"), ("GET", "/api/commercial/pre-orders/pickers/depots"),
                      ("GET", "/api/legal-entities/lookup")
                  })
         {
@@ -931,6 +1195,31 @@ process.stdout.write(JSON.stringify({
         Assert.Equal("ALMIBA", r.GetProperty("products")[0].GetProperty("name").GetString());          // V-4
         Assert.Equal("URO", r.GetProperty("products")[1].GetProperty("name").GetString());
         Assert.Equal(20, r.GetProperty("products")[1].GetProperty("quantity").GetInt32());
+    }
+
+    /// <summary>MOD-0168-FU02 (question 26) — the list's name is empty when the rep may not know whose list it is: no empty slot, no separator
+    /// before the tier, in every language; a named list reads as before.</summary>
+    [Fact]
+    public void Fu02_a_price_list_without_a_name_leaves_no_gap_in_the_price_source()
+    {
+        Assert.Contains("isPriced() && list ? U.priceListHtml(list, tier) : ''", Script("form.js"));
+        if (RunNode("process.stdout.write('ok')") is null) return;
+        foreach (var culture in new[] { "", "en", "tr", "fr", "es", "zh", "ar", "ru" })
+        {
+            var words = Page(culture);
+            var node = RunNode(Ui() + "globalThis.L10n = " + JsonSerializer.Serialize(new Dictionary<string, string>
+            {
+                ["PriceSource"] = words["PriceSource"], ["Tier_depot"] = words["Tier_depot"], ["TotalVatRate"] = words["TotalVatRate"]
+            }) + "; globalThis.document = { documentElement: { lang: 'en' }, getElementById: () => null };" + @"
+const text = (h) => h.replace(/<[^>]+>/g, '');
+const of = (name) => [text(U.priceListHtml({ name: name, validFrom: '2026-10-01' }, 'depot')), text(U.priceSourceHtml({ name: name, validFrom: '2026-10-01' }, 'depot', 10))];
+process.stdout.write(JSON.stringify([...of(''), ...of('KONSET <1>')]));")!;
+            var said = JsonSerializer.Deserialize<string[]>(node)!;
+            var before = words["PriceSource"].Split("{0}")[0];
+            Assert.All(said[..2], s => Assert.StartsWith(before + words["Tier_depot"] + " · ", s));
+            Assert.All(said[2..], s => Assert.StartsWith(before + "KONSET &lt;1&gt; · " + words["Tier_depot"] + " · ", s));
+            Assert.All(said, s => Assert.DoesNotMatch("undefined|null|\\{|· +·", s));
+        }
     }
 
     [Fact]

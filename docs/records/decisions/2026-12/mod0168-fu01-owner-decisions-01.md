@@ -89,3 +89,20 @@ Beste, tur 3 UYGUN sonucundan sonra `status: ready-for-dev` + `runtime_code_allo
 ready-for-dev"). Geçiş, tur 3 düşük bulgularının (F-17…F-23) işlendiği sürümle birlikte yapılır. Bu sürüm için yalnız farkı
 ölçen kısa CT-APR-02 tur 4 ve aynı SHA'ya CT-APR-01 onay satırı gerekir; kod onay satırından sonra başlar. Bu karar push,
 PR, birleştirme ya da dağıtım izni değildir.
+
+## Kararlar — kod sırasında (2026-12-24, sahip; CT oturumunda)
+
+- **Hata metinleri.** 6 yeni hata kodunun metinleri 8 `CommercialRules` resx dosyasına eklendi ("Evet, ekle"). Dosyalar
+  paketin §5 kapsamında yoktu; `PreOrdersWebTests.P11` bu metinleri ister.
+- **Birleşme sırası (K-FC-16).** Bu iş, MOD-0155-FU08 ve MOD-0162-FU06'dan sonra birleşme sırasından muaftır ("evet muaf
+  tutalım"). Sıra paylaşılan denetim defteri için konmuştu; bu iş defterde yalnız bir ölçüm notunu değiştirir, `Debt`,
+  `Exceptions` ve `AuditTrailStandardTests.cs`'e dokunmaz.
+
+Bu kararlar push, PR, birleştirme ya da dağıtım izni değildir.
+
+## Not — numara değişti (2026-12-25)
+
+"Görevi yalnız başlatan iptal eder" kuralının paketi **MOD-0023-FU07** numarasını alır. MOD-0023-FU06 başka bir işte
+(onay motorunda gizli içerik) kullanılıyor; sahibi GMG-ERP 2026-12-25'te numaranın orada kalmasını istedi. Bu kayıtta ve
+MOD-0168-FU01 paketinde bu kural için geçen "MOD-0023-FU06", MOD-0023-FU07 diye okunur. Paket metni değişmedi: onayı
+SHA-256'ya bağlıdır. `verify_module_id.py --check-id MOD-0023-FU07 --parent MOD-0023` çıkış 0.

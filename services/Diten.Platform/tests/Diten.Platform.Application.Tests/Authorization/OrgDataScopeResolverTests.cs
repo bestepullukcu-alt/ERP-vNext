@@ -296,6 +296,55 @@ public sealed class OrgDataScopeResolverTests
         Assert.Empty(scopes);
     }
 
+    // MOD-0288: an assignment's status is derived from its dates AND IsCancelled; a cancelled one is Ended even when
+    // its dates still cover today (TenantOrganizationMapper.DeriveStatus).
+    [Fact]
+    public async Task Cancelled_assignment_produces_no_scope_even_when_its_dates_cover_today()
+    {
+        var unit = OrgUnit("ORG-ROOT");
+        var manager = Position("POS-MGR", unit.Id);
+        var position = Position("POS-USER", unit.Id, reportsTo: manager.Id);
+        var assignment = Assignment(
+            position.Id,
+            effectiveFrom: DateTimeOffset.UtcNow.AddDays(-10),
+            effectiveTo: DateTimeOffset.UtcNow.AddDays(10));
+        assignment.IsCancelled = true;
+        _orgUnits.Add(unit);
+        _positions.Add(manager);
+        _positions.Add(position);
+        _assignments.Add(assignment);
+
+        var scopes = await CreateResolver().ResolveAsync(TenantId, UserId, string.Empty, null, CancellationToken.None);
+
+        Assert.Empty(scopes);
+    }
+
+    [Fact]
+    public async Task Cancelled_assignment_adds_nothing_to_the_scopes_of_another_active_assignment()
+    {
+        var activeUnit = OrgUnit("ORG-ACTIVE");
+        var cancelledUnit = OrgUnit("ORG-CANCELLED");
+        var cancelledManager = Position("POS-CANCELLED-MGR", cancelledUnit.Id);
+        var activePosition = Position("POS-ACTIVE", activeUnit.Id);
+        var cancelledPosition = Position("POS-CANCELLED", cancelledUnit.Id, reportsTo: cancelledManager.Id);
+        var cancelled = ActiveAssignment(cancelledPosition.Id);
+        cancelled.IsCancelled = true;
+        _orgUnits.Add(activeUnit);
+        _orgUnits.Add(cancelledUnit);
+        _positions.Add(cancelledManager);
+        _positions.Add(activePosition);
+        _positions.Add(cancelledPosition);
+        _assignments.Add(ActiveAssignment(activePosition.Id));
+        _assignments.Add(cancelled);
+
+        var scopes = await CreateResolver().ResolveAsync(TenantId, UserId, string.Empty, null, CancellationToken.None);
+
+        Assert.Equal(new[] { activeUnit.Id }, ScopeIds(scopes, EntitlementDataScopeKind.OrgUnit));
+        Assert.Equal(new[] { activePosition.Id }, ScopeIds(scopes, EntitlementDataScopeKind.Position));
+        Assert.Empty(ScopeIds(scopes, EntitlementDataScopeKind.ManagerChain));
+        Assert.Equal(new[] { LegalEntityId }, ScopeIds(scopes, EntitlementDataScopeKind.LegalEntity));
+    }
+
     [Fact]
     public async Task Referenceable_legal_entity_emits_legalentity_scope()
     {

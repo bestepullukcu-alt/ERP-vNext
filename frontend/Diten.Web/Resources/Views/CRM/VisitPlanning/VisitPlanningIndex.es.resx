@@ -149,6 +149,7 @@
   <data name="NewPlanTitle" xml:space="preserve"><value>Nuevo plan</value></data>
   <data name="NewPlanPeriodHint" xml:space="preserve"><value>Se ha seleccionado el periodo activo. Solo se muestran periodos activos y futuros.</value></data>
   <data name="NewPlanNoPeriod" xml:space="preserve"><value>No se encontró ningún periodo activo</value></data>
+  <data name="NewPlanPeriodNotOpen" xml:space="preserve"><value>Este periodo está cerrado o ya ha finalizado. Elija otro periodo.</value></data>
   <data name="NewPlanWeek" xml:space="preserve"><value>Semana de apertura</value></data>
   <data name="NewPlanWeekHint" xml:space="preserve"><value>No se pueden seleccionar semanas ya pasadas.</value></data>
   <data name="NewPlanCreate" xml:space="preserve"><value>Crear plan</value></data>
@@ -862,4 +863,5 @@
   <data name="OtherDoctorsHeading" xml:space="preserve">
     <value>Otros médicos</value>
   </data>
+  <data name="AccountsReadFailed" xml:space="preserve"><value>No se pudieron leer las cuentas; inténtelo más tarde.</value></data>
 </root>

@@ -201,6 +201,46 @@ public sealed class ServiceClientRegistryReconcilerTests
         Assert.DoesNotContain(notices, notice => notice.Outcome == ServiceClientRegistryOutcome.IdentityDiffers);
     }
 
+    // MOD-0033-FU05 DL-1 AC-7 / AC-9: svc-platform with two tenants reconciles to one code-derived identity and two
+    // enabled grants, each creation recorded, and the credential hash in neither the rows nor the captured log.
+    [Fact]
+    public async Task Apply_WhenThePlatformClientIsDeclaredForTwoTenants_CreatesOneIdentityAndTwoGrantsEachAudited()
+    {
+        const string reference = "TRUSTED_MDM_REFERENCE_CONSUMER";
+        var otherTenant = Guid.Parse("7a1f0c52-6f0e-4a55-9c11-0d6b8c3e9a02");
+        var world = new World();
+        var declaration = new ServiceClientDeclaration("svc-platform", "Diten.Platform", reference, "declared-hash", "v1", [Tenant, otherTenant]);
+
+        await world.Reconciler.ApplyAsync([declaration], CancellationToken.None);
+
+        var identity = Assert.Single(world.Identities.Documents).Value;
+        Assert.Equal(ServiceClientIdentityIds.FromClientCode("svc-platform"), identity.Id);
+        Assert.Equal(("Diten.Platform", reference), (identity.ServiceName, identity.AllowedAudience));
+        Assert.Equal([Tenant, otherTenant], world.Grants.Documents.Select(grant => grant.TenantId));
+        Assert.All(world.Grants.Documents, grant => Assert.Equal((true, identity.Id, reference),
+            (grant.IsEnabled, grant.ServiceClientIdentityId, grant.Audience)));
+        Assert.Equal(
+            [
+                (ServiceClientRegistryReconciler.IdentityRegisteredEvent, Guid.Empty),
+                (ServiceClientRegistryReconciler.TenantGrantedEvent, Tenant),
+                (ServiceClientRegistryReconciler.TenantGrantedEvent, otherTenant)
+            ],
+            world.Audit.Events.Select(entry => (entry.Event, entry.TenantId)).ToArray());
+        Assert.All(world.Audit.Events, entry =>
+        {
+            Assert.Contains("svc-platform", entry.Metadata, StringComparison.Ordinal);
+            Assert.DoesNotContain("declared-hash", entry.Metadata, StringComparison.Ordinal);
+        });
+        Assert.NotEmpty(world.Log);
+        Assert.All(world.Log, line => Assert.DoesNotContain("declared-hash", line.Text, StringComparison.Ordinal));
+
+        // A second start with the same declaration writes nothing (create-if-absent, never modified).
+        var notices = await world.Reconciler.ApplyAsync([declaration], CancellationToken.None);
+        Assert.Equal(1, world.Identities.CreateAttempts);
+        Assert.Equal(2, world.Grants.CreateAttempts);
+        Assert.DoesNotContain(notices, notice => notice.Outcome == ServiceClientRegistryOutcome.IdentityDiffers);
+    }
+
     // ── Item 1: write-ahead audit ─────────────────────────────────────────────────────────────────────────────
 
     [Fact]

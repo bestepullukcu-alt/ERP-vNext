@@ -1,6 +1,6 @@
 namespace Diten.HcmService.Application.Common.Models;
 
-public sealed class Response<T>
+public sealed class Response<T> : IResponse
 {
     public T? Data { get; init; }
     public IReadOnlyList<string>? Errors { get; init; }

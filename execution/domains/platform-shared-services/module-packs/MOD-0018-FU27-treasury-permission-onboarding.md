@@ -6,7 +6,7 @@ service: Diten.AuthService
 shell: none
 golden_reference: none
 entity_base: EntityBase
-status: draft
+status: ready-for-dev
 owner: auth-owner (MOD-0018 sahibi inceler ve teyit eder) / yazar Treasury Intake CT
 branch: feature/pss/mod-0018-fu27-treasury-permission-onboarding (henüz açılmadı; FU numarası KARAR D80/1 ile verildi)
 started: 2026-10-28

@@ -102,39 +102,87 @@ document.addEventListener("DOMContentLoaded", function () {
         actionContainer.insertBefore(wrapper, actionContainer.firstChild);
         const badge = document.getElementById(trackerId);
 
+        /*
+         * Sections (steps). A form may name, in data-required-tracker-sections, the element that holds the count places of
+         * its sections; the form's own data-required-section="key" elements say which fields each one holds, and every
+         * counted field belongs to one. A form that names nothing draws and counts exactly as before.
+         */
+        const sectionsSelector = form.dataset?.requiredTrackerSections;
+        const sectionList = sectionsSelector ? document.querySelector(sectionsSelector) : null;
+        const countedSections = new Set();
+
+        const isFilled = (el) => {
+            if (el.tagName === "SELECT") {
+                const $el = $(el);
+                if ($el.hasClass('select2-hidden-accessible')) {
+                    const val = $el.val();
+                    return Array.isArray(val) ? val.length > 0 : (val !== null && String(val).trim() !== "");
+                }
+                return el.value.trim() !== "";
+            }
+            if (el.type === "radio" || el.type === "checkbox") return el.checked;
+            return el.value.trim() !== "";
+        };
+
+        const isRefused = (el) => {
+            const isInvalidNative = el.value.trim() !== "" && !el.checkValidity();
+            const hasValidationErrorClass = el.classList.contains('input-validation-error');
+            // A form with sections also counts the theme's invalid mark, which its script puts on a refused field.
+            const isMarked = Boolean(sectionsSelector) && el.classList.contains('is-invalid');
+            return isInvalidNative || hasValidationErrorClass || isMarked;
+        };
+
+        const updateSections = (required, tracked, errTemplate) => {
+            if (!sectionList) return;
+            const sectionOf = (el) => el.closest('[data-required-section]')?.getAttribute('data-required-section');
+            const keys = new Set(Array.from(form.querySelectorAll('[data-required-section]'),
+                (section) => section.getAttribute('data-required-section')));
+
+            keys.forEach((key) => {
+                const needed = required.filter((el) => sectionOf(el) === key);
+                const filled = needed.filter(isFilled).length;
+                const errors = tracked.filter((el) => sectionOf(el) === key && isRefused(el)).length;
+                const counted = needed.length > 0 || errors > 0;
+                const places = (kind) => sectionList.querySelectorAll(`[data-required-section-${kind}="${cssEscape(key)}"]`);
+                // The observers skip what carries data-required-tracker: without it, writing here would recount for ever.
+                const own = (element) => element.setAttribute("data-required-tracker", "");
+
+                places('badge').forEach((place) => {
+                    own(place);
+                    if (!counted) {
+                        place.textContent = "";
+                        return;
+                    }
+                    const chip = place.firstElementChild || place.appendChild(document.createElement("span"));
+                    const complete = errors === 0 && filled === needed.length;
+                    const tone = complete ? "success" : (errors === 0 && filled > 0 ? "warning" : "danger");
+                    chip.className = `badge bg-label-${tone}`;
+                    chip.textContent = errors > 0 ? errTemplate.replace("{0}", errors) : `${filled} / ${needed.length}`;
+                });
+
+                // A section with nothing to count keeps the marks the page drew, unless the counter set them before.
+                if (!counted && !countedSections.has(key)) return;
+                if (counted) countedSections.add(key); else countedSections.delete(key);
+
+                const show = (kind, on) => places(kind).forEach((mark) => {
+                    own(mark);
+                    mark.classList.toggle('d-none', !on);
+                });
+                show('done', needed.length > 0 && filled === needed.length && errors === 0);
+                show('error', errors > 0);
+            });
+        };
+
         const updateProgress = () => {
             if (!badge) return;
 
             // Re-scan visible fields each time to handle dynamic show/hide
             const { required: currentRequired, tracked: currentTracked } = collectFormInputs(form);
+            // A field a section reveals after load was not bound then; on a form with sections, typing in it must recount.
+            if (sectionsSelector) currentTracked.forEach(bindInput);
 
-            let filledCount = 0;
-            currentRequired.forEach(el => {
-                let isFilled = false;
-                if (el.tagName === "SELECT") {
-                    const $el = $(el);
-                    if ($el.hasClass('select2-hidden-accessible')) {
-                        const val = $el.val();
-                        isFilled = Array.isArray(val)
-                            ? val.length > 0
-                            : (val !== null && String(val).trim() !== "");
-                    } else {
-                        isFilled = el.value.trim() !== "";
-                    }
-                } else if (el.type === "radio" || el.type === "checkbox") {
-                    isFilled = el.checked;
-                } else {
-                    isFilled = el.value.trim() !== "";
-                }
-                if (isFilled) filledCount++;
-            });
-
-            let errorCount = 0;
-            currentTracked.forEach(el => {
-                const isInvalidNative = el.value.trim() !== "" && !el.checkValidity();
-                const hasValidationErrorClass = el.classList.contains('input-validation-error');
-                if (isInvalidNative || hasValidationErrorClass) errorCount++;
-            });
+            const filledCount = currentRequired.filter(isFilled).length;
+            const errorCount = currentTracked.filter(isRefused).length;
 
             const totalRequired = currentRequired.length;
             const requiredTextSpan = badge.querySelector('.required-text');
@@ -181,6 +229,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     badge.classList.remove('bg-label-warning', 'bg-label-success');
                 }
             }
+
+            updateSections(currentRequired, currentTracked, errTemplate);
         };
 
         const observer = new MutationObserver((mutations) => {

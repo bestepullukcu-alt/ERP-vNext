@@ -372,4 +372,15 @@
   <data name="UnpProductsLabel" xml:space="preserve"><value>Ürünler (isteğe bağlı)</value></data>
   <data name="EditProducts" xml:space="preserve"><value>Ürünleri düzenle</value></data>
   <data name="XpEditTitle" xml:space="preserve"><value>Ziyaretin ürünleri</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>Kısa ziyaret</value></data>
+  <data name="UnpLightVisit" xml:space="preserve"><value>Kısa ziyaret</value></data>
+  <data name="UnpLightHint" xml:space="preserve"><value>Sunum zorunlu değil; kısa rapor doldurulur.</value></data>
+  <data name="Err_planned_visit_depth_invalid" xml:space="preserve"><value>Ziyaret türü tanınmadı; sayfayı yenileyip yeniden deneyin.</value></data>
+  <data name="Err_planned_visit_depth_unplanned_only" xml:space="preserve"><value>Kısa ziyaret yalnız plan dışı ziyarette seçilebilir.</value></data>
+  <data name="UnpSearching" xml:space="preserve"><value>Aranıyor…</value></data>
+  <data name="UnpSearchFailed" xml:space="preserve"><value>Arama tamamlanamadı. Yeniden denemek için tekrar yazın.</value></data>
+  <data name="UnpPharmacyNoMatches" xml:space="preserve"><value>Eczane bulunamadı.</value></data>
+  <data name="E3BeginLight" xml:space="preserve"><value>Ziyareti başlat</value></data>
+  <data name="AlertText_today_start_light" xml:space="preserve"><value>Kuruma vardığınızda ziyarete başlayın; kanıt adımından sonra kısa ziyaret ekranı açılır.</value></data>
+  <data name="Action_visit" xml:space="preserve"><value>Ziyarete dön</value></data>
 </root>

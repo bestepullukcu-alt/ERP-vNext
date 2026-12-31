@@ -67,6 +67,9 @@ jobs:
           # starts its own mongod from DITEN_TEST_MONGOD (PlatformTestMongo), like the other Platform rows.
           - suite: platform-composition-guard
             project: services/Diten.Platform/tests/Diten.Platform.CompositionGuard.Tests/Diten.Platform.CompositionGuard.Tests.csproj
+          # MOD-0024-FU04: the MCP process over real Kestrel and a fake Platform; no mongod.
+          - suite: platform-mcp-server
+            project: services/Diten.Platform/tests/Diten.Platform.McpServer.Tests/Diten.Platform.McpServer.Tests.csproj
           - suite: auth-app
             project: services/Diten.AuthService/tests/Diten.AuthService.Application.Tests/Diten.AuthService.Application.Tests.csproj
           # WP-CI-SERVICE-TESTS-03 (with the MDM takeover): starts its OWN mongod (Support/OwnedMongo.cs, random port,

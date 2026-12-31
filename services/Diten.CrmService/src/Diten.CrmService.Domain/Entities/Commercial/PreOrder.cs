@@ -27,6 +27,17 @@ public sealed class PreOrder : EntityBase
 
     public PreOrderParty Pharmacy { get; set; } = new();
     public PreOrderParty? Depot { get; set; }
+
+    /// <summary>MOD-0168-FU02 — who sells to the pharmacy: the distributor the <see cref="Depot"/> belongs to (the depot itself
+    /// when it has no distributor above it), fixed at the submission. Null = no depot yet, or an order from before FU02.</summary>
+    public PreOrderDistributor? Distributor { get; set; }
+
+    /// <summary>MOD-0156-FU03 §4.3 — the country the goods go to, as the rules were chosen for it: the pharmacy's country at the
+    /// last submission, upper case; a later change of the pharmacy's account does not touch it. A returned draft keeps it until the next
+    /// submission, unless another pharmacy is chosen. Null = not submitted yet, another pharmacy chosen since, a pharmacy without a
+    /// recognized country, or an order from before FU03. <see cref="CountryCode"/> stays our company's country.</summary>
+    public string? DestinationCountryCode { get; set; }
+
     public PreOrderRep Rep { get; set; } = new();
     public Guid? VisitId { get; set; }
     public DateOnly? RequestedDeliveryDate { get; set; }
@@ -35,6 +46,11 @@ public sealed class PreOrder : EntityBase
     public PreOrderTotals? Totals { get; set; }
     public PreOrderFxSnapshot? Fx { get; set; }
     public PreOrderPriceSnapshot? Price { get; set; }
+
+    /// <summary>MOD-0168-FU02 §4.2 — whose list the last submission was priced from (<see cref="PreOrderPriceSources"/>). Null = our
+    /// company's (never written), or not submitted yet.</summary>
+    public string? PriceSource { get; set; }
+
     public PreOrderEvaluationSnapshot? Evaluation { get; set; }
     public PreOrderApprovalRequirement? ApprovalRequirement { get; set; }
     public PreOrderSignature? Signature { get; set; }
@@ -50,8 +66,35 @@ public sealed class PreOrder : EntityBase
     /// <summary>Append-only (DESIGN-GAP §3) — a change request does not remove a row.</summary>
     public List<PreOrderEvent> Events { get; set; } = new();
 
+    /// <summary>MOD-0168-FU01 (K-FC-10) — the retry key the order was created / copied with; null without an
+    /// <c>Idempotency-Key</c> header. Written with the order's one insert, never changed, never in a DTO.</summary>
+    public PreOrderIdempotency? Idempotency { get; set; }
+
     public string? CreatedBy { get; set; }
     public string? UpdatedBy { get; set; }
+}
+
+/// <summary>MOD-0168-FU01 §4.3 — one key per tenant + user + endpoint (the unique index
+/// <c>ux_commercial_pre_orders_tenant_idempotency</c>); the key lives as long as the order.</summary>
+public sealed class PreOrderIdempotency
+{
+    /// <summary>The header's value as it came (case kept).</summary>
+    public string Key { get; set; } = string.Empty;
+
+    /// <summary><see cref="PreOrderIdempotencyEndpoints"/>.</summary>
+    public string Endpoint { get; set; } = string.Empty;
+
+    /// <summary>The caller (= <c>Rep.UserId</c>).</summary>
+    public Guid UserId { get; set; }
+
+    /// <summary><c>v1:</c> + SHA-256 (hex) of the request.</summary>
+    public string Fingerprint { get; set; } = string.Empty;
+}
+
+public static class PreOrderIdempotencyEndpoints
+{
+    public const string Create = "create";
+    public const string Copy = "copy";
 }
 
 /// <summary>The selling legal entity (MDM) as it was when the draft was opened.</summary>
@@ -91,6 +134,22 @@ public sealed class PreOrderParty
     public string? Email { get; set; }
 
     public string? SegmentCode { get; set; }
+
+    /// <summary>MOD-0168-FU02 — the account's country as MOD-0149 carries it at the snapshot (not normalized); null when it has
+    /// none, or on an order from before FU02.</summary>
+    public string? CountryCode { get; set; }
+}
+
+/// <summary>MOD-0168-FU02 §4.1 — the selling distributor (MOD-0149 Account) as the order keeps it.</summary>
+public sealed class PreOrderDistributor
+{
+    public Guid AccountId { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public string? AccountCode { get; set; }
+    public string? Address { get; set; }
+
+    /// <summary>The account's country as MOD-0149 carries it (not normalized); null when it has none.</summary>
+    public string? CountryCode { get; set; }
 }
 
 public sealed class PreOrderRep
@@ -189,6 +248,24 @@ public sealed class PreOrderPriceSnapshot
     public string Kind { get; set; } = string.Empty;
     public DateOnly ValidFrom { get; set; }
     public string Tier { get; set; } = string.Empty;
+
+    // MOD-0168-FU02 §4.2 — only for a distributor's list; null on every other order, one from before FU02 included
+
+    /// <summary>Whose list it was.</summary>
+    public Guid? SellerAccountId { get; set; }
+    public string? SellerAccountName { get; set; }
+
+    /// <summary>The list's own last day; null = open.</summary>
+    public DateOnly? ValidTo { get; set; }
+
+    /// <summary>That day had passed at the submission.</summary>
+    public bool? Expired { get; set; }
+
+    /// <summary>True = the main distributor's list (neither the depot nor its distributor had one).</summary>
+    public bool? MainDistributorList { get; set; }
+
+    /// <summary>True = the owner is not of one of the rep's countries: no response names it, this record does (owner decision, question 26).</summary>
+    public bool? SellerHidden { get; set; }
 }
 
 public sealed class PreOrderEvaluationSnapshot
@@ -251,6 +328,10 @@ public sealed class PreOrderTransmission
     public DateTimeOffset? TransmittedAt { get; set; }
     public Guid? DepotDocumentRef { get; set; }
     public Guid? PharmacyCopyRef { get; set; }
+
+    /// <summary>MOD-0168-FU02 (K-DS-3) — what the file of <see cref="PharmacyCopyRef"/> may be used for
+    /// (<see cref="PreOrderPharmacyCopyFormats"/>); null = written before FU02, with the rep's name on it: never sent again.</summary>
+    public string? PharmacyCopyFormat { get; set; }
 
     /// <summary>WP-VW-W6 W6-BE-c1 — when the scheduler tries a failed transmission again (UTC ticks: one plain number, the
     /// CRM parallel-array trap); null = no automatic retry is due (sent, or the tenant's retry budget is spent — sales
@@ -349,6 +430,10 @@ public static class PreOrderApprovalChannels
     public const string WorkCenter = "work-center";
     public const string EmailLink = "email-link";
     public const string Auto = "auto";
+
+    /// <summary>MOD-0168-FU01 — the withdrawal's event payload only: a withdrawal is no decision, <see cref="PreOrderApproval"/>
+    /// does not record it.</summary>
+    public const string Rep = "rep";
 }
 
 public static class PreOrderApprovalReasons
@@ -363,6 +448,11 @@ public static class PreOrderDepotResponseStatuses
     public const string Partial = "partial";
 
     public static readonly IReadOnlyList<string> All = new[] { Delivered, Partial };
+}
+
+public static class PreOrderPharmacyCopyFormats
+{
+    public const string WithoutRepName = "without-rep-name";
 }
 
 public static class PreOrderTransmissionStatuses
@@ -386,6 +476,10 @@ public static class PreOrderEventTypes
     public const string Approved = "approved";
     public const string Rejected = "rejected";
     public const string ChangesRequested = "changes-requested";
+
+    /// <summary>MOD-0168-FU01 — the rep took the order back from approval (payload: <c>channel</c>, <c>submissionNo</c>).</summary>
+    public const string Withdrawn = "withdrawn";
+
     public const string TransmissionAttempted = "transmission-attempted";
     public const string Transmitted = "transmitted";
     public const string TransmissionFailed = "transmission-failed";

@@ -40,6 +40,12 @@ public static class PeopleSearchRateLimit
             options.OnRejected = async (rejected, ct) =>
             {
                 rejected.HttpContext.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+                if (rejected.Lease.TryGetMetadata(MetadataName.RetryAfter, out var wait))
+                {
+                    rejected.HttpContext.Response.Headers.RetryAfter =
+                        Math.Max(1, (long)Math.Ceiling(wait.TotalSeconds)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                }
+
                 var refusing = rejected.HttpContext.GetEndpoint()?.Metadata.GetMetadata<EnableRateLimitingAttribute>()?.PolicyName;
                 var (message, code) = refusing == PolicyName
                     ? ("Too many searches; wait a moment and try again.", DecisionMakerLookup.ReasonCodes.RateLimited)

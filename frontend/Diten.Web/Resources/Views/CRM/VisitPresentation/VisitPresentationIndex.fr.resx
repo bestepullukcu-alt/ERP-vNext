@@ -68,7 +68,7 @@
   <data name="CoVisitorsPlaceholder" xml:space="preserve"><value>Choisissez les co-visiteurs</value></data>
   <data name="CoVisitorsMax" xml:space="preserve"><value>{0} personnes au maximum.</value></data>
   <data name="NoPeople" xml:space="preserve"><value>Personne à choisir.</value></data>
-  <data name="DurationConsistency" xml:space="preserve"><value>Cohérence de durée activée : les temps des diapositives sont enregistrés ; une visite de moins de {0} est signalée.</value></data>
+  <data name="DurationConsistency" xml:space="preserve"><value>Cohérence de durée activée : les temps des diapositives sont enregistrés ; une visite qui dure moins de {0} est signalée.</value></data>
   <data name="FinishVisit" xml:space="preserve"><value>Terminer la visite</value></data>
   <data name="FinishConfirmTitle" xml:space="preserve"><value>Terminer la visite ?</value></data>
   <data name="FinishConfirmText" xml:space="preserve"><value>L'heure de fin est celle du serveur ; la présentation ne peut plus changer.</value></data>
@@ -85,7 +85,7 @@
   <data name="RolePromo" xml:space="preserve"><value>promotion</value></data>
   <data name="RoleReminder" xml:space="preserve"><value>rappel</value></data>
   <data name="MinutesClock" xml:space="preserve"><value>{0} min</value></data>
-  <data name="ShortVisitWarning" xml:space="preserve"><value>La visite a duré moins de {0} ; elle est signalée pour la cohérence de durée.</value></data>
+  <data name="ShortVisitWarning" xml:space="preserve"><value>Durée courte : la visite a duré moins de {0} ; elle est signalée pour la cohérence de durée.</value></data>
   <data name="NotesHeading" xml:space="preserve"><value>Notes</value></data>
   <data name="CoVisitorsLine" xml:space="preserve"><value>Visite conjointe : {0}</value></data>
   <data name="SignatureTitleApproval" xml:space="preserve"><value>Confirmation du médecin</value></data>
@@ -99,7 +99,7 @@
   <data name="Signed" xml:space="preserve"><value>La signature du médecin est enregistrée.</value></data>
   <data name="EnterReport" xml:space="preserve"><value>Saisir le rapport</value></data>
   <data name="Later" xml:space="preserve"><value>Je le ferai plus tard</value></data>
-  <data name="LaterHint" xml:space="preserve"><value>sous 48 h · retour au calendrier</value></data>
+  <data name="LaterHint" xml:space="preserve"><value>retour au calendrier</value></data>
   <data name="CaptureFailed" xml:space="preserve"><value>La présentation n'a pas pu être enregistrée ; nouvelle tentative prévue.</value></data>
   <data name="ImagePlaceholder" xml:space="preserve"><value>image de contenu approuvée</value></data>
   <data name="Err_visit_execution_finished" xml:space="preserve"><value>La visite est déjà terminée.</value></data>
@@ -143,4 +143,21 @@
   <data name="AddProductHint" xml:space="preserve"><value>Le produit ajouté se place en fin de liste et ne fait pas avancer le parcours de contenu. Il ne peut pas être retiré pendant la visite.</value></data>
   <data name="AddProductSave" xml:space="preserve"><value>Ajouter</value></data>
   <data name="ProductsAdded" xml:space="preserve"><value>Produit ajouté.</value></data>
+  <data name="LightVisitText" xml:space="preserve"><value>Visite courte — la présentation n'est pas obligatoire.</value></data>
+  <data name="OpenPresentation" xml:space="preserve"><value>Ouvrir la présentation</value></data>
+  <data name="VisitNotePlaceholderPharmacy" xml:space="preserve"><value>Note libre (invisible pour la pharmacie) · reprise dans le rapport</value></data>
+  <data name="SignatureTitleApprovalPharmacy" xml:space="preserve"><value>Confirmation de la pharmacie</value></data>
+  <data name="SignatureTitleSamplePharmacy" xml:space="preserve"><value>Remise d'échantillon · signature du responsable de la pharmacie</value></data>
+  <data name="SignatureTextApprovalPharmacy" xml:space="preserve"><value>Votre entreprise demande la confirmation de la visite par la pharmacie.</value></data>
+  <data name="SignatureTextSamplePharmacy" xml:space="preserve"><value>Un échantillon a été demandé : le responsable de la pharmacie signe à la remise.</value></data>
+  <data name="ConfirmVisitPharmacy" xml:space="preserve"><value>Je confirme la visite (responsable de la pharmacie)</value></data>
+  <data name="SignedPharmacy" xml:space="preserve"><value>La signature du responsable de la pharmacie est enregistrée.</value></data>
+  <data name="StartedLineNoAccount" xml:space="preserve"><value>Commencée à {0}</value></data>
+  <data name="DoctorScreenPharmacy" xml:space="preserve"><value>Écran de la pharmacie</value></data>
+  <data name="DoctorScreenHintPharmacy" xml:space="preserve"><value>Écran de la pharmacie · notes du délégué masquées</value></data>
+  <data name="BackToDoctorPharmacy" xml:space="preserve"><value>Revenir au mode pharmacie</value></data>
+  <data name="DoctorModePharmacy" xml:space="preserve"><value>Passer en mode pharmacie</value></data>
+  <data name="DoctorSeesPharmacy" xml:space="preserve"><value>La pharmacie voit · {0}</value></data>
+  <data name="ForThisDoctorPharmacy" xml:space="preserve"><value>Pour cette pharmacie</value></data>
+  <data name="LaterHintUntil" xml:space="preserve"><value>Au plus tard : {0} · retour au calendrier</value></data>
 </root>

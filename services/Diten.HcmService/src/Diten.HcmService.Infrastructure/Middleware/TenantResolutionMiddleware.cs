@@ -31,9 +31,8 @@ public sealed class TenantResolutionMiddleware
         // runs AFTER UseAuthentication, so the token's tenant was available and simply never consulted.
         // [Authorize] proves WHO you are, not WHICH TENANT you may act for.
         //
-        // ⚠ The JWT is read here to DETECT the contradiction, deliberately not to resolve the tenant. Resolution
-        // stays header-driven exactly as before, including the Clear() below when the header is absent: whether the
-        // JWT should also become a tenant SOURCE here is a separate trust decision (BL-324), not this refusal.
+        // The verified token is the ONLY source of the tenant. The header may repeat it; alone it names nothing, so a request
+        // without a tenant in its token has no tenant here and the handlers refuse it.
         if (jwtTenant.HasValue && headerTenant.HasValue && jwtTenant.Value != headerTenant.Value)
         {
             _logger.LogWarning(
@@ -49,9 +48,9 @@ public sealed class TenantResolutionMiddleware
             return;
         }
 
-        if (headerTenant.HasValue)
+        if (jwtTenant.HasValue)
         {
-            tenantContext.SetTenant(headerTenant.Value);
+            tenantContext.SetTenant(jwtTenant.Value);
         }
         else
         {
@@ -67,14 +66,23 @@ public sealed class TenantResolutionMiddleware
         return Guid.TryParse(claimValue, out var tenantId) ? tenantId : null;
     }
 
+    /// <summary>
+    /// The tenant the header names; nothing when there is no header. A header that is there and does not name exactly one tenant
+    /// is the empty id: no token names that one, so it contradicts the token like any other tenant.
+    /// </summary>
     private static Guid? ReadHeaderTenant(HttpContext context)
     {
-        if (!context.Request.Headers.TryGetValue(TenantHeaderName, out var headerValue))
+        if (!context.Request.Headers.TryGetValue(TenantHeaderName, out var header))
         {
             return null;
         }
 
-        return Guid.TryParse(headerValue.FirstOrDefault(), out var tenantId) ? tenantId : null;
+        var named = header
+            .SelectMany(line => (line ?? string.Empty).Split(','))
+            .Select(text => Guid.TryParse(text, out var tenantId) ? tenantId : Guid.Empty)
+            .Distinct()
+            .ToArray();
+        return named.Length == 1 ? named[0] : Guid.Empty;
     }
 
     private static async Task WriteProblemDetails(HttpContext context, int statusCode, string title, string detail)

@@ -47,6 +47,7 @@
   <data name="GeneralNote" xml:space="preserve"><value>التقييم العام</value></data>
   <data name="OptionsUnavailable" xml:space="preserve"><value>تعذّر تحميل الخيارات.</value></data>
   <data name="StockTitle" xml:space="preserve"><value>المخزون لكل منتج</value></data>
+  <data name="StockQuantity" xml:space="preserve"><value>الكمية (علبة)</value></data>
   <data name="NearExpiry" xml:space="preserve"><value>قريب الانتهاء</value></data>
   <data name="ReturnIssue" xml:space="preserve"><value>مشكلة إرجاع</value></data>
   <data name="RemoveRow" xml:space="preserve"><value>إزالة</value></data>
@@ -93,6 +94,7 @@
   <data name="AnswerYes" xml:space="preserve"><value>نعم</value></data>
   <data name="AnswerNo" xml:space="preserve"><value>لا</value></data>
   <data name="SumStock" xml:space="preserve"><value>المخزون: {0} / {1}</value></data>
+  <data name="SumStockQuantity" xml:space="preserve"><value>الكميات المدخلة: {0} / {1}</value></data>
   <data name="SumSales" xml:space="preserve"><value>اتجاه المبيعات: {0} / {1}</value></data>
   <data name="SumCompetitors" xml:space="preserve"><value>المنافسون: {0}</value></data>
   <data name="SumAeYes" xml:space="preserve"><value>أُبلغ عن حدث ضار</value></data>
@@ -114,6 +116,7 @@
   <data name="Amended" xml:space="preserve"><value>سُجِّل التصحيح.</value></data>
   <data name="WindowClosed" xml:space="preserve"><value>انقضت الستون دقيقة؛ أدخل سببًا لإرسال تصحيح.</value></data>
   <data name="ErrStockLevel" xml:space="preserve"><value>اختر مستوى المخزون.</value></data>
+  <data name="ErrStockQuantity" xml:space="preserve"><value>أدخل عددًا صحيحًا من 0 إلى 100000.</value></data>
   <data name="ErrTrend" xml:space="preserve"><value>اختر اتجاه المبيعات.</value></data>
   <data name="ErrCompetitors" xml:space="preserve"><value>اختر منافسًا أو «لا يوجد منافس».</value></data>
   <data name="ErrAe" xml:space="preserve"><value>أجب عن سؤال الحدث الضار.</value></data>
@@ -145,4 +148,9 @@
   <data name="Err_permission_denied" xml:space="preserve"><value>ليست لديك صلاحية لهذا الإجراء.</value></data>
   <data name="Err_unavailable" xml:space="preserve"><value>تعذّر الوصول إلى الخادم؛ إجاباتك محفوظة في هذه الشاشة.</value></data>
   <data name="Err_generic" xml:space="preserve"><value>تعذّر إكمال العملية.</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>زيارة قصيرة</value></data>
+  <data name="LightStockHint" xml:space="preserve"><value>اختياري: إذا أضفت منتجًا فاختر مستوى مخزونه أيضًا.</value></data>
+  <data name="Searching" xml:space="preserve"><value>جارٍ البحث…</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>تعذّر إكمال البحث. اكتب مرة أخرى لإعادة المحاولة.</value></data>
+  <data name="SearchNone" xml:space="preserve"><value>لا توجد نتائج.</value></data>
 </root>

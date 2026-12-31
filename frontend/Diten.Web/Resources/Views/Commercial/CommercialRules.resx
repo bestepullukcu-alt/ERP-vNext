@@ -85,6 +85,12 @@
   <data name="Rule.Reason.discount.not-allowed-quantity-mode" xml:space="preserve">
     <value>no price list is in force, a discount cannot be entered</value>
   </data>
+  <data name="Rule.destination.unknown" xml:space="preserve">
+    <value>Manager approval needed: the pharmacy's country is unknown, the country-specific rule could not be checked</value>
+  </data>
+  <data name="Rule.Reason.destination.unknown" xml:space="preserve">
+    <value>the pharmacy's country is unknown, the country-specific rule could not be checked</value>
+  </data>
   <data name="Rule.pre_order_request_invalid" xml:space="preserve">
     <value>The request is not valid.</value>
   </data>
@@ -187,6 +193,9 @@
   <data name="Rule.pre_order_settings_invalid" xml:space="preserve">
     <value>Check the settings: a value is outside its allowed range.</value>
   </data>
+  <data name="Rule.pre_order_price_source_not_enabled" xml:space="preserve">
+    <value>Pricing from the distributor's price list is not enabled on the server yet. Nothing was saved.</value>
+  </data>
   <data name="Rule.pre_order_prefix_locked" xml:space="preserve">
     <value>This company's prefix has already numbered an order; it cannot be changed or removed.</value>
   </data>
@@ -198,6 +207,24 @@
   </data>
   <data name="Rule.pre_order_store_unavailable" xml:space="preserve">
     <value>The file could not be stored. Try again in a moment.</value>
+  </data>
+  <data name="Rule.pre_order_picker_query_invalid" xml:space="preserve">
+    <value>The page or page size is not valid.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_invalid" xml:space="preserve">
+    <value>The request key is not valid.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_reused" xml:space="preserve">
+    <value>This request key was already used for a different request.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_in_progress" xml:space="preserve">
+    <value>The same request is still being processed. Try again in a moment.</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_forbidden" xml:space="preserve">
+    <value>You are not allowed to withdraw this pre-order from approval.</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_not_possible" xml:space="preserve">
+    <value>This pre-order cannot be withdrawn from approval right now.</value>
   </data>
   <data name="Rule.pricing_request_invalid" xml:space="preserve">
     <value>The request is not valid.</value>
@@ -218,13 +245,13 @@
     <value>The product is retired and cannot be used.</value>
   </data>
   <data name="Rule.price_list_overlap" xml:space="preserve">
-    <value>Another published list of this company and country starts on the same day.</value>
+    <value>Another published list of the same owner starts on the same day. If the list is still in review, return it to draft.</value>
   </data>
   <data name="Rule.price_list_not_editable" xml:space="preserve">
     <value>Only a draft list can be changed; a published one gets a new version.</value>
   </data>
   <data name="Rule.price_list_item_invalid" xml:space="preserve">
-    <value>Check the item: a product, at least one price (0 or more, 4 decimals at most) and VAT 0–100.</value>
+    <value>Check the item: a product, at least one price (0 or more, above 0 on a distributor or depot list, 4 decimals at most) and VAT 0–100.</value>
   </data>
   <data name="Rule.price_list_item_duplicate" xml:space="preserve">
     <value>This product is already on the list.</value>
@@ -237,6 +264,24 @@
   </data>
   <data name="Rule.price_list_sod" xml:space="preserve">
     <value>You prepared this list: a second person must decide on it.</value>
+  </data>
+  <data name="Rule.price_list_seller_invalid" xml:space="preserve">
+    <value>The owner of the list must be a distributor or depot account whose distributor can be found. If the list is still in review, return it to draft.</value>
+  </data>
+  <data name="Rule.price_list_seller_country_missing" xml:space="preserve">
+    <value>The account of the distributor or depot has no valid country. Enter the country on the account card, then create the list.</value>
+  </data>
+  <data name="Rule.price_list_seller_changed" xml:space="preserve">
+    <value>The distributor of this account has changed since the list was saved. Save the draft again. If the list is still in review, return it to draft.</value>
+  </data>
+  <data name="Rule.price_list_items_changed" xml:space="preserve">
+    <value>The items changed after the list was sent for approval. Check them and send the list again. If the list is still in review, return it to draft.</value>
+  </data>
+  <data name="Rule.pricing_account_data_unavailable" xml:space="preserve">
+    <value>The account data cannot be read right now. Nothing was changed; try again shortly.</value>
+  </data>
+  <data name="Rule.price_list_approval_pending" xml:space="preserve">
+    <value>Your approval was recorded but has not been applied to the list yet. No need to approve again; reopen the list shortly to see the result.</value>
   </data>
   <data name="Rule.price_list_import_invalid" xml:space="preserve">
     <value>The file could not be read. Use xlsx or csv up to 5 MB with the named columns.</value>
@@ -268,6 +313,24 @@
   <data name="Rule.pricing_segment_not_enabled" xml:space="preserve">
     <value>Pharmacy segments are not in use yet: leave the segment empty.</value>
   </data>
+  <data name="Rule.pricing_destination_invalid" xml:space="preserve">
+    <value>The destination country is not a published country code. Choose a country from the list.</value>
+  </data>
+  <data name="Rule.pricing_destination_not_enabled" xml:space="preserve">
+    <value>Rules for a destination country are not open yet: leave the destination country empty.</value>
+  </data>
+  <data name="Rule.pricing_distributor_invalid" xml:space="preserve">
+    <value>The distributor of a rule must be a distributor or wholesaler account that sells in its own name; a depot account cannot be chosen.</value>
+  </data>
+  <data name="Rule.pricing_distributor_not_enabled" xml:space="preserve">
+    <value>Rules for a distributor are not open yet: leave the distributor empty.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_invalid" xml:space="preserve">
+    <value>Choose who bears the cost of the discount: our company or the distributor.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_not_enabled" xml:space="preserve">
+    <value>The distributor cannot be chosen to bear the cost yet: choose our company.</value>
+  </data>
   <data name="Rule.fx_rate_duplicate" xml:space="preserve">
     <value>A rate of this company, pair and day already exists: correct that one.</value>
   </data>
@@ -278,6 +341,6 @@
     <value>Someone else changed this in the meantime. Reload and try again.</value>
   </data>
   <data name="Rule.pricing_reference_data_unavailable" xml:space="preserve">
-    <value>The currency list cannot be read right now. Nothing was saved; try again later.</value>
+    <value>The currency or country list cannot be read right now. Nothing was saved; try again later.</value>
   </data>
 </root>

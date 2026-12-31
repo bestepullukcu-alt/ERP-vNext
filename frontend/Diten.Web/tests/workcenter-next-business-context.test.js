@@ -186,3 +186,46 @@ describe("WC: the detail surface renders the business context", () => {
     expect(app().textContent).toContain("EmptyBusinessContext");
   });
 });
+
+/*
+ * The server ships `valueType` + a TEXT value ("true"/"false"), never `kind` or a real boolean
+ * (WorkItemBusinessFieldDto). The translator below answers Yes/No in Turkish so the assertion reads what the
+ * user reads.
+ */
+describe("WC: a yes/no business field is read as the server sends it", () => {
+  const words = { Yes: "Evet", No: "Hayır" };
+
+  const bootBooleanField = async (value) => {
+    const item = realItem({
+      workItemCapabilities: ["planning", "execution", "businessContext"],
+      businessContext: {
+        sections: [{
+          title: { kind: "display", text: "Uyum", locale: "und" },
+          fields: [{ label: { kind: "display", text: "Onaylı mı", locale: "und" }, valueType: "boolean", value }]
+        }]
+      }
+    });
+    await bootSurface({
+      rootAttrs: `data-wcn-page="detail" data-wcn-item-id="${item.id}"`,
+      items: [item],
+      wcn: { t: (key) => words[key] || key, tf: (key) => key, tn: (key) => key }
+    });
+    const fact = [...app().querySelectorAll(".wcn-business-section .wcn-fact")]
+      .find((row) => row.querySelector("span").textContent === "Onaylı mı");
+    return fact.querySelector("strong").textContent;
+  };
+
+  it.each([
+    ["true", "Evet"],
+    ["false", "Hayır"],
+    // The server accepts any casing bool.TryParse accepts and stores the text as sent.
+    ["True", "Evet"],
+    ["False", "Hayır"]
+  ])("[MOD-0024-WC1B:BL-378] shows %s as %s", async (value, expected) => {
+    expect(await bootBooleanField(value)).toBe(expected);
+  });
+
+  it("[MOD-0024-WC1B:BL-378] does not answer No for a field that carries no value", async () => {
+    expect(await bootBooleanField(null)).toBe("—");
+  });
+});

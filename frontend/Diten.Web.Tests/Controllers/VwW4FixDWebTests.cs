@@ -120,7 +120,7 @@ public sealed class VwW4FixDWebTests
         var page = File.ReadAllText(Path.Combine(WebRoot(), "wwwroot", "assets", "js", "CRM", "PharmacyReport", "pharmacy-report.js"));
         Assert.Contains("function ensureCompetitors()", page);
         Assert.Contains("'/lookups/competitors?productId='", page);
-        Assert.Contains("case 'gsku-add': b.pharmacy = C.addGsku(p, t.getAttribute('data-id')); state.gskuResults = []; ensureCompetitors(); break;", page);
+        Assert.Contains("case 'gsku-add': b.pharmacy = C.addGsku(p, t.getAttribute('data-id'), light()); dropGskuSearch(); ensureCompetitors(); break;", page);
         Assert.Contains("return ensureCompetitors();", page);                                    // after the seeding
     }
 

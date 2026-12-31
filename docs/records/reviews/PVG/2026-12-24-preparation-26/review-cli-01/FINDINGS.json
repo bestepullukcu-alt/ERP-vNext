@@ -1,0 +1,75 @@
+{
+  "review_date_utc": "2026-12-24",
+  "reviewer_session": "/root/pvg_support_audit_review_26",
+  "requested_profile": "inherited Codex; no override",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "verdict": "UYGUN",
+  "verdict_scope": "bounded documentary consistency of genuine local CLI and recorded normal checks; not approval gate PASS",
+  "corrective_findings": 0,
+  "findings": [
+    {
+      "id": "F-1", "severity": "INFO", "blocking_document_review": false,
+      "path": "normal-gates/MOD-0231-CHECK.json", "line": 18,
+      "related_path": "normal-gates/MOD-0232-CHECK.json", "related_line": 18,
+      "title": "Both actual normal checks return no approval",
+      "detail": "actual_exit is 1 for both unchanged normal check/deferred invocations. Their stdout reports approval absent because the pack changed after the rule start; an approval row is required. Capture-process exit 0 is not the normal-check verdict.",
+      "required_document_correction": null,
+      "disposition": "Retain both denial results. This documentary UYGUN cannot unblock implementation or supply the missing human HIGH approval."
+    },
+    {
+      "id": "F-2", "severity": "INFO", "blocking_document_review": false,
+      "path": "normal-gates/AUTH-SMOKE.json", "line": 15, "related_line": 18,
+      "title": "Identity read access does not grant HIGH approval",
+      "detail": "Recorded read-only user call succeeds as ElikPenco; it does not establish Beste approval, repository write/merge permission, code GO or normal gate PASS.",
+      "required_document_correction": null,
+      "disposition": "Retain identity/access and human approval as separate evidence."
+    }
+  ],
+  "checks": {
+    "three_root_frozen_hashes_match": true,
+    "manifest_evidence_files_verified": 10,
+    "archive_bytes": 15420133,
+    "archive_sha256": "fbf16c540c4c167fd0b55da15e52cd62ee47a36bdb54e3092583699eff301ef7",
+    "executable_bytes": 42445624,
+    "executable_sha256": "0f91a3524706cd8dd4842ba269d972952683e5380dbf73c86330195e7a6e8cab",
+    "zip_members": 2,
+    "zip_uncompressed_bytes": 42446713,
+    "archive_inventory_and_extracted_bytes_match": true,
+    "checksums_metadata_digest_archive_match": true,
+    "signature_receipts_consistent": true,
+    "signature_trust_revalidated_by_reviewer": false,
+    "version_stdout_reconstructed_bytes": 81,
+    "version_stdout_hash_match": true,
+    "auth_smoke_recorded_exit": 0,
+    "mod0231_actual_exit": 1,
+    "mod0232_actual_exit": 1,
+    "both_gate_stream_hashes_and_sizes_match": true,
+    "pending_normal_checks": 0,
+    "normal_gate_pass": false,
+    "human_high_approval_or_code_go_supplied": false,
+    "reviewer_binary_cli_network_api_gcm_or_credential_access": false,
+    "source_head_clean_unchanged": "6ff4349ca8d53f790b705c466da31b6621047316"
+  },
+  "evidence_sha256": {
+    "cli-tool/REPORT.md": "fb1a1b9375e3105a14b0a9d98b22e0d3e36b1ac70d00222eee3d397a1978e5ad",
+    "cli-tool/SOURCE-MANIFEST.json": "d93c58fad82035c654133c0aef723b964c7653544a0e99ebf1c283977ba90434",
+    "cli-tool/LOCAL-INVOKE.md": "638183783365bb86d70334c97b532aa865f53b275013f5f481d56fd9b17d1b83",
+    "normal-gates/AUTH-SMOKE.json": "d1b973062bc3b38f305ca8721b53b45fbfda9d956a32a2f1634c1e803aeb3750",
+    "normal-gates/SIGNATURE-ROOT.json": "f5a8c6afc4d3355f6fb2a2a4d1f64ed51b4f41cab08bd3b83c9e971c2b040a97",
+    "normal-gates/measure_real_normal_checks.py": "19d858fcb4f7c75ef14d1db3b24684766124716b1e2b3c163ac873099e819e7e",
+    "normal-gates/MOD-0231-CHECK.json": "64ebc1efd236e6c56bb66774bf6169f7975b97333c4efd2fac9ed75cec7988d6",
+    "normal-gates/MOD-0231-CHECK.stdout.txt": "e6000d8b94e5e9ba097637e7b681e87c4155161881aaced782a6f4c1792852c8",
+    "normal-gates/MOD-0231-CHECK.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normal-gates/MOD-0232-CHECK.json": "5324d20b7ca17955423ea7485d2e88f2edca879438ac980d42c79265121e147f",
+    "normal-gates/MOD-0232-CHECK.stdout.txt": "a122686245cd6b04ec6e4738d797b16844595aed6c0a6c53bf6c9f68e985339e",
+    "normal-gates/MOD-0232-CHECK.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "limitations": [
+    "Recorded signature/version/auth/normal-check observations were read, not rerun.",
+    "No fresh remote release, certificate trust/revocation, API permission-scope or process-internal trace validation.",
+    "CLI author's historical no-auth/no-gate boundary is scoped to that subtask; later Root evidence is separate.",
+    "No approval, queue, Git, source, install, login, PATH, PR or merge mutation."
+  ],
+  "writes": ["review-cli-01/REPORT.md", "review-cli-01/FINDINGS.json"]
+}

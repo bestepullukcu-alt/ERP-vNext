@@ -68,7 +68,7 @@
   <data name="CoVisitorsPlaceholder" xml:space="preserve"><value>Ortak ziyaretçileri seçin</value></data>
   <data name="CoVisitorsMax" xml:space="preserve"><value>En çok {0} kişi.</value></data>
   <data name="NoPeople" xml:space="preserve"><value>Seçilecek kişi yok.</value></data>
-  <data name="DurationConsistency" xml:space="preserve"><value>Süre tutarlılığı açık: slayt süreleri kaydediliyor; {0} süreden kısa ziyaret işaretlenir.</value></data>
+  <data name="DurationConsistency" xml:space="preserve"><value>Süre tutarlılığı açık: slayt süreleri kaydediliyor; süresi {0} altında kalan ziyaret işaretlenir.</value></data>
   <data name="FinishVisit" xml:space="preserve"><value>Ziyareti bitir</value></data>
   <data name="FinishConfirmTitle" xml:space="preserve"><value>Ziyaret bitirilsin mi?</value></data>
   <data name="FinishConfirmText" xml:space="preserve"><value>Bitiş saati sunucudan alınır; sunum bundan sonra değişemez.</value></data>
@@ -85,7 +85,7 @@
   <data name="RolePromo" xml:space="preserve"><value>tanıtım</value></data>
   <data name="RoleReminder" xml:space="preserve"><value>hatırlatma</value></data>
   <data name="MinutesClock" xml:space="preserve"><value>{0} dk</value></data>
-  <data name="ShortVisitWarning" xml:space="preserve"><value>Ziyaret süresi {0} altında kaldı; süre tutarlılığı için işaretlendi.</value></data>
+  <data name="ShortVisitWarning" xml:space="preserve"><value>Kısa süre: ziyaret {0} altında kaldı; süre tutarlılığı için işaretlendi.</value></data>
   <data name="NotesHeading" xml:space="preserve"><value>Notlar</value></data>
   <data name="CoVisitorsLine" xml:space="preserve"><value>Ortak ziyaret: {0}</value></data>
   <data name="SignatureTitleApproval" xml:space="preserve"><value>Doktor onayı</value></data>
@@ -99,7 +99,7 @@
   <data name="Signed" xml:space="preserve"><value>Doktor imzası alındı.</value></data>
   <data name="EnterReport" xml:space="preserve"><value>Rapor gir</value></data>
   <data name="Later" xml:space="preserve"><value>Sonra gireceğim</value></data>
-  <data name="LaterHint" xml:space="preserve"><value>48 sa içinde · takvime döner</value></data>
+  <data name="LaterHint" xml:space="preserve"><value>takvime döner</value></data>
   <data name="CaptureFailed" xml:space="preserve"><value>Sunum kaydedilemedi; yeniden denenecek.</value></data>
   <data name="ImagePlaceholder" xml:space="preserve"><value>onaylı içerik görseli</value></data>
   <data name="Err_visit_execution_finished" xml:space="preserve"><value>Ziyaret zaten bitti.</value></data>
@@ -143,4 +143,21 @@
   <data name="AddProductHint" xml:space="preserve"><value>Eklenen ürün listenin sonuna gelir ve içerik yolculuğunu ilerletmez. Ziyaret sürerken çıkarılamaz.</value></data>
   <data name="AddProductSave" xml:space="preserve"><value>Ekle</value></data>
   <data name="ProductsAdded" xml:space="preserve"><value>Ürün eklendi.</value></data>
+  <data name="LightVisitText" xml:space="preserve"><value>Kısa ziyaret — sunum zorunlu değil.</value></data>
+  <data name="OpenPresentation" xml:space="preserve"><value>Sunumu aç</value></data>
+  <data name="VisitNotePlaceholderPharmacy" xml:space="preserve"><value>Serbest not (eczane görmez) · rapora aktarılır</value></data>
+  <data name="SignatureTitleApprovalPharmacy" xml:space="preserve"><value>Eczane onayı</value></data>
+  <data name="SignatureTitleSamplePharmacy" xml:space="preserve"><value>Numune teslimi · eczane yetkilisinin imzası</value></data>
+  <data name="SignatureTextApprovalPharmacy" xml:space="preserve"><value>Şirketiniz ziyaret için eczane onayı istiyor.</value></data>
+  <data name="SignatureTextSamplePharmacy" xml:space="preserve"><value>Numune istendi: teslimde eczane yetkilisinin imzası gerekir.</value></data>
+  <data name="ConfirmVisitPharmacy" xml:space="preserve"><value>Görüşmeyi onaylıyorum (eczane yetkilisi)</value></data>
+  <data name="SignedPharmacy" xml:space="preserve"><value>Eczane yetkilisinin imzası alındı.</value></data>
+  <data name="StartedLineNoAccount" xml:space="preserve"><value>Başladı {0}</value></data>
+  <data name="DoctorScreenPharmacy" xml:space="preserve"><value>Eczane ekranı</value></data>
+  <data name="DoctorScreenHintPharmacy" xml:space="preserve"><value>Eczane ekranı · temsilci notları görünmez</value></data>
+  <data name="BackToDoctorPharmacy" xml:space="preserve"><value>Eczane moduna dön</value></data>
+  <data name="DoctorModePharmacy" xml:space="preserve"><value>Eczane moduna geç</value></data>
+  <data name="DoctorSeesPharmacy" xml:space="preserve"><value>Eczanenin gördüğü · {0}</value></data>
+  <data name="ForThisDoctorPharmacy" xml:space="preserve"><value>Bu eczane için</value></data>
+  <data name="LaterHintUntil" xml:space="preserve"><value>En geç: {0} · takvime döner</value></data>
 </root>

@@ -149,6 +149,7 @@
   <data name="NewPlanTitle" xml:space="preserve"><value>新计划</value></data>
   <data name="NewPlanPeriodHint" xml:space="preserve"><value>已选择活动周期。仅列出活动和未来的周期。</value></data>
   <data name="NewPlanNoPeriod" xml:space="preserve"><value>未找到活动周期</value></data>
+  <data name="NewPlanPeriodNotOpen" xml:space="preserve"><value>该周期已关闭或已结束。请选择其他周期。</value></data>
   <data name="NewPlanWeek" xml:space="preserve"><value>起始周</value></data>
   <data name="NewPlanWeekHint" xml:space="preserve"><value>无法选择已过去的周。</value></data>
   <data name="NewPlanCreate" xml:space="preserve"><value>创建计划</value></data>
@@ -862,4 +863,5 @@
   <data name="OtherDoctorsHeading" xml:space="preserve">
     <value>其他医生</value>
   </data>
+  <data name="AccountsReadFailed" xml:space="preserve"><value>无法读取客户；请稍后重试。</value></data>
 </root>

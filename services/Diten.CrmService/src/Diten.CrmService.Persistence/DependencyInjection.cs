@@ -611,6 +611,12 @@ public static class DependencyInjection
             // against a stored binary and silently returns nothing: the new-field class-map trap).
             map.GetMemberMap(c => c.ContentSetId).SetSerializer(stringGuid);
         });
+        // MOD-0162-FU06 — the embedded file pin: its ids take the string-Guid convention (the new-field class-map trap).
+        Map<KnowledgeContentFilePin>(map =>
+        {
+            map.GetMemberMap(p => p.DocumentId).SetSerializer(stringGuid);
+            map.GetMemberMap(p => p.VersionId).SetSerializer(stringGuid);
+        });
         // WP-CL-BE-6 — embedded claim references. ClaimId / CountryVersionId take the string-Guid convention (the
         // new-field class-map trap: a binary-stored id never matches a string filter). A pre-BE-6 document has no
         // ClaimRefs element and reads back with the empty-list default.
@@ -804,6 +810,7 @@ public static class DependencyInjection
             map.GetMemberMap(x => x.StepId).SetSerializer(stringGuid);
             map.GetMemberMap(x => x.ContentId).SetSerializer(stringGuid);
             map.GetMemberMap(x => x.PrerequisiteStepId).SetSerializer(new NullableSerializer<Guid>(stringGuid));
+            map.GetMemberMap(x => x.FileVersionId).SetSerializer(new NullableSerializer<Guid>(stringGuid));
         });
         Map<KnowledgePathRevisionClaim>(map =>
         {
@@ -1042,6 +1049,9 @@ public static class DependencyInjection
             map.GetMemberMap(v => v.PlannedDate).SetSerializer(dateOnlyString);
             // WP-VW-W2 — the reschedule back link (string Guid, the CRM class-map rule).
             map.GetMemberMap(v => v.RescheduledFromPlannedVisitId).SetSerializer(new NullableSerializer<Guid>(stringGuid));
+            // WP-VW-W4-FIX-g (F-1) — only a short visit carries the field, so a rollback touches the short visits alone
+            // (the maps are strict: an older version cannot read a document with a field it does not know).
+            map.GetMemberMap(v => v.VisitDepth).SetIgnoreIfNull(true);
         });
         if (!BsonClassMap.IsClassMapRegistered(typeof(PlannedVisitResourceRef)))
         {
@@ -1300,7 +1310,11 @@ public static class DependencyInjection
         var nullableStringGuidV2 = new NullableSerializer<Guid>(stringGuid);
         var nullableDateOnlyV2 = new NullableSerializer<DateOnly>(dateOnlyString);
         Map<VisitReportGeneral>(map => map.GetMemberMap(g => g.MetContactId).SetSerializer(nullableStringGuidV2));
-        Map<VisitReportProductSection>(map => map.GetMemberMap(p => p.ProductId).SetSerializer(stringGuid));
+        Map<VisitReportProductSection>(map =>
+        {
+            map.GetMemberMap(p => p.ProductId).SetSerializer(stringGuid);
+            map.GetMemberMap(p => p.Presented).SetIgnoreIfNull(true); // WP-VW-W4-FIX-g (F-1) — a full report never carries it
+        });
         Map<VisitReportPresentedStep>(map => map.GetMemberMap(s => s.StepId).SetSerializer(stringGuid));
         Map<VisitReportPotential>(_ => { });
         Map<VisitReportPotentialRow>(map =>
@@ -1470,7 +1484,17 @@ public static class DependencyInjection
             map.GetMemberMap(l => l.SourceImportId).SetSerializer(nullableStringGuid);
             map.GetMemberMap(l => l.ValidFrom).SetSerializer(dateOnlyString);
             map.GetMemberMap(l => l.ValidTo).SetSerializer(pricingDate);
+            // MOD-0156-FU04 — the owner members are written only when set: the maps are strict, so an older service version
+            // could not read a document that carries them (§4.5); the two Guids are strings like every other one.
+            map.GetMemberMap(l => l.SellerAccountId).SetSerializer(nullableStringGuid).SetIgnoreIfNull(true);
+            map.GetMemberMap(l => l.SellerAccountName).SetIgnoreIfNull(true);
+            map.GetMemberMap(l => l.SellerAccountCode).SetIgnoreIfNull(true);
+            map.GetMemberMap(l => l.DistributorAccountId).SetSerializer(nullableStringGuid).SetIgnoreIfNull(true);
+            map.GetMemberMap(l => l.EntryOrigin).SetIgnoreIfNull(true);
+            map.GetMemberMap(l => l.ContributorIds).SetIgnoreIfNull(true);
+            map.GetMemberMap(l => l.SubmittedItems).SetIgnoreIfNull(true);
         });
+        Map<Domain.Entities.Commercial.PriceListSubmittedItems>(_ => { });
         Map<Domain.Entities.Commercial.PriceListItem>(map =>
         {
             map.GetMemberMap(i => i.PriceListId).SetSerializer(stringGuid);
@@ -1496,6 +1520,13 @@ public static class DependencyInjection
             map.GetMemberMap(r => r.SkuId).SetSerializer(stringGuid);
             map.GetMemberMap(r => r.ValidFrom).SetSerializer(pricingDate);
             map.GetMemberMap(r => r.ValidTo).SetSerializer(pricingDate);
+            // MOD-0156-FU03 — written only when set: the maps are strict, so an older service version could not read a rule that
+            // carries them (§4.4); a rule without the new choices is stored as before.
+            map.GetMemberMap(r => r.DestinationCountryCode).SetIgnoreIfNull(true);
+            map.GetMemberMap(r => r.DistributorAccountId).SetSerializer(nullableStringGuid).SetIgnoreIfNull(true);
+            map.GetMemberMap(r => r.DistributorName).SetIgnoreIfNull(true);
+            map.GetMemberMap(r => r.DistributorCode).SetIgnoreIfNull(true);
+            map.GetMemberMap(r => r.CostBearer).SetIgnoreIfNull(true);
         });
         Map<Domain.Entities.Commercial.PricingPctLimit>(_ => { });
         Map<Domain.Entities.Commercial.PricingMfLimit>(_ => { });
@@ -1521,9 +1552,25 @@ public static class DependencyInjection
             map.GetMemberMap(o => o.VisitId).SetSerializer(nullableStringGuid);
             map.GetMemberMap(o => o.CopiedFromPreOrderId).SetSerializer(nullableStringGuid);
             map.GetMemberMap(o => o.RequestedDeliveryDate).SetSerializer(pricingDate);
+            map.GetMemberMap(o => o.Idempotency).SetIgnoreIfNull(true); // MOD-0168-FU01 — an order without a key is stored as before
+            map.GetMemberMap(o => o.Distributor).SetIgnoreIfNull(true); // MOD-0168-FU02 — an order without a depot is stored as before
+            map.GetMemberMap(o => o.DestinationCountryCode).SetIgnoreIfNull(true); // MOD-0156-FU03 — so is one without a known destination
+            map.GetMemberMap(o => o.PriceSource).SetIgnoreIfNull(true); // MOD-0168-FU02 — so is one priced from our own list
         });
+        Map<Domain.Entities.Commercial.PreOrderIdempotency>(map => map.GetMemberMap(i => i.UserId).SetSerializer(stringGuid)); // MOD-0168-FU01
         Map<Domain.Entities.Commercial.PreOrderSeller>(map => map.GetMemberMap(s => s.LegalEntityId).SetSerializer(stringGuid));
-        Map<Domain.Entities.Commercial.PreOrderParty>(map => map.GetMemberMap(p => p.AccountId).SetSerializer(stringGuid));
+        Map<Domain.Entities.Commercial.PreOrderParty>(map =>
+        {
+            map.GetMemberMap(p => p.AccountId).SetSerializer(stringGuid);
+            map.GetMemberMap(p => p.CountryCode).SetIgnoreIfNull(true); // MOD-0168-FU02
+        });
+        Map<Domain.Entities.Commercial.PreOrderDistributor>(map => // MOD-0168-FU02
+        {
+            map.GetMemberMap(d => d.AccountId).SetSerializer(stringGuid);
+            map.GetMemberMap(d => d.AccountCode).SetIgnoreIfNull(true);
+            map.GetMemberMap(d => d.Address).SetIgnoreIfNull(true);
+            map.GetMemberMap(d => d.CountryCode).SetIgnoreIfNull(true);
+        });
         Map<Domain.Entities.Commercial.PreOrderRep>(map =>
         {
             map.GetMemberMap(r => r.UserId).SetSerializer(stringGuid);
@@ -1540,6 +1587,12 @@ public static class DependencyInjection
         {
             map.GetMemberMap(p => p.PriceListId).SetSerializer(stringGuid);
             map.GetMemberMap(p => p.ValidFrom).SetSerializer(dateOnlyString);
+            map.GetMemberMap(p => p.SellerAccountId).SetSerializer(nullableStringGuid).SetIgnoreIfNull(true); // MOD-0168-FU02: these six
+            map.GetMemberMap(p => p.SellerAccountName).SetIgnoreIfNull(true);
+            map.GetMemberMap(p => p.ValidTo).SetSerializer(pricingDate).SetIgnoreIfNull(true);
+            map.GetMemberMap(p => p.Expired).SetIgnoreIfNull(true);
+            map.GetMemberMap(p => p.MainDistributorList).SetIgnoreIfNull(true);
+            map.GetMemberMap(p => p.SellerHidden).SetIgnoreIfNull(true);
         });
         Map<Domain.Entities.Commercial.PreOrderEvaluationSnapshot>(_ => { });
         Map<Domain.Entities.Commercial.PreOrderApprovalRequirement>(map =>
@@ -1561,13 +1614,14 @@ public static class DependencyInjection
         {
             map.GetMemberMap(t => t.DepotDocumentRef).SetSerializer(nullableStringGuid);
             map.GetMemberMap(t => t.PharmacyCopyRef).SetSerializer(nullableStringGuid);
+            map.GetMemberMap(t => t.PharmacyCopyFormat).SetIgnoreIfNull(true); // MOD-0168-FU02
         });
         Map<Domain.Entities.Commercial.PreOrderTransmissionAttempt>(_ => { });
         Map<Domain.Entities.Commercial.PreOrderCancellation>(map => map.GetMemberMap(c => c.ByUserId).SetSerializer(stringGuid));
         Map<Domain.Entities.Commercial.PreOrderDepotResponse>(map => map.GetMemberMap(d => d.ByUserId).SetSerializer(stringGuid));
         Map<Domain.Entities.Commercial.PreOrderPartialLine>(_ => { });
         Map<Domain.Entities.Commercial.PreOrderEvent>(_ => { });
-        Map<Domain.Entities.Commercial.PreOrderSettings>(_ => { });
+        Map<Domain.Entities.Commercial.PreOrderSettings>(map => map.GetMemberMap(s => s.PriceSource).SetIgnoreIfNull(true)); // MOD-0168-FU02
         Map<Domain.Entities.Commercial.PreOrderSettingsChange>(_ => { });
         Map<Domain.Entities.Commercial.PreOrderSettingsFieldChange>(_ => { });
         Map<Domain.Entities.Commercial.PreOrderCountryTier>(_ => { });
@@ -2440,7 +2494,8 @@ public static class DependencyInjection
                 new CreateIndexOptions { Name = "ix_commercial_pricing_change_log_tenant_entity" }));
 
             // WP-VW-W6 W6-BE-a — MOD-0168 pre-orders (§17): one code per tenant; the list / scope / pharmacy reads; one settings
-            // document per tenant; one link per token hash; one ORD counter per (tenant, prefix). No partial filters.
+            // document per tenant; one link per token hash; one ORD counter per (tenant, prefix). No partial filters,
+            // except the retry key's (MOD-0168-FU01, K-PO-4): an order made without a key must stay out of that unique index.
             var preOrders = database.GetCollection<Domain.Entities.Commercial.PreOrder>(Repositories.Commercial.PreOrderRepository.CollectionName);
             preOrders.Indexes.CreateOne(new CreateIndexModel<Domain.Entities.Commercial.PreOrder>(
                 Builders<Domain.Entities.Commercial.PreOrder>.IndexKeys.Ascending(o => o.TenantId).Ascending(o => o.Code),
@@ -2454,6 +2509,15 @@ public static class DependencyInjection
             preOrders.Indexes.CreateOne(new CreateIndexModel<Domain.Entities.Commercial.PreOrder>(
                 Builders<Domain.Entities.Commercial.PreOrder>.IndexKeys.Ascending(o => o.TenantId).Ascending(o => o.Pharmacy.AccountId).Descending(o => o.CreatedAt),
                 new CreateIndexOptions { Name = "ix_commercial_pre_orders_tenant_pharmacy_created" }));
+            preOrders.Indexes.CreateOne(new CreateIndexModel<Domain.Entities.Commercial.PreOrder>(
+                Builders<Domain.Entities.Commercial.PreOrder>.IndexKeys.Ascending(o => o.TenantId).Ascending(o => o.Idempotency!.UserId)
+                    .Ascending(o => o.Idempotency!.Endpoint).Ascending(o => o.Idempotency!.Key),
+                new CreateIndexOptions<Domain.Entities.Commercial.PreOrder>
+                {
+                    Name = Repositories.Commercial.PreOrderRepository.IdempotencyIndexName,
+                    Unique = true,
+                    PartialFilterExpression = Builders<Domain.Entities.Commercial.PreOrder>.Filter.Type(o => o.Idempotency!.Key, BsonType.String)
+                }));
             // WP-VW-W6 W6-BE-c1 — the transmission retry scheduler's due query (cross-tenant like the W5 claim). No partial filter.
             preOrders.Indexes.CreateOne(new CreateIndexModel<Domain.Entities.Commercial.PreOrder>(
                 Builders<Domain.Entities.Commercial.PreOrder>.IndexKeys.Ascending(o => o.Status).Ascending(o => o.Transmission!.NextAttemptAtTicks),
@@ -2507,6 +2571,49 @@ public static class DependencyInjection
         catch (MongoException)
         {
             // Index creation is best-effort at startup; a running Mongo is not required for DI wiring/build.
+        }
+
+        EnsurePriceListOwnerIndexes(database);
+    }
+
+    /// <summary>MOD-0156-FU04 §4.6 - an account's lists are read by their owner; one distributor publishes one list per owner and
+    /// first day (two approvals at the same moment: only the unique index stops the second). Our company's lists are outside it.
+    /// Each index stands alone: neither the block above nor the other one keeps it from being created, and a failure is reported.</summary>
+    private static void EnsurePriceListOwnerIndexes(IMongoDatabase database)
+    {
+        var priceLists = database.GetCollection<Domain.Entities.Commercial.PriceList>(Repositories.Commercial.PriceListRepository.CollectionName);
+        var keys = Builders<Domain.Entities.Commercial.PriceList>.IndexKeys;
+        var filter = Builders<Domain.Entities.Commercial.PriceList>.Filter;
+        Ensure(new CreateIndexModel<Domain.Entities.Commercial.PriceList>(
+            keys.Ascending(l => l.TenantId).Ascending(l => l.LegalEntityId)
+                .Ascending(l => l.SellerAccountId).Ascending(l => l.Status).Ascending(l => l.ValidFrom),
+            new CreateIndexOptions { Name = "ix_commercial_price_lists_tenant_le_seller_status_from" }));
+        Ensure(new CreateIndexModel<Domain.Entities.Commercial.PriceList>(
+            keys.Ascending(l => l.TenantId).Ascending(l => l.LegalEntityId)
+                .Ascending(l => l.SellerAccountId).Ascending(l => l.DistributorAccountId).Ascending(l => l.ValidFrom),
+            new CreateIndexOptions<Domain.Entities.Commercial.PriceList>
+            {
+                Name = "ux_commercial_price_lists_tenant_le_seller_distributor_from_published",
+                Unique = true,
+                PartialFilterExpression = filter.Type(l => l.SellerAccountId, BsonType.String)
+                                          & filter.Eq(l => l.Status, Domain.Entities.Commercial.PriceListStatuses.Published)
+                                          & filter.Eq(l => l.IsDeleted, false)
+            }));
+
+        void Ensure(CreateIndexModel<Domain.Entities.Commercial.PriceList> index)
+        {
+            try
+            {
+                priceLists.Indexes.CreateOne(index);
+            }
+            catch (MongoException ex)
+            {
+                // The code only: the server's message carries the duplicate key (tenant and account ids). Standard error, because
+                // this runs before the host is built and the CRM host registers no logging provider.
+                var reason = ex is MongoCommandException command ? $"{command.Code} {command.CodeName}" : ex.GetType().Name;
+                Console.Error.WriteLine($"[ERROR] crm.index.create_failed Index={index.Options.Name} Reason={reason}. Do not enter distributor "
+                    + "price lists until it exists: scripts/golive/mod0156-fu04-distributor-recompute.js, FU04_MODE=CHECK.");
+            }
         }
     }
 

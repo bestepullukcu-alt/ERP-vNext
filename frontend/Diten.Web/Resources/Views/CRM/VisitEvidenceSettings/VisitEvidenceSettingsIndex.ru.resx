@@ -60,7 +60,7 @@
   <data name="XNewTitle" xml:space="preserve"><value>Новое временное исключение</value></data>
   <data name="XRep" xml:space="preserve"><value>Представитель</value></data>
   <data name="XRules" xml:space="preserve"><value>Смягчаемые правила</value></data>
-  <data name="XRulesHint" xml:space="preserve"><value>Пороги (расстояние, точность, короткий визит) исключением не меняются.</value></data>
+  <data name="XRulesHint" xml:space="preserve"><value>Пороги (расстояние, точность, короткая длительность) исключением не меняются.</value></data>
   <data name="XFrom" xml:space="preserve"><value>Начало</value></data>
   <data name="XTo" xml:space="preserve"><value>Конец</value></data>
   <data name="XReason" xml:space="preserve"><value>Обоснование</value></data>
@@ -75,7 +75,7 @@
   <data name="F_photoMode" xml:space="preserve"><value>Фото</value></data>
   <data name="F_doctorConfirmation" xml:space="preserve"><value>Подтверждение врача (подпись)</value></data>
   <data name="F_durationConsistency" xml:space="preserve"><value>Согласованность длительности</value></data>
-  <data name="F_shortVisitSeconds" xml:space="preserve"><value>Порог короткого визита</value></data>
+  <data name="F_shortVisitSeconds" xml:space="preserve"><value>Порог короткой длительности</value></data>
   <data name="D_locationMode_required" xml:space="preserve"><value>Обязательно: представитель не может начать визит, если он не рядом с учреждением.</value></data>
   <data name="D_locationMode_info" xml:space="preserve"><value>Для сведения: местоположение записывается; визит можно начать всегда.</value></data>
   <data name="D_accountWithoutLocation" xml:space="preserve"><value>Если в карточке учреждения нет координат</value></data>
@@ -89,7 +89,7 @@
   <data name="Opt_accountWithoutLocation_block" xml:space="preserve"><value>Запретить</value></data>
   <data name="R_radiusMeters" xml:space="preserve"><value>50–5000 м · по умолчанию 300</value></data>
   <data name="R_maxAccuracyMeters" xml:space="preserve"><value>10–1000 м · по умолчанию 150</value></data>
-  <data name="R_shortVisitSeconds" xml:space="preserve"><value>30–1800 с · более короткий визит отмечается.</value></data>
+  <data name="R_shortVisitSeconds" xml:space="preserve"><value>30–1800 с · отмечается визит, который длился меньше.</value></data>
   <data name="G_location" xml:space="preserve"><value>Местоположение</value></data>
   <data name="G_photo" xml:space="preserve"><value>Фото</value></data>
   <data name="G_approval" xml:space="preserve"><value>Подтверждение и длительность</value></data>
@@ -112,7 +112,7 @@
   <data name="PvAccuracy" xml:space="preserve"><value>Местоположение с точностью хуже {0} м считается недействительным.</value></data>
   <data name="PvNoLocationFlag" xml:space="preserve"><value>В учреждении без координат визит начинается и отмечается.</value></data>
   <data name="PvNoLocationBlock" xml:space="preserve"><value>В учреждении без координат визит начать нельзя.</value></data>
-  <data name="PvShort" xml:space="preserve"><value>Визиты короче {0} с отмечаются.</value></data>
+  <data name="PvShort" xml:space="preserve"><value>Отмечаются визиты, которые длились меньше {0} с.</value></data>
   <data name="Reps" xml:space="preserve"><value>Представителей: {0}</value></data>
   <data name="AllFields" xml:space="preserve"><value>Все поля заполнены</value></data>
   <data name="DefaultPolicy" xml:space="preserve"><value>Значения по умолчанию · ещё не сохранены</value></data>
@@ -294,4 +294,5 @@
   <data name="HistArchived" xml:space="preserve"><value>Область удалена</value></data>
   <data name="HistScopeCreated" xml:space="preserve"><value>Область создана</value></data>
   <data name="HistInherited" xml:space="preserve"><value>Наследуется</value></data>
+  <data name="LookSearching" xml:space="preserve"><value>Идёт поиск…</value></data>
 </root>

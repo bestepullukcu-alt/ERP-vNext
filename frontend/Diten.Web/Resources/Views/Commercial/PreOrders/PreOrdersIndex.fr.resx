@@ -235,6 +235,9 @@
   <data name="Ev_changes_requested" xml:space="preserve">
     <value>Modifications demandées</value>
   </data>
+  <data name="Ev_withdrawn" xml:space="preserve">
+    <value>Retirée de l'approbation par le délégué</value>
+  </data>
   <data name="Ev_transmission_attempted" xml:space="preserve">
     <value>Transmission au dépositaire</value>
   </data>
@@ -485,7 +488,7 @@
     <value>Le paramètre du locataire envoie chaque commande au responsable.</value>
   </data>
   <data name="Need_soft" xml:space="preserve">
-    <value>Une ligne dépasse une limite souple.</value>
+    <value>Une ligne dépasse une limite souple ou comporte des informations manquantes.</value>
   </data>
   <data name="Approver_line" xml:space="preserve">
     <value>Approbateur : {0}</value>
@@ -528,6 +531,9 @@
   </data>
   <data name="SignedNote" xml:space="preserve">
     <value>Fait partie du document de commande.</value>
+  </data>
+  <data name="SignAgainDistributor" xml:space="preserve">
+    <value>La société qui vend par ce dépositaire a changé ; la signature a donc été supprimée. Faites signer à nouveau le pharmacien, puis envoyez.</value>
   </data>
   <data name="Resign" xml:space="preserve">
     <value>Faire signer à nouveau</value>
@@ -591,6 +597,15 @@
   </data>
   <data name="CancelConfirm" xml:space="preserve">
     <value>Annuler la commande</value>
+  </data>
+  <data name="CancelOnlyConfirm" xml:space="preserve">
+    <value>Impossible d'ouvrir une nouvelle commande. Annuler seulement cette commande ?</value>
+  </data>
+  <data name="OrderPharmacyGone" xml:space="preserve">
+    <value>La pharmacie de la commande n'est plus utilisable.</value>
+  </data>
+  <data name="OrderDepotGone" xml:space="preserve">
+    <value>Le dépositaire de la commande n'est plus utilisable.</value>
   </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>La pré-commande est annulée.</value>
@@ -692,7 +707,7 @@
     <value>Le paramètre du locataire : chaque pré-commande va au responsable.</value>
   </data>
   <data name="Why_me_soft" xml:space="preserve">
-    <value>Une ligne dépasse une limite souple :</value>
+    <value>Une ligne dépasse une limite souple ou comporte des informations manquantes :</value>
   </data>
   <data name="YouAreReportsTo" xml:space="preserve">
     <value>Vous occupez le poste de rattachement de {0} ({1}).</value>

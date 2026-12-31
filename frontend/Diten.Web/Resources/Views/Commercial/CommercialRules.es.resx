@@ -85,6 +85,12 @@
   <data name="Rule.Reason.discount.not-allowed-quantity-mode" xml:space="preserve">
     <value>no hay lista de precios vigente, no se puede introducir descuento</value>
   </data>
+  <data name="Rule.destination.unknown" xml:space="preserve">
+    <value>Requiere aprobación del responsable: se desconoce el país de la farmacia, no se pudo comprobar la regla específica del país</value>
+  </data>
+  <data name="Rule.Reason.destination.unknown" xml:space="preserve">
+    <value>se desconoce el país de la farmacia, no se pudo comprobar la regla específica del país</value>
+  </data>
   <data name="Rule.pre_order_request_invalid" xml:space="preserve">
     <value>La solicitud no es válida.</value>
   </data>
@@ -187,6 +193,9 @@
   <data name="Rule.pre_order_settings_invalid" xml:space="preserve">
     <value>Revise la configuración: un valor está fuera del rango permitido.</value>
   </data>
+  <data name="Rule.pre_order_price_source_not_enabled" xml:space="preserve">
+    <value>Los precios según la lista del distribuidor aún no están habilitados en el servidor. No se ha guardado nada.</value>
+  </data>
   <data name="Rule.pre_order_prefix_locked" xml:space="preserve">
     <value>El prefijo de esta empresa ya numeró un pedido; no se puede cambiar ni eliminar.</value>
   </data>
@@ -198,6 +207,24 @@
   </data>
   <data name="Rule.pre_order_store_unavailable" xml:space="preserve">
     <value>No se pudo guardar el archivo. Inténtelo de nuevo en un momento.</value>
+  </data>
+  <data name="Rule.pre_order_picker_query_invalid" xml:space="preserve">
+    <value>La página o el tamaño de página no es válido.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_invalid" xml:space="preserve">
+    <value>La clave de la solicitud no es válida.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_reused" xml:space="preserve">
+    <value>Esta clave ya se usó para otra solicitud.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_in_progress" xml:space="preserve">
+    <value>La misma solicitud aún se está procesando. Inténtelo de nuevo en un momento.</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_forbidden" xml:space="preserve">
+    <value>No tiene permiso para retirar este prepedido de la aprobación.</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_not_possible" xml:space="preserve">
+    <value>Este prepedido no se puede retirar de la aprobación en este momento.</value>
   </data>
   <data name="Rule.pricing_request_invalid" xml:space="preserve">
     <value>La solicitud no es válida.</value>
@@ -218,13 +245,13 @@
     <value>El producto está retirado y no se puede usar.</value>
   </data>
   <data name="Rule.price_list_overlap" xml:space="preserve">
-    <value>Otra lista publicada de esta empresa y país empieza el mismo día.</value>
+    <value>Otra lista publicada del mismo titular empieza el mismo día. Si la lista sigue en aprobación, devuélvala a borrador.</value>
   </data>
   <data name="Rule.price_list_not_editable" xml:space="preserve">
     <value>Solo se puede cambiar una lista borrador; una publicada recibe una versión nueva.</value>
   </data>
   <data name="Rule.price_list_item_invalid" xml:space="preserve">
-    <value>Revise el artículo: un producto, al menos un precio (0 o más, 4 decimales como máximo) e IVA 0–100.</value>
+    <value>Revise el artículo: un producto, al menos un precio (0 o más, mayor que 0 en una lista de distribuidor o depósito, 4 decimales como máximo) e IVA 0–100.</value>
   </data>
   <data name="Rule.price_list_item_duplicate" xml:space="preserve">
     <value>Este producto ya está en la lista.</value>
@@ -237,6 +264,24 @@
   </data>
   <data name="Rule.price_list_sod" xml:space="preserve">
     <value>Usted preparó esta lista: debe decidir otra persona.</value>
+  </data>
+  <data name="Rule.price_list_seller_invalid" xml:space="preserve">
+    <value>El titular de la lista debe ser una cuenta de distribuidor o depósito cuyo distribuidor se pueda encontrar. Si la lista sigue en aprobación, devuélvala a borrador.</value>
+  </data>
+  <data name="Rule.price_list_seller_country_missing" xml:space="preserve">
+    <value>La cuenta del distribuidor o depósito no tiene un país válido. Indique el país en la ficha de la cuenta y después cree la lista.</value>
+  </data>
+  <data name="Rule.price_list_seller_changed" xml:space="preserve">
+    <value>El distribuidor de esta cuenta ha cambiado desde que se guardó la lista. Guarde de nuevo el borrador. Si la lista sigue en aprobación, devuélvala a borrador.</value>
+  </data>
+  <data name="Rule.price_list_items_changed" xml:space="preserve">
+    <value>Los artículos cambiaron después de enviar la lista a aprobación. Revíselos y envíe la lista de nuevo. Si la lista sigue en aprobación, devuélvala a borrador.</value>
+  </data>
+  <data name="Rule.pricing_account_data_unavailable" xml:space="preserve">
+    <value>Los datos de las cuentas no se pueden leer en este momento. No se ha cambiado nada; inténtelo de nuevo en breve.</value>
+  </data>
+  <data name="Rule.price_list_approval_pending" xml:space="preserve">
+    <value>Su aprobación se ha registrado, pero todavía no se ha aplicado a la lista. No es necesario aprobar de nuevo; vuelva a abrir la lista en breve para ver el resultado.</value>
   </data>
   <data name="Rule.price_list_import_invalid" xml:space="preserve">
     <value>No se pudo leer el archivo. Use xlsx o csv de hasta 5 MB con las columnas indicadas.</value>
@@ -268,6 +313,24 @@
   <data name="Rule.pricing_segment_not_enabled" xml:space="preserve">
     <value>Los segmentos de farmacia aún no se usan: deje el segmento vacío.</value>
   </data>
+  <data name="Rule.pricing_destination_invalid" xml:space="preserve">
+    <value>El país de destino no es un código de país publicado. Elija un país de la lista.</value>
+  </data>
+  <data name="Rule.pricing_destination_not_enabled" xml:space="preserve">
+    <value>Las reglas por país de destino aún no están disponibles: deje vacío el país de destino.</value>
+  </data>
+  <data name="Rule.pricing_distributor_invalid" xml:space="preserve">
+    <value>El distribuidor de una regla debe ser una cuenta de distribuidor o mayorista que venda en su propio nombre; no se puede elegir una cuenta de depósito.</value>
+  </data>
+  <data name="Rule.pricing_distributor_not_enabled" xml:space="preserve">
+    <value>Las reglas por distribuidor aún no están disponibles: deje vacío el distribuidor.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_invalid" xml:space="preserve">
+    <value>Elija quién asume el coste del descuento: nuestra empresa o el distribuidor.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_not_enabled" xml:space="preserve">
+    <value>Todavía no se puede elegir que el distribuidor asuma el coste: elija nuestra empresa.</value>
+  </data>
   <data name="Rule.fx_rate_duplicate" xml:space="preserve">
     <value>Ya existe un tipo para esta empresa, par y día: corrija ese.</value>
   </data>
@@ -278,6 +341,6 @@
     <value>Otra persona lo cambió mientras tanto. Recargue e inténtelo de nuevo.</value>
   </data>
   <data name="Rule.pricing_reference_data_unavailable" xml:space="preserve">
-    <value>No se puede leer la lista de monedas en este momento. No se guardó nada; inténtelo más tarde.</value>
+    <value>No se puede leer la lista de monedas o de países en este momento. No se guardó nada; inténtelo más tarde.</value>
   </data>
 </root>

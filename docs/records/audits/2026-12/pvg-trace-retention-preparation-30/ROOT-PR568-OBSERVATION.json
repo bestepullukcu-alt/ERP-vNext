@@ -1,0 +1,22 @@
+{
+  "observed_at_utc": "2026-12-28T11:09:11.793846+00:00",
+  "tool": "real verified local GitHub CLI; existing helper credential in child RAM only",
+  "query_kind": "read-only gh pr view",
+  "actual_exit": 0,
+  "stderr_bytes": 0,
+  "api_write": false,
+  "push_or_merge": false,
+  "pr": {
+    "headRefName": "chore/ct/pvg-ct-01",
+    "headRefOid": "f54b8fbbcc4194b59c8f88fac6aba4fde0df3b2d",
+    "isDraft": false,
+    "mergeCommit": {
+      "oid": "745a0c861a41bed7cca4755973bd530911150626"
+    },
+    "mergedAt": "2026-12-24T12:51:17Z",
+    "number": 568,
+    "state": "MERGED",
+    "updatedAt": "2026-12-24T12:51:18Z",
+    "url": "https://github.com/bestepullukcu-alt/ERP-vNext/pull/568"
+  }
+}

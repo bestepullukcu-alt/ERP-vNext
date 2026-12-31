@@ -55,12 +55,15 @@ public sealed class VisitReportIndex
         "Form_ointment", "Form_cream", "Form_drops", "Form_inhaler", "Form_patch", "Form_other", "Form_film_coated_tablet",
         "Form_modified_release_tablet", "Form_extended_release_tablet", "Form_modified_release_capsule", "Form_ampoule",
         // WP-VW-W4-FIX-e — the extra product's tag and the searchable "+ unplanned product presented"
-        "ExtraTag", "AddUnplannedSearch", "AddUnplannedNoMatch"
+        "ExtraTag", "AddUnplannedSearch", "AddUnplannedNoMatch",
+        // WP-VW-W4-FIX-g — the short report of a short visit
+        "LightBadge", "StepProducts", "PresentedQuestion", "PresentedYes", "PresentedNo", "LightProductsHint", "LightNoProducts",
+        "LightProductAdded", "Field_presented", "Loading"
     ];
 
-    /// <summary>The strings the view itself writes.</summary>
+    /// <summary>The strings only the view itself writes (it also writes "Loading", which the script reads too).</summary>
     public static readonly string[] ViewKeys =
     [
-        "PageTitle", "BackLabel", "Loading", "StepsLabel"
+        "PageTitle", "BackLabel", "StepsLabel"
     ];
 }

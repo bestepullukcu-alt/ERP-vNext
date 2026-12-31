@@ -45,6 +45,7 @@ public sealed class PreOrderMailTests : PreOrderTestBase
         services.AddSingleton<IPlatformNotificationClient>(platform);
         services.AddSingleton<IPreOrderLinks>(new ConfigurationPreOrderLinks(new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?> { ["Crm:Notifications:WebBaseUrl"] = "https://web.test" }).Build()));
+        services.AddSingleton<IPreOrderDocumentSettings>(new ConfigurationPreOrderDocumentSettings(new ConfigurationBuilder().Build()));
         services.AddScoped<PlatformPreOrderNotifier>();
         services.AddScoped<IPreOrderNotifier>(sp => sp.GetRequiredService<PlatformPreOrderNotifier>());
         services.AddScoped<IPreOrderTransmissionMailer>(sp => sp.GetRequiredService<PlatformPreOrderNotifier>());
@@ -94,9 +95,10 @@ public sealed class PreOrderMailTests : PreOrderTestBase
         var auto = Platform.Requests[0];
         Assert.Equal((PreOrderWorld.Rep.ToString("D"), PreOrderWorld.Rep.ToString("D")), (auto.To.Single().UserId, auto.Cc.Single().LineManagerOf));
         var depot = Platform.Requests[1];
-        Assert.Equal(("siparis@selcuk.test", "tr"), (depot.To.Single().Email, depot.To.Single().Locale)); // TR company → tr
+        Assert.Equal(("siparis@selcuk.test", "tr"), (depot.To.Single().Email, depot.To.Single().Locale)); // a TR depot → tr
         Assert.Empty(depot.Variables["orderUrl"]);                                                       // external: no CRM link
-        Assert.Equal("", depot.Variables.GetValueOrDefault("repName", ""));
+        Assert.Equal("Ayşe Temsilci", depot.Variables["repName"]);                                        // MOD-0168-FU02 (K-DS-3): the depot knows whose order it is …
+        Assert.DoesNotContain("repName", Platform.Requests[2].Variables.Keys);                           // … the pharmacy is not told
         Assert.Equal(("info@sifa.test", "tr"), (Platform.Requests[2].To.Single().Email, Platform.Requests[2].To.Single().Locale));
         var stored = W.Stored(order.Id);
         Assert.NotNull(stored.Transmission!.DepotDocumentRef);
@@ -325,17 +327,12 @@ public sealed class PreOrderMailTests : PreOrderTestBase
     [Fact]
     public async Task L2_an_ae_company_writes_to_its_depot_in_arabic_and_a_kg_company_in_russian()
     {
-        await SetMode(PreOrderApprovalModes.AutoWithinLimits);
         foreach (var (rep, sku, language) in new[] { (PreOrderWorld.RepAe, "TUT", "ar"), (PreOrderWorld.RepKg, "GLU", (string?)"ru") })
         {
             Platform.Reset();
-            var draft = await Draft(rep, Input(lines: Line(sku, 30)));
-            await Sign(draft.Id, rep);
-            var submitted = Ok(await Submit(draft.Id, rep));
-            if (submitted.Status != PreOrderStatuses.Transmitted)
-            {
-                Ok(await Decide(submitted.Id, PreOrderDecisions.Approve));
-            }
+            var pending = await Pending(rep, Input(lines: Line(sku, 30)));
+            W.Orders.Store.Single(o => o.Id == pending.Id).Distributor = null; // an order from before MOD-0168-FU02; a new one: PreOrderFu02DocumentTests AC13
+            Ok(await Decide(pending.Id, PreOrderDecisions.Approve));
 
             var depot = Platform.Requests.Single(r => r.EventCode == PreOrderNotificationEvents.TransmittedDepot);
             Assert.Equal(language, depot.To.Single().Locale);

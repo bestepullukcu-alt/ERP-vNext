@@ -280,6 +280,8 @@ public sealed class ConceptChainTemplateOutputsTests
         public Task InsertAsync(KnowledgePath e, CancellationToken ct) { Writes++; return Task.CompletedTask; }
         public Task<bool> ReplaceAsync(KnowledgePath e, int v, CancellationToken ct) { Writes++; return Task.FromResult(true); }
 
+        public Task<IReadOnlyList<KnowledgePathReleaseStepFiles>> ListReleaseStateStepFilesAsync(Guid t, CancellationToken ct)
+            => Task.FromResult<IReadOnlyList<KnowledgePathReleaseStepFiles>>([]);
         Task<KnowledgePathRevision?> IKnowledgePathRevisionRepository.GetByIdAsync(Guid t, Guid id, CancellationToken ct) => Task.FromResult(Of<KnowledgePathRevision>(t).FirstOrDefault(x => x.Id == id));
         public Task<IReadOnlyList<KnowledgePathRevision>> ListByPathAsync(Guid t, Guid pathId, CancellationToken ct) => Task.FromResult<IReadOnlyList<KnowledgePathRevision>>(Of<KnowledgePathRevision>(t).Where(x => x.PathId == pathId).ToList());
         public Task InsertAsync(KnowledgePathRevision e, CancellationToken ct) { Writes++; return Task.CompletedTask; }

@@ -26,6 +26,9 @@ public sealed class PlannedVisitsController : Controller
     /// <summary>WP-VP-2 (B-1) — explicit-grant-only tenant-wide key; only its holder may plan for another resource.</summary>
     internal const string ReadAllPermission = "crm.planned-visit.read-all";
 
+    /// <summary>WP-VW-W4-FIX-m — the key Platform asks for on the people search the rep picker uses.</summary>
+    internal const string PeopleLookupPermission = "platform.meetings.create";
+
     /// <summary>Documented DEV-ONLY fallback until F-RBAC lands. It widens no guard: the CrmService still enforces
     /// tenant isolation, the lifecycle, the consent guard and the overlap ban behind it.</summary>
     private const string ReadFallback = "crm.territory.read";
@@ -112,7 +115,7 @@ public sealed class PlannedVisitsController : Controller
             return RedirectToAction(nameof(Index));
         }
 
-        await AddGatewayErrorsAsync(response, ct);
+        await KeepRefusalAsync(response, ct);
         return View($"{ViewRoot}/Create.cshtml", model);
     }
 
@@ -164,7 +167,7 @@ public sealed class PlannedVisitsController : Controller
             return RedirectToAction(nameof(Index));
         }
 
-        await AddGatewayErrorsAsync(response, ct);
+        await KeepRefusalAsync(response, ct);
         return View($"{ViewRoot}/Edit.cshtml", model);
     }
 
@@ -245,6 +248,20 @@ public sealed class PlannedVisitsController : Controller
             HttpMethod.Get, $"/api/crm/knowledge/content-engagement-journeys/{journeyId}/stages", null,
             ReadPermission, ct, ReadFallback);
 
+    /// <summary>WP-VW-W4-FIX-m (K-m1) — the rep picker's people search (?search=). Only a caller who may plan for someone
+    /// else may ask, and Platform's own key is needed too.</summary>
+    [HttpGet("api/people")]
+    public async Task<IActionResult> People(CancellationToken ct) =>
+        RequireJson(ReadAllPermission)
+        ?? await ProxyAsync(
+            HttpMethod.Get, $"/api/v1/meetings/lookups/attendees{Request.QueryString}", null, PeopleLookupPermission, ct);
+
+    /// <summary>WP-VW-W4-FIX-m (K-m3) — territory names by id (?ids=); the read SegmentsController already proxies.</summary>
+    [HttpGet("api/territory-nodes")]
+    public Task<IActionResult> TerritoryNodes(CancellationToken ct) =>
+        ProxyAsync(
+            HttpMethod.Get, $"/api/crm/territory-models/nodes/by-ids{Request.QueryString}", null, "crm.territory.read", ct);
+
     // ---------------- form helpers ----------------
 
     /// <summary>The write payload. <c>TenantId</c> is absent by construction; only the journey/stage of the derive-or-
@@ -256,7 +273,7 @@ public sealed class PlannedVisitsController : Controller
         visitCode = Clean(model.VisitCode),
         targetType = Clean(model.TargetType),
         targetId = model.TargetId,
-        plannedDate = model.PlannedDate?.UtcDateTime.ToString("yyyy-MM-dd"),
+        plannedDate = PickedDay(model.PlannedDate),
         plannedStartTime = Clean(model.PlannedStartTime),
         plannedEndTime = Clean(model.PlannedEndTime),
         plannedDurationMinutes = model.PlannedDurationMinutes,
@@ -309,6 +326,11 @@ public sealed class PlannedVisitsController : Controller
         ExpectedVersion = detail.Version
     };
 
+    /// <summary>The calendar day the author picked. The date input is bound in the SERVER's offset, so its UTC date is the
+    /// previous day on any host east of Greenwich — every save moved the visit one day back.</summary>
+    public static string? PickedDay(DateTimeOffset? value)
+        => value?.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+
     private static DateTimeOffset? ParseDay(string? value)
         => DateTimeOffset.TryParse(value, System.Globalization.CultureInfo.InvariantCulture,
             System.Globalization.DateTimeStyles.AssumeUniversal, out var dto)
@@ -329,11 +351,15 @@ public sealed class PlannedVisitsController : Controller
             .Deserialize<PlannedVisitGatewayResponse<PlannedVisitDetailApiModel>>(body, _json)?.Data;
     }
 
-    private async Task AddGatewayErrorsAsync(HttpResponseMessage? response, CancellationToken ct)
+    /// <summary>What a refused save leaves for the form: the codes and texts of the answer (empty when there is none). The view
+    /// words them (<c>_Form.cshtml</c>); none of them is shown as it is.</summary>
+    internal const string SaveRefusedKey = "SaveRefused";
+
+    private async Task KeepRefusalAsync(HttpResponseMessage? response, CancellationToken ct)
     {
+        ViewData[SaveRefusedKey] = Array.Empty<string>();
         if (response is null)
         {
-            ModelState.AddModelError(string.Empty, "Gateway unavailable.");
             return;
         }
 
@@ -341,22 +367,12 @@ public sealed class PlannedVisitsController : Controller
         {
             var body = await response.Content.ReadAsStringAsync(ct);
             var envelope = JsonSerializer.Deserialize<PlannedVisitGatewayResponse<object>>(body, _json);
-            if (envelope?.Errors is { Count: > 0 })
-            {
-                foreach (var error in envelope.Errors)
-                {
-                    ModelState.AddModelError(string.Empty, error);
-                }
-
-                return;
-            }
+            ViewData[SaveRefusedKey] = envelope?.Errors?.ToArray() ?? [];
         }
         catch (JsonException)
         {
-            // fall through to the status-only message
+            // no code in the answer: the form says the general sentence
         }
-
-        ModelState.AddModelError(string.Empty, $"HTTP {(int)response.StatusCode}");
     }
 
     // ---------------- proxy helpers ----------------
@@ -468,6 +484,26 @@ public sealed class PlannedVisitsController : Controller
     private string? GetTenantId() => User.Claims.FirstOrDefault(x =>
         x.Type == "tenantId" || x.Type == "tenant_id" ||
         x.Type.EndsWith("/tenantId", StringComparison.OrdinalIgnoreCase))?.Value;
+
+    /// <summary>WP-VW-W4-FIX-m — who chose the visit, by name. The plan keeps that person's id only, so the name is known
+    /// when it is the visit's rep (CRM sends the rep's name) or the signed-in user. Null = the row is not drawn.</summary>
+    public static string? DecidedByName(PlannedVisitDetailApiModel visit, System.Security.Claims.ClaimsPrincipal? caller)
+    {
+        var id = visit.Selection?.DecidedBy?.Trim();
+        if (string.IsNullOrEmpty(id))
+        {
+            return null;
+        }
+
+        var callerId = caller?.FindFirst("sub")?.Value ?? caller?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        var name = string.Equals(id, visit.Resource.ResourceId, StringComparison.OrdinalIgnoreCase) ? visit.Resource.DisplayName : null;
+        if (string.IsNullOrWhiteSpace(name) && string.Equals(id, callerId, StringComparison.OrdinalIgnoreCase))
+        {
+            name = caller?.FindFirst("name")?.Value ?? caller?.FindFirst(System.Security.Claims.ClaimTypes.Name)?.Value;
+        }
+
+        return string.IsNullOrWhiteSpace(name) || Guid.TryParse(name, out _) ? null : name;
+    }
 
     private string? CallerId() =>
         User.FindFirst("sub")?.Value ?? User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;

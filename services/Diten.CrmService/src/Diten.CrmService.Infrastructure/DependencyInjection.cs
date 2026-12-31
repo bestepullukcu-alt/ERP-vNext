@@ -115,8 +115,12 @@ public static class DependencyInjection
         services.AddHttpClient<Application.Features.Commercial.Pricing.IPricingLegalEntityDirectory, Commercial.MdmPricingLegalEntityDirectory>();
         services.AddSingleton<Application.Features.Commercial.Pricing.IPriceListFileParser, Commercial.PriceListFileParser>();
         services.AddSingleton<Application.Features.Commercial.Pricing.IPricingApprovalSettings, Commercial.ConfigurationPricingApprovalSettings>();
+        // MOD-0156-FU03 — the write gate of the rules' destination country, distributor and cost bearer; closed unless set to true.
+        services.AddSingleton<Application.Features.Commercial.Pricing.IPricingScopedRuleSettings, Commercial.ConfigurationPricingScopedRuleSettings>();
         // WP-VW-W6 W6-BE-a — MOD-0168: MDM (seller legal entity, SKUs) and Platform line managers through the Gateway with the
         // caller's token; the e-mail events and the depot transmission stay unwired until W6-BE-c (log line / "deferred").
+        // MOD-0168-FU02 — the gate of choosing the distributor's price list; closed unless set to true.
+        services.AddSingleton<Application.Features.Commercial.PreOrders.IPreOrderPriceSourceSettings, Commercial.ConfigurationPreOrderPriceSourceSettings>();
         services.AddHttpClient<Application.Features.Commercial.PreOrders.IPreOrderMdmDirectory, Commercial.MdmPreOrderDirectory>();
         services.AddHttpClient<Application.Features.Commercial.PreOrders.IPreOrderLineManagerReader, Commercial.PlatformPreOrderLineManagerReader>();
         // WP-VW-W6 W6-BE-c1 — the seven pre-order e-mails through the Platform's internal dispatch (the W5 client), the links,
@@ -136,6 +140,13 @@ public static class DependencyInjection
         services.AddScoped<Application.Features.Commercial.PreOrders.IPreOrderDocumentProducer, Application.Features.Commercial.PreOrders.PreOrderDocumentProducer>();
         services.AddSingleton<Application.Features.Commercial.PreOrders.IPreOrderLinks, Commercial.ConfigurationPreOrderLinks>();
         services.AddHostedService<Commercial.PreOrderTransmissionHostedService>();
+        // MOD-0162-FU06 — the file of a published content: its bytes from the Platform's internal version endpoint (service
+        // identity), and the version an author binds on save from the Platform's user endpoints (the author's own token).
+        // Neither follows a redirect: the internal key and the author's token go to the configured address only.
+        services.AddHttpClient<Application.Features.Knowledge.Content.IControlledDocumentFileReader, Knowledge.PlatformControlledDocumentFileReader>()
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
+        services.AddHttpClient<Application.Features.Knowledge.Content.IKnowledgeFileVersionResolver, Knowledge.GatewayKnowledgeFileVersionResolver>()
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
         // WP-VW-W6 W6-BE-c1 (decision B) — the external recipients' language (W5 mailboxes + W6 depot / pharmacy): ONE resolver.
         services.AddScoped<ILegalEntityCountryReader, Commercial.MdmLegalEntityCountryReader>();
         services.AddScoped<IExternalRecipientLanguageResolver, ExternalRecipientLanguageResolver>();

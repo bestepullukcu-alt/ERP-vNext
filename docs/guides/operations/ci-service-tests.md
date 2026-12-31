@@ -18,6 +18,7 @@ her proje ayrı bir iş (matris, `fail-fast: false`). Tek istisna `auth-acceptan
 | `platform-bgjobs` | `Diten.Platform.BackgroundJobs.Tests` | test 11 sn (42 test) |
 | `platform-eventing` | `Diten.Platform.Eventing.Tests` | 68 test; yerelde özel RabbitMQ 4.3.2 düğümü; Mongo testin kendi mongod'u |
 | `platform-composition-guard` | `Diten.Platform.CompositionGuard.Tests` | main'in Q366 guard'ı + bağlantı kaynağı testleri; Mongo testin kendi mongod'u (`PlatformTestMongo`) |
+| `platform-mcp-server` | `Diten.Platform.McpServer.Tests` | MOD-0024-FU04: MCP süreci gerçek Kestrel'le, sahte Platform'a karşı; mongod gerekmez |
 | `auth-app` | `Diten.AuthService.Application.Tests` | test 6 dk 52 sn (1617 test) |
 | `auth-acceptance-host` (**macOS**, `service-tests-macos`) | `Diten.AuthService.AccountKindAcceptanceHost.Tests` | test 3 dk 36 sn (68 test) |
 | `auth-scr` | `Diten.AuthService.ServiceClientRegistry.Tests` | test 4 sn (160 test) |

@@ -85,6 +85,12 @@
   <data name="Rule.Reason.discount.not-allowed-quantity-mode" xml:space="preserve">
     <value>нет действующего прайс-листа, скидку ввести нельзя</value>
   </data>
+  <data name="Rule.destination.unknown" xml:space="preserve">
+    <value>Требуется согласование руководителя: страна аптеки неизвестна, правило для этой страны проверить не удалось</value>
+  </data>
+  <data name="Rule.Reason.destination.unknown" xml:space="preserve">
+    <value>страна аптеки неизвестна, правило для этой страны проверить не удалось</value>
+  </data>
   <data name="Rule.pre_order_request_invalid" xml:space="preserve">
     <value>Запрос недействителен.</value>
   </data>
@@ -187,6 +193,9 @@
   <data name="Rule.pre_order_settings_invalid" xml:space="preserve">
     <value>Проверьте настройки: значение вне допустимого диапазона.</value>
   </data>
+  <data name="Rule.pre_order_price_source_not_enabled" xml:space="preserve">
+    <value>Расчёт цен по прайс-листу дистрибьютора на сервере ещё не включён. Ничего не сохранено.</value>
+  </data>
   <data name="Rule.pre_order_prefix_locked" xml:space="preserve">
     <value>Префикс этой компании уже использован в номере заказа; его нельзя изменить или удалить.</value>
   </data>
@@ -198,6 +207,24 @@
   </data>
   <data name="Rule.pre_order_store_unavailable" xml:space="preserve">
     <value>Не удалось сохранить файл. Повторите чуть позже.</value>
+  </data>
+  <data name="Rule.pre_order_picker_query_invalid" xml:space="preserve">
+    <value>Недопустимая страница или размер страницы.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_invalid" xml:space="preserve">
+    <value>Недопустимый ключ запроса.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_reused" xml:space="preserve">
+    <value>Этот ключ уже использован для другого запроса.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_in_progress" xml:space="preserve">
+    <value>Тот же запрос ещё обрабатывается. Повторите чуть позже.</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_forbidden" xml:space="preserve">
+    <value>У вас нет прав отозвать этот предзаказ с согласования.</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_not_possible" xml:space="preserve">
+    <value>Сейчас этот предзаказ нельзя отозвать с согласования.</value>
   </data>
   <data name="Rule.pricing_request_invalid" xml:space="preserve">
     <value>Запрос недействителен.</value>
@@ -218,13 +245,13 @@
     <value>Препарат выведен из оборота и не может использоваться.</value>
   </data>
   <data name="Rule.price_list_overlap" xml:space="preserve">
-    <value>Другой опубликованный прайс-лист этой компании и страны начинается в тот же день.</value>
+    <value>Другой опубликованный прайс-лист того же владельца начинается в тот же день. Если прайс-лист ещё на согласовании, верните его в черновик.</value>
   </data>
   <data name="Rule.price_list_not_editable" xml:space="preserve">
     <value>Изменить можно только черновик; для опубликованного создаётся новая версия.</value>
   </data>
   <data name="Rule.price_list_item_invalid" xml:space="preserve">
-    <value>Проверьте позицию: препарат, хотя бы одна цена (от 0, не более 4 знаков) и НДС 0–100.</value>
+    <value>Проверьте позицию: продукт, хотя бы одна цена (0 или больше, в прайс-листе дистрибьютора или склада больше 0, не более 4 знаков после запятой) и НДС 0–100.</value>
   </data>
   <data name="Rule.price_list_item_duplicate" xml:space="preserve">
     <value>Этот препарат уже есть в прайс-листе.</value>
@@ -237,6 +264,24 @@
   </data>
   <data name="Rule.price_list_sod" xml:space="preserve">
     <value>Вы подготовили этот прайс-лист: решение должен принять другой человек.</value>
+  </data>
+  <data name="Rule.price_list_seller_invalid" xml:space="preserve">
+    <value>Владельцем прайс-листа должен быть контрагент — дистрибьютор или склад, для которого можно определить дистрибьютора. Если прайс-лист ещё на согласовании, верните его в черновик.</value>
+  </data>
+  <data name="Rule.price_list_seller_country_missing" xml:space="preserve">
+    <value>У контрагента (дистрибьютора или склада) не указана действительная страна. Укажите страну в карточке контрагента, затем создайте прайс-лист.</value>
+  </data>
+  <data name="Rule.price_list_seller_changed" xml:space="preserve">
+    <value>После сохранения прайс-листа дистрибьютор этого контрагента изменился. Сохраните черновик ещё раз. Если прайс-лист ещё на согласовании, верните его в черновик.</value>
+  </data>
+  <data name="Rule.price_list_items_changed" xml:space="preserve">
+    <value>Позиции изменились после отправки прайс-листа на согласование. Проверьте их и отправьте прайс-лист снова. Если прайс-лист ещё на согласовании, верните его в черновик.</value>
+  </data>
+  <data name="Rule.pricing_account_data_unavailable" xml:space="preserve">
+    <value>Данные контрагентов сейчас недоступны. Ничего не изменено; повторите попытку чуть позже.</value>
+  </data>
+  <data name="Rule.price_list_approval_pending" xml:space="preserve">
+    <value>Ваше утверждение зарегистрировано, но ещё не применено к прайс-листу. Утверждать повторно не нужно; чуть позже откройте прайс-лист снова, чтобы увидеть результат.</value>
   </data>
   <data name="Rule.price_list_import_invalid" xml:space="preserve">
     <value>Файл не прочитан. Используйте xlsx или csv до 5 МБ с указанными столбцами.</value>
@@ -268,6 +313,24 @@
   <data name="Rule.pricing_segment_not_enabled" xml:space="preserve">
     <value>Сегменты аптек пока не используются: оставьте поле пустым.</value>
   </data>
+  <data name="Rule.pricing_destination_invalid" xml:space="preserve">
+    <value>Страна назначения не является опубликованным кодом страны. Выберите страну из списка.</value>
+  </data>
+  <data name="Rule.pricing_destination_not_enabled" xml:space="preserve">
+    <value>Правила для страны назначения пока недоступны: оставьте страну назначения пустой.</value>
+  </data>
+  <data name="Rule.pricing_distributor_invalid" xml:space="preserve">
+    <value>Дистрибьютором правила должен быть контрагент — дистрибьютор или оптовик, который продаёт от своего имени; склад выбрать нельзя.</value>
+  </data>
+  <data name="Rule.pricing_distributor_not_enabled" xml:space="preserve">
+    <value>Правила для дистрибьютора пока недоступны: оставьте дистрибьютора пустым.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_invalid" xml:space="preserve">
+    <value>Выберите, кто несёт расходы на скидку: наша компания или дистрибьютор.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_not_enabled" xml:space="preserve">
+    <value>Пока нельзя выбрать, чтобы расходы нёс дистрибьютор: выберите нашу компанию.</value>
+  </data>
   <data name="Rule.fx_rate_duplicate" xml:space="preserve">
     <value>Курс для этой компании, пары и дня уже есть: исправьте его.</value>
   </data>
@@ -278,6 +341,6 @@
     <value>Кто-то изменил это тем временем. Обновите и повторите.</value>
   </data>
   <data name="Rule.pricing_reference_data_unavailable" xml:space="preserve">
-    <value>Список валют сейчас недоступен. Ничего не сохранено; повторите попытку позже.</value>
+    <value>Список валют или стран сейчас недоступен. Ничего не сохранено; повторите попытку позже.</value>
   </data>
 </root>

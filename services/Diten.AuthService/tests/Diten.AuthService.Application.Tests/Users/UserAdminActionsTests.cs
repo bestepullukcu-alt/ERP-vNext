@@ -1,3 +1,4 @@
+using Diten.AuthService.Application.Features.SessionRevocation;
 using Diten.AuthService.Application.Common;
 using Diten.AuthService.Application.Common.Interfaces;
 using Diten.AuthService.Application.Features.Users.Commands;
@@ -55,11 +56,11 @@ public sealed class UserAdminActionsTests
 
         await handler.Handle(new SetUserActiveStatusCommand(user.Id, false), CancellationToken.None);
         Assert.False(user.IsActive);
-        Assert.Equal(1, refreshTokens.RevokeAllCount);
+        Assert.Equal(2, refreshTokens.RevokeAllCount); // MOD-0360-FU02 DL-1: ended, then scanned again after the closing record
 
         await handler.Handle(new SetUserActiveStatusCommand(user.Id, true), CancellationToken.None);
         Assert.True(user.IsActive);
-        Assert.Equal(1, refreshTokens.RevokeAllCount); // still 1 — enable did not revoke
+        Assert.Equal(2, refreshTokens.RevokeAllCount); // still 2 — enable did not revoke
     }
 
     [Fact]
@@ -125,7 +126,8 @@ public sealed class UserAdminActionsTests
 
     // ── Builders ──
     private static SetUserActiveStatusCommandHandler StatusHandler(InMemoryUserRepository repo, FakeRefreshTokenRepository refreshTokens) =>
-        new(repo, refreshTokens, TenantContextFor(TenantA), new SomeoneElse(), UserAuditForTests.None(), new RecordingUserQuotaClient(), RecoveryGuardForTests.Permits(), NullLogger<SetUserActiveStatusCommandHandler>.Instance);
+        new(repo, refreshTokens, TenantContextFor(TenantA), new SomeoneElse(), UserAuditForTests.None(), new RecordingUserQuotaClient(), RecoveryGuardForTests.Permits(), NullLogger<SetUserActiveStatusCommandHandler>.Instance,
+            new RecordingSessionAccessAudit(), SessionRevocationForTests.Writer(refreshTokens));
 
     /// <summary>The signed-in administrator is never one of the rows these tests act on (the self-deactivation
     /// refusal has its own file, <c>SetUserActiveStatusGuardTests</c>).</summary>
@@ -134,9 +136,12 @@ public sealed class UserAdminActionsTests
         public Guid? UserId { get; } = Guid.NewGuid();
     }
 
-    private static AdminResetPasswordCommandHandler ResetHandler(InMemoryUserRepository repo, FakeInvitationEmailService email, FakeRefreshTokenHasher hasher) =>
-        new(repo, TenantContextFor(TenantA), new FakeTokenService(), hasher, email, new FakeHostEnvironment(isDevelopment: true), UserAuditForTests.None(), NullLogger<AdminResetPasswordCommandHandler>.Instance,
-            new ResetHasher(), new FakeRefreshTokenRepository(), new SomeoneElse());
+    private static AdminResetPasswordCommandHandler ResetHandler(InMemoryUserRepository repo, FakeInvitationEmailService email, FakeRefreshTokenHasher hasher)
+    {
+        var refreshTokens = new FakeRefreshTokenRepository();
+        return new(repo, TenantContextFor(TenantA), new FakeTokenService(), hasher, email, new FakeHostEnvironment(isDevelopment: true), UserAuditForTests.None(), NullLogger<AdminResetPasswordCommandHandler>.Instance,
+            new ResetHasher(), refreshTokens, new SomeoneElse(), new RecordingSessionAccessAudit(), SessionRevocationForTests.Writer(refreshTokens));
+    }
 
     private static TestTenantContext TenantContextFor(Guid tenantId)
     {
@@ -304,7 +309,7 @@ public sealed class UserAdminActionsTests
         InMemoryUserRepository repo, IUserAuditRecorder audit, FakeRefreshTokenRepository refreshTokens, ICurrentUserAccessor currentUser) =>
         new(repo, TenantContextFor(TenantA), new FakeTokenService(), new FakeRefreshTokenHasher(), new FakeInvitationEmailService(),
             new FakeHostEnvironment(isDevelopment: true), audit, NullLogger<AdminResetPasswordCommandHandler>.Instance,
-            new ResetHasher(), refreshTokens, currentUser);
+            new ResetHasher(), refreshTokens, currentUser, new RecordingSessionAccessAudit(), SessionRevocationForTests.Writer(refreshTokens));
 
     private sealed class SignedIn(Guid id) : ICurrentUserAccessor
     {
@@ -340,7 +345,8 @@ public sealed class UserAdminActionsTests
         using var cts = new CancellationTokenSource();
         var handler = new AdminResetPasswordCommandHandler(new InMemoryUserRepository([user]), TenantContextFor(TenantA), new FakeTokenService(),
             new FakeRefreshTokenHasher(), new CancellingInvitationEmail(cts), new FakeHostEnvironment(isDevelopment: false), audit,
-            NullLogger<AdminResetPasswordCommandHandler>.Instance, new ResetHasher(), new FakeRefreshTokenRepository { Revoked = 1 }, new SomeoneElse());
+            NullLogger<AdminResetPasswordCommandHandler>.Instance, new ResetHasher(), new FakeRefreshTokenRepository { Revoked = 1 }, new SomeoneElse(),
+            new RecordingSessionAccessAudit(), SessionRevocationForTests.Writer(new EndedSessionsForTests()));
 
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => handler.Handle(new AdminResetPasswordCommand(user.Id), cts.Token));
 
@@ -387,7 +393,7 @@ public sealed class UserAdminActionsTests
 
         await ResetHandlerWith(repo, new RecordingUserAudit(), refreshTokens, new SomeoneElse()).Handle(new AdminResetPasswordCommand(user.Id), CancellationToken.None);
 
-        Assert.Equal(["write", "scan"], log);
+        Assert.Equal(["write", "scan", "scan"], log); // MOD-0360-FU02 DL-1: + the second scan after the closing record
     }
 
     [Fact]
@@ -420,7 +426,8 @@ public sealed class UserAdminActionsTests
         var email = new FakeInvitationEmailService();
         var handler = new AdminResetPasswordCommandHandler(repo, TenantContextFor(TenantA), new FakeTokenService(), new FakeRefreshTokenHasher(),
             email, new FakeHostEnvironment(isDevelopment: true), new RecordingUserAudit(), NullLogger<AdminResetPasswordCommandHandler>.Instance,
-            new ResetHasher(), new FakeRefreshTokenRepository(), new SomeoneElse());
+            new ResetHasher(), new FakeRefreshTokenRepository(), new SomeoneElse(),
+            new RecordingSessionAccessAudit(), SessionRevocationForTests.Writer(new EndedSessionsForTests()));
 
         var result = await handler.Handle(new AdminResetPasswordCommand(user.Id), CancellationToken.None);
 
@@ -458,7 +465,8 @@ public sealed class UserAdminActionsTests
         var local = new EventNames();
         var handler = new AdminResetPasswordCommandHandler(repo, TenantContextFor(TenantA), new FakeTokenService(), new FakeRefreshTokenHasher(),
             new ThrowingInvitationEmail(), new FakeHostEnvironment(isDevelopment: false), UserAuditForTests.Over(local),
-            NullLogger<AdminResetPasswordCommandHandler>.Instance, new ResetHasher(), new FakeRefreshTokenRepository(), new SomeoneElse());
+            NullLogger<AdminResetPasswordCommandHandler>.Instance, new ResetHasher(), new FakeRefreshTokenRepository(), new SomeoneElse(),
+            new RecordingSessionAccessAudit(), SessionRevocationForTests.Writer(new EndedSessionsForTests()));
 
         await Assert.ThrowsAnyAsync<Exception>(() => handler.Handle(new AdminResetPasswordCommand(user.Id), CancellationToken.None));
 
@@ -474,7 +482,8 @@ public sealed class UserAdminActionsTests
         var mail = new PurposeRecordingEmail();
         var handler = new AdminResetPasswordCommandHandler(new InMemoryUserRepository([user]), TenantContextFor(TenantA), new FakeTokenService(), new FakeRefreshTokenHasher(),
             mail, new FakeHostEnvironment(isDevelopment: false), UserAuditForTests.Over(new EventNames()),
-            NullLogger<AdminResetPasswordCommandHandler>.Instance, new ResetHasher(), new FakeRefreshTokenRepository(), new SomeoneElse());
+            NullLogger<AdminResetPasswordCommandHandler>.Instance, new ResetHasher(), new FakeRefreshTokenRepository(), new SomeoneElse(),
+            new RecordingSessionAccessAudit(), SessionRevocationForTests.Writer(new EndedSessionsForTests()));
 
         await handler.Handle(new AdminResetPasswordCommand(user.Id), CancellationToken.None);
 

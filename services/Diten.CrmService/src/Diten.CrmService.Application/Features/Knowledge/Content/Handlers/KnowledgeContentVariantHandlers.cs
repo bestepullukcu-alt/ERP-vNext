@@ -19,17 +19,20 @@ public sealed class CreateContentVariantHandler : IRequestHandler<CreateContentV
     private readonly IActorContext _actor;
     private readonly IKnowledgeContentRepository _repository;
     private readonly IKnowledgeConceptAuditPublisher? _audit;
+    private readonly IKnowledgeFileVersionResolver? _files;
 
     public CreateContentVariantHandler(
         ITenantContext tenant,
         IActorContext actor,
         IKnowledgeContentRepository repository,
-        IKnowledgeConceptAuditPublisher? audit = null)
+        IKnowledgeConceptAuditPublisher? audit = null,
+        IKnowledgeFileVersionResolver? files = null)
     {
         _tenant = tenant;
         _actor = actor;
         _repository = repository;
         _audit = audit;
+        _files = files;
     }
 
     public async Task<Response<Guid>> Handle(CreateContentVariantCommand request, CancellationToken cancellationToken)
@@ -54,6 +57,11 @@ public sealed class CreateContentVariantHandler : IRequestHandler<CreateContentV
         if (error is not null)
         {
             return Response<Guid>.Fail(error, 400);
+        }
+
+        if (!string.IsNullOrWhiteSpace(request.HcpFacingSetting) && !KnowledgeHcpFacingSettings.IsValid(request.HcpFacingSetting))
+        {
+            return KnowledgeContentWrite.InvalidHcpFacing<Guid>();
         }
 
         var source = await _repository.GetByIdAsync(tenantId, request.SourceContentId, cancellationToken);
@@ -90,6 +98,13 @@ public sealed class CreateContentVariantHandler : IRequestHandler<CreateContentV
                 $"A non-archived variant already exists for language '{language}' in this content set.", 409);
         }
 
+        var (pin, pinError) = await KnowledgeContentPinning.ResolveAsync(
+            _files, request.FileRef, stored: null, repin: false, _actor.ActorName, cancellationToken);
+        if (pinError is not null)
+        {
+            return KnowledgeFileFailures.To<Guid>(pinError);
+        }
+
         var now = DateTimeOffset.UtcNow;
         var variant = new KnowledgeContent
         {
@@ -113,6 +128,8 @@ public sealed class CreateContentVariantHandler : IRequestHandler<CreateContentV
             ContentAssetRef = KnowledgeValidation.Trim(request.ContentAssetRef),
             FileRef = KnowledgeValidation.Trim(request.FileRef),
             Url = KnowledgeValidation.Trim(request.Url),
+            PinnedFile = pin,
+            HcpFacingSetting = KnowledgeHcpFacingSettings.Normalize(request.HcpFacingSetting),
             ContentVersion = request.ContentVersion.Trim(),
             EffectiveFrom = request.EffectiveFrom,
             EffectiveTo = request.EffectiveTo,

@@ -1,0 +1,89 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/agent-work-items/reference",
+    "query": {}
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "data": {
+        "contract_version": "1.1",
+        "task_types": [
+          {
+            "code": "MCPDEMO_GENEL",
+            "name": "Uydurma genel iş"
+          },
+          {
+            "code": "MCPDEMO_KALITE",
+            "name": "Uydurma kalite işi"
+          }
+        ],
+        "states": [
+          "pending",
+          "pending_acceptance",
+          "pool",
+          "planned",
+          "in_progress",
+          "waiting",
+          "waiting_for_review",
+          "done",
+          "declined",
+          "cancelled"
+        ],
+        "priorities": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "limits": {
+          "page_size_min": 1,
+          "page_size_max": 25,
+          "page_size_default": 25
+        },
+        "not_available_yet": [
+          "function",
+          "own_only",
+          "external_ref",
+          "official_deadline",
+          "official_deadline_status",
+          "proposal_decision",
+          "proposed_by_agent",
+          "country",
+          "product",
+          "procedure",
+          "governing_document",
+          "watcher_keys",
+          "came_back",
+          "reason_code",
+          "waiting_reason",
+          "merged",
+          "own_notes",
+          "comments",
+          "comments_omitted",
+          "text_access",
+          "tags",
+          "evidence_text",
+          "decision_note",
+          "confidentiality",
+          "read_scope",
+          "functions",
+          "pools",
+          "reject_reasons",
+          "countries",
+          "products",
+          "procedures",
+          "workitem_propose",
+          "workitem_update_proposed",
+          "workitem_add_note",
+          "workitem_propose_close"
+        ]
+      },
+      "statusCode": 200,
+      "isSuccessful": true,
+      "errors": [],
+      "reason_code": null,
+      "correlation_id": null
+    }
+  }
+}

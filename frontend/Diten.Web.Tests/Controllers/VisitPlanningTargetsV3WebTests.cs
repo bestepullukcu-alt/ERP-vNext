@@ -209,22 +209,22 @@ public sealed class VisitPlanningTargetsV3WebTests
         Assert.Contains("sStatus(s) !== 'archived'", Between(js, "const isEmptyDraft = s =>", ";\n"));
     }
 
-    // ── 7 · the new-plan drawer: the rep read-only and looking it; the country in the UI language ─────────────
+    // ── 7 · the new-plan drawer: the rep read-only and looking it; no country field (MOD-0155-FU10 DL-3) ──────
 
     [Fact]
-    public void The_new_plan_rep_is_locked_and_the_country_reads_in_the_ui_language()
+    public void The_new_plan_rep_is_locked_and_there_is_no_country_field()
     {
         var drawer = View("_NewPlanDrawer.cshtml");
         var rep = Between(drawer, "for=\"vp-np-rep\"", "RepSelfHint");
         Assert.Contains("class=\"input-group vp-locked-field\"", rep);
         Assert.Contains("id=\"vp-np-rep\" class=\"form-control\" disabled aria-readonly=\"true\" tabindex=\"-1\"", rep);
         Assert.Contains("bx-lock-alt", rep);
-        Assert.Contains("id=\"vp-np-country-wrap\"", drawer);
+        Assert.DoesNotContain("vp-np-country", drawer); // MOD-0155-FU10 DL-3 (K-FU10-19)
         Assert.Contains("Localizer[\"NewPlanAfterSaveHint\"]", drawer);
         Assert.Contains("<i class=\"bx bx-bulb", drawer);
         var js = Script("new-plan.js");
-        Assert.Contains("new Intl.DisplayNames([window.VisitPlanningFormat ? window.VisitPlanningFormat.culture() : 'tr'], { type: 'region' })", js);
-        Assert.Contains("if (local && local !== code) return local;", js);
+        Assert.DoesNotContain("vp-np-country", js);
+        Assert.DoesNotContain("Intl.DisplayNames", js);
         Assert.Contains(".vp-locked-field .form-control:disabled", File.ReadAllText(Path.Combine(WebRoot(), "wwwroot", "assets", "css", "visit-planning.css")));
     }
 

@@ -79,6 +79,12 @@ public sealed class PlatformCentralAuditClient : ICentralAuditPlatformClient
             metadata["failureReason"] = failureReason;
         }
 
+        // DL-3 (G-d): the changed-field NAMES, only when set — never their values.
+        if (record.ChangedFields is { Count: > 0 } changedFields)
+        {
+            metadata["changedFields"] = changedFields;
+        }
+
         var payload = new
         {
             record.CorrelationId,

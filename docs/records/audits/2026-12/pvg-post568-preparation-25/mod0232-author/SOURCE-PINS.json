@@ -1,0 +1,193 @@
+{
+  "observed_at_utc": "2026-12-24T11:22:52.134300+00:00",
+  "source_head": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "source_not_expected_head": true,
+  "future_target": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+  "requested_profile": "inherited Codex; nooverride",
+  "actual_model": "unknown/unmeasured",
+  "actual_effort": "unknown/unmeasured",
+  "sources": [
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "blob": "8402078220f27fd1c243eb89ab1f71c374eca33b",
+      "git_raw_sha256": "eeac098d811fb7c08c27aa25afdbadd10fbbb4656a6af402c8735da37a02e315",
+      "bytes": 15550,
+      "lines": 100,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md",
+      "blob": "b6802eef35038df56970718f7c94444a235fb402",
+      "git_raw_sha256": "63a574a4cdd8e37dfabff26ad5faccc48efecc144d511e6289d40af60c3d10f3",
+      "bytes": 52813,
+      "lines": 741,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "blob": "d79d1431cda448137997c61a88072e83953d266e",
+      "git_raw_sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "bytes": 51000,
+      "lines": 409,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/MeddraCodingApplicationContracts.cs",
+      "blob": "3171ed8e14c301990c73288aae4f1b9e41e709a9",
+      "git_raw_sha256": "4c3c8b804ab6ccf81b3918bf5ba30204e432cda47d220fbf38dc5a78a0fd1ed0",
+      "bytes": 12998,
+      "lines": 343,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/InMemoryMeddraCodingApplicationService.cs",
+      "blob": "c3c6555cbe1ba4d1ec484c62afa9cd6b0865c090",
+      "git_raw_sha256": "29da396dbcb77b1bfbc7387ea104dc8568982a00aa289abd72fe7b193156b88f",
+      "bytes": 5780,
+      "lines": 156,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/MeddraCoding/MeddraCodingDomainContracts.cs",
+      "blob": "0e60f534242d66b15201eb8f02d9458e2b86da1b",
+      "git_raw_sha256": "fb57b1b76e1e200b0994c06fc704d99e5b2d728c3d5bfd835ce13196013d2186",
+      "bytes": 1674,
+      "lines": 53,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/MeddraCodingContractTests.cs",
+      "blob": "b4af687942f81bb43361d7477beee515f443f9e9",
+      "git_raw_sha256": "deba5dd4118c6b2ba3d5f452f83c1aed5f1023e90766ca436e0238c2d45d7b4d",
+      "bytes": 15046,
+      "lines": 397,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/MeddraCodingInMemoryServiceTests.cs",
+      "blob": "4642bf378494bd84e50d6aa8d41e2573c3796f23",
+      "git_raw_sha256": "f3324609c3536724ca4d7fbfcbd0db081d20e2062ddf175565e29b506c74d8b6",
+      "bytes": 19661,
+      "lines": 430,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/Diten.PvgService.MeddraCoding.Tests.csproj",
+      "blob": "f83e216c2a1e222716e1786edc67dad5e9589455",
+      "git_raw_sha256": "00689d64e1cf3fd684c2f8a376d5b8d7425bb088d326f44f0f843ea3229cdf34",
+      "bytes": 782,
+      "lines": 19,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-CASE-CATALOG.md",
+      "blob": "c5b47e1447da3889fc1c80fb39e920bf86522483",
+      "git_raw_sha256": "cda483dad0b10276c8393fc42d8d7fdfa805082396f1364abfabb012614d5cf9",
+      "bytes": 36026,
+      "lines": 127,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+      "blob": "25be999f06ebf7b2e88838319cf940effdb22bde",
+      "git_raw_sha256": "a97b5d156e9dbaed5c9aac66b841ae847aa811c02ca485f901e140f2427e2560",
+      "bytes": 2491,
+      "lines": 25,
+      "live_lf_normalized_equal": true
+    },
+    {
+      "ref": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/BESTE-HIGH-APPROVAL-REQUEST.md",
+      "blob": "1d8a93d39b42aad670af6097ba7b4a72f3a7a95c",
+      "git_raw_sha256": "7474c4c5070b9ed359a55d1479ba9cc3e00b297dec236f0ff4effe2333e5796c",
+      "bytes": 1911,
+      "lines": 20,
+      "live_lf_normalized_equal": true
+    }
+  ],
+  "six_technical_sources_unchanged_from_historical_ref": [
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/MeddraCodingApplicationContracts.cs",
+      "old_ref": "6c60d1648c8fee4038f39bff1b5288fa46702d97",
+      "old_blob": "3171ed8e14c301990c73288aae4f1b9e41e709a9",
+      "current_blob": "3171ed8e14c301990c73288aae4f1b9e41e709a9"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/InMemoryMeddraCodingApplicationService.cs",
+      "old_ref": "6c60d1648c8fee4038f39bff1b5288fa46702d97",
+      "old_blob": "c3c6555cbe1ba4d1ec484c62afa9cd6b0865c090",
+      "current_blob": "c3c6555cbe1ba4d1ec484c62afa9cd6b0865c090"
+    },
+    {
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/MeddraCoding/MeddraCodingDomainContracts.cs",
+      "old_ref": "6c60d1648c8fee4038f39bff1b5288fa46702d97",
+      "old_blob": "0e60f534242d66b15201eb8f02d9458e2b86da1b",
+      "current_blob": "0e60f534242d66b15201eb8f02d9458e2b86da1b"
+    },
+    {
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/MeddraCodingContractTests.cs",
+      "old_ref": "6c60d1648c8fee4038f39bff1b5288fa46702d97",
+      "old_blob": "b4af687942f81bb43361d7477beee515f443f9e9",
+      "current_blob": "b4af687942f81bb43361d7477beee515f443f9e9"
+    },
+    {
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/MeddraCodingInMemoryServiceTests.cs",
+      "old_ref": "6c60d1648c8fee4038f39bff1b5288fa46702d97",
+      "old_blob": "4642bf378494bd84e50d6aa8d41e2573c3796f23",
+      "current_blob": "4642bf378494bd84e50d6aa8d41e2573c3796f23"
+    },
+    {
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/Diten.PvgService.MeddraCoding.Tests.csproj",
+      "old_ref": "6c60d1648c8fee4038f39bff1b5288fa46702d97",
+      "old_blob": "f83e216c2a1e222716e1786edc67dad5e9589455",
+      "current_blob": "f83e216c2a1e222716e1786edc67dad5e9589455"
+    }
+  ],
+  "technical_body_normalized_sha256": "01fde7d4b52b397ed90fd9e443c964a72932bdc6c29c6e030d8e2c725f8be087",
+  "technical_body_unchanged": true,
+  "future_target_links": [
+    {
+      "target": "../pvg-next-preparation-2026-12-22/MOD-0232-CASE-CATALOG.md",
+      "resolves_from_future_target": true
+    },
+    {
+      "target": "../pvg-next-preparation-2026-12-22/MOD-0232-TEST-SHAPE.md",
+      "resolves_from_future_target": true
+    },
+    {
+      "target": "../pvg-next-preparation-2026-12-22/MOD-0232-TEST-MATRIX.md",
+      "resolves_from_future_target": true
+    },
+    {
+      "target": "../pvg-next-preparation-2026-12-22/MOD-0232-PREPARATION-DOR.md",
+      "resolves_from_future_target": true
+    },
+    {
+      "target": "../../../records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+      "resolves_from_future_target": true
+    },
+    {
+      "target": "../pvg-next-preparation-2026-12-22/BESTE-HIGH-APPROVAL-REQUEST.md",
+      "resolves_from_future_target": true
+    }
+  ],
+  "semantic_limit": "Targeted static source inspection only; no executable build/test or normalgate result. Historicaldiscovery notfresh.",
+  "authority_state": {
+    "beste_designated": true,
+    "beste_high_approval_received": false,
+    "normal_dispatch_bound": false,
+    "implementation_started": false,
+    "operational_runtime_authorized": false
+  }
+}

@@ -14,6 +14,7 @@ namespace Diten.CrmService.Application.Features.Commercial.PreOrders.Handlers.Qu
 public sealed class PreOrderQueryHandlers :
     IRequestHandler<GetPreOrderListQuery, Response<PreOrderPageDto>>,
     IRequestHandler<GetPreOrderByIdQuery, Response<PreOrderDto>>,
+    IRequestHandler<FindPreOrderIdempotentReplayQuery, Response<PreOrderDto>>,
     IRequestHandler<GetPreOrderContextQuery, Response<PreOrderContextDto>>,
     IRequestHandler<PreviewPreOrderQuery, Response<PreOrderPreviewDto>>,
     IRequestHandler<GetPharmacyOrderHistoryQuery, Response<PreOrderPharmacyHistoryDto>>,
@@ -70,13 +71,7 @@ public sealed class PreOrderQueryHandlers :
         IReadOnlyCollection<Guid>? reps = null;
         if (!visibility.All)
         {
-            var scope = (visibility.TeamReps ?? new HashSet<string>()).Select(r => Guid.TryParse(r, out var g) ? g : Guid.Empty)
-                .Where(g => g != Guid.Empty).ToHashSet();
-            if (visibility.CallerId is { } me)
-            {
-                scope.Add(me);
-            }
-
+            var scope = RepScope(visibility);
             reps = q.RepUserId is { } rep ? (scope.Contains(rep) ? new[] { rep } : Array.Empty<Guid>()) : scope;
         }
         else if (q.RepUserId is { } rep)
@@ -89,6 +84,19 @@ public sealed class PreOrderQueryHandlers :
         return (new PreOrderFilter(statuses, from, to, reps, visibility.All || q.RepUserId is not null ? null : visibility.CallerId, q.PharmacyAccountId,
             q.DepotAccountId, q.SkuId, q.LegalEntityId, q.CountryCode?.Trim().ToUpperInvariant(), q.AwaitingMe ? visibility.CallerId ?? Guid.Empty : null,
             PreOrderResults.Clean(q.Search)), null);
+    }
+
+    /// <summary>The caller's reps as ids: their team and themselves (the list and the pharmacy history share it).</summary>
+    private static HashSet<Guid> RepScope(PreOrderVisibility visibility)
+    {
+        var scope = (visibility.TeamReps ?? new HashSet<string>()).Select(r => Guid.TryParse(r, out var g) ? g : Guid.Empty)
+            .Where(g => g != Guid.Empty).ToHashSet();
+        if (visibility.CallerId is { } me)
+        {
+            scope.Add(me);
+        }
+
+        return scope;
     }
 
     public async Task<Response<PreOrderDto>> Handle(GetPreOrderByIdQuery request, CancellationToken ct)
@@ -108,6 +116,24 @@ public sealed class PreOrderQueryHandlers :
         return Response<PreOrderDto>.Success(_c.Dto(order, visibility));
     }
 
+    public async Task<Response<PreOrderDto>> Handle(FindPreOrderIdempotentReplayQuery request, CancellationToken ct)
+    {
+        if (_c.Tenant.TenantId is not { } tenantId)
+        {
+            return PreOrderResults.Invalid<PreOrderDto>("Tenant context is required.");
+        }
+
+        if (_c.CallerId is not { } me
+            || await _c.Orders.FindByIdempotencyKeyAsync(tenantId, me, request.Endpoint, request.Key, ct) is not { Idempotency: { } stored } order)
+        {
+            return PreOrderResults.NotFound<PreOrderDto>();
+        }
+
+        return PreOrderIdempotencyKeys.SameRequest(stored.Fingerprint, request.Fingerprint)
+            ? Response<PreOrderDto>.Success(_c.Dto(order, await _c.VisibilityAsync(tenantId, ct)), 201)
+            : PreOrderResults.Fail<PreOrderDto>(PreOrderErrors.IdempotencyKeyReused, "This Idempotency-Key was already used for another request.", 422);
+    }
+
     public async Task<Response<PreOrderContextDto>> Handle(GetPreOrderContextQuery request, CancellationToken ct)
     {
         if (_c.Tenant.TenantId is not { } tenantId)
@@ -121,15 +147,34 @@ public sealed class PreOrderQueryHandlers :
             return error;
         }
 
+        // MOD-0168-FU02: an asked depot passes the order's own check, the rep's countries included (AC-41); none asked, none checked
         var settings = await _c.SettingsAsync(tenantId, ct);
+        PreOrderSellingSide? side = null;
+        PreOrderRepScope? scope = null;
+        if (request.DepotAccountId is { } depotId)
+        {
+            (scope, var scopeError) = await _parts.Reps.ScopeAsync<PreOrderContextDto>(tenantId, seller, ct);
+            if (scopeError is not null)
+            {
+                return scopeError;
+            }
+
+            (side, var depotError) = await _parts.SellingSideOfDepotAsync<PreOrderContextDto>(tenantId, depotId, scope!, PreOrderPriceSources.Of(settings), ct);
+            if (depotError is not null)
+            {
+                return depotError;
+            }
+        }
+
         var le = seller!.LegalEntity;
-        var tier = PreOrderContext.TierFor(settings, le.CountryCode);
-        var mode = await _pricing.ModeAsync(tenantId, le, _c.Today, tier, ct);
+        var basis = PreOrderPriceBasis.Of(settings, le.CountryCode, side);
+        var mode = await _pricing.ModeAsync(tenantId, le, _c.Today, basis, ct);
         var managers = await _approval.ApproversOfAsync(_c.CallerId!.Value, ct);
         return Response<PreOrderContextDto>.Success(new PreOrderContextDto(le.Id, le.Code, le.Name, seller.Prefix, le.CountryCode.ToUpperInvariant(),
             le.BaseCurrencyCode.ToUpperInvariant(), mode.Mode == PricingModes.Priced ? PreOrderPriceModes.Priced : PreOrderPriceModes.Quantity,
-            mode.PriceList?.Currency, mode.PriceList, tier, settings.ApprovalMode,
-            new PreOrderApproverPreview(managers.Available, managers.Resolution, managers.PositionCode, managers.PositionName, managers.Managers)));
+            mode.PriceList?.Currency, basis.ForRep(mode.PriceList, scope), basis.Tier, settings.ApprovalMode,
+            new PreOrderApproverPreview(managers.Available, managers.Resolution, managers.PositionCode, managers.PositionName, managers.Managers),
+            side?.Distributor, basis.StateOf(mode.PriceList), basis.IsMainDistributors(mode.PriceList)));
     }
 
     public async Task<Response<PreOrderPreviewDto>> Handle(PreviewPreOrderQuery request, CancellationToken ct)
@@ -151,16 +196,50 @@ public sealed class PreOrderQueryHandlers :
             return error;
         }
 
+        // MOD-0168-FU02 §4.3: a given pharmacy and a given depot pass the order's own checks (AC-41); without them nothing is checked.
+        // The depot brings the distributor the order would keep (§4.1)
+        var settings = await _c.SettingsAsync(tenantId, ct);
+        PreOrderSellingSide? side = null;
+        PreOrderRepScope? scope = null;
+        var destination = PreOrderDestination.None;
+        if (request.Input is { } asked && (asked.PharmacyAccountId is not null || asked.DepotAccountId is not null))
+        {
+            (scope, var scopeError) = await _parts.Reps.ScopeAsync<PreOrderPreviewDto>(tenantId, seller, ct);
+            if (scopeError is not null)
+            {
+                return scopeError;
+            }
+
+            if (asked.PharmacyAccountId is { } pharmacyId)
+            {
+                var (pharmacy, pharmacyError) = await _parts.PharmacyAccountAsync<PreOrderPreviewDto>(tenantId, pharmacyId, scope!, ct);
+                if (pharmacyError is not null)
+                {
+                    return pharmacyError;
+                }
+
+                destination = PreOrderDestination.Of(pharmacy!.CountryRef);
+            }
+
+            if (asked.DepotAccountId is { } depotId)
+            {
+                (side, var depotError) = await _parts.SellingSideOfDepotAsync<PreOrderPreviewDto>(tenantId, depotId, scope!, PreOrderPriceSources.Of(settings), ct);
+                if (depotError is not null)
+                {
+                    return depotError;
+                }
+            }
+        }
+
         var (built, linesError) = await _parts.LinesAsync<PreOrderPreviewDto>(lines, ct);
         if (linesError is not null)
         {
             return linesError;
         }
 
-        var settings = await _c.SettingsAsync(tenantId, ct);
         var le = seller!.LegalEntity;
-        var tier = PreOrderContext.TierFor(settings, le.CountryCode);
-        var result = await _pricing.EvaluateAsync(tenantId, le.Id, le.CountryCode, _c.Today, tier, built!, ct);
+        var basis = PreOrderPriceBasis.Of(settings, le.CountryCode, side);
+        var result = await _pricing.EvaluateAsync(tenantId, le.Id, le.CountryCode, _c.Today, basis, built!, destination, ct);
         if (result.Mode != PricingModes.Priced && built!.Any(l => l.DiscountPct is not null))
         {
             return PreOrderResults.Fail<PreOrderPreviewDto>(PreOrderErrors.DiscountNotAllowed, "No price list is in force: a discount cannot be entered.", 400);
@@ -179,11 +258,13 @@ public sealed class PreOrderQueryHandlers :
 
         var fx = await _pricing.FxAsync(tenantId, le.Id, result.Mode == PricingModes.Priced ? result.Currency : null, le.BaseCurrencyCode.ToUpperInvariant(),
             result.Totals?.Gross, _c.Today, ct);
-        return Response<PreOrderPreviewDto>.Success(new PreOrderPreviewDto(result.Mode, result.Currency, result.PriceList, tier, result.Outcome,
+        return Response<PreOrderPreviewDto>.Success(new PreOrderPreviewDto(result.Mode, result.Currency, basis.ForRep(result.PriceList, scope), basis.Tier,
+            result.Outcome,
             result.Lines.Select(l => new PreOrderPreviewLineDto(l.LineNo, l.SkuId, l.Outcome, l.UnitPrice, l.VatRate, l.NetAmount, l.VatAmount, l.FreeQuantity,
                 l.MfRatioPct, l.CombinedDiscountPct, l.Findings.Select(f => PreOrderMapping.ToDto(PreOrderPricing.Finding(f))).ToList(), l.Rule?.RuleKey,
                 l.Rule?.RuleVersion)).ToList(),
-            result.Totals, fx, reasons.Count > 0, reasons, result.RuleSetFingerprint));
+            result.Totals, fx, reasons.Count > 0, reasons, result.RuleSetFingerprint, side?.Distributor, basis.StateOf(result.PriceList),
+            basis.IsMainDistributors(result.PriceList)));
     }
 
     public async Task<Response<PreOrderPharmacyHistoryDto>> Handle(GetPharmacyOrderHistoryQuery request, CancellationToken ct)
@@ -194,13 +275,17 @@ public sealed class PreOrderQueryHandlers :
         }
 
         var (order, visibility) = await _c.LoadVisibleAsync(tenantId, request.PreOrderId, ct);
-        if (order is null || (!visibility.All && !visibility.IsApprover(order)))
+        if (order is null)
         {
             return PreOrderResults.NotFound<PreOrderPharmacyHistoryDto>();
         }
 
+        // MOD-0168-FU01 (K-FC-9, K-PO-7): read-all and the order's approver read every order of the pharmacy; anyone else who sees
+        // the order reads the rows the order LIST would show them (own + team, or approver) — in the query, before the row limit
+        var everyRow = visibility.All || visibility.IsApprover(order);
         var from = _c.Now.AddMonths(-PreOrderLimits.PharmacyHistoryMonths);
-        var (items, _) = await _c.Orders.ListAsync(tenantId, new PreOrderFilter(CreatedFrom: from, PharmacyAccountId: order.Pharmacy.AccountId), 0,
+        var (items, _) = await _c.Orders.ListAsync(tenantId, new PreOrderFilter(CreatedFrom: from, PharmacyAccountId: order.Pharmacy.AccountId,
+            RepUserIds: everyRow ? null : RepScope(visibility), OrApproverUserId: everyRow ? null : visibility.CallerId), 0,
             PreOrderLimits.PharmacyHistoryMax, ct);
         // submitted orders only (a draft / a discarded draft is not history); W6-FIX-e G-18 — the order under decision is not
         // its own history, so it is left out of the rows AND the months (other pending orders stay with their status)

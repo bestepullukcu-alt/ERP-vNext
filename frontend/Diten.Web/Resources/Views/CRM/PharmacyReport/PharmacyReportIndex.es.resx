@@ -47,6 +47,7 @@
   <data name="GeneralNote" xml:space="preserve"><value>Valoración general</value></data>
   <data name="OptionsUnavailable" xml:space="preserve"><value>No se pudieron cargar las opciones.</value></data>
   <data name="StockTitle" xml:space="preserve"><value>Stock por producto</value></data>
+  <data name="StockQuantity" xml:space="preserve"><value>Cant. (cajas)</value></data>
   <data name="NearExpiry" xml:space="preserve"><value>Próximo a caducar</value></data>
   <data name="ReturnIssue" xml:space="preserve"><value>Problema de devolución</value></data>
   <data name="RemoveRow" xml:space="preserve"><value>Quitar</value></data>
@@ -93,6 +94,7 @@
   <data name="AnswerYes" xml:space="preserve"><value>Sí</value></data>
   <data name="AnswerNo" xml:space="preserve"><value>No</value></data>
   <data name="SumStock" xml:space="preserve"><value>Stock: {0} / {1}</value></data>
+  <data name="SumStockQuantity" xml:space="preserve"><value>Cantidades indicadas: {0} / {1}</value></data>
   <data name="SumSales" xml:space="preserve"><value>Tendencia de ventas: {0} / {1}</value></data>
   <data name="SumCompetitors" xml:space="preserve"><value>Competidores: {0}</value></data>
   <data name="SumAeYes" xml:space="preserve"><value>Acontecimiento adverso notificado</value></data>
@@ -114,6 +116,7 @@
   <data name="Amended" xml:space="preserve"><value>Corrección registrada.</value></data>
   <data name="WindowClosed" xml:space="preserve"><value>Han pasado los 60 minutos; introduzca un motivo para enviar una corrección.</value></data>
   <data name="ErrStockLevel" xml:space="preserve"><value>Elija el nivel de stock.</value></data>
+  <data name="ErrStockQuantity" xml:space="preserve"><value>Introduzca un número entero de 0 a 100.000.</value></data>
   <data name="ErrTrend" xml:space="preserve"><value>Elija la tendencia de ventas.</value></data>
   <data name="ErrCompetitors" xml:space="preserve"><value>Elija un competidor o «Sin competidor».</value></data>
   <data name="ErrAe" xml:space="preserve"><value>Responda a la pregunta de acontecimiento adverso.</value></data>
@@ -145,4 +148,9 @@
   <data name="Err_permission_denied" xml:space="preserve"><value>No tiene permiso para esto.</value></data>
   <data name="Err_unavailable" xml:space="preserve"><value>No se pudo contactar con el servidor; sus respuestas se conservan en esta pantalla.</value></data>
   <data name="Err_generic" xml:space="preserve"><value>No se pudo completar la operación.</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>Visita corta</value></data>
+  <data name="LightStockHint" xml:space="preserve"><value>Opcional: si añade un producto, elija también su nivel de stock.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Buscando…</value></data>
+  <data name="SearchFailed" xml:space="preserve"><value>No se pudo completar la búsqueda. Vuelva a escribir para reintentarlo.</value></data>
+  <data name="SearchNone" xml:space="preserve"><value>Sin resultados.</value></data>
 </root>

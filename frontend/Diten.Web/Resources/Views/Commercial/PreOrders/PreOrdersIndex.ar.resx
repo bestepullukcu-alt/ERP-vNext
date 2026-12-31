@@ -235,6 +235,9 @@
   <data name="Ev_changes_requested" xml:space="preserve">
     <value>طُلبت تعديلات</value>
   </data>
+  <data name="Ev_withdrawn" xml:space="preserve">
+    <value>سحبه المندوب من الموافقة</value>
+  </data>
   <data name="Ev_transmission_attempted" xml:space="preserve">
     <value>جارٍ الإرسال إلى المستودع</value>
   </data>
@@ -485,7 +488,7 @@
     <value>يرسل إعداد المستأجر كل طلب إلى المدير.</value>
   </data>
   <data name="Need_soft" xml:space="preserve">
-    <value>يتجاوز أحد البنود حدًا مرنًا.</value>
+    <value>يتجاوز أحد البنود حدًا مرنًا أو تنقصه معلومات.</value>
   </data>
   <data name="Approver_line" xml:space="preserve">
     <value>المعتمِد: {0}</value>
@@ -528,6 +531,9 @@
   </data>
   <data name="SignedNote" xml:space="preserve">
     <value>جزء من مستند الطلب.</value>
+  </data>
+  <data name="SignAgainDistributor" xml:space="preserve">
+    <value>تغيّر الموزّع الذي يبيع عبر هذا المستودع، لذلك حُذف التوقيع. اطلب من الصيدلي التوقيع مرة أخرى ثم أرسل الطلب.</value>
   </data>
   <data name="Resign" xml:space="preserve">
     <value>التوقيع مجددًا</value>
@@ -591,6 +597,15 @@
   </data>
   <data name="CancelConfirm" xml:space="preserve">
     <value>إلغاء الطلب</value>
+  </data>
+  <data name="CancelOnlyConfirm" xml:space="preserve">
+    <value>لا يمكن فتح طلب جديد. هل تريد إلغاء هذا الطلب فقط؟</value>
+  </data>
+  <data name="OrderPharmacyGone" xml:space="preserve">
+    <value>لم يعد من الممكن استخدام صيدلية الطلب.</value>
+  </data>
+  <data name="OrderDepotGone" xml:space="preserve">
+    <value>لم يعد من الممكن استخدام مستودع الطلب.</value>
   </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>أُلغي الطلب المسبق.</value>
@@ -692,7 +707,7 @@
     <value>إعداد المستأجر: كل طلب مسبق يذهب إلى المدير.</value>
   </data>
   <data name="Why_me_soft" xml:space="preserve">
-    <value>يتجاوز أحد البنود حدًا مرنًا:</value>
+    <value>يتجاوز أحد البنود حدًا مرنًا أو تنقصه معلومات:</value>
   </data>
   <data name="YouAreReportsTo" xml:space="preserve">
     <value>أنت في منصب المدير المباشر لـ {0} ({1}).</value>

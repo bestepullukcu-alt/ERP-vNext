@@ -38,8 +38,9 @@ public sealed class PreOrderB0aHistoryTests : PreOrderTestBase
         var again = Ok(await W.Send(new UpdatePreOrderCommand(draft.Id,
             new PreOrderInput(PreOrderWorld.Pharmacy, PreOrderWorld.DepotNoEmail, date, "Aralık siparişi", null, [Line("TUT", 30, (10, 2), 5m), Line("ALM", 10)]))));
         var second = again.Events.Last(e => e.Type == PreOrderEventTypes.Updated).Payload;
-        Assert.Equal(new[] { "depot.new", "depot.old", "note.new", "note.old" }, second.Keys.OrderBy(k => k, StringComparer.Ordinal));
+        Assert.Equal(new[] { "depot.new", "depot.old", "distributor.new", "distributor.old", "note.new", "note.old" }, second.Keys.OrderBy(k => k, StringComparer.Ordinal));
         Assert.Equal((PreOrderWorld.Depot.ToString("D"), PreOrderWorld.DepotNoEmail.ToString("D")), (second["depot.old"], second["depot.new"]));
+        Assert.Equal((second["depot.old"], second["depot.new"]), (second["distributor.old"], second["distributor.new"])); // MOD-0168-FU02: each depot sells itself
         Assert.Equal(("Kasım siparişi", "Aralık siparişi"), (second["note.old"], second["note.new"]));
 
         // K-3 (CT 2026-11-13): the pharmacy and the visit the update replaces — ids only, old → new; nothing else in the row
@@ -96,7 +97,7 @@ public sealed class PreOrderB0aHistoryTests : PreOrderTestBase
 
         var stored = W.Stored(draft.Id);
         var created = stored.Events.Single(e => e.Type == PreOrderEventTypes.Created).Payload;
-        Assert.Equal(new[] { "code", "depot", "lines", "pharmacy" }, created.Keys.OrderBy(k => k, StringComparer.Ordinal));
+        Assert.Equal(new[] { "code", "depot", "distributor", "lines", "pharmacy" }, created.Keys.OrderBy(k => k, StringComparer.Ordinal));
         Assert.Equal((draft.Code, PreOrderWorld.Pharmacy.ToString("D"), PreOrderWorld.Depot.ToString("D"), "LS-TUT q=20 mf=10+2 d=5"),
             (created["code"], created["pharmacy"], created["depot"], created["lines"]));
         Assert.DoesNotContain("@", JsonSerializer.Serialize(stored.Events), StringComparison.Ordinal); // §21: no e-mail address

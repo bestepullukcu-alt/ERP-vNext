@@ -214,6 +214,8 @@ public static partial class NotificationTemplateSeed
             }))
             // BL-454 slice 2 stage D — the invitation's 1.1.0 (seven languages, no link) carried forward to 1.2.0.
             .Concat(TenantLocales.Select(locale => (TenantInviteV11(locale), TenantInvite(locale))))
+            // MOD-0168-FU02 DL-5 — the pre-order mails whose text changed when the distributor became the seller.
+            .Concat(PreOrderUpgrades())
             .ToList();
 
     /// <summary>The two languages the 1.0.0 tenant lifecycle mails were written in.</summary>

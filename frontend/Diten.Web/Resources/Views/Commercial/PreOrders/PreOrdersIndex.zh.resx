@@ -235,6 +235,9 @@
   <data name="Ev_changes_requested" xml:space="preserve">
     <value>已要求修改</value>
   </data>
+  <data name="Ev_withdrawn" xml:space="preserve">
+    <value>代表已从审批中撤回</value>
+  </data>
   <data name="Ev_transmission_attempted" xml:space="preserve">
     <value>正在转交经销商</value>
   </data>
@@ -485,7 +488,7 @@
     <value>租户设置要求每个订单都由经理审批。</value>
   </data>
   <data name="Need_soft" xml:space="preserve">
-    <value>有明细行超出软限额。</value>
+    <value>有明细行超出软限额或缺少信息。</value>
   </data>
   <data name="Approver_line" xml:space="preserve">
     <value>审批人：{0}</value>
@@ -528,6 +531,9 @@
   </data>
   <data name="SignedNote" xml:space="preserve">
     <value>属于订单单据的一部分。</value>
+  </data>
+  <data name="SignAgainDistributor" xml:space="preserve">
+    <value>通过该经销商销售的公司已变更，因此签名已被删除。请让药剂师重新签名，然后再发送。</value>
   </data>
   <data name="Resign" xml:space="preserve">
     <value>重新签名</value>
@@ -591,6 +597,15 @@
   </data>
   <data name="CancelConfirm" xml:space="preserve">
     <value>取消订单</value>
+  </data>
+  <data name="CancelOnlyConfirm" xml:space="preserve">
+    <value>无法新建订单。仅取消此订单吗？</value>
+  </data>
+  <data name="OrderPharmacyGone" xml:space="preserve">
+    <value>订单中的药店已无法使用。</value>
+  </data>
+  <data name="OrderDepotGone" xml:space="preserve">
+    <value>订单中的经销商已无法使用。</value>
   </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>预订单已取消。</value>
@@ -692,7 +707,7 @@
     <value>租户设置：每个预订单都由经理审批。</value>
   </data>
   <data name="Why_me_soft" xml:space="preserve">
-    <value>有明细行超出软限额：</value>
+    <value>有明细行超出软限额或缺少信息：</value>
   </data>
   <data name="YouAreReportsTo" xml:space="preserve">
     <value>您是 {0} 的直属上级岗位（{1}）。</value>

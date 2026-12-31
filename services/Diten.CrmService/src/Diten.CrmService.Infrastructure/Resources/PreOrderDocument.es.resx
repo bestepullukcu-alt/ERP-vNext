@@ -46,4 +46,12 @@
   <data name="DepotEmail" xml:space="preserve"><value>Correo del distribuidor</value></data>
   <data name="ListSubtotal" xml:space="preserve"><value>Subtotal (lista, sin IVA)</value></data>
   <data name="DiscountAmount" xml:space="preserve"><value>Descuento</value></data>
+  <data name="Buyer" xml:space="preserve"><value>Comprador (farmacia)</value></data>
+  <data name="Supplier" xml:space="preserve"><value>Proveedor</value></data>
+  <data name="DeliveringDepot" xml:space="preserve"><value>Depósito de entrega</value></data>
+  <data name="DeliveringDepotEmail" xml:space="preserve"><value>Correo del depósito</value></data>
+  <data name="DisclaimerSeller" xml:space="preserve"><value>Esto es un prepedido; el distribuidor vendedor emite la factura.</value></data>
+  <data name="QuantityModeSeller" xml:space="preserve"><value>Solo cantidades: el distribuidor vendedor aplica el precio.</value></data>
+  <data name="Title_depot_delivering" xml:space="preserve"><value>Prepedido — copia del depósito de entrega</value></data>
+  <data name="EnglishOnly" xml:space="preserve"><value>Este documento aún no se puede imprimir en el idioma del destinatario; se emite en inglés.</value></data>
 </root>

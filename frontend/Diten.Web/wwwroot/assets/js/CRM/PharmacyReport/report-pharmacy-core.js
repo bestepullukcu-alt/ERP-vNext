@@ -5,13 +5,17 @@
  * what is missing BEFORE the submit — the server's missing[] always wins.
  *
  *   STEPS / stepOf(missing)            the mockup's six pharmacy steps; a missing answer → its step
+ *   isLight(prefill) / stepsOf(light)  WP-VW-W4-FIX-g — a short visit: General · Stock and shelf (optional) · Safety · Summary
  *   productIdsOf(prefill)              the plan's products (the pre-fill's competitor probes, in plan order)
  *   competitorsListed(prefill)         MDM answered for the first plan product ⇒ "competitor or none" is asked (server rule)
  *   gskuProductIds(pharmacy, map)      the global products of the stock then sales GSKUs, once each (W4-FIX-d G-9)
  *   draftOf(prefill)                   the editable body (every list / object present; OffLabelRequest never sent)
  *   seedRows(pharmacy, gskus, ids)     one stock + one sales row per GSKU of a plan product (existing rows kept)
  *   missing(body, ctx)                 the server's pharmacy completeness: AE (+ note), met role, visit kind, every stock
- *                                      row's level, every sales row's TREND (boxes / month optional), competitor or none
+ *                                      row's level, every sales row's TREND (boxes / month and the stock quantity
+ *                                      optional), competitor or none
+ *   sentBody(body, light)              what a submit / correction sends: a short report without its unanswered sales rows
+ *   boxesOf / stockQtyOf(text)         an optional whole number 0..100000 → { value, error } (W4-FIX-f: the stock boxes)
  *   proposalErrors(name, company)      a "not in the list" competitor needs a name and a company (≤ 200)
  *   toggleCompetitor / addProposal     the competitor chips; a proposal is { competitorProductId: null, proposed: true }
  *   requestBody(id, body, version)     the draft / submit body; amendBody(reason, …) the reasoned correction
@@ -37,6 +41,11 @@
     /** The mockup's pharmacy steps (03-rapor): Genel → Stok ve raf → Sipariş ve satış → Rakip ve tavsiye → Güvenlik → Özet. */
     const STEPS = ['general', 'stock', 'order', 'market', 'safety', 'summary'];
 
+    /** WP-VW-W4-FIX-g — the short report of a short visit: no order / sales step, no competitor step. */
+    const SHORT_STEPS = ['general', 'stock', 'safety', 'summary'];
+    const isLight = prefill => !!prefill && prefill.visitDepth === 'light';
+    const stepsOf = light => (light ? SHORT_STEPS : STEPS);
+
     /** The BRD sets of a pharmacy report (the pre-fill's optionSets). */
     const SETS = {
         metRole: 'crm-pharmacy-met-role', stockLevel: 'crm-pharmacy-stock-level', shelf: 'crm-shelf-position',
@@ -48,6 +57,7 @@
     const MAX_NOTE = 4000;
     const MAX_REASON = 500;
     const MAX_BOXES = 100000;
+    const MAX_STOCK_QUANTITY = 100000; // W4-FIX-f — VisitReportV2Limits.MaxStockQuantity
     const MAX_REQUESTS = 50;
 
     const clone = v => JSON.parse(JSON.stringify(v == null ? null : v));
@@ -104,7 +114,7 @@
                 metRoleCode: g.metRoleCode || null, generalNote: g.generalNote || ''
             },
             pharmacy: {
-                stock: arr(p.stock).map(r => ({ gskuId: r.gskuId, levelCode: r.levelCode || null, nearExpiry: !!r.nearExpiry, returnIssue: !!r.returnIssue })),
+                stock: arr(p.stock).map(r => ({ gskuId: r.gskuId, levelCode: r.levelCode || null, nearExpiry: !!r.nearExpiry, returnIssue: !!r.returnIssue, quantity: r.quantity == null ? null : r.quantity })),
                 shelf: { positionCode: shelf.positionCode || null, materialStand: !!shelf.materialStand, photoEvidenceId: shelf.photoEvidenceId || null },
                 sales: arr(p.sales).map(r => ({ gskuId: r.gskuId, trendCode: r.trendCode || null, boxesPerMonth: r.boxesPerMonth == null ? null : r.boxesPerMonth })),
                 competitors: arr(p.competitors).map(c => ({
@@ -128,14 +138,19 @@
         p.sales = arr(p.sales);
         const ids = arr(productIds);
         arr(gskus).filter(g => g && g.id && ids.indexOf(g.productId) > -1).forEach(g => {
-            if (!p.stock.some(r => r.gskuId === g.id)) { p.stock.push({ gskuId: g.id, levelCode: null, nearExpiry: false, returnIssue: false }); }
+            if (!p.stock.some(r => r.gskuId === g.id)) { p.stock.push({ gskuId: g.id, levelCode: null, nearExpiry: false, returnIssue: false, quantity: null }); }
             if (!p.sales.some(r => r.gskuId === g.id)) { p.sales.push({ gskuId: g.id, trendCode: null, boxesPerMonth: null }); }
         });
         return p;
     };
 
-    /** A GSKU the rep adds by search (outside the plan products): a stock and a sales row. */
-    const addGsku = (pharmacy, gskuId) => seedRows(pharmacy, [{ id: gskuId, productId: '*' }], ['*']);
+    /** A GSKU the rep adds by search (outside the plan products): a stock and a sales row. WP-VW-W4-FIX-g — on a short
+     *  report the stock row only: the sales step is not there, so its answer cannot be asked. */
+    const addGsku = (pharmacy, gskuId, light) => {
+        const p = seedRows(pharmacy, [{ id: gskuId, productId: '*' }], ['*']);
+        if (light) { p.sales = arr(pharmacy && pharmacy.sales); }
+        return p;
+    };
 
     const removeGsku = (pharmacy, gskuId) => {
         const p = clone(pharmacy) || {};
@@ -156,9 +171,17 @@
         need(s.adverseEvent !== true || !blank(s.adverseEventNote), 'safety', null, 'adverseEventNote');
         need(!blank(g.metRoleCode), 'general', null, 'metRoleCode');
         arr(p.stock).forEach(r => need(!blank(r.levelCode), 'pharmacy', r.gskuId, 'stock.levelCode'));
-        arr(p.sales).forEach(r => need(!blank(r.trendCode), 'pharmacy', r.gskuId, 'sales.trendCode'));
-        need(!(ctx && ctx.competitorsListed) || arr(p.competitors).length > 0 || p.noCompetitor === true, 'pharmacy', null, 'competitors');
+        arr(p.sales).forEach(r => need((ctx && ctx.light) || !blank(r.trendCode), 'pharmacy', r.gskuId, 'sales.trendCode'));
+        need((ctx && ctx.light) || !(ctx && ctx.competitorsListed) || arr(p.competitors).length > 0 || p.noCompetitor === true, 'pharmacy', null, 'competitors');
         return out;
+    };
+
+    /** WP-VW-W4-FIX-g (F-6) — the short report has no sales step: a sales row left in a draft without its trend is not sent
+     *  (VisitReportV2Rules.DropUnansweredSales). A full report is sent as it is. */
+    const sentBody = (body, light) => {
+        const b = clone(body) || {};
+        if (light && b.pharmacy) { b.pharmacy.sales = arr(b.pharmacy.sales).filter(r => !blank(r.trendCode)); }
+        return b;
     };
 
     /** A missing answer → the step that asks it. */
@@ -230,14 +253,20 @@
         return c;
     };
 
-    // ── the sales numbers ───────────────────────────────────────────────────────────────────────────────────
-    /** Boxes / month: optional, a whole number 0..100000; '' = not given (null). */
-    const boxesOf = text => {
+    // ── the numbers (both optional) ─────────────────────────────────────────────────────────────────────────
+    /** A whole number 0..max; '' = not given (null); anything else = null + the error's text key. */
+    const countOf = (text, max, errorText) => {
         if (blank(text)) { return { value: null, error: null }; }
         const n = Number(String(text).trim());
-        if (!Number.isInteger(n) || n < 0 || n > MAX_BOXES) { return { value: null, error: 'ErrBoxes' }; }
+        if (!Number.isInteger(n) || n < 0 || n > max) { return { value: null, error: errorText }; }
         return { value: n, error: null };
     };
+
+    /** Boxes / month of a sales row. */
+    const boxesOf = text => countOf(text, MAX_BOXES, 'ErrBoxes');
+
+    /** W4-FIX-f — the boxes in stock of a stock row (0 = counted, none; null = not given). */
+    const stockQtyOf = text => countOf(text, MAX_STOCK_QUANTITY, 'ErrStockQuantity');
 
     // ── the wire ─────────────────────────────────────────────────────────────────────────────────────────────
     const requestBody = (plannedVisitId, body, version) => {
@@ -331,10 +360,10 @@
     const headerParts = (target, day) => [target && target.name, target && target.city, day].filter(x => typeof x === 'string' && x.trim());
 
     return {
-        KIND, STEPS, SETS, MAX_NAME, MAX_NOTE, MAX_REASON, MAX_BOXES, MAX_REQUESTS, AMEND_CODE, ERROR_CODES,
+        KIND, STEPS, SHORT_STEPS, isLight, stepsOf, SETS, MAX_NAME, MAX_NOTE, MAX_REASON, MAX_BOXES, MAX_STOCK_QUANTITY, MAX_REQUESTS, AMEND_CODE, ERROR_CODES,
         productIdsOf, gskuProductIds, competitorsListed, competitorOptions, draftOf, seedRows, addGsku, removeGsku,
-        missing, stepOf, missingByStep, missingKey, toggleCompetitor, proposalErrors, addProposal, setNoCompetitor,
-        cycleAdvantage, boxesOf, requestBody, amendBody, reasonError, modeOf, errorKey, isAmendRefusal, serverMissing,
+        missing, sentBody, stepOf, missingByStep, missingKey, toggleCompetitor, proposalErrors, addProposal, setNoCompetitor,
+        cycleAdvantage, boxesOf, stockQtyOf, requestBody, amendBody, reasonError, modeOf, errorKey, isAmendRefusal, serverMissing,
         optionLabel, optionsOf, contactDetail, headerParts, referenceOptions
     };
 }));

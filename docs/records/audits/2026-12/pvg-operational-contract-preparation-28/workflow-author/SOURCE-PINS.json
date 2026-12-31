@@ -1,0 +1,860 @@
+{
+  "schema": "pvg-source-pins-v1",
+  "artifact_kind": "evidence-preparation-draft-not-signed-runtime-closed",
+  "source_root": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+  "future_main_document": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/WORKFLOW-CONSUMPTION-DRAFT.md",
+  "requested_model_effort": "inherited Codex; no override",
+  "actual_model_effort": "unknown/unmeasured",
+  "source_byte_rule": "git_raw_* measures git cat-file blob bytes; disk_raw_* measures separate working-tree bytes. CRLF disk differences never replace canonical Git pin.",
+  "scope": "Same PVG M103 continuation; no new module/discovery/Blueprint/full-reference audit. No MOD-0023 source audit performed.",
+  "external_file_inputs": [],
+  "sources": [
+    {
+      "key": "AGENTS",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "AGENTS.md",
+      "blob_oid": "afc8983d0b5df5b790852cda90a1bf381627e58f",
+      "git_raw_sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d",
+      "git_raw_bytes": 21989,
+      "utf8_line_count": 310,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 310
+        }
+      ],
+      "read_scope": "Execution contract; authority and rule map",
+      "disk_raw_sha256": "823e325166ad26c4695910288e51feffc3a23bf71cb847c074240f8f84a5f381",
+      "disk_raw_bytes": 22299,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "TENANCY",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/multi-tenancy.md",
+      "blob_oid": "0375cd4722022e3c2226f8b3743b7a09fbf5aded",
+      "git_raw_sha256": "4ba429f6729e4d6a073cc992044c4672675334e9021bb6708243fa6c1fe530f5",
+      "git_raw_bytes": 4760,
+      "utf8_line_count": 65,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 65
+        }
+      ],
+      "read_scope": "Always rule",
+      "disk_raw_sha256": "026b3c612c4bc4402215a34b56e4459a924deb2e9e16840175811f10f296413e",
+      "disk_raw_bytes": 4825,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "SECURITY",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/security-jwt.md",
+      "blob_oid": "8693b95babf4a9741f472878037e58fa7b9aa752",
+      "git_raw_sha256": "1b99d7630fe883ff7babf1c6bdb9372215400d8c10580a12532698355a1996c5",
+      "git_raw_bytes": 2882,
+      "utf8_line_count": 55,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 55
+        }
+      ],
+      "read_scope": "Always rule",
+      "disk_raw_sha256": "ac26349504eabae651c7f04ea8e81daaf188750ee00e5bda55ce3a4aed8e0aa0",
+      "disk_raw_bytes": 2936,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "GIT",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/git-safety.md",
+      "blob_oid": "52868ae1af8269657cebabdd8dc72cb2486d191d",
+      "git_raw_sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+      "git_raw_bytes": 5001,
+      "utf8_line_count": 87,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 87
+        }
+      ],
+      "read_scope": "Always rule",
+      "disk_raw_sha256": "91e467e3243ab5e8b32bc890854508a6af0bf53e30e66b189dbd1cfb969ae74a",
+      "disk_raw_bytes": 5088,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "STYLE",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/code-style.md",
+      "blob_oid": "dd89464c42e4a093d2d6f0da303cf765985df87c",
+      "git_raw_sha256": "1d22691f317acddaafe8b24dbefa131cf9987bdccfe0aa352a6bc1ed14f24f63",
+      "git_raw_bytes": 7831,
+      "utf8_line_count": 238,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 238
+        }
+      ],
+      "read_scope": "Always rule; combined initial read and final tail",
+      "disk_raw_sha256": "92e72d40029336bbb69291604f96eacc142a1c6500678aa596d2e95a388d978e",
+      "disk_raw_bytes": 8069,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "DOCS",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/docs-organization.md",
+      "blob_oid": "102f158077a0e27eb2dbf7255b37918fa476f905",
+      "git_raw_sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+      "git_raw_bytes": 8891,
+      "utf8_line_count": 159,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 159
+        }
+      ],
+      "read_scope": "Always rule; five questions",
+      "disk_raw_sha256": "c9d363f5eb7275e5c0ccf460abaa6d03fb16f862d6cbb7f4df9711bdbca0cacb",
+      "disk_raw_bytes": 9050,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "XMC",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/cross-module-change-consent.md",
+      "blob_oid": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01",
+      "git_raw_sha256": "ac5c6012cc9af7b1de8631e9ee1208776e7acb2f1cc6754cdca1811368dece2a",
+      "git_raw_bytes": 4057,
+      "utf8_line_count": 68,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 68
+        }
+      ],
+      "read_scope": "Always rule",
+      "disk_raw_sha256": "6e3d7675c3e3f2c3ac8ced1258a91908df9ce9332b4e8e4745c95cee11bd8802",
+      "disk_raw_bytes": 4125,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "PIPELINE",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/pipeline-behaviors.md",
+      "blob_oid": "c1faa7e5925be40726195f6f5dd4ebe7381b9eb5",
+      "git_raw_sha256": "8b3a6ade05292631515a1e63f454676e203968c2f591bfd3135df48c6e6fdfab",
+      "git_raw_bytes": 9020,
+      "utf8_line_count": 268,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 80
+        }
+      ],
+      "read_scope": "Relevant rule: behavior order and separate audit requirement; not proof of PVG registration",
+      "disk_raw_sha256": "c328d43dbb2faa4eb1bd7130fb56b86bc410aa883f3be388b9d38f51ff03310c",
+      "disk_raw_bytes": 9288,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "AUDIT",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": ".antigravity/rules/audit-trail-standard.md",
+      "blob_oid": "52acbda8e02021874f49e76e6e1d3ee8140bbf9c",
+      "git_raw_sha256": "d69dee79b5b0c440615bd88b08790b3d1c85a8d4e3687d0e77ac1d59fd0545d5",
+      "git_raw_bytes": 35032,
+      "utf8_line_count": 383,
+      "read_ranges": [
+        {
+          "start": 121,
+          "end": 216
+        }
+      ],
+      "read_scope": "Relevant K2/K4 sections 4 and 5",
+      "disk_raw_sha256": "fc15dc239e4a7f3191ce313e7b5faf5e186097c32c8ffc23e22b0d1158ab35a1",
+      "disk_raw_bytes": 35415,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "CARD",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/guides/operations/control-tower-operating-card.md",
+      "blob_oid": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+      "git_raw_sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+      "git_raw_bytes": 101350,
+      "utf8_line_count": 932,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 100
+        },
+        {
+          "start": 362,
+          "end": 514
+        },
+        {
+          "start": 774,
+          "end": 831
+        }
+      ],
+      "read_scope": "Card changes, section 0 and section 7",
+      "disk_raw_sha256": "5fa81b64c681b955e7c48f9fa95a1fceb080e92cc7770ad8e935d630e0c6fcf0",
+      "disk_raw_bytes": 102282,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "SOP",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/guides/operations/control-tower-sop.md",
+      "blob_oid": "2cebb8e4eb32e4da2fd690e2fe8124e1ea48ebbe",
+      "git_raw_sha256": "ded8fb4d85e921b20e651454ca547712c7cb4f391507a8a1935a9801598a51fe",
+      "git_raw_bytes": 122665,
+      "utf8_line_count": 2832,
+      "read_ranges": [
+        {
+          "start": 888,
+          "end": 968
+        }
+      ],
+      "read_scope": "SOP 17.1; requested inherited, actual unknown/unmeasured",
+      "disk_raw_sha256": "63be068c6d68048ea36f4a35d5395e3349c8aeb739777e9f00b38518a2443839",
+      "disk_raw_bytes": 125497,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "DOMAIN",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "blob_oid": "d79d1431cda448137997c61a88072e83953d266e",
+      "git_raw_sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "git_raw_bytes": 51000,
+      "utf8_line_count": 409,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 58
+        },
+        {
+          "start": 350,
+          "end": 409
+        }
+      ],
+      "read_scope": "Current revision 23 boundary and PVG ownership/runtime constraints",
+      "disk_raw_sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "disk_raw_bytes": 51000,
+      "disk_equals_git_raw": true
+    },
+    {
+      "key": "PACK",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0230-case-intake-triage.md",
+      "blob_oid": "e53a4f50a862f168e8d343ee59ee9fe3b6db4385",
+      "git_raw_sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "git_raw_bytes": 526854,
+      "utf8_line_count": 3583,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 55
+        },
+        {
+          "start": 1269,
+          "end": 1350
+        },
+        {
+          "start": 2731,
+          "end": 2766
+        }
+      ],
+      "read_scope": "Current frontmatter/limited approval, dependencies, workflow row, operational gate",
+      "disk_raw_sha256": "0fe3f57a827ea2977a170b6b98865536b70ea221e9975f760bb669a891c09bb9",
+      "disk_raw_bytes": 526854,
+      "disk_equals_git_raw": true
+    },
+    {
+      "key": "M103",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/roadmap/plans/pvg-owner-decisions-2026-12-21/M1-03-OPERATIONAL-APPROVALS.md",
+      "blob_oid": "64c5325297402b9e9cd1991d68c3ce253af55368",
+      "git_raw_sha256": "7d7ffc99ed765b897d2ee06120514a707d2bd91be4fd9f787ab16c1fd174705f",
+      "git_raw_bytes": 13203,
+      "utf8_line_count": 31,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 31
+        }
+      ],
+      "read_scope": "Historical draft; workflow row 22; historical revision 22 is not current",
+      "disk_raw_sha256": "7d7ffc99ed765b897d2ee06120514a707d2bd91be4fd9f787ab16c1fd174705f",
+      "disk_raw_bytes": 13203,
+      "disk_equals_git_raw": true
+    },
+    {
+      "key": "ACCEPT",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "blob_oid": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+      "git_raw_sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "git_raw_bytes": 3867,
+      "utf8_line_count": 38,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 38
+        }
+      ],
+      "read_scope": "Actual accepted-proposals record and exclusions",
+      "disk_raw_sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "disk_raw_bytes": 3867,
+      "disk_equals_git_raw": true
+    },
+    {
+      "key": "APP",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftApplicationService.cs",
+      "blob_oid": "64bed02b54400f79c9eecb5cf653b0a2daf807bd",
+      "git_raw_sha256": "92a8eb7af91624f50ce6952965e3d40fc28ee2cdce05e41a0588d44e8cb7228a",
+      "git_raw_bytes": 36596,
+      "utf8_line_count": 875,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 490
+        },
+        {
+          "start": 548,
+          "end": 875
+        }
+      ],
+      "read_scope": "Public mutations and context/field/workflow/evidence/store/audit helpers; list/detail implementation not audited",
+      "disk_raw_sha256": "c1b5ad4a9fdf6ff819be5a845a818079ae32211b9c9d694a4fb5b8d2a79f50b5",
+      "disk_raw_bytes": 37471,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "API",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgCaseIntakeTriageEndpoints.cs",
+      "blob_oid": "3a3b26246f7c68ae6caf5836cdbdd33299c17718",
+      "git_raw_sha256": "2d942615a490be52d14885f583466320df1562d3f1ae0cd0a33088989e1cf91e",
+      "git_raw_bytes": 25799,
+      "utf8_line_count": 694,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 694
+        }
+      ],
+      "read_scope": "Public minimal endpoints, request conversion, context and response mappings",
+      "disk_raw_sha256": "d20062123ae383b6765b52847d492126a3f317022630d2620f4009a40c311d82",
+      "disk_raw_bytes": 26493,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "HOST",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Api/PvgServiceApiHost.cs",
+      "blob_oid": "311177b4ca4522be0480650b09dee117e210e622",
+      "git_raw_sha256": "ca040ac3cc017195337ffee24c73ea45befc64ad80c0f00a16efcebdcc8ed62a",
+      "git_raw_bytes": 16006,
+      "utf8_line_count": 369,
+      "read_ranges": [
+        {
+          "start": 96,
+          "end": 133
+        },
+        {
+          "start": 286,
+          "end": 340
+        }
+      ],
+      "read_scope": "DenyAll registrations and production-like startup options; no runtime execution",
+      "disk_raw_sha256": "7c62a54337b30759ee9cba2cb83b4c5f46897223c378b0eb3b230fef6afae4b4",
+      "disk_raw_bytes": 16375,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "WFREQ",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgWorkflowTransitionRequest.cs",
+      "blob_oid": "b007b24e30455b7e670e2f7a52c30adb641e8fdf",
+      "git_raw_sha256": "670a32082881ef4328052c2b27d452737d26ccf13faa8961df2a6a53f9fd8404",
+      "git_raw_bytes": 340,
+      "utf8_line_count": 13,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 13
+        }
+      ],
+      "read_scope": "Eight-field transition request",
+      "disk_raw_sha256": "9bf56dc1427edcd8893443b0c88cfe46dd4cc59cb31a93c89272163bccf52395",
+      "disk_raw_bytes": 353,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "WFPORT",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgWorkflowTransitionGate.cs",
+      "blob_oid": "a4ebacd497d6b49351642b08a984198e27031001",
+      "git_raw_sha256": "1e188c2162d550c6536c8cea76986e05a958d62aeef5d611a1d91be9bd595767",
+      "git_raw_bytes": 247,
+      "utf8_line_count": 8,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 8
+        }
+      ],
+      "read_scope": "EvaluateAsync contract",
+      "disk_raw_sha256": "cc615e7bc8b3b6618647404b633fc9ee64b998249626f8cc6fef8f1a0f602ac8",
+      "disk_raw_bytes": 255,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "DECISION",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgPortDecision.cs",
+      "blob_oid": "f3532b3ec99b060c422160513cb6b5eff2874a85",
+      "git_raw_sha256": "cbe49539bec8edc18cf779ee1540c217cdde99bdaba0cfbd9d835e60baa7778a",
+      "git_raw_bytes": 675,
+      "utf8_line_count": 20,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 20
+        }
+      ],
+      "read_scope": "Allowed/satisfied/reason shape and deny factories",
+      "disk_raw_sha256": "d61fec50d6d83bbd920da64bc0d292fa0d76fdc385c0e00b50cb844e29baa4a4",
+      "disk_raw_bytes": 695,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "WFDENY",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/DenyAllWorkflowTransitionGate.cs",
+      "blob_oid": "054b540d375758827345bc4dc8ba28a9d68582f6",
+      "git_raw_sha256": "6e0a096fcea70be1dedcdf4a532b304b1aba7ad2f4f94766fda9f5d2d08e1767",
+      "git_raw_bytes": 415,
+      "utf8_line_count": 11,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 11
+        }
+      ],
+      "read_scope": "Unconditional deny implementation",
+      "disk_raw_sha256": "9064b19b3786cdeb6ed567d0047707a97dc21e0c993a5e8acb89bfa0a5459bb9",
+      "disk_raw_bytes": 426,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "TRIAGEREQ",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgTriageIntakeDraftRequest.cs",
+      "blob_oid": "c0efd39c3968eda347fbdeb2dd3deb12c2327962",
+      "git_raw_sha256": "fbf60955885988d7962d40817a22e17c386c55d73761877ecefa234cd87a6a46",
+      "git_raw_bytes": 237,
+      "utf8_line_count": 8,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 8
+        }
+      ],
+      "read_scope": "Triage body application shape",
+      "disk_raw_sha256": "bd3b114fea7ffb992290417a82bc745f81952fa0946ffbfb6694993f9e947441",
+      "disk_raw_bytes": 245,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "ROUTEREQ",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgRouteIntakeDraftRequest.cs",
+      "blob_oid": "71088eb9da5172cdd87c629d3def6774f5697cab",
+      "git_raw_sha256": "0246f42c5711985b95c131f422d655c47ae2975664ae8287133948d69e4b39c4",
+      "git_raw_bytes": 126,
+      "utf8_line_count": 3,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 3
+        }
+      ],
+      "read_scope": "Route body application shape",
+      "disk_raw_sha256": "b9bcbf9b24449783027ce06e9b510527384c7975bc5a55022b2a61e6ea4d58d7",
+      "disk_raw_bytes": 129,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "TRIAGECMD",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/TriageIntakeDraftCommand.cs",
+      "blob_oid": "a338cd32c899d12e94460a7ed1cf5b1778a4cec8",
+      "git_raw_sha256": "c88d298fd49232b82e9270990ef961205f823b3948da7160479760776621dc33",
+      "git_raw_bytes": 320,
+      "utf8_line_count": 9,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 9
+        }
+      ],
+      "read_scope": "Server contexts, draft ID and ExpectedVersion",
+      "disk_raw_sha256": "b74d12c87ee1a3aa249b59217c3709759a215a4d1e49f101fdcb8ebd66fb41f9",
+      "disk_raw_bytes": 329,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "ROUTECMD",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/RouteIntakeDraftCommand.cs",
+      "blob_oid": "406794555d753c74ff12f8aac24f5d3c5a252ded",
+      "git_raw_sha256": "b752f74de8072d8837a6ae0c492a25ebeab5f5bb0f4bbbf624db793596581bb1",
+      "git_raw_bytes": 318,
+      "utf8_line_count": 9,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 9
+        }
+      ],
+      "read_scope": "Server contexts, draft ID and ExpectedVersion",
+      "disk_raw_sha256": "6d1473523886a05f4c50bce1b3a888589a1a18ce8eaadd870498320a1e088a0d",
+      "disk_raw_bytes": 327,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "FIELDREQ",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgFieldSecurityRequest.cs",
+      "blob_oid": "cae1e0d409e5ea6918e6fb45d501849f6c2a4b0b",
+      "git_raw_sha256": "e166245e490a5d08f3fa1ad79ecc09a5dc0f77b9248e0252b18f196d79071df8",
+      "git_raw_bytes": 308,
+      "utf8_line_count": 12,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 12
+        }
+      ],
+      "read_scope": "Field policy request shape",
+      "disk_raw_sha256": "35ae113423c0dd498bcdcf6d985cca1a1d6c9259918d6c22c2188ca10315cb30",
+      "disk_raw_bytes": 320,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "EVIDENCEREQ",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgEvidenceLinkRequest.cs",
+      "blob_oid": "f6991ac0333c3073b5e8d86a5339a677adfbcaa8",
+      "git_raw_sha256": "2a9810ec5d62a771b8f8a20d4980be88fc61744d868be10308895204d83dede8",
+      "git_raw_bytes": 293,
+      "utf8_line_count": 11,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 11
+        }
+      ],
+      "read_scope": "Evidence request shape",
+      "disk_raw_sha256": "ae5e0fd3b7c0a0681f211e62fd2b78684a5652cae3fe5bf61843d96c98e050c0",
+      "disk_raw_bytes": 304,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "VALIDATOR",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgIntakeDraftValidator.cs",
+      "blob_oid": "42e4e33955e8e0aac78f31e91bd1080855e5bb36",
+      "git_raw_sha256": "a0fd788e0b5f33f28d2b390bfe4f88a9702e975f9d055719b8c1447e1a9cb405",
+      "git_raw_bytes": 17512,
+      "utf8_line_count": 496,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 32
+        },
+        {
+          "start": 106,
+          "end": 220
+        }
+      ],
+      "read_scope": "Triage reason literals, triage and route validation; not full validator audit",
+      "disk_raw_sha256": "6c0f15368280ec26a423fceeb71e51588239c3b04ba802c1c4141d96b7c8951c",
+      "disk_raw_bytes": 18008,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "ENTITY",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/SafetyCaseIntake.cs",
+      "blob_oid": "b320dbad8fe226b416cf2a619a0f9f763a882d7a",
+      "git_raw_sha256": "f92e278ad02e5e385d8aed934e12a0d85864168aa187b1d01bbfba3a8c825d80",
+      "git_raw_bytes": 2943,
+      "utf8_line_count": 76,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 76
+        }
+      ],
+      "read_scope": "Mutators and stored triage/queue fields",
+      "disk_raw_sha256": "7f0e32b67b5c61efe8f0c0b9c950f6054791a7641db0adc030aa742c36833b4a",
+      "disk_raw_bytes": 3019,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "STATUS",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgIntakeStatus.cs",
+      "blob_oid": "a7307ac4b524a57c326bf51f42b6a7118975809d",
+      "git_raw_sha256": "03cf598ac848434c74fc89641f6bac74519a3ac22a110c7f34bb1bd6e618daa2",
+      "git_raw_bytes": 216,
+      "utf8_line_count": 12,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 12
+        }
+      ],
+      "read_scope": "Existing states only",
+      "disk_raw_sha256": "8eb526f969fc2773f71c30323e5bf5cfc30f308449d4d47ea1b237a62ece8fc5",
+      "disk_raw_bytes": 228,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "OUTCOME",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgTriageOutcome.cs",
+      "blob_oid": "847f4045f70011dfd2eecf060aa7398b29074e41",
+      "git_raw_sha256": "f289aca392eb1a4a128b44174d455b55a2c028f6041bedd983c930fac05beb56",
+      "git_raw_bytes": 132,
+      "utf8_line_count": 8,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 8
+        }
+      ],
+      "read_scope": "Existing triage outcomes only",
+      "disk_raw_sha256": "fc5ce1f58b70b34e27453cf018a7da7079e75f00f4527af23e7d3d62ae185997",
+      "disk_raw_bytes": 140,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "REASONS",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/RegPvBase/PvgSafeReasonCodes.cs",
+      "blob_oid": "28e7826a2a2db9d22760ff972fa3705b2e70191f",
+      "git_raw_sha256": "6054e423e54296b0fd0afeba9b4dec7e791ae51463f2b2b2b750bc3366aae2e4",
+      "git_raw_bytes": 374,
+      "utf8_line_count": 8,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 8
+        }
+      ],
+      "read_scope": "Existing safe unavailable reason literals",
+      "disk_raw_sha256": "28c04466df93b52fe03b9206fa2af19e348ccbed6f372ccb6ba9c33aff3336af",
+      "disk_raw_bytes": 382,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "APPREASONS",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgApplicationReasonCodes.cs",
+      "blob_oid": "f60c75605c702bee5581bfe3b6105058d1730226",
+      "git_raw_sha256": "a80e9c50c664a1737aaa63a62255ae588bf7275070ed465c13bb6fde4b7683c0",
+      "git_raw_bytes": 349,
+      "utf8_line_count": 8,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 8
+        }
+      ],
+      "read_scope": "Not found/editable/version reasons",
+      "disk_raw_sha256": "1838b41b59191466244d792c231916bfcb41bbb13f5480abe56e99b5fb0fbdd2",
+      "disk_raw_bytes": 357,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "APPOUTCOME",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgApplicationOutcome.cs",
+      "blob_oid": "7cbba7cc84ae82507415859cef6e78a3cd5b01eb",
+      "git_raw_sha256": "3ea2c52b2d96d748f5ef19065e00b82227dd61a17e0938ca3e03514b81ff80bd",
+      "git_raw_bytes": 141,
+      "utf8_line_count": 8,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 8
+        }
+      ],
+      "read_scope": "Succeeded/Invalid/Blocked only",
+      "disk_raw_sha256": "ab5eb6d4fef97dbb42b50f166077675fd41cfe060a81d647567bb0b4967b0c0b",
+      "disk_raw_bytes": 149,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "APPRESULT",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgApplicationResult.cs",
+      "blob_oid": "a4e3325fa6b730f559e59d2e73291bb1a6e9018d",
+      "git_raw_sha256": "e4017b8b01bbc372bf9d4607ec091e4d45316325d9847686bd23e49e97751921",
+      "git_raw_bytes": 851,
+      "utf8_line_count": 19,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 19
+        }
+      ],
+      "read_scope": "Result constructors",
+      "disk_raw_sha256": "d1be841869fb1e895935af1d1ab17ab5225705c485f9ccd4395867be04456240",
+      "disk_raw_bytes": 870,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "AUDITINTENT",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/PvgAuditIntent.cs",
+      "blob_oid": "114a2226cec12d9b988ebeabe80ae923de9a8911",
+      "git_raw_sha256": "cf9a0ae7dd91d2e9625c19faf0e5a1b6a810ff88c4a8660c183b43400ba9a664",
+      "git_raw_bytes": 354,
+      "utf8_line_count": 12,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 12
+        }
+      ],
+      "read_scope": "Metadata intent only",
+      "disk_raw_sha256": "a999da8567ab5e5b26ba63678c0dedca44ea018d5908971f0fbf719a8e367cbc",
+      "disk_raw_bytes": 366,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "STORE",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/RegPvBase/IPvgIntakeDraftStore.cs",
+      "blob_oid": "766900bb2156aa2d19938024bd6cfdec98eacfbd",
+      "git_raw_sha256": "af080238b64291547f770761372d00964cd257a605b51d3e7b5d10a260caf5cd",
+      "git_raw_bytes": 2238,
+      "utf8_line_count": 67,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 67
+        }
+      ],
+      "read_scope": "Tenant/version replace API and result shape",
+      "disk_raw_sha256": "5849a4dbd0286fae86d56b342a25a1531c783735ffee94ef8acc5c89f7dabebd",
+      "disk_raw_bytes": 2305,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "MONGO",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Persistence/PvgMongoIntakeDraftStore.cs",
+      "blob_oid": "3360fe5d43edfef4d482fd729d0dbc0e9306d631",
+      "git_raw_sha256": "3ef6fbc45a34d963b2d6c01247c0b4a292c4abac73a9a787b3cb71244238e3a0",
+      "git_raw_bytes": 11199,
+      "utf8_line_count": 273,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 170
+        }
+      ],
+      "read_scope": "Replace/version/tenant/IsDeleted filters and tenant-scoped read only; transaction implementation not audited",
+      "disk_raw_sha256": "0e458aba01407a55420b6747b9593e44b67482811184b4f455ff1c0ac8e734d6",
+      "disk_raw_bytes": 11472,
+      "disk_equals_git_raw": false
+    },
+    {
+      "key": "MEMORY",
+      "source_commit": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Infrastructure/RegPvBase/InMemoryPvgIntakeDraftRepository.cs",
+      "blob_oid": "6964c5b7ff1d48de68e5c313aca4cfba91f89ad4",
+      "git_raw_sha256": "baa6973cbdc7ec61ed1b16d042533f88fe4a908bc643f356f5d881efebb8ade4",
+      "git_raw_bytes": 9169,
+      "utf8_line_count": 237,
+      "read_ranges": [
+        {
+          "start": 1,
+          "end": 145
+        }
+      ],
+      "read_scope": "Replace version check/TryUpdate and tenant-scoped read; not full repository audit",
+      "disk_raw_sha256": "ec2132db0cf6851759cd89a1d0c30a48f11df35b7d916ba8a64346fdd239e620",
+      "disk_raw_bytes": 9406,
+      "disk_equals_git_raw": false
+    }
+  ],
+  "preservation": {
+    "initial_observation": "First R inspection measured same S/branch, empty status/diff/staged; final capture below remeasured it.",
+    "before": {
+      "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "branch": "chore/ct/pvg-ct-01",
+      "status_porcelain_v1": "",
+      "diff_stat": "",
+      "diff": "",
+      "staged_stat": "",
+      "staged_names": "",
+      "staged_diff": ""
+    },
+    "after": {
+      "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+      "branch": "chore/ct/pvg-ct-01",
+      "status_porcelain_v1": "",
+      "diff_stat": "",
+      "diff": "",
+      "staged_stat": "",
+      "staged_names": "",
+      "staged_diff": ""
+    },
+    "unchanged": true
+  },
+  "revision_r02": {
+    "base_artifacts_sha256": {
+      "PVG-MOD0230-WORKFLOW-CONSUMPTION-DRAFT.md": "70549e7da732502bbd400ff2e60901c05b083399705f7386f1383e05f6e8ca82",
+      "REPORT.md": "3804cd34abab57d664466008d1c82f6581998d821ddcf3eb99912ae4e7995dcf",
+      "SOURCE-PINS.json": "e987927d60153d6972c6e1f37d6957a7f9780e6fe0fa9952d506399691c80bba"
+    },
+    "deltas": [
+      {
+        "kind": "wording_narrowing",
+        "from": "Mutasyonlarda yerel önceki-state allowlist yok; geçiş kararı porta bırakılır.",
+        "to": "Triage/Route mutasyonlarında yerel önceki-state allowlist yok; geçiş kararı porta bırakılır.",
+        "reason": "Update has the local IntakeCreated/IntakeUpdated guard at APP184–189; this statement concerns only Triage/Route."
+      },
+      {
+        "kind": "future_pin_link",
+        "relative_link": "../../../records/audits/2026-12/pvg-operational-contract-preparation-28/workflow-author/SOURCE-PINS.json",
+        "proposed_repo_target": "docs/records/audits/2026-12/pvg-operational-contract-preparation-28/workflow-author/SOURCE-PINS.json",
+        "status": "proposed-external-not-integrated",
+        "exists_at_source_commit": "not asserted; this future record target is not treated as present at S",
+        "current_delivery": "SOURCE-PINS.json beside this r02 draft"
+      }
+    ],
+    "link_check": {
+      "inherited_source_links": 7,
+      "inherited_check": "r01 resolved existing source files; r02 retained exact seven links and verified path normalization against inherited source manifest without new repository reads",
+      "proposed_external_pin_link": 1,
+      "proposed_check": "normalized from future main document to proposed_repo_target only; no Git existence or integration claim"
+    },
+    "repository_measurement": "r01 preservation snapshot inherited; no new repository/Git reads, source research, Git/service CLI, gate, network or product-code operation in r02; artifact-only Python read/write and metadata checks"
+  }
+}

@@ -85,6 +85,12 @@
   <data name="Rule.Reason.discount.not-allowed-quantity-mode" xml:space="preserve">
     <value>yürürlükte fiyat listesi yok, iskonto girilemez</value>
   </data>
+  <data name="Rule.destination.unknown" xml:space="preserve">
+    <value>Yönetici onayı gerekir: eczanenin ülkesi bilinmiyor, ülkeye özel kural denetlenemedi</value>
+  </data>
+  <data name="Rule.Reason.destination.unknown" xml:space="preserve">
+    <value>eczanenin ülkesi bilinmiyor, ülkeye özel kural denetlenemedi</value>
+  </data>
   <data name="Rule.pre_order_request_invalid" xml:space="preserve">
     <value>İstek geçerli değil.</value>
   </data>
@@ -187,6 +193,9 @@
   <data name="Rule.pre_order_settings_invalid" xml:space="preserve">
     <value>Ayarları kontrol edin: bir değer izin verilen aralığın dışında.</value>
   </data>
+  <data name="Rule.pre_order_price_source_not_enabled" xml:space="preserve">
+    <value>Distribütörün fiyat listesiyle fiyatlama sunucuda henüz açılmadı. Hiçbir ayar kaydedilmedi.</value>
+  </data>
   <data name="Rule.pre_order_prefix_locked" xml:space="preserve">
     <value>Bu şirketin öneki bir sipariş numaralandırdı; değiştirilemez ya da silinemez.</value>
   </data>
@@ -198,6 +207,24 @@
   </data>
   <data name="Rule.pre_order_store_unavailable" xml:space="preserve">
     <value>Dosya saklanamadı. Biraz sonra tekrar deneyin.</value>
+  </data>
+  <data name="Rule.pre_order_picker_query_invalid" xml:space="preserve">
+    <value>Sayfa ya da sayfa boyutu geçerli değil.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_invalid" xml:space="preserve">
+    <value>İstek anahtarı geçerli değil.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_key_reused" xml:space="preserve">
+    <value>Bu istek anahtarı daha önce başka bir istek için kullanıldı.</value>
+  </data>
+  <data name="Rule.pre_order_idempotency_in_progress" xml:space="preserve">
+    <value>Aynı istek hâlâ işleniyor. Biraz sonra tekrar deneyin.</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_forbidden" xml:space="preserve">
+    <value>Bu ön siparişi onaydan geri çekme yetkiniz yok.</value>
+  </data>
+  <data name="Rule.pre_order_withdraw_not_possible" xml:space="preserve">
+    <value>Bu ön sipariş şu anda onaydan geri çekilemez.</value>
   </data>
   <data name="Rule.pricing_request_invalid" xml:space="preserve">
     <value>İstek geçerli değil.</value>
@@ -218,13 +245,13 @@
     <value>Ürün kullanımdan kalktı, kullanılamaz.</value>
   </data>
   <data name="Rule.price_list_overlap" xml:space="preserve">
-    <value>Bu şirket ve ülkenin yayımlanmış başka bir listesi aynı gün başlıyor.</value>
+    <value>Aynı liste sahibinin yayımlanmış başka bir listesi aynı gün başlıyor. Liste hâlâ onaydaysa taslağa iade edin.</value>
   </data>
   <data name="Rule.price_list_not_editable" xml:space="preserve">
     <value>Yalnız taslak liste değiştirilebilir; yayımlanmış listeye yeni sürüm açılır.</value>
   </data>
   <data name="Rule.price_list_item_invalid" xml:space="preserve">
-    <value>Kalemi kontrol edin: ürün, en az bir fiyat (0 ya da üstü, en çok 4 ondalık) ve KDV 0–100.</value>
+    <value>Kalemi kontrol edin: bir ürün, en az bir fiyat (0 ya da üstü, distribütör ve depo listesinde 0'dan büyük, en çok 4 ondalık) ve %0–100 KDV.</value>
   </data>
   <data name="Rule.price_list_item_duplicate" xml:space="preserve">
     <value>Bu ürün listede zaten var.</value>
@@ -237,6 +264,24 @@
   </data>
   <data name="Rule.price_list_sod" xml:space="preserve">
     <value>Bu listeyi siz hazırladınız: kararı ikinci bir kişi vermeli.</value>
+  </data>
+  <data name="Rule.price_list_seller_invalid" xml:space="preserve">
+    <value>Liste sahibi, distribütörü bulunabilen bir distribütör ya da depo hesabı olmalıdır. Liste hâlâ onaydaysa taslağa iade edin.</value>
+  </data>
+  <data name="Rule.price_list_seller_country_missing" xml:space="preserve">
+    <value>Distribütör ya da depo hesabının geçerli bir ülkesi yok. Ülkeyi hesap kartına girin, sonra listeyi oluşturun.</value>
+  </data>
+  <data name="Rule.price_list_seller_changed" xml:space="preserve">
+    <value>Liste kaydedildikten sonra bu hesabın distribütörü değişti. Taslağı yeniden kaydedin. Liste hâlâ onaydaysa taslağa iade edin.</value>
+  </data>
+  <data name="Rule.price_list_items_changed" xml:space="preserve">
+    <value>Liste onaya gönderildikten sonra kalemler değişti. Kalemleri kontrol edip listeyi yeniden gönderin. Liste hâlâ onaydaysa taslağa iade edin.</value>
+  </data>
+  <data name="Rule.pricing_account_data_unavailable" xml:space="preserve">
+    <value>Hesap bilgileri şu anda okunamıyor. Hiçbir şey değiştirilmedi; biraz sonra yeniden deneyin.</value>
+  </data>
+  <data name="Rule.price_list_approval_pending" xml:space="preserve">
+    <value>Onayınız alındı ama listeye henüz uygulanmadı. Yeniden onaylamanız gerekmez; sonucu görmek için biraz sonra listeyi yeniden açın.</value>
   </data>
   <data name="Rule.price_list_import_invalid" xml:space="preserve">
     <value>Dosya okunamadı. Adı verilen sütunlarla en çok 5 MB xlsx ya da csv kullanın.</value>
@@ -268,6 +313,24 @@
   <data name="Rule.pricing_segment_not_enabled" xml:space="preserve">
     <value>Eczane segmentleri henüz kullanılmıyor: segmenti boş bırakın.</value>
   </data>
+  <data name="Rule.pricing_destination_invalid" xml:space="preserve">
+    <value>Varış ülkesi yayımlı bir ülke kodu değil. Listeden bir ülke seçin.</value>
+  </data>
+  <data name="Rule.pricing_destination_not_enabled" xml:space="preserve">
+    <value>Varış ülkesine özel kural henüz açık değil: varış ülkesini boş bırakın.</value>
+  </data>
+  <data name="Rule.pricing_distributor_invalid" xml:space="preserve">
+    <value>Kuralın distribütörü, kendi adına satış yapan bir distribütör ya da toptancı hesabı olmalıdır; depo hesabı seçilemez.</value>
+  </data>
+  <data name="Rule.pricing_distributor_not_enabled" xml:space="preserve">
+    <value>Distribütöre özel kural henüz açık değil: distribütörü boş bırakın.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_invalid" xml:space="preserve">
+    <value>İskontonun maliyetini kimin üstlendiğini seçin: şirketimiz ya da distribütör.</value>
+  </data>
+  <data name="Rule.pricing_cost_bearer_not_enabled" xml:space="preserve">
+    <value>Maliyeti distribütörün üstlenmesi henüz seçilemiyor: şirketimizi seçin.</value>
+  </data>
   <data name="Rule.fx_rate_duplicate" xml:space="preserve">
     <value>Bu şirket, çift ve gün için kur zaten var: onu düzeltin.</value>
   </data>
@@ -278,6 +341,6 @@
     <value>Bu arada başka biri değiştirdi. Yenileyip tekrar deneyin.</value>
   </data>
   <data name="Rule.pricing_reference_data_unavailable" xml:space="preserve">
-    <value>Para birimi listesi şu an okunamıyor. Hiçbir şey kaydedilmedi; biraz sonra tekrar deneyin.</value>
+    <value>Para birimi ya da ülke listesi şu an okunamıyor. Hiçbir şey kaydedilmedi; biraz sonra tekrar deneyin.</value>
   </data>
 </root>

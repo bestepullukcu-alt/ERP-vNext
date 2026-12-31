@@ -149,6 +149,7 @@
   <data name="NewPlanTitle" xml:space="preserve"><value>Yeni plan</value></data>
   <data name="NewPlanPeriodHint" xml:space="preserve"><value>Aktif dönem seçildi. Yalnız aktif ve gelecek dönemler listelenir.</value></data>
   <data name="NewPlanNoPeriod" xml:space="preserve"><value>Aktif dönem bulunamadı</value></data>
+  <data name="NewPlanPeriodNotOpen" xml:space="preserve"><value>Bu dönem kapanmış ya da bitmiş. Başka bir dönem seçin.</value></data>
   <data name="NewPlanWeek" xml:space="preserve"><value>Açılış haftası</value></data>
   <data name="NewPlanWeekHint" xml:space="preserve"><value>Geçmiş haftalar seçilemez.</value></data>
   <data name="NewPlanCreate" xml:space="preserve"><value>Planı oluştur</value></data>
@@ -862,4 +863,5 @@
   <data name="OtherDoctorsHeading" xml:space="preserve">
     <value>Diğer doktorlar</value>
   </data>
+  <data name="AccountsReadFailed" xml:space="preserve"><value>Hesaplar okunamadı; daha sonra yeniden deneyin.</value></data>
 </root>

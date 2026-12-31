@@ -1,4 +1,5 @@
 using Diten.CrmService.Application.Common;
+using Diten.CrmService.Application.Features.Account.Visibility;
 using Diten.CrmService.Domain.Entities.Commercial;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -22,6 +23,9 @@ public sealed record PreOrderDocumentLine(
 
 public sealed record PreOrderDocumentTotals(decimal ListSubtotal, decimal DiscountAmount, decimal Net, decimal Vat, decimal Gross, decimal? EffectiveDiscountPct);
 
+/// <summary>MOD-0168-FU02 — the selling distributor; <see cref="IsDepot"/>: it is the delivering depot itself.</summary>
+public sealed record PreOrderDocumentDistributor(string Name, string? Address, bool IsDepot);
+
 public sealed record PreOrderDocumentFx(string LocalCurrency, decimal Rate, DateOnly RateDate, string Source, decimal? LocalGross);
 
 /// <summary>
@@ -31,8 +35,10 @@ public sealed record PreOrderDocumentFx(string LocalCurrency, decimal Rate, Date
 /// line cell without a value prints "—" (W6-FIX-c V-14: the line columns are always there).
 /// <para>W6-FIX-c — the depot copy carries no EFFECTIVE discount % (MOD-0168 §4.7, DESIGN-GAP §3: internal information) and
 /// no transmission attempt (V-19); the line discount % and the discount amount are on both copies (the depot invoices
-/// them). Times (<see cref="SignedAt"/>, <see cref="ApprovedAt"/>) and the order date are the wall clock of the selling
-/// company's country, named by <see cref="TimeZone"/> (V-17).</para>
+/// them). Times (<see cref="SignedAt"/>, <see cref="ApprovedAt"/>) and the order date are the wall clock of the country in
+/// <see cref="PreOrderDocumentRules.CountryOf"/>, named by <see cref="TimeZone"/> (V-17).</para>
+/// <para>MOD-0168-FU02 — <see cref="Distributor"/> sells, <see cref="SellerName"/> (our company) supplies. A null distributor =
+/// an order from before FU02: our letterhead, as it always was. <see cref="RepName"/> is on the depot copy only (K-DS-3).</para>
 /// </summary>
 public sealed record PreOrderDocumentModel(
     string Copy,
@@ -64,7 +70,8 @@ public sealed record PreOrderDocumentModel(
     DateTimeOffset? ApprovedAt,
     string? Note,
     int? TransmissionAttempt,
-    string TimeZone)
+    string TimeZone,
+    PreOrderDocumentDistributor? Distributor = null)
 {
     public bool IsDepotCopy => Copy == PreOrderDocumentCopies.Depot;
 }
@@ -91,8 +98,8 @@ public interface IPreOrderDocumentStore
 /// <summary><c>Commercial:PreOrders:Document:*</c>.</summary>
 public interface IPreOrderDocumentSettings
 {
-    /// <summary>The document language when the selling company's country speaks none of the seven (the tenant's language
-    /// is not readable by CRM without a user; default <c>en</c>, the platform floor).</summary>
+    /// <summary>The language of a document, and of its e-mail (MOD-0168-FU02), when the recipient's country is unknown or speaks
+    /// none of the seven (the tenant's language is not readable by CRM without a user; default <c>en</c>, the platform floor).</summary>
     string FallbackLanguage { get; }
 }
 
@@ -105,9 +112,32 @@ public static class PreOrderDocumentRules
     public const string StoreFailed = "document_store_unavailable";
     public const string SignatureUnavailable = "signature_unavailable";
 
-    /// <summary>The document language: the selling company's country language (decision B), else the fallback.</summary>
-    public static string LanguageOf(PreOrder order, string fallback)
-        => ExternalRecipientLanguages.ForCountry(order.CountryCode) ?? (string.IsNullOrWhiteSpace(fallback) ? "en" : fallback.Trim().ToLowerInvariant());
+    /// <summary>The seven tenant languages: the document's words, the e-mail templates.</summary>
+    public static readonly IReadOnlyList<string> Languages = new[] { "en", "tr", "fr", "es", "zh", "ar", "ru" };
+
+    /// <summary>MOD-0168-FU02 (K-DS-4) — the country whose language and clock a copy speaks: the depot's for the depot copy, the
+    /// pharmacy's for the pharmacy copy; null when the account's country is not one (§4.3: the one measure). An order from before
+    /// FU02 keeps our company's.</summary>
+    public static string? CountryOf(PreOrder order, string copy)
+    {
+        if (order.Distributor is null)
+        {
+            return order.CountryCode;
+        }
+
+        var country = copy == PreOrderDocumentCopies.Depot ? order.Depot?.CountryCode : order.Pharmacy.CountryCode;
+        return CountryCodes.IsCanonicalStored(country) ? country : null;
+    }
+
+    /// <summary>The language of a copy: its country's, else the fallback (<c>en</c> when that is none of the seven).</summary>
+    public static string LanguageOf(PreOrder order, string copy, string fallback)
+        => ExternalRecipientLanguages.ForCountry(CountryOf(order, copy))
+           ?? Languages.FirstOrDefault(l => l.Equals(fallback?.Trim(), StringComparison.OrdinalIgnoreCase)) ?? "en";
+
+    /// <summary>The language of the e-mails to the party a copy is for: the copy's. An order from before FU02 keeps null (= the
+    /// tenant's language) where our company's country speaks none of the seven.</summary>
+    public static string? MailLanguageOf(PreOrder order, string copy, string fallback)
+        => order.Distributor is null ? ExternalRecipientLanguages.ForCountry(order.CountryCode) : LanguageOf(order, copy, fallback);
 
     public static string FileName(PreOrder order, string copy) => $"{order.Code}-{copy}.pdf";
 
@@ -122,7 +152,7 @@ public static class PreOrderDocumentRules
         var approver = order.Approval?.DecidedByUserId is { } by && order.ApprovalRequirement?.ApproverNames.TryGetValue(by.ToString("D"), out var name) == true
             ? name
             : null;
-        var (zone, zoneName) = CountryTimeZones.ForCountry(order.CountryCode);
+        var (zone, zoneName) = CountryTimeZones.ForCountry(CountryOf(order, copy));
         var submitted = CountryTimeZones.Local(order.Events.LastOrDefault(e => e.Type == PreOrderEventTypes.Submitted)?.At, zone);
         var totals = priced ? PreOrderTotalsReading.Of(order) : null;
         return new PreOrderDocumentModel(
@@ -136,7 +166,7 @@ public static class PreOrderDocumentRules
             SellerTaxNumber: Text(order.Seller.TaxNumber),
             DepotName: Text(order.Depot?.Name),
             DepotEmail: Text(order.Depot?.Email),
-            RepName: Text(order.Rep.DisplayName),
+            RepName: depot ? Text(order.Rep.DisplayName) : null,
             PharmacyName: order.Pharmacy.Name,
             PharmacyAddress: PharmacyAddress(order.Pharmacy),
             PharmacyGln: Text(order.Pharmacy.Gln),
@@ -160,7 +190,10 @@ public static class PreOrderDocumentRules
             ApprovedAt: CountryTimeZones.Local(order.Approval?.DecidedAt, zone),
             Note: Text(order.Note),
             TransmissionAttempt: depot ? null : attemptNo ?? (order.Transmission?.Attempts.Count is > 0 and var n ? n : null),
-            TimeZone: zoneName);
+            TimeZone: zoneName,
+            Distributor: order.Distributor is { } d
+                ? new PreOrderDocumentDistributor(d.Name, Text(d.Address), d.AccountId == order.Depot?.AccountId)
+                : null);
     }
 
     /// <summary>V-18 — the pharmacy's address line with its province: "address / city" (the city's published name).</summary>
@@ -182,7 +215,8 @@ public static class PreOrderDocumentRules
 /// WP-VW-W6 W6-BE-c2 — the depot document of one transmission attempt (W6-BE-c1's port): each copy rendered from the ONE
 /// template, checked against 256 KB (over it → the attempt fails with <c>document_too_large</c>, nothing is cut), written to
 /// MOD-0262 through the internal door. A copy whose ref is already bound to the order is NOT rendered again (an attempt that
-/// failed after the documents were written reuses them — each write would open a new version in MOD-0262).
+/// failed after the documents were written reuses them — each write would open a new version in MOD-0262), except a pharmacy
+/// copy from before MOD-0168-FU02: it names the rep, so it is written again; the old file stays in MOD-0262.
 /// </summary>
 public sealed class PreOrderDocumentProducer : IPreOrderDocumentProducer
 {
@@ -203,7 +237,7 @@ public sealed class PreOrderDocumentProducer : IPreOrderDocumentProducer
     public async Task<PreOrderDocuments> ProduceAsync(PreOrder order, int attemptNo, CancellationToken ct)
     {
         var depotRef = order.Transmission?.DepotDocumentRef;
-        var pharmacyRef = order.Transmission?.PharmacyCopyRef;
+        var pharmacyRef = order.Transmission?.PharmacyCopyFormat is null ? null : order.Transmission.PharmacyCopyRef;
         if (depotRef is not null && pharmacyRef is not null)
         {
             return new PreOrderDocuments(true, depotRef, pharmacyRef);
@@ -219,7 +253,6 @@ public sealed class PreOrderDocumentProducer : IPreOrderDocumentProducer
             }
         }
 
-        var language = PreOrderDocumentRules.LanguageOf(order, _settings.FallbackLanguage);
         foreach (var copy in PreOrderDocumentCopies.All)
         {
             if ((copy == PreOrderDocumentCopies.Depot ? depotRef : pharmacyRef) is not null)
@@ -227,6 +260,7 @@ public sealed class PreOrderDocumentProducer : IPreOrderDocumentProducer
                 continue;
             }
 
+            var language = PreOrderDocumentRules.LanguageOf(order, copy, _settings.FallbackLanguage);
             var rendered = _renderer.Render(PreOrderDocumentRules.Build(order, copy, language, signature, attemptNo));
             if (rendered.Pdf.Length > PreOrderDocumentRules.MaxBytes)
             {
@@ -304,7 +338,7 @@ public sealed class GetPreOrderDocumentHandler
         var signature = order.Signature?.BinaryRef is { } signatureRef && signatureRef != Guid.Empty
             ? await _store.ReadAsync(tenantId, signatureRef, ct)
             : null;
-        var rendered = _renderer.Render(PreOrderDocumentRules.Build(order, copy, PreOrderDocumentRules.LanguageOf(order, _settings.FallbackLanguage), signature));
+        var rendered = _renderer.Render(PreOrderDocumentRules.Build(order, copy, PreOrderDocumentRules.LanguageOf(order, copy, _settings.FallbackLanguage), signature));
         return Diten.CrmService.Application.Common.Models.Response<PreOrderDocumentFile>.Success(new PreOrderDocumentFile(rendered.Pdf, rendered.FileName));
     }
 }

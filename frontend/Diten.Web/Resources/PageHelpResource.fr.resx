@@ -2096,7 +2096,7 @@
     <value>Gérer l'exception</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Purpose" xml:space="preserve">
-    <value>Examinez les signalements de preuve des visites démarrées : localisation éloignée ou absente, visite courte, code QR non scanné ou invalide, démarrage sous exception. Un signalement est un indice à examiner ; à lui seul, il ne signifie pas qu'une règle a été enfreinte.</value>
+    <value>Examinez les signalements de preuve des visites démarrées : localisation éloignée ou absente, durée courte, code QR non scanné ou invalide, démarrage sous exception. Un signalement est un indice à examiner ; à lui seul, il ne signifie pas qu'une règle a été enfreinte.</value>
   </data>
   <data name="Help.CRMVISITEVIDENCEFLAGS.Audience" xml:space="preserve">
     <value>Responsables de secteur et équipe des opérations commerciales</value>
@@ -2351,16 +2351,16 @@
     <value>Démarrer la visite</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4" xml:space="preserve">
-    <value>Après la visite, cliquez sur « Envoyer le rapport ». Vous disposez de 48 heures pour le rapport ; ensuite l'enregistrement est verrouillé.</value>
+    <value>Après la visite, cliquez sur « Envoyer le rapport ». Vous disposez de 48 heures pour le rapport ; ensuite l'enregistrement est verrouillé. Pour une visite non réalisée, choisissez « Non réalisée » ou « Reporter » et indiquez la raison.</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step4Title" xml:space="preserve">
-    <value>Rendre compte</value>
+    <value>Rapportez ou clôturez</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5" xml:space="preserve">
-    <value>Pour une visite non réalisée, choisissez « Non réalisée » ou « Reporter » et indiquez la raison. Vous pouvez ajouter une visite non planifiée pour aujourd'hui avec « Visite non planifiée ».</value>
+    <value>Ajoutez une visite pour aujourd'hui avec « Visite non planifiée ». Pour un bref passage, laissez « Visite courte » cochée : la présentation n'est pas obligatoire et un rapport court suffit. La visite courte ne compte pas dans l'objectif de fréquence ; elle met à jour la date de la dernière visite. Décochez-la pour la présentation et le rapport complets.</value>
   </data>
   <data name="Help.VISITWORKSPACE.Step5Title" xml:space="preserve">
-    <value>Clore ce qui n'a pas eu lieu</value>
+    <value>Visites non planifiées et courtes</value>
   </data>
   <data name="Help.PREORDERS.Purpose" xml:space="preserve">
     <value>Liste les pré-commandes de pharmacie que vous pouvez voir — les vôtres, celles de votre équipe et celles qui attendent votre validation — avec leur statut et la réponse du dépositaire.</value>
@@ -3162,4 +3162,67 @@
   <data name="Help.CASEINTAKETRIAGEDETAILS.Step1" xml:space="preserve">
     <value>Vérifiez le statut du brouillon avant de choisir une action. Le triage et l’orientation ne sont pas encore disponibles.</value>
   </data>
+  <data name="Help.EMPLOYEEMASTER.Purpose" xml:space="preserve">
+    <value>Retrouvez les salariés et les demandes d’embauche en cours, puis ouvrez le profil ou le résumé de l’un d’eux.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Audience" xml:space="preserve">
+    <value>Le personnel RH autorisé à consulter les dossiers des salariés de toute l’entreprise.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1Title" xml:space="preserve">
+    <value>Trouver l’enregistrement</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step1" xml:space="preserve">
+    <value>Saisissez un nom ou un matricule dans la zone de recherche.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2Title" xml:space="preserve">
+    <value>Affiner la liste</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step2" xml:space="preserve">
+    <value>Utilisez le bouton de filtre pour choisir une vue prédéfinie, un statut ou une unité.</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3Title" xml:space="preserve">
+    <value>Ouvrir l’enregistrement</value>
+  </data>
+  <data name="Help.EMPLOYEEMASTER.Step3" xml:space="preserve">
+    <value>Le bouton en fin de ligne ouvre le profil d’un salarié ou le résumé d’une demande.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Purpose" xml:space="preserve">
+    <value>Préparez le dossier d’une nouvelle embauche sous forme de brouillon et voyez ce qui manque encore.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Audience" xml:space="preserve">
+    <value>Personnel RH autorisé à créer des brouillons d’embauche et à lire les dossiers des employés de toute l’entreprise.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1Title" xml:space="preserve">
+    <value>Identité</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step1" xml:space="preserve">
+    <value>Choisissez la société, la date de début et le type de travailleur, puis saisissez le nom, la date de naissance et l’e-mail professionnel.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2Title" xml:space="preserve">
+    <value>Affectation</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step2" xml:space="preserve">
+    <value>Choisissez l’unité d’organisation et le poste. Le responsable découle du poste.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3Title" xml:space="preserve">
+    <value>Enregistrer le brouillon</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step3" xml:space="preserve">
+    <value>Utilisez « Enregistrer le brouillon » à tout moment. Un formulaire vide ne crée aucun brouillon et rien n’est envoyé en approbation depuis cette page.</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4Title" xml:space="preserve">
+    <value>Vérification</value>
+  </data>
+  <data name="Help.EMPLOYEEFORM.Step4" xml:space="preserve">
+    <value>Ouvrez la dernière étape pour voir ce qui manque et pour trancher sur les personnes qui semblent être la même.</value>
+  </data>
+  <data name="Help.LEAVETYPES.Purpose" xml:space="preserve"><value>Définissez les types de congé et leurs règles.</value></data>
+  <data name="Help.LEAVETYPES.Audience" xml:space="preserve"><value>Équipe des ressources humaines qui gère les congés</value></data>
+  <data name="Help.LEAVETYPES.Step1Title" xml:space="preserve"><value>Créez un type de congé</value></data>
+  <data name="Help.LEAVETYPES.Step1" xml:space="preserve"><value>Donnez au type un code court et un nom que chacun reconnaîtra, puis choisissez sa catégorie : annuel, absence justifiée, sans solde ou autre. L'unité est toujours le jour ; le code et la catégorie ne peuvent plus être modifiés ensuite.</value></data>
+  <data name="Help.LEAVETYPES.Step2Title" xml:space="preserve"><value>Réglez le solde, l'approbation et les limites</value></data>
+  <data name="Help.LEAVETYPES.Step2" xml:space="preserve"><value>Indiquez si le type est déduit du solde de congés et s'il doit être approuvé. Si vous le souhaitez, fixez le nombre maximal de jours par demande et, pour un type déduit du solde, le nombre maximal de jours reportés sur l'année suivante. Le congé sans solde n'est jamais déduit du solde de congés.</value></data>
+  <data name="Help.LEAVETYPES.Step3Title" xml:space="preserve"><value>Désactivez au lieu de supprimer</value></data>
+  <data name="Help.LEAVETYPES.Step3" xml:space="preserve"><value>Désactivez un type dont vous n'avez plus besoin : il n'est plus proposé, mais il reste dans les enregistrements. Vous pouvez le réactiver plus tard.</value></data>
+  <data name="Help.LEAVETYPES.Immediate" xml:space="preserve"><value>Enregistrer, activer, désactiver</value></data>
 </root>

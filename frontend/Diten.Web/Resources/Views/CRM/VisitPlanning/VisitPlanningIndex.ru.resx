@@ -149,6 +149,7 @@
   <data name="NewPlanTitle" xml:space="preserve"><value>Новый план</value></data>
   <data name="NewPlanPeriodHint" xml:space="preserve"><value>Выбран активный период. Показаны только активные и будущие периоды.</value></data>
   <data name="NewPlanNoPeriod" xml:space="preserve"><value>Активный период не найден</value></data>
+  <data name="NewPlanPeriodNotOpen" xml:space="preserve"><value>Этот период закрыт или уже завершён. Выберите другой период.</value></data>
   <data name="NewPlanWeek" xml:space="preserve"><value>Начальная неделя</value></data>
   <data name="NewPlanWeekHint" xml:space="preserve"><value>Прошедшие недели выбрать нельзя.</value></data>
   <data name="NewPlanCreate" xml:space="preserve"><value>Создать план</value></data>
@@ -862,4 +863,5 @@
   <data name="OtherDoctorsHeading" xml:space="preserve">
     <value>Другие врачи</value>
   </data>
+  <data name="AccountsReadFailed" xml:space="preserve"><value>Не удалось загрузить список клиентов; повторите попытку позже.</value></data>
 </root>

@@ -62,7 +62,8 @@ public sealed class SupplierPortalExplicitGrantPermissionTests
         Assert.Contains("SUPPLYCHAIN.SUPPLIER-PORTAL.READ", ExplicitGrantOnlyPermissions.Keys); // case-insensitive, like the catalog
         Assert.Contains("SupplyChain.Supplier-Portal.Submit", ExplicitGrantOnlyPermissions.Keys);
         Assert.DoesNotContain(SiblingKey, ExplicitGrantOnlyPermissions.Keys);
-        Assert.Equal(17, ExplicitGrantOnlyPermissions.Keys.Count);
+        // MOD-0018-FU36 DL-1: 17 → 20, the three mod0251.employee keys.
+        Assert.Equal(20, ExplicitGrantOnlyPermissions.Keys.Count);
     }
 
     // ── (a) default role template ──

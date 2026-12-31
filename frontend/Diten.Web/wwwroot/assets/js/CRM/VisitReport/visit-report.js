@@ -38,7 +38,7 @@
         amendments: [], visit: null, execution: null, presentation: null, names: {}, gskus: {}, reimbursement: [], insight: null,
         step: 0, mode: 'edit', reason: '', sent: false, saving: false, savedAt: null, dirty: false, timer: null,
         serverMissing: null, proposal: {}, history: false, productOptions: [],
-        addSearch: '', addResults: [], addSearched: false, addTimer: null, addAsked: 0 // WP-VW-W4-FIX-e — the searchable picker
+        addSearch: '', addResults: [], addSearched: false, addNote: '', addTimer: null, addAsked: 0 // WP-VW-W4-FIX-e — the searchable picker
     };
 
     // ── the API ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -96,7 +96,7 @@
         if (perms.products) { jobs.push(api('GET', '/products?pageSize=100&pageNumber=1').then(r => { state.productOptions = r.ok ? items(r.data) : []; })); }
         await Promise.all(jobs);
         names();
-        if (perms.gskus) { await Promise.all(state.body.productSections.map(s => loadGskus(s.productId))); }
+        if (perms.gskus && !light()) { await Promise.all(state.body.productSections.map(s => loadGskus(s.productId))); }
         prefillNote();
         state.phase = 'ready';
         show('vr-loading', false);
@@ -158,12 +158,13 @@
     const opts = set => C.options(state.prefill, set, lang);
     const label = (set, code) => { const o = opts(set).find(x => x.code === code); return o ? o.label : (code || ''); };
     const missingRows = () => C.missing(state.body, state.ctx, { prefill: state.prefill, amend: state.mode === 'fix', reason: state.reason });
-    const stepList = () => C.steps(state.prefill.reportKind, state.body, state.names);
+    const light = () => !!(state.ctx && state.ctx.light); // WP-VW-W4-FIX-g — a short visit: the short report
+    const stepList = () => C.steps(state.prefill.reportKind, state.body, state.names, light());
     const curStep = () => { const s = stepList(); return s[Math.min(state.step, s.length - 1)]; };
     const sectionIndex = productId => state.body.productSections.findIndex(s => s.productId === productId);
     const fieldText = row => (row.productId ? nameOf(row.productId) + ' · ' : '') + (L['Field_' + row.field.replace(/\./g, '_')] || row.field);
     const stepTitle = s => s.key === 'general' ? L.StepGeneral : s.key === 'safety' ? L.StepSafety : s.key === 'doctor' ? L.StepDoctor
-        : s.key === 'summary' ? L.StepSummary : (s.name || nameOf(s.productId));
+        : s.key === 'summary' ? L.StepSummary : s.key === 'products' ? L.StepProducts : (s.name || nameOf(s.productId));
 
     // ── render ───────────────────────────────────────────────────────────────────────────────────────────────
     function render() {
@@ -199,6 +200,7 @@
 
     function renderChips() {
         const out = [];
+        if (light()) { out.push('<span class="vr-chip vr-in vr-light"><i class="bx bx-run"></i>' + esc(L.LightBadge || '') + '</span>'); }
         const v = state.visit || {};
         const hours = C.hoursLeft(v.reportDeadline, Date.now());
         if (hours !== null && state.mode === 'edit') {
@@ -250,7 +252,7 @@
 
     function renderSteps() {
         const list = stepList();
-        const counts = C.missingByStep(missingRows(), state.prefill.reportKind);
+        const counts = C.missingByStep(missingRows(), state.prefill.reportKind, light());
         const total = missingRows().length;
         const cur = Math.min(state.step, list.length - 1);
         el('vr-steps').innerHTML = list.map((s, i) => {
@@ -291,6 +293,7 @@
         else if (s.key === 'safety') { html = safetyHtml(); }
         else if (s.key === 'doctor') { html = doctorHtml(); }
         else if (s.key === 'summary') { html = summaryHtml(); }
+        else if (s.key === 'products') { html = productsHtml(); }
         else if (s.productId) { html = productHtml(s.productId); }
         else if (typeof C.pharmacyHtml === 'function') { html = C.pharmacyHtml(s, state, L); } // WEB-b
         else { html = ''; }
@@ -335,10 +338,25 @@
             + '</div><label class="vr-field">' + fieldLabel(L.GeneralNote || '', false, state.noteFromPresentation ? fromTag(L.FromPresentation || '') : '')
             + '<textarea class="form-control" rows="3" maxlength="' + C.MAX_GENERAL_NOTE + '" data-path="general.generalNote">' + esc(g.generalNote || '') + '</textarea></label>')
             // WP-VW-W4-FIX-e (§0.1) — a visit without a product step: "+ unplanned product presented" under General
-            + (C.addProductAt({ key: 'general' }, state.body.productSections) ? addProductHtml() : '');
+            + (!light() && C.addProductAt({ key: 'general' }, state.body.productSections) ? addProductHtml() : '');
     }
 
     const clock = iso => { const d = new Date(iso); return isNaN(d.getTime()) ? '' : String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+
+    // ── WP-VW-W4-FIX-g · the short report's one products step ─────────────────────────────────────────────────
+    const presentedChoices = () => [{ value: true, label: L.YesOption || '', tone: 'ok' }, { value: false, label: L.NoOption || '' }];
+
+    /** Every product of the visit on one card: its name, the "extra" tag, "was it presented?" Yes / No. */
+    function productsHtml() {
+        const rows = state.body.productSections.map((s, i) => {
+            const tag = C.sectionTag(s);
+            return '<div class="vr-sumrow vr-presented"><div class="vr-grow"><div class="vr-sum-n">' + esc(nameOf(s.productId)) + '</div>'
+                + (tag ? '<div class="vr-chips-row"><span class="vr-tag ' + (tag === 'extra' ? 'vr-in vr-extra' : 'vr-wa') + '">' + esc(tag === 'extra' ? L.ExtraTag || '' : L.UnplannedTag || '') + '</span></div>' : '') + '</div>'
+                + '<div class="vr-field">' + fieldLabel(L.PresentedQuestion || '', true) + seg('productSections.' + i + '.presented', s.presented, presentedChoices()) + '</div></div>';
+        }).join('');
+        return card('<div class="vr-h5">' + esc(L.StepProducts || '') + '</div><div class="vr-small">' + esc(state.body.productSections.length ? L.LightProductsHint || '' : L.LightNoProducts || '') + '</div>' + rows)
+            + (C.addProductAt(curStep(), state.body.productSections) ? addProductHtml() : '');
+    }
 
     // ── a product ────────────────────────────────────────────────────────────────────────────────────────────
     function productHtml(productId) {
@@ -373,22 +391,32 @@
 
     function addResultsHtml() {
         const rows = (state.addResults || []).filter(o => o && o.id && !state.body.productSections.some(s => s.productId === o.id));
+        if (state.addNote) { return '<div class="vr-small vr-muted p-2" role="status">' + esc(state.addNote) + '</div>'; }
         if (state.addSearched && !rows.length) { return '<div class="vr-small vr-muted p-2">' + esc(L.AddUnplannedNoMatch || '') + '</div>'; }
         return rows.map(o => '<button type="button" class="list-group-item list-group-item-action" data-act="add-product" data-id="' + esc(o.id) + '">'
             + '<i class="bx bx-plus"></i> ' + esc(o.globalProductName || o.canonicalCode || '') + '</button>').join('');
     }
 
+    /** WP-VW-W4-FIX-n — another text or a pick: no rows, and an answer still on its way draws nothing. */
+    function dropAddSearch() {
+        if (state.addTimer) { clearTimeout(state.addTimer); state.addTimer = null; }
+        state.addResults = []; state.addSearched = false; state.addNote = '';
+        return ++state.addAsked;
+    }
+
     /** The search (debounced; at least 2 letters): only the result list is redrawn, the box keeps its focus. */
     function searchAddProducts() {
         const q = String(state.addSearch || '').trim();
-        if (state.addTimer) { clearTimeout(state.addTimer); state.addTimer = null; }
         const draw = () => { const box = el('vr-add-results'); if (box) { box.innerHTML = addResultsHtml(); } };
-        if (q.length < 2) { state.addResults = []; state.addSearched = false; draw(); return; }
-        const asked = ++state.addAsked;
+        const asked = dropAddSearch();
+        state.addNote = q.length < 2 ? '' : L.Loading || '';
+        draw(); // WP-VW-W4-FIX-n — the rows of the text before are gone at once
+        if (q.length < 2) { return; }
         state.addTimer = setTimeout(async () => {
             state.addTimer = null;
             const r = await api('GET', '/products?search=' + encodeURIComponent(q) + '&pageSize=20&pageNumber=1');
             if (asked !== state.addAsked) { return; } // a newer search is on its way
+            state.addNote = r.ok ? '' : L.ListUnavailable || ''; // a failed read is not "nothing found"
             state.addResults = r.ok ? items(r.data) : [];
             state.addSearched = true;
             draw();
@@ -680,9 +708,10 @@
             if (s.interestCode) { tags.push([s.interestCode === 'interested' ? 'vr-ok' : s.interestCode === 'not_interested' ? 'vr-da' : 'vr-se', label(S.interest, s.interestCode)]); }
             if (s.adoptionStageCode) { tags.push(['vr-p', label(S.adoptionStage, s.adoptionStageCode)]); }
             if ((s.competitors || []).length) { tags.push(['vr-se', fmt(L.CompetitorTag || '{0}', s.competitors.map(c => c.nameSnapshot).join(', '))]); }
+            if (light()) { tags.push(s.presented === true ? ['vr-ok', L.PresentedYes || ''] : s.presented === false ? ['vr-se', L.PresentedNo || ''] : ['vr-da', L.NoAnswer || '']); }
             if (s.sample) { tags.push(['vr-in', fmt(L.SampleTag || '{0}', s.sample.quantity || 1)]); }
             const n = miss.filter(m => m.productId === s.productId).length;
-            const at = list.findIndex(x => x.productId === s.productId);
+            const at = list.findIndex(x => (light() ? x.key === 'products' : x.productId === s.productId));
             return '<div class="vr-sumrow"><div class="vr-grow"><div class="vr-sum-n">' + esc(nameOf(s.productId)) + '</div><div class="vr-chips-row">' + tags.map(t => '<span class="vr-tag ' + t[0] + '">' + esc(t[1]) + '</span>').join('') + '</div></div>'
                 + '<span class="vr-tag ' + (n ? 'vr-da' : 'vr-ok') + '">' + esc(n ? fmt(L.StepMissing || '{0}', n) : (L.GroupDone || '')) + '</span>'
                 + '<button type="button" class="btn btn-sm btn-outline-primary" data-act="step" data-step="' + at + '">' + esc(L.EditButton || '') + '</button></div>';
@@ -690,7 +719,7 @@
         const safe = [['AdverseEventShort', b.safety.adverseEvent], ['OffLabelShort', b.safety.offLabelRequest]].map(([k, v]) => '<span class="vr-tag ' + (v === null || v === undefined ? 'vr-da' : 'vr-se') + '">'
             + esc(fmt(L[k] || '{0}', v === true ? L.YesOption : v === false ? L.NoOption : L.NoAnswer)) + '</span>').join('');
         const missList = miss.length ? '<div class="vr-misslist"><div class="vr-h6">' + esc(fmt(L.MissingTitle || '{0}', miss.length)) + '</div><ul>' + miss.map(m => '<li><button type="button" class="vr-link" data-act="goto" data-key="'
-            + esc(C.stepOf(m, p.reportKind)) + '">' + esc(fieldText(m)) + '</button></li>').join('') + '</ul></div>'
+            + esc(C.stepOf(m, p.reportKind, light())) + '">' + esc(fieldText(m)) + '</button></li>').join('') + '</ul></div>'
             : '<div class="vr-alert vr-ok"><i class="bx bx-check-circle"></i>' + esc(L.ReadyText || '') + '</div>';
         const server = state.serverMissing && state.serverMissing.length ? '<div class="vr-alert vr-da"><i class="bx bx-error"></i>' + esc(fmt(L.ServerMissing || '{0}', state.serverMissing.length)) + '</div>' : '';
         return card('<div class="vr-h5">' + esc(L.SummaryTitle || '') + '</div><div class="vr-small">' + esc(gen) + '</div>' + rows + '<div class="vr-chips-row">' + safe + '</div>' + server + missList)
@@ -769,7 +798,7 @@
         const miss = missingRows();
         if (miss.length) {
             toast(fmt(L.MissingToast || '{0}', miss.length, miss.slice(0, 3).map(fieldText).join(', ')), 'warning');
-            goTo(C.stepOf(miss[0], state.prefill.reportKind));
+            goTo(C.stepOf(miss[0], state.prefill.reportKind, light()));
             return;
         }
         if (state.timer) { clearTimeout(state.timer); state.timer = null; }
@@ -944,12 +973,12 @@
         // the chosen search row becomes a known product (its name / code for the step and the GSKU read)
         const row = (state.addResults || []).find(o => o.id === id);
         if (row && !(state.productOptions || []).some(o => o.id === id)) { state.productOptions = (state.productOptions || []).concat([row]); }
-        state.addSearch = ''; state.addResults = []; state.addSearched = false;
-        state.body.productSections.push(C.emptySection(id, true));
+        state.addSearch = ''; dropAddSearch();
+        state.body.productSections.push(C.addedSection(id, light()));
         names();
-        if (perms.gskus) { await loadGskus(id); }
-        toast(fmt(L.UnplannedAdded || '{0}', nameOf(id)), 'success');
-        state.step = stepList().findIndex(s => s.productId === id);
+        if (perms.gskus && !light()) { await loadGskus(id); }
+        toast(fmt((light() ? L.LightProductAdded : L.UnplannedAdded) || '{0}', nameOf(id)), 'success');
+        state.step = stepList().findIndex(s => (light() ? s.key === 'products' : s.productId === id));
         changed(true);
     }
 

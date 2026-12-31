@@ -372,4 +372,15 @@
   <data name="UnpProductsLabel" xml:space="preserve"><value>Продукты (необязательно)</value></data>
   <data name="EditProducts" xml:space="preserve"><value>Изменить продукты</value></data>
   <data name="XpEditTitle" xml:space="preserve"><value>Продукты визита</value></data>
+  <data name="LightBadge" xml:space="preserve"><value>Короткий визит</value></data>
+  <data name="UnpLightVisit" xml:space="preserve"><value>Короткий визит</value></data>
+  <data name="UnpLightHint" xml:space="preserve"><value>Презентация не обязательна; заполняется короткий отчёт.</value></data>
+  <data name="Err_planned_visit_depth_invalid" xml:space="preserve"><value>Вид визита не распознан; обновите страницу и повторите попытку.</value></data>
+  <data name="Err_planned_visit_depth_unplanned_only" xml:space="preserve"><value>Короткий визит можно выбрать только для внепланового визита.</value></data>
+  <data name="UnpSearching" xml:space="preserve"><value>Идёт поиск…</value></data>
+  <data name="UnpSearchFailed" xml:space="preserve"><value>Не удалось выполнить поиск. Введите запрос ещё раз.</value></data>
+  <data name="UnpPharmacyNoMatches" xml:space="preserve"><value>Аптека не найдена.</value></data>
+  <data name="E3BeginLight" xml:space="preserve"><value>Начать визит</value></data>
+  <data name="AlertText_today_start_light" xml:space="preserve"><value>Прибыв в учреждение, начните визит; экран короткого визита откроется после шага подтверждения.</value></data>
+  <data name="Action_visit" xml:space="preserve"><value>Вернуться к визиту</value></data>
 </root>

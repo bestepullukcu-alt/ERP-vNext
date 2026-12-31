@@ -61,6 +61,81 @@ API bağlantılarında hardcoded port veya domain kullanımından kaçınılmal�
 ### 4.3 Bileşen Referansı
 *   Kural dosyaları ve altın referans önce gelir. Şablonda karşılığı olmayan bir bileşen için ikincil referans Sneat tema örnekleridir: `frontend/_Reference/Theme/full-version/html/`.
 
+#### Ortak parçalar: önce listeye bak (ZORUNLU)
+
+Yeni kart, liste ya da seçici yazmadan önce aşağıdaki listeye bak; varsa kullan, yoksa önce ortak yere çıkar.
+
+1. İki ya da daha çok sayfada kullanılan özellik ortak parçadır. Önce var olan parçaya seçenek eklenir; olmuyorsa yeni ortak parça açılır (`Views/Shared`, `wwwroot/assets/js/shared`).
+2. Tek düğme için ayrı parça açılmaz; ortak düğme stiliyle ortak kartın içinde durur.
+3. Yalnız bir sayfaya özel bölüm modülün kendi parçasıdır; ikinci sayfa isteyince ortağa taşınır.
+4. Satır içi ve sayfaya özel stil yazılmaz; parçanın stili ortak stil dosyasındadır (`wwwroot/assets/css/backbone-custom.css`). Bu madde §2'deki "stil blokları ana view'da toplanmalıdır" ifadesinden önce gelir.
+5. Ortak klasöre eklenen parça aynı değişiklikte bu listeye yazılır. Otomatik kontrol gelene kadar liste elle tutulur.
+
+Yollar `frontend/Diten.Web/` altındadır.
+
+**Liste ve tablo**
+
+| Parça | Ne işe yarar | Dosya |
+|---|---|---|
+| Liste kabuğu | Tablo kartı, iskelet, seçim ve işlem sütunları | `Views/Shared/Components/DataTable/_ListShell.cshtml` |
+| Liste betiği | Tabloyu kurar; durum rozeti, satır işlemleri, toplu seçim | `wwwroot/assets/js/diten-datatable.js` |
+| Toplu işlem çubuğu | Satır seçilince üstte çıkan çubuk | `Views/Shared/Components/DataTable/_BulkActionBar.cshtml` |
+| Yükleniyor iskeleti | Veri gelene kadar listenin biçimini gösterir | `Views/Shared/_TableSkeleton.cshtml` |
+| Tablo metinleri | Sayfalama ve boş tablo yazıları | `Views/Shared/_DataTableL10n.cshtml` |
+| Ağaç görünümü | Açılır kapanır hiyerarşi, arama | `Views/Shared/_Tree.cshtml` |
+| Ağaç betiği | Ağaç görünümünün davranışı | `wwwroot/assets/js/shared/diten-tree.js` |
+
+**Kart ve satır**
+
+| Parça | Ne işe yarar | Dosya |
+|---|---|---|
+| Sekme kartı | İkonlu ve sayaçlı sekmeler | `Views/Shared/Components/Tabs/_TabCard.cshtml` |
+| Sekme betiği | Sekme geçişi | `wwwroot/assets/js/diten-tabs.js` |
+| Sayı kartı | İkon ve tek sayı gösteren küçük kart | `Views/Shared/Components/_StatCard.cshtml` |
+| Yüzde çubuğu | Etiketli ilerleme çubuğu | `Views/Shared/Components/_CoverageBar.cshtml` |
+| Davet kartı | Toplantı daveti, Kabul ve Reddet | `wwwroot/assets/js/shared/diten-invite-card.js` |
+| Bağlı kayıt satırı | Başka kayda giden satır | `wwwroot/assets/js/shared/diten-related-records.js` |
+| Kontrol listesi satırı | Yazma ve okuma hâli olan madde satırı | `wwwroot/assets/js/shared/diten-checkitem.js` |
+| Adım listesi | Adım adım formun adımları: numara, ad, açıklama, sayaç yeri, tik, ikinci durum | `Views/Shared/Components/Wizard/_StepList.cshtml` |
+| Alan kartı | Salt okunur tek alan: simge, ad, değer, boş metin | `Views/Shared/Components/PreviewField/_PreviewField.cshtml` |
+| Alan kartı kabuğu | Alanları toplayan kart: başlık, sağ üst düğme ya da rozet, bir ya da iki sütun | `Views/Shared/Components/PreviewField/_PreviewCard.cshtml` |
+
+**Alan ve seçici**
+
+| Parça | Ne işe yarar | Dosya |
+|---|---|---|
+| Tarih alanı | Takvimli tarih girişi | `wwwroot/assets/js/shared/diten-datefield.js` |
+| Etiket alanı | Etiket yazma | `wwwroot/assets/js/shared/diten-tags.js` |
+| Etiket metinleri | Etiket alanının yazıları | `Views/Shared/_TagsL10n.cshtml` |
+| Kişi seçici | Avatar, ad ve birim gösteren seçim satırı | `wwwroot/assets/js/shared/diten-person-picker.js` |
+| Sunucuda arama | Yazdıkça sunucudan sonuç getiren seçim kutusu | `wwwroot/assets/js/shared/diten-people-search.js` |
+| Zorunlu alan sayacı | Eksik zorunlu alanları sayar | `wwwroot/assets/js/custom/required-fields-tracker.js` |
+
+**Pencere, bildirim ve yetki**
+
+| Parça | Ne işe yarar | Dosya |
+|---|---|---|
+| Onay penceresi | `showConfirm`: onay ve gerekçe sorma | `Views/Shared/_GlobalConfirmation.cshtml` |
+| Bildirim | `showToast`: kısa bildirim | `Views/Shared/_GlobalNotification.cshtml` |
+| Uyarı penceresi | `DitenModal`: hata, başarı, bilgi | `wwwroot/assets/js/shared/premium-modal.js` |
+| Pencere yardımcısı | Pencere içindeki seçim kutusu ve görünüm | `wwwroot/assets/js/shared/diten-dialog.js` |
+| Yetkisiz görünümü | 403 sayfası, kabuk içinde | `Views/Shared/_AccessDenied.cshtml` |
+| İzin bilgisi | Ekranda göster/gizle için izin listesi; denetim sunucudadır | `Views/Shared/_PermissionBootstrap.cshtml` |
+| Ret mesajı | Sunucu ret kodunu okuyanın diline çevirir | `wwwroot/assets/js/shared/diten-refusal.js` |
+
+**Takvim, saat ve imza**
+
+| Parça | Ne işe yarar | Dosya |
+|---|---|---|
+| Takvim dosyaları | Takvim çizen sayfaya eklenir | `Views/Shared/_CalendarAssets.cshtml` |
+| Takvim | Ortak takvim bileşeni | `wwwroot/assets/js/shared/diten-calendar.js` |
+| Saat dilimi | Saati adı verilen dilimde gösterir | `wwwroot/assets/js/shared/diten-zoned-time.js` |
+| İmza penceresi | Elektronik imza | `Views/Shared/ESignature/_ESignatureDialog.cshtml` |
+| İmza çizim alanı | Çizerek imza | `Views/Shared/ESignature/_SignaturePad.cshtml` |
+| İmza görüntüsü | İmzayı büyük gösterir | `Views/Shared/ESignature/_SignatureZoom.cshtml` |
+
+Listeye girmeyenler: düzen, menü ve hata sayfaları; kabuğun kendiliğinden yüklediği yardım paneli, tur, kısayol ve süre sayacı; kendi alanına özel bantlar (`Views/Shared/Expiry`, `Views/Shared/Recall`).
+
 ### 4.4 Erişilebilirlik
 *   **Kontrast (WCAG AA):** Normal metin ile zemini arasında en az 4.5:1, büyük metinde en az 3:1.
 *   **Hareket azaltma:** Kullanıcı `prefers-reduced-motion: reduce` seçtiyse animasyon ve geçişler kapatılır ya da kısaltılır.

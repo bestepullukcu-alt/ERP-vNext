@@ -957,6 +957,7 @@
   <data name="Nav.Page.TIMEATTENDANCELEAVE" xml:space="preserve"><value>Время, посещаемость и отпуска</value></data>
   <data name="Nav.Page.WORKFORCEPLANNING" xml:space="preserve"><value>Планирование персонала</value></data>
   <data name="Nav.Page.EMPLOYEEMASTER" xml:space="preserve"><value>Мастер-данные сотрудников</value></data>
+  <data name="Nav.Page.EMPLOYEEFORM" xml:space="preserve"><value>Форма найма</value></data>
   <data name="Nav.Page.ASSOCIATIONMEMBERSHIPS" xml:space="preserve"><value>Членство в ассоциациях</value></data>
   <data name="Nav.Page.ASSOCIATIONOPERATIONS" xml:space="preserve"><value>Операции ассоциаций</value></data>
   <data name="Nav.Page.CANDIDATECAREERPASSPORT" xml:space="preserve"><value>Карьерный паспорт кандидата</value></data>
@@ -1390,4 +1391,6 @@
   <data name="Perm.Entity.SUPPLIERBINDINGS" xml:space="preserve">
     <value>Привязки пользователей поставщиков</value>
   </data>
+  <data name="Nav.Module.LEAVE" xml:space="preserve"><value>Отпуска</value></data>
+  <data name="Perm.Entity.TYPES" xml:space="preserve"><value>Виды отпусков</value></data>
 </root>

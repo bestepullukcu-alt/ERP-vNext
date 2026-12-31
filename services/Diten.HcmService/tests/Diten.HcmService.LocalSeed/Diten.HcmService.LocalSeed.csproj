@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Writes artificial employees for trying the service locally, and counts older records. Not a test project and never part of
+    what is published: no project of the service refers to it.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsPublishable>false</IsPublishable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Diten.HcmService.Api\Diten.HcmService.Api.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="count-legacy.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

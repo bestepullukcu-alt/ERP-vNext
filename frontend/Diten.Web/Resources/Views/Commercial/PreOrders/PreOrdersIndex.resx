@@ -235,6 +235,9 @@
   <data name="Ev_changes_requested" xml:space="preserve">
     <value>Changes requested</value>
   </data>
+  <data name="Ev_withdrawn" xml:space="preserve">
+    <value>Withdrawn from approval by the rep</value>
+  </data>
   <data name="Ev_transmission_attempted" xml:space="preserve">
     <value>Sending to the depot</value>
   </data>
@@ -485,7 +488,7 @@
     <value>The tenant setting sends every order to the manager.</value>
   </data>
   <data name="Need_soft" xml:space="preserve">
-    <value>A line is over a soft limit.</value>
+    <value>A line is over a soft limit or has missing information.</value>
   </data>
   <data name="Approver_line" xml:space="preserve">
     <value>Approver: {0}</value>
@@ -528,6 +531,9 @@
   </data>
   <data name="SignedNote" xml:space="preserve">
     <value>Part of the order document.</value>
+  </data>
+  <data name="SignAgainDistributor" xml:space="preserve">
+    <value>The distributor that sells through this depot has changed, so the signature was removed. Have the pharmacist sign again, then send.</value>
   </data>
   <data name="Resign" xml:space="preserve">
     <value>Sign again</value>
@@ -591,6 +597,15 @@
   </data>
   <data name="CancelConfirm" xml:space="preserve">
     <value>Cancel the order</value>
+  </data>
+  <data name="CancelOnlyConfirm" xml:space="preserve">
+    <value>A new order cannot be opened. Cancel this order only?</value>
+  </data>
+  <data name="OrderPharmacyGone" xml:space="preserve">
+    <value>The order's pharmacy can no longer be used.</value>
+  </data>
+  <data name="OrderDepotGone" xml:space="preserve">
+    <value>The order's depot can no longer be used.</value>
   </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>The pre-order was cancelled.</value>
@@ -692,7 +707,7 @@
     <value>The tenant setting: every pre-order goes to the manager.</value>
   </data>
   <data name="Why_me_soft" xml:space="preserve">
-    <value>A line is over a soft limit:</value>
+    <value>A line is over a soft limit or has missing information:</value>
   </data>
   <data name="YouAreReportsTo" xml:space="preserve">
     <value>You hold the Reports-to position of {0} ({1}).</value>

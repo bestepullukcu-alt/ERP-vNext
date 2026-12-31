@@ -1,5 +1,7 @@
+using System.Text.RegularExpressions;
 using Diten.CrmService.Domain.Entities;
 using Diten.CrmService.Domain.Repositories;
+using MongoDB.Bson;
 using MongoDB.Driver;
 
 namespace Diten.CrmService.Persistence.Repositories;
@@ -59,6 +61,18 @@ public sealed class AccountRelationshipRepository : IAccountRelationshipReposito
         var ids = accountIds.Distinct().ToList();
         var filter = ActiveTenant(tenantId) & (b.In(r => r.SourceAccountId, ids) | b.In(r => r.TargetAccountId, ids));
         return await _collection.Find(filter).SortBy(r => r.RelationshipType).ToListAsync(cancellationToken);
+    }
+
+    /// <summary>Served by <c>ix_account_relationships_tenant_source</c>: only the documents of these sources are read, the type is checked on them.</summary>
+    public async Task<IReadOnlyList<AccountRelationship>> ListBySourceAccountIdsAsync(
+        Guid tenantId, IReadOnlyCollection<Guid> sourceAccountIds, string relationshipType, CancellationToken cancellationToken)
+    {
+        if (sourceAccountIds.Count == 0) return Array.Empty<AccountRelationship>();
+        var b = Builders<AccountRelationship>.Filter;
+        var filter = ActiveTenant(tenantId)
+            & b.In(r => r.SourceAccountId, sourceAccountIds.Distinct().ToList())
+            & b.Regex(r => r.RelationshipType, new BsonRegularExpression($"^\\s*{Regex.Escape(relationshipType)}\\s*$", "i"));
+        return await _collection.Find(filter).ToListAsync(cancellationToken);
     }
 
     public async Task<IReadOnlyList<AccountRelationship>> ListAllAsync(Guid tenantId, CancellationToken cancellationToken)

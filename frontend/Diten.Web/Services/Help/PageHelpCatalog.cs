@@ -64,7 +64,7 @@ public static class PageHelpCatalog
             ["CRMDOCTORINSIGHTTHRESHOLDS"] = ["bx-table", "bx-edit-alt", "bx-check-circle", "bx-plus-circle", "bx-history"],
             ["OBJECTIONRESPONSES"] = ["bx-filter-alt", "bx-plus-circle", "bx-send", "bx-check-shield", "bx-archive"],
             ["COMPETITORPRODUCTS"] = ["bx-filter-alt", "bx-plus-circle", "bx-user-voice", "bx-task", "bx-git-merge"],
-            ["VISITWORKSPACE"] = ["bx-calendar-week", "bx-check-double", "bx-play-circle", "bx-send", "bx-calendar-x"],
+            ["VISITWORKSPACE"] = ["bx-calendar-week", "bx-check-double", "bx-play-circle", "bx-send", "bx-run"],
             // WP-MVP1-FU-CLEAN2 (UXH-001): the MVP-1 pages — one icon per step, the same count as Help.{CODE}.Step{n}
             ["STOCKLEDGER"] = ["bx-filter-alt", "bx-bar-chart-alt-2", "bx-table", "bx-history", "bx-plus-circle"],
             ["STOCKLEDGERCREATE"] = ["bx-shuffle", "bx-cube", "bx-map-pin", "bx-calculator", "bx-check-circle"],
@@ -130,6 +130,8 @@ public static class PageHelpCatalog
             ["COUNTVARIANCES"] = ["bx-search-alt", "bx-check-shield", "bx-refresh", "bx-book-content"],
             // MOD-0181 DL-5 (pack §25, UXH-001): no tour — the Evidence Pack
             ["COUNTEVIDENCE"] = ["bx-export", "bx-download"],
+            // MOD-0251 DL-3 — the hiring form
+            ["EMPLOYEEFORM"] = ["bx-user", "bx-sitemap", "bx-save", "bx-list-check"],
         };
 
     /// <summary>The icon of step <paramref name="step"/> (1-based) of a page, or <see cref="DefaultStepIcon"/>.</summary>

@@ -235,6 +235,9 @@
   <data name="Ev_changes_requested" xml:space="preserve">
     <value>Değişiklik istendi</value>
   </data>
+  <data name="Ev_withdrawn" xml:space="preserve">
+    <value>Temsilci onaydan geri çekti</value>
+  </data>
   <data name="Ev_transmission_attempted" xml:space="preserve">
     <value>Depoya iletiliyor</value>
   </data>
@@ -485,7 +488,7 @@
     <value>Kiracı ayarı her siparişi yöneticiye gönderir.</value>
   </data>
   <data name="Need_soft" xml:space="preserve">
-    <value>Bir satır yumuşak sınırı aşıyor.</value>
+    <value>Bir satır yumuşak sınırı aşıyor ya da eksik bilgi içeriyor.</value>
   </data>
   <data name="Approver_line" xml:space="preserve">
     <value>Onaycı: {0}</value>
@@ -528,6 +531,9 @@
   </data>
   <data name="SignedNote" xml:space="preserve">
     <value>Sipariş belgesinin parçasıdır.</value>
+  </data>
+  <data name="SignAgainDistributor" xml:space="preserve">
+    <value>Bu depo üzerinden satan distribütör değişti; bu yüzden imza silindi. Eczacıya yeniden imzalatın, sonra gönderin.</value>
   </data>
   <data name="Resign" xml:space="preserve">
     <value>Yeniden imzalat</value>
@@ -591,6 +597,15 @@
   </data>
   <data name="CancelConfirm" xml:space="preserve">
     <value>Siparişi iptal et</value>
+  </data>
+  <data name="CancelOnlyConfirm" xml:space="preserve">
+    <value>Yeni sipariş açılamaz. Bu sipariş yalnız iptal edilsin mi?</value>
+  </data>
+  <data name="OrderPharmacyGone" xml:space="preserve">
+    <value>Siparişteki eczane artık kullanılamıyor.</value>
+  </data>
+  <data name="OrderDepotGone" xml:space="preserve">
+    <value>Siparişteki depo artık kullanılamıyor.</value>
   </data>
   <data name="CancelledToast" xml:space="preserve">
     <value>Ön sipariş iptal edildi.</value>
@@ -692,7 +707,7 @@
     <value>Kiracı ayarı: her ön sipariş yöneticiye gider.</value>
   </data>
   <data name="Why_me_soft" xml:space="preserve">
-    <value>Bir satır yumuşak sınırı aşıyor:</value>
+    <value>Bir satır yumuşak sınırı aşıyor ya da eksik bilgi içeriyor:</value>
   </data>
   <data name="YouAreReportsTo" xml:space="preserve">
     <value>Siz {0} adlı temsilcinin Reports to pozisyonundasınız ({1}).</value>

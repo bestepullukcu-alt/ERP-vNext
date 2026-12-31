@@ -4,43 +4,88 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
-  <data name="EmployeeDetailTitle" xml:space="preserve"><value>Employee Detail</value></data>
-  <data name="ForbiddenState" xml:space="preserve"><value>You do not have permission to view employee details.</value></data>
-  <data name="LoadingState" xml:space="preserve"><value>Loading employee detail...</value></data>
-  <data name="DependencyError" xml:space="preserve"><value>The employee detail dependency is unavailable.</value></data>
-  <data name="NotFoundState" xml:space="preserve"><value>Employee detail was not found.</value></data>
-  <data name="EmployeeNumber" xml:space="preserve"><value>Employee No.</value></data>
-  <data name="PersonId" xml:space="preserve"><value>Person ID</value></data>
-  <data name="Version" xml:space="preserve"><value>Version</value></data>
-  <data name="ETag" xml:space="preserve"><value>ETag</value></data>
-  <data name="UpdatedAt" xml:space="preserve"><value>Updated</value></data>
-  <data name="LegalProfile" xml:space="preserve"><value>Legal Profile</value></data>
-  <data name="LegalFirstName" xml:space="preserve"><value>Legal first name</value></data>
-  <data name="LegalMiddleName" xml:space="preserve"><value>Legal middle name</value></data>
-  <data name="LegalLastName" xml:space="preserve"><value>Legal last name</value></data>
-  <data name="PreferredName" xml:space="preserve"><value>Preferred name</value></data>
-  <data name="NationalityCode" xml:space="preserve"><value>Nationality</value></data>
-  <data name="WorkEmail" xml:space="preserve"><value>Work email</value></data>
-  <data name="SensitiveFields" xml:space="preserve"><value>Sensitive fields</value></data>
-  <data name="SensitiveFieldsMasked" xml:space="preserve"><value>Masked pending MOD-0314.</value></data>
-  <data name="SensitiveFieldsSafeOnly" xml:space="preserve"><value>Safe read-only fields only.</value></data>
-  <data name="GovernmentIdentifier" xml:space="preserve"><value>Government identifier</value></data>
-  <data name="GovernmentIdentifierAbsent" xml:space="preserve"><value>Not exposed in this slice.</value></data>
-  <data name="GovernmentIdentifierPresentMasked" xml:space="preserve"><value>Present but not exposed before MOD-0314.</value></data>
-  <data name="EmploymentRecords" xml:space="preserve"><value>Employment Records</value></data>
-  <data name="LegalEntityId" xml:space="preserve"><value>Legal entity ID</value></data>
-  <data name="OrganizationUnitId" xml:space="preserve"><value>Organization unit ID</value></data>
-  <data name="PositionId" xml:space="preserve"><value>Position ID</value></data>
-  <data name="StartDate" xml:space="preserve"><value>Start date</value></data>
-  <data name="EndDate" xml:space="preserve"><value>End date</value></data>
-  <data name="ContractType" xml:space="preserve"><value>Contract type</value></data>
-  <data name="EmploymentStatus" xml:space="preserve"><value>Employment status</value></data>
-  <data name="ApprovalStatus" xml:space="preserve"><value>Approval status</value></data>
-  <data name="NoEmploymentRecords" xml:space="preserve"><value>No employment records are available.</value></data>
-  <data name="StatusHistory" xml:space="preserve"><value>Status History</value></data>
-  <data name="StatusHistoryPlaceholder" xml:space="preserve"><value>Status history is linked in a later slice.</value></data>
-  <data name="EvidenceLinks" xml:space="preserve"><value>Evidence Links</value></data>
-  <data name="EvidencePlaceholder" xml:space="preserve"><value>Evidence links are linked in a later slice.</value></data>
-  <data name="AuditMetadata" xml:space="preserve"><value>Audit Metadata</value></data>
-  <data name="AuditPlaceholder" xml:space="preserve"><value>Audit metadata is linked in a later slice.</value></data>
+  <data name="ContractEndDate" xml:space="preserve"><value>Окончание договора</value></data>
+  <data name="ContractFixedTerm" xml:space="preserve"><value>Срочный</value></data>
+  <data name="ContractIndefinite" xml:space="preserve"><value>Бессрочный</value></data>
+  <data name="ContractType" xml:space="preserve"><value>Тип договора</value></data>
+  <data name="DateOfBirth" xml:space="preserve"><value>Дата рождения</value></data>
+  <data name="EmployeeDetailTitle" xml:space="preserve"><value>Профиль сотрудника</value></data>
+  <data name="EmployeeNumber" xml:space="preserve"><value>Табельный номер</value></data>
+  <data name="ErrorAccessRefused" xml:space="preserve"><value>В доступе к этим сведениям отказано.</value></data>
+  <data name="ErrorBadRequest" xml:space="preserve"><value>Запрос неверен. Измените поиск или фильтры и повторите.</value></data>
+  <data name="ErrorDependency" xml:space="preserve"><value>Нужная странице служба не ответила. Повторите позже.</value></data>
+  <data name="ErrorForbidden" xml:space="preserve"><value>У вас нет прав на просмотр этих сведений.</value></data>
+  <data name="ErrorGeneric" xml:space="preserve"><value>Не удалось прочитать сведения.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>Запись не найдена.</value></data>
+  <data name="ErrorProtectedUnreadable" xml:space="preserve"><value>Не удалось прочитать защищённое поле записи. Обратитесь к системному администратору.</value></data>
+  <data name="ErrorServer" xml:space="preserve"><value>Произошла ошибка. Повторите попытку.</value></data>
+  <data name="ErrorUnauthorized" xml:space="preserve"><value>Сеанс завершён. Войдите снова.</value></data>
+  <data name="ErrorUnavailable" xml:space="preserve"><value>Служба сейчас недоступна. Повторите позже.</value></data>
+  <data name="EventCreated" xml:space="preserve"><value>Черновик создан</value></data>
+  <data name="EventOther" xml:space="preserve"><value>Запись изменена</value></data>
+  <data name="EventSubmitted" xml:space="preserve"><value>Отправлено на согласование</value></data>
+  <data name="EventUpdated" xml:space="preserve"><value>Черновик изменён</value></data>
+  <data name="FirstHireDate" xml:space="preserve"><value>Дата первого приёма</value></data>
+  <data name="FirstName" xml:space="preserve"><value>Имя</value></data>
+  <data name="HiddenByPermission" xml:space="preserve"><value>Скрыто: нет прав</value></data>
+  <data name="HistoryEmpty" xml:space="preserve"><value>Истории пока нет.</value></data>
+  <data name="HistoryMore" xml:space="preserve"><value>Показать ещё</value></data>
+  <data name="LastName" xml:space="preserve"><value>Фамилия</value></data>
+  <data name="LegalEntity" xml:space="preserve"><value>Компания</value></data>
+  <data name="Manager" xml:space="preserve"><value>Руководитель</value></data>
+  <data name="MiddleName" xml:space="preserve"><value>Отчество</value></data>
+  <data name="MobilePhone" xml:space="preserve"><value>Мобильный телефон</value></data>
+  <data name="NameForbidden" xml:space="preserve"><value>Нет прав на просмотр названия</value></data>
+  <data name="NameNotFound" xml:space="preserve"><value>Не найдено</value></data>
+  <data name="NameRemoved" xml:space="preserve"><value>Удалено</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>Не удалось прочитать название</value></data>
+  <data name="NotEntered" xml:space="preserve"><value>Не заполнено</value></data>
+  <data name="OrganizationUnit" xml:space="preserve"><value>Подразделение</value></data>
+  <data name="Owner" xml:space="preserve"><value>Автор заявки</value></data>
+  <data name="PersonalEmail" xml:space="preserve"><value>Личная эл. почта</value></data>
+  <data name="Position" xml:space="preserve"><value>Должность</value></data>
+  <data name="ProbationEndDate" xml:space="preserve"><value>Окончание испытательного срока</value></data>
+  <data name="Reason" xml:space="preserve"><value>Причина</value></data>
+  <data name="RequestApproved" xml:space="preserve"><value>Согласовано</value></data>
+  <data name="RequestStatus" xml:space="preserve"><value>Статус заявки</value></data>
+  <data name="RequestSummaryTitle" xml:space="preserve"><value>Сводка заявки</value></data>
+  <data name="StartDate" xml:space="preserve"><value>Дата выхода</value></data>
+  <data name="StatusActive" xml:space="preserve"><value>Работает</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>Отменено</value></data>
+  <data name="StatusDraft" xml:space="preserve"><value>Черновик</value></data>
+  <data name="StatusPendingApproval" xml:space="preserve"><value>Ожидает согласования</value></data>
+  <data name="StatusPendingStart" xml:space="preserve"><value>Ожидает выхода</value></data>
+  <data name="SubmittedDate" xml:space="preserve"><value>Отправлено</value></data>
+  <data name="TabContact" xml:space="preserve"><value>Контакты</value></data>
+  <data name="TabEmployment" xml:space="preserve"><value>Работа и договор</value></data>
+  <data name="TabGeneral" xml:space="preserve"><value>Общее</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>История</value></data>
+  <data name="ValueChanged" xml:space="preserve"><value>изменено</value></data>
+  <data name="ValueHidden" xml:space="preserve"><value>скрыто</value></data>
+  <data name="WorkEmail" xml:space="preserve"><value>Рабочая эл. почта</value></data>
+  <data name="WorkFullTime" xml:space="preserve"><value>Полная занятость</value></data>
+  <data name="WorkMode" xml:space="preserve"><value>Режим работы</value></data>
+  <data name="WorkPartTime" xml:space="preserve"><value>Частичная занятость</value></data>
+  <data name="WorkerIntern" xml:space="preserve"><value>Стажёр</value></data>
+  <data name="WorkerPermanent" xml:space="preserve"><value>Постоянный</value></data>
+  <data name="WorkerType" xml:space="preserve"><value>Тип работника</value></data>
+  <data name="NoManager" xml:space="preserve"><value>Нет руководителя</value></data>
+  <data name="UnnamedDraft" xml:space="preserve"><value>Черновик без имени</value></data>
+  <data name="ValueUnknown" xml:space="preserve"><value>Неизвестное значение</value></data>
+  <data name="EventSimilarPersonDecided" xml:space="preserve"><value>Принято решение о похожем человеке</value></data>
+  <data name="EventCancelled" xml:space="preserve"><value>Черновик отменён</value></data>
+  <data name="SimilarPersonDecision" xml:space="preserve"><value>Решение о похожем человеке</value></data>
+  <data name="LinkedEmployee" xml:space="preserve"><value>Связанная карточка сотрудника</value></data>
+  <data name="LinkedPerson" xml:space="preserve"><value>Связанный человек</value></data>
+  <data name="DecisionSamePerson" xml:space="preserve"><value>Тот же человек</value></data>
+  <data name="DecisionDifferentPerson" xml:space="preserve"><value>Другой человек</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>Отменить черновик</value></data>
+  <data name="CancelDraftTitle" xml:space="preserve"><value>Отменить этот черновик?</value></data>
+  <data name="CancelDraftText" xml:space="preserve"><value>Заявка будет закрыта, и её больше нельзя изменить. Запись и её история сохраняются.</value></data>
+  <data name="CancelReason" xml:space="preserve"><value>Причина</value></data>
+  <data name="CancelReasonInvalid" xml:space="preserve"><value>Укажите причину длиной от 3 до 500 символов.</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>Оставить черновик</value></data>
+  <data name="DraftCancelled" xml:space="preserve"><value>Черновик отменён.</value></data>
+  <data name="CancelConflict" xml:space="preserve"><value>Заявка тем временем изменилась. Обновите страницу и повторите попытку.</value></data>
+  <data name="EmployeesCrumb" xml:space="preserve"><value>Сотрудники</value></data>
 </root>

@@ -58,14 +58,17 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // CT kararı 2026-10-05 (görev talebi → takeover birleştirmesi): IssueServiceIdentityTokenCommand (İ5) — WP-GP-AUDIT-TRAIL-01 D3.
         // K2Debt 8 → 11: CT decision 2026-10-14 (WP-MVP1-AUDIT1, CT-DECISIONS.md) — the three MOD-0022 e-sign re-authentication
         // commands on the existing best-effort recorder until the write-once pattern (FU-0022-AUD-02).
-        ["Diten.AuthService"] = new(Debt: 18, Exceptions: 1, K2Debt: 11),
+        // Debt 18 → 17, K2Debt 11 → 8: CT decision SQ-7 (MOD-0360-FU02 DL-1, 2026-12-16, CT-DECISIONS.md) — trail
+        // auth-oturum-erisim-gecmisi (path c): RevokePermissionCommand leaves the known debt; DeleteUserCommand,
+        // AdminResetPasswordCommand and RevokeRoleCommand leave the K2 debt (SetUserActiveStatus / UpdateUser stay: FU-K).
+        ["Diten.AuthService"] = new(Debt: 17, Exceptions: 1, K2Debt: 8),
         // Main sync (2026-10-11): the Crm ledger shrank to 169 on main (the CT line never touched it).
         // measured 2026-11-09 (SYNC S0, merged code): main 169 − CRM-ACC-EDIT's Create / UpdateAccountCommand (audited
         // since 2026-10-21, out of the list) = 167; CRM-AUD-KN-01's 34 Knowledge commands were never in the list.
-        ["Diten.CrmService"] = new(Debt: 167, Exceptions: 0),
+        ["Diten.CrmService"] = new(Debt: 162, Exceptions: 0),
         ["Diten.DevEnablementService"] = new(Debt: 8, Exceptions: 0),
         ["Diten.EnterpriseStrategyService"] = new(Debt: 36, Exceptions: 0, Indirect: 20),
-        ["Diten.HcmService"] = new(Debt: 8, Exceptions: 0),
+        ["Diten.HcmService"] = new(Debt: 0, Exceptions: 0),
         ["Diten.HumanCapitalService"] = new(Debt: 70, Exceptions: 0),
         // measured 2026-10-06 — new service (MOD-0193, MVP-3): every command audited through bom-surum-gecmisi, no debt.
         ["Diten.ManufacturingService"] = new(Debt: 0, Exceptions: 0),
@@ -118,6 +121,11 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // commands write their attempt row ahead of the business write (create-if-absent), the outcome row in the SAME Mongo
         // transaction (K2 fail-closed), no update/delete member, read on the binding's own history endpoint. Path c.
         ("Diten.AuthService", "auth-tedarikci-erisim-gecmisi", "c", "ISupplierAccessAuditWriter.WriteAttemptOnceAsync"),
+        // CT decision SQ-7 (2026-12-16, MOD-0360-FU02 DL-1, CT-DECISIONS.md) — tenant session revocation: six commands write
+        // their attempt row through their own ISessionAccessAuditWriter field before any business write (unwritable → 503,
+        // nothing changes), the outcome row after the sequential flow; no update/delete member; read on
+        // GET api/users/{id}/access-history (auth.users.read) with a meta-audit row (undeliverable → 503). Path c.
+        ("Diten.AuthService", "auth-oturum-erisim-gecmisi", "c", "ISessionAccessAuditWriter.WriteAttemptOnceAsync"),
         ("Diten.MdmService", "mdm-merkezi-iletim", "b", "IAuditableCommand+IAuditMetadataProvider"),
         ("Diten.MdmService", "mdm-kisaltma-gecmisi", "c", "IProductAbbreviationHistoryRepository.AppendIfAbsentAsync"),
         // MOD-0220 §22.3.1 C (MDM-0220-DL1; approval-path decision Karar 3, 2026-11-19): the legacy approval backfill's receipt,
@@ -168,6 +176,9 @@ public sealed class AuditTrailStandardTests(ITestOutputHelper output)
         // MOD-0140 DL-3 (pack §7, §21; Natig HIGH approval of Revizyon 9.3, 2026-11-06): Procurement on the same shared forwarder,
         // path b, every supplier write enlisted in its own Mongo transaction (RequireEnlistment).
         ("Diten.ProcurementService", "procurement-merkezi-iletim", "b", "ICentralAuditDeclaration"),
+        // MOD-0251 DL-1 (pack "Audited Events", 2026-12-25): HCM on the same shared forwarder, path b, every write enlisted in its own
+        // Mongo transaction (RequireEnlistment).
+        ("Diten.HcmService", "hcm-merkezi-iletim", "b", "ICentralAuditDeclaration"),
         // CT decision 2026-10-14 (WP-MVP1-AUDIT1, CT-DECISIONS.md): MOD-0022 e-signature commands write their central audit
         // intent INSIDE the business transaction; accepted as a trail, path a markers are NOT added (double record, §4.4).
         ("Diten.Platform", "esign-islem-ici-denetim", "a", "ESignatureAuditIntent.EnqueueAsync"),
