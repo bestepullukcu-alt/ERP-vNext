@@ -9,7 +9,11 @@ namespace Diten.Platform.McpServer;
 /// <see cref="Data"/> is filled only by a readable 200.
 /// </summary>
 public sealed record PlatformReply<T>(int StatusCode, T? Data, string? ReasonCode, string? Field, string? Rule)
-    where T : class;
+    where T : class
+{
+    /// <summary>How long Platform asks to wait (429).</summary>
+    public TimeSpan? RetryAfter { get; init; }
+}
 
 /// <summary>
 /// The only class that calls Platform. It sends the caller's Authorization header and the request number, nothing else:
@@ -40,7 +44,8 @@ public sealed class PlatformAgentWorkClient(
     public Task<PlatformReply<ReferenceAnswer>> GetReferenceAsync(CancellationToken ct)
         => GetAsync<ReferenceAnswer>($"{Root}/reference", ct);
 
-    public Task<PlatformReply<WorkItemPageAnswer>> SearchAsync(int? pageSize, string? cursor, CancellationToken ct)
+    public Task<PlatformReply<WorkItemPageAnswer>> SearchAsync(
+        int? pageSize, string? cursor, IReadOnlyList<string>? states, string? changedSince, CancellationToken ct)
     {
         var query = QueryString.Empty;
         if (pageSize is { } size)
@@ -51,6 +56,17 @@ public sealed class PlatformAgentWorkClient(
         if (cursor is not null)
         {
             query = query.Add("cursor", cursor);
+        }
+
+        if (states is not null)
+        {
+            // An empty list goes out as an empty value: whether that is allowed is Platform's rule.
+            query = query.Add("states", string.Join(',', states));
+        }
+
+        if (changedSince is not null)
+        {
+            query = query.Add("changed_since", changedSince);
         }
 
         return GetAsync<WorkItemPageAnswer>(Root + query, ct);
@@ -68,10 +84,12 @@ public sealed class PlatformAgentWorkClient(
 
         int status;
         byte[] body;
+        TimeSpan? retryAfter;
         try
         {
             using var response = await http.SendAsync(request, ct);
             status = (int)response.StatusCode;
+            retryAfter = response.Headers.RetryAfter?.Delta;
             body = await response.Content.ReadAsByteArrayAsync(ct);
         }
         catch (Exception failure) when (failure is HttpRequestException or OperationCanceledException && !ct.IsCancellationRequested)
@@ -82,7 +100,7 @@ public sealed class PlatformAgentWorkClient(
             return new PlatformReply<T>(0, null, null, null, null);
         }
 
-        return status == (int)HttpStatusCode.OK ? ReadData<T>(status, body) : ReadRefusal<T>(status, body);
+        return status == (int)HttpStatusCode.OK ? ReadData<T>(status, body) : ReadRefusal<T>(status, body) with { RetryAfter = retryAfter };
     }
 
     private PlatformReply<T> ReadData<T>(int status, byte[] body)

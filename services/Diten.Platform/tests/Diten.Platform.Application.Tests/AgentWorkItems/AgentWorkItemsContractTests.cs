@@ -1,5 +1,7 @@
 using System.Net;
 using System.Text.Json.Nodes;
+using Diten.Platform.API.AgentWorkItems;
+using Diten.Platform.Application.Contracts.Audit;
 using Diten.Platform.Application.Features.Tasks;
 using Diten.Platform.Application.Tests.Persistence;
 using Diten.Platform.Domain.Entities.Tasks;
@@ -30,7 +32,8 @@ public sealed class AgentWorkItemsContractTests(ReplicaSetClassFixture fixture) 
     public static TheoryData<string> Samples() =>
     [
         "access", "access-tenant-not-allowed", "access-tenant-lookup-unavailable", "reference", "search", "get-done", "get-cancelled",
-        "get-not-found", "search-argument-invalid", "search-cursor-invalid", "search-permission-denied"
+        "get-not-found", "search-argument-invalid", "search-cursor-invalid", "search-permission-denied",
+        "search-rate-limited", "search-audit-unavailable"
     ];
 
     [Fact]
@@ -54,7 +57,12 @@ public sealed class AgentWorkItemsContractTests(ReplicaSetClassFixture fixture) 
     {
         var sample = AgentContractSample.Read(name);
         using var host = await AgentWorkItemsHost.StartAsync(
-            fixture.Mongo, DatabaseName, new AgentWorkItemsSettings { TenantRecordsUnreadable = name == "access-tenant-lookup-unavailable" });
+            fixture.Mongo, DatabaseName, new AgentWorkItemsSettings
+            {
+                TenantRecordsUnreadable = name == "access-tenant-lookup-unavailable",
+                AuditAnswer = name == "search-audit-unavailable" ? () => AuditAppendResult.Rejected("x") : null,
+                Clock = new FixedClock(At(15, 9, 30))
+            });
         await SeedAsync(host);
         var token = name switch
         {
@@ -63,11 +71,17 @@ public sealed class AgentWorkItemsContractTests(ReplicaSetClassFixture fixture) 
             _ => CallerToken
         };
 
+        for (var i = 0; name == "search-rate-limited" && i < AgentWorkItemsRateLimit.PermitsPerMinute; i++)
+        {
+            Assert.Equal(HttpStatusCode.OK, (await host.GetAsync(Root + "/reference", token)).Status);
+        }
+
         // Only the permission filter puts the request number into the body.
         var answer = await host.SendAsync(
             new HttpMethod(sample.Method), sample.PathAndQuery, token, null, ("X-Correlation-Id", "ornek-istek-numarasi"));
 
         Assert.Equal((HttpStatusCode)sample.Status, answer.Status);
+        Assert.Equal(sample.Status == 429, answer.RetryAfter is not null);
         Assert.True(JsonNode.DeepEquals(sample.Body, answer.Json), $"expected {sample.Body.ToJsonString()}\nactual   {answer.Body}");
     }
 
@@ -91,6 +105,7 @@ public sealed class AgentWorkItemsContractTests(ReplicaSetClassFixture fixture) 
         asked.StartAt = At(5, 9, 0, 3);
         asked.PlannedDate = At(6, 0, 0, 3);
         asked.PlannedStartAt = At(6, 10, 15, 3);
+        asked.UpdatedAt = At(10, 14, 20, 3);
         await host.InsertAsync(asked);
 
         var running = Row(3, "Uydurma havuz işi", At(2, 9));
@@ -107,6 +122,14 @@ public sealed class AgentWorkItemsContractTests(ReplicaSetClassFixture fixture) 
         await ChecklistAsync(host, running.Id,
             (ChecklistItemRequirement.Blocking, false), (ChecklistItemRequirement.Optional, false), (ChecklistItemRequirement.Blocking, true));
         await ChildrenAsync(host, running.Id, TaskLifecycle.Open, TaskLifecycle.Done, TaskLifecycle.Done, TaskLifecycle.Cancelled);
+
+        // What the filters of the search sample leave out: this one only by its time, the finished ones only by their state.
+        var old = Row(4, "Uydurma, değişmemiş iş", At(1, 9));
+        old.Lifecycle = TaskLifecycle.InProgress;
+        await host.InsertAsync(old);
+        var next = Row(7, "Uydurma, sonraki sayfadaki iş", At(6, 9));
+        next.Lifecycle = TaskLifecycle.InProgress;
+        await host.InsertAsync(next);
 
         // Somebody else changed the DESCRIPTION last: the mark is on, the title stays the caller's.
         await host.Database.GetCollection<TaskTransition>(PlatformCollections.TaskTransitions).InsertOneAsync(new TaskTransition
@@ -132,6 +155,7 @@ public sealed class AgentWorkItemsContractTests(ReplicaSetClassFixture fixture) 
         done.PlannedStartAt = At(10, 7, 15);
         done.CompletedAt = At(11, 15, 0, 3);
         done.Version = 4;
+        done.UpdatedAt = At(11, 15, 0, 3);
         await host.InsertAsync(done);
         await ChecklistAsync(host, done.Id,
             (ChecklistItemRequirement.Blocking, true), (ChecklistItemRequirement.Required, true), (ChecklistItemRequirement.Optional, true));
@@ -153,7 +177,7 @@ public sealed class AgentWorkItemsContractTests(ReplicaSetClassFixture fixture) 
     private static Task ChecklistAsync(AgentWorkItemsHost host, Guid task, params (ChecklistItemRequirement Requirement, bool Done)[] steps)
         => host.Database.GetCollection<ChecklistRun>(PlatformCollections.ChecklistRuns).InsertOneAsync(new ChecklistRun
         {
-            TenantId = Tenant, TaskItemId = task,
+            TenantId = Tenant, TaskItemId = task, CreatedAt = At(3, 7), UpdatedAt = At(11, 9, 5, 3),
             Items = [.. steps.Select((step, index) => new ChecklistRunItem
             {
                 Code = $"adim-{index}", LabelText = "Uydurma adım", Requirement = step.Requirement, Completed = step.Done, SortOrder = index
@@ -166,7 +190,7 @@ public sealed class AgentWorkItemsContractTests(ReplicaSetClassFixture fixture) 
         {
             await host.InsertAsync(new TaskItem
             {
-                TenantId = Tenant, Title = "Uydurma alt iş", CreatedByUserId = Caller, OrganizationUnitId = Unit, ParentTaskItemId = parent,
+                TenantId = Tenant, CreatedAt = At(4, 7), Title = "Uydurma alt iş", CreatedByUserId = Caller, OrganizationUnitId = Unit, ParentTaskItemId = parent,
                 AssignmentTarget = TaskAssignmentTarget.SelfAssigned, AssigneeUserId = Caller, Lifecycle = state
             });
         }

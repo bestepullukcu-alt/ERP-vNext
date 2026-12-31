@@ -68,7 +68,7 @@ public sealed class WorkCenterReadToolsTests
                 Assert.Equal("GET", call.Method);
                 Assert.True(isItsPath(call.Path), $"{name} asked {call.Path}");
                 Assert.Equal(
-                    arguments.Where(pair => pair.Key != "id").ToDictionary(pair => pair.Key, pair => pair.Value.ToString()!),
+                    arguments.Where(pair => pair.Key != "id").ToDictionary(pair => pair.Key, pair => pair.Value is string[] several ? string.Join(',', several) : pair.Value.ToString()!),
                     call.Query);
             }
         }
@@ -96,6 +96,7 @@ public sealed class WorkCenterReadToolsTests
             ("integer", _) => 7,
             ("string", "uuid") => Guid.NewGuid(),
             ("string", _) => "deger",
+            ("array", _) => new[] { "bir", "iki" },
             var other => throw new InvalidOperationException($"No value for {other}.")
         };
     }
@@ -105,7 +106,7 @@ public sealed class WorkCenterReadToolsTests
     public static TheoryData<string, string, string> SampleCalls() => new()
     {
         { "reference", "workcenter_get_reference", "{}" },
-        { "search", "workitem_search", """{"page_size":2,"cursor":"AQ8EAAAAAEAAgAAAAAAAAAE"}""" },
+        { "search", "workitem_search", """{"page_size":2,"cursor":"Ag8EAAAAAEAAgAAAAAAAAAGpoDJDZnF3uw","states":["pending_acceptance","in_progress"],"changed_since":"2026-12-05T10:00:00+03:00"}""" },
         { "get-done", "workitem_get", """{"id":"0f040000-0000-4000-8000-000000000005"}""" },
         { "get-cancelled", "workitem_get", """{"id":"0f040000-0000-4000-8000-000000000006"}""" }
     };
@@ -300,6 +301,7 @@ public sealed class WorkCenterReadToolsTests
     [InlineData(404, null)]
     [InlineData(404, "BASKA_KOD")]
     [InlineData(409, "TASK_NOT_FOUND")]
+    [InlineData(429, "RATE_LIMITED")]   // without the time to wait
     [InlineData(500, null)]
     [InlineData(503, "BASKA_KOD")]
     public async Task An_answer_without_a_known_reason_code_is_INTERNAL_ERROR_and_the_log_names_the_code(int status, string? reasonCode)
@@ -326,6 +328,52 @@ public sealed class WorkCenterReadToolsTests
             && line.Contains(reasonCode ?? "(none)", StringComparison.Ordinal));
     }
 
+    [Fact]
+    public async Task Too_many_calls_is_RATE_LIMITED_with_the_seconds_to_wait()
+    {
+        await using var platform = await FakePlatform.StartAsync();
+        platform.Data = context =>
+        {
+            context.Response.Headers.RetryAfter = "42";
+            return FakePlatform.AnswerAsync(context, ContractSample.Read("search-rate-limited"));
+        };
+        await using var server = await McpServerHost.StartAsync(platform.Url);
+
+        foreach (var tool in (await server.RpcAsync("tools/list"))["tools"]!.AsArray())
+        {
+            var answer = await server.CallAsync((string)tool!["name"]!, Combinations(tool["inputSchema"]!).First());
+            Assert.True(answer.IsError);
+            Assert.Equal(("RATE_LIMITED", "wait 42 seconds"), (answer.Code, answer.Rule));
+        }
+    }
+
+    [Fact]
+    public async Task A_call_that_was_not_recorded_is_AUDIT_UNAVAILABLE()
+    {
+        await using var platform = await FakePlatform.StartAsync();
+        platform.Data = context => FakePlatform.AnswerAsync(context, ContractSample.Read("search-audit-unavailable"));
+        await using var server = await McpServerHost.StartAsync(platform.Url);
+
+        foreach (var tool in (await server.RpcAsync("tools/list"))["tools"]!.AsArray())
+        {
+            var answer = await server.CallAsync((string)tool!["name"]!, Combinations(tool["inputSchema"]!).First());
+            Assert.True(answer.IsError);
+            Assert.Equal("AUDIT_UNAVAILABLE", answer.Code);
+        }
+    }
+
+    /// <summary>An empty list goes to Platform as it is: Platform refuses it. It is not turned into "no filter" here.</summary>
+    [Fact]
+    public async Task An_empty_state_list_is_sent_as_an_empty_value()
+    {
+        await using var platform = await FakePlatform.StartAsync();
+        await using var server = await McpServerHost.StartAsync(platform.Url);
+
+        await server.CallAsync("workitem_search", new { states = Array.Empty<string>() });
+
+        Assert.Equal(("states", ""), (Assert.Single(platform.DataCalls[0].Query).Key, platform.DataCalls[0].Query["states"]));
+    }
+
     // ---- AC-15: names and kinds ----
 
     [Theory]
@@ -336,6 +384,9 @@ public sealed class WorkCenterReadToolsTests
     [InlineData("workitem_search", """{"page_size":"5"}""", "page_size")]
     [InlineData("workitem_search", """{"page_size":2.5}""", "page_size")]
     [InlineData("workitem_search", """{"cursor":5}""", "cursor")]
+    [InlineData("workitem_search", """{"states":"done"}""", "states")]
+    [InlineData("workitem_search", """{"states":["done",5]}""", "states")]
+    [InlineData("workitem_search", """{"changed_since":5}""", "changed_since")]
     [InlineData("workitem_get", """{"id":"0f040000-0000-4000-8000-000000000005","tenant_id":"x"}""", "tenant_id")]
     [InlineData("workitem_get", "{}", "id")]
     [InlineData("workitem_get", """{"id":null}""", "id")]

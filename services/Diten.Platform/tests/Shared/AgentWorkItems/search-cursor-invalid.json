@@ -11,7 +11,7 @@
     "body": {
       "data": {
         "field": "cursor",
-        "rule": "next_cursor of the previous page, unchanged"
+        "rule": "next_cursor of the previous page, unchanged, with the same filter"
       },
       "statusCode": 400,
       "isSuccessful": false,

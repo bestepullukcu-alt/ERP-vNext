@@ -24,6 +24,7 @@ public sealed record ReferenceAnswer
 public sealed record WorkItemPageAnswer
 {
     [JsonPropertyName("contract_version")] public required string ContractVersion { get; init; }
+    [JsonPropertyName("as_of")] public required DateTimeOffset AsOf { get; init; }
     [JsonPropertyName("items")] public required IReadOnlyList<WorkItemPageEntry> Items { get; init; }
     [JsonPropertyName("next_cursor")] public required string? NextCursor { get; init; }
 }
@@ -52,6 +53,7 @@ public record WorkItemSummary
     [JsonPropertyName("title")] public required string? Title { get; init; }
     [JsonPropertyName("edited_by_person")] public required bool EditedByPerson { get; init; }
     [JsonPropertyName("created_at")] public required DateTimeOffset CreatedAt { get; init; }
+    [JsonPropertyName("updated_at")] public required DateTimeOffset UpdatedAt { get; init; }
     [JsonPropertyName("due_at")] public required DateTimeOffset? DueAt { get; init; }
     [JsonPropertyName("start_at")] public required DateTimeOffset? StartAt { get; init; }
     [JsonPropertyName("planned_at")] public required DateTimeOffset? PlannedAt { get; init; }
@@ -117,6 +119,7 @@ public sealed record ReferenceResult
 public sealed record WorkItemSearchResult
 {
     [JsonPropertyName("contract_version")] public required string ContractVersion { get; init; }
+    [JsonPropertyName("as_of")] public required DateTimeOffset AsOf { get; init; }
     [JsonPropertyName("items")] public required IReadOnlyList<WorkItemSummary> Items { get; init; }
     [JsonPropertyName("next_cursor")] public required string? NextCursor { get; init; }
     [JsonPropertyName("text_fields")] public IReadOnlyList<string> TextFields { get; } = ["title"];

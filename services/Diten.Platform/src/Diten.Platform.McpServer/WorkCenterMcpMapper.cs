@@ -62,6 +62,7 @@ public sealed partial class WorkCenterMcpMapper(ILogger<WorkCenterMcpMapper> log
             var result = Fit(new WorkItemSearchResult
             {
                 ContractVersion = page.ContractVersion,
+                AsOf = page.AsOf,
                 Items = [.. page.Items.Take(kept).Select(entry => entry.Item)],
                 NextCursor = kept == page.Items.Count ? page.NextCursor : page.Items[kept - 1].CursorAfter
             });
@@ -111,6 +112,13 @@ public sealed partial class WorkCenterMcpMapper(ILogger<WorkCenterMcpMapper> log
                 return Error(new ToolError("NOT_FOUND", "There is no such work item."));
             case (StatusCodes.Status403Forbidden, "PERM_DENIED"):
                 return Error(new ToolError("FORBIDDEN", "This account may not use this tool."));
+            case (StatusCodes.Status429TooManyRequests, "RATE_LIMITED") when reply.RetryAfter is { } wait:
+                return Error(new ToolError(
+                    "RATE_LIMITED", "Too many calls.", null,
+                    FormattableString.Invariant($"wait {Math.Ceiling(wait.TotalSeconds)} seconds")));
+            case (StatusCodes.Status503ServiceUnavailable, "AUDIT_UNAVAILABLE"):
+                return Error(new ToolError(
+                    "AUDIT_UNAVAILABLE", "The call could not be recorded, so its result is not given. Try again."));
             default:
                 logger.LogError(
                     "Request {RequestNumber}: Platform answered {StatusCode} with reason code {ReasonCode}, which has no tool error",

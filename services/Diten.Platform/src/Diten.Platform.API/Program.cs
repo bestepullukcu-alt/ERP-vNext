@@ -139,6 +139,7 @@ builder.Services.AddTrustedServiceTokenValidation(builder.Configuration);
  */
 builder.Services.AddPeopleSearchRateLimit(); // BL-512 — one named limiter policy, used only by the people search
 Diten.Platform.API.AgentWorkItems.AgentWorkItemsRegistration.AddAgentWorkItems(builder.Services); // MOD-0024-FU04 — closed unless switched on, in Development or Test
+Diten.Platform.API.AgentWorkItems.AgentWorkItemsRateLimit.AddAgentWorkItemsRateLimit(builder.Services); // MOD-0024-FU04 — 60 calls a minute per tenant and user
 builder.Services.AddScoped<Diten.Platform.Application.Contracts.IActorPermissionContext,
     Diten.Platform.API.Security.ClaimsActorPermissionContext>();
 // BL-521 — which tenants this request's platform actor may touch, and whether its record confirms a platform

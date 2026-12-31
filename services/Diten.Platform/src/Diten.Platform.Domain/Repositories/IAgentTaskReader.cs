@@ -14,6 +14,13 @@ public interface IAgentTaskReader
     /// </summary>
     Task<IReadOnlyList<TaskItem>> ListAsync(Guid callerUserId, Guid? afterId, int limit, CancellationToken ct = default);
 
+    /// <summary>
+    /// The subtasks of tasks already read through this reader, the DELETED ones included: deleting a subtask changes its
+    /// parent. Never handed out one by one.
+    /// </summary>
+    Task<IReadOnlyList<TaskItem>> ListSubtasksIncludingDeletedAsync(
+        IReadOnlyCollection<Guid> parentIds, CancellationToken ct = default);
+
     /// <summary>The task, or null when it is not visible — for whatever reason.</summary>
     Task<TaskItem?> GetAsync(Guid callerUserId, Guid id, CancellationToken ct = default);
 }

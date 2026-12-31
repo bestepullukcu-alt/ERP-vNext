@@ -1954,6 +1954,9 @@ public static class AgentTaskReasonCodes
 {
     public const string ArgumentInvalid = "AGENT_TASK_ARGUMENT_INVALID";
     public const string CursorInvalid = "AGENT_TASK_CURSOR_INVALID";
+
+    /// <summary>The call could not be recorded, so its result is not given.</summary>
+    public const string AuditUnavailable = "AUDIT_UNAVAILABLE";
 }
 
 /// <summary>Which input is wrong and what the rule is. The value itself is never repeated.</summary>
@@ -1967,11 +1970,13 @@ public sealed record AgentAccessDto(
     [property: JsonPropertyName("environment")] string Environment)
 {
     /// <summary>Changes whenever a field, a query name or a code of this contract changes.</summary>
-    public const string CurrentContractVersion = "1.0";
+    public const string CurrentContractVersion = "1.1";
 }
 
+/// <summary><c>as_of</c>: the server's clock BEFORE the page was read — the next <c>changed_since</c>.</summary>
 public sealed record AgentTaskPageDto(
     [property: JsonPropertyName("contract_version")] string ContractVersion,
+    [property: JsonPropertyName("as_of")] DateTimeOffset AsOf,
     [property: JsonPropertyName("items")] IReadOnlyList<AgentTaskPageEntryDto> Items,
     [property: JsonPropertyName("next_cursor")] string? NextCursor);
 
@@ -1995,6 +2000,9 @@ public record AgentTaskSummaryDto
     [JsonPropertyName("title")] public string? Title { get; init; }
     [JsonPropertyName("edited_by_person")] public bool EditedByPerson { get; init; }
     [JsonPropertyName("created_at")] public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>The newest change of the task, its checklist and its subtasks; the opening when nothing changed.</summary>
+    [JsonPropertyName("updated_at")] public DateTimeOffset UpdatedAt { get; init; }
     [JsonPropertyName("due_at")] public DateTimeOffset? DueAt { get; init; }
     [JsonPropertyName("start_at")] public DateTimeOffset? StartAt { get; init; }
     [JsonPropertyName("planned_at")] public DateTimeOffset? PlannedAt { get; init; }
@@ -2052,8 +2060,8 @@ public sealed record AgentTaskReferenceDto(
     /// </summary>
     public static readonly IReadOnlyList<string> NotAvailableInThisVersion =
     [
-        // filters and time
-        "states", "changed_since", "as_of", "updated_at", "function", "own_only",
+        // filters
+        "function", "own_only",
         // fields
         "external_ref", "official_deadline", "official_deadline_status", "proposal_decision", "proposed_by_agent",
         "country", "product", "procedure", "governing_document", "watcher_keys", "came_back", "reason_code",

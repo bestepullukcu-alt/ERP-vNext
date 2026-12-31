@@ -1,15 +1,20 @@
 using System.Net;
 using System.Text.Json.Nodes;
+using Diten.Platform.Application.Contracts;
 using Diten.Platform.Application.Features.Tasks;
+using Diten.Platform.Application.Features.Tasks.Handlers.QueryHandlers;
 using Diten.Platform.Application.Features.Tasks.Queries;
 using Diten.Platform.Application.Features.Tasks.Services;
 using Diten.Platform.Application.Tests.Persistence;
+using Diten.Platform.Common.Tenancy;
 using Diten.Platform.Domain.Entities.Tasks;
 using Diten.Platform.Domain.Enums.Tasks;
+using Diten.Platform.Domain.Repositories;
 using Diten.Platform.Infrastructure.Persistence;
 using Diten.Platform.Infrastructure.Persistence.Repositories;
 using Diten.Platform.Infrastructure.Persistence.Schema;
 using MediatR;
+using Microsoft.Extensions.DependencyInjection;
 using MongoDB.Driver;
 using Xunit;
 using static Diten.Platform.Application.Tests.AgentWorkItems.AgentWorkItemsHost;
@@ -18,7 +23,7 @@ namespace Diten.Platform.Application.Tests.AgentWorkItems;
 
 /// <summary>
 /// MOD-0024-FU04 — what the three data endpoints answer, over the real pipeline, handlers and a real Mongo. AC-6, AC-9,
-/// AC-11, AC-12, AC-13, AC-16, AC-41, AC-43, AC-44.
+/// AC-11, AC-12, AC-13, AC-16, AC-41, AC-42, AC-43, AC-44, AC-66.
 /// </summary>
 public sealed class AgentWorkItemsReadTests(ReplicaSetClassFixture fixture) : IClassFixture<ReplicaSetClassFixture>
 {
@@ -385,6 +390,10 @@ public sealed class AgentWorkItemsReadTests(ReplicaSetClassFixture fixture) : IC
         Assert.Equal(mine.Order(), seen.Order());
     }
 
+    private const string CursorRule = "next_cursor of the previous page, unchanged, with the same filter";
+    private const string SinceRule = "ISO 8601 time with its offset, not in the future";
+    private static readonly string StatesRule = "one or more of: " + string.Join(", ", AgentTaskStateResolver.States);
+
     public static TheoryData<string, string, string, string> BadInputs() => new()
     {
         { "?page_size=0", AgentTaskReasonCodes.ArgumentInvalid, "page_size", "whole number from 1 to 25" },
@@ -395,17 +404,29 @@ public sealed class AgentWorkItemsReadTests(ReplicaSetClassFixture fixture) : IC
         { "?page_size=99999999999", AgentTaskReasonCodes.ArgumentInvalid, "page_size", "whole number from 1 to 25" },
         { "?page_size=2&page_size=3", AgentTaskReasonCodes.ArgumentInvalid, "page_size", "given once" },
         { "?pageSize=2", AgentTaskReasonCodes.ArgumentInvalid, "pageSize", "not supported" },
-        { "?states=done", AgentTaskReasonCodes.ArgumentInvalid, "states", "not supported" },
+        { "?states=", AgentTaskReasonCodes.ArgumentInvalid, "states", StatesRule },
+        { "?states=done,", AgentTaskReasonCodes.ArgumentInvalid, "states", StatesRule },
+        { "?states=Done", AgentTaskReasonCodes.ArgumentInvalid, "states", StatesRule },
+        { "?states=done,acik", AgentTaskReasonCodes.ArgumentInvalid, "states", StatesRule },
+        { "?changed_since=", AgentTaskReasonCodes.ArgumentInvalid, "changed_since", SinceRule },
+        { "?changed_since=2026-12-01", AgentTaskReasonCodes.ArgumentInvalid, "changed_since", SinceRule },
+        { "?changed_since=2026-12-01T10:00:00", AgentTaskReasonCodes.ArgumentInvalid, "changed_since", SinceRule },
+        { "?changed_since=01.12.2026%2010:00:00Z", AgentTaskReasonCodes.ArgumentInvalid, "changed_since", SinceRule },
+        { "?changed_since=2126-12-01T10:00:00Z", AgentTaskReasonCodes.ArgumentInvalid, "changed_since", SinceRule },
+        // The cursor of a list without a filter, and of another filter, with one.
+        { "?states=done&cursor=Ag8EAAAAAEAAgAAAAAAAAAHfoUN4qWbEhA", AgentTaskReasonCodes.CursorInvalid, "cursor", CursorRule },
+        { "?changed_since=2026-12-01T10:00:00Z&cursor=Ag8EAAAAAEAAgAAAAAAAAAHfoUN4qWbEhA", AgentTaskReasonCodes.CursorInvalid, "cursor", CursorRule },
+        { "?cursor=Ag8EAAAAAEAAgAAAAAAAAAGtpKqfwTPqEg", AgentTaskReasonCodes.CursorInvalid, "cursor", CursorRule },
         { "/reference?page_size=2", AgentTaskReasonCodes.ArgumentInvalid, "page_size", "not supported" },
         { "/access?x=1", AgentTaskReasonCodes.ArgumentInvalid, "x", "not supported" },
         { "/sayi-degil", AgentTaskReasonCodes.ArgumentInvalid, "id", "GUID" },
         { "/0f04000000004000800000000000000f", AgentTaskReasonCodes.ArgumentInvalid, "id", "GUID" },
-        { "?cursor=", AgentTaskReasonCodes.CursorInvalid, "cursor", "next_cursor of the previous page, unchanged" },
-        { "?cursor=bozuk", AgentTaskReasonCodes.CursorInvalid, "cursor", "next_cursor of the previous page, unchanged" },
+        { "?cursor=", AgentTaskReasonCodes.CursorInvalid, "cursor", CursorRule },
+        { "?cursor=bozuk", AgentTaskReasonCodes.CursorInvalid, "cursor", CursorRule },
         // A cursor with one more character, with padding, and one that names another version.
-        { "?cursor=AQ8EAAAAAEAAgAAAAAAAAAEA", AgentTaskReasonCodes.CursorInvalid, "cursor", "next_cursor of the previous page, unchanged" },
-        { "?cursor=AQ8EAAAAAEAAgAAAAAAAAAE%3D", AgentTaskReasonCodes.CursorInvalid, "cursor", "next_cursor of the previous page, unchanged" },
-        { "?cursor=Ag8EAAAAAEAAgAAAAAAAAAE", AgentTaskReasonCodes.CursorInvalid, "cursor", "next_cursor of the previous page, unchanged" }
+        { "?cursor=Ag8EAAAAAEAAgAAAAAAAAAHfoUN4qWbEhAA", AgentTaskReasonCodes.CursorInvalid, "cursor", CursorRule },
+        { "?cursor=Ag8EAAAAAEAAgAAAAAAAAAHfoUN4qWbEhA%3D%3D", AgentTaskReasonCodes.CursorInvalid, "cursor", CursorRule },
+        { "?cursor=AQ8EAAAAAEAAgAAAAAAAAAHfoUN4qWbEhA", AgentTaskReasonCodes.CursorInvalid, "cursor", CursorRule }
     };
 
     [Theory]
@@ -531,6 +552,331 @@ public sealed class AgentWorkItemsReadTests(ReplicaSetClassFixture fixture) : IC
         Assert.Equal("""{"open":1,"done":1}""", item["subtasks"]!.ToJsonString());
     }
 
+    // ---- AC-66 ----
+
+    [Fact]
+    public async Task The_state_filter_returns_exactly_the_items_that_carry_the_state()
+    {
+        using var host = await StartAsync();
+        Assert.Equal(AgentTaskStateResolver.States.Order(), await EveryStateAsync(host));
+
+        var all = (await ListAsync(host)).Select(row => ((string)row["state"]!, (Guid)row["id"]!)).ToList();
+        foreach (var state in AgentTaskStateResolver.States)
+        {
+            var expected = all.Where(row => row.Item1 == state).Select(row => row.Item2).ToList();
+            Assert.NotEmpty(expected);
+            Assert.Equal(expected, (await ListAsync(host, query: $"?states={state}")).Select(row => (Guid)row["id"]!));
+        }
+
+        Assert.Equal(
+            all.Where(row => row.Item1 is "pool" or "done").Select(row => row.Item2),
+            (await ListAsync(host, query: "?states=pool,done")).Select(row => (Guid)row["id"]!));
+    }
+
+    /// <summary>Two tasks of every state, written as the commands leave them; the states that are there afterwards.</summary>
+    private static async Task<IEnumerable<string>> EveryStateAsync(AgentWorkItemsHost host)
+    {
+        for (var round = 0; round < 2; round++)
+        {
+            foreach (var lifecycle in Enum.GetValues<TaskLifecycle>())
+            {
+                var row = Row($"Uydurma {lifecycle}", Caller);
+                row.Lifecycle = lifecycle;
+                await host.InsertAsync(row);
+            }
+
+            // Three states no Lifecycle tells: all of these are Open.
+            var asked = Row("Uydurma sorulan", Caller);
+            asked.AssignmentTarget = TaskAssignmentTarget.Person;
+            asked.AssigneeUserId = Person;
+            await host.InsertAsync(asked);
+            var pooled = Row("Uydurma havuz", Caller);
+            pooled.AssignmentTarget = TaskAssignmentTarget.PositionPool;
+            pooled.PoolPositionId = Pool;
+            pooled.AssigneeUserId = null;
+            await host.InsertAsync(pooled);
+            var declined = Row("Uydurma ret", Caller);
+            declined.AssignmentTarget = TaskAssignmentTarget.Offered;
+            declined.AssigneeUserId = null;
+            declined.OfferDeclineReason = "Uydurma";
+            await host.InsertAsync(declined);
+        }
+
+        return (await ListAsync(host)).Select(row => (string)row["state"]!).Distinct().Order();
+    }
+
+    [Fact]
+    public async Task A_filtered_list_is_paged_without_a_gap_over_more_than_one_chunk()
+    {
+        using var host = await StartAsync();
+        var wanted = new List<Guid>();
+        for (var i = 0; i < 230; i++)
+        {
+            var row = Row($"Uydurma {i}", Caller);
+            row.Lifecycle = i % 23 == 0 ? TaskLifecycle.Waiting : TaskLifecycle.Open;
+            await host.InsertAsync(row);
+            if (row.Lifecycle == TaskLifecycle.Waiting)
+            {
+                wanted.Add(row.Id);
+            }
+        }
+
+        var seen = new List<Guid>();
+        var query = "?states=waiting&page_size=4";
+        for (string? cursor = "", rest = null; cursor is not null; rest = cursor)
+        {
+            var answer = await host.GetAsync(Root + query + (cursor.Length == 0 ? "" : $"&cursor={cursor}"), CallerToken);
+            Assert.True(answer.Status == HttpStatusCode.OK, answer.Body);
+            seen.AddRange(answer.Data["items"]!.AsArray().Select(entry => (Guid)entry!["item"]!["id"]!));
+            cursor = (string?)answer.Data["next_cursor"];
+            Assert.NotEqual(rest ?? "-", cursor);
+        }
+
+        Assert.Equal(wanted.Order(), seen.Order());
+        Assert.Equal(10, seen.Count);
+
+        // The same states in another order are the same filter.
+        var first = await host.GetAsync(Root + "?states=waiting,done&page_size=4", CallerToken);
+        Assert.Equal(HttpStatusCode.OK, (await host.GetAsync(
+            $"{Root}?states=done,waiting&page_size=4&cursor={(string)first.Data["next_cursor"]!}", CallerToken)).Status);
+
+        // The cursor just given does not go on with any other filter, nor without one.
+        foreach (var other in new[] { "?page_size=4", "?states=waiting", "?states=waiting,done&changed_since=2026-01-01T00:00:00Z" })
+        {
+            var refused = await host.GetAsync($"{Root}{other}&cursor={(string)first.Data["next_cursor"]!}", CallerToken);
+            Assert.Equal((HttpStatusCode.BadRequest, AgentTaskReasonCodes.CursorInvalid), (refused.Status, refused.ReasonCode));
+        }
+    }
+
+    // ---- AC-42 ----
+
+    private static string Since(DateTimeOffset time) => "?changed_since=" + Uri.EscapeDataString(time.ToString("O"));
+
+    private static async Task<DateTimeOffset> AsOfAsync(AgentWorkItemsHost host)
+        => (DateTimeOffset)(await host.GetAsync(Root, CallerToken)).Data["as_of"]!;
+
+    /// <summary>Everything stored so far happened an hour earlier, deleted tasks included; a missing change time stays missing.</summary>
+    private static async Task AgeAsync(AgentWorkItemsHost host)
+    {
+        foreach (var task in await host.Tasks.Find(FilterDefinition<TaskItem>.Empty).ToListAsync())
+        {
+            await host.Tasks.UpdateOneAsync(row => row.Id == task.Id, Builders<TaskItem>.Update
+                .Set(row => row.CreatedAt, task.CreatedAt.AddHours(-1)).Set(row => row.UpdatedAt, task.UpdatedAt?.AddHours(-1)));
+        }
+
+        var lists = host.Database.GetCollection<ChecklistRun>(PlatformCollections.ChecklistRuns);
+        foreach (var run in await lists.Find(FilterDefinition<ChecklistRun>.Empty).ToListAsync())
+        {
+            await lists.UpdateOneAsync(row => row.Id == run.Id, Builders<ChecklistRun>.Update
+                .Set(row => row.CreatedAt, run.CreatedAt.AddHours(-1)).Set(row => row.UpdatedAt, run.UpdatedAt?.AddHours(-1)));
+        }
+    }
+
+    /// <summary>After the change the task comes, with a time not older than the change; the one beside it does not.</summary>
+    private static async Task ComesAfterAsync(AgentWorkItemsHost host, Guid id, Func<Task> change)
+    {
+        // What was done a moment ago would come by itself (LateSaveAllowance): only the change may bring the task.
+        await AgeAsync(host);
+        var before = await AsOfAsync(host);
+        Assert.Empty(await ListAsync(host, query: Since(before)));
+
+        await change();
+
+        var changed = Assert.Single(await ListAsync(host, query: Since(before)));
+        Assert.Equal(id, (Guid)changed["id"]!);
+        Assert.True((DateTimeOffset)changed["updated_at"]! >= before);
+        Assert.Equal((string)changed["updated_at"]!, (string)(await ItemAsync(host, id))["updated_at"]!);
+    }
+
+    [Fact]
+    public async Task A_change_of_the_task_its_checklist_or_a_subtask_brings_the_item_and_nothing_else()
+    {
+        using var host = await StartAsync();
+        await host.CreateAsync(Caller, new() { ["title"] = "Uydurma, değişmeyen" });
+        var id = await host.CreateAsync(Caller, new() { ["title"] = "Uydurma, değişen" });
+
+        // A task nobody changed yet: its opening is its time.
+        var fresh = await ItemAsync(host, id);
+        Assert.Equal((string)fresh["created_at"]!, (string)fresh["updated_at"]!);
+
+        // The first checklist step: a new list, and the task's own time stays as it is.
+        ChecklistRun? run = null;
+        await ComesAfterAsync(host, id, async () =>
+        {
+            run = new ChecklistRun
+            {
+                TenantId = Tenant, TaskItemId = id, Items = [new ChecklistRunItem { Code = "a", LabelText = "Uydurma adım" }]
+            };
+            await host.Database.GetCollection<ChecklistRun>(PlatformCollections.ChecklistRuns).InsertOneAsync(run);
+        });
+        await ComesAfterAsync(host, id, () => host.DoAsync(Caller, HttpMethod.Post, $"/{id}/checklist/items/state",
+            new { itemCode = "a", completed = true, expectedVersion = run!.Version }));
+        Assert.Null((await host.StoredAsync(id)).UpdatedAt);
+
+        var child = Guid.Empty;
+        await ComesAfterAsync(host, id, async () => child = await host.CreateAsync(Caller, new() { ["parentTaskItemId"] = id }));
+        Assert.Null((await host.StoredAsync(child)).UpdatedAt);
+        await ComesAfterAsync(host, id, () => host.ActAsync(Caller, child, "start"));
+        await ComesAfterAsync(host, id, () => host.DoAsync(Caller, HttpMethod.Delete, $"/{child}", new { }));
+        Assert.True((await host.StoredAsync(child)).IsDeleted);
+        Assert.Equal("""{"open":0,"done":0}""", (await ItemAsync(host, id))["subtasks"]!.ToJsonString());
+
+        await ComesAfterAsync(host, id, () => host.ActAsync(Caller, id, "start"));
+
+        // A task that was just opened, too.
+        await AgeAsync(host);
+        var since = await AsOfAsync(host);
+        var opened = await host.CreateAsync(Caller, []);
+        Assert.Equal(opened, (Guid)Assert.Single(await ListAsync(host, query: Since(since)))["id"]!);
+    }
+
+    [Fact]
+    public async Task The_limit_is_included_and_times_with_another_offset_are_compared_as_instants()
+    {
+        using var host = await StartAsync();
+        var row = Row("Uydurma, +03:00 ile yazılmış", Caller);
+        row.UpdatedAt = new DateTimeOffset(2026, 12, 10, 14, 0, 0, TimeSpan.FromHours(3));   // 11:00Z; its first stored number says 14:00
+        await host.InsertAsync(row);
+
+        // CreatedAt is now: move the opening back so that only the change time speaks.
+        await host.Tasks.UpdateOneAsync(task => task.Id == row.Id,
+            Builders<TaskItem>.Update.Set(task => task.CreatedAt, new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero)));
+
+        foreach (var (since, comes) in new[]
+        {
+            ("2026-12-10T11:00:00Z", true), ("2026-12-10T14:00:00+03:00", true),
+            ("2026-12-10T11:00:10Z", true), ("2026-12-10T11:00:10.0000001Z", false),   // ten seconds of allowance, no more
+            ("2026-12-10T12:30:00Z", false), ("2026-12-10T15:30:00+03:00", false), ("2026-12-10T13:00:00+03:00", true),
+            ("0001-01-01T00:00:00Z", true)
+        })
+        {
+            var listed = await ListAsync(host, query: "?changed_since=" + Uri.EscapeDataString(since));
+            Assert.True(comes == (listed.Count == 1), since);
+        }
+
+        Assert.Equal("2026-12-10T11:00:00+00:00", (string?)(await ItemAsync(host, row.Id))["updated_at"]);
+    }
+
+    /// <summary>
+    /// A change got its time, then the list was read, then the change was saved: it is older than that list's <c>as_of</c>
+    /// and still comes with the next one. Nine seconds comes from every source, eleven does not; page by page, once each.
+    /// </summary>
+    [Fact]
+    public async Task What_was_stamped_before_the_read_and_saved_after_it_comes_the_next_time()
+    {
+        using var host = await StartAsync();
+        var parents = new List<Guid>();
+        foreach (var name in new[] { "görev", "yeni liste", "liste", "yeni alt görev", "silinen alt görev", "geç", "değişmeyen" })
+        {
+            parents.Add((await host.InsertAsync(Row($"Uydurma {name}", Caller))).Id);
+        }
+
+        TaskItem Child(int parent)
+        {
+            var child = Row("Uydurma alt", Caller);
+            child.ParentTaskItemId = parents[parent];
+            return child;
+        }
+
+        var lists = host.Database.GetCollection<ChecklistRun>(PlatformCollections.ChecklistRuns);
+        var run = new ChecklistRun { TenantId = Tenant, TaskItemId = parents[2], Items = [new ChecklistRunItem { Code = "a", LabelText = "Uydurma" }] };
+        await lists.InsertOneAsync(run);
+        var dropped = await host.InsertAsync(Child(4));
+        await AgeAsync(host);
+
+        var asOf = await AsOfAsync(host);
+        var stamp = asOf.AddSeconds(-9);
+        Assert.Empty(await ListAsync(host, query: Since(asOf)));
+
+        Task StampAsync(Guid id, DateTimeOffset at) => host.Tasks.UpdateOneAsync(task => task.Id == id, Builders<TaskItem>.Update.Set(task => task.UpdatedAt, at));
+        await StampAsync(parents[0], stamp);
+        await lists.InsertOneAsync(new ChecklistRun { TenantId = Tenant, TaskItemId = parents[1], CreatedAt = stamp });
+        await lists.UpdateOneAsync(row => row.Id == run.Id, Builders<ChecklistRun>.Update.Set(row => row.UpdatedAt, stamp));
+        await host.InsertAsync(Child(3));
+        await host.Tasks.UpdateOneAsync(task => task.ParentTaskItemId == parents[3], Builders<TaskItem>.Update.Set(task => task.CreatedAt, stamp));
+        await host.Tasks.UpdateOneAsync(task => task.Id == dropped.Id, Builders<TaskItem>.Update.Set(task => task.IsDeleted, true).Set(task => task.UpdatedAt, stamp));
+        await StampAsync(parents[5], asOf.AddSeconds(-11));
+        var opened = await host.InsertAsync(Row("Uydurma yeni görev", Caller));
+        await host.Tasks.UpdateOneAsync(task => task.Id == opened.Id, Builders<TaskItem>.Update.Set(task => task.CreatedAt, stamp));
+
+        var seen = new List<Guid>();
+        for (string? cursor = ""; cursor is not null;)
+        {
+            var page = await host.GetAsync(Root + Since(asOf) + "&page_size=2" + (cursor.Length == 0 ? "" : $"&cursor={cursor}"), CallerToken);
+            Assert.True(page.Status == HttpStatusCode.OK, page.Body);
+            seen.AddRange(page.Data["items"]!.AsArray().Select(entry => (Guid)entry!["item"]!["id"]!));
+            cursor = (string?)page.Data["next_cursor"];
+        }
+
+        Assert.Equal(parents.Take(5).Append(opened.Id).Order(), seen.Order());
+    }
+
+    /// <summary>An item that changes WHILE the page is read, after it was read, comes again with that page's <c>as_of</c>.</summary>
+    [Fact]
+    public async Task What_changes_during_the_read_is_not_lost()
+    {
+        using var host = await StartAsync();
+        var row = await host.InsertAsync(Row("Uydurma", Caller));
+        var clock = new RunningClock(DateTimeOffset.UtcNow);
+        var reader = new ChangingReader(
+            new AgentTaskReader(new PlatformDbContext(fixture.Mongo.Client, host.Database), TenantOf(Tenant)),
+            async () =>
+            {
+                clock.Advance();
+                await host.Tasks.UpdateOneAsync(task => task.Id == row.Id,
+                    Builders<TaskItem>.Update.Set(task => task.UpdatedAt, clock.GetUtcNow()));
+                clock.Advance();
+            });
+        using var scope = host.Services.CreateScope();
+        scope.ServiceProvider.GetRequiredService<ITenantContext>().SetTenant(Tenant);
+        var handler = ActivatorUtilities.CreateInstance<GetAgentTaskPageHandler>(scope.ServiceProvider, reader, clock, new CallerContext());
+
+        var page = (await handler.Handle(new GetAgentTaskPageQuery(25, null, AgentTaskFilter.None), default)).Data!;
+        Assert.True((await host.StoredAsync(row.Id)).UpdatedAt > page.AsOf);
+
+        var next = await handler.Handle(new GetAgentTaskPageQuery(25, null, new AgentTaskFilter(ChangedSince: page.AsOf)), default);
+        Assert.Equal(row.Id, Assert.Single(next.Data!.Items).Item.Id);
+    }
+
+    private static ITenantContext TenantOf(Guid tenant)
+    {
+        var context = new TenantContext();
+        context.SetTenant(tenant);
+        return context;
+    }
+
+    private sealed class RunningClock(DateTimeOffset now) : TimeProvider
+    {
+        private DateTimeOffset _now = now;
+        public void Advance() => _now = _now.AddMinutes(1);
+        public override DateTimeOffset GetUtcNow() => _now;
+    }
+
+    private sealed class CallerContext : ICurrentUserContext
+    {
+        public Guid UserId => Caller;
+        public string ActorName => "uydurma";
+        public string? Email => null;
+        public string? DisplayName => null;
+        public bool IsAuthenticated => true;
+    }
+
+    /// <summary>The production reader; right after a list was read, something changes.</summary>
+    private sealed class ChangingReader(IAgentTaskReader inner, Func<Task> change) : IAgentTaskReader
+    {
+        public async Task<IReadOnlyList<TaskItem>> ListAsync(Guid callerUserId, Guid? afterId, int limit, CancellationToken ct = default)
+        {
+            var rows = await inner.ListAsync(callerUserId, afterId, limit, ct);
+            await change();
+            return rows;
+        }
+
+        public Task<IReadOnlyList<TaskItem>> ListSubtasksIncludingDeletedAsync(IReadOnlyCollection<Guid> parentIds, CancellationToken ct = default)
+            => inner.ListSubtasksIncludingDeletedAsync(parentIds, ct);
+
+        public Task<TaskItem?> GetAsync(Guid callerUserId, Guid id, CancellationToken ct = default) => inner.GetAsync(callerUserId, id, ct);
+    }
+
     // ---- AC-44 ----
 
     [Fact]
@@ -559,7 +905,7 @@ public sealed class AgentWorkItemsReadTests(ReplicaSetClassFixture fixture) : IC
         {
             "external_ref", "function", "official_deadline", "official_deadline_status", "proposal_decision", "country", "product",
             "procedure", "governing_document", "watcher_keys", "came_back", "reason_code", "own_notes", "comments", "comments_omitted",
-            "text_access", "updated_at", "changed_since", "as_of", "states", "own_only", "waiting_reason", "merged", "tags",
+            "text_access", "own_only", "waiting_reason", "merged", "tags",
             "evidence_text", "decision_note", "confidentiality", "functions", "pools", "reject_reasons", "read_scope",
             "workitem_propose", "workitem_update_proposed", "workitem_add_note", "workitem_propose_close"
         })

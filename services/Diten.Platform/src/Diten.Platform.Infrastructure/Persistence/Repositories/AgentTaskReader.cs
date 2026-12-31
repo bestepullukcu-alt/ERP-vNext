@@ -32,6 +32,16 @@ public sealed class AgentTaskReader : TenantRepository<TaskItem>, IAgentTaskRead
             .Find(Builders<TaskItem>.Filter.And(Visible(callerUserId), Builders<TaskItem>.Filter.Eq(x => x.Id, id)))
             .FirstOrDefaultAsync(ct);
 
+    public async Task<IReadOnlyList<TaskItem>> ListSubtasksIncludingDeletedAsync(
+        IReadOnlyCollection<Guid> parentIds, CancellationToken ct = default)
+    {
+        // Not ExecutionFilter: it leaves the deleted ones out. The tenant condition is written here instead.
+        var filter = Builders<TaskItem>.Filter.And(
+            Builders<TaskItem>.Filter.Eq(x => x.TenantId, TenantContext.TenantId),
+            Builders<TaskItem>.Filter.In(x => x.ParentTaskItemId, parentIds.Select(id => (Guid?)id)));
+        return await Collection.Find(filter).ToListAsync(ct);
+    }
+
     /// <summary>The tenant and the not-deleted condition come from <c>TenantRepository</c>.</summary>
     private FilterDefinition<TaskItem> Visible(Guid callerUserId)
         => Builders<TaskItem>.Filter.And(

@@ -10,6 +10,7 @@ using Diten.Platform.Application.Features.Tasks.Services;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace Diten.Platform.API.Controllers;
 
@@ -25,7 +26,8 @@ namespace Diten.Platform.API.Controllers;
 [Authorize]
 [AgentWorkItemsGate]
 public sealed class AgentWorkItemsController(
-    IMediator mediator, ICorrelationContext correlationContext, IHostEnvironment environment) : CustomBaseController
+    IMediator mediator, ICorrelationContext correlationContext, IHostEnvironment environment, TimeProvider clock)
+    : CustomBaseController
 {
     /// <summary>"May this token enter?" — the MCP process asks it before every request, the tool list included.</summary>
     [HttpGet("access")]
@@ -37,6 +39,8 @@ public sealed class AgentWorkItemsController(
     /// <summary>The codes a connector needs: task types from the tenant, states and priorities from the resolver.</summary>
     [HttpGet("reference")]
     [HasPermission(TaskPermissions.Read)]
+    [EnableRateLimiting(AgentWorkItemsRateLimit.PolicyName)]
+    [AgentWorkItemsCallAudit("workcenter_get_reference")]
     public async Task<IActionResult> GetReference(CancellationToken ct)
     {
         if (RefuseUnknownNames() is { } refusal)
@@ -62,9 +66,11 @@ public sealed class AgentWorkItemsController(
     /// <summary>One page of the tasks the caller created.</summary>
     [HttpGet]
     [HasPermission(TaskPermissions.Read)]
+    [EnableRateLimiting(AgentWorkItemsRateLimit.PolicyName)]
+    [AgentWorkItemsCallAudit("workitem_search")]
     public async Task<IActionResult> Search(CancellationToken ct)
     {
-        if (RefuseUnknownNames("page_size", "cursor") is { } refusal)
+        if (RefuseUnknownNames("page_size", "cursor", "states", "changed_since") is { } refusal)
         {
             return refusal;
         }
@@ -79,23 +85,49 @@ public sealed class AgentWorkItemsController(
                 $"whole number from {limits.PageSizeMin} to {limits.PageSizeMax}");
         }
 
+        IReadOnlySet<string>? states = null;
+        if (Request.Query.TryGetValue("states", out var statesText))
+        {
+            states = statesText.ToString().Split(',').ToHashSet(StringComparer.Ordinal);
+            if (!states.IsSubsetOf(AgentTaskStateResolver.States))
+            {
+                return Refuse(AgentTaskReasonCodes.ArgumentInvalid, "states",
+                    "one or more of: " + string.Join(", ", AgentTaskStateResolver.States));
+            }
+        }
+
+        DateTimeOffset? changedSince = null;
+        if (Request.Query.TryGetValue("changed_since", out var sinceText))
+        {
+            if (!TryReadInstant(sinceText.ToString(), out var since) || since > clock.GetUtcNow())
+            {
+                return Refuse(AgentTaskReasonCodes.ArgumentInvalid, "changed_since",
+                    "ISO 8601 time with its offset, not in the future");
+            }
+
+            changedSince = since;
+        }
+
+        var filter = new AgentTaskFilter(states, changedSince);
         Guid? afterId = null;
         if (Request.Query.TryGetValue("cursor", out var cursor))
         {
-            if (!AgentTaskCursor.TryRead(cursor.ToString(), out var lastId))
+            if (!AgentTaskCursor.TryRead(cursor.ToString(), filter, out var lastId))
             {
-                return Refuse(AgentTaskReasonCodes.CursorInvalid, "cursor", "next_cursor of the previous page, unchanged");
+                return Refuse(AgentTaskReasonCodes.CursorInvalid, "cursor", "next_cursor of the previous page, unchanged, with the same filter");
             }
 
             afterId = lastId;
         }
 
-        return CreateActionResultInstance(await mediator.Send(new GetAgentTaskPageQuery(pageSize, afterId), ct));
+        return CreateActionResultInstance(await mediator.Send(new GetAgentTaskPageQuery(pageSize, afterId, filter), ct));
     }
 
     /// <summary>One task the caller created, with its description.</summary>
     [HttpGet("{id}")]
     [HasPermission(TaskPermissions.Read)]
+    [EnableRateLimiting(AgentWorkItemsRateLimit.PolicyName)]
+    [AgentWorkItemsCallAudit("workitem_get")]
     public async Task<IActionResult> Get(string id, CancellationToken ct)
     {
         if (RefuseUnknownNames() is { } refusal)
@@ -106,6 +138,15 @@ public sealed class AgentWorkItemsController(
         return Guid.TryParseExact(id, "D", out var taskId)
             ? CreateActionResultInstance(await mediator.Send(new GetAgentTaskQuery(taskId), ct))
             : Refuse(AgentTaskReasonCodes.ArgumentInvalid, "id", "GUID");
+    }
+
+    /// <summary>A time without an offset names no instant, so it is refused instead of being taken as local or UTC.</summary>
+    private static bool TryReadInstant(string text, out DateTimeOffset instant)
+    {
+        instant = default;
+        return (text.EndsWith('Z') || (text.Length > 6 && text[^6] is '+' or '-' && text[^3] == ':'))
+            && DateTimeOffset.TryParseExact(
+                text, "yyyy-MM-dd'T'HH:mm:ss.FFFFFFFK", CultureInfo.InvariantCulture, DateTimeStyles.None, out instant);
     }
 
     /// <summary>

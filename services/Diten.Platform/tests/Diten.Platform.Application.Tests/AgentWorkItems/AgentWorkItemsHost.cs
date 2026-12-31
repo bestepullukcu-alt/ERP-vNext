@@ -11,10 +11,12 @@ using Diten.Platform.API.Controllers;
 using Diten.Platform.API.Observability;
 using Diten.Platform.API.Security;
 using Diten.Platform.Application.Contracts;
+using Diten.Platform.Application.Contracts.Audit;
 using Diten.Platform.Application.Features.Notifications;
 using Diten.Platform.Application.Features.Notifications.Services;
 using Diten.Platform.Application.Features.Tasks;
 using Diten.Platform.Application.Features.Tasks.Services;
+using Diten.Platform.Application.Tests.Audit;
 using Diten.Platform.Application.Tests.Persistence;
 using Diten.Platform.Application.Tests.Tasks;
 using Diten.Platform.Common.Authorization;
@@ -65,6 +67,10 @@ internal sealed record AgentWorkItemsSettings
 
     /// <summary>What the mediator throws when an agent query is sent; null: it answers.</summary>
     public Exception? QueryFailure { get; init; }
+
+    /// <summary>What the central audit door answers; null: the production door over an in-memory outbox.</summary>
+    public Func<AuditAppendResult>? AuditAnswer { get; init; }
+    public TimeProvider Clock { get; init; } = TimeProvider.System;
 }
 
 /// <summary>
@@ -98,19 +104,26 @@ internal sealed class AgentWorkItemsHost : IDisposable
         .Where(field => field.FieldType == typeof(string)).Select(field => (string)field.GetValue(null)!)];
 
     private readonly TestServer _server;
+    private readonly InMemoryAuditOutbox _outbox;
 
-    private AgentWorkItemsHost(TestServer server, IMongoDatabase database, SentRequests sent, LogLines logs)
+    private AgentWorkItemsHost(
+        TestServer server, IMongoDatabase database, SentRequests sent, LogLines logs, InMemoryAuditOutbox outbox)
     {
         _server = server;
         Database = database;
         Sent = sent;
         Logs = logs;
+        _outbox = outbox;
     }
 
     public IMongoDatabase Database { get; }
     public SentRequests Sent { get; }
     public LogLines Logs { get; }
     public IServiceProvider Services => _server.Services;
+
+    /// <summary>The central audit records of the agent calls, as they are stored.</summary>
+    public IReadOnlyList<AuditOutboxWriteRequest> Calls
+        => [.. _outbox.Writes.Where(write => write.RequestType == AgentWorkItemsCallAuditAttribute.RequestType)];
 
     /// <summary>The address the requests come from; the in-memory server knows none.</summary>
     public IPAddress? RemoteAddress { get; set; } = IPAddress.Loopback;
@@ -132,6 +145,7 @@ internal sealed class AgentWorkItemsHost : IDisposable
         var dbContext = new PlatformDbContext(mongo.Client, database);
         var sent = new SentRequests();
         var logs = new LogLines();
+        var outbox = new InMemoryAuditOutbox();
         AgentWorkItemsHost? host = null;
 
         // As production: Serilog, the request number from the log context, the framework from Warning.
@@ -188,6 +202,7 @@ internal sealed class AgentWorkItemsHost : IDisposable
                 services.AddHttpContextAccessor();
                 services.AddPeopleSearchRateLimit();
                 services.AddAgentWorkItems();
+                services.AddAgentWorkItemsRateLimit();
                 services.Configure<ObservabilityOptions>(_ => { });
 
                 services.AddApplication();
@@ -200,7 +215,7 @@ internal sealed class AgentWorkItemsHost : IDisposable
                 services.AddScoped<ITenantContext, TenantContext>();
                 services.AddScoped<ICorrelationContext, CorrelationContext>();
                 services.AddScoped<IActorPermissionContext, ClaimsActorPermissionContext>();
-                services.AddSingleton(TimeProvider.System);
+                services.AddSingleton(settings.Clock);
 
                 services.AddSingleton<IPlatformDbContext>(dbContext);
                 services.AddScoped<IPlatformTransactionExecutor>(_ => new PlatformTransactionExecutor(dbContext));
@@ -230,8 +245,11 @@ internal sealed class AgentWorkItemsHost : IDisposable
                 services.AddSingleton<IWorkflowTransitionGate>(new FakeWorkflowTransitionGate());
                 services.AddSingleton<IUserDisplayNameResolver>(new FakeUserDisplayNameResolver(
                     (Caller, "Uydurma Çağıran"), (Person, "Uydurma Kişi"), (Reviewer, "Uydurma Gözden Geçiren")));
-                services.AddSingleton<Diten.Platform.Application.Contracts.Audit.IAuditOutboxWriter>(
-                    new Diten.Platform.Application.Tests.Audit.InMemoryAuditOutbox());
+                services.AddSingleton<IAuditOutboxWriter>(outbox);
+                if (settings.AuditAnswer is { } auditAnswer)
+                {
+                    services.AddSingleton<IAuditService>(new AnsweringAudit(auditAnswer));
+                }
 
                 services.AddScoped(_ => DispatchProxy.Create<IAuthPermissionModulesClient, Unreadable>());
 
@@ -267,13 +285,13 @@ internal sealed class AgentWorkItemsHost : IDisposable
                 app.UseEndpoints(endpoints => endpoints.MapControllers());
             });
 
-        host = new AgentWorkItemsHost(new TestServer(builder), database, sent, logs);
+        host = new AgentWorkItemsHost(new TestServer(builder), database, sent, logs, outbox);
         return host;
     }
 
     // ---- requests ----
 
-    public sealed record Answer(HttpStatusCode Status, string Body)
+    public sealed record Answer(HttpStatusCode Status, string Body, string? RetryAfter)
     {
         public JsonNode Json => JsonNode.Parse(Body)!;
         public string? ReasonCode => Body.TrimStart().StartsWith('{') ? (string?)Json["reason_code"] : null;
@@ -305,7 +323,9 @@ internal sealed class AgentWorkItemsHost : IDisposable
         }
 
         using var response = await client.SendAsync(request);
-        return new Answer(response.StatusCode, await response.Content.ReadAsStringAsync());
+        return new Answer(
+            response.StatusCode, await response.Content.ReadAsStringAsync(),
+            response.Headers.TryGetValues("Retry-After", out var wait) ? wait.Single() : null);
     }
 
     /// <summary>One real task command as <paramref name="user"/>; the test stops when it is refused.</summary>
@@ -433,6 +453,14 @@ internal sealed class AgentWorkItemsHost : IDisposable
             => Task.FromResult(Diten.Platform.Application.Common.Response<NotificationDispatchDto>.Success());
     }
 
+    private sealed class AnsweringAudit(Func<AuditAppendResult> answer) : IAuditService
+    {
+        public Task<AuditAppendResult> AppendAsync(AuditAppendRequest request, CancellationToken ct = default)
+            => request.RequestType == AgentWorkItemsCallAuditAttribute.RequestType
+                ? Task.FromResult(answer())
+                : Task.FromResult(AuditAppendResult.Queued("x"));
+    }
+
     private sealed class OnlyControllers(params Type[] controllers) : ControllerFeatureProvider
     {
         protected override bool IsController(TypeInfo typeInfo) => controllers.Contains(typeInfo.AsType());
@@ -446,6 +474,12 @@ internal class Unreadable : DispatchProxy
         => throw new MongoConnectionException(
             new MongoDB.Driver.Core.Connections.ConnectionId(new MongoDB.Driver.Core.Servers.ServerId(
                 new MongoDB.Driver.Core.Clusters.ClusterId(), new DnsEndPoint("db.invalid", 1))), "gizli ayrinti");
+}
+
+/// <summary>A clock that stands still.</summary>
+internal sealed class FixedClock(DateTimeOffset now) : TimeProvider
+{
+    public override DateTimeOffset GetUtcNow() => now;
 }
 
 /// <summary>What the controllers handed to <c>IMediator</c>, in order.</summary>

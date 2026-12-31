@@ -9,17 +9,23 @@ using MediatR;
 
 namespace Diten.Platform.Application.Features.Tasks.Handlers.QueryHandlers;
 
-/// <summary>MOD-0024-FU04 — reads one page. One more task than asked for is read, only to know whether a page follows.</summary>
+/// <summary>
+/// MOD-0024-FU04 — reads one page. The tasks are read in id order, chunk by chunk, and the filter is applied to the ANSWER's
+/// own values, so what is filtered and what is shown cannot differ. Reading stops when one item more than asked for is found:
+/// that one only says that a page follows.
+/// </summary>
 public sealed class GetAgentTaskPageHandler(
     IAgentTaskReader reader,
-    ITaskItemRepository tasks,
     ITaskTypeRepository taskTypes,
     ITaskTransitionRepository transitions,
     IChecklistRunRepository checklistRuns,
     ITaskAssignmentResolver assignments,
-    ICurrentUserContext currentUser)
+    ICurrentUserContext currentUser,
+    TimeProvider clock)
     : IRequestHandler<GetAgentTaskPageQuery, Response<AgentTaskPageDto>>
 {
+    private const int ChunkSize = 100;
+
     public async Task<Response<AgentTaskPageDto>> Handle(GetAgentTaskPageQuery query, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(query);
@@ -28,14 +34,33 @@ public sealed class GetAgentTaskPageHandler(
             return Response<AgentTaskPageDto>.Fail("The token does not name a user.", 401);
         }
 
-        var found = await reader.ListAsync(currentUser.UserId, query.AfterId, query.PageSize + 1, ct);
-        var page = found.Take(query.PageSize).ToList();
-        var facts = await AgentTaskFacts.LoadAsync(page, tasks, taskTypes, transitions, checklistRuns, ct);
+        // Before the first read: what changes while the page is read is newer than this and comes again next time.
+        var asOf = clock.GetUtcNow();
+        var wanted = query.PageSize + 1;
+        var chunkSize = query.Filter == AgentTaskFilter.None ? wanted : ChunkSize;
+        var found = new List<AgentTaskSummaryDto>();
+        var afterId = query.AfterId;
+        IReadOnlyList<TaskItem> chunk;
+        do
+        {
+            chunk = await reader.ListAsync(currentUser.UserId, afterId, chunkSize, ct);
+            if (chunk.Count == 0)
+            {
+                break;
+            }
 
+            afterId = chunk[^1].Id;
+            var facts = await AgentTaskFacts.LoadAsync(chunk, reader, taskTypes, transitions, checklistRuns, ct);
+            found.AddRange(chunk.Select(task => facts.ToSummary(task, assignments)).Where(query.Filter.Matches));
+        }
+        while (chunk.Count == chunkSize && found.Count < wanted);
+
+        var page = found.Take(query.PageSize).ToList();
         return Response<AgentTaskPageDto>.Success(new AgentTaskPageDto(
             AgentAccessDto.CurrentContractVersion,
-            [.. page.Select(task => new AgentTaskPageEntryDto(facts.ToSummary(task, assignments), AgentTaskCursor.Write(task.Id)))],
-            found.Count > page.Count ? AgentTaskCursor.Write(page[^1].Id) : null));
+            asOf,
+            [.. page.Select(item => new AgentTaskPageEntryDto(item, AgentTaskCursor.Write(item.Id, query.Filter)))],
+            found.Count > page.Count ? AgentTaskCursor.Write(page[^1].Id, query.Filter) : null));
     }
 }
 
@@ -47,24 +72,24 @@ internal sealed class AgentTaskFacts
 {
     private readonly IReadOnlyDictionary<Guid, string> _typeCodes;
     private readonly ILookup<Guid, TaskTransition> _transitions;
-    private readonly ILookup<Guid, ChecklistRunItem> _checklist;
+    private readonly ILookup<Guid, ChecklistRun> _checklists;
     private readonly ILookup<Guid, TaskItem> _subtasks;
 
     private AgentTaskFacts(
         IReadOnlyDictionary<Guid, string> typeCodes,
         ILookup<Guid, TaskTransition> transitions,
-        ILookup<Guid, ChecklistRunItem> checklist,
+        ILookup<Guid, ChecklistRun> checklists,
         ILookup<Guid, TaskItem> subtasks)
     {
         _typeCodes = typeCodes;
         _transitions = transitions;
-        _checklist = checklist;
+        _checklists = checklists;
         _subtasks = subtasks;
     }
 
     public static async Task<AgentTaskFacts> LoadAsync(
         IReadOnlyCollection<TaskItem> page,
-        ITaskItemRepository tasks,
+        IAgentTaskReader reader,
         ITaskTypeRepository taskTypes,
         ITaskTransitionRepository transitions,
         IChecklistRunRepository checklistRuns,
@@ -76,13 +101,12 @@ internal sealed class AgentTaskFacts
         var types = page.Any(task => task.TaskTypeId is not null) ? await taskTypes.ListAllAsync(ct) : [];
         var history = await transitions.ListByTaskIdsAsync(ids, ct);
         var runs = await checklistRuns.ListByTaskIdsAsync(ids, ct);
-        var children = await tasks.ListByParentsAsync(ids, ct);
+        var children = await reader.ListSubtasksIncludingDeletedAsync(ids, ct);
 
         return new AgentTaskFacts(
             types.ToDictionary(type => type.Id, type => type.Code),
             history.ToLookup(transition => transition.TaskItemId),
-            runs.SelectMany(run => run.Items, (run, item) => (run.TaskItemId, Item: item))
-                .ToLookup(pair => pair.TaskItemId, pair => pair.Item),
+            runs.ToLookup(run => run.TaskItemId),
             children.ToLookup(child => child.ParentTaskItemId!.Value));
     }
 
@@ -92,8 +116,8 @@ internal sealed class AgentTaskFacts
         var state = AgentTaskStateResolver.Resolve(task, assignment);
         var titleIsTheirs = LastChangedBySomebodyElse(task, TaskFieldChangeCodes.Title);
         var descriptionIsTheirs = LastChangedBySomebodyElse(task, TaskFieldChangeCodes.Description);
-        var checklist = _checklist[task.Id].ToList();
-        var subtasks = _subtasks[task.Id].ToList();
+        var checklist = _checklists[task.Id].SelectMany(run => run.Items).ToList();
+        var subtasks = _subtasks[task.Id].Where(child => !child.IsDeleted).ToList();
 
         return new AgentTaskSummaryDto
         {
@@ -104,6 +128,7 @@ internal sealed class AgentTaskFacts
             Title = titleIsTheirs ? null : task.Title,
             EditedByPerson = titleIsTheirs || descriptionIsTheirs,
             CreatedAt = task.CreatedAt.ToUniversalTime(),
+            UpdatedAt = LastChange(task),
             DueAt = task.DueAt?.ToUniversalTime(),
             StartAt = task.StartAt?.ToUniversalTime(),
             PlannedAt = (task.PlannedStartAt ?? task.PlannedDate)?.ToUniversalTime(),
@@ -134,6 +159,18 @@ internal sealed class AgentTaskFacts
             CancelledAt = task.CancelledAt?.ToUniversalTime(),
             Version = task.Version
         };
+
+    /// <summary>
+    /// The newest change of the task, its checklist and its subtasks. A record nobody changed yet has no change time: its
+    /// opening counts, otherwise a first checklist step or a new subtask would go unseen (neither moves the task's own
+    /// time). A subtask that was deleted counts too: deleting it wrote its time.
+    /// </summary>
+    private DateTimeOffset LastChange(TaskItem task)
+        => _checklists[task.Id].Select(run => run.UpdatedAt ?? run.CreatedAt)
+            .Concat(_subtasks[task.Id].Select(child => child.UpdatedAt ?? child.CreatedAt))
+            .Append(task.UpdatedAt ?? task.CreatedAt)
+            .Max()
+            .ToUniversalTime();
 
     /// <summary>
     /// Decided per FIELD: who changed THIS field last. Somebody other than the creator, or nobody known, means the text

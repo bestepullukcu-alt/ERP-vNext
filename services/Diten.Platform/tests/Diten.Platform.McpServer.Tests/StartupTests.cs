@@ -154,7 +154,7 @@ public sealed partial class StartupTests
             .Select(tool => tool.Metadata.OfType<System.Reflection.MethodInfo>().Single()).ToList();
         Assert.NotEmpty(methods);
         Type[] services = [typeof(PlatformAgentWorkClient), typeof(WorkCenterMcpMapper), typeof(McpRequestNumber)];
-        Type[] arguments = [typeof(string), typeof(int?), typeof(Guid), typeof(CancellationToken)];
+        Type[] arguments = [typeof(string), typeof(string[]), typeof(int?), typeof(Guid), typeof(CancellationToken)];
         Assert.All(methods.Select(method => method.DeclaringType!).Distinct(), type => Assert.All(
             type.GetConstructors().SelectMany(constructor => constructor.GetParameters()),
             parameter => Assert.Contains(parameter.ParameterType, services)));

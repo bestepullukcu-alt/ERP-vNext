@@ -28,12 +28,18 @@ public sealed class WorkCenterReadTools(
         ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false,
         UseStructuredContent = true, OutputSchemaType = typeof(WorkItemSearchResult))]
     [Description("Lists the work items the caller created, finished and cancelled ones included, one page at a time. "
-        + "A page can hold fewer items than page_size; next_cursor is empty only on the last page.")]
+        + "A page can hold fewer items than page_size; next_cursor is empty only on the last page. as_of is the server time "
+        + "before the page was read: as_of of the FIRST page, sent as changed_since, returns what changed after this list. "
+        + "With states as well, an item that has left those states is not returned: to follow items, send changed_since alone.")]
     public async Task<CallToolResult> SearchAsync(
         [Description("The most items to return, from 1 to 25. The default is 25.")] int? page_size = null,
-        [Description("next_cursor of the previous page. Leave it out for the first page.")] string? cursor = null,
+        [Description("next_cursor of the previous page, with the same states and changed_since. Leave it out for the first page.")]
+        string? cursor = null,
+        [Description("Only items in one of these states. The codes are in workcenter_get_reference.")] string[]? states = null,
+        [Description("Only items that changed at or after this time: ISO 8601 with an offset. The item, its checklist and its "
+            + "subtasks count. Items that changed a few seconds earlier can come again.")] string? changed_since = null,
         CancellationToken cancellationToken = default)
-        => mapper.ToSearch(await platform.SearchAsync(page_size, cursor, cancellationToken), requestNumber);
+        => mapper.ToSearch(await platform.SearchAsync(page_size, cursor, states, changed_since, cancellationToken), requestNumber);
 
     [McpServerTool(
         Name = "workitem_get", Title = "Read a work item",
@@ -164,6 +170,8 @@ public static class WorkCenterToolRegistration
             "string" when property.TryGetProperty("format", out var format) && format.GetString() == "uuid"
                 => value.ValueKind == JsonValueKind.String && Guid.TryParseExact(value.GetString(), "D", out _) ? null : "GUID",
             "string" => value.ValueKind == JsonValueKind.String ? null : "string",
+            "array" => value.ValueKind == JsonValueKind.Array
+                && value.EnumerateArray().All(item => item.ValueKind == JsonValueKind.String) ? null : "list of strings",
             var kind => throw new InvalidOperationException($"No check is written for an argument of type {kind}.")
         };
     }

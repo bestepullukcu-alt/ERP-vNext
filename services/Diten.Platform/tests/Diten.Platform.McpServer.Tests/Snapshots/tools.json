@@ -102,7 +102,7 @@
   {
     "name": "workitem_search",
     "title": "List work items",
-    "description": "Lists the work items the caller created, finished and cancelled ones included, one page at a time. A page can hold fewer items than page_size; next_cursor is empty only on the last page.",
+    "description": "Lists the work items the caller created, finished and cancelled ones included, one page at a time. A page can hold fewer items than page_size; next_cursor is empty only on the last page. as_of is the server time before the page was read: as_of of the FIRST page, sent as changed_since, returns what changed after this list. With states as well, an item that has left those states is not returned: to follow items, send changed_since alone.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -115,7 +115,29 @@
           "default": null
         },
         "cursor": {
-          "description": "next_cursor of the previous page. Leave it out for the first page.",
+          "description": "next_cursor of the previous page, with the same states and changed_since. Leave it out for the first page.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "states": {
+          "description": "Only items in one of these states. The codes are in workcenter_get_reference.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "default": null
+        },
+        "changed_since": {
+          "description": "Only items that changed at or after this time: ISO 8601 with an offset. The item, its checklist and its subtasks count. Items that changed a few seconds earlier can come again.",
           "type": [
             "string",
             "null"
@@ -130,6 +152,10 @@
       "properties": {
         "contract_version": {
           "type": "string"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date-time"
         },
         "items": {
           "type": "array",
@@ -162,6 +188,10 @@
                 "type": "boolean"
               },
               "created_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "updated_at": {
                 "type": "string",
                 "format": "date-time"
               },
@@ -257,6 +287,7 @@
               "title",
               "edited_by_person",
               "created_at",
+              "updated_at",
               "due_at",
               "start_at",
               "planned_at",
@@ -290,6 +321,7 @@
       },
       "required": [
         "contract_version",
+        "as_of",
         "items",
         "next_cursor"
       ]
@@ -387,6 +419,10 @@
               "type": "boolean"
             },
             "created_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updated_at": {
               "type": "string",
               "format": "date-time"
             },
@@ -488,6 +524,7 @@
             "title",
             "edited_by_person",
             "created_at",
+            "updated_at",
             "due_at",
             "start_at",
             "planned_at",

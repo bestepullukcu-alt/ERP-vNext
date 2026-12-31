@@ -111,8 +111,9 @@ public sealed class AgentWorkItemsGateTests(ReplicaSetClassFixture fixture) : IC
 
         Assert.False((bool)settings["Enabled"]!);
         Assert.Empty(settings["AllowedTenantIds"]!.AsArray());
-        Assert.Single(
-            File.ReadAllLines(Path.Combine(api, "Program.cs")), line => line.Contains("AgentWorkItemsRegistration.AddAgentWorkItems(builder.Services);", StringComparison.Ordinal));
+        var program = File.ReadAllLines(Path.Combine(api, "Program.cs"));
+        Assert.Single(program, line => line.Contains("AgentWorkItemsRegistration.AddAgentWorkItems(builder.Services);", StringComparison.Ordinal));
+        Assert.Single(program, line => line.Contains("AgentWorkItemsRateLimit.AddAgentWorkItemsRateLimit(builder.Services);", StringComparison.Ordinal));
     }
 
     private static string SourceFolder(string project)

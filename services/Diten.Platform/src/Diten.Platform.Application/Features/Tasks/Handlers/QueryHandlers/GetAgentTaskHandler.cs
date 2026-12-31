@@ -13,7 +13,6 @@ namespace Diten.Platform.Application.Features.Tasks.Handlers.QueryHandlers;
 /// </summary>
 public sealed class GetAgentTaskHandler(
     IAgentTaskReader reader,
-    ITaskItemRepository tasks,
     ITaskTypeRepository taskTypes,
     ITaskTransitionRepository transitions,
     IChecklistRunRepository checklistRuns,
@@ -34,7 +33,7 @@ public sealed class GetAgentTaskHandler(
             return Response<AgentTaskAnswerDto>.Fail("Task not found.", 404, TaskReasonCodes.NotFound);
         }
 
-        var facts = await AgentTaskFacts.LoadAsync([task], tasks, taskTypes, transitions, checklistRuns, ct);
+        var facts = await AgentTaskFacts.LoadAsync([task], reader, taskTypes, transitions, checklistRuns, ct);
         return Response<AgentTaskAnswerDto>.Success(
             new AgentTaskAnswerDto(AgentAccessDto.CurrentContractVersion, facts.ToDetail(task, assignments)));
     }
