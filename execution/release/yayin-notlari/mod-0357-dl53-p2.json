@@ -1,0 +1,13 @@
+{
+  "id": "mod-0357-dl53-p2",
+  "stages": [
+    {
+      "services": ["platform", "web"],
+      "before": [],
+      "after": ["Toplantı Raporu sayfasının açıldığına ve dönem seçilince dolduğuna bakın."],
+      "rollback": "safe"
+    }
+  ],
+  "startupWrites": false,
+  "requiredSettings": []
+}
