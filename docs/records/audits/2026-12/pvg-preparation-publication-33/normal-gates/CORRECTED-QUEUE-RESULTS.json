@@ -1,0 +1,62 @@
+{
+  "observed_at_utc": "2026-12-28T13:20:10.603702+00:00",
+  "HEAD": "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+  "main": "4bfac330baa6d543c48e47c0c526ff0d6d197c43",
+  "correct_registered_queue_selector": "pvg",
+  "prior_attempt": "The prior path selector was invalid and did not validate the registered queue; those raw receipts remain unchanged",
+  "results": [
+    {
+      "label": "pvg-queue-current-corrected",
+      "argv": [
+        "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/ct_queue.py",
+        "validate",
+        "--queue",
+        "pvg",
+        "--ref",
+        "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+        "--against",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43"
+      ],
+      "started_at_utc": "2026-12-28T13:11:19.556648+00:00",
+      "ended_at_utc": "2026-12-28T13:18:19.686645+00:00",
+      "actual_exit": null,
+      "timed_out": true,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "read_only_command": true
+    },
+    {
+      "label": "pvg-queue-main-baseline-corrected",
+      "argv": [
+        "C:\\Users\\epenc\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "scripts/ct_queue.py",
+        "validate",
+        "--queue",
+        "pvg",
+        "--ref",
+        "4bfac330baa6d543c48e47c0c526ff0d6d197c43"
+      ],
+      "started_at_utc": "2026-12-28T13:18:19.690131+00:00",
+      "ended_at_utc": "2026-12-28T13:20:10.245064+00:00",
+      "actual_exit": 4294967295,
+      "timed_out": false,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "read_only_command": true
+    }
+  ],
+  "HEAD_unchanged_and_clean": true,
+  "push": false,
+  "merge": false
+}

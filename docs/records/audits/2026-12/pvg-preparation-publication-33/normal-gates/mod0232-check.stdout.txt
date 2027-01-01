@@ -1,0 +1,3 @@
+PACK-APPROVAL v1 — execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md @ dbd33f21b29b789925f7df1ee0fa5250d48a296e · dal onayı okuması (S-115)
+sonuç: onay yok — paket kural başlangıcından sonra değişti; onay satırı gerekli
+çıkış: 1

@@ -1,0 +1,115 @@
+{
+  "recorded_at_utc": "2026-12-28T11:56:22.108666+00:00",
+  "source_CT_head": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+  "source_main": "202dde1d25d780e048ba95cc58358e9917341587",
+  "branch": "chore/ct/pvg-ct-01",
+  "record_kind": "CT local preparation and CI-management disposition; not approval or acceptance",
+  "document_review": {
+    "verdict": "UYGUN",
+    "open_findings": 0,
+    "reviewed_artifact_count": 6,
+    "Git_pin_record_checks": 72,
+    "future_link_checks": 27,
+    "Root_adopts": true,
+    "Root_rejected_findings": [],
+    "Root_limits": "Read both drafts, author reports, full independent review and selected primary API/workflow sections; verified all supplied Git identities. No runtime acceptance."
+  },
+  "PR611": {
+    "url": "https://github.com/bestepullukcu-alt/ERP-vNext/pull/611",
+    "remote_head_kept": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+    "attempt1": {
+      "success_checks": 38,
+      "non_success_checks": 2,
+      "auth_job": 161698770055,
+      "auth_runner_id": 0,
+      "auth_steps": 0,
+      "cause": "Hosted runner not acquired; GitHub notice identifies macOS arm64 capacity constraints",
+      "aggregate_job": 161706544407,
+      "aggregate_LINUX": "success",
+      "aggregate_MACOS": "abandoned",
+      "actual_Auth_test_failure": false
+    },
+    "bounded_failed_only_retry": {
+      "observed_at_utc": "2026-12-28T11:54:16.243617+00:00",
+      "PR": 611,
+      "head": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "run_id": 52286374821,
+      "prior_attempt": 1,
+      "command": "gh run rerun 52286374821 --failed",
+      "bounded_retry_number": 1,
+      "authorization_basis": "User CI-management direction; separate investigator established hosted-runner non-acquisition; Root adopted and selected one reversible failed-only retry",
+      "scope": "GitHub failed jobs only; no new product/source/local runtime",
+      "prior_unsuccessful_jobs": [
+        {
+          "id": 161698770055,
+          "name": "service-tests (auth-acceptance-host)",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 161706544407,
+          "name": "service-tests result",
+          "conclusion": "failure"
+        }
+      ],
+      "CLI_exit": 0,
+      "CLI_stdout": "",
+      "post_request_run_attempt": 1,
+      "post_request_status": "queued",
+      "post_request_conclusion": null,
+      "Auth_retry_execution_verified": false,
+      "push": false,
+      "merge": false
+    },
+    "latest_observation_at_commit_preparation": {
+      "observed_at_utc": "2026-12-28T11:56:17.974684+00:00",
+      "attempt": 2,
+      "status": "in_progress",
+      "checks": {
+        "success": 38,
+        "pending": 1,
+        "failure": 0,
+        "skipped_or_neutral": 0
+      },
+      "jobs": [
+        {
+          "id": 161709253601,
+          "name": "service-tests (auth-acceptance-host)",
+          "status": "in_progress",
+          "conclusion": null,
+          "runner_id": 1000045137
+        }
+      ]
+    },
+    "retry_pass_claim": false,
+    "attempt1_report_raw_sha256": "b2cdcf8b66c2de1bdcb78e3a072d58c7d56efe7ea6dc34d4dc61df77236bc4dd",
+    "attempt1_findings_raw_sha256": "2d44afbc3542555a9f5e082c203c19d3bb0ef25a0255e9d09b39518d8972b4b2"
+  },
+  "gates": {
+    "PVG_READY_rows": 0,
+    "exact_MOD0231_0232_approval_rows_at_H": 0,
+    "designated_HIGH_approver": "Beste",
+    "approval_sentence_received": false,
+    "HIGH_approver_designation_date": "2026-12-23",
+    "AT_is_role": true,
+    "DL5": "FROZEN: supplierFU03 DL3..DL6 completion + Ali explicit PVG code permission + exact normal gates",
+    "mobile_live": "NO-GO",
+    "retention_year": "TBD, QPPV decision required",
+    "new_product_code": 0,
+    "new_main_drafts": 2,
+    "local_runtime_tests": false,
+    "new_READY_or_WP_or_GO": false
+  },
+  "publication": {
+    "new_preparation_local_only": true,
+    "new_preparation_in_PR611": false,
+    "push_this_turn": false,
+    "new_PR_this_turn": false,
+    "merge_this_turn": false,
+    "main_push": false,
+    "force": false,
+    "no_new_worktree": true,
+    "message_to_Beste_sent_by_tool": false
+  },
+  "external_attempt1_evidence_directory": "pvg-ci-and-operational-evidence-preparation-20261228-31/ci-triage",
+  "external_evidence_is_not_a_repo_link": true
+}

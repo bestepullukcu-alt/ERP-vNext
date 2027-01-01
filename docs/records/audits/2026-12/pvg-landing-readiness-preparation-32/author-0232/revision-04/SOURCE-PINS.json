@@ -1,0 +1,163 @@
+{
+  "kind": "Coordinated temporal metadata delta only; no self-review verdict",
+  "editor_agent": "/root/pvg_0232_readiness_landing_32",
+  "requested_profile": "Codex inherited; no override",
+  "actual_exact_model_effort": "UNKNOWN_UNMEASURED",
+  "created_at_utc": "2026-12-28T12:35:44.957082+00:00",
+  "source_H_historical_unchanged": "b4af1472aaf75bdecde12ea08c39233018347159",
+  "source_P_unchanged": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+  "expected_working_R_from_Root": {
+    "HEAD": "7627ef8672717caec36bc76a06170048a65bbd3c",
+    "status": "clean",
+    "remeasured_by_editor_this_no_Git_delta": false
+  },
+  "exact_two_temporal_deltas": [
+    {
+      "module": "MOD-0231",
+      "original_technical_author": "/root/pvg_0231_readiness_landing_32",
+      "temporal_metadata_editor": "/root/pvg_0232_readiness_landing_32",
+      "source_path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0231\\revision-01\\MOD-0231-DISPATCH-READINESS.md",
+      "before_raw_sha256": "489a29e8d753500d209b14efc2cb14e836b4e972cc705f458b65bbbf766f927c",
+      "before_bytes": 5591,
+      "before_whitespace_words": 509,
+      "output_path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0232\\revision-04\\MOD-0231-DISPATCH-READINESS.md",
+      "after_raw_sha256": "d19c8c123f8e82313a3d3bd95d9b4ae7d51601680b94d2f7ec1ad7e005cda44e",
+      "after_bytes": 6391,
+      "old_temporal_paragraph": "**Güncel yayın beklemesi:** [PR568 receipt'i](../../../records/audits/2026-12/pvg-trace-retention-preparation-30/ROOT-PR568-OBSERVATION.json) 24 Aralık birleşmesini kaydeder. Root E32 `PR611-OBSERVATION.json`, 28 Aralık 12:14:25 UTC'de P için OPEN/Ready, 40 success/0 pending/0 failure ve REVIEW_REQUIRED bildirir. Bu yazar ağ sorgusu yapmadı. Kullanıcının **PR611 birleşene kadar push ve merge yok** talimatı geçerlidir; yeşil CI yeni izin değildir.",
+      "new_temporal_block": "**Tarihsel yayın gözlemi — 28 Aralık 12:14:25 UTC:** [PR568 receipt'i](../../../records/audits/2026-12/pvg-trace-retention-preparation-30/ROOT-PR568-OBSERVATION.json) 24 Aralık birleşmesini kaydeder. Root E32 `PR611-OBSERVATION.json` o anda P için OPEN/Ready, 40 success/0 pending/0 failure ve REVIEW_REQUIRED bildirmiştir. Bu yazar ağ sorgusu yapmadı. O gözlemdeki kullanıcı hold’u «PR611 birleşene kadar push ve merge yok» koşuluydu; bu tarihsel snapshot bugünkü birleşim durumu değildir.\n\n**Sonraki ayrı Root gözlemi — 28 Aralık 12:29:53 UTC:** [PR611 merged receipt’i](../../../records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-MERGED-OBSERVATION.json) aynı P için MERGED, mergedAt **12:26:23Z**, APPROVED ve **40 success/0 pending/0 failure** kaydeder. PR611 birleşmesine bağlı bekleme koşulu gerçekleşmiştir; Root merge yapmadı. Bu bilgi mevcut ayrı izinleri yeniden tanımlamaz; bu not veya PR onayı yeni yayın/kod/paket onayı yetkisi vermez, yeni PR ya da Root merge yetkisi çıkarılmaz. Yeni hazırlık kayıtları yereldir; normal HIGH/WP/GO ve kapalı runtime sınırları değişmez. Receipt bağı dıştaki kesin gelecek kopya eşlemesine göredir; H’de önceden izlenen dosya değildir.",
+      "reverse_temporal_block_replacement_restores_entire_source_note": true,
+      "all_bytes_outside_temporal_block_preserved": true
+    },
+    {
+      "module": "MOD-0232",
+      "original_technical_author": "/root/pvg_0232_readiness_landing_32",
+      "temporal_metadata_editor": "/root/pvg_0232_readiness_landing_32",
+      "source_path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0232\\revision-03\\MOD-0232-DISPATCH-READINESS.md",
+      "before_raw_sha256": "56f2324e51e7eea49a40b24f2f258b3f2139b9634affab5ad771259cbd867bd2",
+      "before_bytes": 5990,
+      "before_whitespace_words": 484,
+      "output_path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0232\\revision-04\\MOD-0232-DISPATCH-READINESS.md",
+      "after_raw_sha256": "bfe6d0ab58887fd6d32357020d3bc50408d9d9172376aaac932c322e7a2763ab",
+      "after_bytes": 6891,
+      "old_temporal_paragraph": "Root’un 12:14:25Z receipt’i PR611’i P’de OPEN/Ready, 40 success/0 pending/0 failure, REVIEW_REQUIRED olarak kaydeder; bu yazar uzaktan sorgulamadı. [PR568 receipt’i](../../../records/audits/2026-12/pvg-trace-retention-preparation-30/ROOT-PR568-OBSERVATION.json) 24 Aralık merge’ünü gösterir. **Güncel hold PR611 birleşene kadar push/merge yoktur.** H’deki E31 iki yeni plan/CI kapanışı yerel-only’dır; P’nin yayımlanmış kapsamına eklenmez. Kullanıcı önceki handoff’u Beste’ye ilettiğini bildirir; bağımsız teslim veya HIGH onayı ölçülmedi.",
+      "new_temporal_block": "**Tarihsel yayın gözlemi — 28 Aralık 12:14:25 UTC:** Root’un receipt’i o anda PR611’i P’de OPEN/Ready, 40 success/0 pending/0 failure, REVIEW_REQUIRED olarak kaydetmiştir; bu yazar uzaktan sorgulamadı. [PR568 receipt’i](../../../records/audits/2026-12/pvg-trace-retention-preparation-30/ROOT-PR568-OBSERVATION.json) 24 Aralık merge’ünü gösterir. O gözlemdeki kullanıcı hold’u «PR611 birleşene kadar push/merge yok» koşuluydu; bu tarihsel snapshot bugünkü birleşim durumu değildir. H’deki E31 iki yeni plan/CI kapanışı yerel-only’dır; P’nin yayımlanmış kapsamına eklenmez. Kullanıcı önceki handoff’u Beste’ye ilettiğini bildirir; bağımsız teslim veya HIGH onayı ölçülmedi.\n\n**Sonraki ayrı Root gözlemi — 28 Aralık 12:29:53 UTC:** [PR611 merged receipt’i](../../../records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-MERGED-OBSERVATION.json) aynı P için MERGED, mergedAt **12:26:23Z**, APPROVED ve **40 success/0 pending/0 failure** kaydeder. PR611 birleşmesine bağlı bekleme koşulu gerçekleşmiştir; Root merge yapmadı. Bu bilgi mevcut ayrı izinleri yeniden tanımlamaz; bu not veya PR onayı yeni yayın/kod/paket onayı yetkisi vermez, yeni PR ya da Root merge yetkisi çıkarılmaz. Yeni hazırlık kayıtları yereldir; normal HIGH/WP/GO ve kapalı runtime sınırları değişmez. Receipt bağı dıştaki kesin gelecek kopya eşlemesine göredir; H’de önceden izlenen dosya değildir.",
+      "reverse_temporal_block_replacement_restores_entire_source_note": true,
+      "all_bytes_outside_temporal_block_preserved": true
+    }
+  ],
+  "preserved_prior_reviewed_raw_chain": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0231\\revision-01\\MOD-0231-DISPATCH-READINESS.md",
+      "raw_sha256": "489a29e8d753500d209b14efc2cb14e836b4e972cc705f458b65bbbf766f927c",
+      "bytes": 5591,
+      "technical_attribution_and_prior_sources_retained": true
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0231\\revision-01\\REPORT.md",
+      "raw_sha256": "b7d81b5eebcbbd84d1f3c16ac9ded764479efd40dd7abe6e63b8dd03d3f66d5a",
+      "bytes": 5014,
+      "technical_attribution_and_prior_sources_retained": true
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0231\\revision-01\\SOURCE-PINS.json",
+      "raw_sha256": "a49c82e06e14d8b007beba68bf947dd29770682314b62233ac5f180466574420",
+      "bytes": 47611,
+      "technical_attribution_and_prior_sources_retained": true
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0231\\revision-01\\FREEZE.json",
+      "raw_sha256": "a23cb54d35e654541b1f1285e1d2257cde65d5a3dd633d8b37c6e8b447ecbf8a",
+      "bytes": 4365,
+      "technical_attribution_and_prior_sources_retained": true
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0232\\revision-03\\MOD-0232-DISPATCH-READINESS.md",
+      "raw_sha256": "56f2324e51e7eea49a40b24f2f258b3f2139b9634affab5ad771259cbd867bd2",
+      "bytes": 5990,
+      "technical_attribution_and_prior_sources_retained": true
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0232\\revision-03\\REPORT.md",
+      "raw_sha256": "776c5d3139abb6d29fd3f2ec5873a908189a1decb385e83a8077e73912e9a990",
+      "bytes": 2333,
+      "technical_attribution_and_prior_sources_retained": true
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0232\\revision-03\\SOURCE-PINS.json",
+      "raw_sha256": "51e888ec6bd15ecfddf37e6bc8712adbbb3857c90ad0ba4596b5e8e333d41f0a",
+      "bytes": 5184,
+      "technical_attribution_and_prior_sources_retained": true
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0232\\revision-02\\MOD-0232-DISPATCH-READINESS.md",
+      "raw_sha256": "fd15d1e7050feb40f3a0214b6659098c8ed10c8faa66dc2a5727f3a1da2c2cea",
+      "bytes": 5915,
+      "technical_attribution_and_prior_sources_retained": true
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0232\\revision-02\\REPORT.md",
+      "raw_sha256": "e052c1dea9c92dbf1a546a9ebaf36ba50a35609f036ae5e48f3257fefbb46d22",
+      "bytes": 5401,
+      "technical_attribution_and_prior_sources_retained": true
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0232\\revision-02\\SOURCE-PINS.json",
+      "raw_sha256": "c18cc8dddb731f321b2055cc3adff681593bc955e0bf8d35384b587ff35f8f97",
+      "bytes": 39850,
+      "technical_attribution_and_prior_sources_retained": true
+    }
+  ],
+  "provided_latest_raw_receipt": {
+    "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\PR611-MERGED-OBSERVATION.json",
+    "raw_sha256": "65bf1b160168da0bd6805e255e286cb32ec15069a6b5880583b2b7da1a207ea7",
+    "bytes": 28204,
+    "observed_at_utc": "2026-12-28T12:29:53.721836+00:00",
+    "head": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+    "state": "MERGED",
+    "mergedAt": "2026-12-28T12:26:23Z",
+    "reviewDecision": "APPROVED",
+    "checks_summary": {
+      "success": 40,
+      "pending": 0,
+      "failure": 0,
+      "skipped_or_neutral": 0
+    },
+    "Root_receipt_API_write": false,
+    "Root_receipt_push": false,
+    "Root_receipt_merge": false,
+    "editor_live_query": false
+  },
+  "new_receipt_link_external_future_map_checks": [
+    {
+      "note_future_home": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+      "relative_link": "../../../records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-MERGED-OBSERVATION.json",
+      "resolved_future_path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-MERGED-OBSERVATION.json",
+      "external_exact_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\PR611-MERGED-OBSERVATION.json",
+      "external_raw_sha256": "65bf1b160168da0bd6805e255e286cb32ec15069a6b5880583b2b7da1a207ea7",
+      "resolution_basis": "External future map supplied by Root; Root will copy exact raw bytes",
+      "tracked_at_historical_H_claimed": false,
+      "Git_check_run": false
+    },
+    {
+      "note_future_home": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+      "relative_link": "../../../records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-MERGED-OBSERVATION.json",
+      "resolved_future_path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-MERGED-OBSERVATION.json",
+      "external_exact_source": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\PR611-MERGED-OBSERVATION.json",
+      "external_raw_sha256": "65bf1b160168da0bd6805e255e286cb32ec15069a6b5880583b2b7da1a207ea7",
+      "resolution_basis": "External future map supplied by Root; Root will copy exact raw bytes",
+      "tracked_at_historical_H_claimed": false,
+      "Git_check_run": false
+    }
+  ],
+  "report": {
+    "raw_sha256": "bcb134fd2a741f0eeeca1e38dc3a50c0986a4d85a05ac8156878d69c64b77a7d",
+    "bytes": 2814
+  },
+  "limits": [
+    "Only temporal paragraphs changed; all other note bytes preserved.",
+    "Original technical author attribution retained via exact frozen chain, including A rev01 and B rev03/rev02.",
+    "Original sourceH/old12:14 snapshot/source identities not refreshed or replaced.",
+    "No full design/source audit, old-link revalidation or Git/network/source/build/tests/normal gates.",
+    "Source pins self hash excluded; four raw artifact hashes returned for independent review."
+  ]
+}

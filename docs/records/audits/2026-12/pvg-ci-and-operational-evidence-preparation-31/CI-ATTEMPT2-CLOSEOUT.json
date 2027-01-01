@@ -1,0 +1,430 @@
+{
+  "recorded_at_utc": "2026-12-28T12:06:57.106991+00:00",
+  "observation_at_utc": "2026-12-28T12:04:10.128296+00:00",
+  "PR": 611,
+  "url": "https://github.com/bestepullukcu-alt/ERP-vNext/pull/611",
+  "remote_head": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+  "run_id": 52286374821,
+  "run_attempt": 2,
+  "run_conclusion": "success",
+  "checks_summary": {
+    "success": 40,
+    "pending": 0,
+    "failure": 0,
+    "skipped_or_neutral": 0
+  },
+  "checks": [
+    {
+      "name": "added-lines-scan",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374760/job/161698769405"
+    },
+    {
+      "name": "append-only",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286375086/job/161698770417"
+    },
+    {
+      "name": "ci-selection-shadow",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374906/job/161698769579"
+    },
+    {
+      "name": "phase1",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374799/job/161698769214"
+    },
+    {
+      "name": "service-tests (platform-app)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709321279"
+    },
+    {
+      "name": "ui-compliance",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374852/job/161698769379"
+    },
+    {
+      "name": "web-js-tests",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374795/job/161698768896"
+    },
+    {
+      "name": "service-tests (platform-bgjobs)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709330348"
+    },
+    {
+      "name": "service-tests (platform-eventing)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709255971"
+    },
+    {
+      "name": "service-tests (platform-composition-guard)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709325571"
+    },
+    {
+      "name": "service-tests (auth-app)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709343567"
+    },
+    {
+      "name": "service-tests (auth-scr)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709321018"
+    },
+    {
+      "name": "service-tests (mdm-app)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709257286"
+    },
+    {
+      "name": "service-tests (mdm-api)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709336947"
+    },
+    {
+      "name": "service-tests (bb-secrets)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709256771"
+    },
+    {
+      "name": "service-tests (bb-email)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709324135"
+    },
+    {
+      "name": "service-tests (bb-central-audit)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709257137"
+    },
+    {
+      "name": "service-tests (devenablement-api)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709314431"
+    },
+    {
+      "name": "service-tests (mg-tests)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709257867"
+    },
+    {
+      "name": "service-tests (procurement-api)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709258435"
+    },
+    {
+      "name": "service-tests (pvg-api)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709257853"
+    },
+    {
+      "name": "service-tests (pvg-case-processing)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709259213"
+    },
+    {
+      "name": "service-tests (pvg-meddra-coding)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709259095"
+    },
+    {
+      "name": "service-tests (pvg-regpv-base)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709258543"
+    },
+    {
+      "name": "service-tests (pvg-signal-management)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709258521"
+    },
+    {
+      "name": "service-tests (inventory-tests)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709258014"
+    },
+    {
+      "name": "service-tests (es-app)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709257957"
+    },
+    {
+      "name": "service-tests (es-e2e)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709259664"
+    },
+    {
+      "name": "service-tests (crm-app)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709259190"
+    },
+    {
+      "name": "service-tests (hcm-app)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709259680"
+    },
+    {
+      "name": "service-tests (mg-itest)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709259555"
+    },
+    {
+      "name": "service-tests (manufacturing-tests)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709258623"
+    },
+    {
+      "name": "service-tests (planning-tests)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709259942"
+    },
+    {
+      "name": "service-tests (supplychain-tests)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709260258"
+    },
+    {
+      "name": "service-tests (safety-stock-calculation)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709260320"
+    },
+    {
+      "name": "service-tests (safety-stock-policy-state)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709259725"
+    },
+    {
+      "name": "service-tests (safety-stock-read)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709260127"
+    },
+    {
+      "name": "service-tests (gateway)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709260388"
+    },
+    {
+      "name": "service-tests (auth-acceptance-host)",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709253601"
+    },
+    {
+      "name": "service-tests result",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161713782412"
+    }
+  ],
+  "auth": {
+    "id": 161709253601,
+    "name": "service-tests (auth-acceptance-host)",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 2,
+    "runner_id": 1000045137,
+    "runner_name": "GitHub Actions 1000045137",
+    "started_at": "2026-12-28T11:54:19Z",
+    "completed_at": "2026-12-28T12:03:01Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-28T11:54:20Z",
+        "completed_at": "2026-12-28T11:54:22Z"
+      },
+      {
+        "name": "Checkout",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-28T11:54:22Z",
+        "completed_at": "2026-12-28T11:54:43Z"
+      },
+      {
+        "name": "Prepare the dotnet install directory (macOS)",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-28T11:54:43Z",
+        "completed_at": "2026-12-28T11:54:43Z"
+      },
+      {
+        "name": "Setup .NET",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-28T11:54:43Z",
+        "completed_at": "2026-12-28T11:55:02Z"
+      },
+      {
+        "name": "The acceptance host's dotnet (macOS)",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-28T11:55:02Z",
+        "completed_at": "2026-12-28T11:55:02Z"
+      },
+      {
+        "name": "Install mongod (pinned version and digest, macOS)",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-28T11:55:02Z",
+        "completed_at": "2026-12-28T11:55:06Z"
+      },
+      {
+        "name": "The acceptance host resolves the pinned mongod (macOS)",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-28T11:55:06Z",
+        "completed_at": "2026-12-28T11:55:07Z"
+      },
+      {
+        "name": "Owned Mongo is required (Auth)",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-28T11:55:07Z",
+        "completed_at": "2026-12-28T11:55:07Z"
+      },
+      {
+        "name": "Test",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-28T11:55:07Z",
+        "completed_at": "2026-12-28T12:02:51Z"
+      },
+      {
+        "name": "Skipped = 0",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-28T12:02:51Z",
+        "completed_at": "2026-12-28T12:02:52Z"
+      },
+      {
+        "name": "Upload test results",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-28T12:02:52Z",
+        "completed_at": "2026-12-28T12:02:53Z"
+      },
+      {
+        "name": "Post Setup .NET",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21,
+        "started_at": "2026-12-28T12:02:53Z",
+        "completed_at": "2026-12-28T12:02:54Z"
+      },
+      {
+        "name": "Post Checkout",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22,
+        "started_at": "2026-12-28T12:02:54Z",
+        "completed_at": "2026-12-28T12:02:55Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23,
+        "started_at": "2026-12-28T12:02:55Z",
+        "completed_at": "2026-12-28T12:02:59Z"
+      }
+    ],
+    "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161709253601",
+    "head_sha": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8"
+  },
+  "aggregate": {
+    "id": 161713782412,
+    "name": "service-tests result",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 2,
+    "runner_id": 1000045140,
+    "runner_name": "GitHub Actions 1000045140",
+    "started_at": "2026-12-28T12:03:08Z",
+    "completed_at": "2026-12-28T12:03:12Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-28T12:03:09Z",
+        "completed_at": "2026-12-28T12:03:10Z"
+      },
+      {
+        "name": "Every suite passed",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-28T12:03:10Z",
+        "completed_at": "2026-12-28T12:03:10Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-28T12:03:10Z",
+        "completed_at": "2026-12-28T12:03:10Z"
+      }
+    ],
+    "html_url": "https://github.com/bestepullukcu-alt/ERP-vNext/actions/runs/52286374821/job/161713782412",
+    "head_sha": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8"
+  },
+  "Root_adopts_independent_investigation_and_terminal_observation": true,
+  "investigator_report_raw_sha256": "61fae47247c24e34be34f96cf95ec4110478c02ad63f28fe0936d190d4b5bda6",
+  "independent_investigator": "/root/pvg611_ci_failure_triage_31",
+  "actual_model_effort": "UNKNOWN_UNMEASURED",
+  "causality": "Attempt1 Auth runner acquisition failed with no Test execution; aggregate saw Linuxsuccess/macOSabandoned. One failed-only retry at unchanged remote head resumed Auth; Test/Skipped0/upload and aggregate succeeded. Linux successes were carried forward, not rerun.",
+  "PR_description_update": {
+    "observed_at_utc": "2026-12-28T12:05:56.340997+00:00",
+    "PR": 611,
+    "head": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+    "checks": "40/40 SUCCESS at read-before-edit",
+    "attempt": 2,
+    "auth_Test_Skipped0_upload": "SUCCESS",
+    "aggregate": "SUCCESS",
+    "before_body_sha256": "df4559e1f8fb2e70e46d82850290216f691a70876284e0caa31af913d9fddf4d",
+    "after_body_sha256": "7229faa88fc50441bdb13bb99466ab62aaa99977c2280160ad9bdfa415a38b48",
+    "remote_body_verified": true,
+    "PR_state": "OPEN",
+    "isDraft": false,
+    "reviewDecision": "REVIEW_REQUIRED",
+    "mergeable": "MERGEABLE",
+    "mergeStateStatus": "BLOCKED",
+    "push": false,
+    "merge": false,
+    "review_request_or_message_sent": false
+  },
+  "local_preparation_commit": "5f0e894fe1143c53e1f1cbf6ec6c6bf6f7ef7935",
+  "local_preparation_in_PR611": false,
+  "limits": [
+    "Individual TRX contents and case counts not fetched for this CI disposition.",
+    "PR CI success is not new module acceptance, signed HIGH approval, code GO or E5/runtime approval."
+  ],
+  "gates": {
+    "PR_review": "Beste pending; REVIEW_REQUIRED",
+    "MOD0231_MOD0232_HIGH": "Exact approval sentence/row still pending",
+    "DL5": "FROZEN under existing supplier/Ali/normal-gate conditions",
+    "mobile_operational_runtime": "NO-GO"
+  },
+  "mutation_scope": {
+    "failed_only_retry_count": 1,
+    "existing_PR_description_updated": true,
+    "product_test_workflow_source_changed": false,
+    "local_runtime_test_executed": false,
+    "push": false,
+    "new_PR": false,
+    "merge": false
+  }
+}

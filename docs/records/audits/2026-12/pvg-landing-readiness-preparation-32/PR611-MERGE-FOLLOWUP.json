@@ -1,0 +1,127 @@
+{
+  "recorded_at_utc": "2026-12-28T12:39:17.013409+00:00",
+  "prior_local_HEAD": "7627ef8672717caec36bc76a06170048a65bbd3c",
+  "published_PR_head": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+  "source_observation": {
+    "path": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-MERGED-OBSERVATION.json",
+    "raw_sha256": "65bf1b160168da0bd6805e255e286cb32ec15069a6b5880583b2b7da1a207ea7",
+    "observed_at_utc": "2026-12-28T12:29:53.721836+00:00",
+    "PR": 611,
+    "state": "MERGED",
+    "mergedAt": "2026-12-28T12:26:23Z",
+    "reviewDecision": "APPROVED",
+    "checks": {
+      "success": 40,
+      "pending": 0,
+      "failure": 0,
+      "skipped_or_neutral": 0
+    }
+  },
+  "previous_OPEN_observation": "12:14:25UTC was correct at observation time and remains preserved as historical source; not current after merged receipt",
+  "conditional_PR611_hold": "FULFILLED, as measured by new merged receipt. Existing session permissions are not redefined by this record.",
+  "Root_did_merge_PR611": false,
+  "Root_push_or_merge_this_turn": false,
+  "document_fix": "Date-label the earlier OPEN/conditional hold and add separately attributed MERGED observation in both notes. MOD0232 earlier unqualified main absence was neutralized. All technical/scope/normal-gate content remains unchanged.",
+  "review_chain": {
+    "initial_review_01": "UYGUN for earlier frozen versions/time",
+    "revision03_review_delta_02": "KOŞULLU; F-1 ORTA temporal freshness, ENGEL0",
+    "Root_accepts_F1": true,
+    "Root_rejects_findings": [],
+    "final_revision04_review_delta_03": "UYGUN, open0/ENGEL0; F-1 closed",
+    "closed_prior_findings": [
+      {
+        "id": "F-1",
+        "previous_review": "review-delta-02/FINDINGS.json",
+        "previous_raw_sha256": "078ab2764dfdba6227701496830b5802c2a1846ced9732ccf84ee9d8745a015e",
+        "previous_severity": "ORTA",
+        "status": "closed_for_exact_revision04",
+        "evidence": [
+          {
+            "path": "author-0232/revision-04/MOD-0232-DISPATCH-READINESS.md",
+            "historical_observation_line": 15,
+            "subsequent_observation_line": 17
+          },
+          {
+            "path": "author-0232/revision-04/MOD-0231-DISPATCH-READINESS.md",
+            "historical_observation_line": 23,
+            "subsequent_observation_line": 25
+          }
+        ],
+        "closure": "Old12:14 OPEN/hold is explicitly historical; new12:29 Root receipt and12:26 merge are separate facts. The met conditional hold is stated without inventing new publication/code/module approval or redefining existing separate permissions."
+      }
+    ],
+    "reviewer": "/root/pvg_landing_readiness_review_32",
+    "Root_read_full_final_review_and_both_final_notes": true,
+    "Root_adopts": true
+  },
+  "preserved_gates": "PR approval is not an exact version-bound MOD0231/0232 HIGH sentence or normal approval/dispatch/Root code GO. DL5 and operational/mobile restrictions remain under existing conditions; no new code/WP/READY/worker or publication authority is created.",
+  "read_limits": "Old H and M source pins are deliberately historical; remote main not fetched, no fresh pack approval gate or runtime/test/build executed. Prior source review reused only for exact unchanged bytes.",
+  "copies": [
+    {
+      "source": "author-0232/revision-04/MOD-0231-DISPATCH-READINESS.md",
+      "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0231-DISPATCH-READINESS.md",
+      "reviewed_raw_sha256": "d19c8c123f8e82313a3d3bd95d9b4ae7d51601680b94d2f7ec1ad7e005cda44e",
+      "Git_LF_sha256": "d19c8c123f8e82313a3d3bd95d9b4ae7d51601680b94d2f7ec1ad7e005cda44e"
+    },
+    {
+      "source": "author-0232/revision-04/MOD-0232-DISPATCH-READINESS.md",
+      "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+      "reviewed_raw_sha256": "bfe6d0ab58887fd6d32357020d3bc50408d9d9172376aaac932c322e7a2763ab",
+      "Git_LF_sha256": "bfe6d0ab58887fd6d32357020d3bc50408d9d9172376aaac932c322e7a2763ab"
+    },
+    {
+      "source": "author-0232/revision-04/REPORT.md",
+      "target": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0232/revision-04/REPORT.md",
+      "reviewed_raw_sha256": "bcb134fd2a741f0eeeca1e38dc3a50c0986a4d85a05ac8156878d69c64b77a7d",
+      "Git_LF_sha256": "bcb134fd2a741f0eeeca1e38dc3a50c0986a4d85a05ac8156878d69c64b77a7d"
+    },
+    {
+      "source": "author-0232/revision-04/SOURCE-PINS.json",
+      "target": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/author-0232/revision-04/SOURCE-PINS.json",
+      "reviewed_raw_sha256": "abd0c61d0dcd63caceaf7658fc661454140da66d8cc8abcca95278ca8fd9f4c3",
+      "Git_LF_sha256": "abd0c61d0dcd63caceaf7658fc661454140da66d8cc8abcca95278ca8fd9f4c3"
+    },
+    {
+      "source": "review-delta-02/REPORT.md",
+      "target": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-delta-02/REPORT.md",
+      "reviewed_raw_sha256": "2195f85356ac794bef89eb49bccc4cc942706ab0e9a6e9ab081d61c14b8f777a",
+      "Git_LF_sha256": "e38e867222a15cae0ff064886edbee064c9c4e9f5719d9e35a238c352063e47e"
+    },
+    {
+      "source": "review-delta-02/FINDINGS.json",
+      "target": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-delta-02/FINDINGS.json",
+      "reviewed_raw_sha256": "078ab2764dfdba6227701496830b5802c2a1846ced9732ccf84ee9d8745a015e",
+      "Git_LF_sha256": "bab2505d0244f99c8e0d3ce03106e5ad3ea8e0b868a94750912f1fa3b4a8b5ff"
+    },
+    {
+      "source": "review-delta-03/REPORT.md",
+      "target": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-delta-03/REPORT.md",
+      "reviewed_raw_sha256": "32522f566251cc609b2e5bf479039da744cc505eac388fe1dd2d084df3b7b93e",
+      "Git_LF_sha256": "474587db3c0e919cca3825716e9fd046a862f98272ab30df9a3e908c896bc810"
+    },
+    {
+      "source": "review-delta-03/FINDINGS.json",
+      "target": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/review-delta-03/FINDINGS.json",
+      "reviewed_raw_sha256": "b0bc734d3f3b733e2511d3432a780b467433b92c3468a153d91eb5c465f0f204",
+      "Git_LF_sha256": "b02cdb310e700e53b23c2e7f1620010ace4bf380c5a6414747be3a2dc3697d26"
+    },
+    {
+      "source": "PR611-MERGED-OBSERVATION.json",
+      "target": "docs/records/audits/2026-12/pvg-landing-readiness-preparation-32/PR611-MERGED-OBSERVATION.json",
+      "reviewed_raw_sha256": "65bf1b160168da0bd6805e255e286cb32ec15069a6b5880583b2b7da1a207ea7",
+      "Git_LF_sha256": "f1cc3673f0e508d012894a68bb1bb4df35928b356438143f7dd248203001bf84"
+    }
+  ],
+  "self_hash_excluded": true,
+  "results": {
+    "code": 0,
+    "readiness_notes_temporally_corrected": 2,
+    "new_product_test_workflow_pack_queue_approval_changes": false,
+    "new_worktree": false,
+    "new_PR": false,
+    "push": false,
+    "merge": false,
+    "new_records_local_only": true,
+    "message_sent_by_tool_to_Ali_or_Beste": false
+  }
+}

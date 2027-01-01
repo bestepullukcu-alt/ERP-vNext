@@ -1,0 +1,80 @@
+{
+  "kind": "Frozen revision-01 author delivery; independent review pending, no self-issued verdict/integration",
+  "revision": "01",
+  "observed_at_utc": "2026-12-28T12:20:20.712149+00:00",
+  "source_refs": {
+    "H_local_only_E31_included": "b4af1472aaf75bdecde12ea08c39233018347159",
+    "P_published_PR611": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+    "M_local_main_ref_not_fetched": "202dde1d25d780e048ba95cc58358e9917341587",
+    "historical_E26_S": "6ff4349ca8d53f790b705c466da31b6621047316",
+    "never_worker_ExpectedHEAD": true
+  },
+  "R_before": {
+    "HEAD": "b4af1472aaf75bdecde12ea08c39233018347159",
+    "branch": "chore/ct/pvg-ct-01",
+    "status_porcelain_v1": "",
+    "origin_main_local_ref": "202dde1d25d780e048ba95cc58358e9917341587",
+    "remote_freshness": "NOT_RECHECKED_THIS_TURN"
+  },
+  "R_after": {
+    "HEAD": "b4af1472aaf75bdecde12ea08c39233018347159",
+    "branch": "chore/ct/pvg-ct-01",
+    "status_porcelain_v1": "",
+    "origin_main_local_ref": "202dde1d25d780e048ba95cc58358e9917341587",
+    "remote_freshness": "NOT_RECHECKED_THIS_TURN"
+  },
+  "R_unchanged": true,
+  "future_relative_links_checked": 12,
+  "future_relative_links_passed": true,
+  "word_count_whitespace": 509,
+  "files": [
+    {
+      "path": "MOD-0231-DISPATCH-READINESS.md",
+      "raw_sha256": "489a29e8d753500d209b14efc2cb14e836b4e972cc705f458b65bbbf766f927c",
+      "bytes": 5591
+    },
+    {
+      "path": "REPORT.md",
+      "raw_sha256": "b7d81b5eebcbbd84d1f3c16ac9ded764479efd40dd7abe6e63b8dd03d3f66d5a",
+      "bytes": 5014
+    },
+    {
+      "path": "SOURCE-PINS.json",
+      "raw_sha256": "a49c82e06e14d8b007beba68bf947dd29770682314b62233ac5f180466574420",
+      "bytes": 47611
+    }
+  ],
+  "preserved_initial_delivery": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0231\\MOD-0231-DISPATCH-READINESS.md",
+      "preserved_as": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0231\\revision-00\\MOD-0231-DISPATCH-READINESS.md",
+      "raw_sha256": "fd9b152ab585f98b6a41b7ebc98186b66ea85a7525a45d35a715fd723c89414b",
+      "bytes": 5645
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0231\\REPORT.md",
+      "preserved_as": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0231\\revision-00\\REPORT.md",
+      "raw_sha256": "22d87bb71951c2b001a69de8bcb80073a567ce2f9f46717e0a78a6218fe9ea2e",
+      "bytes": 4178
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0231\\SOURCE-PINS.json",
+      "preserved_as": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0231\\revision-00\\SOURCE-PINS.json",
+      "raw_sha256": "002617051453c5acbd7f4a1bc007239f2c85922f955ccf50ce3e4883b1feb3e0",
+      "bytes": 44733
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0231\\FREEZE.json",
+      "preserved_as": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0231\\revision-00\\FREEZE.json",
+      "raw_sha256": "205632242396dbad9c5867aa4980e7e3e4bff19669a3832a1f0f6c971097b5a7",
+      "bytes": 1998
+    }
+  ],
+  "self_hash_excluded": true,
+  "writes_confined_to": [
+    "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0231\\revision-00",
+    "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0231\\revision-01"
+  ],
+  "source_Git_network_build_test_runtime_install_normal_gate_mutations": false,
+  "independent_review_verdict": "NOT_PERFORMED_BY_AUTHOR"
+}

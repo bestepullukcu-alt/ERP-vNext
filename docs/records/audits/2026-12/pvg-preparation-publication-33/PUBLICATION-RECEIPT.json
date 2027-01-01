@@ -1,0 +1,135 @@
+{
+  "recorded_at_utc": "2026-12-28T13:26:22.672221+00:00",
+  "reviewed_merge_HEAD": "dbd33f21b29b789925f7df1ee0fa5250d48a296e",
+  "reviewed_main": "4bfac330baa6d543c48e47c0c526ff0d6d197c43",
+  "local_merge_first_parent": "43eea0bc32ed03c1ad98f2d5fd04ac9b76247d05",
+  "user_authorization": "Take main into CT; send local preparations as ONE PR; separate agents and CT management; no PR merge",
+  "publication_mode": "DRAFT: unresolved queue verification explicitly preserved, no blanket publication-ready verdict",
+  "independent_content_review": {
+    "verdict": "UYGUN",
+    "open_findings": 0,
+    "baseline_files": 33,
+    "external_copies_LF_equal": 28,
+    "source_pin_records": 172,
+    "Root_read_full_REPORT_and_adopts": true
+  },
+  "independent_mechanical_validation": {
+    "baseline_JSON": 19,
+    "new_changed_links": 56,
+    "all_changed_Markdown_link_occurrences": 59,
+    "diff_check_exit": 0,
+    "baseline_scanner_warning_only_home_paths": 117,
+    "credential_private_key_findings": 0,
+    "universal_secret_clearance_claimed": false
+  },
+  "postmerge_checks": {
+    "history": "ACTUAL_EXIT0 at H vs M",
+    "MOD0231": "ACTUAL_EXIT1 missing exact approval row, code dispatch blocked",
+    "MOD0232": "ACTUAL_EXIT1 missing exact approval row, code dispatch blocked",
+    "pvg_queue_H": "UNKNOWN_TIMEOUT after420s, no validator verdict",
+    "pvg_queue_M": "UNKNOWN_CONTROLLER_STOPPED; process termination is not validator FAIL",
+    "initial_filepath_selector_attempts": "INVALID SELECTOR; not queue validation",
+    "queue_counts_or_equality_or_prior_six_errors_claimed": false,
+    "all_gates_green_claimed": false
+  },
+  "source_evidence": [
+    {
+      "source": "content-review-01/REPORT.md",
+      "target": "docs/records/audits/2026-12/pvg-preparation-publication-33/content-review-01/REPORT.md",
+      "raw_sha256": "65347d434e5126864c93ef34535bd6a1b03950253017254583cd0b15fd342f02",
+      "canonical_Git_LF_sha256": "65347d434e5126864c93ef34535bd6a1b03950253017254583cd0b15fd342f02"
+    },
+    {
+      "source": "content-review-01/FINDINGS.json",
+      "target": "docs/records/audits/2026-12/pvg-preparation-publication-33/content-review-01/FINDINGS.json",
+      "raw_sha256": "2fdc31ba5293169cecf805a23c2a018542deca69218c2d101efe716994e5f8eb",
+      "canonical_Git_LF_sha256": "2fdc31ba5293169cecf805a23c2a018542deca69218c2d101efe716994e5f8eb"
+    },
+    {
+      "source": "validation-01/REPORT.md",
+      "target": "docs/records/audits/2026-12/pvg-preparation-publication-33/validation-01/REPORT.md",
+      "raw_sha256": "63eb59cba6427ae8d44120f8fe4924d32bd7165f46e35bc8564f03b9ea413ff8",
+      "canonical_Git_LF_sha256": "63eb59cba6427ae8d44120f8fe4924d32bd7165f46e35bc8564f03b9ea413ff8"
+    },
+    {
+      "source": "validation-01/VALIDATION.json",
+      "target": "docs/records/audits/2026-12/pvg-preparation-publication-33/validation-01/VALIDATION.json",
+      "raw_sha256": "9ac881f8463a778966a98ef12edce517eac7c7a251fa48be7523e82bea27a6d5",
+      "canonical_Git_LF_sha256": "9ac881f8463a778966a98ef12edce517eac7c7a251fa48be7523e82bea27a6d5"
+    },
+    {
+      "source": "validation-gate-addendum/REPORT.md",
+      "target": "docs/records/audits/2026-12/pvg-preparation-publication-33/validation-gate-addendum/REPORT.md",
+      "raw_sha256": "a713bc7fbbc7b51785cb6face09b8befbe788a3921d08b9a5e80ecd64414e9f4",
+      "canonical_Git_LF_sha256": "a713bc7fbbc7b51785cb6face09b8befbe788a3921d08b9a5e80ecd64414e9f4"
+    },
+    {
+      "source": "validation-gate-addendum/GATE-APPLICABILITY.json",
+      "target": "docs/records/audits/2026-12/pvg-preparation-publication-33/validation-gate-addendum/GATE-APPLICABILITY.json",
+      "raw_sha256": "5f1c9ce07a294459e23dc6fe0339f9a317a1ec8b98f1f7b5f474299510bc7b37",
+      "canonical_Git_LF_sha256": "5f1c9ce07a294459e23dc6fe0339f9a317a1ec8b98f1f7b5f474299510bc7b37"
+    },
+    {
+      "source": "normal-gates/RESULTS.json",
+      "target": "docs/records/audits/2026-12/pvg-preparation-publication-33/normal-gates/RESULTS.json",
+      "raw_sha256": "973b9c2df8b1fe8815c88ddfd1d7b732ea451c06f68dd8cca40bac47976f5200",
+      "canonical_Git_LF_sha256": "973b9c2df8b1fe8815c88ddfd1d7b732ea451c06f68dd8cca40bac47976f5200"
+    },
+    {
+      "source": "normal-gates/CORRECTED-QUEUE-RESULTS.json",
+      "target": "docs/records/audits/2026-12/pvg-preparation-publication-33/normal-gates/CORRECTED-QUEUE-RESULTS.json",
+      "raw_sha256": "5950cab17b7c078299e2445703733cc80382493055f7e87431e5c3c01f48fa72",
+      "canonical_Git_LF_sha256": "5950cab17b7c078299e2445703733cc80382493055f7e87431e5c3c01f48fa72"
+    },
+    {
+      "source": "normal-gates/QUEUE-CONTROLLER-STOP.json",
+      "target": "docs/records/audits/2026-12/pvg-preparation-publication-33/normal-gates/QUEUE-CONTROLLER-STOP.json",
+      "raw_sha256": "adbd539021f78f476bca895e416c7f015d92a20d6151a49484317807b99e88bc",
+      "canonical_Git_LF_sha256": "362afd728aa4d6f625603a55bbe6507cecf4eac5586e457faab34e359627b4b0"
+    },
+    {
+      "source": "normal-gates/history-vs-main.stdout.txt",
+      "target": "docs/records/audits/2026-12/pvg-preparation-publication-33/normal-gates/history-vs-main.stdout.txt",
+      "raw_sha256": "b31d43b401af6a3d1d2d0111771ccd9ccd886875b8bc5797769b70a200b1b1bf",
+      "canonical_Git_LF_sha256": "1e479f72cace3a67eee79ed1e5678fbc0ebe8229fd615fe46d72aca68f06deb5"
+    },
+    {
+      "source": "normal-gates/mod0231-check.stdout.txt",
+      "target": "docs/records/audits/2026-12/pvg-preparation-publication-33/normal-gates/mod0231-check.stdout.txt",
+      "raw_sha256": "979d6ecfc8cc0e2f1eb0a1511eb5da0c0e3ce0d4e9c622a7f6953f7f061eae0b",
+      "canonical_Git_LF_sha256": "7bc36d620afc30bfaefb035402c5aebdee1e5d91ecc649f51c8395a82b411825"
+    },
+    {
+      "source": "normal-gates/mod0232-check.stdout.txt",
+      "target": "docs/records/audits/2026-12/pvg-preparation-publication-33/normal-gates/mod0232-check.stdout.txt",
+      "raw_sha256": "24ff1026c9df2161eff965f19ca1a37edae3b4650963df762dcf054a1b62f3c2",
+      "canonical_Git_LF_sha256": "182b0112a51d22f2e30374cd2026165d4562a95af8203282dde0616982aaba85"
+    },
+    {
+      "source": "normal-gates/pvg-queue-current.stderr.txt",
+      "target": "docs/records/audits/2026-12/pvg-preparation-publication-33/normal-gates/pvg-queue-current.stderr.txt",
+      "raw_sha256": "f5e141d3261203b5898421caa3f09e33f8f144e4782883f326ea1bd95f6bf9d4",
+      "canonical_Git_LF_sha256": "681f66bf118c64dfbe40ea9df02562974e42441fccbf4fe0a4a4004e5b106608"
+    },
+    {
+      "source": "normal-gates/pvg-queue-main-baseline.stderr.txt",
+      "target": "docs/records/audits/2026-12/pvg-preparation-publication-33/normal-gates/pvg-queue-main-baseline.stderr.txt",
+      "raw_sha256": "f5e141d3261203b5898421caa3f09e33f8f144e4782883f326ea1bd95f6bf9d4",
+      "canonical_Git_LF_sha256": "681f66bf118c64dfbe40ea9df02562974e42441fccbf4fe0a4a4004e5b106608"
+    }
+  ],
+  "preserved_boundaries": "No code/test/workflow/pack/domain/queue/approval-ledger change, new WP/READY/worker/Root code GO, clinical or operational acceptance. DL5 and exact HIGH/normal gates remain separate.",
+  "PR611": "Already merged, historical40/40; not new PR CI evidence",
+  "merge_method_for_human": "Create a merge commit, preserve pinned local source ancestry",
+  "results": {
+    "new_main_drafts": 2,
+    "updated_main_readiness_notes": 2,
+    "product_code": 0,
+    "local_build_runtime_tests": false,
+    "PR_merge_authorized": false,
+    "main_push": false,
+    "force_push": false,
+    "push_or_PR_creation_at_record_time": false
+  },
+  "self_hash_excluded": true
+}

@@ -1,0 +1,17 @@
+{
+  "observed_at_utc": "2026-12-28T12:14:44.7584759Z",
+  "HEAD": "b4af1472aaf75bdecde12ea08c39233018347159",
+  "main_local_ref": "202dde1d25d780e048ba95cc58358e9917341587",
+  "remote_main_freshness": "NOT_RECHECKED_THIS_TURN",
+  "branch": "chore/ct/pvg-ct-01",
+  "status": [],
+  "user_forwarding_acknowledgement": "User reports forwarding previous PR611/CI handoff to Beste; not independently measured delivery or received approval",
+  "publication_hold": "Until PR611 merged: no push or merge; no merge of any kind this turn",
+  "independent_document_preparation_authorized": true,
+  "exact_0231_0232_approval_rows": 0,
+  "new_code_or_tests_authorized": false,
+  "agent_provider": "Codex previously chosen by user",
+  "requested_profile": "Inherited parent, no override",
+  "actual_model_effort": "UNKNOWN_UNMEASURED",
+  "max_active_children": 2
+}

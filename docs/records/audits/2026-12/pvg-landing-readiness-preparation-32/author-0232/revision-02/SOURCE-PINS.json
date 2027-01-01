@@ -1,0 +1,767 @@
+{
+  "kind": "External document author source pins; no independent review verdict",
+  "author_agent": "/root/pvg_0232_readiness_landing_32",
+  "requested_provider_profile": "Codex inherited parent; no override",
+  "actual_exact_model_effort": "UNKNOWN_UNMEASURED",
+  "repo": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-ct-handoff\\ERP-vNext-git",
+  "intended_future_target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+  "ref_pins": {
+    "H_local": "b4af1472aaf75bdecde12ea08c39233018347159",
+    "P_published_PR611_as_Root_observed": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+    "main_local_not_freshly_fetched": "202dde1d25d780e048ba95cc58358e9917341587",
+    "E26_historical_check_source": "6ff4349ca8d53f790b705c466da31b6621047316",
+    "all_are_source_pins_not_worker_ExpectedHEAD": true
+  },
+  "measurement_before_remaining_artifact_writes": {
+    "observed_at_utc": "2026-12-28T12:19:08.520613+00:00",
+    "HEAD": "b4af1472aaf75bdecde12ea08c39233018347159",
+    "branch": "chore/ct/pvg-ct-01",
+    "status_porcelain_v1": []
+  },
+  "measurement_after_REPORT_write": {
+    "observed_at_utc": "2026-12-28T12:19:17.103020+00:00",
+    "HEAD": "b4af1472aaf75bdecde12ea08c39233018347159",
+    "branch": "chore/ct/pvg-ct-01",
+    "status_porcelain_v1": []
+  },
+  "author_initial_HEAD_status": "Direct initial rev-parse/status returned H and empty porcelain before author writes; baseline receipt supplied separately.",
+  "repository_pin_entries": [
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "AGENTS.md",
+      "Git_blob": "afc8983d0b5df5b790852cda90a1bf381627e58f",
+      "Git_raw_sha256": "7c009e615a47604e48b40542e5507afb804cda4a5f9c786c91be4326487d6c7d",
+      "Git_bytes": 21989,
+      "lines": 310,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": ".antigravity/rules/docs-organization.md",
+      "Git_blob": "102f158077a0e27eb2dbf7255b37918fa476f905",
+      "Git_raw_sha256": "d2470e111923e121758fd635c67b12875be3d816bffaa659aa0a37b046625519",
+      "Git_bytes": 8891,
+      "lines": 159,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": ".antigravity/rules/git-safety.md",
+      "Git_blob": "52868ae1af8269657cebabdd8dc72cb2486d191d",
+      "Git_raw_sha256": "6618a2ce1169e641f6312a6ac3afde4af9fdea90ff12763cc558e9b2bb04f6c9",
+      "Git_bytes": 5001,
+      "lines": 87,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": ".antigravity/rules/code-style.md",
+      "Git_blob": "dd89464c42e4a093d2d6f0da303cf765985df87c",
+      "Git_raw_sha256": "1d22691f317acddaafe8b24dbefa131cf9987bdccfe0aa352a6bc1ed14f24f63",
+      "Git_bytes": 7831,
+      "lines": 238,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": ".antigravity/rules/cross-module-change-consent.md",
+      "Git_blob": "2bc797a84fc06078cdf24fc6dc7964d4ed3e9e01",
+      "Git_raw_sha256": "ac5c6012cc9af7b1de8631e9ee1208776e7acb2f1cc6754cdca1811368dece2a",
+      "Git_bytes": 4057,
+      "lines": 68,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": ".antigravity/rules/multi-tenancy.md",
+      "Git_blob": "0375cd4722022e3c2226f8b3743b7a09fbf5aded",
+      "Git_raw_sha256": "4ba429f6729e4d6a073cc992044c4672675334e9021bb6708243fa6c1fe530f5",
+      "Git_bytes": 4760,
+      "lines": 65,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": ".antigravity/rules/security-jwt.md",
+      "Git_blob": "8693b95babf4a9741f472878037e58fa7b9aa752",
+      "Git_raw_sha256": "1b99d7630fe883ff7babf1c6bdb9372215400d8c10580a12532698355a1996c5",
+      "Git_bytes": 2882,
+      "lines": 55,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": ".antigravity/skills/control-tower/SKILL.md",
+      "Git_blob": "8735806c460a891f3a0ac1078447d9e203116e0e",
+      "Git_raw_sha256": "9f308e81002ca3b986f32d689bdbbf298be11655a778c8b84fb910a92443d46b",
+      "Git_bytes": 8191,
+      "lines": 101,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/guides/operations/control-tower-operating-card.md",
+      "Git_blob": "5616fd71405563a3b964d52c6a6bb0de4c981941",
+      "Git_raw_sha256": "d57026d1a0ce205eb26cb9356222e63a490e73426e14d4364f29ba667f215194",
+      "Git_bytes": 101350,
+      "lines": 932,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/guides/operations/control-tower-sop.md",
+      "Git_blob": "2cebb8e4eb32e4da2fd690e2fe8124e1ea48ebbe",
+      "Git_raw_sha256": "ded8fb4d85e921b20e651454ca547712c7cb4f391507a8a1935a9801598a51fe",
+      "Git_bytes": 122665,
+      "lines": 2832,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "execution/domains/pharmacovigilance/domain-config.md",
+      "Git_blob": "d79d1431cda448137997c61a88072e83953d266e",
+      "Git_raw_sha256": "b36529bae0057f9a7324004fb5e9c9ce91d154c3054222733337134ad904ce0a",
+      "Git_bytes": 51000,
+      "lines": 409,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md",
+      "Git_blob": "b6802eef35038df56970718f7c94444a235fb402",
+      "Git_raw_sha256": "63a574a4cdd8e37dfabff26ad5faccc48efecc144d511e6289d40af60c3d10f3",
+      "Git_bytes": 52813,
+      "lines": 741,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md",
+      "Git_blob": "56b18369accf471aee6841c6c457edc0ffb69b53",
+      "Git_raw_sha256": "b5a0eec6b9865b6c5175bed1a010196787ac7165ed4a402a6c2058a8a645c12c",
+      "Git_bytes": 55834,
+      "lines": 760,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "execution/domains/pharmacovigilance/work-packs/CT-QUEUE.tsv",
+      "Git_blob": "73bafa5144a3524ed7c702d946ec7723b0fef450",
+      "Git_raw_sha256": "3561acb6044514c905791364bf59690f4853bcc15e451439a6f6e73803f5852b",
+      "Git_bytes": 23619,
+      "lines": 60,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "execution/approvals/approvals.tsv",
+      "Git_blob": "7bac0f544232deb14af689a71a22b920009a142f",
+      "Git_raw_sha256": "fca4cb9737efef5ce0b8159e536fadc221967deb396e0a07d76956ed6e3d3d91",
+      "Git_bytes": 129581,
+      "lines": 190,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "execution/approvals/reviews.tsv",
+      "Git_blob": "2eee3559c492ce5e3312f2a87c79b49fe50324b4",
+      "Git_raw_sha256": "6ea79fef4f2b34f275ecfda43252e28c57f51863319ce4fe3b7f3846552085a0",
+      "Git_bytes": 261119,
+      "lines": 576,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+      "Git_blob": "8f9c2d52aad5a3f23a127698efc08d12589aee1a",
+      "Git_raw_sha256": "78a1a900f641face8280fa3d7d47bd53982c3a1fd7897a38a76c207a37fec579",
+      "Git_bytes": 5413,
+      "lines": 23,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-PREPARATION-DOR.md",
+      "Git_blob": "2cbfb13b7adfc1bcb6603773ab196320793476b2",
+      "Git_raw_sha256": "5cdd8946fcffbb9a2426dbb7d656f84eeb8f8aacde443f6719f7de5353d6d81e",
+      "Git_bytes": 8236,
+      "lines": 46,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DL2-PREPARATION.md",
+      "Git_blob": "20651091c2be867274f9f83c762061baed62e571",
+      "Git_raw_sha256": "4cceb7965a53261e1e2ee81d8de9e21ae311c361cefa73ebc51c4d6512566e6d",
+      "Git_bytes": 5511,
+      "lines": 34,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-CASE-CATALOG.md",
+      "Git_blob": "c5b47e1447da3889fc1c80fb39e920bf86522483",
+      "Git_raw_sha256": "cda483dad0b10276c8393fc42d8d7fdfa805082396f1364abfabb012614d5cf9",
+      "Git_bytes": 36026,
+      "lines": 127,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/BESTE-HIGH-APPROVAL-REQUEST.md",
+      "Git_blob": "1d8a93d39b42aad670af6097ba7b4a72f3a7a95c",
+      "Git_raw_sha256": "7474c4c5070b9ed359a55d1479ba9cc3e00b297dec236f0ff4effe2333e5796c",
+      "Git_bytes": 1911,
+      "lines": 20,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "Git_blob": "b9ba51f7399c57d1d596ed798bcdefe95988f848",
+      "Git_raw_sha256": "0462fa0abceea7a80ef42d4165112f1e969d7e1c1b5586ec4f8214ac6ddf433d",
+      "Git_bytes": 17179,
+      "lines": 106,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "Git_blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+      "Git_raw_sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "Git_bytes": 3867,
+      "lines": 38,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+      "Git_blob": "25be999f06ebf7b2e88838319cf940effdb22bde",
+      "Git_raw_sha256": "a97b5d156e9dbaed5c9aac66b841ae847aa811c02ca485f901e140f2427e2560",
+      "Git_bytes": 2491,
+      "lines": 25,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/records/audits/2026-12/pvg-preparation-publication-2026-12-28/INTEGRATION.json",
+      "Git_blob": "c5a7d5f0e762d9896f52c7f24ed16fa6dc1b0123",
+      "Git_raw_sha256": "5254848fbd9268e5d0ed5b54c3483ac363afd6458cd24cea4caceaa7bfcae8c6",
+      "Git_bytes": 57169,
+      "lines": 949,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/records/audits/2026-12/pvg-preparation-publication-2026-12-28/PUBLICATION-REVIEW-RECEIPT.json",
+      "Git_blob": "17e910043f78d3db12c4cfdbe95eafb4fd745718",
+      "Git_raw_sha256": "d4fd2b19620e0fa3b36e0bda0a4d6ecf165cfcc41f9145540de2914416c2845d",
+      "Git_bytes": 1295,
+      "lines": 25,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/records/reviews/PVG/2026-12-28-preparation-publication/REPORT.md",
+      "Git_blob": "bfa9186146ccb7ea19f3c30a92e4301c63226da4",
+      "Git_raw_sha256": "8cf88d1780ac6dfb9b0baf9ea3e1c9bf763ba159deaa2801afffa0e5b3b414d8",
+      "Git_bytes": 6019,
+      "lines": 39,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/records/reviews/PVG/2026-12-28-preparation-publication/FINDINGS.json",
+      "Git_blob": "b8ab73be285841a1d92cba9ce002a37f851e5283",
+      "Git_raw_sha256": "5aaf46d64fef721b42e3862af9978f340b2283a450239826ebd2cca462cc51e6",
+      "Git_bytes": 37855,
+      "lines": 488,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/records/reviews/MOD-0232/2026-12-21-63a574a4-formal-02.md",
+      "Git_blob": "67301becd94f882dfce6c35177b6909d32b77825",
+      "Git_raw_sha256": "87348464dbe2ea64b1da958a6729a718aa774a4447351c1ecb93d7193ec39165",
+      "Git_bytes": 2646,
+      "lines": 16,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/records/reviews/MOD-0232/2026-12-21-63a574a4-high-03.md",
+      "Git_blob": "776046778711dbc1ce1f3facd566d8c4e3fab4bb",
+      "Git_raw_sha256": "aefcbfb019dd98a5c2c26bd7910650ded258e35e41a55f211406df542b10d78c",
+      "Git_bytes": 1738,
+      "lines": 12,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/records/audits/2026-12/pvg-trace-retention-preparation-30/ROOT-PR568-OBSERVATION.json",
+      "Git_blob": "867a0d0543d6eed5de0e576634027184d77337e0",
+      "Git_raw_sha256": "f8d4f878cecc84b2610174bdee558027d7cb444186ee749ed09444f2caf089a7",
+      "Git_bytes": 695,
+      "lines": 22,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/CI-ATTEMPT2-CLOSEOUT.json",
+      "Git_blob": "758084f4c7ae3c56b596b5b5d453e70a27fe5474",
+      "Git_raw_sha256": "5a79097f4fa1928a9f047d609b6486f7e3f2f8625937e8856e0963a2352dc900",
+      "Git_bytes": 15671,
+      "lines": 430,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/discovery/DISPOSITION.md",
+      "Git_blob": "d994b95e6d9269cbc4759e39547d5fa3bcc38f52",
+      "Git_raw_sha256": "23309dda45a0d9ccc8070d559866727d654eebae8105198fdfa2b41161372efc",
+      "Git_bytes": 3358,
+      "lines": 17,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/MANIFEST.json",
+      "Git_blob": "fbf2aca0562ad31b86264f4f15c8065a0fe77f45",
+      "Git_raw_sha256": "4c6412650a9f73991821a856d928d3f51d5f3ca6bc9cd7ab17b1214b0e4908af",
+      "Git_bytes": 4427,
+      "lines": 145,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/CONTROLLER-STOP.json",
+      "Git_blob": "9b43ea83f16365ed8c737850fdfa50d490d77984",
+      "Git_raw_sha256": "60b063f8f8bcff6aa12b2f650a05eb14bc60e89e2c4e4a65863885d658fa0897",
+      "Git_bytes": 888,
+      "lines": 22,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/MeddraCodingApplicationContracts.cs",
+      "Git_blob": "3171ed8e14c301990c73288aae4f1b9e41e709a9",
+      "Git_raw_sha256": "4c3c8b804ab6ccf81b3918bf5ba30204e432cda47d220fbf38dc5a78a0fd1ed0",
+      "Git_bytes": 12998,
+      "lines": 343,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Application/MeddraCoding/InMemoryMeddraCodingApplicationService.cs",
+      "Git_blob": "c3c6555cbe1ba4d1ec484c62afa9cd6b0865c090",
+      "Git_raw_sha256": "29da396dbcb77b1bfbc7387ea104dc8568982a00aa289abd72fe7b193156b88f",
+      "Git_bytes": 5780,
+      "lines": 156,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "services/Diten.PvgService/src/Diten.PvgService.Domain/MeddraCoding/MeddraCodingDomainContracts.cs",
+      "Git_blob": "0e60f534242d66b15201eb8f02d9458e2b86da1b",
+      "Git_raw_sha256": "fb57b1b76e1e200b0994c06fc704d99e5b2d728c3d5bfd835ce13196013d2186",
+      "Git_bytes": 1674,
+      "lines": 53,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/MeddraCodingInMemoryServiceTests.cs",
+      "Git_blob": "4642bf378494bd84e50d6aa8d41e2573c3796f23",
+      "Git_raw_sha256": "f3324609c3536724ca4d7fbfcbd0db081d20e2062ddf175565e29b506c74d8b6",
+      "Git_bytes": 19661,
+      "lines": 430,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/MeddraCodingContractTests.cs",
+      "Git_blob": "b4af687942f81bb43361d7477beee515f443f9e9",
+      "Git_raw_sha256": "deba5dd4118c6b2ba3d5f452f83c1aed5f1023e90766ca436e0238c2d45d7b4d",
+      "Git_bytes": 15046,
+      "lines": 397,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "services/Diten.PvgService/tests/Diten.PvgService.MeddraCoding.Tests/Diten.PvgService.MeddraCoding.Tests.csproj",
+      "Git_blob": "f83e216c2a1e222716e1786edc67dad5e9589455",
+      "Git_raw_sha256": "00689d64e1cf3fd684c2f8a376d5b8d7425bb088d326f44f0f843ea3229cdf34",
+      "Git_bytes": 782,
+      "lines": 19,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/DL5-SUPPLIER-DELTA-DRAFT.md",
+      "Git_blob": "95399ad853d82e50c121a9789f5eb9eb0c458905",
+      "Git_raw_sha256": "7362bea8db15996fefed911a009a82c13d9955d02f9556212bf841338f101caf",
+      "Git_bytes": 5526,
+      "lines": 15,
+      "pin_is_semantic_full_review": false
+    },
+    {
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "path": "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/OPERATIONAL-EVIDENCE-COLLECTION-DRAFT.md",
+      "Git_blob": "4147d65b0edef8b0dd70c6f50c63e7fefdc68263",
+      "Git_raw_sha256": "24e5f208762971fba15e5c5e7c80b19c5b9315d8683592e5012893c05d0357f2",
+      "Git_bytes": 6676,
+      "lines": 32,
+      "pin_is_semantic_full_review": false
+    }
+  ],
+  "raw_external_receipts": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\BASELINE.json",
+      "raw_sha256": "2bf5478af1543b518db3f5264b34b3b91c46eec2371dfebb44e9a77121c37833",
+      "bytes": 866,
+      "Git_ref": null,
+      "measurement": "raw filesystem bytes; existing receipt, not rerun"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\PR611-OBSERVATION.json",
+      "raw_sha256": "02e807ad68d22e7948e3856a18b42a7e39edfc1ed8c91d0fa91ef76172121c21",
+      "bytes": 28193,
+      "Git_ref": null,
+      "measurement": "raw filesystem bytes; existing receipt, not rerun"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-support-and-audit-preparation-20261224-26\\normal-gates\\AUTH-SMOKE.json",
+      "raw_sha256": "d1b973062bc3b38f305ca8721b53b45fbfda9d956a32a2f1634c1e803aeb3750",
+      "bytes": 808,
+      "Git_ref": null,
+      "measurement": "raw filesystem bytes; existing receipt, not rerun"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-support-and-audit-preparation-20261224-26\\normal-gates\\MOD-0232-CHECK.json",
+      "raw_sha256": "5324d20b7ca17955423ea7485d2e88f2edca879438ac980d42c79265121e147f",
+      "bytes": 938,
+      "Git_ref": null,
+      "measurement": "raw filesystem bytes; existing receipt, not rerun"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-support-and-audit-preparation-20261224-26\\normal-gates\\MOD-0232-CHECK.stdout.txt",
+      "raw_sha256": "a122686245cd6b04ec6e4738d797b16844595aed6c0a6c53bf6c9f68e985339e",
+      "bytes": 276,
+      "Git_ref": null,
+      "measurement": "raw filesystem bytes; existing receipt, not rerun"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-support-and-audit-preparation-20261224-26\\normal-gates\\MOD-0232-CHECK.stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "Git_ref": null,
+      "measurement": "raw filesystem bytes; existing receipt, not rerun"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-support-and-audit-preparation-20261224-26\\review-cli-01\\REPORT.md",
+      "raw_sha256": "c69e1e671b2e58772abccacdde3bb08a311f3f70b0c53b49f6e50c5124de96bf",
+      "bytes": 4999,
+      "Git_ref": null,
+      "measurement": "raw filesystem bytes; existing receipt, not rerun"
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\worktrees\\pvg-vt-source-prep-03\\ERP-vNext-git\\.agents\\skills\\control-tower\\SKILL.md",
+      "raw_sha256": "3d70a339525e6c99e856a3c3fac59fd7c08369fe7dcdd11a88e93dfbd697b9ee",
+      "bytes": 8502,
+      "Git_ref": null,
+      "measurement": "Generated instruction adapter read only from frozen W; W Git state not inspected or modified by author"
+    }
+  ],
+  "landed_copy_proof_separate_from_status_prose": [
+    {
+      "target": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "integration_receipt_ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "integration_receipt_path": "docs/records/audits/2026-12/pvg-preparation-publication-2026-12-28/INTEGRATION.json",
+      "receipt_row": {
+        "target": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+        "source_artifact": "pvg-post568-preparation-20261224-25/mod0232-author/MOD-0232-DL2-PROMPT-DRAFT.md",
+        "artifact_raw_sha256": "0462fa0abceea7a80ef42d4165112f1e969d7e1c1b5586ec4f8214ac6ddf433d",
+        "Git_index_blob": "b9ba51f7399c57d1d596ed798bcdefe95988f848",
+        "Git_index_raw_sha256": "0462fa0abceea7a80ef42d4165112f1e969d7e1c1b5586ec4f8214ac6ddf433d",
+        "Git_index_bytes": 17179,
+        "only_line_ending_normalization": false,
+        "LF_equal_to_reviewed_artifact": true
+      },
+      "external_raw_path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-post568-preparation-20261224-25\\mod0232-author\\MOD-0232-DL2-PROMPT-DRAFT.md",
+      "external_raw_sha256_measured": "0462fa0abceea7a80ef42d4165112f1e969d7e1c1b5586ec4f8214ac6ddf433d",
+      "external_raw_bytes": 17179,
+      "current_H": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "H_Git_blob": "b9ba51f7399c57d1d596ed798bcdefe95988f848",
+      "H_Git_sha256": "0462fa0abceea7a80ef42d4165112f1e969d7e1c1b5586ec4f8214ac6ddf433d",
+      "published_P": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "P_Git_blob": "b9ba51f7399c57d1d596ed798bcdefe95988f848",
+      "P_Git_sha256": "0462fa0abceea7a80ef42d4165112f1e969d7e1c1b5586ec4f8214ac6ddf433d",
+      "H_equals_P_bytes": true,
+      "raw_equals_Git_bytes": true,
+      "canonical_LF_equals": true,
+      "receipt_hash_blob_size_matches": true
+    },
+    {
+      "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-PREPARATION-DOR.md",
+      "integration_receipt_ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "integration_receipt_path": "docs/records/audits/2026-12/pvg-preparation-publication-2026-12-28/INTEGRATION.json",
+      "receipt_row": {
+        "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-PREPARATION-DOR.md",
+        "source_artifact": "pvg-support-and-audit-preparation-20261224-26/support-author/MOD-0232-PREPARATION-DOR.md",
+        "artifact_raw_sha256": "5cdd8946fcffbb9a2426dbb7d656f84eeb8f8aacde443f6719f7de5353d6d81e",
+        "Git_index_blob": "2cbfb13b7adfc1bcb6603773ab196320793476b2",
+        "Git_index_raw_sha256": "5cdd8946fcffbb9a2426dbb7d656f84eeb8f8aacde443f6719f7de5353d6d81e",
+        "Git_index_bytes": 8236,
+        "only_line_ending_normalization": false,
+        "LF_equal_to_reviewed_artifact": true
+      },
+      "external_raw_path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-support-and-audit-preparation-20261224-26\\support-author\\MOD-0232-PREPARATION-DOR.md",
+      "external_raw_sha256_measured": "5cdd8946fcffbb9a2426dbb7d656f84eeb8f8aacde443f6719f7de5353d6d81e",
+      "external_raw_bytes": 8236,
+      "current_H": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "H_Git_blob": "2cbfb13b7adfc1bcb6603773ab196320793476b2",
+      "H_Git_sha256": "5cdd8946fcffbb9a2426dbb7d656f84eeb8f8aacde443f6719f7de5353d6d81e",
+      "published_P": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "P_Git_blob": "2cbfb13b7adfc1bcb6603773ab196320793476b2",
+      "P_Git_sha256": "5cdd8946fcffbb9a2426dbb7d656f84eeb8f8aacde443f6719f7de5353d6d81e",
+      "H_equals_P_bytes": true,
+      "raw_equals_Git_bytes": true,
+      "canonical_LF_equals": true,
+      "receipt_hash_blob_size_matches": true
+    },
+    {
+      "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+      "integration_receipt_ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "integration_receipt_path": "docs/records/audits/2026-12/pvg-preparation-publication-2026-12-28/INTEGRATION.json",
+      "receipt_row": {
+        "target": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-DISPATCH-READINESS.md",
+        "source_artifact": "pvg-dispatch-note-alignment-20261224-27/author-0232/MOD-0232-DISPATCH-READINESS.md",
+        "artifact_raw_sha256": "78a1a900f641face8280fa3d7d47bd53982c3a1fd7897a38a76c207a37fec579",
+        "Git_index_blob": "8f9c2d52aad5a3f23a127698efc08d12589aee1a",
+        "Git_index_raw_sha256": "78a1a900f641face8280fa3d7d47bd53982c3a1fd7897a38a76c207a37fec579",
+        "Git_index_bytes": 5413,
+        "only_line_ending_normalization": false,
+        "LF_equal_to_reviewed_artifact": true
+      },
+      "external_raw_path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-dispatch-note-alignment-20261224-27\\author-0232\\MOD-0232-DISPATCH-READINESS.md",
+      "external_raw_sha256_measured": "78a1a900f641face8280fa3d7d47bd53982c3a1fd7897a38a76c207a37fec579",
+      "external_raw_bytes": 5413,
+      "current_H": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "H_Git_blob": "8f9c2d52aad5a3f23a127698efc08d12589aee1a",
+      "H_Git_sha256": "78a1a900f641face8280fa3d7d47bd53982c3a1fd7897a38a76c207a37fec579",
+      "published_P": "23268afc7f906ff2801c4d20d748a9a8c8baf2e8",
+      "P_Git_blob": "8f9c2d52aad5a3f23a127698efc08d12589aee1a",
+      "P_Git_sha256": "78a1a900f641face8280fa3d7d47bd53982c3a1fd7897a38a76c207a37fec579",
+      "H_equals_P_bytes": true,
+      "raw_equals_Git_bytes": true,
+      "canonical_LF_equals": true,
+      "receipt_hash_blob_size_matches": true
+    }
+  ],
+  "publication_review_receipt_Git_proof": [
+    {
+      "path": "docs/records/reviews/PVG/2026-12-28-preparation-publication/REPORT.md",
+      "receipt_row": {
+        "path": "docs/records/reviews/PVG/2026-12-28-preparation-publication/REPORT.md",
+        "artifact_raw_sha256": "8cf88d1780ac6dfb9b0baf9ea3e1c9bf763ba159deaa2801afffa0e5b3b414d8",
+        "Git_raw_sha256": "8cf88d1780ac6dfb9b0baf9ea3e1c9bf763ba159deaa2801afffa0e5b3b414d8",
+        "Git_blob": "bfa9186146ccb7ea19f3c30a92e4301c63226da4",
+        "LF_equal": true
+      },
+      "H_blob": "bfa9186146ccb7ea19f3c30a92e4301c63226da4",
+      "H_Git_raw_sha256": "8cf88d1780ac6dfb9b0baf9ea3e1c9bf763ba159deaa2801afffa0e5b3b414d8",
+      "P_blob": "bfa9186146ccb7ea19f3c30a92e4301c63226da4",
+      "P_Git_raw_sha256": "8cf88d1780ac6dfb9b0baf9ea3e1c9bf763ba159deaa2801afffa0e5b3b414d8",
+      "H_equals_P": true,
+      "receipt_hash_and_blob_match": true,
+      "external_review_raw_bytes_remeasured": false
+    },
+    {
+      "path": "docs/records/reviews/PVG/2026-12-28-preparation-publication/FINDINGS.json",
+      "receipt_row": {
+        "path": "docs/records/reviews/PVG/2026-12-28-preparation-publication/FINDINGS.json",
+        "artifact_raw_sha256": "5aaf46d64fef721b42e3862af9978f340b2283a450239826ebd2cca462cc51e6",
+        "Git_raw_sha256": "5aaf46d64fef721b42e3862af9978f340b2283a450239826ebd2cca462cc51e6",
+        "Git_blob": "b8ab73be285841a1d92cba9ce002a37f851e5283",
+        "LF_equal": true
+      },
+      "H_blob": "b8ab73be285841a1d92cba9ce002a37f851e5283",
+      "H_Git_raw_sha256": "5aaf46d64fef721b42e3862af9978f340b2283a450239826ebd2cca462cc51e6",
+      "P_blob": "b8ab73be285841a1d92cba9ce002a37f851e5283",
+      "P_Git_raw_sha256": "5aaf46d64fef721b42e3862af9978f340b2283a450239826ebd2cca462cc51e6",
+      "H_equals_P": true,
+      "receipt_hash_and_blob_match": true,
+      "external_review_raw_bytes_remeasured": false
+    }
+  ],
+  "historical_normal_check_output_proof": {
+    "head": "6ff4349ca8d53f790b705c466da31b6621047316",
+    "started_at_utc": "2026-12-24T11:44:16.885957+00:00",
+    "completed_at_utc": "2026-12-24T11:46:08.261722+00:00",
+    "actual_exit": 1,
+    "stdout_bytes": 276,
+    "stderr_bytes": 0,
+    "stdout_sha256": "a122686245cd6b04ec6e4738d797b16844595aed6c0a6c53bf6c9f68e985339e",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_matches_receipt": true,
+    "stderr_matches_receipt": true
+  },
+  "exact_approval_rows_at_H": {
+    "execution/domains/pharmacovigilance/module-packs/MOD-0231-case-processing.md": 0,
+    "execution/domains/pharmacovigilance/module-packs/MOD-0232-meddra-coding.md": 0
+  },
+  "H_minus_P_paths_local_only": [
+    "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/CI-ATTEMPT2-CLOSEOUT.json",
+    "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/ROOT-DISPOSITION.json",
+    "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/author-audit/REPORT.md",
+    "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/author-audit/SOURCE-PINS.json",
+    "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/author-operational/REPORT.md",
+    "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/author-operational/SOURCE-PINS.json",
+    "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/review-01/FINDINGS.json",
+    "docs/records/audits/2026-12/pvg-ci-and-operational-evidence-preparation-31/review-01/REPORT.md",
+    "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/DL5-SUPPLIER-DELTA-DRAFT.md",
+    "docs/roadmap/plans/pvg-mod0230-operational-contract-preparation-2026-12-24/OPERATIONAL-EVIDENCE-COLLECTION-DRAFT.md",
+    "execution/domains/pharmacovigilance/work-packs/CT-TRACKING.md"
+  ],
+  "future_target_relative_link_checks": [
+    {
+      "target": "../pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "resolved_path": "docs/roadmap/plans/pvg-governance-next-work-2026-12-21/MOD-0232-DL2-PROMPT-DRAFT.md",
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "Git_blob": "b9ba51f7399c57d1d596ed798bcdefe95988f848",
+      "Git_raw_sha256": "0462fa0abceea7a80ef42d4165112f1e969d7e1c1b5586ec4f8214ac6ddf433d",
+      "exists_at_H": true
+    },
+    {
+      "target": "MOD-0232-PREPARATION-DOR.md",
+      "resolved_path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-PREPARATION-DOR.md",
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "Git_blob": "2cbfb13b7adfc1bcb6603773ab196320793476b2",
+      "Git_raw_sha256": "5cdd8946fcffbb9a2426dbb7d656f84eeb8f8aacde443f6719f7de5353d6d81e",
+      "exists_at_H": true
+    },
+    {
+      "target": "../../../records/audits/2026-12/pvg-preparation-publication-2026-12-28/INTEGRATION.json",
+      "resolved_path": "docs/records/audits/2026-12/pvg-preparation-publication-2026-12-28/INTEGRATION.json",
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "Git_blob": "c5a7d5f0e762d9896f52c7f24ed16fa6dc1b0123",
+      "Git_raw_sha256": "5254848fbd9268e5d0ed5b54c3483ac363afd6458cd24cea4caceaa7bfcae8c6",
+      "exists_at_H": true
+    },
+    {
+      "target": "../../../records/audits/2026-12/pvg-preparation-publication-2026-12-28/PUBLICATION-REVIEW-RECEIPT.json",
+      "resolved_path": "docs/records/audits/2026-12/pvg-preparation-publication-2026-12-28/PUBLICATION-REVIEW-RECEIPT.json",
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "Git_blob": "17e910043f78d3db12c4cfdbe95eafb4fd745718",
+      "Git_raw_sha256": "d4fd2b19620e0fa3b36e0bda0a4d6ecf165cfcc41f9145540de2914416c2845d",
+      "exists_at_H": true
+    },
+    {
+      "target": "MOD-0232-CASE-CATALOG.md",
+      "resolved_path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/MOD-0232-CASE-CATALOG.md",
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "Git_blob": "c5b47e1447da3889fc1c80fb39e920bf86522483",
+      "Git_raw_sha256": "cda483dad0b10276c8393fc42d8d7fdfa805082396f1364abfabb012614d5cf9",
+      "exists_at_H": true
+    },
+    {
+      "target": "../../../records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/MANIFEST.json",
+      "resolved_path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/MANIFEST.json",
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "Git_blob": "fbf2aca0562ad31b86264f4f15c8065a0fe77f45",
+      "Git_raw_sha256": "4c6412650a9f73991821a856d928d3f51d5f3ca6bc9cd7ab17b1214b0e4908af",
+      "exists_at_H": true
+    },
+    {
+      "target": "../../../records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/CONTROLLER-STOP.json",
+      "resolved_path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/readiness/gates/recovery-01/CONTROLLER-STOP.json",
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "Git_blob": "9b43ea83f16365ed8c737850fdfa50d490d77984",
+      "Git_raw_sha256": "60b063f8f8bcff6aa12b2f650a05eb14bc60e89e2c4e4a65863885d658fa0897",
+      "exists_at_H": true
+    },
+    {
+      "target": "../../../records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+      "resolved_path": "docs/records/decisions/2026-12/pvg-mod0231-narrow-scope-and-high-approver-2026-12-23.md",
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "Git_blob": "25be999f06ebf7b2e88838319cf940effdb22bde",
+      "Git_raw_sha256": "a97b5d156e9dbaed5c9aac66b841ae847aa811c02ca485f901e140f2427e2560",
+      "exists_at_H": true
+    },
+    {
+      "target": "BESTE-HIGH-APPROVAL-REQUEST.md",
+      "resolved_path": "docs/roadmap/plans/pvg-next-preparation-2026-12-22/BESTE-HIGH-APPROVAL-REQUEST.md",
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "Git_blob": "1d8a93d39b42aad670af6097ba7b4a72f3a7a95c",
+      "Git_raw_sha256": "7474c4c5070b9ed359a55d1479ba9cc3e00b297dec236f0ff4effe2333e5796c",
+      "exists_at_H": true
+    },
+    {
+      "target": "../../../records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "resolved_path": "docs/records/decisions/2026-12/pvg-owner-decisions-approval-2026-12-21.md",
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "Git_blob": "4037b672d7f54dffab94b6700f7e0cc39795da9f",
+      "Git_raw_sha256": "ef8ac83a14fe26f682614cfa461e38c0c5a7ac3a41f3b3cf49565d3a924a0518",
+      "exists_at_H": true
+    },
+    {
+      "target": "../../../records/audits/2026-12/pvg-trace-retention-preparation-30/ROOT-PR568-OBSERVATION.json",
+      "resolved_path": "docs/records/audits/2026-12/pvg-trace-retention-preparation-30/ROOT-PR568-OBSERVATION.json",
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "Git_blob": "867a0d0543d6eed5de0e576634027184d77337e0",
+      "Git_raw_sha256": "f8d4f878cecc84b2610174bdee558027d7cb444186ee749ed09444f2caf089a7",
+      "exists_at_H": true
+    },
+    {
+      "target": "../../../records/audits/2026-12/pvg-ct-publish-and-readiness-19/discovery/DISPOSITION.md",
+      "resolved_path": "docs/records/audits/2026-12/pvg-ct-publish-and-readiness-19/discovery/DISPOSITION.md",
+      "ref": "b4af1472aaf75bdecde12ea08c39233018347159",
+      "Git_blob": "d994b95e6d9269cbc4759e39547d5fa3bcc38f52",
+      "Git_raw_sha256": "23309dda45a0d9ccc8070d559866727d654eebae8105198fdfa2b41161372efc",
+      "exists_at_H": true
+    }
+  ],
+  "limits": [
+    "No network, fetch or live PR/approval verification by author.",
+    "Canonical Git bytes hashed directly from git show; external bytes hashed independently; LF equality is an additional comparison.",
+    "Pinning full files does not assert full semantic review; static source review is not compile/runtime/test evidence.",
+    "T1 relevant source ranges; catalog shared key and first19 only; broader81, Blueprint696 and full compile closure not reaudited.",
+    "Prior publication review raw artifact hashes retained from receipt, not independently remeasured this turn.",
+    "Only E/author-0232 written. No repository or frozen W writes, no code/test/build/runtime/install/normal gates/Git mutation.",
+    "SOURCE-PINS self hash excluded; Root receives frozen raw hashes for all3 artifacts."
+  ],
+  "new_note": {
+    "raw_sha256": "fd15d1e7050feb40f3a0214b6659098c8ed10c8faa66dc2a5727f3a1da2c2cea",
+    "bytes": 5915,
+    "whitespace_word_count": 474
+  },
+  "report": {
+    "raw_sha256": "e052c1dea9c92dbf1a546a9ebaf36ba50a35609f036ae5e48f3257fefbb46d22",
+    "bytes": 5401
+  },
+  "measurement_at_artifact_freeze": {
+    "observed_at_utc": "2026-12-28T12:20:13.992622+00:00",
+    "HEAD": "b4af1472aaf75bdecde12ea08c39233018347159",
+    "branch": "chore/ct/pvg-ct-01",
+    "status_porcelain_v1": []
+  },
+  "revision": "02; supersedes initial external artifact content for future review only; original frozen bytes preserved",
+  "original_frozen_delivery_preserved": [
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0232\\MOD-0232-DISPATCH-READINESS.md",
+      "raw_sha256": "4357dcab1647cf8cd4e5bee3c94b0a66cc5cd65a7a77ad59245b0c88e55aa4e9",
+      "bytes": 6014
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0232\\REPORT.md",
+      "raw_sha256": "a2bb450f19cfb13e111abc11ab30b9156ed296bed5aa967e89a378d9e0a8fbf3",
+      "bytes": 4989
+    },
+    {
+      "path": "C:\\Users\\epenc\\.codex\\visualizations\\2026\\11\\20\\01a1f7d8-bf54-7703-ae91-a8ba29312b0d\\pvg-landing-readiness-preparation-20261228-32\\author-0232\\SOURCE-PINS.json",
+      "raw_sha256": "9ab71fd3fe89e285b0a9c0538823c110bb670932b07b86b3479b3f9b93a15518",
+      "bytes": 37435
+    }
+  ],
+  "pre_review_instruction": "Root requested publication-neutral wording for this note itself; actual external delivery/review-pending state stays in REPORT. No new review verdict or integration is claimed."
+}
