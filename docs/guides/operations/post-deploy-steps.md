@@ -429,7 +429,7 @@ Eski anahtar erken çıkarılırsa servis açılmaz. Anahtarı geri koymak yeter
 | Şirket (form; listede sütun ve süzgeç; profil ve istek özeti) | `mdm.legal-entities.read` |
 | Birim | `platform.organization-units.read` |
 | Pozisyon | `platform.positions.read`; formda ayrıca `platform.position-assignments.read` |
-| Yönetici | Pozisyon alanının izinleri |
+| Yönetici | `platform.positions.read` |
 | Doğum tarihi, kişisel e-posta, cep telefonu ("Gizli: görme yetkiniz yok"); profilde İletişim kartı | `mod0251.employee.view_sensitive` |
 | Profilde ve istek özetinde Geçmiş (izin yoksa hiç çizilmez) | `mod0251.employee.view_status_history` |
 

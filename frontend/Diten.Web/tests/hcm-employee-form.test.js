@@ -1371,6 +1371,111 @@ describe("hiring form", () => {
     expect(readings()).toBe(before + 1);
   });
 
+  // The first save is stored, but its answer is lost or cannot be read. The second one is the same save again.
+  it.each([
+    ["the session ended before it was repeated", () => failed(503, ""), () => failed(401, "")],
+    ["the answer could not be read", () => ({ status: 200, text: "kesik" }), null]
+  ])("loses no change after an unanswered save: %s", async (_, first, second) => {
+    const replies = [first, second].filter(Boolean);
+    const keys = new Set();
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url, body, stored) => {
+        if (method !== "PATCH") return null;
+        const reply = replies.shift();
+        if (keys.size > 0 && reply) return reply();
+        if (keys.has(body.idempotencyKey)) return ok(stored.draft);
+        if (server.asked[server.asked.length - 1].headers["If-Match"] !== stored.draft.eTag) return failed(409, "HCM_CONFLICT");
+        keys.add(body.idempotencyKey);
+        if (!reply) return null;
+        const { idempotencyKey, ...changed } = body;
+        const version = stored.draft.version + 1;
+        stored.draft = { ...stored.draft, ...changed, version, eTag: `"${version}"` };
+        return reply();
+      }
+    });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Birinci");
+    await click("#hcm-form-save");
+    await type("legalFirstName", "İkinci");
+    if (second) {
+      await click("#hcm-form-save");
+      expect(messageKey()).toBe("AuthenticationRequired");
+    }
+    await click("#hcm-form-save");
+    expect(server.stored.draft).toMatchObject({ legalFirstName: "İkinci", legalLastName: "Birinci" });
+    expect(messageKey()).not.toBe("DraftChangedReload");
+  });
+
+  it("asks before leaving while a save has no answer, also when the field was put back", async () => {
+    let lose = true;
+    const server = service({ draft: { ...FULL }, answers: (method) => (method === "PATCH" && lose ? failed(503, "") : null) });
+    await mount(server, { draftId: ID });
+    const leaving = () => { const event = new Event("beforeunload", { cancelable: true }); window.dispatchEvent(event); return event.defaultPrevented; };
+    await type("legalLastName", "Başka");
+    await click("#hcm-form-save");
+    await type("legalLastName", FULL.legalLastName);
+    expect(leaving()).toBe(true);
+    lose = false;
+    await click("#hcm-form-save");
+    expect(server.stored.draft.legalLastName).toBe(FULL.legalLastName);
+    expect(leaving()).toBe(false);
+  });
+
+  it.each(languages)("takes the day that is picked in the calendar (%s)", async (language) => {
+    await mount(service({ draft: { ...FULL } }), { draftId: ID, language });
+    const calendar = control("dateOfBirth")._flatpickr;
+    calendar.setDate("1990-11-15", false);
+    calendar.open();
+    const day = [...calendar.daysContainer.querySelectorAll(".flatpickr-day:not(.prevMonthDay):not(.nextMonthDay)")].find((cell) => cell.textContent === "9");
+    day.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+    day.click();
+    await settle();
+    expect(control("dateOfBirth").value).toBe("1990-11-09");
+    expect(shownBox("dateOfBirth").value).toBe(window.HcmEmployeeUi.formatDate("1990-11-09"));
+  });
+
+  // What stands in a box while an earlier save is on its way. The reader has not left the box yet: a date is only in the shown
+  // box then, and a name may end in the space before its next word.
+  it.each([
+    ["legalEntityId", "99999999-0000-4000-8000-000000000009"], ["plannedStartDate", "09.02.2027", "2027-02-09"],
+    ["workerType", "temporary"], ["legalFirstName", "Yapay ", "Yapay"], ["legalMiddleName", "Yeni Or", "Yeni Or"],
+    ["legalLastName", "Yeni", "Yeni"], ["dateOfBirth", "15.11.1991", "1991-11-15"], ["workEmail", "yeni@example.test", "yeni@example.test"],
+    ["organizationUnitId", UNIT], ["positionId", POSITION], ["contractType", "permanent"], ["contractEndDate", "30.11.2027", "2027-11-30"],
+    ["workMode", "full-time"], ["probationEndDate", "10.06.2027", "2027-06-10"], ["firstHireDate", "07.03.2019", "2019-03-07"],
+    ["personalEmail", "baska@example.test", "baska@example.test"], ["mobilePhone", "+90 555 111 11 11", "+90 555 111 11 11"]
+  ])("keeps what is being entered in %s while the answer of an earlier save comes in", async (name, entered, stored = entered) => {
+    let answer;
+    const empty = { organizationUnitId: { organizationUnitId: null, positionId: null }, positionId: { positionId: null } }[name];
+    const server = service({ draft: { ...FULL, ...empty } });
+    await mount(server, { draftId: ID });
+    const reply = server.answer;
+    server.answer = async (method, ...rest) => {
+      if (method === "PATCH" && !answer) await new Promise((resolve) => { answer = resolve; });
+      return reply(method, ...rest);
+    };
+    await type("mobilePhone", "+90 555 222 22 22");
+    await type("workMode", "remote");
+    await click("#hcm-form-save");
+    await until(() => answer);
+    const box = shownBox(name);
+    if (box.tagName === "SELECT") await type(name, entered);
+    else {
+      box.focus();
+      box.value = entered;
+      box.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    answer();
+    await until(() => server.stored.draft.workMode === "remote");
+    await settle();
+    expect(box.value).toBe(entered);
+    box.blur();
+    await settle();
+    await click("#hcm-form-save");
+    await until(() => server.stored.draft[name] === stored);
+    expect(control(name).value.trim()).toBe(stored);
+  });
+
   it("repeats a save that got no answer before it sends what was typed since", async () => {
     let lose = true;
     const keys = new Set();

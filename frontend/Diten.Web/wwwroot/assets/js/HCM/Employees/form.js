@@ -210,8 +210,10 @@
         NAMES.forEach((name) => {
             const stored = blank(draft[name]);
             const sentValue = sent && name in sent ? sent[name] : state.saved[name] ?? null;
-            // Writing into a refused field would take its mark away.
-            if (!sent || locked(name) || (!refusedText(name) && value(name) === sentValue)) set(name, stored);
+            // Writing into a refused field would take its mark away. A field that holds the stored value already is left
+            // alone: a date that is being typed is only in the shown box until the box is left.
+            const writable = locked(name) || (!refusedText(name) && value(name) === sentValue);
+            if (!sent || (writable && value(name) !== stored)) set(name, stored);
             state.saved[name] = stored;
         });
         followContractType();
@@ -447,7 +449,10 @@
             'PATCH', `${base}/drafts/api/${state.draftId}`,
             Object.assign({ idempotencyKey: attempt('patch', changed) }, changed), state.draft?.eTag);
         if (!result.ok || !result.data) {
-            state.unanswered = general(result.status) ? changed : null;
+            // An answer that could not be read says nothing of what was stored. Neither does a repeated save that is turned
+            // away for another reason, as when the session has ended: the first one may still be held by the service.
+            const unknown = general(result.status) || (result.status >= 200 && result.status < 300);
+            state.unanswered = unknown || (repeated && !correctable(result.status)) ? changed : null;
             // Refused for good: what stands in the form now is what counts.
             if (repeated && correctable(result.status)) return saveOnce();
             Object.keys(changed).forEach((name) => markField(name, false));
@@ -479,7 +484,8 @@
     const save = async ({ reading = true } = {}) => {
         const outcome = await queued(saveOnce);
         if (reading && state.checkStale) readCheck();
-        if (outcome === 'saved' && state.optionsStale) refreshOptions(outcome);
+        // Waited for: the last step writes its summary from what the choices leave in the form.
+        if (outcome === 'saved' && state.optionsStale) await refreshOptions(outcome);
         return outcome;
     };
 
@@ -1105,7 +1111,7 @@
         leave(base);
     };
 
-    const unsaved = () => Object.keys(changes()).length > 0 || unsavedDecision();
+    const unsaved = () => state.unanswered !== null || Object.keys(changes()).length > 0 || unsavedDecision();
 
     const discard = async () => {
         if (!unsaved()) return true;
