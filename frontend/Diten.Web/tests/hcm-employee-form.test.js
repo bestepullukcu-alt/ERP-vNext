@@ -1435,6 +1435,149 @@ describe("hiring form", () => {
     expect(shownBox("dateOfBirth").value).toBe(window.HcmEmployeeUi.formatDate("1990-11-09"));
   });
 
+  // The company was changed in a save that was refused. Its units are read once, after the save that succeeds.
+  it.each(["job", "review"])("takes the unit of the earlier company away once, on the way to the step %s", async (step) => {
+    let refusing = true;
+    const other = "99999999-0000-4000-8000-000000000009";
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url, body, stored) => {
+        if (method === "PATCH" && refusing) return failed(400, "HCM_VALIDATION", { fields: ["workEmail"] });
+        if (!url.endsWith("/options") || stored.draft.legalEntityId !== other) return null;
+        return ok({
+          units: { state: "ok", items: [{ id: "22222222-0000-4000-8000-000000000009", name: "Başka Birim" }] },
+          positions: { state: "ok", items: [{ id: POSITION, name: "Uzman", assignedToSameEmail: false }] },
+          manager: { state: "ok", name: "Deneme Yönetici" }
+        });
+      }
+    });
+    await mount(server, { draftId: ID });
+    const reply = server.answer;
+    // The choices come late: nothing that is written before them counts.
+    server.answer = async (method, url, ...rest) => {
+      if (url.endsWith("/options")) await new Promise((resolve) => realTimeout(resolve, 150));
+      return reply(method, url, ...rest);
+    };
+    await type("workEmail", "yanlis");
+    await type("legalEntityId", other);
+    await until(() => shownBox("workEmail").classList.contains("is-invalid"));
+    refusing = false;
+    await type("workEmail", "dogru@example.com");
+    const readings = () => server.asked.filter((r) => r.url.endsWith("/options")).length;
+    const before = readings();
+    const turn = stepTo(step);
+    await until(() => readings() > before);
+    await turn;
+    await until(() => atStep() === step && control("organizationUnitId").value === "");
+    await settle();
+    await new Promise((resolve) => realTimeout(resolve, 400));
+    await settle();
+    expect(readings()).toBe(before + 1);
+    expect(control("positionId").value).toBe("");
+    expect([...control("positionId").options].filter((option) => option.value)).toHaveLength(0);
+    expect(document.getElementById("hcm-manager").textContent).not.toContain("Deneme Yönetici");
+    expect(document.querySelector('[data-field="organizationUnitId"] [data-note]').textContent)
+      .toBe(words.SelectionRemoved.replace("{0}", "Üretim"));
+    if (step === "review") expect(reviewValue("organizationUnitId")).not.toContain("Üretim");
+  });
+
+  // The choices of the saved draft arrive after the form has let go of its unit or its position.
+  const OTHER = "99999999-0000-4000-8000-000000000009";
+  const earlier = (stored) => ok({
+    units: { state: "ok", items: stored.draft.legalEntityId === OTHER
+      ? [{ id: "22222222-0000-4000-8000-000000000009", name: "Başka Birim" }] : [{ id: UNIT, name: "Üretim" }] },
+    positions: stored.draft.organizationUnitId
+      ? { state: "ok", items: stored.draft.plannedStartDate === FULL.plannedStartDate
+        ? [{ id: POSITION, name: "Uzman", assignedToSameEmail: false }] : [] }
+      : { state: "needsUnit", items: [] },
+    manager: stored.draft.positionId ? { state: "ok", name: "Deneme Yönetici" } : { state: "none" }
+  });
+  it.each([
+    ["the save button, then the work step", ["save", "job"]], ["the contact step, then the work step", ["contact", "job"]],
+    ["the work step, back, then again", ["job", "person", "job"]], ["the review, then the work step", ["review", "job"]],
+    ["a save that is on its way", ["save", "typed", "job"]]
+  ])("offers nothing of the earlier company after a refused save: %s", async (_, route) => {
+    let refusing = true;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url, body, stored) => {
+        if (method === "PATCH" && refusing) return failed(400, "HCM_VALIDATION", { fields: ["workEmail"] });
+        return url.endsWith("/options") ? earlier(stored) : null;
+      }
+    });
+    await mount(server, { draftId: ID });
+    await type("workEmail", "yanlis");
+    await type("legalEntityId", OTHER);
+    await until(() => shownBox("workEmail").classList.contains("is-invalid"));
+    refusing = false;
+    await type("workEmail", "dogru@example.com");
+    const reply = server.answer;
+    let choices;
+    for (const way of route) {
+      if (way === "save") {
+        if (route.includes("typed")) {
+          server.answer = async (method, url, ...rest) => {
+            if (url.endsWith("/options") && !choices) await new Promise((resolve) => { choices = resolve; });
+            // The answer about the choices comes in while the next save is on its way.
+            if (method === "PATCH" && choices) {
+              const answer = await reply(method, url, ...rest);
+              choices();
+              await new Promise((resolve) => realTimeout(resolve, 60));
+              return answer;
+            }
+            return reply(method, url, ...rest);
+          };
+        }
+        await click("#hcm-form-save");
+        if (route.includes("typed")) await until(() => choices);
+      } else if (way === "typed") await type("legalLastName", "Yeni");
+      else {
+        await stepTo(way);
+        await until(() => atStep() === way);
+      }
+      await settle();
+    }
+    await new Promise((resolve) => realTimeout(resolve, 150));
+    await settle();
+    expect(control("legalEntityId").value).toBe(OTHER);
+    expect(control("organizationUnitId").value).toBe("");
+    expect([...control("organizationUnitId").options].filter((option) => option.value).map((option) => option.textContent)).toEqual(["Başka Birim"]);
+    expect([...control("positionId").options].filter((option) => option.value)).toHaveLength(0);
+    expect(document.getElementById("hcm-manager").textContent).not.toContain("Deneme Yönetici");
+  });
+
+  it("names no manager for a position that was taken away with its start date", async () => {
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url, body, stored) => (url.endsWith("/options") ? earlier(stored) : null)
+    });
+    await mount(server, { draftId: ID });
+    expect(document.getElementById("hcm-manager").textContent).toContain("Deneme Yönetici");
+    await type("plannedStartDate", "2027-04-01");
+    await until(() => control("positionId").value === "");
+    await settle();
+    expect(control("organizationUnitId").value).toBe(UNIT);
+    expect(document.getElementById("hcm-manager").textContent).not.toContain("Deneme Yönetici");
+  });
+
+  it("drops the mark of a date that could not be read once the record gives the date", async () => {
+    const server = service({
+      draft: { ...FULL, dateOfBirth: null },
+      answers: (method, url, body, stored) => {
+        if (method === "PATCH") stored.draft = { ...stored.draft, dateOfBirthOnRecord: true };
+        return null;
+      }
+    });
+    await mount(server, { draftId: ID });
+    await mistype("dateOfBirth", "abc");
+    expect(shownBox("dateOfBirth").classList.contains("is-invalid")).toBe(true);
+    await type("legalLastName", "Yeni");
+    await click("#hcm-form-save");
+    expect(server.stored.draft.legalLastName).toBe("Yeni");
+    expect(shownBox("dateOfBirth").classList.contains("is-invalid")).toBe(false);
+    expect(messageKey()).not.toBe("ValidationFailed");
+  });
+
   // What stands in a box while an earlier save is on its way. The reader has not left the box yet: a date is only in the shown
   // box then, and a name may end in the space before its next word.
   it.each([

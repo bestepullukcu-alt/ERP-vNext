@@ -211,9 +211,10 @@
             const stored = blank(draft[name]);
             const sentValue = sent && name in sent ? sent[name] : state.saved[name] ?? null;
             // Writing into a refused field would take its mark away. A field that holds the stored value already is left
-            // alone: a date that is being typed is only in the shown box until the box is left.
+            // alone: a date that is being typed is only in the shown box until the box is left. Only a mark goes, when the
+            // record took the field over.
             const writable = locked(name) || (!refusedText(name) && value(name) === sentValue);
-            if (!sent || (writable && value(name) !== stored)) set(name, stored);
+            if (!sent || (writable && (value(name) !== stored || refusedText(name)))) set(name, stored);
             state.saved[name] = stored;
         });
         followContractType();
@@ -480,12 +481,12 @@
         state.queue = next.catch(() => 'failed');
         return next;
     };
-    // What was saved is checked again, unless the caller reads the check itself.
-    const save = async ({ reading = true } = {}) => {
+    // What was saved is checked again, unless the caller reads the check itself. The same goes for the choices: read twice
+    // after one save, the second answer still speaks of the unit that the first one took away.
+    const save = async ({ reading = true, choosing = true } = {}) => {
         const outcome = await queued(saveOnce);
         if (reading && state.checkStale) readCheck();
-        // Waited for: the last step writes its summary from what the choices leave in the form.
-        if (outcome === 'saved' && state.optionsStale) await refreshOptions(outcome);
+        if (choosing && outcome === 'saved' && state.optionsStale) refreshOptions(outcome);
         return outcome;
     };
 
@@ -644,11 +645,14 @@
             return;
         }
         state.noUnits = result.data.units?.state === 'ok' && !result.data.units.items?.length;
-        const unitGone = renderChoice('organizationUnitId', result.data.units, (unit) => unit.name);
-        // The positions and the manager belonged to the unit that was taken away.
+        // The answer speaks of the saved draft. The positions belong to its unit and the manager to its position: once the
+        // form holds another one, or none, they say nothing about the form.
+        const moved = (name) => value(name) !== (state.saved[name] ?? null);
+        renderChoice('organizationUnitId', result.data.units, (unit) => unit.name);
+        const unitGone = moved('organizationUnitId');
         renderChoice('positionId', unitGone ? waiting('needsUnit') : result.data.positions,
             (position) => (position.assignedToSameEmail ? `${position.name} — ${t('AssignedToSameEmail')}` : position.name));
-        renderManager(unitGone ? null : result.data.manager);
+        renderManager(unitGone || moved('positionId') ? null : result.data.manager);
     };
 
     // ---- the last step ----------------------------------------------------------------------------------------------------
@@ -687,7 +691,7 @@
         let reading = Promise.resolve();
         const turn = state.moves.then(async () => {
             if (born !== state.stays || key === state.step) return;
-            const outcome = await save({ reading: key !== 'review' });
+            const outcome = await save({ reading: key !== 'review', choosing: !['job', 'review'].includes(key) });
             if (outcome === 'stayed') {
                 state.stays += 1;
                 state.wanted = null;
@@ -980,7 +984,9 @@
     const review = async (saved) => {
         clearDecisionResult();
         renderSummary();
-        const outcome = saved ?? await save({ reading: false });
+        const outcome = saved ?? await save({ reading: false, choosing: false });
+        // The summary is written from what the choices leave in the form.
+        if (!failed(outcome) && state.optionsStale) await refreshOptions(outcome);
         renderSummary();
         if (!state.draftId) {
             renderCheck(localCheck());
