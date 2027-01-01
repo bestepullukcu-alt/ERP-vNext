@@ -46,6 +46,11 @@ window.HcmEmployeeUi = (function () {
             .join('');
     };
 
+    // A right-to-left date carries marks that are not seen. The date field takes them out of what is typed, and the calendar
+    // library reads text and format letter by letter, so they are taken out of both.
+    const withoutMarks = (text) => String(text ?? '').replace(/[\u200E\u200F\u061C]/g, '');
+    const parseFieldDate = (text, format) => window.flatpickr.parseDate(withoutMarks(text), withoutMarks(format));
+
     // The same order and separators as letters, for an empty box: the letters are words of the screen.
     const dateFieldPlaceholder = (letters) => dateFormatter().formatToParts(new Date(Date.UTC(2001, 10, 22)))
         .map((part) => letters[part.type] || part.value)
@@ -258,5 +263,5 @@ window.HcmEmployeeUi = (function () {
         return { load, reload };
     };
 
-    return { errorText, statusOf, parse, formatDate, dateFieldFormat, dateFieldPlaceholder, formatMoment, statusText, requestStatusText, decisionText, statusClass, requestStatusClass, paint, codeText, coded, named, managerName, withoutManager, managerField, cardName, entered, setText, fill, person, history, historyRow };
+    return { errorText, statusOf, parse, formatDate, dateFieldFormat, parseFieldDate, dateFieldPlaceholder, formatMoment, statusText, requestStatusText, decisionText, statusClass, requestStatusClass, paint, codeText, coded, named, managerName, withoutManager, managerField, cardName, entered, setText, fill, person, history, historyRow };
 })();

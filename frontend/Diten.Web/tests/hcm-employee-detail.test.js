@@ -50,7 +50,7 @@ const ok = (data) => ({ status: 200, body: { data, errors: [] } });
 const failed = (status, errors, data = null) => ({ status, body: { data, errors, message: "HCM draft dependency unavailable." } });
 
 let listeners = [];
-const mount = async (screen, answers, { canCancel = false, pending = false } = {}) => {
+const mount = async (screen, answers, { canCancel = false, pending = false, canViewSensitive = true } = {}) => {
   listeners.forEach(([type, fn]) => document.removeEventListener(type, fn));
   listeners = [];
   const add = document.addEventListener.bind(document);
@@ -59,6 +59,7 @@ const mount = async (screen, answers, { canCancel = false, pending = false } = {
   if (screen === "details") {
     document.body.innerHTML = drawn(pending ? "employee-profile-open" : "employee-profile-closed")
       .replace(/data-employee-id="[^"]*"/, 'data-employee-id="e-1"');
+    if (!canViewSensitive) document.getElementById("hcm-detail-personalEmail").closest(".card").remove();
   } else {
     document.body.innerHTML = drawn("employee-request").replace(/data-draft-id="[^"]*"/, 'data-draft-id="d-1"');
     if (!canCancel) document.getElementById("hcm-request-actions").remove();
@@ -178,11 +179,15 @@ describe("HCM employee profile", () => {
     }
   });
 
-  it("says hidden, not empty, when the reader may not see the sensitive values", async () => {
+  // The page of a reader without that permission is drawn without the card of the personal contact details.
+  it("says hidden, not empty, when the reader may not see the sensitive values, also without the contact card", async () => {
     const { sensitive, ...rest } = profile;
-    await mount("details", (url) => (url.includes("/history") ? ok({ items: [], total: 0 }) : ok({ ...rest, sensitiveHidden: true })));
+    await mount("details", (url) => (url.includes("/history") ? ok({ items: [], total: 0 }) : ok({ ...rest, sensitiveHidden: true })),
+      { canViewSensitive: false });
 
-    for (const name of ["dateOfBirth", "personalEmail", "mobilePhone"]) expect(field(name)).toBe("L:HiddenByPermission");
+    expect(field("dateOfBirth")).toBe("L:HiddenByPermission");
+    for (const name of ["personalEmail", "mobilePhone"]) expect(document.getElementById(`hcm-detail-${name}`)).toBeNull();
+    expect(field("workEmail")).toBe("L:NotEntered");
   });
 
   // The arrow goes from the old value to the new one as the line is read; right to left each value is isolated.

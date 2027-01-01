@@ -244,6 +244,8 @@ public sealed class EmployeesController : Controller
 
     private async Task<IActionResult> ProxyJsonGatewayAsync(HttpMethod method, string targetUrl, bool readBody)
     {
+        // The answers carry personal data: no browser and no proxy between keeps a copy of them.
+        Response.Headers.CacheControl = "no-store";
         if (!TryCreateTenantRequest(method, targetUrl, out var request))
         {
             return Unauthorized(new { message = "Unauthorized" });

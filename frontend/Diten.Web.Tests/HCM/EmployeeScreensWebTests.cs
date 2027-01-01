@@ -118,8 +118,10 @@ public sealed class EmployeeScreensWebTests : IClassFixture<EmployeeScreensWebTe
         Assert.Equal(HttpStatusCode.Forbidden, (await Client(app, Wide).GetAsync(address)).StatusCode);
         Assert.Empty(gateway.Asked);
 
-        Assert.Equal(HttpStatusCode.OK, (await Client(app, key, Wide).GetAsync(address)).StatusCode);
+        var answer = await Client(app, key, Wide).GetAsync(address);
+        Assert.Equal(HttpStatusCode.OK, answer.StatusCode);
         Assert.Single(gateway.Asked);
+        Assert.Equal("no-store", answer.Headers.CacheControl?.ToString());
     }
 
     /// <summary>MOD-0251 AC-113: the two company addresses belong to the hiring form, so its key is asked for too.</summary>
@@ -142,7 +144,9 @@ public sealed class EmployeeScreensWebTests : IClassFixture<EmployeeScreensWebTe
         Assert.Equal(HttpStatusCode.OK, (await Client(app, LegalEntities, Search, View, Wide).GetAsync("/HCM/Employees/api/" + Id)).StatusCode);
         Assert.Empty(gateway.Companies);
 
-        Assert.Equal(HttpStatusCode.OK, (await Client(app, Draft, LegalEntities, Wide).GetAsync(address)).StatusCode);
+        var answer = await Client(app, Draft, LegalEntities, Wide).GetAsync(address);
+        Assert.Equal(HttpStatusCode.OK, answer.StatusCode);
+        Assert.Equal("no-store", answer.Headers.CacheControl?.ToString());
         Assert.StartsWith(forwarded, Assert.Single(gateway.Companies), StringComparison.Ordinal);
     }
 
@@ -177,6 +181,7 @@ public sealed class EmployeeScreensWebTests : IClassFixture<EmployeeScreensWebTe
         var answer = await Client(app, Search, Wide).GetAsync($"/HCM/Employees/api?search={search}&start=0&length=10");
 
         Assert.Equal(expected, (int)answer.StatusCode);
+        Assert.Equal("no-store", answer.Headers.CacheControl?.ToString());
         var lines = capture.Lines;
         Assert.All(lines, line =>
         {
@@ -232,6 +237,7 @@ public sealed class EmployeeScreensWebTests : IClassFixture<EmployeeScreensWebTe
         Assert.Empty(gateway.Changes);
         var sent = await client.SendAsync(Change(address, cookie, token, verb));
         Assert.Equal(HttpStatusCode.OK, sent.StatusCode);
+        Assert.Equal("no-store", sent.Headers.CacheControl?.ToString());
         Assert.Equal($"{method} /api/v1/hcm/employees/drafts{forwarded} \"7\"", Assert.Single(gateway.Changes));
     }
 

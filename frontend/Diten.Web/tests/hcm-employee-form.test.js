@@ -798,20 +798,39 @@ describe("hiring form", () => {
     expect(writes(server).filter((r) => r.method === "PATCH").pop().body.dateOfBirth).toBe("1991-03-07");
   });
 
-  it("writes and reads a date in the page's language, in all seven", async () => {
-    for (const language of languages) {
-      const server = service({ draft: { ...FULL } });
-      await mount(server, { draftId: ID, language });
-      const written = window.HcmEmployeeUi.formatDate("1990-12-05");
-      expect([language, shownBox("dateOfBirth").value]).toEqual([language, written]);
-      // A person does not type the marks a right-to-left date carries.
-      const typed = window.HcmEmployeeUi.formatDate("1991-03-07").replace(/[\u200E\u200F\u061C]/g, "");
-      await mistype("dateOfBirth", typed);
-      expect([language, control("dateOfBirth").value]).toEqual([language, "1991-03-07"]);
-      expect([language, shownBox("dateOfBirth").value]).toEqual([language, window.HcmEmployeeUi.formatDate("1991-03-07")]);
-      await mistype("dateOfBirth", "31.02.1991");
-      expect([language, control("dateOfBirth").value]).toEqual([language, ""]);
+  it.each(languages)("writes and reads a date in the page's language (%s)", async (language) => {
+    const server = service({ draft: { ...FULL } });
+    await mount(server, { draftId: ID, language });
+    const written = window.HcmEmployeeUi.formatDate("1990-12-05");
+    expect([language, shownBox("dateOfBirth").value]).toEqual([language, written]);
+    // A person does not type the marks a right-to-left date carries.
+    const typed = window.HcmEmployeeUi.formatDate("1991-03-07").replace(/[\u200E\u200F\u061C]/g, "");
+    await mistype("dateOfBirth", typed);
+    expect([language, control("dateOfBirth").value]).toEqual([language, "1991-03-07"]);
+    expect([language, shownBox("dateOfBirth").value]).toEqual([language, window.HcmEmployeeUi.formatDate("1991-03-07")]);
+    await mistype("dateOfBirth", "31.02.1991");
+    expect([language, control("dateOfBirth").value]).toEqual([language, ""]);
+  });
+
+  // Every month and day length, with and without leading zeros, as a person types them: without the unseen marks.
+  it.each(languages)("reads every typed date of the year's last months and dates without leading zeros (%s)", async (language) => {
+    await mount(service({ draft: { ...FULL } }), { draftId: ID, language });
+    const box = control("dateOfBirth")._flatpickr;
+    const dates = ["1990-10-01", "1990-10-31", "1990-11-07", "1990-11-30", "1990-12-05", "1990-12-25", "1991-03-07", "1991-07-10"];
+    for (const date of dates) {
+      const typed = window.HcmEmployeeUi.formatDate(date).replace(/[\u200E\u200F\u061C]/g, "");
+      for (const text of [typed, typed.replace(/\b0(\d)\b/g, "$1")]) {
+        box.clear();
+        await mistype("dateOfBirth", text);
+        expect([language, text, control("dateOfBirth").value]).toEqual([language, text, date]);
+        expect(shownBox("dateOfBirth").value).toBe(window.HcmEmployeeUi.formatDate(date));
+        expect(shownBox("dateOfBirth").classList.contains("is-invalid")).toBe(false);
+      }
     }
+    // A day that does not exist is still no date, also in those months.
+    const wrong = window.HcmEmployeeUi.formatDate("1990-11-30").replace(/[\u200E\u200F\u061C]/g, "").replace("30", "31");
+    await mistype("dateOfBirth", wrong);
+    expect([language, control("dateOfBirth").value]).toEqual([language, ""]);
   });
 
   it("gives the box the reader types in the label, the lock and the focus", async () => {
@@ -1103,6 +1122,13 @@ describe("hiring form", () => {
       const asked = [...new Set([...script.matchAll(/\bt\('([A-Za-z0-9_]+)'\)/g)].map((match) => match[1]))];
       expect(asked).toContain("CheckUnreachable");
       expect(asked.filter((key) => !new RegExp(`\\b${key} = (Shared)?Localizer\\["`).test(bridge))).toEqual([]);
+      // The reasons are asked for by a name that is put together: every reason the service can give has its sentence.
+      const rules = fs.readFileSync(path.join(webRoot, "..", "..", "services", "Diten.HcmService", "src", "Diten.HcmService.Application",
+        "Features", "CoreHrEmployeeMaster", "EmployeeDraftRules.cs"), "utf8");
+      const block = rules.slice(rules.indexOf("const string NotBeforeToday"));
+      const reasons = [...block.slice(0, block.indexOf("\n}")).matchAll(/const string \w+ = "([A-Za-z]+)"/g)].map((match) => match[1]);
+      expect(reasons).toContain("belowMinimumAge");
+      expect(reasons.filter((reason) => !(`Reason_${reason}` in resx("en")) || !bridge.includes(`Reason_${reason} = Localizer["Reason_${reason}"]`))).toEqual([]);
     });
   });
 
@@ -1202,10 +1228,11 @@ describe("hiring form", () => {
     fail = false;
     await click("#hcm-form-save");
     const keys = server.asked.filter((r) => r.method === "PATCH").map((r) => r.body.idempotencyKey);
-    expect(keys).toHaveLength(4);
-    expect(keys[0]).toBe(keys[1]);
-    expect(keys[2]).not.toBe(keys[0]);
-    expect(keys[3]).toBe(keys[2]);
+    // Until the first one is answered it is that one which is repeated; the new change then goes with a key of its own.
+    expect(keys).toHaveLength(5);
+    expect(new Set(keys.slice(0, 4)).size).toBe(1);
+    expect(keys[4]).not.toBe(keys[0]);
+    expect(server.stored.draft.legalLastName).toBe("İki");
   });
 
   it("asks for a reason before cancelling and then returns to the list", async () => {
@@ -1319,6 +1346,99 @@ describe("hiring form", () => {
     await click('#hcm-form-unreadable [data-action="cancel-draft"]');
     await until(() => navigated.length === 1);
     expect(sent.headers["If-Match"]).toBe("\"7\"");
+  });
+
+  it("reads the choices once a save that was refused before them succeeds", async () => {
+    let refusing = true;
+    const server = service({
+      draft: { ...FULL, positionId: null },
+      answers: (method) => (method === "PATCH" && refusing ? failed(400, "HCM_VALIDATION", { fields: ["workEmail"] }) : null)
+    });
+    await mount(server, { draftId: ID });
+    const readings = () => server.asked.filter((r) => r.url.endsWith("/options")).length;
+    const before = readings();
+    await type("workEmail", "yanlis");
+    await stepTo("job");
+    expect(readings()).toBe(before);
+    refusing = false;
+    await type("workEmail", "dogru@example.com");
+    await click("#hcm-form-save");
+    await until(() => readings() === before + 1);
+    // Read once: a later save does not ask for them again.
+    await type("legalLastName", "Yeni");
+    await click("#hcm-form-save");
+    await settle();
+    expect(readings()).toBe(before + 1);
+  });
+
+  it("repeats a save that got no answer before it sends what was typed since", async () => {
+    let lose = true;
+    const keys = new Set();
+    const server = service({
+      draft: { ...FULL },
+      answers: (method, url, body, stored) => {
+        if (method !== "PATCH") return null;
+        const sent = server.asked[server.asked.length - 1];
+        if (keys.has(body.idempotencyKey)) return ok(stored.draft);
+        if (sent.headers["If-Match"] !== stored.draft.eTag) return failed(409, "HCM_CONFLICT");
+        keys.add(body.idempotencyKey);
+        if (!lose) return null;
+        lose = false;
+        const { idempotencyKey, ...changed } = body;
+        const version = stored.draft.version + 1;
+        stored.draft = { ...stored.draft, ...changed, version, eTag: `"${version}"` };
+        return failed(503, "");
+      }
+    });
+    await mount(server, { draftId: ID });
+    await type("legalLastName", "Birinci");
+    await click("#hcm-form-save");
+    expect(messageKey()).toBe("DependencyUnavailable");
+    await type("legalFirstName", "İkinci");
+    await type("legalLastName", "Üçüncü");
+    await click("#hcm-form-save");
+    const patches = writes(server).filter((r) => r.method === "PATCH");
+    expect(patches).toHaveLength(3);
+    expect(patches[1].body).toEqual(patches[0].body);
+    expect(patches[2].body).toMatchObject({ legalFirstName: "İkinci", legalLastName: "Üçüncü" });
+    expect(patches[2].body.idempotencyKey).not.toBe(patches[0].body.idempotencyKey);
+    expect(server.stored.draft).toMatchObject({ legalFirstName: "İkinci", legalLastName: "Üçüncü" });
+    expect(messageKey()).not.toBe("DraftChangedReload");
+  });
+
+  it("sends what stands in the form when the repeated save is refused", async () => {
+    let turn = 0;
+    const server = service({
+      draft: { ...FULL },
+      answers: (method) => {
+        if (method !== "PATCH") return null;
+        turn += 1;
+        return turn === 1 ? failed(503, "") : turn === 2 ? failed(400, "HCM_VALIDATION", { fields: ["workEmail"] }) : null;
+      }
+    });
+    await mount(server, { draftId: ID });
+    await type("workEmail", "yanlis");
+    await click("#hcm-form-save");
+    await type("workEmail", "dogru@example.com");
+    await click("#hcm-form-save");
+    const patches = writes(server).filter((r) => r.method === "PATCH");
+    expect(patches.map((r) => r.body.workEmail)).toEqual(["yanlis", "yanlis", "dogru@example.com"]);
+    expect(server.stored.draft.workEmail).toBe("dogru@example.com");
+    expect(control("workEmail").classList.contains("is-invalid")).toBe(false);
+  });
+
+  it("names the company, the unit and the position of a request that is no longer a draft, and opens no field", async () => {
+    const server = service({ draft: { ...FULL, requestStatus: "PendingApproval" } });
+    await mount(server, { draftId: ID });
+    const chosen = (name) => control(name).selectedOptions[0].textContent;
+    await until(() => chosen("positionId") === "Uzman");
+    await settle();
+    expect(chosen("legalEntityId")).toBe("Deneme A.Ş.");
+    expect(chosen("organizationUnitId")).toBe("Üretim");
+    expect([...document.querySelectorAll("#hcmEmployeeForm input, #hcmEmployeeForm select")].filter((node) => !node.disabled && node.type !== "hidden")
+      .map((node) => node.id || node.name)).toEqual([]);
+    expect(messageKey()).toBe("DraftNotEditable");
+    expect(writes(server)).toHaveLength(0);
   });
 
   it("changes nothing of a request that is no longer a draft", async () => {
@@ -2237,9 +2357,9 @@ describe("hiring form: its steps, its warnings and its cancellation (DL-10)", ()
   });
 
   it.each([
-    ["samePersonAlreadyEmployed", "employee", "DecisionAlreadyEmployed", "BadgeEmployed"],
-    ["samePersonOpenRequest", "request", "DecisionOpenRequest", "BadgeOpenRequest"]
-  ])("keeps a red warning for %s and still offers the other choice (AC-107)", async (decision, kind, sentence, badge) => {
+    ["samePersonAlreadyEmployed", "DecisionAlreadyEmployed", "BadgeEmployed"],
+    ["samePersonOpenRequest", "DecisionOpenRequest", "BadgeOpenRequest"]
+  ])("keeps a red warning for %s and still offers the other choice (AC-107)", async (decision, sentence, badge) => {
     const answer = { ...ready, ready: false, candidates: [], decision: { state: decision, candidateKey: "gone" } };
     await mount(service({ draft: { ...FULL }, answers: (m, url) => (url.endsWith("/check") ? ok(answer) : null) }), { draftId: ID });
     expect(warning().querySelector(".alert").classList.contains("alert-danger")).toBe(true);
@@ -2248,7 +2368,6 @@ describe("hiring form: its steps, its warnings and its cancellation (DL-10)", ()
     await stepTo("review");
     expect(document.querySelector('input[name="hcm-candidate"][value=""]')).not.toBeNull();
     expect(document.querySelector("[data-decision-state]").textContent).toBe(words[sentence]);
-    expect(kind).toBeTruthy();
   });
 
   it.each([

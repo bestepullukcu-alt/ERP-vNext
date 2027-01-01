@@ -56,6 +56,10 @@
         queue: Promise.resolve(),
         createKey: null,
         attempts: {},
+        // What was sent and never answered: the service may hold it.
+        unanswered: null,
+        // The choices could not be read because a save before them failed.
+        optionsStale: false,
         optionsSequence: 0,
         checkSequence: 0,
         judging: null,
@@ -434,12 +438,18 @@
             // A date box may have been left while the draft was being opened.
             await datesJudged();
         }
-        const changed = changes();
+        // A save without an answer is sent again as it was, with its own key: the service then stores it once and says
+        // which version there is. What was typed since is sent after it.
+        const repeated = state.unanswered;
+        const changed = repeated || changes();
         if (Object.keys(changed).length === 0) return nothingSent('unchanged');
         const result = await request(
             'PATCH', `${base}/drafts/api/${state.draftId}`,
             Object.assign({ idempotencyKey: attempt('patch', changed) }, changed), state.draft?.eTag);
         if (!result.ok || !result.data) {
+            state.unanswered = general(result.status) ? changed : null;
+            // Refused for good: what stands in the form now is what counts.
+            if (repeated && correctable(result.status)) return saveOnce();
             Object.keys(changed).forEach((name) => markField(name, false));
             refused(result, 'save');
             if (result.status === 400 && Array.isArray(result.data?.fields)) {
@@ -448,10 +458,12 @@
             }
             return correctable(result.status) ? 'failed' : 'stayed';
         }
+        state.unanswered = null;
         delete state.attempts.patch;
         Object.keys(changed).forEach((name) => markField(name, false));
         applyDraft(result.data, changed);
         state.checkStale = true;
+        if (repeated && Object.keys(changes()).length > 0) return saveOnce();
         if (anyRefused()) message('ValidationFailed', 'danger');
         else message('DraftSaved', 'success');
         return 'saved';
@@ -467,6 +479,7 @@
     const save = async ({ reading = true } = {}) => {
         const outcome = await queued(saveOnce);
         if (reading && state.checkStale) readCheck();
+        if (outcome === 'saved' && state.optionsStale) refreshOptions(outcome);
         return outcome;
     };
 
@@ -597,10 +610,12 @@
     // reading is dropped.
     const refreshOptions = async (saved) => {
         const sequence = ++state.optionsSequence;
+        state.optionsStale = false;
         // Said only of an answer that is in: what was read before may be of another company.
         state.noUnits = false;
         // A step change has saved already; with nothing to send this asks nothing of the service.
         if (failed(saved ?? await save())) {
+            state.optionsStale = true;
             // The choices are not read. A note that asks for a company that is chosen would be wrong.
             const note = wrapper('organizationUnitId')?.querySelector('[data-note]');
             if (value('legalEntityId') && note?.textContent === t('NeedsCompany')) note.textContent = '';
@@ -1124,6 +1139,7 @@
             return;
         }
         state.picked = null;
+        state.unanswered = null;
         onlyPanel('#hcm-form-loading');
         const answer = await request('GET', `${base}/drafts/api/${state.draftId}`);
         if (!answer.ok || !answer.data) {
@@ -1142,10 +1158,15 @@
         applyDraft(answer.data);
         Object.keys(PARENTS).forEach((name) => { state.under[name] = underOf(name); });
         if (answer.data.requestStatus !== 'Draft') {
-            form.querySelectorAll('input, select, textarea').forEach((control) => { control.disabled = true; });
+            const close = () => form.querySelectorAll('input, select, textarea').forEach((control) => { control.disabled = true; });
+            close();
             root.querySelectorAll('[id^="hcm-review-fix-"]').forEach((button) => show(button, false));
             show(find('#hcm-form-save'), false);
             message('DraftNotEditable', 'info');
+            // The company, the unit and the position are still named. Naming them opens no field.
+            await resolveCompany();
+            await refreshOptions('unchanged');
+            close();
             return;
         }
         offerCancel(true);
@@ -1280,6 +1301,7 @@
     window.DitenDateField?.enhance(form, {
         altInput: true,
         altFormat: window.HcmEmployeeUi.dateFieldFormat(),
+        parseDate: window.HcmEmployeeUi.parseFieldDate,
         // A phone's own date input would write it its own way.
         disableMobile: true,
         // Typed text is in the shown box, so it is judged by the shown writing; the field is guarded once.

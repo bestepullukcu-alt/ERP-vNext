@@ -1,0 +1,15 @@
+{
+  "id": "mod-0251-employee-screens",
+  "stages": [
+    {
+      "services": [
+        "web"
+      ],
+      "before": [],
+      "after": [],
+      "rollback": "safe"
+    }
+  ],
+  "startupWrites": false,
+  "requiredSettings": []
+}
