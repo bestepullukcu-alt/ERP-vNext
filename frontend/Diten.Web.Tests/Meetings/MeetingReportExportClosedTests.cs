@@ -43,12 +43,21 @@ public sealed class MeetingReportExportClosedTests : IClassFixture<MeetingReport
     }
 
     [Fact]
-    public async Task The_export_address_is_not_served()
+    public async Task The_export_address_is_not_served_and_the_report_address_is()
     {
-        var response = await GetAsync("/Meetings/api/report/export" + Query + "&dataset=actions&format=csv");
+        // One token and one query for both: the 404 is then about the address, not about this session or this query.
+        var token = Token();
+        const string query = Query + "&dataset=actions&format=csv";
 
-        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        var export = await GetAsync("/Meetings/api/report/export" + query, token);
+
+        Assert.Equal(HttpStatusCode.NotFound, export.StatusCode);
         Assert.Equal(0, _host.Gateway.ReportRequests);
+
+        var report = await GetAsync("/Meetings/api/report" + query, token);
+
+        Assert.Equal(HttpStatusCode.OK, report.StatusCode);
+        Assert.Equal(1, _host.Gateway.ReportRequests);
     }
 
     [Fact]
@@ -74,12 +83,12 @@ public sealed class MeetingReportExportClosedTests : IClassFixture<MeetingReport
             Sources(".js").Where(s => s.Text.Contains("/Meetings/api/report", StringComparison.Ordinal)).Select(s => s.Path));
     }
 
-    private async Task<HttpResponseMessage> GetAsync(string url)
+    private async Task<HttpResponseMessage> GetAsync(string url, string? token = null)
     {
         using var client = _host.Factory.CreateClient(
             new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, HandleCookies = false });
         using var request = new HttpRequestMessage(HttpMethod.Get, url);
-        request.Headers.Add("Cookie", $"access_token={Token()}");
+        request.Headers.Add("Cookie", $"access_token={token ?? Token()}");
         request.Headers.Add("Accept", "application/json");
         return await client.SendAsync(request);
     }

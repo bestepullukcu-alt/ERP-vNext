@@ -4,7 +4,7 @@
     {
       "services": ["platform", "web"],
       "before": [],
-      "after": ["Toplantı Raporu sayfasının açıldığına ve dönem seçilince dolduğuna bakın."],
+      "after": ["Toplantı Raporu sayfasının açıldığına ve dönem seçilince dolduğuna bakın.", "Toplantı Raporu sayfasında Dışa Aktar düğmesi, Toplantılar, Toplantı Türleri ve Toplantı Serileri listelerinde İşlem menüsü olmadığına bakın."],
       "rollback": "safe"
     }
   ],
