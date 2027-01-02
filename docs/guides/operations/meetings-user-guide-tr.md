@@ -89,8 +89,7 @@ açıksa her yeni toplantı öncekinin devamı olur ve açık işlerini taşır.
 
 ### Toplantı raporu
 **Toplantı Raporu** sayfası (`/Meetings/Report`): dönem, toplantı türü ve düzenleyen filtresi; toplantı sayısı, katılım oranı,
-karar sayısı, açık ve geciken aksiyon. **Dışa Aktar** ile CSV ya da JSON indirilir (dosya o anın anlık görüntüsüdür, kontrollü
-kopya değildir). "Tüm kiracı" veya "Kendi toplantılarım" kapsamı izninize göre belirlenir. Sayfa sol menüde **Yönetim ve Yönetişim → Toplantılar → Toplantı Raporu** altındadır
+karar sayısı, açık ve geciken aksiyon. "Tüm kiracı" veya "Kendi toplantılarım" kapsamı izninize göre belirlenir. Sayfa sol menüde **Yönetim ve Yönetişim → Toplantılar → Toplantı Raporu** altındadır
 (canlı menüde ölçüldü, 2026-10-27); Toplantılar listesinde ayrıca düğmesi yoktur.
 
 ### Takvim görünümü

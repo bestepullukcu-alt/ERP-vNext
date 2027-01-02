@@ -695,6 +695,8 @@ Meetings/MeetingTypes	CI-9	wwwroot/assets/js/Meetings/MeetingTypes/index.js:yok:
 Meetings/Report	CI-5	wwwroot/assets/js/Meetings/Report/index.js	1	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	platform-shared-services
 Meetings/Series	CI-3	Compact reference has Details.cshtml	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	platform-shared-services
 Meetings/Series	CI-3	_Filter.cshtml exists	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	platform-shared-services
+Meetings/Series	CI-3	index.js exists	-	sahip kararı (2027-01-02): bu PR'dan önce de vardı; dosya küçük harfli series klasöründe, Toplantı Türleri'nin satırlarıyla aynı	FU-14	platform-shared-services
+Meetings/Series	CI-3	index.l10n.js exists	-	sahip kararı (2027-01-02): bu PR'dan önce de vardı; dosya küçük harfli series klasöründe, Toplantı Türleri'nin satırlarıyla aynı	FU-14	platform-shared-services
 Meetings/Series	CI-9	wwwroot/assets/js/Meetings/Series/index.js:yok:savedView	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	platform-shared-services
 Organization/FieldDefinitions	CI-3	Data mode declared (data_mode in the module pack, data-dt-data-mode on the <table>)	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management
 Organization/FieldDefinitions	CI-3	DataTable markup has #skeleton-loader	-	sahip kararı pss-mod0286-taban-01 (ilk taban, 2026-10-27)	FU-14	human-capital-management

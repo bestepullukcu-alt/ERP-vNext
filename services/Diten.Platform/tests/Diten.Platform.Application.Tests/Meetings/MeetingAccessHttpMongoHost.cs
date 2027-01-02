@@ -104,7 +104,9 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
         internal bool TakeOvertaken() => Interlocked.Exchange(ref _overtaken, 0) == 1;
     }
 
-    public sealed record Result(HttpStatusCode Status, string Body, string? ReasonCode)
+    /// <param name="HeaderNames">S53 — the names of the response AND content headers, one per line, sorted
+    /// (<c>Content-Disposition</c> is a content header). One string, so two answers still compare by value.</param>
+    public sealed record Result(HttpStatusCode Status, string Body, string? ReasonCode, string HeaderNames = "")
     {
         public JsonElement Data => JsonDocument.Parse(Body).RootElement.GetProperty("data");
     }
@@ -354,7 +356,10 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
             }
         }
 
-        return new Result(response.StatusCode, text, code);
+        var headers = string.Join('\n', response.Headers.Concat(response.Content.Headers)
+            .Select(h => h.Key)
+            .Order(StringComparer.OrdinalIgnoreCase));
+        return new Result(response.StatusCode, text, code, headers);
     }
 
     public Task<Result> PostAsync(string path, object body, Guid userId, bool readAll = false, string? correlationId = null)
@@ -510,10 +515,14 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
     public Task<List<RecordLink>> LinksBySourceAsync(Guid sourceId)
         => Database.GetCollection<RecordLink>(PlatformCollections.MeetingRecordLinks).Find(l => l.SourceRecordId == sourceId).ToListAsync();
 
-    /// <summary>S28 P5 — a DI scope of the host that carries the claims of <paramref name="userId"/> with the given actor type and
-    /// no permission key at all: what a handler sent through <c>IMediator</c> sees (the tenant route answers a platform actor
-    /// 403 before the controller, K-21, so the handler is reached only this way).</summary>
-    public IServiceScope ScopeFor(Guid userId, string actorType) => ScopeOf(userId, actorType);
+    /// <summary>S28 P5 — a DI scope of the host that carries the claims of <paramref name="userId"/> with the given actor type:
+    /// what a handler sent through <c>IMediator</c> sees (the tenant route answers a platform actor 403 before the
+    /// controller, K-21, so the handler is reached only this way). S53 — <paramref name="tenant"/> (claim and
+    /// <c>ITenantContext</c> alike), <paramref name="permissions"/> and <paramref name="email"/> are optional; without them
+    /// the scope is tenant A's, with no permission key and no e-mail.</summary>
+    public IServiceScope ScopeFor(
+        Guid userId, string actorType, Guid? tenant = null, IEnumerable<string>? permissions = null, string? email = null)
+        => ScopeOf(userId, actorType, tenant, permissions, email);
 
     /// <summary>S28 P5 — the name AuthService answers for this user from now on.</summary>
     public void SetDisplayName(Guid userId, string name, Guid? tenant = null) => _auth.Add(tenant ?? Tenant, userId, name);
@@ -547,18 +556,23 @@ internal sealed class MeetingAccessHttpMongoHost : IAsyncDisposable
         return typeId;
     }
 
-    private IServiceScope ScopeOf(Guid userId, string actorType = "tenant_user")
+    private IServiceScope ScopeOf(
+        Guid userId, string actorType = "tenant_user", Guid? tenant = null, IEnumerable<string>? permissions = null,
+        string? email = null)
     {
         var scope = _server.Services.CreateScope();
         var principal = new ClaimsPrincipal(new ClaimsIdentity(
-            [
+            new[]
+            {
                 new Claim(JwtRegisteredClaimNames.Sub, userId.ToString()),
                 new Claim("actor_type", actorType),
-                new Claim("tenant_id", Tenant.ToString())
-            ],
+                new Claim("tenant_id", (tenant ?? Tenant).ToString())
+            }
+            .Concat((permissions ?? []).Select(p => new Claim("permission", p)))
+            .Concat(email is null ? Array.Empty<Claim>() : [new Claim(JwtRegisteredClaimNames.Email, email)]),
             "test"));
         scope.ServiceProvider.GetRequiredService<IHttpContextAccessor>().HttpContext = new DefaultHttpContext { User = principal };
-        scope.ServiceProvider.GetRequiredService<ITenantContext>().SetTenant(Tenant);
+        scope.ServiceProvider.GetRequiredService<ITenantContext>().SetTenant(tenant ?? Tenant);
         return scope;
     }
 

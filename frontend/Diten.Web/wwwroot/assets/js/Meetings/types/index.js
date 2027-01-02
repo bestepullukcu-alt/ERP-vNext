@@ -167,7 +167,7 @@ const MeetingTypesList = (function () {
                         attr: { title: L.Filter, 'aria-controls': 'inlineFilterCollapse', 'aria-expanded': 'false' },
                         action: () => toggleInlineFilter()
                     }
-                }),
+                }, { exportPermitted: false }),
                 initComplete: function () {
                     const api = this.api();
                     initSelect2Filters();

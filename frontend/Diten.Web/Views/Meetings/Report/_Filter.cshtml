@@ -40,29 +40,6 @@
             </div>
             <div class="col-12 col-xl-2 d-flex gap-2">
                 <button type="submit" class="btn btn-primary flex-grow-1">@SharedLocalizer["Apply"]</button>
-                <div class="dropdown">
-                    @* Owner decision, pack §23.13/1 — same permission as the screen, no separate export key;
-                       disabled until the first report loads, the same "nothing to export yet" rule the work
-                       report's own export menu follows. *@
-                    <button type="button" class="btn btn-icon btn-label-secondary dropdown-toggle hide-arrow"
-                            data-bs-toggle="dropdown" aria-expanded="false" disabled data-mr-export-toggle
-                            title="@Localizer["ExportButton"]" aria-label="@Localizer["ExportButton"]">
-                        <i class="icon-base bx bx-download icon-sm"></i>
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <li><h6 class="dropdown-header">@Localizer["ExportMeetingsHeader"]</h6></li>
-                        <li><button type="button" class="dropdown-item" data-mr-export="meetings" data-mr-export-format="csv">@Localizer["ExportCsv"]</button></li>
-                        <li><button type="button" class="dropdown-item" data-mr-export="meetings" data-mr-export-format="json">@Localizer["ExportJson"]</button></li>
-                        <li><hr class="dropdown-divider" /></li>
-                        <li><h6 class="dropdown-header">@Localizer["ExportDecisionsHeader"]</h6></li>
-                        <li><button type="button" class="dropdown-item" data-mr-export="decisions" data-mr-export-format="csv">@Localizer["ExportCsv"]</button></li>
-                        <li><button type="button" class="dropdown-item" data-mr-export="decisions" data-mr-export-format="json">@Localizer["ExportJson"]</button></li>
-                        <li><hr class="dropdown-divider" /></li>
-                        <li><h6 class="dropdown-header">@Localizer["ExportActionsHeader"]</h6></li>
-                        <li><button type="button" class="dropdown-item" data-mr-export="actions" data-mr-export-format="csv">@Localizer["ExportCsv"]</button></li>
-                        <li><button type="button" class="dropdown-item" data-mr-export="actions" data-mr-export-format="json">@Localizer["ExportJson"]</button></li>
-                    </ul>
-                </div>
             </div>
         </form>
         <p class="text-muted mb-0 mt-2" id="mrStatus" role="status" aria-live="polite"></p>
