@@ -21,7 +21,7 @@ screens:
 entity_base: TenantScopedEntity   # Platform's live tenant-owned base (TaskItem, Meeting); module-pack-standard's "BaseEntity" is the older name
 status: ready-for-dev
 status_changed: "draft -> ready-for-dev on 2026-09-29 (Control Tower resolved every §25 question and §26 conflict; none left blocking — see §26)"
-decided_by: "Control Tower on the owner's delegation, 2026-09-29 (D1–D13 + resolutions R1–R11 + answers A1–A10); Time Entry SoR = MOD-0280 confirmed by the owner 2026-09-17 (DEC-002); T4a team totals: the owner's answers 2026-11-11 (§21.4, TT-1…TT-5); TT-6 decided by EES on the owner's delegation 2026-11-11; January 2027 scope: J-1…J-7 and the 8-hour day decided by the owner 2026-12-25 (§21.5); company time zone in the time settings: the owner 2026-12-25 (§21.6); no suggestion for a meeting longer than 16 hours: the owner 2026-12-26 (§21.7); the simple week page: drawing accepted for now by the owner 2026-12-31 (§21.9); corrections after the full reading, 2027-01-01 (§21.10)"
+decided_by: "Control Tower on the owner's delegation, 2026-09-29 (D1–D13 + resolutions R1–R11 + answers A1–A10); Time Entry SoR = MOD-0280 confirmed by the owner 2026-09-17 (DEC-002); T4a team totals: the owner's answers 2026-11-11 (§21.4, TT-1…TT-5); TT-6 decided by EES on the owner's delegation 2026-11-11; January 2027 scope: J-1…J-7 and the 8-hour day decided by the owner 2026-12-25 (§21.5); company time zone in the time settings: the owner 2026-12-25 (§21.6); no suggestion for a meeting longer than 16 hours: the owner 2026-12-26 (§21.7); the simple week page: drawing accepted for now by the owner 2026-12-31 (§21.9); corrections after the full reading, 2027-01-01 (§21.10); an answer counts only when Time Entry gave it, 2027-01-01 (§21.11)"
 owner: ali.tufanoglu
 branch: feature/hr/mod-0280-fu01-time-entry-weekly-timesheet   # 'hr' short code: MOD-0251 precedent; not yet in AGENTS.md §9
 started: 2026-09-29
@@ -72,6 +72,9 @@ form_field_count: 5
 > **2027-01-01 addition — corrections after an independent reading of the whole text (§21.10).** No new slice. **The deletion rule of one record changes:** a removed `TimeEntry` also carries
 > `DeletedAt` (K11-16). `GET /weeks` answers one more field, `Total`, so a cut list says that it is cut (K12). The other changes make a sentence exact or name a missing test. **Only the code of K11-16 (and the button
 > "Remove row"), of K12 and of DL-6 (team totals) waits for the approval row of this version; K11-16 also waits for the second approver's answer on `DeletedAt` (§21.10);** the other slices stay under version `40224bf8…`. No new collection, index, endpoint, permission key, gateway route or `ocelot.json` line.
+>
+> **2027-01-01, second addition — an answer counts only when Time Entry gave it (DL-17; §5.10, §21.11).** One new small slice, web only. No new collection, endpoint, permission key, gateway route,
+> `ocelot.json` line or module text; who may do what does not change. **Only the code of DL-17 waits for the approval row of the version that holds §21.11;** the conditions of every other slice stay as §21.10 says.
 
 > **Identity gate (DCP-002) — passed 2026-09-29, re-run after the registry rows were written:**
 > `python3 .antigravity/scripts/verify_module_id.py . --check-id MOD-0280 --name "Time, Attendance & Leave Management"` → `OK` (exit 0)
@@ -647,7 +650,7 @@ Short paths: `TE` = `services/Diten.Platform/src/Diten.Platform.Application/Feat
 | **K9** `8.30` is not guessed | DL-8 (with K11) | Two digits after a point or comma: only 00, 25, 50, 75 are read (U5) | `J/core.js`, `J/index.js`, `V/_IndexL10n.cshtml`, `R/TimeEntryIndex.{7}.resx` | `WT/time-entry-core.test.js`, `WT/time-entry-page.test.js` |
 | **K10** the seven days fit the screen | DL-8 | **Taken into K11.** The criteria K10-1 and K10-2 stay; the six style rules of version `740f2f5a…` are dropped, because K11 draws the table with its own rules (§5.8). K10-3 is dropped with the notices panel | — | T-55 |
 
-**Order.** Server parts first: DL-12 (in main since 2026-12-30) → the measurement of K12's reads → the server part of K11 → K1 → K12 (server) → DL-15 (server, last). Pages: K0 → K11 (with K10, K9 and the page part of K4, K6, K8) → K2, K1, K12 → DL-15 → K5; K3, DL-16 and K7 fill the waiting times once K11 is there; the pop-ups of DL-16 only after K1. K7 writes files of both lanes, so no other slice of either lane is being written while K7 is open. While the server part of K11 (K11-16) waits for its approvals it leaves this order: K1 and K3 may be written before it, and it is written as soon as it is approved and no other server slice is open. Until then K11 without that part and without the button "Remove row" counts as K11 for the slices that start after it; DL-8 is accepted only with both. K0, K11, K2, K3, K1, K12, DL-15 and DL-16 edit the same `J/index.js`:
+**Order.** Server parts first: DL-12 (in main since 2026-12-30) → the measurement of K12's reads → the server part of K11 → K1 → K12 (server) → DL-15 (server, last). Pages: K0 → DL-17 (if its version is not approved when K0 is finished, K11 goes first, §21.11) → K11 (with K10, K9 and the page part of K4, K6, K8) → K2, K1, K12 → DL-15 → K5; K3, DL-16 and K7 fill the waiting times once K11 is there; the pop-ups of DL-16 only after K1. K7 writes files of both lanes, so no other slice of either lane is being written while K7 is open. While the server part of K11 (K11-16) waits for its approvals it leaves this order: K1 and K3 may be written before it, and it is written as soon as it is approved and no other server slice is open. Until then K11 without that part and without the button "Remove row" counts as K11 for the slices that start after it; DL-8 is accepted only with both. K0, DL-17, K11, K2, K3, K1, K12, DL-15 and DL-16 edit the same `J/index.js`:
 only one of them is being written at a time. **Waiting.** The next slice may start, in its own folder, when the narrow tests of the one before are green and its independent review is positive; its heavy run may follow. Nothing is built on K1, K2, K12 or DL-15, nor on K11 once its V-3 step is in, before their heavy run is green (who sees what, a person's own data): a slice started meanwhile starts from the last green commit without them and takes them in by a merge once they are green, then its narrow tests run again.
 Where §5.8, §5.9 or §23 names a slice as "accepted" as a precondition for starting K7, DL-15 or DL-16, it means the state described here (narrow tests green, review positive and, for K1, K2, K12 and for K11 once its V-3 step is in, the heavy run green), not the acceptance of the whole DL. For the server part of DL-15, "DL-8 accepted" means the server parts of DL-8 in this state; for its page part, the page parts too. The owner's second look is a condition of acceptance, not of starting.
 **Two lanes.** K1, K3, K11, K12 and DL-15 have a server part (`services/Diten.Platform/**`) and a page part (`frontend/**`); DL-12 is server only. One chat may write the server lane
@@ -656,7 +659,7 @@ keeps working. The page lane takes the server lane's branch before its first rea
 **K11 in two steps.** Step a (move the drawing into `J/week-table.js`, notes, the one picker, the suggestion window, phone day list; no style file, no page header) may start before
 DL-1 of MOD-0286-FU04 (the shared page header) is in main. Step b (card, strips, page header, `backbone-custom.css`, browser check) starts after it. Step a alone is not accepted and not shown.
 K0 protects the paths of today's page; K11 moves them to the new page and runs every K0 test again there. Between K0 and K11 the page is not shown to anybody.
-If time runs out, slices are dropped in this order: DL-15, K5, K7, DL-16, K12. A slice dropped for time takes its criteria, tests and help page with it; DL-8 can then be accepted without them, and §27 says so. K0–K3 and K11 are never dropped: without them the
+If time runs out, slices are dropped in this order: DL-15, K5, K7, DL-16, K12. A slice dropped for time takes its criteria, tests and help page with it; DL-8 can then be accepted without them, and §27 says so. K0–K3, K11 and DL-17 are never dropped: without them the
 timesheet is not shown on 10 January. A half-finished slice does not ship. The owner's word
 for the shared style file (V-6) is given for now (§21.9).
 
@@ -718,10 +721,10 @@ belongs to a row below. A new path needs a new row.
 - **Where an error is said** (the owner's rule for all modules, 2026-12-29). What the person can correct is said where it is, at the cell, in the card or in the open
   window, until it is corrected or closed; no pop-up. A connection or server error is one shared pop-up of 5 seconds. What was typed stays in both cases. `J/core.js` gets one
   pure function `failurePlace(result)`: every code of the page's reason-code table → `page`; `TIMESHEET_TIMER_DRAFTS_UNAVAILABLE`, `TIME_LOCAL_DAY_UNAVAILABLE`,
-  `TIMESHEET_APPROVAL_START_FAILED`, an unknown code, a 403 without a code, 5xx and a broken connection → `toast`. No second list anywhere.
+  `TIMESHEET_APPROVAL_START_FAILED`, an unknown code, a 403 without a code, 5xx and a broken connection → `toast`. From DL-17 on a 401 → `page` (§5.10). No second list anywhere.
   From K0 to K11 "add selected" (P9) keeps its two texts of today.
 - **General error text:** an action's own sentence if it has one (`SaveFailedKept`, `ReminderSaveFailed`), else the shared `SharedResource` `ErrorOccurred`. The module keeps no
-  copy: its `ErrGeneric` goes in 7 languages. Tests measure the key, not the sentence. MOD-0286-FU07 (the new wording) is no precondition.
+  copy: its `ErrGeneric` goes in 7 languages. From DL-17 on a 401 always says the sentence of §5.10, never the action's own. Tests measure the key, not the sentence. MOD-0286-FU07 (the new wording) is no precondition.
 - K1 missing days: `ApprovalWeekFacts` counts days with a target above 0 and recorded time below it, from rows and calendar already read. In a **submitted** week a target day that
   had not come yet counts too (the week came to approval with it empty), marked `NotReachedAtSubmit` by the person's local day of submitting; the person's own list (K12) does not
   count it. Both use one function with a parameter. A day whose calendar is unresolved keeps its target, as on the week page.
@@ -751,7 +754,7 @@ AuthService, `_Layout.cshtml`, `WT/global-confirm-text-is-text.test.js`.
 **Preconditions.** (1) The approval row of the version in main: `40224bf8…` or a later one; for K11-16 and K12 the version that holds §21.10. (2) The owner's answers J-1…J-7 written into
 §21.5 — **done 2026-12-25**. (3) For DL-10: turn taken on the shared help files (Meetings and Leave write to them too). (4) For K11: V-1 and V-6, accepted for now (§21.9). (5) For K1: V-4 and V-5, answered. "Select all" must not tick a closed box; K1 solves this in the approvals page's own code (K1-10), the shared `diten-datatable.js` does not change and nothing is waited for. (6) For DL-15: V-2, answered yes (§21.9). (7) For a line listed by Control Tower: the second approver's answer to it (§21.9).
 
-**Done condition.** Every criterion in §16 "January 2027" green through T-39…T-48 and T-55…T-57 (DL-15: T-58, §5.8; DL-16: T-59, §5.9); every sabotage named there executed,
+**Done condition.** Every criterion in §16 "January 2027" green through T-39…T-48 and T-55…T-57 (DL-15: T-58, §5.8; DL-16: T-59, §5.9; DL-17: T-60, §5.10); every sabotage named there executed,
 its red output recorded, then reverted and green; Platform and Web build PASS; RESX parity ×7; a try-out in a real
 browser **and** on a real phone for K0, K1, K3, K4, K8, K10, K11 and K12 (these behaviours were read from the code, not yet seen).
 
@@ -985,10 +988,10 @@ same people reopen old weeks; that sentence stood in the drawing and is accepted
 
 **Pop-ups.** One pop-up per action, with the right kind. The shared `diten-datatable.js` does not change.
 - Categories (switch, install) and bulk approval: the module shows its own text, then `list.dt.ajax.reload(null, false)`; not `list.reload()`, which shows a second one and loses it when the reload
-  fails. Bulk approval: `warning` with both numbers when some were skipped, else `success`; the selection is cleared. `BulkApproveDone` goes.
+  fails. Bulk approval: `warning` with both numbers when some were skipped, else `success`; the selection is cleared. `BulkApproveDone` goes. When the session ended on the way, §5.10 applies: the sentence is added, the list is not read and the weeks not approved stay ticked.
 - My week: discarding a correction, adding suggestions and "Did not attend" say so once.
 - Settings: `sayFailure` asks `failurePlace` (§5.5): `page` → the notice line and the form's own line; `toast` → the pop-up only. The reminder switch uses it too, without a code with its own
-  `ReminderSaveFailed`. Success is a pop-up only. Each new save attempt clears the last refusal. A list that cannot be read keeps its line and one pop-up. *This replaces, for the settings page, the
+  `ReminderSaveFailed` (a 401 says the sentence of §5.10). Success is a pop-up only. Each new save attempt clears the last refusal. A list that cannot be read keeps its line and one pop-up. *This replaces, for the settings page, the
   behaviour DL-11 delivered (line and pop-up); the existing tests that expect both change, each named in the work text.*
 - Three losses: opening another form of the switch table asks when a reason or zone was typed, and an answer for another row does not clear it; leaving the settings page with an unsaved pool, reason
   or zone raises the browser's warning; a wrong order number is said at its field and an empty or lettered one is no longer read as 0.
@@ -1000,6 +1003,47 @@ same people reopen old weeks; that sentence stood in the drawing and is accepted
 
 **Preconditions.** This version reviewed and its approval row in main; DL-11 in main; K0 and K11 accepted; K1 too for the pop-ups (same files). **Hours** (estimate, without review): texts 0,75–1, pop-ups 3–3,5.
 **Done condition.** The owner looked at the built pages again and said so (§21.9); N-1…N-7 green through T-59; every sabotage executed, red output recorded, then reverted and green; Web build PASS; RESX parity ×7.
+
+---
+
+### 5.10 An answer counts only when Time Entry gave it
+
+Slice **DL-17**, web only, one group of commits, after K0 and, when approved in time, before K11 (§21.11; the same functions in `J/index.js` and `J/core.js`, K11 then moves them). No endpoint is added; permission and stored data do not change, and no call to Platform is added.
+
+**Server side of the web tier.** The nine data actions of `TimeEntryController` — `Api`, `ApprovalsApi`, `ApprovalsListApi`, `CategoriesApi`, `CategoriesRootApi`, `Decide`, `BulkApprove`, `PositionsLookup`,
+`LegalEntitiesLookup` — carry the existing marker `[JsonAdapterEndpoint]`: a caller without a session gets 401 with JSON. The five page actions keep the sign-in page. `Program.cs`, `ShellAccessFilter.cs` and the
+marker itself do not change. When a shared rule for all modules comes later, the marker may stay; nothing here has to be taken back.
+
+**Pages.**
+- **One rule:** an answer that came from another address than the one asked (`response.redirected`) is not ok, whatever its status; it is read as 401. This covers the sign-in page and every other page the
+  shell may send a person to (for example the one for a new password).
+- The rule is written **twice and no more**: one pure function in `J/core.js`, used by `J/api.js`, `J/Approvals/details.js`, `J/Approvals/index.js`, `J/Categories/index.js` and `J/Settings/index.js`; and one in
+  `shared/timer-chip.js`, which stands on pages that do not load `core.js`.
+- **Sentence:** 401 says the shared `SharedResource` key `Auth.Error.SessionEnded` (7 languages, already there). The module keeps no copy; the key only gets a bridge to the scripts in `V/_IndexL10n.cshtml`,
+  `V/_ErrorL10n.cshtml` and `Views/Shared/_TimerChip.cshtml`.
+- **Place:** `failurePlace` (§5.5) answers `page` for 401: the person has to do something, so it stands on the page and stays until the next try. Pages that do not use `failurePlace` yet say it where they say a refusal today.
+  Until K11 "add selected" (P9) says it in its pop-up, beside its text of today.
+- **No reload, no second send.** After a 401 on a save or a decision the page does not reload, does not go to the sign-in page by itself and does not send the request again; `DtDefaults.handleUnauthorized` is not
+  called from these functions. The person signs in (for example in another tab) and presses the button again. The lists keep the shared table's own behaviour for reading.
+- **A chain ends at a 401** (P3, P7–P9): no later step is sent and the week is not read again, also when the 401 came from the reading between two steps. What an earlier step stored stays stored, and the page does
+  not say that the whole chain was done. A reading of the categories that failed is not remembered as an empty list.
+  When a step was stored and the week could not be read after it, the next press reads the week first, keeps what was typed (K0) and does only what is still missing.
+- **Bulk approval:** when one decision answers 401, `BulkApprove` sends no further decision. Its answer stays 200 with the same two lists: approved weeks count as approved; the week that got the 401 and every
+  selected week after it stand in `skipped` with the reason code `SESSION_ENDED`; weeks skipped before keep their own reason. The code is the web tier's own and does not enter the reason-code table of `J/core.js`. The page then says both numbers of today and, after them, the sentence above, as one warning; no new text. It does not read the list again; it takes the tick from the approved weeks and keeps the others, so
+  the result stays readable and the button can be pressed again; the web tier reads the caller's open weeks anew, so an approved week is not approved a second time.
+- **What was typed stays:** unsaved hours and notes, the correction reason, the reason of a return, the category form, and on the settings page the chosen pool, the reason and the zone. The reminder
+  switch goes back to what the server holds (N-4).
+- **Timer chip:** Stop with a 401 says the sentence, keeps the chip and its elapsed time and does not ask for the timer again. When only the reading gets a 401, the chip is hidden and asks again when the tab is next
+  visible; today it is taken away for good. 403 and 404 stay as today.
+
+| Slice | Files (nothing else) | Tests |
+|---|---|---|
+| DL-17 | `frontend/Diten.Web/Controllers/TimeEntryController.cs`, `J/core.js`, `J/api.js`, `J/index.js`, `J/Approvals/details.js`, `J/Approvals/index.js`, `J/Categories/index.js`, `J/Settings/index.js`, `frontend/Diten.Web/wwwroot/assets/js/shared/timer-chip.js`, `V/_IndexL10n.cshtml`, `V/_ErrorL10n.cshtml`, `frontend/Diten.Web/Views/Shared/_TimerChip.cshtml`, the release note (its path stands in the work text) | `frontend/Diten.Web.Tests/Controllers/TimeEntrySessionAnswerTests.cs` (new), `frontend/Diten.Web.Tests/Controllers/TimeEntryProxyTests.cs` and `frontend/Diten.Web.Tests/Controllers/TimeEntryT2bRouteTests.cs` (SE-10, and **three expectations change on purpose:** `/TimeEntry/api/weeks/2026-W41`, `/TimeEntry/Approvals/api` and `/TimeEntry/Categories/api/manage` answer 401 instead of the redirect; the page addresses stay), `WT/time-entry-core.test.js`, `WT/time-entry-page.test.js`, `WT/time-entry-harness.js`, `WT/time-entry-t2b-admin.test.js`, `WT/time-entry-t3-reminder-settings.test.js`, `WT/time-entry-timer-chip.test.js`, `WT/time-entry-reason-code-bridge.test.js` |
+
+**Not in it:** the pages and scripts of other modules, the Task Center included; a shared rule in `Program.cs`.
+**Preconditions.** The approval row of the version that holds §21.11; K0 in the state §5.5 "Waiting" describes. **Hours** (estimate, not measured, without review): 3,5–5.
+**Done condition.** SE-1…SE-10 green through T-60; every sabotage executed, red output recorded, then reverted and green; Web build PASS. The timesheet is not shown to the owner for the trial and does not go live before
+DL-17, or a shared rule that meets SE-1…SE-10, is in.
 
 ---
 
@@ -1236,6 +1280,7 @@ Timer → draft: segments are summed per task-or-category per local day; the sum
 - **Finalizer runs twice for the same approval** → same `TaskTimeTotal` values (recomputation), segments already
   minimised stay minimised, one audit entry per effective change.
 - **Concurrency** (two saves of one week) → 409, "the record changed meanwhile; reload and retry".
+- **The session ends while a page is open (DL-17)** → the refused step stores nothing, the page says so, what was typed stays (§5.10). What an earlier step of the same chain or bulk approval stored stays stored.
 - **Unauthorized** — missing key → 403; approver opens a week not routed to them → 404; another tenant → 404, no
   metadata; approver reads a draft → 404 (D11).
 - **Typing while a save is in flight (K0)** → the typed value stays, the page says it is not saved yet, the next save
@@ -1711,11 +1756,27 @@ acceptance commit of each slice is in §27.
 **DL-16 — plain texts and one pop-up per action (§5.9; T-59)**
 - [ ] N-1 The changed and new texts exist in 7 languages; the hints are tied to their fields; only the meeting category has its own question.
 - [ ] N-2 Every action of categories, bulk approval and my week shows exactly one pop-up of the right kind, also when the list cannot be read again.
-- [ ] N-3 Bulk approval says how many were approved and how many skipped, and clears the selection.
+- [ ] N-3 Bulk approval says how many were approved and how many skipped, and clears the selection (when the session ended on the way: SE-10).
 - [ ] N-4 A refused save of the reminder switch puts the switch back; the reason stands in the notice line, a general error in one pop-up. The same for pool, timer switch and time zone.
 - [ ] N-5 A typed reason or zone does not go without asking: another form, another row's answer, leaving the page.
 - [ ] N-6 A wrong, empty or lettered order number is said at its field; nothing is sent.
 - [ ] N-7 No pop-up carries a person's name or the reason of a return.
+
+**DL-17 — an answer counts only when Time Entry gave it (§5.10; T-60)**
+- [ ] SE-1 Without a session every data action of `TimeEntryController`, with every method it accepts, answers 401 with JSON and without `Location`; the five pages still lead to the sign-in page.
+- [ ] SE-2 After a redirected answer or a 401 no page says that something was sent, taken back, started, approved, returned, added, stopped, saved, switched or installed, and each says the sentence of SE-7. This holds for every
+      write of the five pages and the chip, "attended" and "did not attend" included. On the week page it stands in the notice line, for a correction in the form's own error line;
+      "add selected" until K11 in its pop-up.
+- [ ] SE-3 After it the typed text of §5.10 is still on the page and the button can be pressed again.
+- [ ] SE-4 After it nothing is sent by itself — not the same request, not the next step of the chain, not a new reading of the week — and the page neither reloads nor leaves. (The two lists' own reading keeps the shared table's behaviour.)
+- [ ] SE-5 After signing in again, without reloading the page, the same button works: each request goes once and the normal answer is shown; the categories can be picked.
+- [ ] SE-6 Timer chip: Stop with a 401 or a redirected answer keeps the chip; a reading with a 401 hides it, and the next visible tab asks again.
+- [ ] SE-7 The sentence is the shared key `Auth.Error.SessionEnded` in 7 languages on all five pages and in the chip; the module has no copy. A 403 and every reason code keep their own sentence.
+- [ ] SE-8 Every `fetch` of the module's scripts and of the chip goes through one of the two functions; a new one that does not turns the test red.
+- [ ] SE-9 In a real browser, with the session ended while the page stays open: submit a week, approve one, return one with a reason, stop the timer where a company has it on. Nothing is stored (read again after signing
+      in) and nothing says it was.
+- [ ] SE-10 Bulk approval of five weeks whose third decision answers 401: exactly three decisions were sent; the answer holds two approved weeks and three with `SESSION_ENDED`; the page says both numbers and the sentence in
+      one warning, the list is not read again and the three weeks not approved stay ticked. Pressed again after signing in, only the open weeks are approved.
 
 ### Company time zone (§5.6; DL-11)
 
@@ -1775,7 +1836,7 @@ acceptance commit of each slice is in §27.
 
 HTTP-level (TestHost, as `TaskAssignmentWriteGuardHttpTests`) against **real Mongo** for every index-dependent rule;
 every guard gets a sabotage run (remove the rule, see red, restore, see green) recorded in the WP report. For DL-6
-(T-28…T-38) and for DL-8…DL-10 (T-39…T-48, T-55…T-57), DL-15 (T-58) and DL-16 (T-59) this is a done condition: each named sabotage is executed as written, its red output (test name + failing
+(T-28…T-38) and for DL-8…DL-10 (T-39…T-48, T-55…T-57), DL-15 (T-58), DL-16 (T-59) and DL-17 (T-60) this is a done condition: each named sabotage is executed as written, its red output (test name + failing
 assertion line) goes into the acceptance evidence, and a sabotage that stays green blocks acceptance (§5.4).
 
 | # | Decision | Test | Sabotage |
@@ -1839,6 +1900,7 @@ assertion line) goes into the acceptance evidence, and a sabotage that stays gre
 | T-57 | K12 | HTTP + Mongo and page test: K12-1…K12-11. Fixtures: two people, the same user id in two tenants, an approved week with a correction draft, a holiday, a half day; one person with 65 stored weeks in a row up to last week, three of the newest with two revisions, and nothing stored for this week: 60 rows, `Total` = 66; another person with exactly 60 rows | drop the user bound; drop the tenant bound; drop the permission; list both revisions; count future days; call the calendar provider per week (call counter); ask all weeks as one range (no day comes back); read the rows per week (read counter); cut by revisions instead of weeks; answer the number of rows shown as `Total`; drop the sentence about older weeks; leave the "Not started" rows out of `Total`; show the sentence about older weeks also with 60 rows; show an empty week before the first one, or a sixth; write a week while reading; leave the year out of the request; take the choices from the rows; accept a malformed `year`; write 0 for an unreadable target; open the list instead of the week for `?week=`; lose search, filter or page on the way back; leave unsaved time without asking |
 | T-58 | DL-15 | HTTP + Mongo and page test: D8M-1…D8M-18. Mongo runs with transactions | drop the selection check; write while reading the week; bring an unanswered invitation's row selected; put the old invitation filter back; take the transaction off, one run per write; offer a declined invitation; offer a pending invitation whose attendance was left empty; offer a later-entered meeting before its minutes are published; say "unanswered" on it; show the target sentence on it although it fits the target; count a cleared row; accept the same meeting twice; drop the person bound; drop the tenant bound; ignore the target; forget the earlier selected meeting; let the page compute the rule itself (the fixture gives the opposite); break the shared rule → week and list are both red; add the waiting time to the total; read meetings per week (read counter); write the same sentence for save and submit; submit although one meeting failed; leave the meetings out of the submit box; let a row over 16 hours be selected; offer or write in a submitted week; bring a dismissed meeting back from the minutes; take back "Did not attend" without the condition; let "Attended" write while a cell has an unreadable duration |
 | T-59 | DL-16 | Page tests: N-1…N-7 | show the second pop-up again, one run per place; drop each of the three new ones; go back to `list.reload()`; say `success` with skipped weeks; write a `page` refusal as a pop-up too and a general one into the line too; drop the question, one run per form; let another row's answer clear the reason; read letters as 0; leave one language in English; leave the switch in the refused position; keep the selection after bulk approval; put a person's name or the return reason into a pop-up |
+| T-60 | DL-17 | HTTP through the real web pipeline, without a session: SE-1; the actions are found by reflection: the five page actions are named in the test and every other action must carry the marker, so a new one without it is red. The three bridge files are read for the key by name; every script under `J/` and the chip is scanned for `fetch(`. Page tests with an answer `redirected: true, ok: true, status: 200` and an HTML body, and the same with a plain 401, for every write: SE-2…SE-8. Bulk approval with a gateway that answers 401 to the third decision, and the page with that answer, its list built with a stand-in that counts the readings and with real tick boxes: SE-10. Real browser: SE-9 | take the marker off, one run per action → red; put it on a page action → red; drop the `redirected` check, one run for each of the two functions; read `response.ok` directly in one script, one run per script; clear the return reason, the correction reason and the category form before the answer, one run each; call `handleUnauthorized` after a 401; send the request a second time; take the chip away on a 401; hide the chip after Stop with a 401; leave the bridge out, one run per file; write the sentence into the module; let the chain go on after a 401, one run each for the save, the reading in between and a meeting; remember the failed categories; send the old version at the next press; accept a meeting again that was already added; answer `toast` for a 401; say `ReminderSaveFailed` for a 401; say the sentence for a 403; add a `fetch` in a file the test does not name; leave the button closed after a 401, one run per page and the chip; clear the switch reason, the chosen pool or the zone, one run each; go on with the next week after a 401 in bulk approval; leave the sentence out of its result; read the list again after it; clear the selection after it; leave an approved week ticked; answer without `SESSION_ENDED` |
 
 Plus: build PASS (Platform, Web, gateway once routed); `verify_datatable_page.py --area TimeEntry --module Categories
 --reference slim` and `--module Approvals`, and, from K12, `--module Weeks` (the grid page and the T4a Team totals page are expected to be skipped by
@@ -1863,6 +1925,7 @@ user** as approver.
 - [ ] **DL-8…DL-10 acceptance:** every sabotage in §17 T-39…T-48 and T-55…T-57 executed, red output recorded, none stayed green (§5.5
       done condition).
 - [ ] **DL-15 and DL-16 acceptance:** the same for T-58 (§5.8) and T-59 (§5.9). For DL-8, DL-15 and DL-16 also: the owner looked at the built pages again and said so (§21.9).
+- [ ] **DL-17 acceptance:** the same for T-60 (§5.10), before the owner's trial and before go-live.
 - [ ] **DL-11 acceptance:** every sabotage in §17 T-50 and T-51 executed, red output recorded, none stayed green (§5.6
       done condition); S-1 answered or a dated deviation recorded (§25).
 - [ ] **DL-12 acceptance:** every sabotage of T-52 executed, red output recorded, none stayed green (§5.7 done condition).
@@ -2003,12 +2066,13 @@ E-mails come in the person's language, then the tenant's, then English (N7).
 Written from the code and the design; not rehearsed.
 
 - **Order.** Deploy Platform first, then Web. Roll back **Web first, then Platform**.
-- **One slice.** Each slice is its own commit set and is reverted latest first; K0, K11, K2, K3, K1, K12, DL-15, DL-16 and K7 share `index.js` or `core.js`, so an earlier one is not reverted while a later one stays.
+- **One slice.** Each slice is its own commit set and is reverted latest first; K0, DL-17, K11, K2, K3, K1, K12, DL-15, DL-16 and K7 share `index.js` or `core.js`, so an earlier one is not reverted while a later one stays.
   K4, K6, K8, K9 and K10 are part of K11 and go back with it. No slice has a data migration, new collection, index or permission key; K12 alone has a new endpoint.
 - **K11** — page and style, plus one server part that writes `DeletedAt` and `UpdatedBy` on a removed row; that part may stay when the page goes back. If Platform goes back too, the older version ignores `DeletedAt`; rows already removed keep it and stay removed; what stands on it (K2, K3, K1, K12, DL-15, DL-16) goes back first.
 - **K12** — Web first: `/TimeEntry` opens the current week again and links with `?week=` keep working; then the endpoint. Nothing is stored.
 - **DL-15** — Web first, then Platform. Rows already written stay valid ordinary meeting rows; a meeting whose invitation was never answered is then no longer offered, but an accepted one stays.
 - **DL-16** — page only; texts of 7 languages go back together.
+- **DL-17** — Web only, nothing is stored. It is not taken back alone while the timesheet is in use; what was written after it in the same files (K11, K2, K3, K1, K12, DL-15, DL-16, K7) goes back first.
 - **K0, K2** — page only. Reverting brings the old behaviour back; reverting K0 also brings back the silent
   loss, so if K0 cannot stay the timesheet is taken out of use, not run without it.
 - **K1, K3** — additive answer fields. An old Web ignores them (K3 without the heading: finished tasks appear among the
@@ -2062,6 +2126,7 @@ release commit. Slice acceptance commits: §27.
 
 Deferred, each needs its own FU / pack / backlog line:
 
+- A shared rule for all modules about an ended session; the marker of DL-17 may then stay (§5.10).
 - Leave balances, absence records, attendance, schedules/rosters (the rest of MOD-0280).
 - Overtime calculation; payroll export (MOD-0279); clock terminals.
 - Cost / billable rates (Z-4 "cost" use).
@@ -2445,6 +2510,24 @@ Version `40224bf8…` was read as a whole by an independent reviewer on 2027-01-
 
 **Which version a slice waits for is decided by this section alone.** Where §5.7, §5.9, §23, §25 or §27 makes "this version" a condition for the code of DL-8 (without K11-16, its button and K12), DL-9, DL-10 or DL-13…DL-16, it means the approval row of `40224bf8…` or of a later version. K11-16, its button, K12 and DL-6 need the approval row of the version that holds this section, or of a later one. The second approver's answers of 2026-12-31 do not cover `DeletedAt`; that answer is given anew before the code of K11-16.
 
+### 21.11 An answer counts only when Time Entry gave it (2027-01-01)
+
+Decided by Control Tower on 2027-01-01 after reading the pages of the module; a rule for all modules may follow and is not part of this pack.
+
+| Point | Settled as |
+|---|---|
+| Slice | DL-17, after K0 and, when approved in time, before K11; never dropped for time (§5.5) |
+| Sentence | the shared `Auth.Error.SessionEnded`; no new text |
+| After a 401 on a write | the page stays, what was typed stays, nothing is sent again by itself |
+| Person sent to another page than the sign-in page | read as 401 too; the sentence asks to sign in again, and the sign-in leads on to that page |
+| Task Center | not in this slice; no file of MOD-0024 changes |
+| Bulk approval when the session ends on the way | the weeks already approved count, the rest count as skipped and the same sentence says why (SE-10) |
+
+**Waits for this version:** the code of DL-17 only. §21.10 stays the rule for every other slice; K11 is written after DL-17, or, if this version is not approved when K0 is finished, before it, and DL-17 then changes the
+files where K11 put the functions.
+
+---
+
 ## 22. Legal — must confirm before go-live (not a start blocker)
 
 > **Operating instruction (R7):** the timer ships **off** for every legal entity. A tenant admin must **not** switch
@@ -2493,8 +2576,9 @@ and 5.
 | **DL-14 — timer text** (Web; §5.7) | an honest sentence when a timer action is refused | as DL-12; DL-8…DL-10 finished (same files); the owner's word for the MOD-0024 file | the timer's behaviour |
 | **DL-15 — meetings from the minutes** (Platform + Web; §5.8) | D8-M: a meeting the minutes confirm stands ready, the person saves it | this version's review + approval row; V-2; DL-12 accepted (same test file); DL-8 accepted (same pages and list) | a declined invitation; the system writing the row by itself |
 | **DL-16 — plain texts and pop-ups** (Web; §5.9) | plain texts on settings and categories; one pop-up per action; three losses closed | this version's review + approval row; DL-11 in main; K0 and K11 accepted; K1 too for the pop-ups (same files) | the export pop-up; the shared list component |
+| **DL-17 — an answer counts only when Time Entry gave it** (Web; §5.10) | 401 with JSON for the data actions; a redirected answer is not ok; the shared sentence; typed text stays | review + approval row of the version that holds §21.11; K0 written (same files); before K11 when approved in time (§21.11) | the Task Center's requests; a shared rule for all modules |
 
-DL kimlikleri (CT-APR-02): §27 Teslim dilimleri. T1a = DL-1, T1b = DL-2, T2a = DL-3, T2b = DL-4, T3 = DL-5, T4a = DL-6, T4b = DL-7, K0–K3 + K10 + K11 (with K9, K8, K6, K4) + K12 = DL-8, K7 = DL-9, K5 = DL-10, company time zone = DL-11, long meeting = DL-12, company check = DL-13, timer text = DL-14, meetings from the minutes = DL-15, plain texts and pop-ups = DL-16. Her WP prompt'u `Kapsanan dilim:` satırında bu kimlikleri yazar.
+DL kimlikleri (CT-APR-02): §27 Teslim dilimleri. T1a = DL-1, T1b = DL-2, T2a = DL-3, T2b = DL-4, T3 = DL-5, T4a = DL-6, T4b = DL-7, K0–K3 + K10 + K11 (with K9, K8, K6, K4) + K12 = DL-8, K7 = DL-9, K5 = DL-10, company time zone = DL-11, long meeting = DL-12, company check = DL-13, timer text = DL-14, meetings from the minutes = DL-15, plain texts and pop-ups = DL-16, an answer counts only when Time Entry gave it = DL-17. Her WP prompt'u `Kapsanan dilim:` satırında bu kimlikleri yazar.
 
 ---
 
@@ -2589,3 +2673,4 @@ pack status.
 | DL-14 | Honest text for a refused timer action on My Timesheet and in the Task Center (Web; DL-11'e dayanır; MOD-0024 dosyası için sahibin sözü gerekir; dosyalar ve bitti tanımı §5.7; T-54 bozma testleri koşulur; tahmin 1–1,5 saat, sayaç açılmadan önce) | Small corrections after DL-11, Acceptance Criteria (per decision; each maps to a test in §17), Test Expectations, Small corrections (2026-12-26) | E4 | plan kimliği yok | plan satırı yok | yazıldı 2026-12-26; inceleme, onay satırı ve MOD-0024 dosya izni bekliyor |
 | DL-15 | D8-M — a meeting the published minutes confirm stands ready in the week and is written by the person's save (Platform + Web; DL-8 ve DL-12'ye dayanır; dosyalar ve bitti tanımı §5.8; T-58 bozma testleri koşulur; tahmin 8,5–11 saat; süre yetmezse ilk ertelenen iştir) | The simple week page, Validation Rules, Failure Path to Verify, Acceptance Criteria (per decision; each maps to a test in §17), Test Expectations, The simple week page and small texts (2026-12-29) | E4 | plan kimliği yok | plan satırı yok | yazıldı 2026-12-29; listelenen satırlar için ikinci onaylayanın yanıtı 2026-12-31'de alındı; inceleme ve onay satırı bekliyor |
 | DL-16 | Plain texts on settings and categories, one pop-up per action, three losses closed (Web; DL-8 ve DL-11'e dayanır; dosyalar ve bitti tanımı §5.9; T-59 bozma testleri koşulur; tahmin 3,75–4,5 saat) | Plain texts and one pop-up per action, Acceptance Criteria (per decision; each maps to a test in §17), Test Expectations, The simple week page and small texts (2026-12-29) | E4 | plan kimliği yok | plan satırı yok | yazıldı 2026-12-29; inceleme ve onay satırı bekliyor |
+| DL-17 | An answer counts only when Time Entry gave it: 401 with JSON, a redirected answer is not ok, the shared sentence, typed text stays (Web; DL-3 ve DL-4'e, sırada DL-8'in K0 parçasına dayanır; dosyalar ve bitti tanımı §5.10; T-60 bozma testleri koşulur; tahmin 3,5–5 saat; süre yetmezse bırakılmaz) | An answer counts only when Time Entry gave it, Failure Path to Verify, Acceptance Criteria (per decision; each maps to a test in §17), Test Expectations, An answer counts only when Time Entry gave it (2027-01-01) | E4 | plan kimliği yok | plan satırı yok | yazıldı 2027-01-01; inceleme ve onay satırı bekliyor |
