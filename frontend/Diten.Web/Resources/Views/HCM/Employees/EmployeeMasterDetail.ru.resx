@@ -29,16 +29,15 @@
   <data name="FirstName" xml:space="preserve"><value>Имя</value></data>
   <data name="HiddenByPermission" xml:space="preserve"><value>Скрыто: нет прав</value></data>
   <data name="HistoryEmpty" xml:space="preserve"><value>Истории пока нет.</value></data>
-  <data name="HistoryMore" xml:space="preserve"><value>Показать ещё</value></data>
+  <data name="HistoryMore" xml:space="preserve"><value>Показать Ещё</value></data>
   <data name="LastName" xml:space="preserve"><value>Фамилия</value></data>
   <data name="LegalEntity" xml:space="preserve"><value>Компания</value></data>
   <data name="Manager" xml:space="preserve"><value>Руководитель</value></data>
   <data name="MiddleName" xml:space="preserve"><value>Отчество</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>Мобильный телефон</value></data>
-  <data name="NameForbidden" xml:space="preserve"><value>Нет прав на просмотр названия</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>Не найдено</value></data>
   <data name="NameRemoved" xml:space="preserve"><value>Удалено</value></data>
-  <data name="NameUnavailable" xml:space="preserve"><value>Не удалось прочитать название</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>Не удалось прочитать</value></data>
   <data name="NotEntered" xml:space="preserve"><value>Не заполнено</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Подразделение</value></data>
   <data name="Owner" xml:space="preserve"><value>Автор заявки</value></data>
@@ -56,9 +55,7 @@
   <data name="StatusPendingApproval" xml:space="preserve"><value>Ожидает согласования</value></data>
   <data name="StatusPendingStart" xml:space="preserve"><value>Ожидает выхода</value></data>
   <data name="SubmittedDate" xml:space="preserve"><value>Отправлено</value></data>
-  <data name="TabContact" xml:space="preserve"><value>Контакты</value></data>
   <data name="TabEmployment" xml:space="preserve"><value>Работа и договор</value></data>
-  <data name="TabGeneral" xml:space="preserve"><value>Общее</value></data>
   <data name="TabHistory" xml:space="preserve"><value>История</value></data>
   <data name="ValueChanged" xml:space="preserve"><value>изменено</value></data>
   <data name="ValueHidden" xml:space="preserve"><value>скрыто</value></data>
@@ -79,13 +76,72 @@
   <data name="LinkedPerson" xml:space="preserve"><value>Связанный человек</value></data>
   <data name="DecisionSamePerson" xml:space="preserve"><value>Тот же человек</value></data>
   <data name="DecisionDifferentPerson" xml:space="preserve"><value>Другой человек</value></data>
-  <data name="CancelDraft" xml:space="preserve"><value>Отменить черновик</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>Отменить Черновик</value></data>
   <data name="CancelDraftTitle" xml:space="preserve"><value>Отменить этот черновик?</value></data>
   <data name="CancelDraftText" xml:space="preserve"><value>Заявка будет закрыта, и её больше нельзя изменить. Запись и её история сохраняются.</value></data>
   <data name="CancelReason" xml:space="preserve"><value>Причина</value></data>
   <data name="CancelReasonInvalid" xml:space="preserve"><value>Укажите причину длиной от 3 до 500 символов.</value></data>
-  <data name="CancelDraftKeep" xml:space="preserve"><value>Оставить черновик</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>Оставить Черновик</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>Черновик отменён.</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>Заявка тем временем изменилась. Обновите страницу и повторите попытку.</value></data>
+  <data name="CancelForbidden" xml:space="preserve"><value>У вас нет прав на отмену этого черновика. Заявку о приёме на работу, касающуюся вас, вы тоже не можете отменить.</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Сотрудники</value></data>
+  <data name="TabPersonal" xml:space="preserve"><value>Личные данные</value></data>
+  <data name="TabBackground" xml:space="preserve"><value>Образование и опыт</value></data>
+  <data name="TabDocuments" xml:space="preserve"><value>Документы</value></data>
+  <data name="TabLeave" xml:space="preserve"><value>Отпуск и имущество</value></data>
+  <data name="ProfileSections" xml:space="preserve"><value>Разделы профиля</value></data>
+  <data name="RecordSummary" xml:space="preserve"><value>Сводка записи</value></data>
+  <data name="RecordSummaryText" xml:space="preserve"><value>Номер, должность и статус.</value></data>
+  <data name="People" xml:space="preserve"><value>Люди</value></data>
+  <data name="PeopleManagerText" xml:space="preserve"><value>Руководитель.</value></data>
+  <data name="ManagerFromPosition" xml:space="preserve"><value>Из должности</value></data>
+  <data name="NumberNotGiven" xml:space="preserve"><value>Табельный номер не присвоен</value></data>
+  <data name="HistoryText" xml:space="preserve"><value>Кто, когда и что сделал. Сначала новые.</value></data>
+  <data name="NoRecord" xml:space="preserve"><value>Нет записи</value></data>
+  <data name="NoRecordsYet" xml:space="preserve"><value>Записей пока нет.</value></data>
+  <data name="NoFilesYet" xml:space="preserve"><value>Файлов пока нет.</value></data>
+  <data name="GroupDeparture" xml:space="preserve"><value>Увольнение</value></data>
+  <data name="GroupDepartureText" xml:space="preserve"><value>День и причина ухода.</value></data>
+  <data name="NoticeDate" xml:space="preserve"><value>Дата уведомления</value></data>
+  <data name="LastWorkingDay" xml:space="preserve"><value>Последний рабочий день</value></data>
+  <data name="DepartureReason" xml:space="preserve"><value>Причина увольнения</value></data>
+  <data name="Rehire" xml:space="preserve"><value>Можно принять снова?</value></data>
+  <data name="GroupExitInterview" xml:space="preserve"><value>Выходное интервью</value></data>
+  <data name="GroupExitInterviewText" xml:space="preserve"><value>Беседа при увольнении.</value></data>
+  <data name="InterviewDate" xml:space="preserve"><value>Дата беседы</value></data>
+  <data name="NewWorkplace" xml:space="preserve"><value>Новое место работы</value></data>
+  <data name="LeavePaid" xml:space="preserve"><value>Оплачен ли остаток отпуска?</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Отзыв</value></data>
+  <data name="GroupLeave" xml:space="preserve"><value>Отпуск</value></data>
+  <data name="GroupLeaveText" xml:space="preserve"><value>Из модуля отпусков; здесь только показывается.</value></data>
+  <data name="LeaveBalance" xml:space="preserve"><value>Остаток ежегодного отпуска</value></data>
+  <data name="LeaveApprover" xml:space="preserve"><value>Согласует отпуск</value></data>
+  <data name="HolidayCalendar" xml:space="preserve"><value>Календарь праздников</value></data>
+  <data name="GroupItems" xml:space="preserve"><value>Выданное имущество</value></data>
+  <data name="GroupItemsText" xml:space="preserve"><value>Компьютер, телефон и другое имущество, выданное сотруднику.</value></data>
+  <data name="Item" xml:space="preserve"><value>Предмет</value></data>
+  <data name="SerialNumber" xml:space="preserve"><value>Серийный номер</value></data>
+  <data name="IssuedOn" xml:space="preserve"><value>Дата выдачи</value></data>
+  <data name="ReturnedOn" xml:space="preserve"><value>Дата возврата</value></data>
+  <data name="FullName" xml:space="preserve"><value>ФИО</value></data>
+  <data name="DraftCancelFailed" xml:space="preserve"><value>Не удалось отменить черновик. Повторите попытку.</value></data>
+  <data name="SummaryPersonText" xml:space="preserve"><value>Компания, человек и рабочая почта.</value></data>
+  <data name="SummaryJobText" xml:space="preserve"><value>Должность, руководитель и договор.</value></data>
+  <data name="SummaryContactText" xml:space="preserve"><value>Личная почта и телефон.</value></data>
+  <data name="RecordSummaryRequestText" xml:space="preserve"><value>Номер, отправка и статус.</value></data>
+  <data name="RequestActions" xml:space="preserve"><value>Действия</value></data>
+  <data name="RequestActionsText" xml:space="preserve"><value>Этот черновик открыл другой человек; вы можете только отменить его.</value></data>
+  <data name="PeopleText" xml:space="preserve"><value>Руководитель и тот, кто внёс запись.</value></data>
+  <data name="EnteredBy" xml:space="preserve"><value>Внёс запись</value></data>
+  <data name="NumberAfterApproval" xml:space="preserve"><value>Появится после согласования</value></data>
+  <data name="NotSubmitted" xml:space="preserve"><value>Не отправлена</value></data>
+  <data name="NoDecision" xml:space="preserve"><value>Решение не записано</value></data>
+  <data name="LookedRecords" xml:space="preserve"><value>Просмотренные записи:</value></data>
+  <data name="ChosenRecord" xml:space="preserve"><value>Выбранная запись:</value></data>
+  <data name="CancelledReason" xml:space="preserve"><value>Причина отмены</value></data>
+  <data name="DecisionSamePersonEmployed" xml:space="preserve"><value>Тот же человек, уже работает</value></data>
+  <data name="DecisionSamePersonRequest" xml:space="preserve"><value>Тот же человек, есть открытая заявка</value></data>
+  <data name="PeopleNoManager" xml:space="preserve"><value>У этой должности нет руководителя.</value></data>
+  <data name="PeopleManagerLater" xml:space="preserve"><value>Руководитель подставится после выбора должности.</value></data>
 </root>

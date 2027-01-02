@@ -1,0 +1,19 @@
+@using Diten.Web.Models.HCM.Employees
+@using Diten.Web.Views.HCM.Employees
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<EmployeeMasterDetail> Localizer
+@inject IHtmlLocalizer<EmployeeDraftCreate> FormText
+@{
+    Func<string, string> text = key => FormText[key].Value;
+    var lists = new[]
+    {
+        EmployeeClosedGroups.Education(text), EmployeeClosedGroups.PreviousJobs(text), EmployeeClosedGroups.Skills(text),
+        EmployeeClosedGroups.Languages(text), EmployeeClosedGroups.Certificates(text)
+    };
+}
+
+<partial name="~/Views/Shared/Components/PreviewField/_PreviewCard.cshtml" model='EmployeeProfileCards.Closed("hcm-detail-", EmployeeClosedGroups.About(text), Localizer["NotEntered"].Value)' />
+@foreach (var list in lists)
+{
+    <partial name="~/Views/HCM/Employees/_DetailEmptyList.cshtml" model='new PlainCard(list.Title, list.Description, list.Icon, Localizer["NoRecordsYet"].Value)' />
+}

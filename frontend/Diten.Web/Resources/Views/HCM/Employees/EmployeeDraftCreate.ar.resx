@@ -19,9 +19,9 @@
   <data name="UnsavedChangesText" xml:space="preserve"><value>سيُفقد ما كتبته منذ آخر حفظ.</value></data>
   <data name="UnsavedChangesConfirm" xml:space="preserve"><value>تجاهل التغييرات</value></data>
   <data name="UnsavedChangesStay" xml:space="preserve"><value>البقاء في النموذج</value></data>
-  <data name="StepIdentity" xml:space="preserve"><value>الهوية والتوظيف</value></data>
-  <data name="StepPlacement" xml:space="preserve"><value>التعيين والعقد</value></data>
-  <data name="StepContact" xml:space="preserve"><value>بيانات الاتصال الشخصية</value></data>
+  <data name="StepIdentity" xml:space="preserve"><value>الشركة والشخص</value></data>
+  <data name="StepPlacement" xml:space="preserve"><value>العمل والعقد</value></data>
+  <data name="StepContact" xml:space="preserve"><value>الاتصال</value></data>
   <data name="StepReview" xml:space="preserve"><value>المراجعة</value></data>
   <data name="Next" xml:space="preserve"><value>التالي</value></data>
   <data name="Previous" xml:space="preserve"><value>السابق</value></data>
@@ -51,19 +51,16 @@
   <data name="WorkFullTime" xml:space="preserve"><value>دوام كامل</value></data>
   <data name="WorkPartTime" xml:space="preserve"><value>دوام جزئي</value></data>
   <data name="DateOfBirthOnRecord" xml:space="preserve"><value>موجود في السجل</value></data>
-  <data name="NameLockedNote" xml:space="preserve"><value>الاسم مأخوذ من الشخص المطابق ولا يمكن تغييره هنا.</value></data>
-  <data name="PermissionRequired" xml:space="preserve"><value>يلزم الإذن {0}.</value></data>
+  <data name="NameLockedNote" xml:space="preserve"><value>الاسم مأخوذ من الشخص المطابق ولا يمكن تغييره هنا. إذا كان خاطئًا فغيّر قرار الشخص المشابه في خطوة المراجعة.</value></data>
   <data name="NeedsCompany" xml:space="preserve"><value>اختر الشركة أولاً</value></data>
   <data name="NeedsUnit" xml:space="preserve"><value>اختر الوحدة أولاً</value></data>
   <data name="NeedsStart" xml:space="preserve"><value>أدخل تاريخ البدء أولاً</value></data>
   <data name="SelectionRemoved" xml:space="preserve"><value>القيمة المختارة لم تعد مناسبة وأُزيلت: {0}.</value></data>
   <data name="AssignedToSameEmail" xml:space="preserve"><value>مُسند إلى هذا البريد المهني</value></data>
-  <data name="NoManager" xml:space="preserve"><value>لا يوجد مدير</value></data>
   <data name="NameUnavailable" xml:space="preserve"><value>تعذرت القراءة</value></data>
   <data name="LegalEntitySearching" xml:space="preserve"><value>جارٍ البحث…</value></data>
   <data name="LegalEntityNoMatches" xml:space="preserve"><value>لا توجد شركة مطابقة</value></data>
   <data name="NotEntered" xml:space="preserve"><value>لم يُدخل</value></data>
-  <data name="SummaryTitle" xml:space="preserve"><value>البيانات المدخلة</value></data>
   <data name="MissingTitle" xml:space="preserve"><value>حقول إلزامية ناقصة</value></data>
   <data name="ErrorsTitle" xml:space="preserve"><value>قيم تحتاج إلى تصحيح</value></data>
   <data name="ReviewReady" xml:space="preserve"><value>جاهز</value></data>
@@ -92,9 +89,8 @@
   <data name="SaveDecision" xml:space="preserve"><value>حفظ القرار</value></data>
   <data name="ChooseCandidate" xml:space="preserve"><value>اختر أحد الخيارات أولاً.</value></data>
   <data name="CandidateEmployee" xml:space="preserve"><value>سجل موظف</value></data>
-  <data name="CandidateRequest" xml:space="preserve"><value>طلب توظيف مفتوح</value></data>
+  <data name="CandidateRequest" xml:space="preserve"><value>طلب التحاق مفتوح</value></data>
   <data name="CandidateDirectory" xml:space="preserve"><value>شخص في الدليل</value></data>
-  <data name="CandidateNotSelectable" xml:space="preserve"><value>لديه عمل مفتوح فلا يمكن اختياره.</value></data>
   <data name="MatchSameEmail" xml:space="preserve"><value>البريد نفسه</value></data>
   <data name="MatchSameNameAndBirthDate" xml:space="preserve"><value>الاسم وتاريخ الميلاد نفسهما</value></data>
   <data name="MatchSameNameInDirectory" xml:space="preserve"><value>الاسم نفسه</value></data>
@@ -132,4 +128,153 @@
   <data name="DateLetterDay" xml:space="preserve"><value>يوم</value></data>
   <data name="DateLetterMonth" xml:space="preserve"><value>شهر</value></data>
   <data name="DateLetterYear" xml:space="preserve"><value>سنة</value></data>
+  <data name="StepListLabel" xml:space="preserve"><value>خطوات النموذج</value></data>
+  <data name="StepCompleted" xml:space="preserve"><value>مكتملة</value></data>
+  <data name="StepHasError" xml:space="preserve"><value>فيها حقل يجب تصحيحه</value></data>
+  <data name="StepIdentityText" xml:space="preserve"><value>الشركة والاسم والبريد المهني</value></data>
+  <data name="StepPlacementText" xml:space="preserve"><value>الوحدة والمنصب والعقد</value></data>
+  <data name="StepContactText" xml:space="preserve"><value>البريد الشخصي والهاتف</value></data>
+  <data name="StepContactAddress" xml:space="preserve"><value>الاتصال والعنوان</value></data>
+  <data name="StepContactAddressText" xml:space="preserve"><value>الهاتف والعنوان والطوارئ</value></data>
+  <data name="StepPersonal" xml:space="preserve"><value>بيانات شخصية وحساسة</value></data>
+  <data name="StepPersonalText" xml:space="preserve"><value>الهوية والصحة والأجر</value></data>
+  <data name="StepBackground" xml:space="preserve"><value>التعليم والخبرة</value></data>
+  <data name="StepBackgroundText" xml:space="preserve"><value>الدراسة والأعمال والمهارات</value></data>
+  <data name="StepDocuments" xml:space="preserve"><value>المستندات</value></data>
+  <data name="StepDocumentsText" xml:space="preserve"><value>العقد والوثائق</value></data>
+  <data name="StepReviewText" xml:space="preserve"><value>راجِع</value></data>
+  <data name="UnreadableTitle" xml:space="preserve"><value>تعذّر فتح هذه المسودة</value></data>
+  <data name="UnreadableWhat" xml:space="preserve"><value>تعذّرت قراءة تاريخ الميلاد أو البريد الشخصي أو رقم الجوال المسجّل. أُغلقت المسودة حتى لا تظهر معلومات خاطئة.</value></data>
+  <data name="UnreadableDo" xml:space="preserve"><value>ألغِ هذه المسودة ثم أضف الموظف من جديد. وإذا تكرر ذلك فأبلغ مسؤول النظام.</value></data>
+  <data name="GroupCompany" xml:space="preserve"><value>الشركة والبدء</value></data>
+  <data name="GroupCompanyText" xml:space="preserve"><value>الشركة التي سيعمل فيها ويوم بدء العمل.</value></data>
+  <data name="GroupPerson" xml:space="preserve"><value>الشخص</value></data>
+  <data name="GroupPersonText" xml:space="preserve"><value>الاسم كما في الهوية والبريد المهني.</value></data>
+  <data name="GroupRole" xml:space="preserve"><value>الوظيفة</value></data>
+  <data name="GroupRoleText" xml:space="preserve"><value>الوحدة والمنصب. يأتي المدير من المنصب.</value></data>
+  <data name="GroupContract" xml:space="preserve"><value>العقد</value></data>
+  <data name="GroupContractText" xml:space="preserve"><value>نوع العقد وتواريخه.</value></data>
+  <data name="GroupJobExtra" xml:space="preserve"><value>بيانات عمل إضافية</value></data>
+  <data name="GroupJobExtraText" xml:space="preserve"><value>الدرجة ومكان العمل والوردية.</value></data>
+  <data name="GroupContact" xml:space="preserve"><value>الاتصال الشخصي</value></data>
+  <data name="GroupContactText" xml:space="preserve"><value>بريد وهاتف خارج العمل.</value></data>
+  <data name="GroupAddress" xml:space="preserve"><value>العنوان</value></data>
+  <data name="GroupAddressText" xml:space="preserve"><value>مكان السكن.</value></data>
+  <data name="GroupEmergency" xml:space="preserve"><value>جهة اتصال الطوارئ</value></data>
+  <data name="GroupEmergencyText" xml:space="preserve"><value>الشخص الذي يُتصل به عند الطوارئ.</value></data>
+  <data name="GroupPersonal" xml:space="preserve"><value>شخصي</value></data>
+  <data name="GroupPersonalText" xml:space="preserve"><value>اللقب والجنسية والحالة الاجتماعية.</value></data>
+  <data name="GroupIdentity" xml:space="preserve"><value>الهوية وجواز السفر وإذن العمل</value></data>
+  <data name="GroupIdentityText" xml:space="preserve"><value>أرقام الوثائق الرسمية وتواريخ انتهائها.</value></data>
+  <data name="GroupHealth" xml:space="preserve"><value>الصحة</value></data>
+  <data name="GroupHealthText" xml:space="preserve"><value>فصيلة الدم والتأمين.</value></data>
+  <data name="GroupPay" xml:space="preserve"><value>الأجر والمصرف</value></data>
+  <data name="GroupPayText" xml:space="preserve"><value>الأجر والحساب الذي يُدفع إليه.</value></data>
+  <data name="GroupDependants" xml:space="preserve"><value>المُعالون</value></data>
+  <data name="GroupDependantsText" xml:space="preserve"><value>الزوج والأولاد وغيرهم ممن يعولهم.</value></data>
+  <data name="GroupAbout" xml:space="preserve"><value>نبذة</value></data>
+  <data name="GroupAboutText" xml:space="preserve"><value>تعرّف بالشخص في بضع جمل.</value></data>
+  <data name="GroupEducation" xml:space="preserve"><value>التعليم</value></data>
+  <data name="GroupEducationText" xml:space="preserve"><value>المدارس التي أتمّها.</value></data>
+  <data name="GroupPreviousJobs" xml:space="preserve"><value>الأعمال السابقة</value></data>
+  <data name="GroupPreviousJobsText" xml:space="preserve"><value>أماكن عمله السابقة.</value></data>
+  <data name="GroupSkills" xml:space="preserve"><value>المهارات</value></data>
+  <data name="GroupSkillsText" xml:space="preserve"><value>المهارات المستخدمة في العمل ومستواها.</value></data>
+  <data name="GroupLanguages" xml:space="preserve"><value>اللغات الأجنبية</value></data>
+  <data name="GroupLanguagesText" xml:space="preserve"><value>اللغات التي يعرفها ومستواها.</value></data>
+  <data name="GroupCertificates" xml:space="preserve"><value>الشهادات</value></data>
+  <data name="GroupCertificatesText" xml:space="preserve"><value>وثائق التدريب والكفاءة التي قد تنتهي صلاحيتها.</value></data>
+  <data name="GroupDocuments" xml:space="preserve"><value>الوثائق</value></data>
+  <data name="GroupDocumentsText" xml:space="preserve"><value>عقد العمل والهوية والشهادة وملفات مشابهة.</value></data>
+  <data name="SystemUser" xml:space="preserve"><value>مستخدم النظام</value></data>
+  <data name="SeeRecords" xml:space="preserve"><value>عرض السجلات</value></data>
+  <data name="FirstNameHint" xml:space="preserve"><value>الاسم كما في الهوية</value></data>
+  <data name="MiddleNameHint" xml:space="preserve"><value>إن وجد</value></data>
+  <data name="LastNameHint" xml:space="preserve"><value>اسم العائلة كما في الهوية</value></data>
+  <data name="WorkEmailHint" xml:space="preserve"><value>name.surname@company.com</value></data>
+  <data name="PersonalEmailHint" xml:space="preserve"><value>name@example.com</value></data>
+  <data name="MobilePhoneHint" xml:space="preserve"><value>+90 5XX XXX XX XX</value></data>
+  <data name="BirthDateRulesHidden" xml:space="preserve"><value>لا تُعرض القواعد المرتبطة بتاريخ الميلاد.</value></data>
+  <data name="ManagerAfterPosition" xml:space="preserve"><value>يظهر المدير تلقائيًا بعد اختيار المنصب.</value></data>
+  <data name="ManagerFound" xml:space="preserve"><value>المدير: {0}. جاء من المنصب الذي اخترته.</value></data>
+  <data name="ManagerNone" xml:space="preserve"><value>ليس لهذا المنصب مدير</value></data>
+  <data name="OfferDate" xml:space="preserve"><value>تاريخ العرض</value></data>
+  <data name="NoticeDays" xml:space="preserve"><value>مدة الإشعار (أيام)</value></data>
+  <data name="Grade" xml:space="preserve"><value>الدرجة</value></data>
+  <data name="Workplace" xml:space="preserve"><value>الفرع أو مكان العمل</value></data>
+  <data name="Shift" xml:space="preserve"><value>الوردية</value></data>
+  <data name="CardNumber" xml:space="preserve"><value>رقم بطاقة القارئ</value></data>
+  <data name="Country" xml:space="preserve"><value>البلد</value></data>
+  <data name="City" xml:space="preserve"><value>المدينة</value></data>
+  <data name="District" xml:space="preserve"><value>الحي</value></data>
+  <data name="PostalCode" xml:space="preserve"><value>الرمز البريدي</value></data>
+  <data name="AddressLine" xml:space="preserve"><value>العنوان التفصيلي</value></data>
+  <data name="FullName" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="Relation" xml:space="preserve"><value>صلة القرابة</value></data>
+  <data name="Telephone" xml:space="preserve"><value>الهاتف</value></data>
+  <data name="Salutation" xml:space="preserve"><value>اللقب</value></data>
+  <data name="PreferredName" xml:space="preserve"><value>الاسم المفضّل</value></data>
+  <data name="Nationality" xml:space="preserve"><value>الجنسية</value></data>
+  <data name="Gender" xml:space="preserve"><value>الجنس</value></data>
+  <data name="MaritalStatus" xml:space="preserve"><value>الحالة الاجتماعية</value></data>
+  <data name="IdentityNumber" xml:space="preserve"><value>رقم الهوية</value></data>
+  <data name="PassportNumber" xml:space="preserve"><value>رقم جواز السفر</value></data>
+  <data name="PassportExpiry" xml:space="preserve"><value>انتهاء جواز السفر</value></data>
+  <data name="WorkPermitNumber" xml:space="preserve"><value>رقم إذن العمل</value></data>
+  <data name="WorkPermitExpiry" xml:space="preserve"><value>انتهاء إذن العمل</value></data>
+  <data name="BloodGroup" xml:space="preserve"><value>فصيلة الدم</value></data>
+  <data name="HealthInsurance" xml:space="preserve"><value>التأمين الصحي</value></data>
+  <data name="Salary" xml:space="preserve"><value>الراتب</value></data>
+  <data name="Currency" xml:space="preserve"><value>العملة</value></data>
+  <data name="PaymentMethod" xml:space="preserve"><value>طريقة الدفع</value></data>
+  <data name="BankName" xml:space="preserve"><value>اسم المصرف</value></data>
+  <data name="Iban" xml:space="preserve"><value>IBAN</value></data>
+  <data name="CostCentre" xml:space="preserve"><value>مركز التكلفة</value></data>
+  <data name="AddPerson" xml:space="preserve"><value>إضافة شخص</value></data>
+  <data name="Biography" xml:space="preserve"><value>سيرة موجزة</value></data>
+  <data name="School" xml:space="preserve"><value>المدرسة</value></data>
+  <data name="FieldOfStudy" xml:space="preserve"><value>التخصص</value></data>
+  <data name="GraduationYear" xml:space="preserve"><value>سنة التخرج</value></data>
+  <data name="AddSchool" xml:space="preserve"><value>إضافة مدرسة</value></data>
+  <data name="StartedOn" xml:space="preserve"><value>البداية</value></data>
+  <data name="EndedOn" xml:space="preserve"><value>النهاية</value></data>
+  <data name="AddJob" xml:space="preserve"><value>إضافة عمل</value></data>
+  <data name="Skill" xml:space="preserve"><value>المهارة</value></data>
+  <data name="Level" xml:space="preserve"><value>المستوى</value></data>
+  <data name="AddSkill" xml:space="preserve"><value>إضافة مهارة</value></data>
+  <data name="Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="AddLanguage" xml:space="preserve"><value>إضافة لغة</value></data>
+  <data name="CertificateName" xml:space="preserve"><value>اسم الشهادة</value></data>
+  <data name="CertificateIssuer" xml:space="preserve"><value>الجهة المانحة</value></data>
+  <data name="ValidUntil" xml:space="preserve"><value>صالح حتى</value></data>
+  <data name="AddCertificate" xml:space="preserve"><value>إضافة شهادة</value></data>
+  <data name="DocumentType" xml:space="preserve"><value>نوع الوثيقة</value></data>
+  <data name="AddFile" xml:space="preserve"><value>إضافة ملف</value></data>
+  <data name="CandidatesText" xml:space="preserve"><value>نسأل كي لا يُفتح سجلان للشخص نفسه. اختر أحدها ثم احفظ القرار.</value></data>
+  <data name="DecisionAwaited" xml:space="preserve"><value>ننتظر قرار الشخص المشابه.</value></data>
+  <data name="DecisionNeeded" xml:space="preserve"><value>يلزم قرار</value></data>
+  <data name="BadgeEmployed" xml:space="preserve"><value>يعمل بالفعل</value></data>
+  <data name="BadgeOpenRequest" xml:space="preserve"><value>لديه طلب مفتوح</value></data>
+  <data name="BadgeSamePerson" xml:space="preserve"><value>الشخص نفسه</value></data>
+  <data name="BadgeDifferentPerson" xml:space="preserve"><value>شخص مختلف</value></data>
+  <data name="DecisionAlreadyEmployed" xml:space="preserve"><value>هذا الشخص يعمل بالفعل. لا يُفتح سجل ثانٍ للشخص نفسه. ألغِ المسودة إن لم تكن لازمة، أو غيّر القرار إن أخطأت الاختيار.</value></data>
+  <data name="DecisionOpenRequest" xml:space="preserve"><value>لدى هذا الشخص طلب التحاق مفتوح. لا يُفتح سجل ثانٍ للشخص نفسه. ألغِ المسودة إن لم تكن لازمة، أو غيّر القرار إن أخطأت الاختيار.</value></data>
+  <data name="SimilarFound" xml:space="preserve"><value>هناك {0} من السجلات تشبه هذه البيانات. تحقّق هل هو الشخص نفسه قبل الإرسال للموافقة.</value></data>
+  <data name="SimilarFoundEmployed" xml:space="preserve"><value>هناك {0} من السجلات تشبه هذه البيانات، وأحدهم يعمل بالفعل. تحقّق هل هو الشخص نفسه قبل الإرسال للموافقة.</value></data>
+  <data name="WarningsTitle" xml:space="preserve"><value>راجِع مرة أخرى</value></data>
+  <data name="Reason_belowMinimumAge" xml:space="preserve"><value>يجب ألا يقل العمر عن 15 عامًا في يوم البدء.</value></data>
+  <data name="Reason_notAfterStart" xml:space="preserve"><value>يجب أن يكون بعد تاريخ البدء.</value></data>
+  <data name="Reason_afterContractEnd" xml:space="preserve"><value>لا يمكن أن يكون بعد انتهاء العقد.</value></data>
+  <data name="Reason_notAfterBirth" xml:space="preserve"><value>يجب أن يكون بعد تاريخ الميلاد.</value></data>
+  <data name="Reason_overOneYearAgo" xml:space="preserve"><value>أقدم من سنة. اتركه إن كان صحيحًا.</value></data>
+  <data name="Reason_overSixMonths" xml:space="preserve"><value>أكثر من ستة أشهر بعد البدء. اتركه إن كان صحيحًا.</value></data>
+  <data name="ChoiceNoMatches" xml:space="preserve"><value>لا يوجد خيار مطابق</value></data>
+  <data name="DraftSaveFailed" xml:space="preserve"><value>تعذّر حفظ المسودة. أعد المحاولة.</value></data>
+  <data name="DraftCancelFailed" xml:space="preserve"><value>تعذّر إلغاء المسودة. أعد المحاولة.</value></data>
+  <data name="NoUnitsYet" xml:space="preserve"><value>لا توجد وحدات في هذه الشركة بعد. أنشئها أولًا في صفحتي الوحدات التنظيمية والمناصب ضمن قائمة المؤسسة. يمكنك حفظ المسودة الآن وإكمالها لاحقًا.</value></data>
+  <data name="RefusedName" xml:space="preserve"><value>يلزم حرف واحد على الأقل؛ يُسمح فقط بالحروف والمسافات والنقاط والشرطات والفواصل العليا، وبحد أقصى 100 حرف.</value></data>
+  <data name="RefusedEmail" xml:space="preserve"><value>عنوان البريد الإلكتروني غير صالح.</value></data>
+  <data name="RefusedPhone" xml:space="preserve"><value>يُسمح فقط بالأرقام والمسافات و + - . ( )، ويلزم 7 أرقام على الأقل.</value></data>
+  <data name="RefusedDate" xml:space="preserve"><value>يجب أن يكون التاريخ بين عامي 1900 و2100.</value></data>
+  <data name="SendForApprovalClosed" xml:space="preserve"><value>يمكنك حفظ المسودة. الإرسال للموافقة مغلق حاليًا.</value></data>
 </root>

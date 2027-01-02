@@ -20,7 +20,7 @@ namespace Diten.Web.Tests.HCM;
 /// pages draw, and that a searched name never reaches the Web log, whatever the Gateway does. Only the Gateway is a
 /// stand-in. The Gateway's own log is out of scope.
 /// </summary>
-public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class EmployeeScreensWebTests : IClassFixture<EmployeeScreensWebTests.SharedApp>
 {
     private const string Search = "mod0251.employee.search";
     private const string View = "mod0251.employee.view";
@@ -33,9 +33,9 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
     private const string Id = "6f9619ff-8b86-d011-b42d-00c04fc964ff";
     private static readonly Guid Tenant = Guid.Parse("11111111-2222-3333-4444-555555555555");
 
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly SharedApp _shared;
 
-    public EmployeeScreensWebTests(WebApplicationFactory<Program> factory) => _factory = factory;
+    public EmployeeScreensWebTests(SharedApp shared) => _shared = shared;
 
     [Theory]
     [InlineData("/HCM/Employees", "dt-employees", Search)]
@@ -45,7 +45,7 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
     [InlineData("/HCM/Employees/Edit/" + Id, "hcm-employee-form-page", Draft)]
     public async Task A_page_is_drawn_only_with_its_key_and_the_tenant_wide_one(string address, string surface, string key)
     {
-        using var app = App(new Gateway());
+        var app = App(new Gateway());
 
         foreach (var permissions in new[] { new[] { key }, new[] { Wide }, Array.Empty<string>() })
         {
@@ -67,7 +67,7 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
     [Fact]
     public async Task The_new_record_and_cancel_entries_follow_their_keys()
     {
-        using var app = App(new Gateway());
+        var app = App(new Gateway());
 
         Assert.Contains("data-can-create=\"false\"", await Client(app, Search, Wide).GetStringAsync("/HCM/Employees"), StringComparison.Ordinal);
         Assert.Contains("data-can-create=\"true\"", await Client(app, Search, Wide, Draft).GetStringAsync("/HCM/Employees"), StringComparison.Ordinal);
@@ -79,17 +79,22 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
         Assert.Contains("__RequestVerificationToken", owner, StringComparison.Ordinal);
     }
 
+    /// <summary>MOD-0251 DL-10: contact is a card of the personal tab now, no longer a tab; its permission is the same.</summary>
     [Fact]
-    public async Task The_contact_and_history_tabs_are_drawn_only_with_their_keys_and_the_old_address_is_gone()
+    public async Task The_contact_card_and_the_history_tab_are_drawn_only_with_their_keys_and_the_old_address_is_gone()
     {
-        using var app = App(new Gateway());
+        var app = App(new Gateway());
 
         var plain = await Client(app, View, Wide).GetStringAsync("/HCM/Employees/Details/" + Id);
         var full = await Client(app, View, Wide, Sensitive, History).GetStringAsync("/HCM/Employees/Details/" + Id);
 
-        Assert.DoesNotContain("hcm-tab-contact", plain, StringComparison.Ordinal);
+        foreach (var contact in new[] { "hcm-detail-personalEmail", "hcm-detail-mobilePhone" })
+        {
+            Assert.DoesNotContain(contact, plain, StringComparison.Ordinal);
+            Assert.Contains(contact, full, StringComparison.Ordinal);
+        }
+
         Assert.DoesNotContain("hcm-tab-history", plain, StringComparison.Ordinal);
-        Assert.Contains("hcm-tab-contact", full, StringComparison.Ordinal);
         Assert.Contains("hcm-tab-history", full, StringComparison.Ordinal);
         Assert.Equal(HttpStatusCode.NotFound, (await Client(app, View, Wide).GetAsync("/HCM/Employees/" + Id)).StatusCode);
     }
@@ -107,14 +112,16 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
     public async Task A_read_is_passed_on_only_with_its_key_and_the_tenant_wide_one(string address, string key)
     {
         var gateway = new Gateway();
-        using var app = App(gateway);
+        var app = App(gateway);
 
         Assert.Equal(HttpStatusCode.Forbidden, (await Client(app, key).GetAsync(address)).StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, (await Client(app, Wide).GetAsync(address)).StatusCode);
         Assert.Empty(gateway.Asked);
 
-        Assert.Equal(HttpStatusCode.OK, (await Client(app, key, Wide).GetAsync(address)).StatusCode);
+        var answer = await Client(app, key, Wide).GetAsync(address);
+        Assert.Equal(HttpStatusCode.OK, answer.StatusCode);
         Assert.Single(gateway.Asked);
+        Assert.Equal("no-store", answer.Headers.CacheControl?.ToString());
     }
 
     /// <summary>MOD-0251 AC-113: the two company addresses belong to the hiring form, so its key is asked for too.</summary>
@@ -124,7 +131,7 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
     public async Task A_company_is_looked_up_only_with_the_forms_key_and_the_company_key(string address, string forwarded)
     {
         var gateway = new Gateway();
-        using var app = App(gateway);
+        var app = App(gateway);
 
         foreach (var permissions in new[] { new[] { LegalEntities, Search, View, Wide }, new[] { Draft, Wide }, new[] { Search, Wide } })
         {
@@ -137,7 +144,9 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
         Assert.Equal(HttpStatusCode.OK, (await Client(app, LegalEntities, Search, View, Wide).GetAsync("/HCM/Employees/api/" + Id)).StatusCode);
         Assert.Empty(gateway.Companies);
 
-        Assert.Equal(HttpStatusCode.OK, (await Client(app, Draft, LegalEntities, Wide).GetAsync(address)).StatusCode);
+        var answer = await Client(app, Draft, LegalEntities, Wide).GetAsync(address);
+        Assert.Equal(HttpStatusCode.OK, answer.StatusCode);
+        Assert.Equal("no-store", answer.Headers.CacheControl?.ToString());
         Assert.StartsWith(forwarded, Assert.Single(gateway.Companies), StringComparison.Ordinal);
     }
 
@@ -145,7 +154,7 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
     public async Task The_list_passes_every_filter_on_as_it_was_sent()
     {
         var gateway = new Gateway();
-        using var app = App(gateway);
+        var app = App(gateway);
 
         await Client(app, Search, Wide).GetAsync(
             "/HCM/Employees/api?search=A%27%26B&status=Draft&status=Active&organizationUnitId=u1&legalEntityId=c1&legalEntityId=c2&view=drafts&start=10&length=25&orderBy=status&orderDir=desc&draw=3");
@@ -167,11 +176,12 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
     {
         var capture = new CaptureProvider();
         var gateway = new Gateway { Fault = fault };
-        using var app = App(gateway, capture);
+        var app = App(gateway, capture);
 
         var answer = await Client(app, Search, Wide).GetAsync($"/HCM/Employees/api?search={search}&start=0&length=10");
 
         Assert.Equal(expected, (int)answer.StatusCode);
+        Assert.Equal("no-store", answer.Headers.CacheControl?.ToString());
         var lines = capture.Lines;
         Assert.All(lines, line =>
         {
@@ -202,7 +212,7 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
     public async Task A_change_is_passed_on_only_with_the_token_and_both_keys(string action, string key, string method = "POST")
     {
         var gateway = new Gateway();
-        using var app = App(gateway);
+        var app = App(gateway);
         var (path, forwarded) = action switch
         {
             "create" => ("", ""),
@@ -227,6 +237,7 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
         Assert.Empty(gateway.Changes);
         var sent = await client.SendAsync(Change(address, cookie, token, verb));
         Assert.Equal(HttpStatusCode.OK, sent.StatusCode);
+        Assert.Equal("no-store", sent.Headers.CacheControl?.ToString());
         Assert.Equal($"{method} /api/v1/hcm/employees/drafts{forwarded} \"7\"", Assert.Single(gateway.Changes));
     }
 
@@ -264,21 +275,7 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
         return (sending, $"{session}; {antiforgery}", token);
     }
 
-    private WebApplicationFactory<Program> App(Gateway gateway, CaptureProvider? capture = null)
-        => _factory.WithWebHostBuilder(builder =>
-        {
-            if (capture is not null)
-            {
-                builder.ConfigureLogging(logging => logging.AddProvider(capture).AddFilter<CaptureProvider>(null, LogLevel.Information));
-            }
-
-            builder.ConfigureTestServices(services =>
-            {
-                services.AddHttpClient(Options.DefaultName)
-                    .ConfigureHttpClient(client => client.Timeout = TimeSpan.FromSeconds(1))
-                    .ConfigurePrimaryHttpMessageHandler(() => new Handler(gateway));
-            });
-        });
+    private WebApplicationFactory<Program> App(Gateway gateway, CaptureProvider? capture = null) => _shared.For(gateway, capture);
 
     private static HttpClient Client(WebApplicationFactory<Program> app, params string[] permissions)
         => Client(app, Guid.NewGuid().ToString("D"), permissions);
@@ -301,7 +298,46 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
         return client;
     }
 
-    private sealed class Gateway
+    /// <summary>
+    /// The application of the class: opened once, with the Gateway of the test that is running behind it (the tests of a
+    /// class run one after another). Every open application holds file watchers of the machine, and one for each test
+    /// runs the machine out of them. A test that reads the log gets an application that writes into its own collector.
+    /// </summary>
+    public sealed class SharedApp : IDisposable
+    {
+        private readonly WebApplicationFactory<Program> _root = new();
+        private WebApplicationFactory<Program>? _app;
+        private Gateway _current = new();
+
+        internal WebApplicationFactory<Program> For(Gateway gateway, CaptureProvider? capture)
+        {
+            _current = gateway;
+            return capture is null ? _app ??= Open(null) : Open(capture);
+        }
+
+        private WebApplicationFactory<Program> Open(CaptureProvider? capture)
+            => _root.WithWebHostBuilder(builder =>
+            {
+                // As for the drawn pages: no settings file changes while a test runs, so none is watched.
+                builder.UseSetting("hostBuilder:reloadConfigOnChange", "false");
+                if (capture is not null)
+                {
+                    builder.ConfigureLogging(logging => logging.AddProvider(capture).AddFilter<CaptureProvider>(null, LogLevel.Information));
+                }
+
+                builder.ConfigureTestServices(services =>
+                {
+                    services.AddHttpClient(Options.DefaultName)
+                        .ConfigureHttpClient(client => client.Timeout = TimeSpan.FromSeconds(1))
+                        .ConfigurePrimaryHttpMessageHandler(() => new Handler(() => _current));
+                });
+            });
+
+        /// <summary>Closes the applications too: they were opened from this one.</summary>
+        public void Dispose() => _root.Dispose();
+    }
+
+    internal sealed class Gateway
     {
         public string Fault { get; init; } = string.Empty;
 
@@ -313,10 +349,11 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
         public ConcurrentQueue<string> Companies { get; } = new();
     }
 
-    private sealed class Handler(Gateway gateway) : HttpMessageHandler
+    private sealed class Handler(Func<Gateway> current) : HttpMessageHandler
     {
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
+            var gateway = current();
             var path = request.RequestUri!.PathAndQuery;
             if (path.StartsWith("/api/legal-entities", StringComparison.Ordinal))
             {
@@ -352,7 +389,7 @@ public sealed class EmployeeScreensWebTests : IClassFixture<WebApplicationFactor
         }
     }
 
-    private sealed class CaptureProvider : ILoggerProvider, ISupportExternalScope
+    internal sealed class CaptureProvider : ILoggerProvider, ISupportExternalScope
     {
         private readonly ConcurrentQueue<string> _lines = new();
         private IExternalScopeProvider _scopes = new LoggerExternalScopeProvider();

@@ -7,21 +7,21 @@
   <data name="FormCreateTitle" xml:space="preserve"><value>Nouvel employé</value></data>
   <data name="FormEditTitle" xml:space="preserve"><value>Modifier le brouillon d’employé</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Employés</value></data>
-  <data name="SaveDraft" xml:space="preserve"><value>Enregistrer le brouillon</value></data>
+  <data name="SaveDraft" xml:space="preserve"><value>Enregistrer le Brouillon</value></data>
   <data name="Leave" xml:space="preserve"><value>Quitter</value></data>
-  <data name="CancelDraft" xml:space="preserve"><value>Annuler le brouillon</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>Annuler le Brouillon</value></data>
   <data name="CancelDraftTitle" xml:space="preserve"><value>Annuler ce brouillon ?</value></data>
   <data name="CancelDraftText" xml:space="preserve"><value>L’enregistrement reste dans l’historique. Un brouillon annulé ne peut plus être modifié.</value></data>
   <data name="CancelReason" xml:space="preserve"><value>Motif de l’annulation</value></data>
   <data name="CancelReasonInvalid" xml:space="preserve"><value>Saisissez un motif de 3 à 500 caractères.</value></data>
-  <data name="CancelDraftKeep" xml:space="preserve"><value>Garder le brouillon</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>Garder le Brouillon</value></data>
   <data name="UnsavedChangesTitle" xml:space="preserve"><value>Modifications non enregistrées</value></data>
   <data name="UnsavedChangesText" xml:space="preserve"><value>Ce que vous avez saisi depuis le dernier enregistrement sera perdu.</value></data>
-  <data name="UnsavedChangesConfirm" xml:space="preserve"><value>Abandonner les modifications</value></data>
-  <data name="UnsavedChangesStay" xml:space="preserve"><value>Rester sur le formulaire</value></data>
-  <data name="StepIdentity" xml:space="preserve"><value>Identité et emploi</value></data>
-  <data name="StepPlacement" xml:space="preserve"><value>Affectation et contrat</value></data>
-  <data name="StepContact" xml:space="preserve"><value>Coordonnées personnelles</value></data>
+  <data name="UnsavedChangesConfirm" xml:space="preserve"><value>Abandonner les Modifications</value></data>
+  <data name="UnsavedChangesStay" xml:space="preserve"><value>Rester sur le Formulaire</value></data>
+  <data name="StepIdentity" xml:space="preserve"><value>Société et personne</value></data>
+  <data name="StepPlacement" xml:space="preserve"><value>Poste et contrat</value></data>
+  <data name="StepContact" xml:space="preserve"><value>Contact</value></data>
   <data name="StepReview" xml:space="preserve"><value>Vérification</value></data>
   <data name="Next" xml:space="preserve"><value>Suivant</value></data>
   <data name="Previous" xml:space="preserve"><value>Précédent</value></data>
@@ -51,19 +51,16 @@
   <data name="WorkFullTime" xml:space="preserve"><value>Temps plein</value></data>
   <data name="WorkPartTime" xml:space="preserve"><value>Temps partiel</value></data>
   <data name="DateOfBirthOnRecord" xml:space="preserve"><value>Présente au dossier</value></data>
-  <data name="NameLockedNote" xml:space="preserve"><value>Le nom provient de la personne associée et ne peut pas être modifié ici.</value></data>
-  <data name="PermissionRequired" xml:space="preserve"><value>L’autorisation {0} est nécessaire.</value></data>
+  <data name="NameLockedNote" xml:space="preserve"><value>Le nom provient de la personne associée et ne peut pas être modifié ici. S’il est faux, changez la décision sur la personne similaire à l’étape de vérification.</value></data>
   <data name="NeedsCompany" xml:space="preserve"><value>Choisissez d’abord la société</value></data>
   <data name="NeedsUnit" xml:space="preserve"><value>Choisissez d’abord l’unité</value></data>
   <data name="NeedsStart" xml:space="preserve"><value>Saisissez d’abord la date d’arrivée</value></data>
   <data name="SelectionRemoved" xml:space="preserve"><value>La valeur choisie ne convient plus et a été retirée : {0}.</value></data>
   <data name="AssignedToSameEmail" xml:space="preserve"><value>affecté à cet e-mail professionnel</value></data>
-  <data name="NoManager" xml:space="preserve"><value>Aucun responsable</value></data>
   <data name="NameUnavailable" xml:space="preserve"><value>Lecture impossible</value></data>
   <data name="LegalEntitySearching" xml:space="preserve"><value>Recherche…</value></data>
   <data name="LegalEntityNoMatches" xml:space="preserve"><value>Aucune société correspondante</value></data>
   <data name="NotEntered" xml:space="preserve"><value>Non saisi</value></data>
-  <data name="SummaryTitle" xml:space="preserve"><value>Saisie</value></data>
   <data name="MissingTitle" xml:space="preserve"><value>Champs obligatoires manquants</value></data>
   <data name="ErrorsTitle" xml:space="preserve"><value>Valeurs à corriger</value></data>
   <data name="ReviewReady" xml:space="preserve"><value>Prêt</value></data>
@@ -85,16 +82,15 @@
   <data name="SearchTemporary" xml:space="preserve"><value>Le contrôle des personnes similaires n'a pas pu être effectué pour le moment. Votre brouillon est enregistré ; réessayez dans quelques instants.</value></data>
   <data name="SearchLimitExceeded" xml:space="preserve"><value>L'annuaire contient plus de {0} enregistrements portant ce nom, le contrôle n'a donc pas pu être terminé. Votre brouillon est enregistré. L'équipe d'assistance a été informée ; relancez le contrôle lorsque la limite aura été relevée.</value></data>
   <data name="SearchLimitRecords" xml:space="preserve"><value>Plus de {0} dossiers RH correspondent à ces informations, le contrôle n'a donc pas pu être terminé. Votre brouillon est enregistré. Contactez l'équipe d'assistance.</value></data>
-  <data name="SkipToReview" xml:space="preserve"><value>Compléter le reste plus tard et passer à la vérification</value></data>
+  <data name="SkipToReview" xml:space="preserve"><value>Compléter le Reste Plus Tard et Passer à la Vérification</value></data>
   <data name="PersonSearchLimit" xml:space="preserve"><value>Trop d'enregistrements correspondent : le contrôle n'a pas pu être terminé et aucune décision n'a été enregistrée. Votre brouillon est enregistré. Contactez l'équipe d'assistance.</value></data>
   <data name="CandidatesTitle" xml:space="preserve"><value>S’agit-il de l’une de ces personnes ?</value></data>
   <data name="CandidateDifferent" xml:space="preserve"><value>Non, une autre personne</value></data>
-  <data name="SaveDecision" xml:space="preserve"><value>Enregistrer la décision</value></data>
+  <data name="SaveDecision" xml:space="preserve"><value>Enregistrer la Décision</value></data>
   <data name="ChooseCandidate" xml:space="preserve"><value>Choisissez d’abord une option.</value></data>
   <data name="CandidateEmployee" xml:space="preserve"><value>Dossier employé</value></data>
-  <data name="CandidateRequest" xml:space="preserve"><value>Demande d’embauche en cours</value></data>
+  <data name="CandidateRequest" xml:space="preserve"><value>Demande d’entrée en fonction en cours</value></data>
   <data name="CandidateDirectory" xml:space="preserve"><value>Personne de l’annuaire</value></data>
-  <data name="CandidateNotSelectable" xml:space="preserve"><value>A une activité en cours et ne peut pas être choisi.</value></data>
   <data name="MatchSameEmail" xml:space="preserve"><value>Même e-mail</value></data>
   <data name="MatchSameNameAndBirthDate" xml:space="preserve"><value>Mêmes nom et date de naissance</value></data>
   <data name="MatchSameNameInDirectory" xml:space="preserve"><value>Même nom</value></data>
@@ -132,4 +128,153 @@
   <data name="DateLetterDay" xml:space="preserve"><value>jj</value></data>
   <data name="DateLetterMonth" xml:space="preserve"><value>mm</value></data>
   <data name="DateLetterYear" xml:space="preserve"><value>aaaa</value></data>
+  <data name="StepListLabel" xml:space="preserve"><value>Étapes du formulaire</value></data>
+  <data name="StepCompleted" xml:space="preserve"><value>Terminée</value></data>
+  <data name="StepHasError" xml:space="preserve"><value>Un champ à corriger</value></data>
+  <data name="StepIdentityText" xml:space="preserve"><value>Société, nom, e-mail professionnel</value></data>
+  <data name="StepPlacementText" xml:space="preserve"><value>Unité, poste, contrat</value></data>
+  <data name="StepContactText" xml:space="preserve"><value>E-mail personnel, téléphone</value></data>
+  <data name="StepContactAddress" xml:space="preserve"><value>Contact et adresse</value></data>
+  <data name="StepContactAddressText" xml:space="preserve"><value>Téléphone, adresse, urgence</value></data>
+  <data name="StepPersonal" xml:space="preserve"><value>Personnel et sensible</value></data>
+  <data name="StepPersonalText" xml:space="preserve"><value>Identité, santé, rémunération</value></data>
+  <data name="StepBackground" xml:space="preserve"><value>Formation et expérience</value></data>
+  <data name="StepBackgroundText" xml:space="preserve"><value>Études, emplois, compétences</value></data>
+  <data name="StepDocuments" xml:space="preserve"><value>Documents</value></data>
+  <data name="StepDocumentsText" xml:space="preserve"><value>Contrat et pièces</value></data>
+  <data name="StepReviewText" xml:space="preserve"><value>Vérifier</value></data>
+  <data name="UnreadableTitle" xml:space="preserve"><value>Impossible d’ouvrir ce brouillon</value></data>
+  <data name="UnreadableWhat" xml:space="preserve"><value>La date de naissance, l’e-mail personnel ou le numéro de mobile enregistré est illisible. Le brouillon a été fermé pour qu’aucune information erronée ne s’affiche.</value></data>
+  <data name="UnreadableDo" xml:space="preserve"><value>Annulez ce brouillon, puis ajoutez de nouveau l’employé. Si cela se reproduit, prévenez votre administrateur système.</value></data>
+  <data name="GroupCompany" xml:space="preserve"><value>Société et début</value></data>
+  <data name="GroupCompanyText" xml:space="preserve"><value>La société où la personne travaillera et son premier jour.</value></data>
+  <data name="GroupPerson" xml:space="preserve"><value>Personne</value></data>
+  <data name="GroupPersonText" xml:space="preserve"><value>Le nom figurant sur la pièce d’identité et l’e-mail professionnel.</value></data>
+  <data name="GroupRole" xml:space="preserve"><value>Fonction</value></data>
+  <data name="GroupRoleText" xml:space="preserve"><value>Unité et poste. Le responsable découle du poste.</value></data>
+  <data name="GroupContract" xml:space="preserve"><value>Contrat</value></data>
+  <data name="GroupContractText" xml:space="preserve"><value>Le type de contrat et ses dates.</value></data>
+  <data name="GroupJobExtra" xml:space="preserve"><value>Autres informations de poste</value></data>
+  <data name="GroupJobExtraText" xml:space="preserve"><value>Échelon, lieu de travail et horaire.</value></data>
+  <data name="GroupContact" xml:space="preserve"><value>Contact personnel</value></data>
+  <data name="GroupContactText" xml:space="preserve"><value>Une adresse et un téléphone en dehors du travail.</value></data>
+  <data name="GroupAddress" xml:space="preserve"><value>Adresse</value></data>
+  <data name="GroupAddressText" xml:space="preserve"><value>Le lieu de résidence.</value></data>
+  <data name="GroupEmergency" xml:space="preserve"><value>Personne à prévenir</value></data>
+  <data name="GroupEmergencyText" xml:space="preserve"><value>La personne à appeler en cas d’urgence.</value></data>
+  <data name="GroupPersonal" xml:space="preserve"><value>Personnel</value></data>
+  <data name="GroupPersonalText" xml:space="preserve"><value>Civilité, nationalité et situation familiale.</value></data>
+  <data name="GroupIdentity" xml:space="preserve"><value>Identité, passeport et permis de travail</value></data>
+  <data name="GroupIdentityText" xml:space="preserve"><value>Numéros des pièces officielles et dates d’expiration.</value></data>
+  <data name="GroupHealth" xml:space="preserve"><value>Santé</value></data>
+  <data name="GroupHealthText" xml:space="preserve"><value>Groupe sanguin et assurance.</value></data>
+  <data name="GroupPay" xml:space="preserve"><value>Rémunération et banque</value></data>
+  <data name="GroupPayText" xml:space="preserve"><value>La rémunération et le compte de versement.</value></data>
+  <data name="GroupDependants" xml:space="preserve"><value>Personnes à charge</value></data>
+  <data name="GroupDependantsText" xml:space="preserve"><value>Conjoint, enfants et autres personnes à charge.</value></data>
+  <data name="GroupAbout" xml:space="preserve"><value>Présentation</value></data>
+  <data name="GroupAboutText" xml:space="preserve"><value>Présente la personne en quelques phrases.</value></data>
+  <data name="GroupEducation" xml:space="preserve"><value>Formation</value></data>
+  <data name="GroupEducationText" xml:space="preserve"><value>Les établissements fréquentés et terminés.</value></data>
+  <data name="GroupPreviousJobs" xml:space="preserve"><value>Emplois précédents</value></data>
+  <data name="GroupPreviousJobsText" xml:space="preserve"><value>Les employeurs précédents.</value></data>
+  <data name="GroupSkills" xml:space="preserve"><value>Compétences</value></data>
+  <data name="GroupSkillsText" xml:space="preserve"><value>Les compétences utilisées au travail et leur niveau.</value></data>
+  <data name="GroupLanguages" xml:space="preserve"><value>Langues étrangères</value></data>
+  <data name="GroupLanguagesText" xml:space="preserve"><value>Les langues connues et leur niveau.</value></data>
+  <data name="GroupCertificates" xml:space="preserve"><value>Certificats</value></data>
+  <data name="GroupCertificatesText" xml:space="preserve"><value>Attestations de formation et de qualification pouvant expirer.</value></data>
+  <data name="GroupDocuments" xml:space="preserve"><value>Pièces</value></data>
+  <data name="GroupDocumentsText" xml:space="preserve"><value>Contrat de travail, pièce d’identité, diplôme et fichiers similaires.</value></data>
+  <data name="SystemUser" xml:space="preserve"><value>Utilisateur du système</value></data>
+  <data name="SeeRecords" xml:space="preserve"><value>Voir les Fiches</value></data>
+  <data name="FirstNameHint" xml:space="preserve"><value>Prénom de la pièce d’identité</value></data>
+  <data name="MiddleNameHint" xml:space="preserve"><value>S’il y en a un</value></data>
+  <data name="LastNameHint" xml:space="preserve"><value>Nom de la pièce d’identité</value></data>
+  <data name="WorkEmailHint" xml:space="preserve"><value>prenom.nom@societe.com</value></data>
+  <data name="PersonalEmailHint" xml:space="preserve"><value>nom@exemple.com</value></data>
+  <data name="MobilePhoneHint" xml:space="preserve"><value>+90 5XX XXX XX XX</value></data>
+  <data name="BirthDateRulesHidden" xml:space="preserve"><value>Les règles liées à la date de naissance ne sont pas affichées.</value></data>
+  <data name="ManagerAfterPosition" xml:space="preserve"><value>Le responsable s’affiche dès qu’un poste est choisi.</value></data>
+  <data name="ManagerFound" xml:space="preserve"><value>Responsable : {0}. Il découle du poste choisi.</value></data>
+  <data name="ManagerNone" xml:space="preserve"><value>Ce poste n’a pas de responsable</value></data>
+  <data name="OfferDate" xml:space="preserve"><value>Date de l’offre</value></data>
+  <data name="NoticeDays" xml:space="preserve"><value>Préavis (jours)</value></data>
+  <data name="Grade" xml:space="preserve"><value>Échelon</value></data>
+  <data name="Workplace" xml:space="preserve"><value>Agence ou lieu de travail</value></data>
+  <data name="Shift" xml:space="preserve"><value>Horaire</value></data>
+  <data name="CardNumber" xml:space="preserve"><value>Numéro de badge</value></data>
+  <data name="Country" xml:space="preserve"><value>Pays</value></data>
+  <data name="City" xml:space="preserve"><value>Ville</value></data>
+  <data name="District" xml:space="preserve"><value>Arrondissement</value></data>
+  <data name="PostalCode" xml:space="preserve"><value>Code postal</value></data>
+  <data name="AddressLine" xml:space="preserve"><value>Adresse complète</value></data>
+  <data name="FullName" xml:space="preserve"><value>Nom complet</value></data>
+  <data name="Relation" xml:space="preserve"><value>Lien</value></data>
+  <data name="Telephone" xml:space="preserve"><value>Téléphone</value></data>
+  <data name="Salutation" xml:space="preserve"><value>Civilité</value></data>
+  <data name="PreferredName" xml:space="preserve"><value>Nom d’usage</value></data>
+  <data name="Nationality" xml:space="preserve"><value>Nationalité</value></data>
+  <data name="Gender" xml:space="preserve"><value>Genre</value></data>
+  <data name="MaritalStatus" xml:space="preserve"><value>Situation familiale</value></data>
+  <data name="IdentityNumber" xml:space="preserve"><value>Numéro d’identité</value></data>
+  <data name="PassportNumber" xml:space="preserve"><value>Numéro de passeport</value></data>
+  <data name="PassportExpiry" xml:space="preserve"><value>Expiration du passeport</value></data>
+  <data name="WorkPermitNumber" xml:space="preserve"><value>Numéro du permis de travail</value></data>
+  <data name="WorkPermitExpiry" xml:space="preserve"><value>Expiration du permis de travail</value></data>
+  <data name="BloodGroup" xml:space="preserve"><value>Groupe sanguin</value></data>
+  <data name="HealthInsurance" xml:space="preserve"><value>Assurance santé</value></data>
+  <data name="Salary" xml:space="preserve"><value>Salaire</value></data>
+  <data name="Currency" xml:space="preserve"><value>Devise</value></data>
+  <data name="PaymentMethod" xml:space="preserve"><value>Mode de paiement</value></data>
+  <data name="BankName" xml:space="preserve"><value>Nom de la banque</value></data>
+  <data name="Iban" xml:space="preserve"><value>IBAN</value></data>
+  <data name="CostCentre" xml:space="preserve"><value>Centre de coûts</value></data>
+  <data name="AddPerson" xml:space="preserve"><value>Ajouter une Personne</value></data>
+  <data name="Biography" xml:space="preserve"><value>Brève biographie</value></data>
+  <data name="School" xml:space="preserve"><value>Établissement</value></data>
+  <data name="FieldOfStudy" xml:space="preserve"><value>Filière</value></data>
+  <data name="GraduationYear" xml:space="preserve"><value>Année d’obtention</value></data>
+  <data name="AddSchool" xml:space="preserve"><value>Ajouter un Établissement</value></data>
+  <data name="StartedOn" xml:space="preserve"><value>Début</value></data>
+  <data name="EndedOn" xml:space="preserve"><value>Fin</value></data>
+  <data name="AddJob" xml:space="preserve"><value>Ajouter un Emploi</value></data>
+  <data name="Skill" xml:space="preserve"><value>Compétence</value></data>
+  <data name="Level" xml:space="preserve"><value>Niveau</value></data>
+  <data name="AddSkill" xml:space="preserve"><value>Ajouter une Compétence</value></data>
+  <data name="Language" xml:space="preserve"><value>Langue</value></data>
+  <data name="AddLanguage" xml:space="preserve"><value>Ajouter une Langue</value></data>
+  <data name="CertificateName" xml:space="preserve"><value>Nom du certificat</value></data>
+  <data name="CertificateIssuer" xml:space="preserve"><value>Délivré par</value></data>
+  <data name="ValidUntil" xml:space="preserve"><value>Valable jusqu’au</value></data>
+  <data name="AddCertificate" xml:space="preserve"><value>Ajouter un Certificat</value></data>
+  <data name="DocumentType" xml:space="preserve"><value>Type de pièce</value></data>
+  <data name="AddFile" xml:space="preserve"><value>Ajouter un Fichier</value></data>
+  <data name="CandidatesText" xml:space="preserve"><value>Nous demandons pour éviter deux fiches pour la même personne. Choisissez puis enregistrez la décision.</value></data>
+  <data name="DecisionAwaited" xml:space="preserve"><value>La décision sur la personne similaire est attendue.</value></data>
+  <data name="DecisionNeeded" xml:space="preserve"><value>Décision requise</value></data>
+  <data name="BadgeEmployed" xml:space="preserve"><value>Déjà en poste</value></data>
+  <data name="BadgeOpenRequest" xml:space="preserve"><value>Demande en cours</value></data>
+  <data name="BadgeSamePerson" xml:space="preserve"><value>Même personne</value></data>
+  <data name="BadgeDifferentPerson" xml:space="preserve"><value>Personne différente</value></data>
+  <data name="DecisionAlreadyEmployed" xml:space="preserve"><value>Cette personne est déjà en poste. On n’ouvre pas de seconde fiche. Annulez le brouillon s’il est inutile, ou changez la décision si vous vous êtes trompé.</value></data>
+  <data name="DecisionOpenRequest" xml:space="preserve"><value>Cette personne a déjà une demande d’entrée en fonction en cours. On n’ouvre pas de seconde fiche. Annulez le brouillon s’il est inutile, ou changez la décision si vous vous êtes trompé.</value></data>
+  <data name="SimilarFound" xml:space="preserve"><value>{0} fiche(s) ressemblent à ces informations. Vérifiez s’il s’agit de la même personne avant l’envoi pour approbation.</value></data>
+  <data name="SimilarFoundEmployed" xml:space="preserve"><value>{0} fiche(s) ressemblent à ces informations ; une personne est déjà en poste. Vérifiez s’il s’agit de la même personne avant l’envoi pour approbation.</value></data>
+  <data name="WarningsTitle" xml:space="preserve"><value>À revérifier</value></data>
+  <data name="Reason_belowMinimumAge" xml:space="preserve"><value>La personne doit avoir au moins 15 ans le jour du début.</value></data>
+  <data name="Reason_notAfterStart" xml:space="preserve"><value>Doit être postérieure à la date de début.</value></data>
+  <data name="Reason_afterContractEnd" xml:space="preserve"><value>Ne peut pas être postérieure à la fin du contrat.</value></data>
+  <data name="Reason_notAfterBirth" xml:space="preserve"><value>Doit être postérieure à la date de naissance.</value></data>
+  <data name="Reason_overOneYearAgo" xml:space="preserve"><value>Date de plus d’un an. Laissez-la si elle est exacte.</value></data>
+  <data name="Reason_overSixMonths" xml:space="preserve"><value>Plus de six mois après le début. Laissez-la si elle est exacte.</value></data>
+  <data name="ChoiceNoMatches" xml:space="preserve"><value>Aucune option correspondante</value></data>
+  <data name="DraftSaveFailed" xml:space="preserve"><value>Le brouillon n’a pas pu être enregistré. Réessayez.</value></data>
+  <data name="DraftCancelFailed" xml:space="preserve"><value>Le brouillon n’a pas pu être annulé. Réessayez.</value></data>
+  <data name="NoUnitsYet" xml:space="preserve"><value>Cette société n’a pas encore d’unité. Créez-les d’abord aux pages Unités organisationnelles et Postes du menu Organisation. Vous pouvez enregistrer le brouillon maintenant et le compléter plus tard.</value></data>
+  <data name="RefusedName" xml:space="preserve"><value>Au moins une lettre est nécessaire ; seuls les lettres, les espaces, les points, les traits d’union et les apostrophes sont admis ; 100 caractères au plus.</value></data>
+  <data name="RefusedEmail" xml:space="preserve"><value>Cette adresse e-mail n’est pas valide.</value></data>
+  <data name="RefusedPhone" xml:space="preserve"><value>Seuls les chiffres, les espaces et + - . ( ) sont admis ; 7 chiffres au moins.</value></data>
+  <data name="RefusedDate" xml:space="preserve"><value>La date doit être comprise entre 1900 et 2100.</value></data>
+  <data name="SendForApprovalClosed" xml:space="preserve"><value>Vous pouvez enregistrer le brouillon. L’envoi pour approbation est actuellement fermé.</value></data>
 </root>

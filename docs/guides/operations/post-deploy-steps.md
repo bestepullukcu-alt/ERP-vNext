@@ -422,6 +422,26 @@ dosyaya, sohbete ya da günlüğe yazılmaz.
 
 Eski anahtar erken çıkarılırsa servis açılmaz. Anahtarı geri koymak yeterlidir, veri kaybolmaz.
 
+**Ekranda "Görme yetkiniz yok" yazıyorsa (DL-10).** Ekran izin adını ve kodunu yazmaz. Alana göre gereken izin:
+
+| Ekrandaki alan | Gereken izin |
+|---|---|
+| Şirket (form; listede sütun ve süzgeç; profil ve istek özeti) | `mdm.legal-entities.read` |
+| Birim | `platform.organization-units.read` |
+| Pozisyon | `platform.positions.read`; formda ayrıca `platform.position-assignments.read` |
+| Yönetici | `platform.positions.read` |
+| Doğum tarihi, kişisel e-posta, cep telefonu ("Gizli: görme yetkiniz yok"); profilde İletişim kartı | `mod0251.employee.view_sensitive` |
+| Profilde ve istek özetinde Geçmiş (izin yoksa hiç çizilmez) | `mod0251.employee.view_status_history` |
+
+**Menüde Çalışanlar bağı.** Bağ yalnız `mod0251.employee.read-tenant-wide` iznini taşıyana görünür. Bu izin hiçbir role
+kendiliğinden verilmez; elle verilmeden bağı kimse görmez.
+
+**Henüz çalışmayan alanlar.** `FeatureFlags:ShowPendingEmployeeFields` yazılmazsa ya da `false` ise bu alanlar ekranda hiç
+yoktur; canlıda böyle bırakın. `true` olursa adlarıyla ve kapalı kutuyla çizilir, hiçbir değer alınmaz ve saklanmaz.
+
+**Kayıtlı liste görünümü (DL-10).** Listeye yeni sütunlar geldiği için Çalışan listesinde daha önce kaydedilmiş görünümler
+bir kez sıfırlanır; yapılacak bir iş yoktur, kişi görünümünü yeniden kaydeder.
+
 ---
 
 ## Tamamlananlar

@@ -27,18 +27,17 @@
   <data name="EventUpdated" xml:space="preserve"><value>Taslak değiştirildi</value></data>
   <data name="FirstHireDate" xml:space="preserve"><value>İlk işe giriş tarihi</value></data>
   <data name="FirstName" xml:space="preserve"><value>Ad</value></data>
-  <data name="HiddenByPermission" xml:space="preserve"><value>Gizli: görme izniniz yok</value></data>
+  <data name="HiddenByPermission" xml:space="preserve"><value>Gizli: görme yetkiniz yok</value></data>
   <data name="HistoryEmpty" xml:space="preserve"><value>Henüz geçmiş kaydı yok.</value></data>
-  <data name="HistoryMore" xml:space="preserve"><value>Daha fazla göster</value></data>
+  <data name="HistoryMore" xml:space="preserve"><value>Daha Fazla Göster</value></data>
   <data name="LastName" xml:space="preserve"><value>Soyad</value></data>
   <data name="LegalEntity" xml:space="preserve"><value>Şirket</value></data>
   <data name="Manager" xml:space="preserve"><value>Yöneticisi</value></data>
   <data name="MiddleName" xml:space="preserve"><value>İkinci ad</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>Cep telefonu</value></data>
-  <data name="NameForbidden" xml:space="preserve"><value>Adı görme izniniz yok</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>Bulunamadı</value></data>
   <data name="NameRemoved" xml:space="preserve"><value>Kaldırılmış</value></data>
-  <data name="NameUnavailable" xml:space="preserve"><value>Ad okunamadı</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>Okunamadı</value></data>
   <data name="NotEntered" xml:space="preserve"><value>Girilmedi</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Birim</value></data>
   <data name="Owner" xml:space="preserve"><value>İstek sahibi</value></data>
@@ -56,9 +55,7 @@
   <data name="StatusPendingApproval" xml:space="preserve"><value>Onay bekliyor</value></data>
   <data name="StatusPendingStart" xml:space="preserve"><value>Başlangıcı bekliyor</value></data>
   <data name="SubmittedDate" xml:space="preserve"><value>Onaya gönderim tarihi</value></data>
-  <data name="TabContact" xml:space="preserve"><value>İletişim</value></data>
   <data name="TabEmployment" xml:space="preserve"><value>İş ve sözleşme</value></data>
-  <data name="TabGeneral" xml:space="preserve"><value>Genel</value></data>
   <data name="TabHistory" xml:space="preserve"><value>Geçmiş</value></data>
   <data name="ValueChanged" xml:space="preserve"><value>değiştirildi</value></data>
   <data name="ValueHidden" xml:space="preserve"><value>gizli</value></data>
@@ -79,13 +76,72 @@
   <data name="LinkedPerson" xml:space="preserve"><value>Bağlanan kişi</value></data>
   <data name="DecisionSamePerson" xml:space="preserve"><value>Aynı kişi</value></data>
   <data name="DecisionDifferentPerson" xml:space="preserve"><value>Farklı kişi</value></data>
-  <data name="CancelDraft" xml:space="preserve"><value>Taslağı iptal et</value></data>
+  <data name="CancelDraft" xml:space="preserve"><value>Taslağı İptal Et</value></data>
   <data name="CancelDraftTitle" xml:space="preserve"><value>Bu taslak iptal edilsin mi?</value></data>
   <data name="CancelDraftText" xml:space="preserve"><value>İstek kapanır ve bir daha değiştirilemez. Kayıt ve geçmişi kalır.</value></data>
   <data name="CancelReason" xml:space="preserve"><value>Gerekçe</value></data>
   <data name="CancelReasonInvalid" xml:space="preserve"><value>3 ile 500 karakter arasında bir gerekçe yazın.</value></data>
-  <data name="CancelDraftKeep" xml:space="preserve"><value>Taslağı koru</value></data>
+  <data name="CancelDraftKeep" xml:space="preserve"><value>Taslağı Koru</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>Taslak iptal edildi.</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>İstek bu arada değişti. Sayfayı yenileyip yeniden deneyin.</value></data>
+  <data name="CancelForbidden" xml:space="preserve"><value>Bu taslağı iptal etme izniniz yok. Sizin hakkınızdaki işe giriş isteğini de siz iptal edemezsiniz.</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>Çalışanlar</value></data>
+  <data name="TabPersonal" xml:space="preserve"><value>Kişisel</value></data>
+  <data name="TabBackground" xml:space="preserve"><value>Eğitim ve deneyim</value></data>
+  <data name="TabDocuments" xml:space="preserve"><value>Evraklar</value></data>
+  <data name="TabLeave" xml:space="preserve"><value>İzin ve zimmet</value></data>
+  <data name="ProfileSections" xml:space="preserve"><value>Profil bölümleri</value></data>
+  <data name="RecordSummary" xml:space="preserve"><value>Kayıt özeti</value></data>
+  <data name="RecordSummaryText" xml:space="preserve"><value>Numarası, görevi ve durumu.</value></data>
+  <data name="People" xml:space="preserve"><value>Kişiler</value></data>
+  <data name="PeopleManagerText" xml:space="preserve"><value>Yöneticisi.</value></data>
+  <data name="ManagerFromPosition" xml:space="preserve"><value>Pozisyondan gelir</value></data>
+  <data name="NumberNotGiven" xml:space="preserve"><value>Çalışan numarası verilmedi</value></data>
+  <data name="HistoryText" xml:space="preserve"><value>Kim, ne zaman, ne yaptı. En yenisi üstte.</value></data>
+  <data name="NoRecord" xml:space="preserve"><value>Kayıt yok</value></data>
+  <data name="NoRecordsYet" xml:space="preserve"><value>Henüz kayıt yok.</value></data>
+  <data name="NoFilesYet" xml:space="preserve"><value>Henüz dosya yok.</value></data>
+  <data name="GroupDeparture" xml:space="preserve"><value>Ayrılış</value></data>
+  <data name="GroupDepartureText" xml:space="preserve"><value>İşten ayrılma günü ve nedeni.</value></data>
+  <data name="NoticeDate" xml:space="preserve"><value>Bildirim tarihi</value></data>
+  <data name="LastWorkingDay" xml:space="preserve"><value>Son çalışma günü</value></data>
+  <data name="DepartureReason" xml:space="preserve"><value>Ayrılış nedeni</value></data>
+  <data name="Rehire" xml:space="preserve"><value>Yeniden işe alınabilir mi?</value></data>
+  <data name="GroupExitInterview" xml:space="preserve"><value>Çıkış görüşmesi</value></data>
+  <data name="GroupExitInterviewText" xml:space="preserve"><value>Ayrılırken yapılan görüşme.</value></data>
+  <data name="InterviewDate" xml:space="preserve"><value>Görüşme tarihi</value></data>
+  <data name="NewWorkplace" xml:space="preserve"><value>Yeni iş yeri</value></data>
+  <data name="LeavePaid" xml:space="preserve"><value>Kalan izin ödendi mi?</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Geri bildirim</value></data>
+  <data name="GroupLeave" xml:space="preserve"><value>İzin</value></data>
+  <data name="GroupLeaveText" xml:space="preserve"><value>İzin modülünden gelir, burada yalnız görünür.</value></data>
+  <data name="LeaveBalance" xml:space="preserve"><value>Kalan yıllık izin</value></data>
+  <data name="LeaveApprover" xml:space="preserve"><value>İzni onaylayan</value></data>
+  <data name="HolidayCalendar" xml:space="preserve"><value>Resmî tatil takvimi</value></data>
+  <data name="GroupItems" xml:space="preserve"><value>Üzerindeki eşyalar</value></data>
+  <data name="GroupItemsText" xml:space="preserve"><value>Çalışana verilen bilgisayar, telefon ve benzeri eşyalar.</value></data>
+  <data name="Item" xml:space="preserve"><value>Eşya</value></data>
+  <data name="SerialNumber" xml:space="preserve"><value>Seri numarası</value></data>
+  <data name="IssuedOn" xml:space="preserve"><value>Veriliş tarihi</value></data>
+  <data name="ReturnedOn" xml:space="preserve"><value>Geri alınış tarihi</value></data>
+  <data name="FullName" xml:space="preserve"><value>Ad soyad</value></data>
+  <data name="DraftCancelFailed" xml:space="preserve"><value>Taslak iptal edilemedi. Yeniden deneyin.</value></data>
+  <data name="SummaryPersonText" xml:space="preserve"><value>Şirket, kişi ve iş e-postası.</value></data>
+  <data name="SummaryJobText" xml:space="preserve"><value>Görevi, yöneticisi ve sözleşmesi.</value></data>
+  <data name="SummaryContactText" xml:space="preserve"><value>Kişisel e-posta ve telefon.</value></data>
+  <data name="RecordSummaryRequestText" xml:space="preserve"><value>Numarası, gönderimi ve durumu.</value></data>
+  <data name="RequestActions" xml:space="preserve"><value>İşlemler</value></data>
+  <data name="RequestActionsText" xml:space="preserve"><value>Bu taslağı başkası açtı; siz yalnız iptal edebilirsiniz.</value></data>
+  <data name="PeopleText" xml:space="preserve"><value>Yöneticisi ve kaydı giren kişi.</value></data>
+  <data name="EnteredBy" xml:space="preserve"><value>Kaydı giren</value></data>
+  <data name="NumberAfterApproval" xml:space="preserve"><value>Onaylanınca görünür</value></data>
+  <data name="NotSubmitted" xml:space="preserve"><value>Gönderilmedi</value></data>
+  <data name="NoDecision" xml:space="preserve"><value>Karar kaydı yok</value></data>
+  <data name="LookedRecords" xml:space="preserve"><value>Bakılan kayıtlar:</value></data>
+  <data name="ChosenRecord" xml:space="preserve"><value>Seçilen kayıt:</value></data>
+  <data name="CancelledReason" xml:space="preserve"><value>İptal nedeni</value></data>
+  <data name="DecisionSamePersonEmployed" xml:space="preserve"><value>Aynı kişi, zaten çalışıyor</value></data>
+  <data name="DecisionSamePersonRequest" xml:space="preserve"><value>Aynı kişi, açık isteği var</value></data>
+  <data name="PeopleNoManager" xml:space="preserve"><value>Bu pozisyonun yöneticisi yok.</value></data>
+  <data name="PeopleManagerLater" xml:space="preserve"><value>Yönetici, pozisyon seçilince gelir.</value></data>
 </root>

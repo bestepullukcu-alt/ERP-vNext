@@ -35,10 +35,9 @@
   <data name="Manager" xml:space="preserve"><value>المدير</value></data>
   <data name="MiddleName" xml:space="preserve"><value>الاسم الأوسط</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>الهاتف المحمول</value></data>
-  <data name="NameForbidden" xml:space="preserve"><value>لا تملك صلاحية عرض الاسم</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>غير موجود</value></data>
   <data name="NameRemoved" xml:space="preserve"><value>تمت إزالته</value></data>
-  <data name="NameUnavailable" xml:space="preserve"><value>تعذرت قراءة الاسم</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>تعذرت القراءة</value></data>
   <data name="NotEntered" xml:space="preserve"><value>لم يُدخل</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>الوحدة</value></data>
   <data name="Owner" xml:space="preserve"><value>صاحب الطلب</value></data>
@@ -56,9 +55,7 @@
   <data name="StatusPendingApproval" xml:space="preserve"><value>بانتظار الموافقة</value></data>
   <data name="StatusPendingStart" xml:space="preserve"><value>بانتظار البدء</value></data>
   <data name="SubmittedDate" xml:space="preserve"><value>تاريخ الإرسال</value></data>
-  <data name="TabContact" xml:space="preserve"><value>الاتصال</value></data>
   <data name="TabEmployment" xml:space="preserve"><value>العمل والعقد</value></data>
-  <data name="TabGeneral" xml:space="preserve"><value>عام</value></data>
   <data name="TabHistory" xml:space="preserve"><value>السجل</value></data>
   <data name="ValueChanged" xml:space="preserve"><value>تم التغيير</value></data>
   <data name="ValueHidden" xml:space="preserve"><value>مخفي</value></data>
@@ -87,5 +84,64 @@
   <data name="CancelDraftKeep" xml:space="preserve"><value>الإبقاء على المسودة</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>أُلغيت المسودة.</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>تغيّر الطلب في الأثناء. أعد تحميل الصفحة وحاول مرة أخرى.</value></data>
+  <data name="CancelForbidden" xml:space="preserve"><value>لا تملك صلاحية إلغاء هذه المسودة. ولا يمكنك أيضًا إلغاء طلب توظيف تكون أنت الشخص المراد توظيفه فيه.</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>الموظفون</value></data>
+  <data name="TabPersonal" xml:space="preserve"><value>البيانات الشخصية</value></data>
+  <data name="TabBackground" xml:space="preserve"><value>التعليم والخبرة</value></data>
+  <data name="TabDocuments" xml:space="preserve"><value>المستندات</value></data>
+  <data name="TabLeave" xml:space="preserve"><value>الإجازات والعهد</value></data>
+  <data name="ProfileSections" xml:space="preserve"><value>أقسام الملف</value></data>
+  <data name="RecordSummary" xml:space="preserve"><value>ملخص السجل</value></data>
+  <data name="RecordSummaryText" xml:space="preserve"><value>رقمه ومنصبه وحالته.</value></data>
+  <data name="People" xml:space="preserve"><value>الأشخاص</value></data>
+  <data name="PeopleManagerText" xml:space="preserve"><value>المدير.</value></data>
+  <data name="ManagerFromPosition" xml:space="preserve"><value>من المنصب</value></data>
+  <data name="NumberNotGiven" xml:space="preserve"><value>لم يُمنح رقم موظف</value></data>
+  <data name="HistoryText" xml:space="preserve"><value>من فعل ماذا ومتى. الأحدث أولاً.</value></data>
+  <data name="NoRecord" xml:space="preserve"><value>لا يوجد سجل</value></data>
+  <data name="NoRecordsYet" xml:space="preserve"><value>لا توجد سجلات بعد.</value></data>
+  <data name="NoFilesYet" xml:space="preserve"><value>لا توجد ملفات بعد.</value></data>
+  <data name="GroupDeparture" xml:space="preserve"><value>المغادرة</value></data>
+  <data name="GroupDepartureText" xml:space="preserve"><value>يوم ترك العمل وسببه.</value></data>
+  <data name="NoticeDate" xml:space="preserve"><value>تاريخ الإشعار</value></data>
+  <data name="LastWorkingDay" xml:space="preserve"><value>آخر يوم عمل</value></data>
+  <data name="DepartureReason" xml:space="preserve"><value>سبب المغادرة</value></data>
+  <data name="Rehire" xml:space="preserve"><value>هل يمكن إعادة توظيفه؟</value></data>
+  <data name="GroupExitInterview" xml:space="preserve"><value>مقابلة المغادرة</value></data>
+  <data name="GroupExitInterviewText" xml:space="preserve"><value>الحديث الذي جرى عند المغادرة.</value></data>
+  <data name="InterviewDate" xml:space="preserve"><value>تاريخ المقابلة</value></data>
+  <data name="NewWorkplace" xml:space="preserve"><value>مكان العمل الجديد</value></data>
+  <data name="LeavePaid" xml:space="preserve"><value>هل دُفع رصيد الإجازة المتبقي؟</value></data>
+  <data name="Feedback" xml:space="preserve"><value>ملاحظات</value></data>
+  <data name="GroupLeave" xml:space="preserve"><value>الإجازة</value></data>
+  <data name="GroupLeaveText" xml:space="preserve"><value>تأتي من وحدة الإجازات وتُعرض هنا فقط.</value></data>
+  <data name="LeaveBalance" xml:space="preserve"><value>رصيد الإجازة السنوية</value></data>
+  <data name="LeaveApprover" xml:space="preserve"><value>معتمد الإجازة</value></data>
+  <data name="HolidayCalendar" xml:space="preserve"><value>تقويم العطل الرسمية</value></data>
+  <data name="GroupItems" xml:space="preserve"><value>العهد المسلَّمة</value></data>
+  <data name="GroupItemsText" xml:space="preserve"><value>الحاسوب والهاتف وما شابه مما سُلِّم للموظف.</value></data>
+  <data name="Item" xml:space="preserve"><value>الغرض</value></data>
+  <data name="SerialNumber" xml:space="preserve"><value>الرقم التسلسلي</value></data>
+  <data name="IssuedOn" xml:space="preserve"><value>تاريخ التسليم</value></data>
+  <data name="ReturnedOn" xml:space="preserve"><value>تاريخ الإرجاع</value></data>
+  <data name="FullName" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="DraftCancelFailed" xml:space="preserve"><value>تعذّر إلغاء المسودة. أعد المحاولة.</value></data>
+  <data name="SummaryPersonText" xml:space="preserve"><value>الشركة والشخص والبريد المهني.</value></data>
+  <data name="SummaryJobText" xml:space="preserve"><value>المنصب والمدير والعقد.</value></data>
+  <data name="SummaryContactText" xml:space="preserve"><value>البريد الشخصي والهاتف.</value></data>
+  <data name="RecordSummaryRequestText" xml:space="preserve"><value>رقمه وإرساله وحالته.</value></data>
+  <data name="RequestActions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="RequestActionsText" xml:space="preserve"><value>فتح هذه المسودة شخص آخر؛ يمكنك إلغاؤها فقط.</value></data>
+  <data name="PeopleText" xml:space="preserve"><value>المدير ومن أدخل السجل.</value></data>
+  <data name="EnteredBy" xml:space="preserve"><value>أدخله</value></data>
+  <data name="NumberAfterApproval" xml:space="preserve"><value>يظهر بعد الموافقة</value></data>
+  <data name="NotSubmitted" xml:space="preserve"><value>لم يُرسل</value></data>
+  <data name="NoDecision" xml:space="preserve"><value>لا يوجد قرار مسجل</value></data>
+  <data name="LookedRecords" xml:space="preserve"><value>السجلات التي روجعت:</value></data>
+  <data name="ChosenRecord" xml:space="preserve"><value>السجل المختار:</value></data>
+  <data name="CancelledReason" xml:space="preserve"><value>سبب الإلغاء</value></data>
+  <data name="DecisionSamePersonEmployed" xml:space="preserve"><value>الشخص نفسه، يعمل بالفعل</value></data>
+  <data name="DecisionSamePersonRequest" xml:space="preserve"><value>الشخص نفسه، لديه طلب مفتوح</value></data>
+  <data name="PeopleNoManager" xml:space="preserve"><value>ليس لهذا المنصب مدير.</value></data>
+  <data name="PeopleManagerLater" xml:space="preserve"><value>يظهر المدير بعد اختيار المنصب.</value></data>
 </root>

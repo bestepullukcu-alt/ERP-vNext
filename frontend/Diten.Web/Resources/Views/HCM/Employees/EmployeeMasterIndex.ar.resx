@@ -18,16 +18,15 @@
   <data name="ErrorServer" xml:space="preserve"><value>حدث خطأ ما. أعد المحاولة.</value></data>
   <data name="ErrorUnauthorized" xml:space="preserve"><value>انتهت جلستك. سجّل الدخول من جديد.</value></data>
   <data name="ErrorUnavailable" xml:space="preserve"><value>الخدمة غير متاحة حالياً. أعد المحاولة لاحقاً.</value></data>
-  <data name="FilteredEmptyState" xml:space="preserve"><value>لا يوجد سجل يطابق البحث أو عوامل التصفية.</value></data>
+  <data name="FilteredEmptyState" xml:space="preserve"><value>لم يتم العثور على نتائج</value></data>
   <data name="FullName" xml:space="preserve"><value>الاسم الكامل</value></data>
   <data name="Manager" xml:space="preserve"><value>المدير</value></data>
-  <data name="NameForbidden" xml:space="preserve"><value>لا تملك صلاحية عرض الاسم</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>غير موجود</value></data>
   <data name="NameRemoved" xml:space="preserve"><value>تمت إزالته</value></data>
-  <data name="NameUnavailable" xml:space="preserve"><value>تعذرت قراءة الاسم</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>تعذرت القراءة</value></data>
   <data name="NumberOnApproval" xml:space="preserve"><value>يُمنح عند الموافقة</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>الوحدة</value></data>
-  <data name="PageDescription" xml:space="preserve"><value>الموظفون وطلبات التوظيف المفتوحة</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>الموظفون وطلبات الالتحاق المفتوحة</value></data>
   <data name="Position" xml:space="preserve"><value>المنصب</value></data>
   <data name="QuickView" xml:space="preserve"><value>عرض</value></data>
   <data name="StartDate" xml:space="preserve"><value>تاريخ البدء</value></data>
@@ -36,7 +35,6 @@
   <data name="StatusDraft" xml:space="preserve"><value>مسودة</value></data>
   <data name="StatusPendingApproval" xml:space="preserve"><value>بانتظار الموافقة</value></data>
   <data name="StatusPendingStart" xml:space="preserve"><value>بانتظار البدء</value></data>
-  <data name="UnitFilterForbidden" xml:space="preserve"><value>للتصفية حسب الوحدة يلزم هذا الإذن: platform.organization-units.read</value></data>
   <data name="UnitFilterUnavailable" xml:space="preserve"><value>تعذرت قراءة قائمة الوحدات.</value></data>
   <data name="UnnamedDraft" xml:space="preserve"><value>مسودة بلا اسم</value></data>
   <data name="ViewAll" xml:space="preserve"><value>الكل</value></data>
@@ -49,4 +47,6 @@
   <data name="NoManager" xml:space="preserve"><value>لا يوجد مدير</value></data>
   <data name="NewEmployee" xml:space="preserve"><value>موظف جديد</value></data>
   <data name="EditDraft" xml:space="preserve"><value>تعديل المسودة</value></data>
+  <data name="LegalEntity" xml:space="preserve"><value>الشركة</value></data>
+  <data name="Account" xml:space="preserve"><value>الحساب</value></data>
 </root>

@@ -1,0 +1,1067 @@
+<div id="hcm-employee-detail-page" class="hcm-employee-details" data-employee-id="22222222-3333-4444-5555-666666666666">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div>
+            <h5 class="mb-0">EmployeeDetailTitle</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="/HCM/Employees">EmployeesCrumb</a></li>
+                    <li class="breadcrumb-item active text-primary">EmployeeDetailTitle</li>
+                </ol>
+            </nav>
+        </div>
+        <a class="btn btn-label-secondary" href="/HCM/Employees">BackToList</a>
+    </div>
+    <div id="hcm-detail-error" class="alert alert-danger d-none" role="alert"></div>
+    <div id="hcm-detail-loading" class="card p-4 mb-4" role="status">
+        <span class="visually-hidden">Loading</span>
+        <div class="shimmer skeleton-row w-50" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row w-75" aria-hidden="true"></div>
+    </div>
+    <div id="hcm-detail-content" class="d-none">
+        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+    <div class="min-w-0">
+        <h5 class="mb-0 text-break" data-field="fullName"></h5>
+        <div class="text-muted" data-field="employeeNumber"></div>
+    </div>
+</div>
+        <div class="card mb-3 wcn-tabcard diten-tabcard">
+    <div class="card-body p-3 d-flex align-items-center gap-3 flex-wrap">
+        <ul class="nav nav-pills gap-2 flex-wrap mb-0 wcn-tabs" role="tablist" data-diten-tabs aria-label="ProfileSections">
+                <li class="nav-item" role="presentation">
+                    <button type="button" id="hcm-tab-personal-button" class="nav-link border shadow-none wc-tab-compact d-inline-flex align-items-center active" data-tab-key="personal" role="tab" aria-selected="true" aria-controls="hcm-tab-personal" tabindex="0" aria-label="TabPersonal" title="TabPersonal">
+                        <i class="bx bx-user wc-tab-icon me-md-1" aria-hidden="true"></i><span class="d-none d-md-inline">TabPersonal</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button type="button" id="hcm-tab-job-button" class="nav-link border shadow-none wc-tab-compact d-inline-flex align-items-center" data-tab-key="job" role="tab" aria-selected="false" aria-controls="hcm-tab-job" tabindex="-1" aria-label="TabEmployment" title="TabEmployment">
+                        <i class="bx bx-briefcase wc-tab-icon me-md-1" aria-hidden="true"></i><span class="d-none d-md-inline">TabEmployment</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button type="button" id="hcm-tab-background-button" class="nav-link border shadow-none wc-tab-compact d-inline-flex align-items-center" data-tab-key="background" role="tab" aria-selected="false" aria-controls="hcm-tab-background" tabindex="-1" aria-label="TabBackground" title="TabBackground">
+                        <i class="bx bx-book wc-tab-icon me-md-1" aria-hidden="true"></i><span class="d-none d-md-inline">TabBackground</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button type="button" id="hcm-tab-documents-button" class="nav-link border shadow-none wc-tab-compact d-inline-flex align-items-center" data-tab-key="documents" role="tab" aria-selected="false" aria-controls="hcm-tab-documents" tabindex="-1" aria-label="TabDocuments" title="TabDocuments">
+                        <i class="bx bx-file wc-tab-icon me-md-1" aria-hidden="true"></i><span class="d-none d-md-inline">TabDocuments</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button type="button" id="hcm-tab-leave-button" class="nav-link border shadow-none wc-tab-compact d-inline-flex align-items-center" data-tab-key="leave" role="tab" aria-selected="false" aria-controls="hcm-tab-leave" tabindex="-1" aria-label="TabLeave" title="TabLeave">
+                        <i class="bx bx-calendar wc-tab-icon me-md-1" aria-hidden="true"></i><span class="d-none d-md-inline">TabLeave</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button type="button" id="hcm-tab-history-button" class="nav-link border shadow-none wc-tab-compact d-inline-flex align-items-center" data-tab-key="history" role="tab" aria-selected="false" aria-controls="hcm-tab-history" tabindex="-1" aria-label="TabHistory" title="TabHistory">
+                        <i class="bx bx-history wc-tab-icon me-md-1" aria-hidden="true"></i><span class="d-none d-md-inline">TabHistory</span>
+                    </button>
+                </li>
+        </ul>
+    </div>
+</div>
+        <div class="row g-4">
+            <div class="col-12 col-lg-8">
+                <div class="tab-content p-0 bg-transparent shadow-none">
+                    <section class="tab-pane fade show active" id="hcm-tab-personal" role="tabpanel" aria-labelledby="hcm-tab-personal-button">
+                        <h6 class="card-section-title d-md-none" data-section-name>TabPersonal</h6>
+    <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-user" aria-hidden="true"></i>GroupPerson</h6>
+                        <div class="card-section-desc">GroupPersonText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-systemUser">
+    <i class="bx bx-user-circle" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">SystemUser</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-systemUser">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-firstName">
+    <i class="bx bx-user" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">FirstName</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-firstName">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-middleName">
+    <i class="bx bx-user" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">MiddleName</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-middleName">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-lastName">
+    <i class="bx bx-user" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">LastName</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-lastName">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-dateOfBirth">
+    <i class="bx bx-cake" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">DateOfBirth</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-dateOfBirth">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-workEmail">
+    <i class="bx bx-envelope" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">WorkEmail</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-workEmail">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+    <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-envelope" aria-hidden="true"></i>GroupContact</h6>
+                        <div class="card-section-desc">GroupContactText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-personalEmail">
+    <i class="bx bx-envelope" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">PersonalEmail</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-personalEmail">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-mobilePhone">
+    <i class="bx bx-phone" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">MobilePhone</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-mobilePhone">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+        <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-map" aria-hidden="true"></i>GroupAddress</h6>
+                        <div class="card-section-desc">GroupAddressText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-country">
+    <i class="bx bx-globe" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Country</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-country">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-city">
+    <i class="bx bx-map" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">City</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-city">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-district">
+    <i class="bx bx-map" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">District</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-district">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-postalCode">
+    <i class="bx bx-hash" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">PostalCode</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-postalCode">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-addressLine">
+    <i class="bx bx-map" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">AddressLine</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-addressLine">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+        <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-phone" aria-hidden="true"></i>GroupEmergency</h6>
+                        <div class="card-section-desc">GroupEmergencyText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-emergencyName">
+    <i class="bx bx-user" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">FullName</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-emergencyName">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-emergencyRelation">
+    <i class="bx bx-group" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Relation</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-emergencyRelation">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-emergencyPhone">
+    <i class="bx bx-phone" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Telephone</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-emergencyPhone">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+        <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-user" aria-hidden="true"></i>GroupPersonal</h6>
+                        <div class="card-section-desc">GroupPersonalText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-salutation">
+    <i class="bx bx-user" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Salutation</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-salutation">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-preferredName">
+    <i class="bx bx-user" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">PreferredName</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-preferredName">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-nationality">
+    <i class="bx bx-globe" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Nationality</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-nationality">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-gender">
+    <i class="bx bx-user" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Gender</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-gender">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-maritalStatus">
+    <i class="bx bx-user" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">MaritalStatus</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-maritalStatus">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+        <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-id-card" aria-hidden="true"></i>GroupIdentity</h6>
+                        <div class="card-section-desc">GroupIdentityText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-identityNumber">
+    <i class="bx bx-id-card" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">IdentityNumber</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-identityNumber">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-passportNumber">
+    <i class="bx bx-id-card" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">PassportNumber</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-passportNumber">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-passportExpiry">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">PassportExpiry</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-passportExpiry">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-workPermitNumber">
+    <i class="bx bx-id-card" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">WorkPermitNumber</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-workPermitNumber">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-workPermitExpiry">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">WorkPermitExpiry</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-workPermitExpiry">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+        <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-plus-medical" aria-hidden="true"></i>GroupHealth</h6>
+                        <div class="card-section-desc">GroupHealthText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-bloodGroup">
+    <i class="bx bx-plus-medical" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">BloodGroup</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-bloodGroup">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-healthInsurance">
+    <i class="bx bx-shield" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">HealthInsurance</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-healthInsurance">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+        <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-wallet" aria-hidden="true"></i>GroupPay</h6>
+                        <div class="card-section-desc">GroupPayText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-salary">
+    <i class="bx bx-wallet" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Salary</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-salary">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-currency">
+    <i class="bx bx-money" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Currency</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-currency">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-paymentMethod">
+    <i class="bx bx-credit-card" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">PaymentMethod</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-paymentMethod">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-bankName">
+    <i class="bx bx-building-house" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">BankName</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-bankName">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-iban">
+    <i class="bx bx-credit-card" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Iban</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-iban">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-costCentre">
+    <i class="bx bx-hash" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">CostCentre</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-costCentre">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+<section class="card backbone-preview-section mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+            <div>
+                <h6 class="card-section-title mb-1"><i class="bx bx-group" aria-hidden="true"></i>GroupDependants</h6>
+                <div class="card-section-desc">GroupDependantsText</div>
+            </div>
+            <span class="badge bg-label-secondary">0</span>
+        </div>
+        <p class="text-body-secondary mb-0">NoRecordsYet</p>
+    </div>
+</section>
+                    </section>
+                    <section class="tab-pane fade" id="hcm-tab-job" role="tabpanel" aria-labelledby="hcm-tab-job-button">
+                        <h6 class="card-section-title d-md-none" data-section-name>TabEmployment</h6>
+    <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-buildings" aria-hidden="true"></i>GroupCompany</h6>
+                        <div class="card-section-desc">GroupCompanyText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-legalEntity">
+    <i class="bx bx-buildings" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">LegalEntity</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-legalEntity">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-startDate">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">StartDate</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-startDate">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-workerType">
+    <i class="bx bx-id-card" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">WorkerType</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-workerType">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+    <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-briefcase" aria-hidden="true"></i>GroupRole</h6>
+                        <div class="card-section-desc">GroupRoleText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-organizationUnit">
+    <i class="bx bx-sitemap" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">OrganizationUnit</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-organizationUnit">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-position">
+    <i class="bx bx-briefcase" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Position</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-position">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-manager">
+    <i class="bx bx-user-check" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Manager</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-manager">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+    <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-file" aria-hidden="true"></i>GroupContract</h6>
+                        <div class="card-section-desc">GroupContractText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-contractType">
+    <i class="bx bx-file" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">ContractType</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-contractType">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-contractEndDate">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">ContractEndDate</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-contractEndDate">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-workMode">
+    <i class="bx bx-time" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">WorkMode</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-workMode">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-probationEndDate">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">ProbationEndDate</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-probationEndDate">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-firstHireDate">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">FirstHireDate</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-firstHireDate">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+        <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-list-ul" aria-hidden="true"></i>GroupJobExtra</h6>
+                        <div class="card-section-desc">GroupJobExtraText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-offerDate">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">OfferDate</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-offerDate">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-noticeDays">
+    <i class="bx bx-time" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">NoticeDays</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-noticeDays">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-grade">
+    <i class="bx bx-bar-chart" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Grade</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-grade">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-workplace">
+    <i class="bx bx-map" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Workplace</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-workplace">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-shift">
+    <i class="bx bx-time" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Shift</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-shift">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-cardNumber">
+    <i class="bx bx-id-card" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">CardNumber</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-cardNumber">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+    <div data-active-only>
+            <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-log-out" aria-hidden="true"></i>GroupDeparture</h6>
+                        <div class="card-section-desc">GroupDepartureText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-noticeDate">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">NoticeDate</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-noticeDate">NoRecord</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-lastWorkingDay">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">LastWorkingDay</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-lastWorkingDay">NoRecord</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-departureReason">
+    <i class="bx bx-list-ul" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">DepartureReason</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-departureReason">NoRecord</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-rehire">
+    <i class="bx bx-check-circle" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Rehire</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-rehire">NoRecord</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+            <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-group" aria-hidden="true"></i>GroupExitInterview</h6>
+                        <div class="card-section-desc">GroupExitInterviewText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-interviewDate">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">InterviewDate</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-interviewDate">NoRecord</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-newWorkplace">
+    <i class="bx bx-buildings" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">NewWorkplace</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-newWorkplace">NoRecord</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-leavePaid">
+    <i class="bx bx-check-circle" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">LeavePaid</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-leavePaid">NoRecord</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-feedback">
+    <i class="bx bx-detail" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Feedback</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-feedback">NoRecord</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+    </div>
+                    </section>
+                        <section class="tab-pane fade" id="hcm-tab-background" role="tabpanel" aria-labelledby="hcm-tab-background-button">
+                            <h6 class="card-section-title d-md-none" data-section-name>TabBackground</h6>
+    <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-detail" aria-hidden="true"></i>GroupAbout</h6>
+                        <div class="card-section-desc">GroupAboutText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-biography">
+    <i class="bx bx-detail" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Biography</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-biography">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+<section class="card backbone-preview-section mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+            <div>
+                <h6 class="card-section-title mb-1"><i class="bx bx-book" aria-hidden="true"></i>GroupEducation</h6>
+                <div class="card-section-desc">GroupEducationText</div>
+            </div>
+            <span class="badge bg-label-secondary">0</span>
+        </div>
+        <p class="text-body-secondary mb-0">NoRecordsYet</p>
+    </div>
+</section>
+<section class="card backbone-preview-section mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+            <div>
+                <h6 class="card-section-title mb-1"><i class="bx bx-briefcase" aria-hidden="true"></i>GroupPreviousJobs</h6>
+                <div class="card-section-desc">GroupPreviousJobsText</div>
+            </div>
+            <span class="badge bg-label-secondary">0</span>
+        </div>
+        <p class="text-body-secondary mb-0">NoRecordsYet</p>
+    </div>
+</section>
+<section class="card backbone-preview-section mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+            <div>
+                <h6 class="card-section-title mb-1"><i class="bx bx-star" aria-hidden="true"></i>GroupSkills</h6>
+                <div class="card-section-desc">GroupSkillsText</div>
+            </div>
+            <span class="badge bg-label-secondary">0</span>
+        </div>
+        <p class="text-body-secondary mb-0">NoRecordsYet</p>
+    </div>
+</section>
+<section class="card backbone-preview-section mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+            <div>
+                <h6 class="card-section-title mb-1"><i class="bx bx-globe" aria-hidden="true"></i>GroupLanguages</h6>
+                <div class="card-section-desc">GroupLanguagesText</div>
+            </div>
+            <span class="badge bg-label-secondary">0</span>
+        </div>
+        <p class="text-body-secondary mb-0">NoRecordsYet</p>
+    </div>
+</section>
+<section class="card backbone-preview-section mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+            <div>
+                <h6 class="card-section-title mb-1"><i class="bx bx-award" aria-hidden="true"></i>GroupCertificates</h6>
+                <div class="card-section-desc">GroupCertificatesText</div>
+            </div>
+            <span class="badge bg-label-secondary">0</span>
+        </div>
+        <p class="text-body-secondary mb-0">NoRecordsYet</p>
+    </div>
+</section>
+                        </section>
+                        <section class="tab-pane fade" id="hcm-tab-documents" role="tabpanel" aria-labelledby="hcm-tab-documents-button">
+                            <h6 class="card-section-title d-md-none" data-section-name>TabDocuments</h6>
+<section class="card backbone-preview-section mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+            <div>
+                <h6 class="card-section-title mb-1"><i class="bx bx-paperclip" aria-hidden="true"></i>GroupDocuments</h6>
+                <div class="card-section-desc">GroupDocumentsText</div>
+            </div>
+            <span class="badge bg-label-secondary">0</span>
+        </div>
+        <p class="text-body-secondary mb-0">NoFilesYet</p>
+    </div>
+</section>
+                        </section>
+                        <section class="tab-pane fade" id="hcm-tab-leave" role="tabpanel" aria-labelledby="hcm-tab-leave-button">
+                            <h6 class="card-section-title d-md-none" data-section-name>TabLeave</h6>
+    <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-calendar" aria-hidden="true"></i>GroupLeave</h6>
+                        <div class="card-section-desc">GroupLeaveText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-leaveBalance">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">LeaveBalance</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-leaveBalance">NoRecord</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-leaveApprover">
+    <i class="bx bx-user-check" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">LeaveApprover</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-leaveApprover">NoRecord</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-holidayCalendar">
+    <i class="bx bx-globe" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">HolidayCalendar</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-holidayCalendar">NoRecord</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+    <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-laptop" aria-hidden="true"></i>GroupItems</h6>
+                        <div class="card-section-desc">GroupItemsText</div>
+                </div>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-item">
+    <i class="bx bx-laptop" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Item</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-item">NoRecord</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-serialNumber">
+    <i class="bx bx-hash" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">SerialNumber</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-serialNumber">NoRecord</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-issuedOn">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">IssuedOn</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-issuedOn">NoRecord</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="backbone-preview-field backbone-preview-field-muted opacity-50" data-preview-field="hcm-detail-x-returnedOn">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">ReturnedOn</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-x-returnedOn">NoRecord</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+                        </section>
+                        <section class="tab-pane fade" id="hcm-tab-history" role="tabpanel" aria-labelledby="hcm-tab-history-button">
+                            <div class="card backbone-preview-section mb-4">
+                                <div class="card-body p-4">
+                                    <h6 class="card-section-title mb-1"><i class="bx bx-history" aria-hidden="true"></i>TabHistory</h6>
+                                    <div class="card-section-desc mb-4">HistoryText</div>
+<div data-history>
+    <div class="alert alert-danger d-none" data-history-error role="alert"></div>
+    <div class="d-none" data-history-loading role="status">
+        <span class="visually-hidden">Loading</span>
+        <div class="shimmer skeleton-row w-50" aria-hidden="true"></div>
+        <div class="shimmer skeleton-row w-75" aria-hidden="true"></div>
+    </div>
+    <div class="text-muted d-none" data-history-empty>HistoryEmpty</div>
+    <ul class="list-unstyled mb-0" data-history-list></ul>
+    <button type="button" class="btn btn-sm btn-label-secondary d-none" data-history-more>HistoryMore</button>
+</div>
+                                </div>
+                            </div>
+                        </section>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4">
+                    <section class="card backbone-preview-section mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-4">
+                <div>
+                    <h6 class="card-section-title mb-1"><i class="bx bx-id-card" aria-hidden="true"></i>RecordSummary</h6>
+                        <div class="card-section-desc">RecordSummaryText</div>
+                </div>
+                        <span class="badge bg-label-secondary" id="hcm-detail-summaryStatus"></span>
+            </div>
+            <div class="row g-3">
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-summaryNumber">
+    <i class="bx bx-hash" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">EmployeeNumber</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-summaryNumber">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-summaryLegalEntity">
+    <i class="bx bx-buildings" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">LegalEntity</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-summaryLegalEntity">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-summaryPosition">
+    <i class="bx bx-briefcase" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">Position</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-summaryPosition">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-summaryOrganizationUnit">
+    <i class="bx bx-sitemap" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">OrganizationUnit</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-summaryOrganizationUnit">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="backbone-preview-field backbone-preview-field-muted" data-preview-field="hcm-detail-summaryStartDate">
+    <i class="bx bx-calendar" aria-hidden="true"></i>
+    <div>
+        <div class="backbone-preview-label">StartDate</div>
+        <div class="backbone-preview-value"><span id="hcm-detail-summaryStartDate">NotEntered</span></div>
+    </div>
+</div>
+                    </div>
+            </div>
+        </div>
+    </section>
+<section class="card backbone-preview-section mb-4">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx bx-group" aria-hidden="true"></i>People</h6>
+        <div class="card-section-desc mb-4">PeopleManagerText</div>
+        <p class="text-body-secondary mb-3 d-none" data-people-note></p>
+        <ul class="list-unstyled d-flex flex-column gap-3 mb-0" data-people></ul>
+    </div>
+</section>
+            </div>
+        </div>
+    </div>
+</div>

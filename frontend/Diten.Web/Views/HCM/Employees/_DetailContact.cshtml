@@ -1,10 +1,11 @@
+@using Diten.Web.Models.HCM.Employees
 @using Diten.Web.Views.HCM.Employees
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<EmployeeMasterDetail> Localizer
+@inject IHtmlLocalizer<EmployeeDraftCreate> FormText
+@{
+    var contact = EmployeeProfileCards.Working("hcm-detail-", FormText["GroupContact"].Value, FormText["GroupContactText"].Value, "bx-envelope", Localizer["NotEntered"].Value, null,
+        ("personalEmail", "bx-envelope", Localizer["PersonalEmail"].Value), ("mobilePhone", "bx-phone", Localizer["MobilePhone"].Value));
+}
 
-<dl class="row mb-0">
-    <dt class="col-sm-4 text-muted">@Localizer["PersonalEmail"]</dt>
-    <dd class="col-sm-8 text-break" data-field="personalEmail"></dd>
-    <dt class="col-sm-4 text-muted">@Localizer["MobilePhone"]</dt>
-    <dd class="col-sm-8 text-break" data-field="mobilePhone"></dd>
-</dl>
+<partial name="~/Views/Shared/Components/PreviewField/_PreviewCard.cshtml" model="contact" />

@@ -8,6 +8,9 @@ public sealed class EmployeeFormViewModel
 {
     public Guid? DraftSessionId { get; set; }
 
+    /// <summary>Whether the fields that do not work yet are drawn, closed. The server decides; the browser is not told.</summary>
+    public bool ShowPendingFields { get; set; }
+
     public Guid? LegalEntityId { get; set; }
 
     public DateOnly? PlannedStartDate { get; set; }

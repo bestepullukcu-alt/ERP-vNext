@@ -1393,4 +1393,6 @@
   </data>
   <data name="Nav.Module.LEAVE" xml:space="preserve"><value>Отпуска</value></data>
   <data name="Perm.Entity.TYPES" xml:space="preserve"><value>Виды отпусков</value></data>
+  <data name="NoViewPermission" xml:space="preserve"><value>У вас нет права на просмотр</value></data>
+  <data name="AskManagerForPermission" xml:space="preserve"><value>Попросите доступ у руководителя.</value></data>
 </root>

@@ -48,6 +48,8 @@ public sealed class StepListTests : IClassFixture<WebApplicationFactory<Program>
         var html = await Render(List(Enumerable.Range(1, count).Select(i => Step("s" + (count - i))).ToArray()));
 
         var numbers = Regex.Matches(html, "<span class=\"bs-stepper-circle[^\"]*\">\\s*(\\d+)").Select(m => int.Parse(m.Groups[1].Value)).ToList();
+        // The number keeps its size beside a long text, so the texts of the steps start on one line.
+        Assert.Equal(numbers.Count, Regex.Matches(html, "<span class=\"bs-stepper-circle flex-shrink-0 ").Count);
         Assert.Equal(Enumerable.Range(1, count), numbers);
     }
 

@@ -18,16 +18,15 @@
   <data name="ErrorServer" xml:space="preserve"><value>Une erreur est survenue. Réessayez.</value></data>
   <data name="ErrorUnauthorized" xml:space="preserve"><value>Votre session est terminée. Reconnectez-vous.</value></data>
   <data name="ErrorUnavailable" xml:space="preserve"><value>Le service est momentanément inaccessible. Réessayez plus tard.</value></data>
-  <data name="FilteredEmptyState" xml:space="preserve"><value>Aucun enregistrement ne correspond à la recherche ou aux filtres.</value></data>
+  <data name="FilteredEmptyState" xml:space="preserve"><value>Aucun résultat</value></data>
   <data name="FullName" xml:space="preserve"><value>Nom complet</value></data>
   <data name="Manager" xml:space="preserve"><value>Responsable</value></data>
-  <data name="NameForbidden" xml:space="preserve"><value>Pas d’autorisation de lire le nom</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>Introuvable</value></data>
   <data name="NameRemoved" xml:space="preserve"><value>Supprimé</value></data>
-  <data name="NameUnavailable" xml:space="preserve"><value>Nom illisible</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>Lecture impossible</value></data>
   <data name="NumberOnApproval" xml:space="preserve"><value>Attribué à l’approbation</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Unité</value></data>
-  <data name="PageDescription" xml:space="preserve"><value>Employés et demandes d’embauche en cours</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Employés et demandes d’entrée en fonction en cours</value></data>
   <data name="Position" xml:space="preserve"><value>Poste</value></data>
   <data name="QuickView" xml:space="preserve"><value>Afficher</value></data>
   <data name="StartDate" xml:space="preserve"><value>Date d’arrivée</value></data>
@@ -36,17 +35,18 @@
   <data name="StatusDraft" xml:space="preserve"><value>Brouillon</value></data>
   <data name="StatusPendingApproval" xml:space="preserve"><value>En attente d’approbation</value></data>
   <data name="StatusPendingStart" xml:space="preserve"><value>Arrivée prévue</value></data>
-  <data name="UnitFilterForbidden" xml:space="preserve"><value>Pour filtrer par unité, cette autorisation est nécessaire : platform.organization-units.read</value></data>
   <data name="UnitFilterUnavailable" xml:space="preserve"><value>La liste des unités n’a pas pu être lue.</value></data>
   <data name="UnnamedDraft" xml:space="preserve"><value>Brouillon sans nom</value></data>
   <data name="ViewAll" xml:space="preserve"><value>Tous</value></data>
   <data name="ViewAwaitingMyApproval" xml:space="preserve"><value>En attente de mon approbation</value></data>
   <data name="ViewFilter" xml:space="preserve"><value>Vue prédéfinie</value></data>
   <data name="ViewMyDrafts" xml:space="preserve"><value>Mes brouillons</value></data>
-  <data name="ViewProfile" xml:space="preserve"><value>Ouvrir le profil</value></data>
-  <data name="ViewRequest" xml:space="preserve"><value>Ouvrir le résumé de la demande</value></data>
+  <data name="ViewProfile" xml:space="preserve"><value>Ouvrir le Profil</value></data>
+  <data name="ViewRequest" xml:space="preserve"><value>Ouvrir le Résumé de la Demande</value></data>
   <data name="ViewStartingSoon" xml:space="preserve"><value>Arrivées prochaines</value></data>
   <data name="NoManager" xml:space="preserve"><value>Aucun responsable</value></data>
-  <data name="NewEmployee" xml:space="preserve"><value>Nouvel employé</value></data>
-  <data name="EditDraft" xml:space="preserve"><value>Modifier le brouillon</value></data>
+  <data name="NewEmployee" xml:space="preserve"><value>Nouvel Employé</value></data>
+  <data name="EditDraft" xml:space="preserve"><value>Modifier le Brouillon</value></data>
+  <data name="LegalEntity" xml:space="preserve"><value>Société</value></data>
+  <data name="Account" xml:space="preserve"><value>Compte</value></data>
 </root>

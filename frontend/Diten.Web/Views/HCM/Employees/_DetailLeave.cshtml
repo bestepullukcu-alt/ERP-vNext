@@ -1,0 +1,11 @@
+@using Diten.Web.Models.HCM.Employees
+@using Diten.Web.Views.HCM.Employees
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<EmployeeMasterDetail> Localizer
+@{
+    Func<string, string> text = key => Localizer[key].Value;
+    var none = Localizer["NoRecord"].Value;
+}
+
+<partial name="~/Views/Shared/Components/PreviewField/_PreviewCard.cshtml" model='EmployeeProfileCards.Closed("hcm-detail-", EmployeeClosedGroups.Leave(text), none)' />
+<partial name="~/Views/Shared/Components/PreviewField/_PreviewCard.cshtml" model='EmployeeProfileCards.Closed("hcm-detail-", EmployeeClosedGroups.Items(text), none)' />

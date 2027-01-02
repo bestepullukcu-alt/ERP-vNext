@@ -35,10 +35,9 @@
   <data name="Manager" xml:space="preserve"><value>直属经理</value></data>
   <data name="MiddleName" xml:space="preserve"><value>中间名</value></data>
   <data name="MobilePhone" xml:space="preserve"><value>手机号码</value></data>
-  <data name="NameForbidden" xml:space="preserve"><value>无权查看名称</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>未找到</value></data>
   <data name="NameRemoved" xml:space="preserve"><value>已移除</value></data>
-  <data name="NameUnavailable" xml:space="preserve"><value>无法读取名称</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>无法读取</value></data>
   <data name="NotEntered" xml:space="preserve"><value>未填写</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>部门</value></data>
   <data name="Owner" xml:space="preserve"><value>申请人</value></data>
@@ -56,9 +55,7 @@
   <data name="StatusPendingApproval" xml:space="preserve"><value>待审批</value></data>
   <data name="StatusPendingStart" xml:space="preserve"><value>待入职</value></data>
   <data name="SubmittedDate" xml:space="preserve"><value>提交日期</value></data>
-  <data name="TabContact" xml:space="preserve"><value>联系方式</value></data>
   <data name="TabEmployment" xml:space="preserve"><value>工作与合同</value></data>
-  <data name="TabGeneral" xml:space="preserve"><value>基本信息</value></data>
   <data name="TabHistory" xml:space="preserve"><value>历史记录</value></data>
   <data name="ValueChanged" xml:space="preserve"><value>已更改</value></data>
   <data name="ValueHidden" xml:space="preserve"><value>已隐藏</value></data>
@@ -87,5 +84,64 @@
   <data name="CancelDraftKeep" xml:space="preserve"><value>保留草稿</value></data>
   <data name="DraftCancelled" xml:space="preserve"><value>草稿已取消。</value></data>
   <data name="CancelConflict" xml:space="preserve"><value>该申请在此期间已更改。请重新加载页面后再试。</value></data>
+  <data name="CancelForbidden" xml:space="preserve"><value>您无权取消此草稿。您也不能取消与您本人有关的入职申请。</value></data>
   <data name="EmployeesCrumb" xml:space="preserve"><value>员工</value></data>
+  <data name="TabPersonal" xml:space="preserve"><value>个人信息</value></data>
+  <data name="TabBackground" xml:space="preserve"><value>教育与经历</value></data>
+  <data name="TabDocuments" xml:space="preserve"><value>证件与文件</value></data>
+  <data name="TabLeave" xml:space="preserve"><value>假期与物品</value></data>
+  <data name="ProfileSections" xml:space="preserve"><value>档案分区</value></data>
+  <data name="RecordSummary" xml:space="preserve"><value>记录摘要</value></data>
+  <data name="RecordSummaryText" xml:space="preserve"><value>编号、职位和状态。</value></data>
+  <data name="People" xml:space="preserve"><value>相关人员</value></data>
+  <data name="PeopleManagerText" xml:space="preserve"><value>直属经理。</value></data>
+  <data name="ManagerFromPosition" xml:space="preserve"><value>来自职位</value></data>
+  <data name="NumberNotGiven" xml:space="preserve"><value>未分配员工编号</value></data>
+  <data name="HistoryText" xml:space="preserve"><value>谁在何时做了什么。最新的在前。</value></data>
+  <data name="NoRecord" xml:space="preserve"><value>无记录</value></data>
+  <data name="NoRecordsYet" xml:space="preserve"><value>暂无记录。</value></data>
+  <data name="NoFilesYet" xml:space="preserve"><value>暂无文件。</value></data>
+  <data name="GroupDeparture" xml:space="preserve"><value>离职</value></data>
+  <data name="GroupDepartureText" xml:space="preserve"><value>离职日期和原因。</value></data>
+  <data name="NoticeDate" xml:space="preserve"><value>通知日期</value></data>
+  <data name="LastWorkingDay" xml:space="preserve"><value>最后工作日</value></data>
+  <data name="DepartureReason" xml:space="preserve"><value>离职原因</value></data>
+  <data name="Rehire" xml:space="preserve"><value>可否再次录用？</value></data>
+  <data name="GroupExitInterview" xml:space="preserve"><value>离职面谈</value></data>
+  <data name="GroupExitInterviewText" xml:space="preserve"><value>离职时进行的面谈。</value></data>
+  <data name="InterviewDate" xml:space="preserve"><value>面谈日期</value></data>
+  <data name="NewWorkplace" xml:space="preserve"><value>新的工作单位</value></data>
+  <data name="LeavePaid" xml:space="preserve"><value>剩余假期是否已结算？</value></data>
+  <data name="Feedback" xml:space="preserve"><value>反馈</value></data>
+  <data name="GroupLeave" xml:space="preserve"><value>假期</value></data>
+  <data name="GroupLeaveText" xml:space="preserve"><value>来自假期模块，此处仅显示。</value></data>
+  <data name="LeaveBalance" xml:space="preserve"><value>剩余年假</value></data>
+  <data name="LeaveApprover" xml:space="preserve"><value>假期审批人</value></data>
+  <data name="HolidayCalendar" xml:space="preserve"><value>法定节假日日历</value></data>
+  <data name="GroupItems" xml:space="preserve"><value>在用物品</value></data>
+  <data name="GroupItemsText" xml:space="preserve"><value>发给员工的电脑、电话等物品。</value></data>
+  <data name="Item" xml:space="preserve"><value>物品</value></data>
+  <data name="SerialNumber" xml:space="preserve"><value>序列号</value></data>
+  <data name="IssuedOn" xml:space="preserve"><value>发放日期</value></data>
+  <data name="ReturnedOn" xml:space="preserve"><value>归还日期</value></data>
+  <data name="FullName" xml:space="preserve"><value>姓名</value></data>
+  <data name="DraftCancelFailed" xml:space="preserve"><value>草稿取消失败。请重试。</value></data>
+  <data name="SummaryPersonText" xml:space="preserve"><value>公司、人员和工作邮箱。</value></data>
+  <data name="SummaryJobText" xml:space="preserve"><value>职位、直属经理和合同。</value></data>
+  <data name="SummaryContactText" xml:space="preserve"><value>个人邮箱和电话。</value></data>
+  <data name="RecordSummaryRequestText" xml:space="preserve"><value>编号、提交情况和状态。</value></data>
+  <data name="RequestActions" xml:space="preserve"><value>操作</value></data>
+  <data name="RequestActionsText" xml:space="preserve"><value>此草稿由他人创建，您只能取消。</value></data>
+  <data name="PeopleText" xml:space="preserve"><value>直属经理和录入人。</value></data>
+  <data name="EnteredBy" xml:space="preserve"><value>录入人</value></data>
+  <data name="NumberAfterApproval" xml:space="preserve"><value>批准后显示</value></data>
+  <data name="NotSubmitted" xml:space="preserve"><value>未提交</value></data>
+  <data name="NoDecision" xml:space="preserve"><value>无决定记录</value></data>
+  <data name="LookedRecords" xml:space="preserve"><value>已查看的记录：</value></data>
+  <data name="ChosenRecord" xml:space="preserve"><value>所选记录：</value></data>
+  <data name="CancelledReason" xml:space="preserve"><value>取消原因</value></data>
+  <data name="DecisionSamePersonEmployed" xml:space="preserve"><value>同一人，已在职</value></data>
+  <data name="DecisionSamePersonRequest" xml:space="preserve"><value>同一人，有未结申请</value></data>
+  <data name="PeopleNoManager" xml:space="preserve"><value>该职位没有直属经理。</value></data>
+  <data name="PeopleManagerLater" xml:space="preserve"><value>选择职位后带出直属经理。</value></data>
 </root>

@@ -1,0 +1,15 @@
+@using Diten.Web.Models.HCM.Employees
+@using Diten.Web.Views.HCM.Employees
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<EmployeeDraftCreate> Localizer
+@{
+    Func<string, string> text = key => Localizer[key].Value;
+}
+
+<div class="d-flex flex-column gap-4">
+    <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model="EmployeeClosedGroups.Personal(text)" />
+    <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model="EmployeeClosedGroups.Identity(text)" />
+    <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model="EmployeeClosedGroups.Health(text)" />
+    <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model="EmployeeClosedGroups.Pay(text)" />
+    <partial name="~/Views/HCM/Employees/_FormClosedGroup.cshtml" model="EmployeeClosedGroups.Dependants(text)" />
+</div>

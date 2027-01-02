@@ -18,16 +18,15 @@
   <data name="ErrorServer" xml:space="preserve"><value>Произошла ошибка. Повторите попытку.</value></data>
   <data name="ErrorUnauthorized" xml:space="preserve"><value>Сеанс завершён. Войдите снова.</value></data>
   <data name="ErrorUnavailable" xml:space="preserve"><value>Служба сейчас недоступна. Повторите позже.</value></data>
-  <data name="FilteredEmptyState" xml:space="preserve"><value>Нет записей, подходящих под поиск или фильтры.</value></data>
+  <data name="FilteredEmptyState" xml:space="preserve"><value>Ничего не найдено</value></data>
   <data name="FullName" xml:space="preserve"><value>ФИО</value></data>
   <data name="Manager" xml:space="preserve"><value>Руководитель</value></data>
-  <data name="NameForbidden" xml:space="preserve"><value>Нет прав на просмотр названия</value></data>
   <data name="NameNotFound" xml:space="preserve"><value>Не найдено</value></data>
   <data name="NameRemoved" xml:space="preserve"><value>Удалено</value></data>
-  <data name="NameUnavailable" xml:space="preserve"><value>Не удалось прочитать название</value></data>
+  <data name="NameUnavailable" xml:space="preserve"><value>Не удалось прочитать</value></data>
   <data name="NumberOnApproval" xml:space="preserve"><value>Присваивается при согласовании</value></data>
   <data name="OrganizationUnit" xml:space="preserve"><value>Подразделение</value></data>
-  <data name="PageDescription" xml:space="preserve"><value>Сотрудники и открытые заявки на приём</value></data>
+  <data name="PageDescription" xml:space="preserve"><value>Сотрудники и открытые заявки на выход на работу</value></data>
   <data name="Position" xml:space="preserve"><value>Должность</value></data>
   <data name="QuickView" xml:space="preserve"><value>Открыть</value></data>
   <data name="StartDate" xml:space="preserve"><value>Дата выхода</value></data>
@@ -36,17 +35,18 @@
   <data name="StatusDraft" xml:space="preserve"><value>Черновик</value></data>
   <data name="StatusPendingApproval" xml:space="preserve"><value>Ожидает согласования</value></data>
   <data name="StatusPendingStart" xml:space="preserve"><value>Ожидает выхода</value></data>
-  <data name="UnitFilterForbidden" xml:space="preserve"><value>Для фильтра по подразделению нужно право: platform.organization-units.read</value></data>
   <data name="UnitFilterUnavailable" xml:space="preserve"><value>Не удалось прочитать список подразделений.</value></data>
   <data name="UnnamedDraft" xml:space="preserve"><value>Черновик без имени</value></data>
   <data name="ViewAll" xml:space="preserve"><value>Все</value></data>
   <data name="ViewAwaitingMyApproval" xml:space="preserve"><value>Ждут моего согласования</value></data>
   <data name="ViewFilter" xml:space="preserve"><value>Готовый вид</value></data>
   <data name="ViewMyDrafts" xml:space="preserve"><value>Мои черновики</value></data>
-  <data name="ViewProfile" xml:space="preserve"><value>Открыть профиль</value></data>
-  <data name="ViewRequest" xml:space="preserve"><value>Открыть сводку заявки</value></data>
+  <data name="ViewProfile" xml:space="preserve"><value>Открыть Профиль</value></data>
+  <data name="ViewRequest" xml:space="preserve"><value>Открыть Сводку Заявки</value></data>
   <data name="ViewStartingSoon" xml:space="preserve"><value>Скоро выходят</value></data>
   <data name="NoManager" xml:space="preserve"><value>Нет руководителя</value></data>
-  <data name="NewEmployee" xml:space="preserve"><value>Новый сотрудник</value></data>
-  <data name="EditDraft" xml:space="preserve"><value>Изменить черновик</value></data>
+  <data name="NewEmployee" xml:space="preserve"><value>Новый Сотрудник</value></data>
+  <data name="EditDraft" xml:space="preserve"><value>Изменить Черновик</value></data>
+  <data name="LegalEntity" xml:space="preserve"><value>Компания</value></data>
+  <data name="Account" xml:space="preserve"><value>Учётная запись</value></data>
 </root>

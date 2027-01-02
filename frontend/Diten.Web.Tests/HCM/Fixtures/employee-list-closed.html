@@ -1,0 +1,118 @@
+<div id="inlineFilterHost">
+    <div class="collapse" id="inlineFilterCollapse">
+        <div class="pt-0 pb-3">
+            <form class="m-0" id="filterForm" data-no-tracker>
+                <div class="dt-filter-bar d-flex flex-wrap align-items-center gap-3">
+                    <div class="filter-chip filter-view">
+                        <select id="filterView" class="form-select form-select-sm select2" data-placeholder="ViewAll"
+                                aria-label="ViewFilter">
+                            <option value="">ViewAll</option>
+                            <option value="drafts">ViewMyDrafts</option>
+                            <option value="approval">ViewAwaitingMyApproval</option>
+                            <option value="startingSoon">ViewStartingSoon</option>
+                        </select>
+                    </div>
+                    <div class="filter-chip filter-status">
+                        <select id="filterStatus" class="form-select form-select-sm select2" multiple data-placeholder="Status"
+                                aria-label="Status">
+                            <option value="Draft">StatusDraft</option>
+                            <option value="PendingApproval">StatusPendingApproval</option>
+                            <option value="PendingStart">StatusPendingStart</option>
+                            <option value="Active">StatusActive</option>
+                            <option value="Cancelled">StatusCancelled</option>
+                        </select>
+                    </div>
+                        <div class="filter-chip filter-company d-none">
+                            <select id="filterCompany" class="form-select form-select-sm select2" multiple data-placeholder="LegalEntity"
+                                    aria-label="LegalEntity"></select>
+                        </div>
+                    <div class="filter-chip filter-unit">
+                        <select id="filterUnit" class="form-select form-select-sm select2" multiple data-placeholder="OrganizationUnit"
+                                aria-label="OrganizationUnit"></select>
+                    </div>
+                    <span id="hcm-unit-filter-message" class="small text-muted d-none" role="status"></span>
+                    <div class="ms-auto d-flex gap-3">
+                        <button type="button" class="btn btn-sm btn-primary" id="btnFilterApply">Apply</button>
+                        <button type="reset" class="btn btn-sm btn-label-danger" id="btnFilterReset">Reset</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div id="hcm-employee-registry-page" data-can-view="true" data-can-create="false"
+     data-can-read-companies="true" data-show-account="false">
+    <div class="mb-3">
+        <h5 class="mb-0">EmployeeMasterTitle</h5>
+        <p class="mb-0 text-muted">PageDescription</p>
+    </div>
+    <div id="hcm-registry-error" class="alert alert-danger d-none" role="alert"></div>
+<div class="card">
+    <div id="skeleton-loader" class="dt-skeleton p-4" data-table-skeleton aria-hidden="true">
+    <div class="dt-skeleton-toolbar">
+        <span class="shimmer skeleton-row dt-skeleton-search"></span>
+        <span class="shimmer skeleton-row dt-skeleton-button"></span>
+        <span class="shimmer skeleton-row dt-skeleton-button"></span>
+    </div>
+    <div class="shimmer skeleton-row dt-skeleton-head"></div>
+        <div class="dt-skeleton-row">
+            <span class="shimmer skeleton-row dt-skeleton-cell dt-skeleton-cell--sm"></span>
+            <span class="shimmer skeleton-row dt-skeleton-cell dt-skeleton-cell--lg"></span>
+            <span class="shimmer skeleton-row dt-skeleton-cell"></span>
+            <span class="shimmer skeleton-row dt-skeleton-cell dt-skeleton-cell--sm"></span>
+        </div>
+        <div class="dt-skeleton-row">
+            <span class="shimmer skeleton-row dt-skeleton-cell dt-skeleton-cell--sm"></span>
+            <span class="shimmer skeleton-row dt-skeleton-cell dt-skeleton-cell--lg"></span>
+            <span class="shimmer skeleton-row dt-skeleton-cell"></span>
+            <span class="shimmer skeleton-row dt-skeleton-cell dt-skeleton-cell--sm"></span>
+        </div>
+        <div class="dt-skeleton-row">
+            <span class="shimmer skeleton-row dt-skeleton-cell dt-skeleton-cell--sm"></span>
+            <span class="shimmer skeleton-row dt-skeleton-cell dt-skeleton-cell--lg"></span>
+            <span class="shimmer skeleton-row dt-skeleton-cell"></span>
+            <span class="shimmer skeleton-row dt-skeleton-cell dt-skeleton-cell--sm"></span>
+        </div>
+        <div class="dt-skeleton-row">
+            <span class="shimmer skeleton-row dt-skeleton-cell dt-skeleton-cell--sm"></span>
+            <span class="shimmer skeleton-row dt-skeleton-cell dt-skeleton-cell--lg"></span>
+            <span class="shimmer skeleton-row dt-skeleton-cell"></span>
+            <span class="shimmer skeleton-row dt-skeleton-cell dt-skeleton-cell--sm"></span>
+        </div>
+        <div class="dt-skeleton-row">
+            <span class="shimmer skeleton-row dt-skeleton-cell dt-skeleton-cell--sm"></span>
+            <span class="shimmer skeleton-row dt-skeleton-cell dt-skeleton-cell--lg"></span>
+            <span class="shimmer skeleton-row dt-skeleton-cell"></span>
+            <span class="shimmer skeleton-row dt-skeleton-cell dt-skeleton-cell--sm"></span>
+        </div>
+        <div class="dt-skeleton-row">
+            <span class="shimmer skeleton-row dt-skeleton-cell dt-skeleton-cell--sm"></span>
+            <span class="shimmer skeleton-row dt-skeleton-cell dt-skeleton-cell--lg"></span>
+            <span class="shimmer skeleton-row dt-skeleton-cell"></span>
+            <span class="shimmer skeleton-row dt-skeleton-cell dt-skeleton-cell--sm"></span>
+        </div>
+    <div class="dt-skeleton-footer">
+        <span class="shimmer skeleton-row dt-skeleton-info"></span>
+        <span class="shimmer skeleton-row dt-skeleton-pager"></span>
+    </div>
+</div>
+    <div class="card-datatable table-responsive">
+        <table id="dt-employees" data-dt-standard="v2" data-dt-data-mode="server" class="datatables-employees table border-top">
+            <thead>
+                <tr>
+                    <th></th>
+                            <th>EmployeeNumber</th>
+                            <th class="all">FullName</th>
+                            <th>LegalEntity</th>
+                            <th>OrganizationUnit</th>
+                            <th>Position</th>
+                            <th>Manager</th>
+                            <th>StartDate</th>
+                            <th>Status</th>
+                        <th class="cell-fit text-end pe-3 all">Actions</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>
+</div>

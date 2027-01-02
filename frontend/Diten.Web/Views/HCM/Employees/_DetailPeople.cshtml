@@ -1,0 +1,12 @@
+@using Diten.Web.Models.HCM.Employees
+@model PlainCard
+
+@* The people of the record. The page writes each row from what it read. *@
+<section class="card backbone-preview-section mb-4">
+    <div class="card-body p-4">
+        <h6 class="card-section-title mb-1"><i class="bx @Model.Icon" aria-hidden="true"></i>@Model.Title</h6>
+        <div class="card-section-desc mb-4">@Model.Description</div>
+        <p class="text-body-secondary mb-3 d-none" data-people-note></p>
+        <ul class="list-unstyled d-flex flex-column gap-3 mb-0" data-people></ul>
+    </div>
+</section>
